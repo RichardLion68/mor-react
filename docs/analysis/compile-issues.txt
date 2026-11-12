@@ -1,0 +1,1 @@
+NewSkills: expression does not parse (Unexpected token '<<'): _npc.happiness to 35> <<set _npc.traitshame to 50

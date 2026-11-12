@@ -1,0 +1,9441 @@
+
+@font-face{
+    font-family: Future;  
+    src: url("Fonts/Sunflower-Light.ttf");
+     /* src: url("Sunflower-Light.ttf");*/
+}
+
+@font-face{
+    font-family: Acme;  
+    src: url("Fonts/Acme.ttf");
+    /*src: url("Acme.ttf");*/
+}
+
+
+@font-face{
+    font-family: Constantia;  
+    src: url("Fonts/Constantia.ttf");
+}
+
+@font-face{
+    font-family: Write;  
+    src: url("Fonts/write.ttf");
+    /*src: url("write.ttf");*/
+}
+
+@font-face{
+    font-family: Lora;  
+    src: url("Fonts/Lora.ttf");
+}
+
+@font-face{
+    font-family: Computer;  
+    src: url("Fonts/Zig.ttf");
+}
+
+@font-face{
+    font-family: Write2;  
+    src: url("Fonts/write2.ttf");
+}
+
+@import url(http://fonts.googleapis.com/css?family=Sunflower:300);
+
+
+
+.stokkewall{
+ position: absolute;
+  right: 583px;
+  top: 320px;
+}
+
+
+.enpos7new{
+ position: absolute;
+  right: 590px;
+  top: 267px;
+}
+
+.picstats2{
+    min-width: 348px;
+    display: inline-block;
+    margin: 0;
+    vertical-align: top;
+    height: 489px;
+    padding-left: 10px;
+
+  padding-top: 22px;
+
+}
+
+.resholder0h{
+ width: 80px;
+  height: 0px;
+  position: relative;
+  margin: 0 auto;
+  text-align: center;
+}
+
+
+.resholderbig0h{
+ width: 180px;
+  height: 0px;
+  position: relative;
+  margin: 0 auto;
+}
+
+.enpos3new{
+ position: absolute;
+  right: 140px;
+  top: 30px;
+}
+
+.eduline{
+ position: absolute;
+  top: 422px;
+ right: -89px;
+
+}
+
+.marwall{
+ position: absolute;
+  top: 100px;
+ right: 110px;
+
+}
+
+.purple{
+color: rgb(106, 90, 205);
+font-weight: bold;
+display: inline-block;
+}
+
+.interactboxup{
+ width: 305px;
+  height: 140px;
+      text-align:center;
+  padding-top: -3px;
+  padding-left: 21px;
+}
+
+
+.combatgate{
+ position: absolute;
+  top: -100px;
+ right: 445px;
+
+}
+
+
+.targetholdergate{
+position: absolute;
+  width: 200px;
+    height: 600px;
+
+    right: 570px;
+  top: -100px;
+  z-index: 5;
+  opacity: 0;
+}
+
+.targetholdergate:hover{
+ opacity: 1; 
+   transition: 0.6s;
+}
+
+
+
+.educorrector{
+ position: relative;
+  top: -24px;
+ left: -67px;
+  height: 430px;
+      border-bottom: 4px solid #5b0d00;
+}
+
+
+.topslaveholder{
+ position: relative;
+  bottom: -2px;
+  left: 10px;
+
+}
+
+.bellplace3{
+ position: absolute;
+  bottom: 0px;
+  right: 15px;
+}
+
+.oden{
+ position: absolute;
+ top: 0px;
+  left: 654px;
+}
+
+
+.ale{
+ position: absolute;
+ top: 300px;
+  left: 399px;
+}
+
+.waning{
+ position: absolute;
+ top: 230px;
+  right: 480px;
+}
+
+.progress{
+ position: absolute;
+  bottom: 65px;
+  right: 80px;
+}
+
+.gatherer{
+ position: absolute;
+  bottom: 65px;
+  right: 15px;
+}
+
+.four1{
+ position: absolute;
+  left: 30px;
+  top: 40px;
+}
+
+.encatho2b{
+ position: absolute;
+  left: 30px;
+  top: 460px;
+}
+
+
+.traitholdernpc{
+ position: absolute;
+  top: 96px;
+  right: 324px;
+  width: 335px;
+}
+
+li {
+  list-style: inside;
+}
+
+
+li:before {
+    content: "";
+    margin-left: -0.7rem;
+}
+
+.newsplace{
+ position: absolute;
+  bottom: 0px;
+  right: 80px;
+}
+
+.noscrollcorrector2{
+padding-right:7px;
+}
+
+.weber{
+ position: absolute;
+  left: 450px;
+  top: 350px;
+}
+
+.pirate2{
+ position: absolute;
+  left: 470px;
+  bottom: 35px;  
+}
+
+
+
+.nwmelee{
+  /*
+ width: 110px;
+  height: 20px;
+  */
+  position: absolute;
+left: 322px;
+  top: -14px;
+}
+
+
+.wpboxname{
+ width: 110px;
+  height: 20px;
+  position: relative;
+  margin: 0 auto;
+  text-align: left;
+  padding-left: 12px;
+}
+
+.wpboxnr{
+ width: 60px;
+  height: 20px;
+  position: relative;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.removewp{
+ width: 10px;
+  height: 20px;
+  position: relative;
+  margin: 0 auto;
+  text-align: left;
+    padding-right: 6px;
+
+}
+
+.wppadder{
+ position: absolute;
+  left: -70px;
+  bottom: -5px;  
+  width: 300px;
+}
+
+.bofors{
+ position: absolute;
+  left: 167px;
+  top: 120px;  
+}
+
+.padd15left{
+    padding-left: 14px;
+}
+
+.holderholder{
+ width: 171px;
+  text-align: left;
+}
+
+.holderholder2{
+ width: 171px;
+  height: 320px;
+  text-align: left;
+  border-left: 2px solid black;
+}
+
+.enemyhead{
+ position: absolute;
+  padding: 4px;
+    margin: 0 auto;
+  left: 0px;
+  right: 0px;
+  top: -19px;
+  font-size: 13px;
+  color: black;
+  width: 700px;
+  background-image: url('Pics/troopback.jpg');
+  background-repeat: repeat;
+      box-shadow:0 1px 4px 2px rgba(0,0,0,0.45);
+border: 2px solid black;
+}
+
+.enemyhead2{
+ position: absolute;
+    margin: 0 auto;
+  left: 0px;
+  right: 0px;
+  top: -19px;
+  font-size: 13px;
+ 
+ 
+}
+
+.evelyn{
+ position: absolute;
+  left: 487px;
+  bottom: 120px;  
+}
+
+.annexpic{
+  position: absolute;
+  top: 25px;
+  right: 82px;
+    border: solid #5b0d00 2px;
+    box-shadow:0 1px 4px 2px rgba(0,0,0,0.25);
+  width: 522px;
+}
+
+.showea{
+ position: absolute;
+  margin: 0 auto;
+  left: 0px;
+  right: 0px;
+  bottom: 110px;
+}
+
+.oasis{
+ position: absolute;
+  left: 705px;
+  bottom: 256px;  
+}
+
+.traitsel{
+ position: absolute;
+  left: 5px;
+  bottom: -5px;
+    opacity: 0;
+    z-index: 1;
+
+}
+
+.traitsel:hover{
+  opacity: 1;
+}
+
+
+.traitselb{
+ position: absolute;
+  left: 5px;
+  bottom: -5px;
+    opacity: 1;
+    z-index: 0;
+
+}
+
+.noscrollcorrector{
+padding-right:5px;
+}
+
+
+.staceyloc{
+ position: absolute;
+  bottom: 0px;
+  margin: 0 auto;
+    left: 0px;
+    right: 0px; 
+}
+
+.enbutt2{
+ position: absolute;
+  top: 103px;
+  margin: 0 auto;
+    left: 0px;
+    right: 0px;
+}
+
+
+.eventoption2{
+position: relative;
+ width: 171px;
+  height: 160px;
+  text-align: center;
+}
+
+.ishir{
+ position: absolute;
+  right: 470px;
+  top: 80px;
+}
+
+
+.eduassigned{
+ position: absolute;
+  bottom: 5px;
+
+  left:8px;
+}
+
+
+.mainatholder{
+ position: absolute;
+  bottom: 159px;
+
+  right:68px;
+}
+
+
+.abholder{
+ width: 230px;
+  position: relative;
+left: 45px;
+}
+
+.ab1{
+ width: 30px;
+padding-top: 2px;
+  padding-left: 4px;
+
+  position: relative;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.ab2{
+ width: 140px;
+  position: relative;
+  margin: 0 auto;
+  text-align: center;
+
+}
+
+.ab3{
+ width: 30px;
+padding-top: 4px;
+
+
+  position: relative;
+  margin: 0 auto;
+  text-align: center;
+}
+
+
+.bottomsmall{
+ position: absolute;
+left: 30px;
+  bottom: 13px;
+}
+
+.boxholder{
+ width: 150px;
+  height: 150px;
+   position: relative;
+  margin: 0 auto;
+  text-align: center;
+
+}
+
+
+
+.resholder5{
+ width: 10px;
+  height: 10px;
+  padding-bottom: 5px;
+  padding-left: 20px;
+  padding-right: 20px;
+  position: relative;
+  top: -8px;
+}
+
+
+.resholder6{
+ width: 10px;
+  height: 10px;
+  padding-top: 3px;
+  padding-left: 20px;
+  padding-right: 20px;
+  position: relative;
+  top: 2px;
+}
+
+.padd10rightscroll{
+    padding-right: 10px;
+    height: 70vh;
+    overflow: auto;
+}
+
+
+
+.resholdermed2{
+ width: 200px;
+  height: 50px;
+  position: relative;
+  margin: 0 auto;
+  text-align: center;
+}
+
+
+ .ulexsmall2 .link-internal{
+  display: flex;
+  width: 30px;
+  size:fixed 30px;
+  padding: 0px 0px;
+}
+
+.yellow{
+ color: yellow; 
+
+}
+
+.nurbox{
+ width: 190px;
+  position: relative;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.resholderverybig{
+ width: 190px;
+  height: 70px;
+  position: relative;
+  margin: 0 auto;
+  text-align: center;
+}
+
+
+
+.nudge30right{
+ position: relative;
+  right: 30px;  
+}
+
+
+.darkburn{
+ position: absolute;
+  right: 370px;
+  top: 65px;
+}
+
+.darkport{
+ position: absolute;
+  left: 180px;
+  top: 290px;
+}
+
+.darmill{
+ position: absolute;
+  right: 352px;
+  top: 40px;
+}
+
+
+.nudge40left{
+ position: relative;
+  left: 40px;  
+}
+
+.amelia{
+ position: absolute;
+  left: 254px;
+  top: 128px;
+}
+
+.cait{
+ position: absolute;
+  right: 54px;
+  top: 128px;
+}
+
+.michlive2{
+ position: absolute;
+  top: 50px;
+  right: 500px;
+}
+
+
+.nikas2{
+ position: absolute;
+  top: 370px;
+  right: 135px;
+}
+
+
+.armorstore2{
+ position: absolute;
+  top: 285px;
+  right: 330px;
+}
+
+.abbey{
+ position: absolute;
+  left: 173px;
+  top: 330px;
+}
+
+
+.holyvirgin{
+ position: absolute;
+  left: 115px;
+  top: 128px;
+}
+
+
+.assembly2{
+ position: absolute;
+  top: 95px;
+  left: 482px;
+}
+
+
+
+.tuti{
+ width: 30px;
+  height: 43px;
+ /*   height: 46px; */
+}
+
+
+
+.swg{
+ position: absolute;
+  left: 471px;
+  top: 40px;
+}
+
+.lamar{
+ position: absolute;
+  right: 125px;
+  top: 72px;
+}
+
+.watchtower2{
+ position: absolute;
+  right: 285px;
+  top: 295px;
+}
+
+.bottominvpic2{
+ position: absolute;
+  bottom: 83px;
+  left: 0px;
+  right: 0px;
+}
+
+
+.gym{
+ position: absolute;
+  right: 472px;
+    top: 204px;
+}
+
+.templin{
+ position: absolute;
+  right: 582px;
+    top: 189px;
+}
+
+
+.silfen4{
+ position: absolute;
+  left: 52px;
+    top: 229px;
+  z-index: 5;
+}
+
+.silfen5{
+ position: absolute;
+  left: 112px;
+    top: 179px;
+    z-index: 5;
+
+}
+
+.silfmine{
+ position: absolute;
+  left: 42px;
+    top: 119px;
+}
+
+
+.nudge10right{
+ position: relative;
+  right: 10px;  
+}
+
+
+
+
+
+.serabutt{
+ position: absolute;
+  left: 8px;
+    top: 289px;
+  width: 250px;
+
+}
+
+.kahmine{
+ position: absolute;
+  left: 58px;
+    bottom: 0px;
+
+}
+
+.housebottom{
+ position: absolute;
+  left: 58px;
+    bottom: 20px;
+
+}
+
+.bottominvpic{
+ position: absolute;
+  bottom: 125px;
+  left: 0px;
+  right: 0px;
+}
+
+.craftinfo2{
+ transform: scale(0.6);
+position: absolute;
+  left: 306px;
+  bottom: -5px; 
+}
+
+
+.totaplace{
+  position: absolute;
+  left: 26px;
+  bottom: 40px;
+width: 250px;
+}
+
+.chskillholder{
+  
+ width: 308px;
+  height: 390px;
+    overflow-y: auto;
+  position: absolute;
+  top: 230px;
+}
+
+
+.ranna{
+  position: absolute;
+  left: 240px;
+  bottom: 150px;
+
+}
+
+
+.highest{
+ z-index: 100; 
+}
+
+
+.resholder4{
+ max-width: 40px;
+  height: 30px;
+  padding-top: 8px;
+  /*
+  position: relative;
+  margin: 0 auto;
+  text-align: center;
+  */
+  /*border: 1px solid red;*/
+}
+
+
+.storytop2{
+  position: absolute;
+   margin: 0 auto;
+  left: 0px;
+  right: 0px;
+  top: 13px;
+  min-width: 690px;
+
+}
+
+
+.mountain {
+transform: scale(1.05);
+}
+
+
+
+
+.ravenhouse{
+ position: absolute;
+  right: 237px;
+  top: 53px;
+}
+
+.sentinel{
+ position: absolute;
+  left: 617px;
+  top: -13px;
+}
+
+.wolfbunker{
+ position: absolute;
+  left: 105px;
+  top: 185px;
+}
+
+.dajin{
+ position: absolute;
+  right: 255px;
+  top: 405px;
+}
+
+.cultcamp{
+ position: absolute;
+  left: 530px;
+  top: 45px;
+}
+
+.calypso{
+ position: absolute;
+  left: 130px;
+  top: 85px;
+}
+
+.bellplace2{
+ position: absolute;
+  bottom: 35px;
+  right: 110px;
+  width: 140px;
+    height: 20px;
+
+}
+
+
+.eryn{
+ position: absolute;
+  left: 90px;
+  top: 565px;
+}
+
+.farminfo{
+ transform: scale(0.5);
+position: absolute;
+left: 230px;
+  top: 270px;
+}
+
+
+.libcont2{
+ position: absolute;
+  right: -36px;
+  top: 225px;
+}
+
+.libcont3{
+ position: absolute;
+  left: -36px;
+  top: 225px;
+}
+
+
+.written2{
+     font-family: Write2;
+}
+
+
+.void{
+ position: absolute;
+  right: 336px;
+  top: 315px;
+}
+
+.belows2{
+ position: absolute;
+  right: 336px;
+  top: 240px;
+}
+
+
+.shroombar2{
+ position: absolute;
+  top: 265px;
+  left: 240px;
+}
+
+.tunnels2{
+ position: absolute;
+  top: 140px;
+  left: 280px;
+}
+
+
+.laundry2{
+   position: absolute;
+ top: -5px;
+  left: 240px;
+}
+
+
+.carozza2{
+ position: absolute;
+  left: 170px;
+  top:370px;
+}
+
+
+.bdsm2{
+ position: absolute;
+  top: 310px;
+  left: 621px;
+}
+
+
+.books2{
+ position: absolute;
+  top: 190px;
+  left: 392px;
+}
+
+
+.history2{
+ position: absolute;
+  top: 16px;
+  left: 530px;
+}
+
+
+.whiteaca2{
+ position: absolute;
+  top: -20px;
+  right: 150px;
+}
+
+
+.clearnpc{
+position: absolute;
+  bottom: 120px;
+  right: 428px;
+}
+
+.yoshida{
+ position: absolute;
+  top:258px;
+ left:370px;
+}
+
+.zapin{
+ position: absolute;
+  top:328px;
+  right:410px;
+}
+
+.showea{
+ position: absolute;
+  margin: 0 auto;
+  left: 0px;
+  right: 0px;
+  bottom: 120px;
+}
+
+.resholder3{
+ width: 50px;
+  height: 30px;
+  position: relative;
+  margin: 0 auto;
+  text-align: center;
+  /*border: 1px solid red;*/
+}
+
+.hika{
+ position: absolute;
+  top:368px;
+  right:510px;
+}
+
+.grovegarden{
+ position: absolute;
+  top:282px;
+  left:320px;
+}
+
+.meterdef{
+  display: inline-block;
+ width: 70px;
+  height: 18px;
+}
+
+  .darke {
+            filter: brightness(50%);
+}
+
+.widemeter{
+ position: absolute;
+  right: -45px;
+}
+
+.food3{
+ position: absolute;
+  top:637px;
+  right:60px;
+}
+
+.borsow{
+ position: absolute;
+  top:250px;
+  left:187px;
+}
+
+.ikadarkmere{
+ position: absolute;
+  top:250px;
+  left:137px;
+}
+
+.uprightmax{
+ position: absolute;
+  top:-20px;
+  right:17px;
+}
+
+.rpalace{
+ position: absolute;
+  top: 99px;
+  right: 190px;
+}
+
+.rambler{
+ position: absolute;
+  top: 69px;
+  right: 340px;
+}
+
+.grtop{
+  position: absolute;
+   margin: 0 auto;
+  left: 0px;
+  right: 52px;
+  top: 13px;
+z-index: 10;
+}
+
+.nudge24right{
+ position: relative;
+  right: 24px;  
+}
+
+.nudge40right{
+ position: relative;
+  right: 40px;  
+}
+
+
+
+.tellbox3{
+  display: block;
+    width:195px;
+    position: relative; 
+    margin: 0 auto;
+  
+   padding-right: 6px;
+    padding-left: 6px;
+  
+    vertical-align: bottom;
+    height: 245px;
+  border: solid #5b0d00 4px;
+        border-radius: 5px;
+background-image: url('Pics/troopback.jpg');
+ /*background-size: 660px 1000px;*/
+  background-repeat: repeat-y;
+  box-shadow:0 2px 3px 1px rgba(0,0,0,0.25);
+}
+
+.grouph{
+
+ position: absolute;
+  right: 16px;
+  width: 680px;
+}
+
+.grbot{
+
+ position: absolute;
+  bottom: 12px;
+  left: -6px;
+width: 200px;
+  text-align: center;
+}
+
+
+.stateholdernpc{
+ position: absolute;
+  bottom: 246px;
+  right: 325px;
+  width: 335px;
+}
+
+.sattackholder{
+  width: 260px;
+  height: 200px;
+
+}
+  
+
+.linemodholder{
+  width: 665px;
+  height: 200px;
+ position: absolute;
+  bottom: 13px;
+  left: 25px;
+}
+
+
+.nudge20left{
+ position: relative;
+  left: 20px;  
+}
+
+
+.deck1{
+ position: absolute;
+  top: 155px;
+  right: 474px;
+}
+
+
+
+.deck2{
+ position: absolute;
+  top: 55px;
+  right: 470px;
+}
+
+.hangar{
+ position: absolute;
+  top: 480px;
+  right: 270px;
+}
+
+
+.leftmiddle2{
+ position: absolute;
+  left: -10px;
+  top:240px;
+}
+
+
+
+body.nebu2 {
+  background-image: url('Pics/backgroundspace.jpg');
+  background-attachment: fixed; 
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+
+.zoomer3 {
+animation: zoom-in 5s  0.5s 1 ease forwards;
+}
+
+
+@keyframes zoom-in {
+  0% {
+    transform: scale(1, 1);
+  }
+  100% {
+    transform: scale(1.2, 1.2);
+  }
+}
+
+
+
+.shuttle{
+ position: absolute;
+  top: 25px;
+  right: 18px;
+}
+
+
+
+
+
+.delall{
+ position: absolute;
+  top: 744px;
+  left: 618px;
+}
+
+.docu{
+ position: absolute;
+  top: 615px;
+  right: 570px;
+}
+
+
+.slot8{
+ position: absolute;
+  top: 450px;
+  left: 432px;  
+}
+
+.slot8b{
+ position: absolute;
+  top: 474px;
+  left: 432px;  
+}
+
+.slot7{
+ position: absolute;
+  top: 100px;
+  left: 322px;  
+}
+
+.slot7b{
+ position: absolute;
+  top: 124px;
+  left: 322px;  
+}
+
+.nudge20right{
+ position: relative;
+  right: 20px;  
+}s
+
+.craftbot{
+ position: absolute;
+  bottom: 60px;
+  right: 190px;  
+}
+
+
+.fohe meter{
+  display: inline-block;
+ width: 150px;
+  height: 35px;
+}
+
+
+meter.fohe::-webkit-meter-bar{
+    background:white;
+    border-radius: 8px;
+ width: 150px;
+  height: 14px;
+
+}
+
+
+
+meter.fohe::-webkit-meter-optimum-value{
+    background:#870b0b;
+  
+ width: 150px;
+  height: 14px;
+
+  /*
+background: -webkit-gradient(linear, 0% 0%, 0% 100%, from(#c70202), color-stop(0.2, #c70202), color-stop(0.45, #6b0000), color-stop(0.55, #6b0000), to(#c70202));
+*/
+}
+
+
+.kymanto2{
+ position: absolute;
+  top: 233px;
+  left: 419px;
+}
+
+.townhall2{
+ position: absolute;
+  top: 30px;
+  left: 486px;
+}
+
+.halfwit2{
+ position: absolute;
+ top: 65px;
+  right: 275px;
+}
+
+.hamjail{
+ position: absolute;
+  top: -20px;
+  left: 625px;
+}
+
+
+
+.hunting6_number{
+position: absolute;
+  top: 420px;
+  right: 86px;
+  color: white;
+  font-family: Future;
+ font-size: 17px;
+  font-weight: bold;
+}
+
+
+.lowbottom6{
+    width:600px;
+    display: inline-block;
+    margin: 0 auto;
+    height: auto;
+    text-align: center;
+    position: absolute; 
+  bottom: -45px;
+  right: 0;
+  left: 0;
+}
+
+
+.contholder{
+   position: absolute;
+  text-align: center;
+  bottom: -2px;
+  right: 38px;
+  width: 270px;
+    height: 20px;
+
+}
+
+.classbar{
+  position: relative;
+  left: 32px;
+ width: 15px;
+  text-align: center;
+  padding-top: 13px;
+    padding-right: 5px;
+
+}
+
+ p.ulvsmallused{
+  margin: 2px auto;
+  display: block;
+  width: 80px;
+    text-align: center;
+  background-color: transparent;
+  font-family: 'Constantia', sans-serif;
+color: #651A1A;
+  font-weight: bold;
+    letter-spacing: 1px;
+text-decoration: none;
+    text-transform:uppercase;
+  border: 2px solid #651A1A;
+  size:fixed 50px;
+  padding: 2px 5px;
+      font-size:90%;
+    opacity: 0.5;
+}
+
+
+.padd60left{
+ padding-left: 60px; 
+}
+
+.padd60right{
+ padding-right: 60px; 
+}
+
+.padd36left{
+ padding-left: 30px; 
+}
+
+.chcorr{
+   position: relative;
+  right: 176px;  
+}
+
+.pholder{
+   position: absolute;
+  top: 3px;
+  right: 36px;
+   width:255px;
+    height: 52px;
+  border: solid #5b0d00 2px;
+  background-image: url('Pics/troopback.jpg');
+  background-repeat: repeat-y;
+  box-shadow:0 2px 3px 1px rgba(0,0,0,0.25);
+       padding-top: 5px;
+
+   padding-right: 10px;
+    padding-left: 10px;
+
+}
+
+
+.socialholder5{
+   position: absolute;
+  bottom: 78px;
+  left: 37px;
+  min-width: 425px;
+}
+
+.socialholder4{
+   position: absolute;
+  bottom: 75px;
+  left: 37px;
+  min-width: 345px;
+}
+
+.socialholder3{
+   position: absolute;
+  top: 75px;
+  left: 475px;
+  min-width: 485px;
+  text-align: center;
+}
+
+
+.socialholder2{
+   position: absolute;
+  top: 145px;
+  left: 48px;
+  width: 440px;
+}
+
+.socialholder{
+   position: absolute;
+  top: 59px;
+  left: 8px;
+}
+
+p.ulexsmallused{
+  margin: 2px auto;
+  display: block;
+  width: 30px;
+    text-align: center;
+  background-color: transparent;
+  font-family: 'Constantia', sans-serif;
+color: #651A1A;
+  font-weight: bold;
+    letter-spacing: 1px;
+text-decoration: none;
+    text-transform:uppercase;
+  border: 2px solid #651A1A;
+  size:fixed 30px;
+  padding: 2px 5px;
+      font-size:90%;
+    opacity: 0.5;
+}
+
+
+.nameholder2{
+    padding-left: 25px;
+  min-width: 130px;
+  font-weight: bold;
+  font-size: 14px;
+  white-space: nowrap;
+
+}
+
+
+
+.valueholder2{
+  padding-left: 10px;
+  min-width: 76px;
+    font-size: 14px;
+}
+
+
+.tinfoholder{
+    width:255px;
+     padding-top: 10px;
+
+   padding-right: 10px;
+    padding-left: 10px;
+    height: 600px;
+  border: solid #5b0d00 2px;
+  background-image: url('Pics/troopback.jpg');
+  background-repeat: repeat-y;
+  box-shadow:0 2px 3px 1px rgba(0,0,0,0.25);
+  opacity: 0.8;
+}
+
+.scale80{
+  transform: scale(0.8);
+}
+
+
+.traitz{
+   position: absolute;
+  top: 4px;
+  left: 108px;
+     width:770px;
+    height: 150px;
+
+}
+
+.traitbot{
+   position: absolute;
+  bottom: -10px;
+  left: -42px;
+  text-align:center;
+     width:971px;
+
+}
+
+.traitbot2{
+   position: absolute;
+  bottom: 14px;
+  right: 85px;
+ 
+}
+
+.ntraitholder{
+      margin: 0 auto;
+  text-align: center;
+     width:178px;
+    height: 150px;
+
+}
+
+.ntrait{
+    width:145px;
+    margin: 0 auto;
+     padding-top: 10px;
+
+   padding-right: 10px;
+    padding-left: 10px;
+    font-weight: bold;
+      font-size: 14px;
+
+    height: 125px;
+  border: solid #5b0d00 2px;
+  background-image: url('Pics/troopback.jpg');
+  background-repeat: repeat-y;
+  box-shadow:0 2px 3px 1px rgba(0,0,0,0.25);
+  opacity: 0.95;
+}
+
+
+.ntrait2{
+    width:145px;
+    margin: 0 auto;
+     padding-top: 10px;
+
+   padding-right: 10px;
+    padding-left: 10px;
+    font-weight: bold;
+        font-size: 14px;
+
+    height: 125px;
+  border: solid #5b0d00 4px;
+  background-image: url('Pics/troopback.jpg');
+  background-repeat: repeat-y;
+  box-shadow:0 4px 6px 2px rgba(0,0,0,0.25);
+}
+
+.yardmap1{
+ position: absolute;
+  top: 79px;
+  left: 550px;
+}
+
+.yardmap2{
+ position: absolute;
+  top: 132px;
+  left: 550px;
+
+}
+
+.yardmap3{
+ position: absolute;
+  top: 79px;
+  left: 655px;
+}
+
+.yardmap4{
+ position: absolute;
+  top: 132px;
+  left: 655px;
+}
+
+.scrapper{
+ position: absolute;
+  top: 296px;
+  left: 440px;
+}
+
+.scrapper2{
+ position: absolute;
+  top: 196px;
+  left: 4px;
+}
+
+
+.kai{
+ position: absolute;
+  top: 166px;
+  left: 709px;
+}
+
+
+.home_new{
+ position: absolute;
+  top: 22px;
+  left: 558px;
+}
+
+.roos_new{
+ position: absolute;
+  top: 250px;
+  left: 386px;
+}
+
+.furrys_new{
+ position: absolute;
+  top: 379px;
+  left: 200px;
+}
+
+
+.weaponstore_new{
+ position: absolute;
+  top: 325px;
+  left: 812px;
+}
+
+
+.kelly{
+ position: absolute;
+  left: 527px;
+  top: 95px;
+  
+}
+
+.peas{
+ position: absolute;
+  right: 97px;
+  top: 295px;
+  
+}
+
+.ansel{
+ position: absolute;
+  right: 327px;
+  top: 395px;
+  
+}
+
+.anselmarker_new{
+ position: absolute;
+  right: 297px;
+  top: 332px;
+  
+}
+
+
+.eventholderthin2{
+    width:603px;
+    /*margin: 0 auto;*/
+    height: 129px;
+  border: solid #5b0d00 2px;
+  background-image: url('Pics/troopback.jpg');
+  background-repeat: repeat-y;
+    box-shadow:0 2px 3px 1px rgba(0,0,0,0.25);
+}
+
+
+.eventholderbodyfull{
+  padding: 10px;
+ width: 595px;
+  height: 180px;
+  font-size: 14px;
+}
+
+.hunting5_number{
+ position: absolute;
+  top: 227px;
+  right: 255px;
+    font-family: Future;
+ font-size: 17px;
+  font-weight: bold;
+
+}
+
+.pris{
+ position: absolute;
+  
+margin: auto 0;
+}
+
+.shrine{
+ position: absolute;
+  top: 162px;
+  right: 612px;
+  z-index: 10;
+}
+
+.bondroom{
+ position: absolute;
+  top: 285px;
+  right: 382px;
+}
+
+.dormshome{
+ position: absolute;
+  top: 280px;
+  right: 95px;
+}
+
+.croom1{
+ position: absolute;
+  top: 635px;
+  right: 232px;
+}
+
+.croom2{
+ position: absolute;
+  top: 635px;
+  right: 132px;
+}
+.croom3{
+ position: absolute;
+  top: 635px;
+  right: 35px;
+}
+
+
+.cellardown{
+ position: absolute;
+  top: 495px;
+  right: 612px;
+}
+
+
+
+.sessionlow{
+ position: absolute;
+  top: 265px;
+  margin: 0 auto;
+  right:0px;
+    left:0px;
+}
+
+
+.pots{
+ position: absolute;
+  top: 540px;
+  right: 620px;
+}
+
+
+.furnholder1{
+ width: 156px; 
+   padding-left: 26px; 
+
+}
+
+.furnholder2{
+ width: 70px;
+  
+}
+
+
+
+.paddfuck{
+ padding-right: 16px; 
+}
+
+.mcparty{
+ position: absolute;
+  right: -137px;
+  bottom: 120px;  
+}
+
+.build5b{
+ position: absolute;
+  right: 310px;
+  top: 320px;
+}
+
+.housebutt{
+ position: absolute;
+  top: 330px;
+  right: 650px;
+
+}
+
+.room1{
+ position: absolute;
+  top: 260px;
+  right: 220px;
+
+}
+
+.room2{
+ position: absolute;
+  top: 420px;
+  right: 135px;
+
+}
+
+.room3{
+ position: absolute;
+  top: 600px;
+  right: 285px;
+
+}
+
+.room4{
+ position: absolute;
+  top: 600px;
+  right: 145px;
+
+}
+
+.room5{
+ position: absolute;
+  top: 420px;
+  right: 260px;
+
+}
+
+
+.room6{
+ position: absolute;
+  top: 230px;
+  right: 140px;
+
+}
+
+.room7{
+ position: absolute;
+  top: 230px;
+  right: 250px;
+
+}
+
+.room8{
+ position: absolute;
+  top: 230px;
+  right: 340px;
+
+}
+
+.room9{
+ position: absolute;
+  top: 630px;
+  right: 340px;
+
+}
+
+.room10{
+ position: absolute;
+  top: 630px;
+  right: 236px;
+
+}
+
+.room11{
+ position: absolute;
+  top: 630px;
+  right: 127px;
+
+}
+
+.room12{
+ position: absolute;
+  top: 430px;
+  right: 255px;
+
+}
+
+
+.holdertext{
+ position: relative;
+  width: 117px;
+  bottom: 46px;
+ margin: 0 auto;
+  text-align: center;
+  font-family: Future;
+  font-size: 12px;
+  color: white;
+  z-index: 10;
+}
+
+
+
+
+.talknames {
+  padding-top: 4px;
+ width: 90px;
+}
+
+.paddfuck{
+ padding-right: 16px; 
+}
+
+
+.libplacer{
+ position: absolute;
+  margin: 0 auto;
+  left: 0px;
+  right: 0px;
+  top: 60px;
+}
+
+.aig{
+ position: absolute;
+  right: 175px;
+  bottom: -27px;
+  
+}
+
+
+
+
+
+body{
+    display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+ max-height: 100vh;
+   min-height: 100vh;
+margin-left: -36.5em;
+margin-top: 0em;
+
+    -webkit-user-select: none; 
+     -khtml-user-select: none; 
+       -moz-user-select: none; 
+        -ms-user-select: none; 
+            user-select: none; 
+
+}
+
+
+
+
+
+
+
+
+
+#ui-dialog-body{
+ padding: 0; 
+ margin: 0;
+ width: auto;
+ max-height: 750px;
+ font-family: Lora, serif;
+ font-size: 16px;
+}
+
+#input-error {
+color: red;
+margin-left: 2em;
+}
+
+.no-transition.passage-in {
+opacity: 1;
+}
+
+  table.center{
+    margin-left:auto; 
+    margin-right:auto;
+  }
+
+#passages{
+  font-family: Lora, serif;
+  font-size: 15px;
+  color: black;
+}
+
+
+
+  
+img{
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.row{
+padding: 0;
+margin: 0;
+display: flex;
+}
+
+
+
+
+
+
+/*3: INTRO STUFF*/
+
+
+.introtextleft{
+ width: 460px; 
+  min-height: 100px;
+  padding: 15px;
+}
+
+.introtextright{
+ width: 460px; 
+    min-height: 100px;
+  padding-left: 190px;
+}
+
+.bottomtext{
+    width:933px;
+    display: inline-block;
+   padding-right: 50px;
+    padding-left: 50px;
+  position: absolute;
+  bottom: 17px;
+  left: 0px;
+  right: 0px;
+  margin: 0 auto;
+    height: 350px;
+  text-align: left;
+}
+
+.buttbottomtext{
+  position: absolute;
+  left: 0;
+  right: 0;
+ bottom: -12px; 
+}
+
+.gameversion{
+     position: absolute;
+   right: 14px;
+  bottom: 8px;
+}
+
+
+
+#introwrapper{
+width: 1340px;
+height:770px;
+  margin: 0 auto;
+   position: relative; right:2px;
+  /*text-align: center;*/
+}
+
+
+
+.intropics{
+  width: 1340px;
+  position: absolute;
+  left: -1px;
+  top: 8px;
+
+/*  position: relative; left: 1px;*/
+}
+
+
+
+.introright{
+    width: 525px;
+    min-width: 515px;
+    display: inline-block;
+    height: 801px;
+    margin: 0 auto;
+    position: relative; right: 5px;
+}
+
+
+.introleft{
+    width: 511px;
+  min-width: 511px;
+    display: inline-block;
+    margin: 0 auto;
+    vertical-align: top;
+    float: left;
+    height: 801px;
+   padding-left: 5px;
+     padding-right: 5px;
+  position: relative; 
+  /*left: 3px;*/
+}
+
+
+
+
+
+
+
+
+.introrightbigpic{
+ width: 515px;
+  height: 513px;
+  position: relative;
+top: 2px;
+  left: 0px;
+  margin: auto 0;
+background-image:url('Pics/setter.jpg');
+background-repeat:no-repeat;
+background-size:515px 513px;
+}
+
+
+.introrightupperpic{
+   width: 310px;
+  height: 348px;
+  position: relative;
+
+}
+
+.introrightupperinfo{
+ width: 310px;
+  height: 348px;
+  position: relative;
+ border-left: 4px solid #5b0d00;
+}
+
+.introrighttextblock{
+ width: 515px;
+  height: 290px;
+  position: relative;
+/*top: -6px;*/
+ border-top: 4px solid #5b0d00;
+    border-bottom: 4px solid #5b0d00;
+}
+
+.introrightchoise{
+ width: 254px;
+  height: 150px;
+  position: relative;
+}
+
+
+
+
+
+
+/* 4: BASIC INTERACT CSS */
+
+.story{
+    width: 656px;
+    margin: 0 auto;
+    height: 515px;
+   padding-left: 10px;
+      padding-right: 5px;
+   font-size: 14.7px;
+position: relative;
+       position: relative; left:5px; /*top:2px;*/
+overflow-y:auto;
+}
+
+
+
+.pic{
+    width: 663px;
+    height: 520px;
+    margin: 0 auto;
+     position: relative; right:15px; top:2px;
+}
+
+
+.acts{
+    display: flex;
+    height: 226px;
+    width: 1355px;
+    margin: 0 auto;
+padding-top: 10px;
+}
+
+.acts2{
+    padding: 5px;
+    display: flex;
+    height: 30px;
+    flex-wrap: wrap;
+    width: 1400px;
+    margin: 0;
+
+}
+
+.alt1{
+  width:345px;
+    padding-top: 10px;
+font-size: 14px;
+ text-align: center;
+
+}
+
+.alt2{
+   width:345px;
+    padding-top: 10px;
+  font-size: 14px;
+   text-align: center;
+
+}
+
+
+.alt3{
+  width:336px;
+  text-align: center;
+    font-size: 14px;
+  padding-top: 10px;
+
+}
+.alt4{
+  width:375px;
+  text-align: center;
+     font-size: 14px;
+  padding-top: 20px;
+  padding-left: 5px;
+/*border-left: solid 2px #5b0d00;*/
+}
+
+
+
+
+.alt1b{
+  width:346px;
+  font-size: 19px;
+  text-align: center;
+  font-family: 'Future', sans-serif;
+  font-weight: bold;
+}
+
+.alt2b{
+   width:345.5px;
+  font-family: 'Future', sans-serif;
+  font-size: 19px;
+  text-align: center;
+
+}
+.alt3b{
+  width:160px;
+  text-align: center;
+  font-family: 'Future', sans-serif;
+  font-size: 19px;
+  border-right: solid #5b0d00 2px;
+
+}
+.alt4b{
+  width:160px;
+  text-align: center;
+  font-family: 'Future', sans-serif;
+  font-size: 19px;
+
+}
+.alt5b{
+  width:100px;
+  text-align: center;
+  font-family: 'Future', sans-serif;
+  font-size: 19px;
+}
+
+.alt6b{
+  width:334px;
+max-height: 34px;
+  text-align: center;
+  padding-left: 19px;
+}
+
+
+
+
+.storybottom{
+ position: absolute;
+   margin: 0 auto;
+  left: 0px;
+  right: 0px;
+  bottom: 13px;
+}
+
+.optionsbar{
+ position: absolute;
+ left: 198px;
+  top: 6px;
+}
+
+.homebutt{
+ position: relative;
+  top: -3px;
+  left: 7px;
+  padding-right: 5px;
+  display: inline-block;
+}
+
+.slaps{
+ position: absolute;
+right: 0px;
+  top: 0px;
+}
+
+.pussie{
+ position: absolute;
+right: 0px;
+  top: 0px;
+}
+
+
+
+
+
+
+
+
+/* 5: EXPLORE CSS */
+
+.explorepic2{
+  width: 1370px;
+    display: inline-block;
+    height: 520px;
+    margin: 0 auto;
+    padding: 0px;
+  margin-left: auto;
+  margin-right: auto;
+     font-size: 50%;
+position: relative; right: 1px; top: 2px;
+}
+
+.utforskar_rubrik{
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+ position: absolute;
+  top: 17px;
+  width: 602px;
+
+}
+
+.altexplore{
+  width:639px;
+font-size: 14px;
+ text-align: left;
+  padding-left: 8px;
+    padding-right: 12px;
+  padding-top: 8px;
+  position: relative; left: 2px;
+
+}
+
+.altexploreright{
+  width:360px;
+  text-align: center;
+  font-size: 14px;
+  padding-top: 10px;
+  padding-right: 10px;
+
+}
+
+
+
+
+
+
+
+/* WRAPPERS */
+
+
+
+
+
+
+#wrapper{
+width: 1400px;
+height:765px;
+margin: 0 auto;
+  position: relative;
+}
+
+
+
+#borderwrapex{
+padding-top: 31px;
+width: 1400px;
+height:830px;
+background-image:url('Pics/borderwrapperex.jpg');
+background-repeat:no-repeat;
+background-size:1400px 860px;
+}
+
+
+#borderwrapwborder{
+padding-top: 31px;
+width: 1400px;
+height:830px;
+background-image:url('Pics/borderwrapwborder.jpg');
+background-repeat:no-repeat;
+background-size:1400px 860px;
+}
+
+#borderwrapem{
+padding-top: 31px;
+width: 1400px;
+height:830px;
+background-image:url('Pics/borderwrapem.jpg');
+background-repeat:no-repeat;
+background-size:1400px 860px;
+}
+
+
+
+
+#borderwrap{
+padding-top: 31px;
+width: 1400px;
+height:830px;
+background-image:url('Pics/borderwrap.jpg');
+background-repeat:no-repeat;
+background-size:1400px 860px;
+}
+
+
+
+#borderwrapeco{
+padding-top: 31px;
+width: 1400px;
+height:830px;
+background-image:url('Pics/borderwrapeco.jpg');
+/* background-image:url('Pics/borderwrap.jpg');*/
+background-repeat:no-repeat;
+background-size:1400px 860px;
+}
+
+
+
+
+#wrapper2{
+  padding-top: 5px;
+    padding-left: 5px;
+  padding-right: 5px;
+  padding-bottom: 8px;
+width: 600px;
+ min-height: 50px;
+color: black;
+border: solid 3px #5b0d00;
+  background-image: url('Pics/whiteback.jpg');
+ background-size: 615px 1000px;
+  background-repeat: repeat-y;
+}
+
+#explorewrapper{
+padding: 0;
+width: 1400px;
+height:765px;
+margin: 0 auto;
+}
+
+
+
+#firstwrapper{
+padding: 0;
+width: 1400px;
+height:830px;
+}
+
+/* INTRO AND START CSS */
+
+
+.linkfirstplace{
+ max-width: 220px; 
+}
+
+.linkfirst .link-internal{
+  margin: 2px auto;
+  display: block;
+  width: 180px;
+    text-align: center;
+  font-family: 'Constantia', sans-serif;
+color: white;
+  font-weight: bold;
+    letter-spacing: 1px;
+text-decoration: none;
+    text-transform:uppercase;
+     background-color: #651A1A;
+   border: 2px solid #a7a63c;
+   border-radius: 8px;
+  size:fixed 150px;
+  padding: 7.5px;
+      font-size:145%;
+   transition: all 0.2s linear;
+   position: relative;
+}
+
+.linkfirst .link-internal:hover {
+    color: white;
+    background-color: rgba(255, 99, 71, 0.6);
+border-radius: 4px;
+}
+.biglink{
+  font-family: Future;
+  font-size: 16px;
+}
+
+
+
+
+.introsmallbox{
+ width: 180px;
+  height: 150px;
+}
+
+.logo{
+   font-family: 'Acme', sans-serif;
+  font-size: 70px;
+  color: #651A1A;
+    margin: 0 auto;
+}
+
+.studio{
+   font-family: 'Acme', sans-serif;
+  font-size: 30px;
+    margin: 0 auto;
+  text-align: center;
+}
+
+.toptext{
+    width:1080px;
+    display: inline-block;
+    margin: 0 auto;
+   padding-right: 50px;
+    padding-left: 50px;
+    vertical-align: bottom;
+    height: auto;
+}
+
+.introbox{
+    width:1080px;
+    display: inline-block;
+margin: 0 auto;
+    height: auto;
+}
+
+/*
+.introbox{
+    width:1280px;
+    display: inline-block;
+margin: 0 auto;
+    height: auto;
+}
+
+*/
+
+
+.introcho{
+    width:200px;
+    display: inline-block;
+    margin: 0 auto;
+   padding-right: 5px;
+    padding-left: 5px;
+    vertical-align: bottom;
+    font-weight: bold;
+    height: 155px;
+  border: solid #5b0d00 2px;
+       /* border-radius: 8px;*/
+  background-image: url('Pics/troopback.jpg');
+  background-repeat: repeat-y;
+  box-shadow:0 2px 3px 1px rgba(0,0,0,0.25);
+}
+
+
+.sidebox{
+    width:50px;
+    display: inline-block;
+    margin: 0 auto;
+    vertical-align: bottom;
+    height: auto;
+}
+
+
+.introchofilled{
+    width:200px;
+    display: inline-block;
+    margin: 0 auto;
+   padding-right: 5px;
+    padding-left: 5px;
+    vertical-align: bottom;
+    height: 155px;
+      font-family: Future;  
+  border: 4px gray ridge;
+       /* border-radius: 8px;*/
+  background-color: rgba(114, 0, 0, 0.2);
+  box-shadow:0 2px 3px 1px rgba(0,0,0,0.25);
+}
+
+.agecho{
+    width:200px;
+    display: inline-block;
+    margin: 0 auto;
+    vertical-align: bottom;
+    font-weight: bold;
+    height: 570px;
+  border: solid #5b0d00 2px;
+        border-bottom-right-radius: 8px;
+          border-bottom-left-radius: 8px;
+  background-image: url('Pics/troopback.jpg');
+  background-repeat: repeat-y;
+    box-shadow:0 2px 3px 1px rgba(0,0,0,0.25);
+}
+
+.lowertext{
+    width:550px;
+    display: inline-block;
+margin: 0 auto;
+   padding-right: 100px;
+    padding-left: 100px;
+    height: auto;
+}
+
+.buttext{
+    width:200px;
+    display: inline-block;
+margin: 0 auto;
+   padding-right: 5px;
+    padding-left: 5px;
+    height: auto;
+}
+
+
+.nametext{
+    width:750px;
+    display: inline-block;
+    margin: 0 auto;
+   padding-right: 50px;
+    padding-left: 50px;
+    vertical-align: bottom;
+    height: 200px;
+  text-align: center;
+}
+
+/*
+#ui-dialog-body{
+opacity: 1;
+ }
+*/
+
+.pboxes{
+  width: 118px;
+  height: 83px;
+  display: block;
+  text-align: center;
+  font-weight: bold;
+  font-size: 13px;
+    margin: 0 auto;
+    background-image:url('Pics/Butt/reviewbutt.png');
+background-repeat:no-repeat;
+}
+
+
+
+.skillz{
+    width:450px;
+    display: inline-block;
+    margin: 0 auto;
+   padding-right: 10px;
+    padding-left: 10px;
+    vertical-align: bottom;
+    height: 599px;
+  text-align: center;
+    background-image:url('Pics/setter.jpg');
+background-repeat:no-repeat;
+  background-size: 450px 599px;
+}
+
+
+.skillzspec{
+ padding-left: 0px;
+  padding-right:25px;
+}
+
+.skillzspec2{
+ padding-left: 16px;
+
+}
+
+
+.skillname2{
+ display: inline-block;
+  width: 240px;
+  text-align: left;
+  font-size: 15px;
+  padding-left: 85px;
+font-weight: bold;
+}
+
+.skillwide{
+ display: inline-block;
+  width: 100px;
+text-align: right;
+    font-size: 15px;
+  padding-right: 18px;
+  text-align: left;
+}
+
+.questright{
+   width:283px;
+  font-size: 14px;
+   text-align: left;
+}
+
+.questleft{
+   width:283px;
+  font-size: 14px;
+   text-align: left;
+}
+
+
+
+
+
+/* Horizontal Health Bar - Start */
+.hzbarbkg {  /* default class for all horizontal bar backgrounds */
+	position: relative;
+	height: 15px;
+	width: 70%;
+	background-color: #111;
+	background-image: linear-gradient(to right, rgba(68, 68, 68, 0.5), rgba(34, 34, 34, 0.5) 5px), linear-gradient(to bottom, rgba(68, 68, 68, 0.5), rgba(0, 0, 0, 0) 5px), linear-gradient(to left, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 5px), linear-gradient(to top, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 5px);
+	border-radius: 10px;
+	z-index: 10;
+	visibility: visible;
+}
+.hzbar {  /* default class for all horizontal bars */
+	position: absolute;
+	bottom: 0px;
+	left: 0px;
+	height: 15px;
+	background-color: transparent;
+	background-image: linear-gradient(to left, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0) 5px), linear-gradient(to top, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0) 5px), linear-gradient(to right, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 5px), linear-gradient(to bottom, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 5px);
+	border-radius: 10px;
+	z-index: 20;
+	transition: width ease 1s, background-color ease 1s;
+}
+#horizontalhealthbar {  /* colors for specific fixed-color horizontal bars */
+	background-image: linear-gradient(to left, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0) 5px), linear-gradient(to top, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0) 5px), linear-gradient(to right, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 5px), linear-gradient(to bottom, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 5px), radial-gradient( circle at bottom right, #9e0303, #9e0303 60% );
+}
+/* Horizontal Health Bar - End */
+
+
+
+
+
+
+/* Horizontal Stamina Bar - Start */
+.shzbarbkg {  /* default class for all horizontal bar backgrounds */
+	position: relative;
+	height: 15px;
+	width: 70%;
+	background-color: #111;
+	background-image: linear-gradient(to right, rgba(68, 68, 68, 0.5), rgba(34, 34, 34, 0.5) 5px), linear-gradient(to bottom, rgba(68, 68, 68, 0.5), rgba(0, 0, 0, 0) 5px), linear-gradient(to left, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 5px), linear-gradient(to top, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 5px);
+	border-radius: 10px;
+	z-index: 10;
+	visibility: visible;
+}
+.shzbar {  /* default class for all horizontal bars */
+	position: absolute;
+	bottom: 0px;
+	left: 0px;
+	height: 15px;
+	background-color: transparent;
+	background-image: linear-gradient(to left, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0) 5px), linear-gradient(to top, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0) 5px), linear-gradient(to right, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 5px), linear-gradient(to bottom, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 5px);
+	border-radius: 10px;
+	z-index: 20;
+	transition: width ease 1s, background-color ease 1s;
+}
+#shorizontalhealthbar {  /* colors for specific fixed-color horizontal bars */
+	background-image: linear-gradient(to left, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0) 5px), linear-gradient(to top, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0) 5px), linear-gradient(to right, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 5px), linear-gradient(to bottom, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 5px), radial-gradient( circle at bottom right, #008238, #008238 60% );
+}
+/* Horizontal Stamina Bar - End */
+
+
+
+
+
+
+/*6: VENDOR AND PURCHASE INTERACT CSS */
+
+
+
+.talktraitpic{
+ position: relative;
+  min-width: 310px;
+}
+
+
+
+.picstats{
+    min-width: 348px;
+    display: inline-block;
+    margin: 0;
+    vertical-align: top;
+    height: 489px;
+    padding-left: 10px;
+
+  padding-top: 32px;
+
+}
+
+
+
+.vendorleft{
+  width:345px;
+    padding-top: 10px;
+font-size: 14px;
+ text-align: center;
+}
+
+.vendorright{
+   width:345px;
+    padding-top: 10px;
+  font-size: 14px;
+   text-align: left;
+
+}
+
+
+
+.vendorbuynew{
+  width:193px;
+    padding: 10px;
+font-size: 14px;
+ text-align: center;
+ font-family: 'Future', sans-serif;
+
+}
+
+.vendorinfo{
+   width:282px;
+    padding-top: 10px;
+  font-size: 14px;
+   text-align: left;
+  padding-left: 10px;
+  padding-right: 10px;
+
+}
+
+.vendorinfonew{
+   width:412px;
+    padding-top: 17px;
+  font-size: 14px;
+   text-align: left;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+
+.vendorpic{
+  width:664px;
+  height: 361px;
+  text-align: center;
+  background-image:url('Pics/vendorback.jpg');
+ /* background-image:url('Pics/vendorback.jpg');*/
+background-repeat:no-repeat;
+ position: relative;
+  top: 0px;
+}
+
+.vendorpicmarket{
+  width:664px;
+  height: 359px;
+  text-align: center;
+  background-image:url('Pics/vendorbackmarket.png');
+/* background-image:url('Pics/vendorbackmarket.png');*/
+background-repeat:no-repeat;
+   border-bottom: #5b0d00 solid 3px;
+ position: relative;
+  top: 0px;
+}
+
+.vendorpicwalton{
+  width:664px;
+  height: 361px;
+  text-align: center;
+  background-image:url('Pics/vendorbackwalton.png');
+/* background-image:url('Pics/vendorbackwalton.png');*/
+background-repeat:no-repeat;
+ position: relative;
+  top: 0px;
+}
+
+
+.vendorpicraw{
+  width:519px;
+  height: 359px;
+  text-align: center;
+   border-bottom: #5b0d00 solid 3px;
+ position: relative;
+  top: 2px;
+}
+
+.picvendor{
+    border: solid 9px #5b0d00;
+    width:49.8%;
+    display: inline-block;
+    height: 520px;
+    float: right;
+    margin: 0;
+  padding: 10px;
+}
+
+
+
+
+
+
+
+
+.sellbutt{
+  width: 92px;
+margin: auto;
+}
+
+.vendorbuynew{
+  width:193px;
+    padding: 10px;
+font-size: 14px;
+ text-align: center;
+  display: inline-block;
+ font-family: 'Future', sans-serif;
+  /*margin: auto;*/
+}
+
+.picleft{
+    width:300px;
+    height: 489px;
+}
+
+.vendorplace{
+position: absolute;
+  left: 220px;
+  top: 110px;
+}
+
+.vendorplace2{
+position: absolute;
+  left: 115px;
+  top: 160px;
+}
+
+.vendorbuy{
+  width:193px;
+    padding: 10px;
+font-size: 14px;
+ text-align: center;
+   border-left:ridge 2px #5b0d00;
+}
+
+.wpstats{
+  width: 173px;
+ text-align: left;
+  margin: auto 0;
+  display: inline-block;
+  padding-left: 7px;
+}
+
+
+
+
+
+/* 7: MANAGE HOME AND TRAINING SPECIFICS */
+
+
+
+.stateholder{
+ width: 175px;
+}
+
+.states{
+ width: 90px;
+  height: 45px;
+}
+
+
+
+.bigbookbox{
+position: absolute;
+  width: 664px;
+  height: 289px;
+  top: 230px;
+
+  background-image:url('Pics/edubook.jpg');
+background-repeat:no-repeat;
+background-size:664px 289px;
+ 
+  padding-left: 80px;
+}
+
+.storybox{
+ max-width: 610px; 
+  position: relative;
+  left: -7px;
+}
+
+
+
+
+
+.picleftbox{
+  position: relative;
+  margin: 0 auto;
+  top: -2px;
+    width:310px;
+    height: 333px;
+}
+
+
+
+.libleft{
+  position: absolute;
+  padding-left: 25px;
+  top: 120px;
+  left: 265px;
+ width: 400px;
+  height: 520px;
+}
+
+.libright{
+  position: absolute;
+    padding-right: 15px;
+
+  top: 120px;
+  right: 265px;
+ width: 400px;
+  height: 520px;
+
+}
+
+
+.libbooks{
+ width: 210px;
+  height:195px;
+}
+
+.oldonebook{
+   position: absolute;
+  top: 260px;
+  right: 410px; 
+}
+
+
+.nopright{
+  width:253px;
+}
+
+.nopleft{
+   width:253px;
+}
+
+.upgradehomebutt{
+ position: absolute;
+  bottom: 16px;
+  left: 35px;
+}
+
+.homeoptions{
+ position: absolute;
+  right: 0;
+  left: 0;
+  top: 400px;
+}
+
+
+
+.bookbox{
+  width: 165px; 
+  height: 120px;
+}
+
+
+
+.picleftboxnob{
+    width:300px;
+    height: 333px;
+  position: relative;
+  top: 0px;
+}
+
+.picstatsborder{
+    width:270px;
+    /*display: inline-block;
+    margin: 0;*/
+    height: 489px;
+  padding-top: 32px;
+ padding-right: 5px;
+  border-left: solid 6px #5b0d00;
+}
+
+.tutortitle{
+ position: absolute;
+  left: 140px;
+  top: 80px;
+  height: 40px;
+  width: 250px;
+  text-align: center;
+}
+
+
+.prog{
+ width: 68px;
+  bottom: 306px;
+  position: absolute;
+  left: 40px;
+}
+
+.prog2{
+ width: 100px;
+    position: absolute;
+  bottom: 306px;
+  left: 120px;
+}
+
+.smallboxdiv{
+ position: absolute;
+  bottom: 20px;
+}
+
+.smallbox77{
+ width: 165px; 
+  height: 40px;
+  display: inline-block;
+}
+.lowbottom{
+    width:503px;
+    display: inline-block;
+  padding-left: 4px;
+  padding-right: 5px;  
+  padding-top: 5px;
+    margin: 0 auto;
+    height: auto;
+    text-align: center;
+    position: absolute; 
+  bottom: 13px;
+  right: 0;
+  left: 0;
+}
+
+.lowbottom2{
+    width:509px;
+    display: inline-block;
+  padding-left: 0px;
+  padding-right: 0px;  
+  padding-top: 5px;
+    margin: 0 auto;
+    height: auto;
+    text-align: center;
+    position: absolute; 
+  bottom: 13px;
+  right: 0;
+  left: -5px;
+}
+
+
+.managebottom{
+   width:205px;
+  padding-left: 10px;
+  padding-right: 10px;
+position: absolute;
+  bottom: 80px;
+  left: 25px;
+  height: 315px;
+}
+
+.managebottombutt{
+ position: absolute;
+  left: 0;
+right: 0;
+  bottom: 20px;
+}
+
+.downbutton{
+ position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: auto;
+}
+
+.managebottom2{
+   width:215px;
+  padding-left: 20px;
+  padding-right: 10px;
+position: absolute;
+  bottom: 80px;
+  right: 25px;
+    height: 315px;
+}
+
+.undertextbar{
+  text-align: center;
+   width:300px;
+  position: absolute;
+  bottom: 3px;
+  left: 0;
+}
+
+
+.divi1{
+  width:250px;
+  padding-left: 10px;
+  padding-left: 10px;
+}
+
+.divi2{
+   width:250px;
+}
+
+
+
+/* 8: ACTIVES AND PIC MANAGEMENT IN INTERACT + SLAVE VALUES */
+
+
+.activestextholder{
+ position: absolute;
+  top: 5px;
+  right: -20px;
+  width: 500px;
+}
+
+.activestats{
+  position: absolute;
+  left:0px;
+  bottom:0px;
+    width: 669px;
+      /*display: inline-block;*/
+    height: 84px;
+  /*float: center;*/
+}
+
+.stattext{
+    font-family: 'Future', sans-serif;
+  font-size:20px;
+}
+
+.stat1{
+    width: 100px;
+      display: inline-block;
+  text-align: center;
+    height: 84px;
+}
+
+.stat2{
+    width: 109px;
+      display: inline-block;
+   text-align: center;
+    height: 84px;
+}
+
+.stat3{
+    width: 109px;
+      display: inline-block;
+   text-align: center;
+    height: 84px;
+}
+
+.stat4{
+    width: 121px;
+      display: inline-block;
+    text-align: center;
+    height: 84px;
+}
+
+
+.stat4-5{
+    width: 116px;
+      display: inline-block;
+    text-align: center;
+    height: 84px;
+}
+
+
+.stat5{
+    width: 120px;
+      display: inline-block;
+    text-align: center;
+    height: 84px;
+}
+
+
+
+
+
+.leftline{
+ width: 250px; 
+}
+
+.rightline{
+ width: 250px;
+    border-left: ridge 2px #5b0d00;
+}
+
+.nameholder1{
+  width: 120px;
+  font-weight: bold;
+  font-size: 15px;
+  padding-left: 30px;
+  white-space: nowrap;
+}
+
+.valueholder{
+  width: 75px;
+    font-size: 15px;
+}
+
+
+/* 9: TROOP FOLLOWER MENUS */
+
+
+.troopeq{
+ position: absolute;
+  top: 130px;
+left: 665px;
+  z-index: 10;
+
+}
+
+.tellbox{
+    width:285px;
+    position: relative; 
+    margin: 0 auto;
+   padding-right: 5px;
+    padding-left: 5px;
+    vertical-align: bottom;
+    height: 245px;
+  border: solid #5b0d00 4px;
+        border-radius: 5px;
+background-image: url('Pics/troopback.jpg');
+ /*background-size: 660px 1000px;*/
+  background-repeat: repeat-y;
+  box-shadow:0 2px 3px 1px rgba(0,0,0,0.25);
+}
+
+.spemeter meter{
+  display: inline-block;
+ width: 150px;
+  height: 30px;
+  position: absolute;
+  bottom: 5px;
+}
+
+
+.troopbox{
+ width: 195px;
+  height: 170px;
+/*  border: 1px solid red;*/
+}
+
+.troopbox2{
+ width: 100px; 
+  height: 160px;
+  /*  border: 1px solid black;*/
+}
+
+
+/*10: ALL COMBAT CSS BELOW */
+
+
+
+
+
+.targetholder2{
+position: absolute;
+  left: 0;
+    right: 0;
+  margin: 0 auto;
+  z-index: 5;
+  opacity: 0;
+  height: 80px;
+  width: 50px;
+  text-align: center;
+  color: white;
+  text-transform: uppercase;
+}
+
+.targetholder2:hover{
+ opacity: 1; 
+   transition: 0.6s;
+}
+
+
+.higher{
+ z-index: 3; 
+}
+
+.paddfuck{
+ padding-right: 16px; 
+}
+
+.weaponname{
+    width: 230px;
+    margin: 0;
+  height: 26px;
+  padding-left: 3px;
+      z-index: 2;
+}
+
+
+
+
+
+
+
+.combatcenter{
+    width: 1026px;
+   display: inline-block;
+    margin: 0;
+    height: 100px;
+  margin: 0 auto;
+    z-index: 2;
+overflow: visible;
+}
+
+
+.combatfield{
+  position: relative;
+    width: 1263px;
+  left: 180px;
+    height: 537px;
+   /* z-index: 1;*/
+
+}
+
+
+.combatbackground2{
+ position: absolute;
+  z-index: 0;
+  left: 28px;
+  top: 0px;
+}
+
+
+.combatbackground{
+ position: absolute;
+  z-index: 0;
+  left: -153px;
+  top:-139px;
+}
+
+
+.combatsidesmallpistol{
+    width: 249px;
+    display: inline-block;
+    margin: 0;
+    height: 95px;
+}
+
+
+#borderwrapcom{
+padding-top: 31px;
+width: 1400px;
+height:830px;
+background-image:url('Pics/borderwrapcom.jpg');
+background-repeat:no-repeat;
+background-size:1400px 860px;
+}
+
+
+#borderwrapcombat{
+padding-top: 31px;
+width: 1400px;
+height:830px;
+background-image:url('Pics/borderwrapcombat.jpg');
+background-repeat:no-repeat;
+background-size:1400px 860px;
+}
+
+
+#combatwrapper{
+width: 1400px;
+height:800px;
+  margin: 0 auto;
+position: relative;
+}
+
+
+
+.combatbottom{
+    width: 1340px;
+    height: 157px;
+  position: absolute; 
+left: 28px;  
+}
+
+
+.combatside{
+    width: 295px;
+    display: inline-block;
+    margin: 0 auto;
+    height: 162px;
+  z-index: 2;
+  text-align: center;
+  
+}
+
+.combatside2{
+    width: 295px;
+    display: inline-block;
+    margin: 0 auto;
+    height: 162px;
+}
+
+.combatacts{
+    width: 253px;
+    display: inline-block;
+    margin: 0 auto;
+    height: 170px;
+}
+
+
+
+
+
+
+
+
+
+.combatsidesmallsquare{
+    width: 112px;
+    display: inline-block;
+    margin: 0;
+    height: 105px;
+  padding-left: 5px;
+    z-index: 1;
+
+}
+
+
+
+.cover{
+    width: 85px;
+    display: inline-block;
+    margin: 0;
+    height: 497px;
+  vertical-align: top;
+      z-index: 1;
+
+}
+
+.ready{
+    width: 85px;
+     margin: 0;
+    height: 497px;
+    text-align: center;
+}
+
+
+.ranged{
+    width: 90px;
+    display: inline-block;
+    margin: 0;
+    height: 497px;
+    text-align: center;
+}
+
+.melee{
+    width: 255px;
+    display: inline-block;
+    margin: 0;
+    height: 497px;
+  text-align: center;
+}
+
+
+.meleeenemy{
+    width: 255px;
+    display: inline-block;
+    margin: 0;
+    height: 497px;
+  text-align: center;
+}
+
+
+.readyenemy{
+    width: 85px;
+    display: inline-block;
+    margin: 0;
+    text-align: center;
+    height: 497px;
+}
+
+
+.rangedenemy{
+    width: 85px;
+    display: inline-block;
+    margin: 0;
+    text-align: center;
+    height: 497px;
+}
+
+
+.padd7top{
+ padding-top:7px; 
+}
+
+
+
+
+.slot1{
+    width: 85px;
+    display: inline-block;
+    margin: 0;
+    height: 100px;
+  position: relative;
+}
+
+.slot2{
+    width: 85px;
+    display: inline-block;
+    margin: 0;
+    height: 100px;
+    position: relative;
+
+
+}
+
+.slot3{
+    width: 85px;
+    display: inline-block;
+    margin: 0;
+    height: 100px;
+    position: relative;
+}
+
+.slot4{
+    width: 85px;
+    display: inline-block;
+    margin: 0;
+    height: 100px;
+    position: relative;
+}
+
+.slot5{
+    width: 85px;
+    display: inline-block;
+    margin: 0;
+    height: 100px;
+    position: relative;
+}
+
+
+.meleeslot1{
+    width: 135px;
+    display: inline-block;
+    margin: 0;
+    height: 100px;
+  text-align: center;
+  position: relative;
+}
+
+.meleeslot2{
+    width: 135px;
+    display: inline-block;
+    margin: 0;
+    height: 100px;
+    position: relative;
+}
+
+.meleeslot3{
+    width: 135px;
+    display: inline-block;
+    margin: 0;
+    height: 100px;
+    position: relative;
+}
+
+
+.meleeslot4{
+    width: 135px;
+    display: inline-block;
+    margin: 0;
+    height: 100px;
+    position: relative;
+}
+
+.meleeslot5{
+    width: 135px;
+    display: inline-block;
+    margin: 0;
+    height: 100px;
+    position: relative;
+}
+
+
+.cpic{
+position: absolute;
+  left: 0;
+    right: 0;
+  top: 13px;
+  z-index: 1;
+}
+
+.targetholder{
+position: absolute;
+  left: 0;
+    right: 0;
+  top: 13px;
+  z-index: 5;
+  opacity: 0;
+}
+
+.targetholder:hover{
+ opacity: 1; 
+   transition: 0.6s;
+}
+
+.wlootholder{
+ position: absolute;
+  width: 465px;
+  right: 123px;
+}
+
+
+.stimplace{
+ position: absolute;
+  right: 385px;
+  bottom: 255px;
+}
+
+
+
+
+
+.cometer meter{
+  display: inline-block;
+ width: 80px;
+  height: 18px;
+
+  /*
+  position: absolute;
+  bottom: 5px;
+  */
+}
+
+
+.cnamehold{
+ position: absolute;
+  left:4px;
+  bottom:-7px;
+   width: 80px;
+  text-transform: uppercase;
+  font-size: 9px;
+  text-align: center;
+color: black;
+  text-shadow: 1px 0 #fff, -1px 0 #fff, 0 1px #fff, 0 -1px #fff,
+  
+}
+
+
+
+
+/* COMBAT CSS ENDS HERE */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* 11: PLACES IN REDHAVEN */
+
+.redapart{
+ position: absolute;
+  left: 313px;
+  top: 74px;
+}
+
+
+.reden1{
+ position: absolute;
+  left: 180px;
+  top: 250px;
+}
+
+.merce4pos{
+ position: absolute;
+  top: 240px;
+  right: 110px;
+}
+
+
+
+.merce3pos{
+ position: absolute;
+  top: 320px;
+  right: 180px;
+}
+
+.inredtowest{
+ position: absolute;
+  top: 40px;
+  left: 30px;
+}
+
+.inredtohamilton{
+ position: absolute;
+  top: 5px;
+  left: 950px;
+}
+
+.market{
+ position: absolute;
+  top: 120px;
+  left: 1070px;
+}
+
+.weaponstore{
+ position: absolute;
+  top: 335px;
+  left: 900px;
+}
+
+.home{
+ position: absolute;
+  top: 142px;
+  left: 778px;
+}
+
+.roos{
+ position: absolute;
+  top: 230px;
+  left: 606px;
+}
+
+.furrys{
+ position: absolute;
+  top: 369px;
+  left: 370px;
+}
+
+.fishing{
+ position: absolute;
+  top: 445px;
+  right: 60px;
+}
+
+
+
+
+
+
+/* 12: PLACES IN WHITEHAVEN */
+
+
+
+.inwhitetocrow{
+     position: absolute;
+  top: 132px;
+  left: 30px;
+}
+
+
+
+.shroombar{
+ position: absolute;
+  top: 35px;
+  left: 670px;
+}
+
+.tunnels{
+ position: absolute;
+  top: 140px;
+  left: 680px;
+}
+
+.grandwell{
+ position: absolute;
+  top: 45px;
+  left: 406px;
+}
+
+.laundry{
+   position: absolute;
+ top: 45px;
+  right: 740px;
+}
+
+
+
+
+
+
+
+.michlive{
+ position: absolute;
+  top: 50px;
+  right: 450px;
+}
+
+.inwhitetohamilton{
+ position: absolute;
+  top: 415px;
+  left: 570px;
+}
+
+
+.inwhitetodocks{
+ position: absolute;
+  top: 470px;
+  left: 1195px;
+}
+
+
+.whiteaca{
+ position: absolute;
+  top: 50px;
+  left: 1050px;
+}
+
+.history{
+ position: absolute;
+  top: 0px;
+  left: 791px;
+}
+
+
+.books{
+ position: absolute;
+  top: 220px;
+  left: 522px;
+}
+
+
+.bdsm{
+ position: absolute;
+  top: 384px;
+  left: 767px;
+}
+
+
+
+
+
+
+
+
+/* 13: PLACES IN WESTSIDE */
+
+.cooney{
+   position: absolute;
+ top: 5px;
+  right: 825px;
+}
+
+.raiders{
+ position: absolute;
+  top: 45px;
+  left: 703px;
+}
+
+.headkiller{
+ position: absolute;
+  top: 450px;
+  left: 925px;
+}
+
+.inwesttored{
+ position: absolute;
+  top: 255px;
+  left: 1165px;
+}
+
+.inwesttohamilton{
+     position: absolute;
+ top: 50px;
+  right: 155px;
+}
+
+.inwesttoslums{
+ position: absolute;
+  top: 400px;
+  left: 680px;
+}
+
+.assembly{
+ position: absolute;
+  top: 85px;
+  left: 435px;
+}
+
+.armorstore{
+ position: absolute;
+  top: 315px;
+  left: 903px;
+}
+
+.nikas{
+ position: absolute;
+  top: 370px;
+  left: 1190px;
+}
+
+.melrose{
+ position: absolute;
+  top: 155px;
+  left: 963px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* 14: PLACES IN HAMILTON */
+
+.halfwit{
+ position: absolute;
+ top: 215px;
+  right: 315px;
+}
+
+.inhamiltontored{
+ position: absolute;
+  top: 379px;
+  left: 470px;
+}
+
+.inhamiltontowhite{
+ position: absolute;
+  top: 5px;
+  left: 1010px;
+}
+
+.inhamiltontodocks{
+ position: absolute;
+  top: 385px;
+  left: 1170px;
+}
+
+.tocrows{
+   position: absolute;
+  top: 20px;
+  left: 530px;
+}
+
+
+.inhamiltontowest{
+ position: absolute;
+  top: 55px;
+  left: 60px;
+}
+
+.inhamiltontocrystal{
+ position: absolute;
+  top: 450px;
+  left: 780px;
+}
+
+.kymanto{
+ position: absolute;
+  top: 280px;
+  left: 386px;
+}
+
+.ambermall{
+ position: absolute;
+  top: 145px;
+  left: 875px;
+}
+
+.townhall{
+ position: absolute;
+  top: 30px;
+  left: 386px;
+}
+
+.foodplace{
+ position: absolute;
+  top: 26px;
+  left: 586px;
+}
+
+
+
+
+
+
+
+
+
+/* 15: PLACES IN CROWS*/
+
+
+
+.cyker{
+    position: absolute;
+  top: 10px;
+  right: 786px; 
+}
+
+
+.oldone1{
+    position: absolute;
+  top: 200px;
+  left: 60px; 
+}
+
+.nicole{
+    position: absolute;
+  top: 15px;
+  right: 315px; 
+}
+
+.incrowtohamilton{
+   position: absolute;
+  top: 425px;
+  right: 100px;
+}
+
+.incrowtowhite{
+   position: absolute;
+  top: 15px;
+  right: 30px;
+}
+
+
+/* 16: PLACES IN DOCKS*/
+
+
+
+.cykerhold{
+ position: absolute;
+  left: 396px;
+  top: 405px;
+}
+
+
+.wateryware{
+ position: absolute;
+  right: 250px;
+  top: 430px;
+}
+
+.creditor{
+ position: absolute;
+  left: 680px;
+  top: 22px;
+}
+
+.indockstohamilton{
+ position: absolute;
+  top: 35px;
+  left: 30px;
+}
+
+
+.indockstowhite{
+ position: absolute;
+  top: 5px;
+  right: 30px;
+}
+
+.nika1{
+ position: absolute;
+  left: 409px;
+  top: 115px;
+}
+
+
+.nika2{
+ position: absolute;
+  left: 635px;
+  top: 355px;
+}
+
+
+.nika3{
+ position: absolute;
+  left: 855px;
+  top: 400px;
+}
+
+.enpos21{
+ position: absolute;
+  right: 570px;
+  top: 470px;
+}
+
+.enpos20{
+ position: absolute;
+  left: 520px;
+  top: 60px;
+}
+
+
+
+/* 17: PLACES IN WATERY EYES*/
+
+
+.juices{
+ position: absolute;
+  right: 315px;
+  top: 130px;
+}
+
+
+.wateryspec3{
+ position: absolute;
+  left:470px;
+  top:340px;
+}
+
+
+.wateryspec4{
+ position: absolute;
+  left:450px;
+  top:140px;
+}
+
+
+.wateryspec4b{
+ position: absolute;
+  left:60px;
+  top:100px;
+}
+
+.waterywarrior{
+ position: absolute;
+  top:125px;
+  right:95px;
+}
+
+
+.enpos16{
+ position: absolute;
+  left: 100px;
+  top: 400px;
+}
+
+.enpos17{
+ position: absolute;
+  left: 670px;
+  top: 250px;
+}
+
+.enpos18{
+ position: absolute;
+  right: 320px;
+  top: 30px;
+}
+
+.enpos19{
+ position: absolute;
+  left: 420px;
+  top: 60px;
+}
+
+
+/* 18: PLACES IN MARSTON AVENUE*/
+
+.booster{
+ position: absolute;
+  top: 70px;
+  left:80px;
+}
+
+
+
+
+.martavern{
+ position: absolute;
+  bottom: 0px;
+  right: 360px;
+}
+
+
+
+.enpos1{
+ position: absolute;
+  right: 50px;
+  top: 100px;
+}
+
+.enpos2{
+ position: absolute;
+  right: 80px;
+  top: 40px;
+}
+
+.enpos3{
+ position: absolute;
+  right: 110px;
+  top: 80px;
+}
+
+
+.enpos4{
+ position: absolute;
+  left: 210px;
+  top: 470px;
+}
+
+.enpos5{
+ position: absolute;
+  right: 30px;
+  top: 390px;
+}
+
+
+
+
+.marsspec1{
+ position: absolute;
+  top: 167px;
+  left: 566px;
+}
+
+.inmarstowatery{
+ position: absolute;
+  right: 200px;
+  top: 400px;
+}
+
+.inmarstowest{
+ position: absolute;
+  left: 210px;
+  top: 0px;
+}
+
+
+
+.inmarstostok{
+ position: absolute;
+  left: 470px;
+  top: 370px;
+}
+
+
+/*19: PLACES IN STOKKE HILLS*/
+
+
+.broplace{
+ position: absolute;
+  top: -15px;
+  left:60px;
+}
+
+.brobook{
+ position: absolute;
+  top: 400px;
+  right: 60px;
+}
+
+
+
+
+.enpos6{
+ position: absolute;
+  right: 640px;
+  top: 230px;
+}
+
+.enpos7{
+ position: absolute;
+  right: 610px;
+  top: 300px;
+}
+
+.enpos8{
+ position: absolute;
+  right: 650px;
+  top: 340px;
+}
+
+.enpos9{
+ position: absolute;
+  right: 660px;
+  top: 280px;
+}
+
+
+.enpos10{
+ position: absolute;
+ left: 300px;
+  top: 20px;
+}
+
+.enpos11{
+ position: absolute;
+  right: 500px;
+  top: 420px;
+}
+
+.enpos12{
+ position: absolute;
+  right: 560px;
+  top: 130px;
+}
+
+
+.instoktomars{
+ position: absolute;
+  left: 710px;
+  top: 0px;
+}
+
+
+.stokkespec1{
+ position: absolute;
+  right: 400px;
+  top:120px;
+}
+
+.stokkespec2{
+ position: absolute;
+  left: 520px;
+  top:5px;
+}
+
+
+.stokkespec3{
+ position: absolute;
+  right: 190px;
+  top: 310px;
+}
+
+
+
+
+
+.enpos13{
+ position: absolute;
+  right: 30px;
+  top: 350px;
+}
+
+.enpos14{
+ position: absolute;
+  right: 400px;
+  top: 30px;
+}
+
+.enpos15{
+ position: absolute;
+  left: 120px;
+  top: 420px;
+}
+
+
+
+/*20: PLACES IN KASEYS PARK*/
+
+
+
+
+.blackg1{
+ position: absolute;
+  top:230px;
+  right: 230px;
+}
+
+
+.brian{
+ position: absolute;
+  top:280px;
+  left: 230px;
+}
+
+.karate{
+ position: absolute;
+  top: 130px;
+  left:105px;
+}
+
+.mad1{
+ position: absolute;
+  top: 20px;
+  left:130px;
+}
+
+
+
+
+
+
+.kaseyspec3{
+ position: absolute;
+  top: 420px;
+  right:48px;
+}
+
+
+
+.kaseymerc1{
+ position: absolute;
+  left:450px;
+  top:200px;
+ 
+  
+}
+
+
+.kaseymerc2{
+ position: absolute;
+  left:170px;
+  top:250px;
+ 
+  
+}
+
+.kaseyen6{
+ position: absolute;
+  left: 277px;
+  top: 400px;
+  
+}
+
+.kaseyen7{
+ position: absolute;
+  left: 1207px;
+  top: 230px;
+  
+}
+
+.kaseyen8{
+ position: absolute;
+  right: 217px;
+  top: 60px;
+  
+}
+
+.kaseyen9{
+ position: absolute;
+  left: 757px;
+  top: 90px;
+  
+}
+
+
+.kaseyspec1{
+ position: absolute;
+  left: 500px;
+  top: 170px;
+}
+
+
+.kaseyspec2{
+ position: absolute;
+  left: 570px;
+  top: 80px;
+}
+
+.kaseyband1{
+ position: absolute;
+  left: 610px;
+  top: 230px;
+  
+}
+
+
+.kaseyband2{
+ position: absolute;
+  left: 652px;
+  top: 270px;
+  
+}
+
+.kaseyband3{
+ position: absolute;
+  left: 692px;
+  top: 270px;
+  
+}
+
+.kaseyband4{
+ position: absolute;
+  left: 670px;
+  top: 210px;
+  
+}
+
+.kaseyband5{
+ position: absolute;
+  left: 673px;
+  top: 135px;
+  
+}
+
+
+
+
+
+
+/* PLACES IN CRYSTAL HILLS*/
+
+
+
+.goldendragon{
+ position: absolute;
+  top: 0px;
+  right:610px;
+}
+
+.arena{
+ position: absolute;
+  top: 210px;
+  left:132px;
+}
+
+.imperialarms{
+ position: absolute;
+  top: 50px;
+  right:298px;
+}
+
+.virax{
+ position: absolute;
+  top: 345px;
+  right:510px;
+}
+
+
+
+
+
+
+
+
+
+/* 25: VARIOUS EFFECTS AND GENERAL TEXT SETTINGS */
+
+.opac0{
+  opacity: 0;
+}
+
+.hide{
+ display: none; 
+}
+
+
+.fade-in {
+animation: fadeIn ease 5s;
+-webkit-animation: fadeIn ease 5s;
+-moz-animation: fadeIn ease 5s;
+-o-animation: fadeIn ease 5s;
+-ms-animation: fadeIn ease 5s;
+}
+
+.fade-in2s {
+animation: fadeIn ease 2s;
+-webkit-animation: fadeIn ease 2s;
+-moz-animation: fadeIn ease 2s;
+-o-animation: fadeIn ease 2s;
+-ms-animation: fadeIn ease 2s;
+}
+
+.fade-in1s {
+animation: fadeIn ease 1s;
+-webkit-animation: fadeIn ease 1s;
+-moz-animation: fadeIn ease 1s;
+-o-animation: fadeIn ease 1s;
+-ms-animation: fadeIn ease 1s;
+}
+
+@keyframes fadeIn {
+0% {opacity:0;}
+100% {opacity:1;}
+}
+
+@-moz-keyframes fadeIn {
+0% {opacity:0;}
+100% {opacity:1;}
+}
+
+@-webkit-keyframes fadeIn {
+0% {opacity:0;}
+100% {opacity:1;}
+}
+
+@-o-keyframes fadeIn {
+0% {opacity:0;}
+100% {opacity:1;}
+}
+
+@-ms-keyframes fadeIn {
+0% {opacity:0;}
+100% {opacity:1;}
+}
+
+.zoomsmall{
+  transition: all 0.1s linear;
+}
+
+.zoomsmall:hover {
+  transform: scale(1.05);
+}
+
+.zoomvsmall{
+  transition: all 0.1s linear;
+}
+
+.zoomvsmall:hover {
+  transform: scale(1.02);
+}
+
+
+.blink_me{
+  animation: blinker 1s linear 4;
+}
+
+@keyframes blinker {  
+  70% { opacity: 0; }
+}
+
+
+@keyframes zoomin {
+    0% {
+        transform: scale(1);
+    }
+    100% {
+        transform: scale(1.06);
+    }
+
+}
+
+.zoomer {
+animation: zoomin 5s /*linear*/ 0.5s 1 normal forwards;
+}
+
+p.uppercase {
+    text-transform: uppercase;
+}
+
+.divipadd{
+ padding-left: 65px; 
+}
+
+
+.opac{
+ opacity: 0.4; 
+}
+
+.zoom{ 
+  transition: all 0.1s linear;
+
+}
+
+.zoom:hover{
+  transform: scale(1.15);
+}
+
+
+input[type=text] {
+color: black;
+  background-color: transparent;
+}
+
+input[type=text]:focus  {
+    background-color: LightGoldenRodYellow;
+  border: solid black 1px;
+}
+
+textarea:hover, input[type="text"]:hover {
+background: LightGoldenRodYellow;
+    border: solid black 1px;
+
+}
+
+hr{
+  border-top: 1px solid;
+  border-bottom: 1px;
+}
+
+.bold{
+ font-weight: bold; 
+}
+
+
+a {
+  color: rgb(230, 0, 0);
+  font-weight: bold;
+}
+
+a:hover{
+  color: rgb(230, 0, 0);
+  font-weight: bold;
+}
+
+.future{
+   font-family: 'Future', sans-serif;
+}
+.righttex{
+ text-align: right; 
+}
+
+.lefttex{
+ text-align: left; 
+}
+
+.bigtex{
+ font-size: 18px; 
+  font-weight: 900;
+   font-family: 'Future', sans-serif;
+  color: black;
+}
+
+
+.padd80left{
+ padding-left: 80px; 
+}
+
+.overflowvis{
+ overflow: visible; 
+}
+
+.padd80right{
+ padding-right: 80px; 
+}
+
+
+.texright{
+ text-align: right; 
+}
+
+
+.padd5{
+  padding: 5px;
+}
+
+.padd5side{
+  padding-left: 5px;
+    padding-right: 5px;
+}
+
+.padd10{
+  padding: 10px;
+}
+
+.padd10side{
+  padding-left: 10px;
+    padding-right: 10px;
+}
+
+.padd30{
+ padding: 30px; 
+}
+
+.padd5right{
+ padding-right: 5px; 
+}
+
+.padd5left{
+ padding-left: 5px; 
+}
+
+.padd20side{
+  padding-left: 10px;
+    padding-right: 10px;
+}
+
+.padd20top{
+ padding-top: 20px; 
+}
+
+.computer{
+ font-family: Computer; 
+}
+
+.padd30side{
+ padding-left: 30px;
+  padding-right: 30px;
+}
+
+.padd40side{
+ padding-left: 40px;
+  padding-right: 40px;
+}
+
+.padd80side{
+  padding-left: 140px;
+    padding-right: 140px;
+}
+
+.padd10left{
+    padding-left: 10px;
+}
+
+.padd10right{
+    padding-right: 10px;
+}
+
+
+.padd20left{
+    padding-left: 20px;
+}
+
+.padd20right{
+    padding-right: 20px;
+}
+
+
+.padd30left{
+    padding-left: 30px;
+}
+
+.padd30right{
+    padding-right: 30px;
+}
+
+.padd1top{
+ padding-top: 1px; 
+}
+
+
+
+
+
+.padd40right{
+ padding-right: 40px; 
+}
+
+
+
+.padd70left{
+ padding-left:70px; 
+}
+
+.padd70right{
+ padding-right:70px; 
+}
+
+
+.alignleft{
+ float: left; 
+}
+
+
+
+
+
+.text10{
+ font-size: 14px; 
+}
+
+
+.mediumtex{
+ font-size: 14px; 
+}
+
+.tentex{
+ font-size: 10px; 
+}
+
+.twelvetex{
+ font-size: 12px; 
+}
+
+
+.smalltex{
+ font-size: 8px; 
+}
+
+
+.vdsmalltex{
+ font-size: 4.6px; 
+}
+
+.vsmalltex{
+ font-size: 2.3px; 
+}
+
+
+.tex19px{
+ font-size: 19px; 
+}
+
+.tex18px{
+ font-size: 18px; 
+}
+
+
+.tex17px{
+ font-size: 17px; 
+}
+
+
+.tex16px{
+ font-size: 16px; 
+}
+
+
+.tex15px{
+ font-size: 15px; 
+}
+
+
+.tex14px{
+ font-size: 14px; 
+}
+
+.tex13px{
+ font-size: 13px; 
+}
+
+
+
+.tex12px{
+ font-size: 12px; 
+}
+
+.tex11-5px{
+ font-size: 11.5px; 
+}
+
+
+.tex11px{
+ font-size: 11px; 
+}
+
+.tex10px{
+ font-size: 10px; 
+}
+
+
+.tex9px{
+ font-size: 9px; 
+}
+
+.tex8px{
+ font-size: 8px; 
+}
+
+.tex7px{
+ font-size: 7px; 
+}
+
+.tex6px{
+ font-size: 6px; 
+}
+
+.tex5px{
+ font-size: 5px; 
+}
+
+.tex4-5px{
+ font-size: 4.5px; 
+}
+
+.tex4px{
+ font-size: 4px; 
+}
+
+
+.uppercase2{
+ text-transform: uppercase; 
+}
+
+
+
+.tex3-5px{
+ font-size: 2.8px; 
+}
+
+
+
+.tex3px{
+ font-size: 3px; 
+}
+
+.tex2px{
+ font-size: 2px; 
+}
+
+.tex1px{
+ font-size: 1px; 
+}
+
+
+.exsmalltex{
+ font-size: 1px; 
+}
+
+.red{
+color: rgb(230, 0, 0);
+font-weight: bold;
+display: inline-block;
+}
+
+.white{
+color: white;
+font-weight: bold;
+}
+
+.green{
+color: green;
+font-weight: bold;
+display: inline-block;
+}
+
+.black{
+color: black;
+font-weight: bold;
+}
+
+.turq{
+color: aqua;
+}
+
+.center{
+ text-align: center; 
+}
+
+.left{
+ text-align: left; 
+}
+
+.right{
+ text-align: right; 
+}
+
+
+/* 26: GENERAL BUTTONS AND LINKS */
+
+/* STANDARD LINKS*/
+
+.alt1 .link-internal{
+  margin: 2px auto;
+  display: block;
+  width: 165px;
+    text-align: center;
+  background-color: rgba(114, 0, 0, 0.1);
+  font-family: 'Constantia', sans-serif;
+color: #651A1A;
+  font-weight: bold;
+    letter-spacing: 1px;
+text-decoration: none;
+    text-transform:uppercase;
+  border: 2px solid #651A1A;
+   /* border-radius: 8px;*/
+  size:fixed 50px;
+  padding: 2px 23px;
+      font-size:90%;
+      box-shadow:0 0px 3px 0px rgba(0,0,0,0.25);
+}
+
+
+.alt1 .link-internal:hover {
+    color: white;
+  background-color: #651A1A;
+}
+
+
+.alt2 .link-internal{
+  margin: 2px auto;
+  display: block;
+  width: 165px;
+    text-align: center;
+ background-color: rgba(114, 0, 0, 0.1);
+  font-family: 'Constantia', sans-serif;
+color: #651A1A;
+  font-weight: bold;
+    letter-spacing: 1px;
+text-decoration: none;
+    text-transform:uppercase;
+  border: 2px solid #651A1A;
+   /* border-radius: 8px;*/
+  size:fixed 50px;
+  padding: 2px 23px;
+      font-size:90%;
+       box-shadow:0 0px 3px 0px rgba(0,0,0,0.25);
+}
+
+.alt2 .link-internal:hover {
+    color: white;
+  background-color: #651A1A;
+}
+
+
+ .ul .link-internal{
+  margin: 2px auto;
+  display: block;
+  width: 163px;
+    text-align: center;
+  background-color: rgba(114, 0, 0, 0.1);
+  font-family: 'Constantia', sans-serif;
+color: #651A1A;
+  font-weight: bold;
+    letter-spacing: 1px;
+text-decoration: none;
+    text-transform:uppercase;
+  border: 2px solid #651A1A;
+  size:fixed 50px;
+  padding: 2px 23px;
+      font-size:90%;
+        box-shadow:0 1px 2px 0px rgba(0,0,0,0.25);
+
+}
+
+
+.ul .link-internal:hover {
+    color: white;
+  background-color: #651A1A;
+}
+
+
+
+
+p.usedpass{
+  margin: 2px auto;
+  display: block;
+  width: 160px;
+    text-align: center;
+  background-color: transparent;
+  font-family: 'Constantia', sans-serif;
+color: #651A1A;
+    letter-spacing: 1px;
+text-decoration: none;
+    text-transform:uppercase;
+  border: 2px solid #651A1A;
+  size:fixed 50px;
+  padding: 2px 23px;
+      font-size:90%;
+  opacity: 0.5;
+      /* box-shadow:0 1px 2px 0px rgba(0,0,0,0.25);*/
+}
+
+/* END OF STANDARD LINKS */
+
+
+
+
+
+
+/* UL SMALL */
+
+
+ .ulsmall .link-internal{
+  margin: 2px auto;
+  display: block;
+  width: 130px;
+    text-align: center;
+  background-color: rgba(114, 0, 0, 0.1);
+  font-family: 'Constantia', sans-serif;
+color: #651A1A;
+  font-weight: bold;
+    letter-spacing: 1px;
+text-decoration: none;
+    text-transform:uppercase;
+  border: 2px solid #651A1A;
+  size:fixed 50px;
+  padding: 2px 5px;
+      font-size:90%;
+        box-shadow:0 1px 2px 0px rgba(0,0,0,0.25);
+}
+
+
+.ulsmall .link-internal:hover {
+    color: white;
+  background-color: #651A1A;
+}
+
+ p.ulsmallused{
+  margin: 2px auto;
+  display: block;
+  width: 130px;
+    text-align: center;
+  background-color: transparent;
+  font-family: 'Constantia', sans-serif;
+color: #651A1A;
+  font-weight: bold;
+    letter-spacing: 1px;
+text-decoration: none;
+    text-transform:uppercase;
+  border: 2px solid #651A1A;
+  size:fixed 50px;
+  padding: 2px 5px;
+      font-size:90%;
+    opacity: 0.5;
+}
+
+
+ p.ulsmallselect{
+  margin: 2px auto;
+  display: block;
+  width: 130px;
+    text-align: center;
+  font-family: 'Constantia', sans-serif;
+color: white;
+  font-weight: bold;
+    letter-spacing: 1px;
+text-decoration: none;
+    text-transform:uppercase;
+  border: 2px solid #651A1A;
+  size:fixed 50px;
+      font-size:90%;
+     padding: 2px 5px;
+   background-color: #651A1A;
+}
+
+ p.ulsmall{
+  margin: 2px auto;
+  display: block;
+  width: 130px;
+    text-align: center;
+  background-color: transparent;
+  font-family: 'Constantia', sans-serif;
+color: #651A1A;
+  font-weight: bold;
+    letter-spacing: 1px;
+text-decoration: none;
+    text-transform:uppercase;
+  border: 2px solid #651A1A;
+  size:fixed 50px;
+  padding: 2px 5px;
+      font-size:90%;
+   opacity: 0.5;
+        box-shadow:0 1px 2px 0px rgba(0,0,0,0.25);
+
+}
+
+
+
+/* END OF UL SMALL */
+
+
+
+
+
+
+
+/* GREAT UL VENDOR BELOW */
+
+ .ulvendor .link-internal{
+  margin: 2px auto;
+  display: block;
+  width: 160px;
+    text-align: center;
+  background-color: rgba(114, 0, 0, 0.1);
+  font-family: 'Constantia', sans-serif;
+color: #651A1A;
+  font-weight: bold;
+    letter-spacing: 1px;
+text-decoration: none;
+    text-transform:uppercase;
+  border: 2px solid #651A1A;
+  size:fixed 120px;
+  padding: 7.5px;
+      font-size:95%;
+        box-shadow:0 2px 3px 0px rgba(0,0,0,0.25);
+
+}
+
+
+.ulvendor .link-internal:hover {
+    color: white;
+  background-color: #651A1A;
+}
+
+
+.ulvendorhalf .link-internal{
+  margin: 2px auto;
+  width: 70px;
+   display: block;
+    /*text-align: center;*/
+  background-color: rgba(114, 0, 0, 0.1);
+  font-family: 'Constantia', sans-serif;
+color: #651A1A;
+  font-weight: bold;
+    letter-spacing: 1px;
+text-decoration: none;
+    text-transform:uppercase;
+  border: 2px solid #651A1A;
+  size:fixed 120px;
+  padding: 7.5px;
+      font-size:95%;
+   margin: auto;
+     box-shadow:0 2px 3px 0px rgba(0,0,0,0.25);
+}
+
+
+.ulvendorhalf .link-internal:hover {
+    color: white;
+  background-color: #651A1A;
+}
+
+
+
+ p.ulvendorown{
+  margin: 2px auto;
+  display: block;
+  width: 155px;
+    text-align: center;
+  background-color: transparent;
+  font-family: 'Constantia', sans-serif;
+color: #651A1A;
+  font-weight: bold;
+    letter-spacing: 1px;
+text-decoration: none;
+    text-transform:uppercase;
+  border: 2px solid #651A1A;
+  size:fixed 115px;
+  padding: 7.5px;
+      font-size:95%;
+    opacity: 0.5;
+        box-shadow:0 2px 3px 0px rgba(0,0,0,0.25);
+}
+
+
+ p.ulvendoriown{
+  margin: 2px auto;
+  display: block;
+  align:center;
+  width: 155px;
+    text-align: center;
+  font-family: 'Constantia', sans-serif;
+color: white;
+  font-weight: bold;
+    letter-spacing: 1px;
+text-decoration: none;
+    text-transform:uppercase;
+  border: 2px solid #651A1A;
+  size:fixed 115px;
+  padding: 7.5px;
+      font-size:95%;
+   background-color: #651A1A;
+}
+
+
+ .ulvendorhalfown{
+  margin: 2px auto;
+  width: 70px;
+   display: block;
+    /*text-align: center;*/
+  background-color: rgba(114, 0, 0, 0.1);
+  font-family: 'Constantia', sans-serif;
+color: #651A1A;
+  font-weight: bold;
+    letter-spacing: 1px;
+text-decoration: none;
+    text-transform:uppercase;
+  border: 2px solid #651A1A;
+  size:fixed 120px;
+  padding: 7.5px;
+      font-size:95%;
+   margin: auto;
+   opacity: 0.5;
+   box-shadow:0 2px 3px 0px rgba(0,0,0,0.25);
+}
+
+
+.ulvendorhalfiown{
+  margin: 2px auto;
+  width: 70px;
+   display: block;
+    /*text-align: center;*/
+  background-color: rgba(114, 0, 0, 0.1);
+  font-family: 'Constantia', sans-serif;
+color: white;
+  font-weight: bold;
+    letter-spacing: 1px;
+text-decoration: none;
+    text-transform:uppercase;
+  border: 2px solid #651A1A;
+  size:fixed 120px;
+   background-color: #651A1A;
+  padding: 7.5px;
+      font-size:95%;
+   margin: auto;
+}
+
+
+
+
+/* END OF UL VENDOR */
+
+
+
+
+
+
+ .combatacts .link-internal{
+  margin: 2px auto;
+  display: block;
+  align:center;
+  width: 160px;
+    text-align: center;
+  background-color: rgba(114, 0, 0, 0.1);
+  font-family: 'Constantia', sans-serif;
+color: #651A1A;
+  font-weight: bold;
+    letter-spacing: 1px;
+text-decoration: none;
+    text-transform:uppercase;
+  border: 2px solid #651A1A;
+  size:fixed 100px;
+  padding: 2.5px;
+      font-size:95%;
+        box-shadow:0 2px 3px 0px rgba(0,0,0,0.25);
+}
+
+
+ p.combatno{
+  margin: 2px auto;
+  display: block;
+  align:center;
+  width: 160px;
+    text-align: center;
+  background-color: rgba(114, 0, 0, 0.1);
+  font-family: 'Constantia', sans-serif;
+color: #651A1A;
+  font-weight: bold;
+    letter-spacing: 1px;
+text-decoration: none;
+    text-transform:uppercase;
+  border: 2px solid #651A1A;
+  size:fixed 100px;
+  padding: 2.5px;
+      font-size:95%;
+       opacity: 0.5;
+        box-shadow:0 2px 3px 0px rgba(0,0,0,0.25);
+
+}
+
+
+
+.combatacts .link-internal:hover {
+    color: white;
+  background-color: #651A1A;
+}
+
+
+
+
+
+body.gray {
+  background-image: url(Pics/background2.jpg);
+  background-attachment: fixed; 
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+body.nebu {
+  background-image: url(Pics/backgroundneb.jpg);
+  background-attachment: fixed; 
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.lighthover{
+   transition: 0.1s;
+  filter: brightness(100%);
+}
+
+.lighthover:hover{
+   filter: brightness(130%);
+  -webkit-transition: filter 0.2s ease-in-out;
+}
+
+
+/* 27: CHARACTER SHEET CSS BELOW */
+
+.resholder{
+ width: 80px;
+  height: 70px;
+  position: relative;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.attriholderthin{
+ display: inline-block;
+  text-align: center;
+  font-weight: bold;
+  font-size: 16px;
+  width: 99px;
+  height:73px;
+  background-image:url('Pics/ch/attriholderthin.png');
+  /*background-image:url('Pics/ch/attriholderthin.png');*/
+background-repeat:no-repeat;
+background-size:cover;
+
+}
+
+
+.attriholder{
+ display: inline-block;
+  text-align: center;
+  font-weight: bold;
+  font-size: 16px;
+  width: 119px;
+  height:73px;
+  background-image:url('Pics/ch/attriholder.png');
+  /*background-image:url('Pics/ch/attriholder.png');*/
+
+background-repeat:no-repeat;
+background-size:cover;
+}
+
+
+.written{
+     font-family: Write;
+}
+
+
+
+.invselect1{
+  position: absolute;
+ opacity: 0;
+  z-index: 1;
+  right: 225px;
+}
+
+.invselect1b{
+    position: absolute;
+ opacity: 1;
+  z-index: 0;
+  right: 225px;
+}
+
+.invselect1:hover {
+  opacity: 1;
+}
+
+
+.invselect2{
+  position: absolute;
+ opacity: 0;
+  z-index: 1;
+  right: 155px;
+}
+
+.invselect2b{
+    position: absolute;
+ opacity: 1;
+  z-index: 0;
+  right: 155px;
+}
+
+.invselect2:hover {
+  opacity: 1;
+}
+
+
+
+.invselect3{
+  position: absolute;
+ opacity: 0;
+  z-index: 1;
+  right: 84px;
+}
+
+.invselect3b{
+    position: absolute;
+ opacity: 1;
+  z-index: 0;
+  right: 84px;
+}
+
+.invselect3:hover {
+  opacity: 1;
+}
+
+.invselect4{
+  position: absolute;
+ opacity: 0;
+  z-index: 1;
+  right: 14px;
+}
+
+.invselect4b{
+    position: absolute;
+ opacity: 1;
+  z-index: 0;
+  right: 14px;
+}
+
+.invselect4:hover {
+  opacity: 1;
+}
+
+
+
+
+.armsholder{
+  position: absolute;
+top: 72px;
+ width: 309px;
+  height:120px;
+}
+
+.invbody{
+ width: 308px;
+  height: 320px;
+    overflow-y: auto;
+  position: absolute;
+  top: 270px;
+}
+
+.invplace2{
+  position: absolute;
+  top: 213px;
+  right: 15px;
+}
+
+.invcho{
+ width: 308px;
+  height: 60px;
+  display: inline-block;
+  bottom: 7px;
+  position: absolute;
+}
+
+.invholder{
+  z-index: 1;
+ position: absolute;
+  font-weight: bold;
+}
+
+.invitem{
+  z-index: 2;
+  opacity: 0;
+ position: absolute;
+}
+
+
+.invitem:hover {
+  opacity: 1;
+}
+
+
+.armsname22{
+     text-transform: uppercase;
+  font-weight: bold;
+  font-size: 16px;
+  padding-left: 15px;
+ width: 140px;
+  height: 63px;
+  display: inline-block;
+
+}
+
+.armsvalue{
+  width: 68px;
+  height: 63px;
+  display: inline-block;
+  text-align: center;
+       text-transform: uppercase;
+  font-weight: bold;
+  font-size: 13px;
+    background-image:url('Pics/ch/armsholder.png');
+  /*background-image:url('Pics/ch/armsholder.png');*/
+
+background-repeat:no-repeat;
+background-size:cover;
+}
+
+.personalinfo{
+  width: 142px;
+  height: 150px;
+  display: inline-block;
+  padding-left: 17px;
+}
+
+.personalpic{
+  padding-top: 0px;
+  width: 127px;
+  height: 120px;
+  display: inline-block;
+  border: solid 3px #5b0d00;
+}
+
+.chname{
+   text-transform: uppercase;
+  font-weight: bold;
+  font-size: 18px;
+ width: 280px;
+  height: 49px;
+  margin: 0 auto;
+  text-align: center;
+  overflow: hidden;
+  background-image:url('Pics/ch/personalsign.png');
+  /*background-image:url('Pics/ch/personalsign.png');*/
+background-repeat:no-repeat;
+background-size:cover;
+}
+
+.skillextra{
+ display: inline-block;
+  width: 50px;
+text-align: center;
+
+}
+
+
+.skillname{
+ display: inline-block;
+  width: 140px;
+  text-align: left;
+  font-size: 14px;
+  padding-left: 15px;
+font-weight: bold;
+}
+
+.skill{
+ display: inline-block;
+  width: 60px;
+text-align: right;
+    font-size: 14px;
+  padding-right: 13px;
+}
+
+.armsname{
+ width: 165px;
+  height: 80px;
+ display: inline-block;
+  padding-left: 7px;
+}
+
+/* 28: GENERAL SIGNS */
+
+.signvendor{
+   font-weight: bold; 
+  padding-top: 2px;
+  text-align: center;
+ position: relative;
+  width: 209px;
+  height: 46px;
+  top: -5px;
+margin: 0 auto;
+text-transform: uppercase;
+ background-image:url('Pics/Butt/butt.png');
+/*background-image:url('Pics/Butt/butt.png');*/
+background-repeat:no-repeat;
+}
+
+.headsign{
+   font-weight: bold; 
+  padding-top: 7px;
+  text-align: center;
+  font-size: 18px;
+ position: relative;
+  width: 323px;
+  height: 94px;
+  margin: 0 auto;
+  top: 20px;
+text-transform: uppercase;
+ background-image:url('Pics/Butt/buttnewbig.png');
+/* background-image:url('Pics/Butt/buttnewbig.png');*/
+background-repeat:no-repeat;
+}
+
+
+/* 29: CHANGE SLAVE INTERFACE */
+
+.followeradd{
+ width: 50px; 
+   height: 48px; 
+
+}
+
+.thick{
+ width: 280px;
+  height: 50px;
+          display: inline-block;
+
+}
+
+.narrow{
+ width: 280px;
+  height: 5px;
+  display: inline-block;
+
+}
+
+.interactbox{
+ width: 305px;
+  height: 140px;
+      text-align:center;
+  padding-top: 12px;
+  padding-left: 21px;
+}
+
+
+
+ .ulvendorownspec{
+margin: 2px auto;
+  display: block;
+  width: 158px;
+   height: 23px;
+    text-align: center;
+  background-color: transparent;
+  font-family: 'Constantia', sans-serif;
+color: #651A1A;
+  font-weight: bold;
+    letter-spacing: 1px;
+text-decoration: none;
+    text-transform:uppercase;
+  border: 2px solid #651A1A;
+  size:fixed 110px;
+  padding: 7.5px;
+      font-size:95%;
+    opacity: 0.5;
+        box-shadow:0 2px 3px 0px rgba(0,0,0,0.25);
+}
+
+ .ulvendorspec .link-internal{
+  margin: 2px auto;
+  display: block;
+  width: 161px;
+    text-align: center;
+  background-color: rgba(114, 0, 0, 0.1);
+  font-family: 'Constantia', sans-serif;
+color: #651A1A;
+  font-weight: bold;
+    letter-spacing: 1px;
+text-decoration: none;
+    text-transform:uppercase;
+  border: 2px solid #651A1A;
+  size:fixed 120px;
+  padding: 7.5px;
+      font-size:95%;
+        box-shadow:0 2px 3px 0px rgba(0,0,0,0.25);
+
+}
+
+.ulvendorspec .link-internal:hover {
+    color: white;
+  background-color: #651A1A;
+}
+
+
+
+.downbuttonpicstat{
+ position: absolute;
+
+  right: 87px;
+  bottom: 15px;
+}
+
+
+
+
+
+
+
+
+#wrapperinv{
+  border: 1px solid yellow;
+width: 1400px;
+height:765px;
+}
+
+.invvalue{
+ width: 65px;
+  text-align: center;
+}
+
+.invnames{
+ width: 195px;
+}
+
+
+
+.invbutt{
+  bottom: 35px;
+  left: 80px;
+  width:353px;
+  position: absolute;
+  width: auto;
+ text-align: center; 
+z-index: 1;
+}
+
+.invbutt2{
+  position: absolute;
+  bottom: 15px;
+  right: 5px;
+  width:353px;
+ text-align: center; 
+z-index: 1;
+  padding-right: 50px;
+}
+
+
+
+
+.centerinv{
+  width: 1400px;
+  height: auto;
+ position: absolute;
+   left:50px;
+}
+
+.invtop{
+ display: inline-block;
+    position: relative;
+  width: 470px;
+}
+
+.sinvholder{
+ height:40px;
+  width:61.7px;
+}
+
+.invtopmid{
+ display: inline-block;
+    position: relative;
+  width: 350px;
+}
+
+
+.blacklink .link-internal{
+ color: #651A1A; 
+    background-color: transparent;
+  text-decoration: none;
+}
+
+.blacklink .link-internal:hover{
+ color: red; 
+
+}
+
+.slin{
+ display: inline-block;
+  position: relative;
+  width: 490px;
+  height: 700px;
+/*  z-index: 1;*/
+  background-image:url('Pics/setter.jpg');
+/* background-image:url('Pics/borderwrap.jpg');*/
+background-repeat:no-repeat;
+background-size:490px 600px;
+}
+
+
+.slinleft{
+ display: inline-block;
+  position: relative;
+  width: 490px;
+  height: 700px;
+/*  z-index: 1;*/
+  background-image:url('Pics/setter.jpg');
+background-repeat:no-repeat;
+background-size:490px 600px;
+}
+
+.slinmiddle{
+ display: inline-block;
+    position: relative;
+  width: 310px;
+  height: 700px;
+/*  z-index: 1;*/
+
+  
+}
+
+
+
+.slinsmall{
+display: inline-block;
+ width: 445px;
+  height: 600px;
+  text-align: left;
+background-image:url('Pics/setter.jpg');
+background-repeat:no-repeat;
+background-size:445px 600px;
+  border: 1px solid green;
+}
+
+
+.mhpic{
+  position: absolute;
+  top:320px;
+  right:378px;
+}
+
+
+.high{
+ z-index: 2; 
+}
+
+.slave1inter{
+   position:absolute;
+  top:375px;
+  left:275px;
+}
+
+
+.slave2inter{
+ position:absolute;
+  top:681px;
+  left:275px;
+}
+
+
+
+.merc1inter{
+ position:absolute;
+  top:375px;
+  right:275px;
+}
+
+
+.merc2inter{
+ position:absolute;
+  top:681px;
+  right:275px;
+}
+
+
+
+/* 30: COMPUTER INTERFACE*/
+
+.terminaltest {
+  position: absolute;
+  left: 25px;
+  border: 5px gray ridge;
+  width:615px;
+  color: white;
+  background-color: black;
+  background-image: radial-gradient(
+    rgba(0, 150, 0, 0.75), black 140%
+  );
+  height: 300px;
+}
+
+
+#greatstringholder{
+  position: absolute;
+  left: 120px;
+  display: flex; 
+  justify-content: space-between;
+ width:425px;
+}
+
+.stringholder{
+ 
+   border: 5px gray ridge;
+  color: white;
+  background-color: black;
+  background-image: radial-gradient(
+    rgba(0, 150, 0, 0.75), black 140%
+  );
+ 
+ width:68px;
+  font-size: 65px;
+  font-family: Future;
+  text-align: center;
+  height:68px;
+  text-decoration: none;
+  padding-bottom: 35px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* SIGNS */
+
+
+
+
+.rightdown{
+ position: absolute;
+  right: -10px;
+  top:370px;
+}
+
+
+.rightmiddle{
+ position: absolute;
+  right: -10px;
+  top:240px;
+}
+
+
+.rightup{
+ position: absolute;
+  right: -10px;
+  top:80px;
+}
+
+
+
+
+.leftmiddle{
+ position: absolute;
+  left: -10px;
+  top:170px;
+}
+
+
+.leftup{
+ position: absolute;
+  left: -10px;
+  top:80px;
+}
+
+
+.leftdown{
+ position: absolute;
+  top:370px;
+  left:-10px;
+}
+
+
+
+.downmiddleright{
+ position: absolute;
+  top:470px;
+  right:500px;
+}
+
+.downmiddle{
+ position: absolute;
+  top:470px;
+  right:650px;
+}
+
+.downmiddle2{
+ position: absolute;
+  top:470px;
+  right:623px;
+}
+
+.downmiddleleft{
+ position: absolute;
+  top:470px;
+  left:500px;
+}
+
+.downleft{
+ position: absolute;
+  top:470px;
+  left:200px;
+}
+
+.downright{
+ position: absolute;
+  top:470px;
+  right:200px;
+}
+
+
+
+
+
+.upright{
+ position: absolute;
+  top:-20px;
+  right:200px;
+}
+
+
+.upmiddleright{
+ position: absolute;
+  top:-20px;
+  right:500px;
+}
+
+.upmiddle{
+ position: absolute;
+  top:-20px;
+  right:650px;
+}
+
+.upmiddleleft{
+ position: absolute;
+  top:-20px;
+  left:500px;
+}
+
+.upleft{
+ position: absolute;
+  top: -20px;
+  left:200px;
+}
+
+
+
+.sexcutter{
+position: absolute;
+  right:-2px;
+  top:426px;
+  z-index: 10;
+}
+
+
+.vendorcutter{
+position: absolute;
+  right:-1px;
+  top:356px;
+  z-index: 10;
+}
+
+.apslave{
+  position: absolute;
+  bottom: -72px;
+  right: 3px;
+ transform: scale(0.7, 0.7); 
+}
+
+
+
+
+
+/* BOND SLAVE INTERTACTIONS */
+
+
+
+
+.notop{
+ padding-top:3px; 
+}
+
+
+
+.bondmeter meter{
+  display: inline-block;
+ width: 150px;
+  height: 30px;
+}
+
+.willmeter meter{
+  display: inline-block;
+ width: 150px;
+  height: 30px;
+}
+
+
+
+
+
+progress.wearmeter {
+  
+   -webkit-appearance: none;
+   appearance: none;
+
+}
+
+progress.wearmeter::-webkit-progress-value{
+    background:#870b0b;
+  border-radius: 4px;
+  height:10px;
+
+}
+
+progress.wearmeter::-webkit-progress-bar{
+    background:grey;
+  height:10px;
+    border-radius: 4px;
+
+}
+
+
+
+
+
+meter.willmeter::-webkit-meter-optimum-value{
+    background:#126607;
+ width: 150px;
+  height: 14px;
+
+}
+
+meter.willmeter::-webkit-meter-bar{
+    background:#e6e6e9;
+    border-radius: 8px;
+ width: 150px;
+  height: 14px;
+
+}
+
+
+
+.wearname{
+  padding-top: 3px;
+ position: relative;
+  width: 130px;
+  height: 14px;
+  text-align: right;
+}
+
+.wearholder{
+    padding-top: 3px;
+
+ position: relative;
+  width: 160px;
+    height: 21px;
+
+}
+
+
+.dextercolt{
+ position: absolute;
+  left:400px;
+  top: 400px;
+}
+
+
+
+
+#noIcon a.link-external:after {
+	content: "";
+}
+
+
+
+ .ulvendor .link-external{
+  margin: 2px auto;
+  display: block;
+  width: 160px;
+    text-align: center;
+  background-color: rgba(114, 0, 0, 0.1);
+  font-family: 'Constantia', sans-serif;
+color: #651A1A;
+  font-weight: bold;
+    letter-spacing: 1px;
+text-decoration: none;
+    text-transform:uppercase;
+  border: 2px solid #651A1A;
+  size:fixed 120px;
+  padding: 7.5px;
+      font-size:95%;
+        box-shadow:0 2px 3px 0px rgba(0,0,0,0.25);
+
+}
+
+
+.ulvendor .link-external:hover {
+    color: white;
+  background-color: #651A1A;
+}
+
+
+
+
+
+.mchname .link-internal{
+  padding-top: 11px;
+ position: absolute;
+  top: 5px;
+  font-size: 15px;
+  font-family: Acme;
+  color: white;
+text-align: center;
+  text-decoration: none;
+  width:120px;
+  font-weight: lighter;
+  overflow: hidden;
+}
+
+.storybottomlow{
+ position: absolute;
+   margin: 0 auto;
+  left: 0px;
+  right: 0px;
+  bottom: 0px;
+}
+
+.travelholderbox{
+  text-align: center;
+    position: absolute;
+     margin: 0 auto;
+    left: 0px;
+  right: 12px;
+  bottom: 0px;
+  width: 390px;
+  height: 45px;
+    background-image:url('Pics/Butt/travelbar.png');
+background-repeat:no-repeat;
+  
+}
+
+.travelholder{
+padding-top:13px;
+  z-index: 5;
+ width: 50px;
+  max-height: 40px;
+}
+
+
+
+
+
+
+body.out {
+  background-image: url(Pics/background3.jpg);
+  background-attachment: fixed; 
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+
+
+.barrow{
+ position: absolute;
+  top: 100px;
+  left: 477px;
+}
+
+.barrowcamp{
+ position: absolute;
+  top: 240px;
+  left: 530px;
+}
+
+
+.barrowfamily{
+ position: absolute;
+  top: 30px;
+  right: 385px;
+}
+
+
+.barrowvillage{
+ position: absolute;
+  top: 180px;
+  left: 250px;
+}
+
+.hunting1{
+position: absolute;
+  top: 20px;
+  right: 660px;
+}
+
+
+
+
+
+
+
+
+
+.losthouse{
+  position: absolute;
+  bottom: 35px;
+  right: 144px;
+}
+
+
+.swamptribe{
+    position: absolute;
+  top: 30px;
+  right: 65px;
+}
+
+.swampboss{
+    position: absolute;
+  top: 30px;
+  right: 15px;
+}
+
+.hunting1_number{
+position: absolute;
+  top: 10px;
+  right: 686px;
+  font-family: Future;
+ font-size: 17px;
+  font-weight: bold;
+}
+
+
+
+
+
+
+.storycenterbox{
+  width: 198px;
+  text-align: center;
+ position: absolute;
+  margin: 0 auto;
+  left: 0px;
+  right:0px;
+  bottom: 100px;
+}
+
+
+.scale70{
+  transform: scale(0.7);
+}
+
+.freemeter meter{
+ width: 150px;
+  height: 30px;
+}
+
+
+.libcont{
+ position: absolute;
+  bottom: -9px;
+  left: 0px;
+  right: 0px;
+  z-index:5;
+	margin: 0 auto;
+}
+
+.topp{
+ z-index:5; 
+}
+
+
+
+
+
+.troopboxb{
+ width: 195px;
+  max-height: 7px;
+
+}
+
+
+.callpicup{
+ position:relative;
+  top: 5px;
+}
+
+.dinebox{
+ position: absolute;
+  margin: 0 auto;
+  left: 0px;
+  right: 0px;
+  top: 5px;
+  width: 663px;
+  text-align: center;
+  
+}
+
+.scale50{
+  transform: scale(0.5);
+}
+
+
+
+p.usedpassfull{
+  margin: 2px auto;
+  display: block;
+  width: 160px;
+   background-color: #651A1A;
+    text-align: center;
+  font-family: 'Constantia', sans-serif;
+color: white;
+    letter-spacing: 1px;
+text-decoration: none;
+    text-transform:uppercase;
+  border: 2px solid #651A1A;
+  size:fixed 50px;
+  padding: 2px 23px;
+      font-size:90%;
+}
+
+
+
+
+.constant{
+     font-family: Constantia;  
+ 
+}
+
+.padd40left{
+ padding-left: 40px;
+}
+
+
+.tutholder{
+ position: relative; 
+}
+
+.tut1{
+ position: absolute;
+  top: 5px;
+  left: 35px;
+  
+}
+
+.tut2{
+ position: absolute;
+  top: 36px;
+  left: 35px;
+  
+}
+
+.tut3{
+ position: absolute;
+  top: 68px;
+  left: 35px;
+  
+}
+
+
+
+
+.huntammo1{
+ position: absolute;
+  left: 20px;
+  top:160px;
+  text-align:center;
+}
+
+.huntammo2{
+ position: absolute;
+  left: 20px;
+  top:230px;
+    text-align:center;
+
+}
+
+.huntammo3{
+ position: absolute;
+  left: 20px;
+  top:300px;
+    text-align:center;
+
+}
+
+
+
+
+
+.urchinkill{
+ position: absolute;
+  left: 300px;
+  top: 60px;
+}
+
+
+#ui-dialog-body.restart{
+   font-family: Lora, serif;
+  color: black;
+  border: solid 3px #5b0d00;
+  background-image: url('Pics/whiteback.jpg');
+ background-size: 615px 1000px;
+  background-repeat: repeat-y;
+text-align: center;
+  padding-top: 5px;
+    padding-left: 5px;
+  padding-right: 5px;
+  padding-bottom: 8px;
+width: 400px;
+ min-height: 90px;
+}
+
+
+#ui-dialog-body.saves{
+   font-family: Future, serif;
+  font-size: 17px;
+  color: black;
+  border: solid 3px #5b0d00;
+  background-image: url('Pics/whiteback.jpg');
+ background-size: 615px 1000px;
+  background-repeat: repeat-y;
+text-align: center;
+  padding-top: 5px;
+    padding-left: 5px;
+  padding-right: 5px;
+  width: 500px;
+  padding-bottom: 8px;
+}
+
+
+#ui-dialog-titlebar{
+     font-family: Lora, serif;
+  padding-left: 60px;
+
+}
+
+
+
+
+
+.opac2{
+ opacity: 0.4;
+  display: inline-block;
+}
+
+
+
+.yardpoi{
+ position: absolute;
+  bottom: 80px;
+  right: 130px;
+}
+
+.story{
+    width: 656px;
+    margin: 0 auto;
+    height: 515px;
+   padding-left: 10px;
+      padding-right: 5px;
+   font-size: 14.7px;
+position: relative;
+       position: relative; left:5px; /*top:2px;*/
+overflow-y:scroll;
+
+}
+
+
+.menufood{
+width: 330px;
+  height: 196px;
+  background-image:url('Pics/setter.jpg');
+background-repeat:no-repeat;
+background-size:330px 196px;
+text-align: left;
+}
+
+
+/* width */
+::-webkit-scrollbar {
+  width: 4px;
+
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  box-shadow: inset 0 0 9px grey;
+
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #8f2b2b;
+
+}
+
+
+
+
+.old2house{
+ position: absolute; 
+  top: 155px;
+  left: 540px;
+}
+
+
+.oldshrine{
+ position: absolute; 
+  top: 335px;
+  left: 600px;
+}
+
+.paddslleft{
+ padding-left:15px; 
+}
+
+.troopboxc{
+ width: 163px;
+  max-height: 0px;
+  position: absolute;
+  top: -20px;
+  left: -10px;
+}
+
+
+
+.scale50b{
+  transform: scale(0.4);
+  padding-bottom: 100px;
+}
+
+
+.slavesides{
+    width: 657px;
+  min-width: 657px;
+    display: inline-block;
+    margin: 0 auto;
+    vertical-align: top;
+    float: left;
+    height: 801px;
+   padding-left: 5px;
+     padding-right: 5px;
+position: relative;
+
+  
+}
+
+
+
+.thorn{
+ position: absolute;
+  bottom: 60px;
+  left: 190px;
+}
+
+
+.bellplace{
+ position: absolute;
+  bottom: 5px;
+  right: 15px;
+}
+
+.letterbox{
+  border: 1px solid black;
+ width: 580px;
+  height: 500px;
+  padding: 10px;
+  font-family: Write;
+  font-weight: bold;
+  font-size: 16px;
+   background-image:url('Pics/letter.jpg');
+background-repeat:no-repeat;
+background-size:650px 580px;
+          box-shadow:0 2px 3px 0px rgba(0,0,0,0.50);
+
+}
+
+
+
+
+
+.alt1home{
+  width:345px;
+    padding-top: 10px;
+font-size: 14px;
+ text-align: center;
+
+}
+
+
+.slup{
+     box-shadow:0 5px 6px 1px rgba(0,0,0,0.55); 
+  filter: brightness(90%);
+}
+
+.slnick{
+    width:140px;
+  height: 40px;
+text-transform: uppercase;
+  font-weight: bold; 
+  background-image: url('Pics/Butt/slbuttlong.png');
+background-repeat:no-repeat;
+background-size:cover;
+}
+
+.padd10top{
+  padding-top: 10px; 
+}
+
+.paddslnik{
+ padding-left:8px; 
+}
+
+.uppernocut{
+ text-transform: uppercase;
+  display: inline-block;
+  padding-left:5px;
+}
+
+.troopboxc{
+ width: 163px;
+  position: absolute;
+  top: -20px;
+  left: -10px;
+  border: 1px solid red;
+}
+
+
+
+.slaveholder{
+    max-width:303px;
+    /*margin: 0 auto;*/
+    height: 158px;
+  border: solid #5b0d00 2px;
+  background-image: url('Pics/troopback.jpg');
+  background-repeat: repeat-y;
+    box-shadow:0 2px 3px 1px rgba(0,0,0,0.25);
+}
+
+.slholderpic{
+position: relative;
+ width: 203px;
+  height: 160px;
+  text-align: center;
+}
+
+.slholderbody{
+  padding: 10px;
+ width: 200px;
+  height: 180px;
+}
+
+
+
+
+.hunting2_number{
+position: absolute;
+  top: 157px;
+  left: 266px;
+  font-family: Future;
+ font-size: 17px;
+  font-weight: bold;
+}
+
+
+
+
+
+
+
+
+/* hovertip v2.0 - Start */
+.hoverTip {
+	display: inline-block;
+	/*top: 4px;*/
+	border-width: 0px;
+
+
+}
+.hoverTipTxt {
+	position: relative;
+	vertical-align: text-bottom;
+	line-height: initial;
+  
+}
+.hoverTipTxt .hoverBox {
+	position: absolute;
+	visibility: hidden;
+}
+.hoverTipTxt:hover .hoverBox, .hoverTipTxt:focus .hoverBox {
+	visibility: visible;
+}
+.hoverBox {
+	padding: 3px 10px;
+	width: intrinsic;  /* Safari/WebKit uses a non-standard name */
+	width: -webkit-max-content;  /* Chrome */
+	width: -moz-max-content;  /* Firefox/Gecko */
+	width: max-content;
+	max-width: 330px;
+	line-height: initial;
+	text-align: left;
+	color: white;
+	background-color: #5e0000;
+font-size: 13px;
+	border: #7f7f7f solid 2px;
+	-webkit-border-radius: 6px;
+	   -moz-border-radius: 6px;
+	        border-radius: 6px;
+	-webkit-box-shadow: 0px 0px 12px 2px rgba(0, 0, 0, 0.75);
+	   -moz-box-shadow: 0px 0px 12px 2px rgba(0, 0, 0, 0.75);
+	        box-shadow: 0px 0px 12px 2px rgba(0, 0, 0, 0.75);
+	z-index: 100;
+text-transform: uppercase;
+}
+.hoverTail::after {
+	content: "";
+	position: absolute;
+	top: 100%;  /* At the bottom of the tooltip */
+	left: 50%;
+	margin-left: -5px;
+	border-width: 8px;
+	border-style: solid;
+	border-color: #7f7f7f transparent transparent transparent;
+	z-index: 100;
+}
+.hoverBox a {
+	-webkit-transition-duration: unset;
+	   -moz-transition-duration: unset;
+	     -o-transition-duration: unset;
+	        transition-duration: unset;
+}
+#ui-bar .hoverBox {
+	max-width: 230px;
+}
+/* hovertip v2.0 - End */
+
+
+
+
+
+.ikaimogen{
+ position: absolute;
+top: 425px;
+  left: 329px;
+  
+}
+
+.ikamarston{
+ position: absolute;
+top: 305px;
+  left: 569px;
+  
+}
+
+
+.ikaswamp{
+ position: absolute;
+top: 347px;
+  left: 715px; 
+}
+
+
+.ikastokke{
+ position: absolute;
+top: 395px;
+  left: 560px; 
+}
+
+
+.ikawatery{
+ position: absolute;
+top: 375px;
+  left: 635px; 
+}
+
+
+.ikakasey{
+ position: absolute;
+top: 470px;
+  left: 483px; 
+}
+
+.ikaraikan{
+ position: absolute;
+top: 480px;
+  left: 666px; 
+}
+
+
+.ikacrow{
+ position: absolute;
+  top: 150px;
+  left: 706px;
+}
+
+.ikared{
+ position: absolute;
+  top: 380px;
+  left: 780px;
+}
+
+.ikareds{
+ position: absolute;
+  top: 430px;
+  left: 730px;
+}
+
+.ikahamilton{
+ position: absolute;
+  top: 250px;
+  left: 766px;
+}
+
+
+.ikawhite{
+ position: absolute;
+  top: 200px;
+  left: 926px;
+}
+
+
+.ikawhiten{
+ position: absolute;
+  top: 120px;
+  left: 1016px;
+}
+
+
+.ikadocks{
+ position: absolute;
+  top: 270px;
+  left: 986px;
+}
+
+
+.ikacrystal{
+ position: absolute;
+  top: 400px;
+  left: 940px;
+}
+
+
+.ikacrystalh{
+ position: absolute;
+  top: 470px;
+  left: 1026px;
+}
+
+
+.ikaprocoms{
+ position: absolute;
+  top: 70px;
+  left: 826px;
+}
+
+
+.ikawest{
+ position: absolute;
+  top: 220px;
+  left: 526px;
+}
+
+
+.ikacrowsu{
+ position: absolute;
+  top: 100px;
+  left: 576px;
+}
+
+
+
+
+
+
+.church{
+ position: absolute;
+  right: 154px;
+  top: 260px;
+}
+
+
+
+
+.leftcorrector{
+ padding-left: 17px; 
+}
+
+
+.econame{
+  width: 160px;
+  padding-left:25px;
+}
+
+.econr{
+  width: 70px;
+}
+
+.ecobox{
+ width:300px;
+  height: 157px;
+}
+
+
+
+
+#wrapper3{
+  padding-top: 5px;
+    padding-left: 5px;
+  padding-right: 5px;
+  padding-bottom: 8px;
+width: 720px;
+ min-height: 50px;
+color: black;
+border: solid 3px #5b0d00;
+  background-image: url('Pics/whiteback.jpg');
+ background-size: 730px 1000px;
+  background-repeat: repeat-y;
+}
+
+
+
+.galleryholder{
+  width: 200px;
+  height: 440px;
+    position: relative;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.slavemarket{
+ position: absolute;
+  right: 145px;
+  top:-25px;
+}
+
+.doctors{
+ position: absolute;
+  left: 360px;
+  top:275px;
+}
+
+.switcher{
+ position: absolute;
+  bottom: 128px;
+  right: 524px;
+}
+
+.toannex{
+ position: absolute;
+  bottom: 25px;
+  right: 526px;
+}
+
+
+.mailbox{
+ min-width:220px;
+  
+ max-width:220px;
+  height: 170px;  
+}
+
+
+.ecoscroll{
+    width:250px;
+  height: 300px;
+text-transform: uppercase;
+  background-image: url('Pics/Stuff/ecoscroll.png');
+background-repeat:no-repeat;
+background-size:250px 300px;
+  position: absolute;
+  bottom: 10px;
+  right: 350px;
+}
+
+
+
+.paddstory{
+ padding-left: 17px; 
+}
+
+.paddstory2{
+ padding-left: 14px; 
+}
+
+
+.shownum{
+ position: absolute;
+  top: 80px;
+  right: 328px;
+  z-index: 10;
+}
+
+
+.traitholder{
+ width: 130px;
+  height: 70px;
+  position: relative;
+  margin: 0 auto;
+  text-align: center;
+}
+
+
+
+.shownumholder{
+position: absolute;
+  margin: 0 auto;
+    left: 0px;
+  right: 0px;
+  bottom: 20px;
+padding-left: 325px;
+}
+
+
+
+.coradrag{
+ position: absolute;
+  bottom: 180px;
+  left: 555px;
+}
+
+.corahouse{
+ position: absolute;
+  bottom: 50px;
+  left: 450px;
+}
+
+.camp1{
+ position: absolute;
+  right: 220px;
+  top: 175px;
+}
+
+.camp2{
+ position: absolute;
+  right: 280px;
+  top: 175px;
+}
+
+.camp3{
+ position: absolute;
+  right: 350px;
+  top: 105px;
+}
+
+
+
+
+
+
+.padd50right{
+ padding-right: 50px; 
+}
+
+.padd50left{
+ padding-left: 50px; 
+}
+
+
+meter.traitmeter::-webkit-meter-optimum-value{
+    background:#940000;
+      border-radius: 3px;
+ width: 150px;
+  height: 14px;
+
+}
+
+meter.traitmeter::-webkit-meter-bar{
+    background:#d4cdcd;
+    border-radius: 3px;
+ width: 150px;
+  height: 14px;
+
+}
+
+
+
+
+.issidcenter{
+  position: relative;
+  max-width: 1300px;
+ margin: 0 auto;
+  text-align: center;
+}
+
+
+.monsterpadd{
+  position: relative;
+ right: 100px; 
+}
+
+
+
+
+.houserules{
+ position: absolute;
+  bottom: 162px;
+  right: 70px;
+}
+
+
+.eninfo{
+ position: absolute;
+  right: 10px;
+  bottom: 10px;
+}
+
+.shownum2{
+ position: absolute;
+  top: 80px;
+  right: 310px;
+  z-index: 10;
+}
+
+
+.combattex{
+ font-size: 10px; 
+ font-weight: bold;
+  min-height: 60px;
+    z-index: 2;
+  text-transform: uppercase;
+}
+
+
+.acabutts{
+ position: absolute;
+  margin: 0 auto;
+  left: 0px;
+  right: 0px;
+  bottom: 155px;
+}
+
+.vendorpos{
+ position: absolute;
+  right: 0px;
+  left:0px;
+  margin: 0 auto;
+}
+
+
+
+.lowbottom4{
+    width:600px;
+    display: inline-block;
+    margin: 0 auto;
+    height: auto;
+    text-align: center;
+    position: absolute; 
+  bottom: -15px;
+  right: 0;
+  left: 0;
+}
+
+
+
+.lowbottom3{
+    width:600px;
+    display: inline-block;
+  padding-left: 4px;
+  padding-right: 5px;  
+  padding-top: 5px;
+    margin: 0 auto;
+    height: auto;
+    text-align: center;
+    position: absolute; 
+  bottom: 13px;
+  right: 0;
+  left: 0;
+}
+
+.marketlink .link-internal{
+ color: black; 
+  font-weight: bold;
+  text-transform: uppercase;
+    letter-spacing: 1px;
+
+}
+
+
+
+
+.post1{
+  position: absolute;
+  bottom: 75px;
+  left: 278px;
+}
+
+.post2{
+  position: absolute;
+  bottom: 98px;
+  left: 167px;
+}
+
+.post3{
+  position: absolute;
+  bottom: 185px;
+  left: 237px;
+}
+
+
+.outhama{
+ position: absolute;
+  left: 440px;
+  top: 300px;
+}
+
+.outavon{
+ position: absolute;
+  left: 570px;
+  top: 490px;
+}
+
+.outcora{
+ position: absolute;
+  right: 330px;
+  top: 50px;
+}
+
+.outtrading{
+ position: absolute;
+  left: 340px;
+  top: 743px;
+}
+
+
+.ha1{
+ position: absolute;
+  top: 202px;
+  left: 438px;
+}
+
+.ha2{
+ position: absolute;
+  top: 100px;
+  left: 459px;
+}
+
+
+
+
+.terminaltest2 {
+  position: absolute;
+  left: 25px;
+  border: 5px gray ridge;
+  width:615px;
+  color: white;
+  background-color: black;
+  background-image: radial-gradient(
+    rgba(0, 150, 0, 0.75), black 140%
+  );
+  height: 490px;
+}
+
+
+
+
+
+.padd10top{
+ padding-top: 10px; 
+}
+
+.ftest{
+ position: absolute;
+  bottom: 260px;
+  left: 750px;
+}
+
+.hamhar{
+ position: absolute;
+  right: 550px;
+  bottom: 0px;
+}
+
+.ham2{
+ position: absolute; 
+   right: 90px;
+  top: 214px;
+  
+}
+
+
+.hunting4_number{
+ position: absolute; 
+  top: 150px;
+  left: 80px;
+    font-family: Future;
+ font-size: 17px;
+  font-weight: bold;
+
+}
+
+.huntblack{
+ position: absolute; 
+  top: 150px;
+  left: 55px;
+}
+
+.stimcount{
+ position: absolute; 
+  font-family: Future;
+  font-size: 12px;
+  left: 16px;
+  z-index: 4;
+  bottom: 1px;
+  color: white;
+  text-align: right;
+width: 20px;
+
+}
+
+.dockpoint{
+ position: absolute;
+  top: 83px;
+  left: 30px;
+}
+
+
+.rebboss{
+ position: absolute;
+  left: 65px;
+  top: 430px;
+}
+
+
+
+
+
+.storycenterbox2{
+  width: 198px;
+  text-align: center;
+ position: absolute;
+  margin: 0 auto;
+  left: 0px;
+  right:0px;
+  bottom: 10px;
+}
+
+
+
+.bank{
+ position: absolute;
+  right: 487px;
+  bottom: 136px;
+}
+
+.tellbox2{
+  display: block;
+    min-width:285px;
+      max-width:285px;
+    position: relative; 
+    margin: 0 auto;
+   padding-right: 5px;
+    padding-left: 5px;
+    vertical-align: bottom;
+    height: 245px;
+  border: solid #5b0d00 4px;
+        border-radius: 5px;
+background-image: url('Pics/troopback.jpg');
+ /*background-size: 660px 1000px;*/
+  background-repeat: repeat-y;
+  box-shadow:0 2px 3px 1px rgba(0,0,0,0.25);
+}
+
+
+.wifeplace{
+ position: absolute;
+  left: 14px;
+  bottom: 0px;
+}
+
+.wifelink{
+ position: absolute;
+  left: 15px;
+  bottom: 8px;
+transform: scale(0.85, 0.85);
+-ms-transform: scale(0.85, 0.85);
+-webkit-transform: scale(0.85, 0.85);
+}
+
+
+.wmenu{
+ position: absolute;
+  bottom: -11px;
+  left: 113px;
+  z-index: 5;
+  transform: scale(0.7, 0.7);
+-ms-transform: scale(0.7, 0.7);
+-webkit-transform: scale(0.7, 0.7);
+}
+
+
+.wcash{
+ position: absolute;
+  bottom: 9px;
+  right: 5px;
+  text-align: center;
+  width: 115px;
+  color: #FFDC28;
+}
+
+.wifebutt{
+ position: absolute;
+  right: 1px;
+}
+
+.vag{
+ position: absolute;
+   bottom: 3px;
+  left:16px;
+}
+
+.spemeter2 meter{
+  display: inline-block;
+  position: absolute;
+  bottom: 42px;
+  left:24px;
+  -webkit-transform: rotate(270deg);
+-moz-transform: rotate(270deg);
+-o-transform: rotate(270deg);
+transform: rotate(270deg);
+}
+
+
+meter.cum::-webkit-meter-optimum-value{
+    background:#f7f7ed;
+ width: 55px;
+  height: 18px;
+    border-radius: 5px;
+
+}
+
+meter.cum::-webkit-meter-bar{
+    background: #bfbfbf;
+ width: 55px;
+  height: 18px;
+    border-radius: 5px;
+
+}
+
+
+meter.cum::-moz-meter-optimum-value{
+    background:#f7f7ed;
+ width: 55px;
+  height: 18px;
+    border-radius: 5px;
+
+}
+
+meter.cum::-moz-meter-bar{
+    background:#bfbfbf;
+ width: 55px;
+  height: 18px;
+    border-radius: 5px;
+
+}
+
+
+
+.storynoscroll{
+    width: 656px;
+    margin: 0 auto;
+    height: 515px;
+   padding-left: 10px;
+      padding-right: 5px;
+   font-size: 14.7px;
+position: relative;
+       position: relative; left:5px; /*top:2px;*/
+}
+
+
+.tutiruler{
+position: absolute;
+  top: 212px;
+  right:570px;
+  width: 35px;
+}
+
+.tutiruler2{
+position: absolute;
+  top: 212px;
+  right:242px;
+  width: 35px;
+}
+
+.keypadholder{
+ position: absolute;
+  top: 104px;
+  width: 298px;
+  left: 58px;
+  
+}
+
+.enterholder{
+ position: absolute;
+  top: 108px;
+  width: 310px;
+  right: 30px;
+  
+}
+
+
+.hireplate{
+position: absolute;
+  right: 30px;
+  top: 25px;
+  width: 280px;
+  height: 160px;
+  z-index: 4;
+    border: solid #5b0d00 2px;
+  background-image: url('Pics/troopback.jpg');
+  background-repeat: repeat-y;
+  box-shadow:0 2px 3px 1px rgba(0,0,0,0.25);
+
+}
+
+
+
+.issidarrow{
+position: absolute; 
+  left: 400px;
+  bottom: -39px;
+}
+
+.issidarrow2{
+position: absolute; 
+  right: 400px;
+  bottom: -39px;
+}
+
+.foadd{
+position: absolute;
+  top: 120px;
+left: 310px;
+}
+
+
+
+.amel1{
+ position: absolute;
+  top:197px;
+  right: 225px;
+}
+
+.amel2{
+ position: absolute;
+  top:237px;
+  right: 390px;
+}
+
+.amel3{
+ position: absolute;
+  top:97px;
+  right: 750px;
+}
+
+.outash{
+ position: absolute;
+  bottom: 100px;
+  right: 280px;
+}
+
+.vendorleftscroll{
+  width:345px;
+  height: 750px;
+    padding-top: 10px;
+font-size: 14px;
+ text-align: center;
+    overflow-y:scroll;
+
+}
+
+
+.craftholder{
+    width:303px;
+    /*margin: 0 auto;*/
+    height: 158px;
+  border: solid #5b0d00 2px;
+  background-image: url('Pics/troopback.jpg');
+  background-repeat: repeat-y;
+    box-shadow:0 2px 3px 1px rgba(0,0,0,0.25);
+}
+
+
+.lowbottom5{
+    width:509px;
+    display: inline-block;
+  padding-left: 0px;
+  padding-right: 0px;  
+  padding-top: 5px;
+    margin: 0 auto;
+    height: auto;
+    text-align: center;
+    position: absolute; 
+  bottom: 63px;
+  right: 0;
+  left: -5px;
+}
+
+
+
+.fullslot{
+  width:337px;
+font-size: 14px;
+ text-align: center;
+}
+
+
+.cancelpro{
+position: absolute;
+  right: 66px;
+  bottom: 15px; 
+}
+
+.craftinfo{
+ transform: scale(0.6);
+position: absolute;
+  left: 306px;
+  bottom: 42px; 
+}
+
+.viewtraits{
+ transform: scale(0.4);
+position: absolute;
+  right: 586px;
+  top: 104px; 
+}
+
+.maus{
+ position: absolute;
+  right: -6px;
+  top: 0px;
+}
+
+.xcraft{
+ position: absolute;
+  top: 136px;
+  right: 190px;
+}
+
+.xcraft2{
+ position: absolute;
+  top: 352px;
+  right: 190px;
+}
+
+.xcraft3{
+ position: absolute;
+  top: 566px;
+  right: 190px;
+}
+
+.reddevil{
+position: absolute;
+  top: 10px;
+  left: 900px;
+}
+
+.anselmarker{
+ position: absolute;
+  right: 150px;
+  top: 255px;
+  
+}
+
+
+.belial{
+  position: absolute;
+  top: 250px;
+  right: 160px;
+  
+}
+
+
+
+.wpcho{
+ position: absolute;
+  bottom: 0px;
+  margin: 0 auto;
+  left: 0px;
+  right: 0px;
+  opacity: 0;
+    z-index: 1;
+}
+
+.wpchob{
+ position: absolute;
+  bottom: 0px;
+  margin: 0 auto;
+  left: 0px;
+  right: 0px;
+    z-index: 0;
+}
+
+.wpcho:hover{
+  opacity: 1;
+}
+
+
+
+.preabutt{
+ position: absolute;
+  right: 470px;
+  top: 75px;
+}
+
+.belows{
+ position: absolute;
+  right: 25px;
+  top: 219px;
+}
+
+.dorms{
+ position: absolute;
+  right: 2px;
+  top: 109px;
+}
+
+
+
+.adri{
+ position: absolute;
+  top: 200px;
+  right: 500px;
+}
+
+.eliamb{
+ position: absolute;
+  left: 647px;
+  top: -30px;
+}
+
+.keller{
+ position: absolute;
+  left: 157px;
+  top: -20px;
+}
+
+.switcher2{
+ position: absolute;
+  right: 660px;
+  bottom: 105px;
+}
+
+
+.reason{
+    width:390px;
+    display: inline-block;
+    margin: 0 auto;
+    vertical-align: bottom;
+    height: 160px;
+  text-align: center;
+  border: 2px ridge #330000;
+    background-image:url('Pics/troopback.jpg');
+background-repeat:no-repeat;
+  background-size: 390px 160px;
+}
+
+
+
+.headholder{
+ width: 130px;
+  height: 70px;
+  position: relative;
+  margin: 0 auto;
+  text-align: center;
+}
+
+
+
+.dockgrave{
+ position: absolute;
+  left: 330px;
+  top: 220px;
+}
+
+.pokerholder{
+  position: absolute;
+  right: 368px;
+  top: 230px;
+  margin: 0 auto;
+  text-align: center;
+    font-weight: bold;
+  font-size: 14px;
+  width: 99px;
+  height:73px;
+  background-image:url('Pics/ch/attriholderthin.png');
+background-repeat:no-repeat;
+background-size:cover;
+
+}
+
+.resholderbig{
+ width: 160px;
+  height: 70px;
+  position: relative;
+  margin: 0 auto;
+  text-align: center;
+}
+
+
+.dockhouse{
+ position: absolute;
+  right: 25px;
+  top: 250px;
+}
+
+
+.savantpos{
+ position: absolute;
+  bottom: 10px;
+  right: 380px;
+  z-index: 2;
+  
+}
+
+
+.diff3{
+ position: absolute;
+  top: 513px;
+  right: 72px;
+transform: scale(0.5);  
+}
+
+
+
+
+.waterymarket{
+ position: absolute;
+  bottom:130px;
+  right: 365px;
+}
+
+.arrowplace{
+ position: absolute;
+  right: 160px;
+  bottom: 82px;
+}
+
+.arrowplace2{
+ position: absolute;
+  right: 320px;
+  bottom: 82px;
+}
+
+.eventoption{
+position: relative;
+ width: 128px;
+  height: 160px;
+  text-align: center;
+  padding-left: 10px;
+}
+
+
+.introleft2{
+    width: 561px;
+  min-width: 511px;
+    display: inline-block;
+    margin: 0 auto;
+    vertical-align: top;
+    float: left;
+    height: 801px;
+   padding-left: 5px;
+     padding-right: 5px;
+  position: relative; 
+  /*left: 3px;*/
+}
+
+
+
+.eventholderpic{
+position: relative;
+ width: 123px;
+  height: 160px;
+  text-align: center;
+}
+
+.eventholderbody{
+  padding: 10px;
+ width: 282px;
+  height: 180px;
+  font-size: 14px;
+}
+
+
+
+.eventholder{
+    width:603px;
+    /*margin: 0 auto;*/
+    height: 168px;
+  border: solid #5b0d00 2px;
+  background-image: url('Pics/troopback.jpg');
+  background-repeat: repeat-y;
+    box-shadow:0 2px 3px 1px rgba(0,0,0,0.25);
+}
+
+
+.ikainfo{
+    width:520px;
+    margin: 0 auto;
+    height: 110px;
+  position: absolute;
+  bottom: 11px;
+ 
+  border: solid #5b0d00 2px;
+  background-image: url('Pics/troopback.jpg');
+  background-repeat: repeat-y;
+    box-shadow:0 2px 3px 1px rgba(0,0,0,0.25);
+}
+
+
+.eventpollpic{
+  border: solid #5b0d00 2px;
+    box-shadow:0 2px 3px 1px rgba(0,0,0,0.25);
+  width: 520px;
+  height:280px;
+}
+
+
+.letterholder{
+ position: absolute;
+  left: 420px;
+  bottom: 95px; 
+}
+
+
+.turn{
+ position: absolute;
+  top: 485px;
+  right: 22px;
+  z-index: 5;
+}
+
+
+.monstermeter{
+ position: absolute;
+  bottom: -65px;
+}
+
+.holder4cor{
+ position: absolute;
+  right: 96px;
+}
+
+.holder3cor{
+ position: absolute;
+  left: 96px;
+}
+
+.targetholder4{
+position: absolute;
+  padding-right: 20px;
+  right: 20px;
+    right: 13px;
+  bottom: -10px;
+  margin: 0 auto;
+  z-index: 5;
+  opacity: 0;
+  height: 90px;
+  width: 190px;
+  color: white;
+}
+
+.thbox4{
+  height: 80px;
+  width: 135px;
+    border: solid #5b0d00 2px;
+  background-image: url('Pics/troopback.jpg');
+  background-repeat: repeat-y;
+    box-shadow:0 2px 3px 1px rgba(0,0,0,0.25);
+color:#5b0d00;
+    line-height: 100%;
+padding-top: 5px;
+}
+
+.targetholder4:hover{
+ opacity: 1; 
+   transition: 0.6s;
+      transition-delay:0.8s;
+
+}
+
+
+
+
+.targetholder3{
+position: absolute;
+  padding-left: 70px;
+  left: 15px;
+    bottom: -19px;
+    right: 0;
+  margin: 0 auto;
+  z-index: 5;
+  opacity: 0;
+  height: 80px;
+  width: 130px;
+  color: white;
+}
+
+.thbox3{
+  height: 63px;
+  width: 135px;
+    border: solid #5b0d00 2px;
+  background-image: url('Pics/troopback.jpg');
+  background-repeat: repeat-y;
+    box-shadow:0 2px 3px 1px rgba(0,0,0,0.25);
+color:#5b0d00;
+      line-height: 100%;
+padding-top: 5px;
+
+}
+
+.targetholder3:hover{
+ opacity: 1; 
+   transition: 0.6s;
+     transition-delay:0.8s; 
+
+}
+
+
+.combatbackground2{
+ position: absolute;
+  z-index: 0;
+  left: 28px;
+  top: 0px;
+}
+
+
+
+
+.slavecount{
+ position: absolute; 
+  font-family: Future;
+  font-size: 12px;
+  left: 47px;
+  bottom: 11px;
+  color: white;
+width: 10px;
+     z-index: 1; 
+
+}
+
+
+.relholder{
+    width:200px;
+    margin: 0 auto;
+    height: 170px;
+      position: relative; 
+
+  border: solid #5b0d00 2px;
+  background-image: url('Pics/troopback.jpg');
+  background-repeat: repeat-y;
+    box-shadow:0 2px 3px 1px rgba(0,0,0,0.25);
+}
+
+
+.scale90{
+  transform: scale(0.15);
+}
+
+.resholdersmall{
+ width: 30px;
+  height: 30px;
+  position: relative;
+  margin: 0 auto;
+  text-align: center;
+}
+
+
+.maxslholder{
+ position: absolute;
+  right: 90px;
+  bottom: 40px;
+  width: 130px;
+}
+
+.ropeholder{
+ position: absolute;
+  right: 110px;
+  bottom: 60px;
+  width: 70px;
+}
+
+.padd5top{
+ padding-top: 5px; 
+}
+
+.padd160right{
+ padding-right: 254px; 
+}
+
+.resholderbig2{
+ width: 180px;
+  height: 163px;
+  position: relative;
+  margin: 0 auto;
+  padding-top: 5px;
+  text-align: left;
+    border: solid #5b0d00 2px;
+  background-image: url('Pics/troopback.jpg');
+  background-repeat: repeat-y;
+    box-shadow:0 2px 3px 1px rgba(0,0,0,0.25);
+
+}
+
+
+
+.relinfo{
+ position: absolute;
+  right: 5px;
+  top: 4px;
+  margin: 0 auto;
+}
+
+.endbutthold{
+ width: 200px;
+  height: 70px;
+  z-index: 2;
+  position: absolute;
+  margin: 0 auto;
+  left: 425px;
+  bottom: 90px;
+  text-align: center;
+}
+
+
+.ikainfo2{
+    width:603px;
+    margin: 0 auto;
+    height: 110px;
+  position: absolute;
+  bottom: 11px;
+ right: -17px;
+  border: solid #5b0d00 2px;
+  background-image: url('Pics/troopback.jpg');
+  background-repeat: repeat-y;
+    box-shadow:0 2px 3px 1px rgba(0,0,0,0.25);
+}
+
+
+.eventpollpic2{
+  position: relative;
+      margin: 0 auto;
+
+  border: solid #5b0d00 2px;
+    box-shadow:0 2px 3px 1px rgba(0,0,0,0.25);
+  width: 520px;
+  height:280px;
+  right: 11px;
+}
+
+
+
+
+.firemap{
+ position: absolute;
+  bottom: 205px;
+  left: 265px;
+}
+
+
+.fachead{
+ position: absolute;
+  margin: 0 auto;
+  bottom: 120px;
+  left: 47.3px;
+  color: white;
+  z-index: 5;
+}
+
+
+.facpic{
+    border: solid #5b0d00 2px;
+    box-shadow:0 1px 4px 2px rgba(0,0,0,0.25);
+  width: 520px;
+}
+
+.resholderbig3{
+ width: 160px;
+  height: 103px;
+  position: relative;
+  margin: 0 auto;
+  padding-top: 5px;
+    border: solid #5b0d00 2px;
+  background-image: url('Pics/troopback.jpg');
+  background-repeat: repeat-y;
+    box-shadow:0 2px 3px 1px rgba(0,0,0,0.25);
+
+}
+
+
+
+
+.watchtower{
+ position: absolute;
+  right: 325px;
+  top: 310px;
+}
+
+.abandswamp{
+ position: absolute;
+  left: 290px;
+  top: 160px;
+}
+
+.isleplace{
+ position: absolute;
+  left: 472px;
+  top: 150px;
+}
+
+
+
+.storybottomdown{
+ position: absolute;
+   margin: 0 auto;
+  left: 0px;
+  right: 0px;
+  bottom: -15px;
+}
+
+
+.enbutt{
+ position: absolute;
+  right: -15px;
+  top: 103px;
+}
+
+.sera{
+ position: absolute;
+  left: 80px;
+  top: 255px;
+}
+
+.infodomholder{
+ position: relative;
+    margin: auto;
+
+  left: -6px;
+  bottom: -16px;
+}
+
+
+.ikacole{
+ position: absolute;
+top: 260px;
+  left: 628px; 
+}
+
+.ikawet{
+ position: absolute;
+top: 309px;
+  left: 662px; 
+}
+
+
+
+.proplace{
+ position: absolute;
+  bottom: 17px;
+  left: 0px;
+  right: -70px;
+  margin: 0 auto;
+}
+
+.eventholderbody2{
+  padding: 10px;
+ width: 405px;
+  height: 180px;
+  font-size: 14px;
+}
+
+.fenrik{
+ position: absolute;
+  top: 70px;
+  left:562px;
+}
+.underworld{
+ position: absolute;
+  top: 310px;
+  left:472px;
+}
+
+.carozza{
+ position: absolute;
+  left: 210px;
+  top:310px;
+}
+
+.hamfort{
+ position: absolute;
+  bottom: 50px;
+  left: 570px;
+}
+
+
+.raistore{
+  Position: absolute;
+top: 35px;
+left: 207px;
+}
+
+.raiinn{
+  Position: absolute;
+top: 250px;
+right: 580px;
+}
+
+.raitemple{
+  Position: absolute;
+top: 245px;
+left: 255px;
+}
+
+.maifather{
+  Position: absolute;
+top: 10px;
+left: 380px;
+}
+
+
+.bellplaceleft{
+ position: absolute;
+  bottom: 9px;
+  left: 3px;
+}
+
+
+
+.kahstore{
+ position: absolute;
+  right: 280px;
+  top: 180px;
+}
+
+.kahtav{
+ position: absolute;
+  right: 500px;
+  top: 240px;
+}
+
+
+.huntr{
+ position: absolute;
+  right: 137px;
+  top: 9px;
+}
+
+.secdoor{
+ position: absolute;
+  right: 0px;
+  top: 95px;
+}
+
+#saves-clear {
+    display: none;
+}
+
+
+
+
+
+/* NEW HOUSE BELOW */
+
+
+
+
+
+.houseactions{
+ position: absolute;
+    margin: 0 auto;
+  left: 0px;
+  right: 0px;
+  top: 320px;
+}
+
+
+.housebottom2{
+ position: absolute;
+  left: 56px;
+    bottom: -280px;
+
+}
+
+.build1{
+ position: absolute;
+  left: 320px;
+  top: 178px;
+}
+
+.butt1{
+ position: absolute;
+  left: 390px;
+  top: 188px;
+}
+
+.butt2{
+ position: absolute;
+  left: 170px;
+  top: 322px;
+}
+
+.butt3{
+ position: absolute;
+  right: 390px;
+  top: 172px;
+}
+
+
+
+.build2{
+ position: absolute;
+  left: 320px;
+  top: 474px;
+}
+
+.build3{
+ position: absolute;
+  right: 310px;
+  top: 168px;
+}
+
+
+.build5{
+ position: absolute;
+  right: 350px;
+  top: 368px;
+}
+
+.yard{
+  position: absolute;
+  margin: 0 auto;
+  left: 0px;
+  right: 0px;
+  border: 1px solid black;
+        box-shadow:0 3px 5px 2px rgba(0,0,0,0.35);
+  width: 950px;
+}
+
+.typepic{
+ 
+  border: 1px solid black;
+        box-shadow:1px 3px 4px 2px rgba(0,0,0,0.35);
+  width: 550px;
+}
+
+.raien1{
+ position: absolute;
+  right: 320px;
+  bottom: 28px;
+}
+
+
+
+.orient{
+ position: absolute;
+  top: 0px;
+  left: 650px;
+}
+
+.transit{
+ position: absolute;
+  top: 150px;
+  left: 260px;
+}
+
+.court{
+ position: absolute;
+  top: 220px;
+  left: 400px;
+}
+
+
+.orientmenu{
+    width:520px;
+    display: inline-block;
+    margin: 0 auto;
+
+    vertical-align: bottom;
+    height: 370px;
+  text-align: left;
+    background-image:url('Pics/setter.jpg');
+background-repeat:no-repeat;
+  border: black solid 2px;
+  background-size: 520px 370px ;
+}
+
+
+
+.amir{
+ position: absolute;
+  left: 550px;
+  top: 350px;
+}
+
+.amir2{
+ position: absolute;
+  right: 270px;
+  top: 60px;
+}
+
+.amir3{
+ position: absolute;
+  right: 110px;
+  top: 0px;
+}
+
+.amir4{
+ position: absolute;
+  left: 150px;
+  top: 400px;
+}
+
+
+.amir5{
+ position: absolute;
+  right: 350px;
+  top: 80px;
+}
+
+.amir6{
+ position: absolute;
+  left: 620px;
+  top: 230px;
+}
+
+
+
+.resholdermed{
+ width: 120px;
+  height: 70px;
+  position: relative;
+  margin: 0 auto;
+  text-align: center;
+}
+
+
+ .ulexsmall .link-internal{
+  margin: 2px auto;
+  display: block;
+  width: 30px;
+    text-align: center;
+  background-color: rgba(114, 0, 0, 0.1);
+  font-family: 'Constantia', sans-serif;
+color: #651A1A;
+  font-weight: bold;
+    letter-spacing: 1px;
+text-decoration: none;
+    text-transform:uppercase;
+  border: 2px solid #651A1A;
+  size:fixed 30px;
+  padding: 2px 5px;
+      font-size:90%;
+        box-shadow:0 1px 2px 0px rgba(0,0,0,0.25);
+}
+
+
+.ulexsmall .link-internal:hover {
+    color: white;
+  background-color: #651A1A;
+}
+
+
+ p.ulexsmallselect{
+  margin: 2px auto;
+  display: block;
+  width: 30px;
+    text-align: center;
+  font-family: 'Constantia', sans-serif;
+color: white;
+  font-weight: bold;
+    letter-spacing: 1px;
+text-decoration: none;
+    text-transform:uppercase;
+  border: 2px solid #651A1A;
+  size:fixed 30px;
+      font-size:90%;
+     padding: 2px 5px;
+   background-color: #651A1A;
+}
+
+
+
+.storytop{
+  position: absolute;
+   margin: 0 auto;
+  left: 0px;
+  right: 0px;
+  top: 13px;
+
+}
+
+html {   scrollbar-width: none; }
+
+.mediumsign{
+   font-weight: bold; 
+  padding-top: 4px;
+  text-align: center;
+ position: relative;
+  width: 250px;
+  height: 56px;
+  top: -5px;
+margin: 0 auto;
+text-transform: uppercase;
+ background-image:url('Pics/Butt/buttbig.png');
+background-repeat:no-repeat;
+}
+
+
+
+.ringholder{
+  position: absolute;
+  margin: 0 auto;
+  left: -88px;
+  right: 0px;
+  top: 9px;
+}
+
+.armsvalue2{
+  width: 108px;
+  height: 63px;
+  display: inline-block;
+  text-align: center;
+       text-transform: uppercase;
+  font-weight: bold;
+  font-size: 13px;
+background-image:url('Pics/ch/armsholder.png');
+
+background-repeat:no-repeat;
+  background-position:center;
+/*background-size:cover;*/
+}
+
+
+.housestats{
+  position: absolute;
+  margin: 0 auto;
+  text-align: center;
+      margin: 0 auto;
+  left: 0px;
+  right: 0px;
+  bottom: 110px;
+}
+
+
+
+.baw {
+  filter: grayscale();
+}
+
+.agecho2{
+    width:200px;
+    display: inline-block;
+    margin: 0 auto;
+    vertical-align: bottom;
+    font-weight: bold;
+    height: 230px;
+  border: solid #5b0d00 2px;
+  /*
+        border-bottom-right-radius: 8px;
+          border-bottom-left-radius: 8px;
+  */
+  background-image: url('Pics/troopback.jpg');
+  background-repeat: repeat-y;
+    box-shadow:0 2px 3px 1px rgba(0,0,0,0.25);
+}
+
+.agechopic2{
+ border-bottom: solid #5b0d00 2px;
+}
+
+.eventholderthin{
+    width:603px;
+    /*margin: 0 auto;*/
+    height: 68px;
+  border: solid #5b0d00 2px;
+  background-image: url('Pics/troopback.jpg');
+  background-repeat: repeat-y;
+    box-shadow:0 2px 3px 1px rgba(0,0,0,0.25);
+}
+
+
+.shownum3{
+ position: absolute;
+  top: 80px;
+  right: 320px;
+  z-index: 10;
+}
+
+
+.build4{
+ position: absolute;
+  right: 314px;
+  top: 480px;
+}
+
+.kira{
+ position: absolute; 
+   left: 649px; 
+   top: 109px; 
+
+}
+
+.mosque{
+ position: absolute; 
+   left: 369px; 
+   top: 253px; 
+
+}
+
+.valuecorrector{
+   position: absolute;
+  top: 0px;
+  right: -75px;
+
+}
+
+
+.cyberc{
+   position: absolute;
+  right: 440px;
+  top: 360px;
+  width: 20px; 
+    height: 20px; 
+ /* opacity: 0; */
+}
+
+
+
+.introrightscroll{
+    width: 618px;
+    min-width: 515px;
+    display: inline-block;
+    height: 801px;
+    margin: 0 auto;
+    position: relative; right: -25px;
+}
+
+
+ .ulvsmall .link-internal{
+  margin: 2px auto;
+  display: block;
+  width: 80px;
+    text-align: center;
+  background-color: rgba(114, 0, 0, 0.1);
+  font-family: 'Constantia', sans-serif;
+color: #651A1A;
+  font-weight: bold;
+    letter-spacing: 1px;
+text-decoration: none;
+    text-transform:uppercase;
+  border: 2px solid #651A1A;
+  size:fixed 30px;
+  padding: 2px 5px;
+      font-size:90%;
+        box-shadow:0 1px 2px 0px rgba(0,0,0,0.25);
+}
+
+
+.ulvsmall .link-internal:hover {
+    color: white;
+  background-color: #651A1A;
+}
+
+
+ p.ulvsmallselect{
+  margin: 2px auto;
+  display: block;
+  width: 80px;
+    text-align: center;
+  font-family: 'Constantia', sans-serif;
+color: white;
+  font-weight: bold;
+    letter-spacing: 1px;
+text-decoration: none;
+    text-transform:uppercase;
+  border: 2px solid #651A1A;
+  size:fixed 30px;
+      font-size:90%;
+     padding: 2px 5px;
+   background-color: #651A1A;
+}
+
+
+
+
+
+
+.shownumholder2{
+position: absolute;
+  margin: 0 auto;
+    left: 0px;
+  right: 0px;
+  top: 20px;
+padding-left: 325px;
+}
+
+
+/*
+.talknames {
+  padding-top: 4px;
+ width: 90px;
+}
+*/
+
+.talkbars {
+  position: absolute;
+ top: 10px;
+  
+  right: 50px;
+  width: 199px;
+  height: 65px;
+      background-image:url('Pics/Butt/talkbar.png');
+background-repeat:no-repeat;
+  background-size: cover;
+}
+
+
+
+.stamina meter{
+  display: inline-block;
+ width: 150px;
+  height: 22px;
+}
+
+
+meter.stamina::-webkit-meter-optimum-value{
+    background:#012b10;
+ width: 150px;
+  height: 14px;
+background: -webkit-gradient(linear, 0% 0%, 0% 100%, from(#6bab2b), color-stop(0.2, #6bab2b), color-stop(0.45, #49751c), color-stop(0.55, #406916), to(#6bab2b));
+
+
+}
+
+
+
+meter.stamina::-webkit-meter-bar{
+    background:black;
+   /* border-radius: 8px;*/
+ width: 150px;
+  height: 14px;
+}
+
+
+
+
+
+/*
+meter.stamina::-moz-meter-optimum-value{
+    background:#870b0b;
+ width: 150px;
+  height: 14px;
+
+}
+meter.stamina::-moz-meter-bar{
+    background:#e6e6e9;
+    border-radius: 8px;
+ width: 150px;
+  height: 14px;
+
+}
+*/
+
+
+.bondhealth meter{
+  display: inline-block;
+ width: 150px;
+  height: 35px;
+}
+
+
+
+meter.bondhealth::-webkit-meter-optimum-value{
+    background:#870b0b;
+ width: 150px;
+  height: 14px;
+background: -webkit-gradient(linear, 0% 0%, 0% 100%, from(#c70202), color-stop(0.2, #c70202), color-stop(0.45, #6b0000), color-stop(0.55, #6b0000), to(#c70202));
+}
+
+
+meter.bondhealth::-webkit-meter-bar{
+    background:black;
+    border-radius: 8px;
+ width: 150px;
+  height: 14px;
+
+}
+
+
+
+.resholder2{
+ width: 80px;
+  height: 30px;
+  position: relative;
+  margin: 0 auto;
+  text-align: center;
+  /*border: 1px solid red;*/
+}
+
+
+
+.resholdt {
+  position: relative;
+  /*border: 1px solid black;*/
+
+  width: 160px;
+  height: 40px;
+  /*
+background-color:rgba(64, 0, 10, 0.1);
+  background-repeat:no-repeat;
+  background-size: cover;
+  */
+}
+
+
+.cellardown{
+ position: absolute;
+  top: 495px;
+  right: 612px;
+}
+
+
+
+
+.journalmaintextlink{
+       font-family: Write;
+       text-transform: uppercase;
+  text-align: center; 
+  font-weight: bold;
+  font-size: 16px;
+  position: absolute;
+  bottom: 60px;
+  left:110px;
+  opacity: 0;
+  z-index: 2;
+text-decoration: none;
+  color: red;
+}
+
+.journalmaintext{
+       font-family: Write;
+       text-transform: uppercase;
+    text-align: center; 
+  font-weight: bold;
+  font-size: 16px;
+  position: absolute;
+  bottom: 60px;
+  left:110px;
+  opacity: 1;
+  color: white;
+    z-index: 1;
+}
+
+.journalmaintextlink:hover{
+  opacity: 1;
+
+}
+
+.journalbacklink{
+         font-family: Write;
+       text-transform: uppercase;
+    font-weight: bold;
+  position: absolute;
+ width: 30px;
+  height: 12px;
+  left: 90px;
+  bottom: 28px;
+  opacity: 0;
+  z-index: 1;
+}
+
+
+.journalback{
+         font-family: Write;
+       text-transform: uppercase;
+    font-weight: bold;
+  position: absolute;
+ width: 30px;
+  height: 12px;
+  left: 90px;
+  bottom: 28px;
+  opacity: 1;
+    z-index: 0;
+}
+
+.journalbacklink:hover {
+  opacity: 1;
+}
+
+.journalholder{
+  position: absolute;
+ width: 240px;
+  height: 350px;
+  top: 322px;
+  left: 30px;
+  text-decoration-line: none;
+
+}
+
+
+#chwrapper{
+     font-family: Future, serif;
+ font-size: 15px;
+border: solid 9px #5b0d00;
+background-image:url('Pics/background.jpg');
+background-repeat:no-repeat;
+background-size:cover;
+padding: 5px;
+width: 936px;
+height: 700px;
+color: black;
+}
+
+.ch1{
+    position: relative;
+  display: inline-block;
+  text-align: center;
+ width: 310px;
+  height: 690px;
+}
+
+.ch2{
+  position: relative;
+  display: inline-block;
+ width: 310px;
+  height: 690px;
+  border-left: solid 3px #5b0d00;
+    text-decoration: none;
+
+}
+
+.ch3{
+    position: relative;
+  display: inline-block;
+ width: 310px;
+  height: 690px;
+  border-left: solid 3px #5b0d00;
+}
+
+
+.invbody{
+ width: 308px;
+  height: 360px;
+    overflow-y: auto;
+  position: absolute;
+  top: 270px;
+}
+
+.invplace2{
+  position: absolute;
+  top: 213px;
+  right: 15px;
+}
+
+.invcho{
+ width: 308px;
+  height: 60px;
+  display: inline-block;
+  bottom: 7px;
+  position: absolute;
+}

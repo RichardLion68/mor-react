@@ -1,0 +1,88 @@
+# Masters of Raana — React port
+
+A React + TypeScript + Vite port of the Twine/SugarCube game in `../operations.html`.
+Local, single-player. The original files are untouched.
+
+**New to this? Start with [`docs/authoring.md`](docs/authoring.md)**: every passage is now a TypeScript file you can edit
+(`src/story/passages/`), with live reload and typed variables. `npm run new:passage -- "Name"` creates a new one.
+
+## Run it
+
+```bash
+cd react-app
+npm install        # once
+npm run dev        # http://localhost:5173
+```
+
+Images, sounds, fonts and mods are served from the game folder through symlinks in `public/`
+(`Pics`, `Sounds`, `Fonts`, `Mods` -> `../../<same name>`), so nothing is copied.
+Do **not** run `npm run build` yet: it would copy ~4 GB of images into `dist/`. Production packaging is a later task.
+
+Press <kbd>`</kbd> (backtick) in the game for the dev panel: jump to any passage, inspect/filter story variables, see engine errors.
+`window.__mor` exposes `{ S, runtime, passages, play, importSaveText, exportSaveText }` in the browser console
+(`S.v` = `$vars`, `S.t` = `_temps`).
+
+## Status
+
+**Phase 2** (done): all 673 passages and the date/time widgets were converted from SugarCube markup into readable, formatted TypeScript
+against a small API (`src/story/api.ts`). Highlights:
+- **Typed state:** `s.cash` (was `$cash`) is checked against `src/story/state.gen.ts` (4,681 variables), so typos are compile errors; `npm run typecheck` is clean.
+- **Live reload:** edit a passage file and the current screen redraws with your game state kept; new files register themselves.
+- **Same behaviour:** rendering all passages from your 3 real saves matches the original (565-570 identical + ~101 failing identically of 673 per save;
+  only cosmetic meter markup and one test artifact differ); the click-through bot found 0 errors with identical coverage to the markup engine.
+- **Content bugs surfaced** by the compiler: `docs/analysis/content-bugs.md` (11 real mistakes in the original text, kept as-is and annotated).
+- `?markup` in the URL runs the old markup engine for comparison. The conversion tool is guarded (it would overwrite hand edits).
+- **Folders:** passages are grouped into 15 areas (`src/story/passages/combat/`, `locations/`, `npcs/`, ...); see the table in `docs/authoring.md`.
+
+**Milestone 1** (done): extractor, SugarCube parser/runtime, dependency map, Lobby -> Intro -> character creation -> Home playable.
+
+**Milestone 2** (done): fidelity testing against the original with your real saves, plus the missing pieces it exposed.
+
+- **Old `.save` files import** (Save dialog -> *Load from disk*). The port now saves in SugarCube's own format, so saves
+  move **both ways** between this app and the Twine build. Slots (13) and disk saves both work.
+- **Differential test:** all 675 passages rendered in both engines from each of your 3 real saves (late game; one mid-combat), same seeded randomness.
+  Result per save: **~99% of passages identical or failing identically** (e.g. 571 identical + 101 same-failure of 673 on the newest save).
+  Remaining differences are test artifacts: `StoryInit`, and passages whose output depends on random numbers (the original consumes one extra random per load).
+  See `docs/testing.md` to repeat the test.
+- **Random-walk bot:** 4,500 real clicks across the 3 saves (56-77 distinct passages each): **0 engine errors**.
+- Fixed along the way (all found by the diff): `<<nobr>>` handling, `is not`, bold/italic nesting, `@@#id;..@@` spans, `@attr="expr"`,
+  external links, `<<timed>>`/`<<linkreplace>>` markup, `<<textbox>>` attributes, bracket-balanced `[[link][setter]]`,
+  `<<print>>`/naked `$vars` now render markup stored in variables, meters, `String.format`, passage tags as classes on `<body>`,
+  and background music **playlists**.
+
+| Piece | Where |
+|---|---|
+| Extractor (Twine HTML -> JSON/CSS) | `tools/extract.mjs` (one-time) |
+| Parser, expression translator, renderer, macros | `src/engine/` |
+| Dialog, audio + playlists, meters, hovertips, saves | `src/engine/*.ts` |
+| React shell + dev panel | `src/App.tsx`, `src/DevPanel.tsx` |
+| Dependency / variable map | `npm run analyze` -> `docs/analysis/` |
+| Parser health check | `npm run parse-check` |
+| Differential testing + bot | `tools/diff-*`, `tools/relay.mjs`, `docs/testing.md` |
+
+## Known gaps / next steps
+
+- **Not hand-played yet:** nobody has played combat, quests, scavenging, slave management, or the sex scenes end to end in the port.
+  The diff and bot show they *render* and *navigate* identically/without errors, but long multi-step flows (a whole combat, a quest chain) deserve a real playthrough.
+- **Mods:** `Sandman` and `Animations` are picture/video packs; the code that uses them was already migrated. See `docs/mods.md` (`npm run check:mods` reports what is installed).
+- **Audio** is simple: `<<audio fadein/fadeout>>` timing is approximate; browsers block sound until the first click.
+- **Content issues in the original** (`docs/analysis/report.md`): 78 references to passages that don't exist, 21 passages nothing links to,
+  48 passages with unclosed `<div>`/`<center>` (SugarCube tolerates these; the port does too).
+- **Bundle size:** the TypeScript passages total ~28 MB of source; fine for local dev, but production packaging (code-splitting, excluding `public/Pics`) is still to do.
+
+## Layout
+
+```
+public/passages.json   extracted story (generated; loaded at startup)
+src/data/              base.css (SugarCube core) + story.css (the game's 120 KB stylesheet)
+src/story/             the game itself: api.ts (vocabulary), passages/<area>/*.ts, widgets.ts, state.gen.ts, index.ts
+src/engine/            runtime, markup parser (legacy ?markup mode), renderer, dialog, audio, meters, saves
+docs/original/         the original user script, for reference
+docs/analysis/         generated graph/variable reports
+docs/authoring.md      how to add and change story content
+docs/mods.md           mods: how they plug in, install check, what is missing here
+docs/testing.md        how to run the differential tests
+tools/                 extract, parse-check, analyze, diff harness/relay/compare
+```
+
+`story.css` had one typo fixed during import (`opacity; 1;` -> `opacity: 1;`); re-running `tools/extract.mjs` would overwrite it.

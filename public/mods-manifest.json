@@ -1,0 +1,58 @@
+{
+ "generated": "2026-11-12T20:39:19.933Z",
+ "mods": [
+  {
+   "name": "Animations",
+   "installed": true,
+   "files": 475,
+   "bytes": 1041932714,
+   "folders": 31,
+   "videos": 475,
+   "referencedBy": [
+    "economy/Service",
+    "slaves/Actives"
+   ]
+  },
+  {
+   "name": "Sandman",
+   "installed": true,
+   "files": 4455,
+   "bytes": 606927202,
+   "folders": 34,
+   "videos": 0,
+   "referencedBy": [
+    "combat/Arena",
+    "core/SlavePics",
+    "economy/Service",
+    "events/RanCheck",
+    "home/PEngine2",
+    "slaves/Actives"
+   ]
+  },
+  {
+   "name": "Videos",
+   "installed": false,
+   "referencedBy": [
+    "combat/Arena",
+    "combat/LootRoom",
+    "slaves/SMenu2"
+   ]
+  }
+ ],
+ "zips": [
+  {
+   "mod": "Animations",
+   "zip": "Animations(085 Public)June 19.zip",
+   "inZip": 31,
+   "installed": 31,
+   "missingFolders": []
+  },
+  {
+   "mod": "Sandman",
+   "zip": "Sandman_mod(March 6 2025).zip",
+   "inZip": 34,
+   "installed": 34,
+   "missingFolders": []
+  }
+ ]
+}
