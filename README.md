@@ -6,6 +6,12 @@ Local, single-player. The original files are untouched.
 **New to this? Start with [`docs/authoring.md`](docs/authoring.md)**: every passage is now a TypeScript file you can edit
 (`src/story/passages/`), with live reload and typed variables. `npm run new:passage -- "Name"` creates a new one.
 
+## Version control (git)
+
+This folder is a git repository (branch `main`). Game media (`Pics`, `Sounds`, `Fonts`, `Mods`) is **not** tracked; it lives next to the app.
+Typical loop: `git status`, `git add -A`, `git commit -m "Add Wizard Tower quest"`; `git log --oneline` to browse, `git restore <file>` to undo an edit,
+`git diff` to see what changed. Nothing is pushed anywhere (there is no remote).
+
 ## Run it
 
 ```bash
