@@ -160,6 +160,15 @@ export default function p_DispWp() {
     t.name = 'Combat Staff';
     text(' ');
   }
+  if (t.slot === 'ss') {
+    text(' ');
+    t.damage = '13';
+    text(' ');
+    t.ap = false;
+    text(' ');
+    t.name = 'The Silver Sword';
+    text(' ');
+  }
   if (t.slot === 'knife') {
     text(' ');
     t.damage = '7';

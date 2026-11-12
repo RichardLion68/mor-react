@@ -174,6 +174,10 @@ export default function p_SlaveInfo() {
                   if (s.ran_traitadvoc >= 1) {
                     html('Advocate<br>');
                   }
+                  text(' ');
+                  if (s.ran_traitanal >= 51) {
+                    html('Anal fixation<br>');
+                  }
                   text('  ');
                   if (s.ran_traitartisan >= 51) {
                     html('Artisan<br>');
@@ -208,7 +212,7 @@ export default function p_SlaveInfo() {
                   }
                   text('  ');
                   if (s.ran_traitemo >= 50) {
-                    html('Detatched<br>');
+                    html('Detached<br>');
                   }
                   text('  ');
                   if (s.ran_traitdom >= 51) {
@@ -231,6 +235,10 @@ export default function p_SlaveInfo() {
                     html('Frigid<br>');
                   }
                   text('  ');
+                  if (s.ran_traitin >= 1) {
+                    html('Inbred<br>');
+                  }
+                  text('  ');
                   if (s.ran_traitjaded >= 50) {
                     html('Jaded<br>');
                   }
@@ -241,6 +249,10 @@ export default function p_SlaveInfo() {
                   text('  ');
                   if (s.ran_traitpure <= 24) {
                     html('Malevolent<br>');
+                  }
+                  text(' ');
+                  if (s.ran_traitman >= 30) {
+                    html('Manhunter<br>');
                   }
                   text(' ');
                   if (s.ran_traitmat >= 51) {
@@ -333,6 +345,14 @@ export default function p_SlaveInfo() {
                   text('  ');
                   if (s.ran_traittech >= 51) {
                     html('Techie<br>');
+                  }
+                  text('  ');
+                  if (s.ran_traitstima >= 100) {
+                    html('Tendstim allergy<br>');
+                  }
+                  text('  ');
+                  if (s.ran_traittrad >= 75) {
+                    html('Traditionalist<br>');
                   }
                   text('  ');
                   if (s.ran_traitun >= 1) {

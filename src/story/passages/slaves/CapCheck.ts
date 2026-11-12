@@ -50,7 +50,12 @@ export default function p_CapCheck() {
       s.neen === 26 ||
       s.neen === 27 ||
       s.neen === 28 ||
-      s.neen === 29)
+      s.neen === 29 ||
+      s.neen === 54 ||
+      s.neen === 55 ||
+      s.neen === 56 ||
+      s.neen === 57 ||
+      s.neen === 58)
   ) {
     t.noc = true;
   }

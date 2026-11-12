@@ -34,9 +34,17 @@ export default function p_NewRanSetters() {
     s.aback4 = either(38, 39, 41, 37);
     text(' ');
   }
-  if (s.aback4 === 41 && s.lossroll >= 3) {
+  if (s.aunob >= 2) {
     text(' ');
-    s.aback4 = either(38, 39, 41, 37);
+    t.aunobroll = random(1, 80);
+    text(' ');
+    t.aunobroll -= s.aunob;
+    text(' ');
+    if (t.aunobroll <= 0 && (s.aback === 35 || s.aback === 36 || s.aback === 41)) {
+      text(' ');
+      s.aback = either(34, 29, 30, 38, 39, 37);
+      text(' ');
+    }
     text(' ');
   }
   if (s.aback4 === 41) {
@@ -117,7 +125,7 @@ export default function p_NewRanSetters() {
   if (s.aback4 === 39) {
     t.formermistress = true;
   }
-  if (s.aback4 === 42) {
+  if (s.aback4 === 42 && s.weatherroll <= 4) {
     text('  ');
     if (s.redtidewar >= 7 && s.redend >= 7) {
       text(' ');

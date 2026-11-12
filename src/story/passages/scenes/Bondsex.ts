@@ -227,13 +227,19 @@ export default function p_Bondsex() {
                 text(' ');
                 t.rant2 = random(1, 10);
                 text(' ');
+                delete t.autodis;
+                text(' ');
+                if (t.bondf.girlid === 23 && t.npc.girlid === 218) {
+                  t.autodis = true;
+                }
+                text(' ');
                 if (t.randinc <= 1) {
                   html(' <strong>Spectator:</strong> ');
                   show(t.bondf.girlname, '_bondf.girlname');
                   text(' ');
                   show(t.bondf.last, '_bondf.last');
                   html('<br><strong>Effect:</strong>   ');
-                  if (t.bondf.likesadist <= 9) {
+                  if (t.bondf.likesadist <= 9 || t.autodis === true) {
                     html('<div class="red">Disgusted!</div><br>');
                     if (t.bondf.arousal >= -5) {
                       html('<strong>Arousal:</strong> -1.<br>');
@@ -353,7 +359,12 @@ export default function p_Bondsex() {
                     text(' ');
                   }
                   text('  ');
-                  if (t.bondf.likesadist <= 39 && t.bondf.kind >= 60 && t.bondf.likesadist >= 10) {
+                  if (
+                    t.bondf.likesadist <= 39 &&
+                    t.bondf.kind >= 60 &&
+                    t.bondf.likesadist >= 10 &&
+                    t.autodis !== true
+                  ) {
                     html('<div class="red">Displeased!</div><br>');
                     if (t.bondf.masterlove >= 40) {
                       html('<strong>Affection:</strong> -1.<br>');
@@ -383,7 +394,13 @@ export default function p_Bondsex() {
                     html('<br><br>');
                   }
                   text('  ');
-                  if (t.bondf.likesadist <= 39 && s.bondskill >= 80 && s.fuckskill >= 80 && t.rant2 <= 3) {
+                  if (
+                    t.bondf.likesadist <= 39 &&
+                    s.bondskill >= 80 &&
+                    s.fuckskill >= 80 &&
+                    t.rant2 <= 3 &&
+                    t.autodis !== true
+                  ) {
                     text(' Despite ');
                     if (t.bondf.sex === 0) {
                       text('her');
@@ -403,7 +420,7 @@ export default function p_Bondsex() {
                     html('<br><br>');
                   }
                   text('  ');
-                  if (t.bondf.likesadist >= 40 && t.bondf.likesadist <= 59) {
+                  if (t.bondf.likesadist >= 40 && t.bondf.likesadist <= 59 && t.autodis !== true) {
                     html('<div class="green">Aroused!</div><br>');
                     if (t.bondf.arousal <= 8) {
                       html('<strong>Arosual:</strong> +1.<br>');
@@ -412,7 +429,7 @@ export default function p_Bondsex() {
                     text(' ');
                   }
                   text('  ');
-                  if (t.bondf.likesadist >= 60) {
+                  if (t.bondf.likesadist >= 60 && t.autodis !== true) {
                     html('<div class="green">Very aroused!</div><br>');
                     if (t.bondf.arousal <= 13) {
                       html('<strong>Arosual:</strong> +1.<br>');
@@ -421,7 +438,7 @@ export default function p_Bondsex() {
                     text(' ');
                   }
                   text(' ');
-                  if (t.bondf.likesadist >= 40) {
+                  if (t.bondf.likesadist >= 40 && t.autodis !== true) {
                     text(' ');
                     el('strong', {}, () => {
                       show(t.bondf.girlname, '_bondf.girlname');

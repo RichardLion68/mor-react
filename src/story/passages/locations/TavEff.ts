@@ -222,6 +222,14 @@ export default function p_TavEff() {
             t.tavscore += 25;
             t.ch += 10;
           }
+          text(' ');
+          if (t.tavi.traitnobi >= 50) {
+            t.tavscore += 15;
+          }
+          text(' ');
+          if (t.tavi.traitnobi >= 100) {
+            t.tavscore += 15;
+          }
           text('     ');
           if (t.taviroll === 2 && t.tavi.traitextro <= 99) {
             t.tavi.traitextro += 1;
@@ -394,6 +402,14 @@ export default function p_TavEff() {
         text(' ');
         if (t.taviprost.prostscore >= 500) {
           t.taviscore += 20;
+        }
+        text(' ');
+        if (t.tavi.traitnobi >= 50) {
+          t.taviscore += 15;
+        }
+        text(' ');
+        if (t.tavi.traitnobi >= 100) {
+          t.taviscore += 15;
         }
         text(' ');
         if (t.taviprost.girlid === 198 || t.taviprost.age >= 40) {

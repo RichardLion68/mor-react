@@ -26,6 +26,8 @@ export default function p_House() {
     el('div', { id: 'introwrapper' }, () => {
       include('GirlCheck');
       text(' ');
+      include('GuardPool');
+      text(' ');
       t.npcs2 = 0;
       text(' ');
       for (t.testnpc of values(s.npc)) {

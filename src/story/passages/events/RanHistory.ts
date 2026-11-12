@@ -78,6 +78,17 @@ export default function p_RanHistory() {
   if (t.back <= 1 || t.back1 <= 4 || t.back2 <= 2) {
     t.hard = 1;
   }
+  if (t.npc.girlid === 100 && t.npc.newrandie !== true && t.npc.girlname === 'Julie') {
+    text(' ');
+    t.parback = -100;
+    text('  ');
+    t.sp = 100;
+    text('  ');
+    t.spec = 100;
+    text('  ');
+    t.specblock = true;
+    text(' ');
+  }
   if (t.npc.girlid === 138) {
     t.parback = -128;
   }
@@ -111,6 +122,62 @@ export default function p_RanHistory() {
         text(':');
       });
       html(' <em>xx</em><br>');
+    }
+    text(' ');
+    if (t.parback === -100) {
+      html(
+        ' <strong>You:</strong> <em>' +
+          "Alright, Julie. What's your story? Who were your parents and why did they abandon you?</em><br><br>" +
+          '<strong>Julie:</strong> ',
+      );
+      el('em', {}, () => {
+        html(
+          "(Long pause) I… i don't remember much about my father. He died when I was little, maybe five or six. People said he worked too hard and ate too little, but that's how most people lived where I grew up. Unless they become denaar addicts. <br>" +
+            '<br>' +
+            ' Mother lasted longer; and she tried, really hard, at first. Took washing, cleaning, whatever people would pay her for. We moved around a lot, mostly cheap rooms and places where nobody asked questions. Things got worse when I was about eleven. She started owing people money, then she disappeared for days at a time. She had a sweet face and I understood what she did when I became older… <br>' +
+            '<br>' +
+            " Anyway… One morning she just never came back. I waited three days before the landlord threw me out. So... I suppose that's when I became a real urchin. I was twelve. <br>" +
+            '<br>' +
+            ' At first, I thought I could manage by myself. I had this stupid idea that I would just find work somewhere and everything would sort itself out. Instead, I learned very quickly that nobody wants to hire a skinny twelve-year-old girl unless they want something else from her.  <br>' +
+            '<br>' +
+            ' So, I began to steal. Food mostly. Bread, fruit, dried fish, whatever I could grab without getting caught. Sometimes clothes too, mostly from shipments coming out of the assembly plants. <br>' +
+            '<br>' +
+            ' I slept in sheds, abandoned buildings, under market stalls. There were other kids like me, and sometimes we stayed together because it was safer, but those groups never lasted. Someone got sick, someone disappeared, someone joined a gang, someone decided your boots looked better on them. As an urchin, you learn quickly not to get too attached. <br>' +
+            '<br>' +
+            " Later, when I got older, I got better at surviving. I learned which streets were safe, which guards could be bribed with half a bottle, which merchants would beat you and which would only shout if you took somethin'. <br>" +
+            '<br>' +
+            " I carried messages, scavenged ruins, cleaned tables, helped unload carts... anything that gave me food or a few coins. I got many… perverted offers, but I swore I'd never walk the path of my mother. To sell my body like that.  <br>" +
+            '<br>' +
+            ' (Long pause) The swamp came later. There were fewer people out there, which meant fewer people trying to rob you, but more things trying to eat you. I still preferred the swamp though. (Laughs) At least wrool cats are honest about what they want. <br>' +
+            '<br>' +
+            ' Funny thing is... after a while, you stop thinking of yourself as homeless. The world just become home. <br>' +
+            '<br>' +
+            " Anyway, it was out there, in that miserable swamp of all places, that I finally found something I hadn't really had before. True friendship. <br>" +
+            '<br> Especially ',
+        );
+        show(s.interro_spec, '$interro_spec');
+        html(
+          ", who looked out for me when no one else did, shared food when there wasn't much to spare, and somehow managed to make that place feel a little less lonely. <br>" +
+            '<br>' +
+            " In the end, that friendship probably saved my life. As you probably already know, there was a gang looking for me. Bad people. The sort who didn't just rob you and move on. They wanted to take me, sell me, put my body to work somewhere I would never get away from. <br>" +
+            '<br>' +
+            ' I had been hiding from them for weeks, changing places whenever I thought they were getting close. Thanks to ',
+        );
+        show(s.interro_spec, '$interro_spec');
+        text(', I am now here, in a much better place');
+        if (t.npc.masterlove <= 19) {
+          text(' (fake smile)');
+        }
+        text('. ');
+        if (t.npc.likesadist >= 70 || t.npc.willpower <= 4) {
+          html(
+            '<br><br>' +
+              ' (Long pause) At the home of a venerable Master who I willingly serve with my body. I have now finally found home.  ',
+          );
+        }
+        text(' ');
+      });
+      html('<br>');
     }
     text(' ');
     if (t.parback === -128) {
@@ -159,7 +226,7 @@ export default function p_RanHistory() {
           '<br>' +
           ' Anyway… We were able to make our living at Burakumin, north of that beautiful Hakusan town called Raikan. Until the Black Scorpion came. They enslaved some of my kin, those who were fortunate enough managed to escape his clutches but ended up unemployed. <br>' +
           '<br>' +
-          " I was not a fortunate one… After working the fields as a slave, I was sold to Duncan's Crew a few years back, for the petty sum of two thousand raanic dollars. </em>" +
+          " I was not a fortunate one… After working the fields as a slave, I was sold to Duncan's Crew for the petty sum of two thousand raanic dollars. </em>" +
           '<br>',
       );
     }
@@ -670,9 +737,9 @@ export default function p_RanHistory() {
         ' <strong>You:</strong> <em>' +
           'Little Talika. Girlfriend of the great Haruto Pai. Please, tell me, how was your life together with that esteemed martial artist? And who were you before ending up with him?</em>' +
           '<br><br><strong>Talika:</strong> <em>' +
-          "Ehm… Well. I guess there is nothing holding me back now that he's… dead. I accept I have a new Master. Mr. Pai was indeed a </em>" +
+          "Ehm… Well. I guess there is nothing holding me back now that he's… defeated. I accept I have a new Master. Mr. Pai was indeed a </em>" +
           'master<em>' +
-          ' too. In many ways. He taught me history, philosophy and the Geiro way – how to use the sword. He also instructed me in the arts of pleasuring a man – especially how to please him. He had some peculiar kinks that I had to… press through to become a Master myself, according to his lectures. <br>' +
+          ' too. In many ways. He taught me history, philosophy and the Geiro way – how to use the sword. <br>' +
           '<br>' +
           ' Our life together was mostly spent in poverty, however. He was a great man with many ideas but most were not applicable here in Ikaanos. My primary chore was to comfort and please him when he was feeling down, which was very often in the last couple of months before his death. <br>' +
           '<br>' +
@@ -5605,6 +5672,39 @@ export default function p_RanHistory() {
         html(' <em>xx</em> ');
       }
       text(' ');
+      if (t.sp === 100) {
+        html(' <strong>You:</strong> ');
+        el('em', {}, () => {
+          text('Alright, ');
+          show(t.girlname, '_girlname');
+          text(
+            '. Tell me more about your parents. You remember what your father worked with? And how was your mother? ',
+          );
+        });
+        html('<br><br>');
+        el('strong', {}, () => {
+          show(t.girlname, '_girlname');
+          text(':');
+        });
+        html(
+          ' <em>' +
+            'Hmm… Alright, Sir. My father did whatever work he could get, I think. Loading carts, repairing roofs, cutting timber around Lakka Maar... that sort of thing. Nothing important. He was away a lot, and when he was home, he was usually too tired to say much. <br>' +
+            '<br>' +
+            ' I remember his hands more than his face. (Short pause) Big, cracked hands. He used to lift me up with one arm like I weighed nothing. <br>' +
+            '<br> Mother was... different. <br><br>' +
+            " She loved me. I know she did. But she wasn't exactly the sort of mother people tell nice stories about, considering she sold herself after father died. <br>" +
+            '<br>' +
+            " I remember men coming to our shack, and she'd tell me to go outside for a while or sit somewhere and keep quiet. I thought they were friends at first…  <br>" +
+            '<br> When I got older, I understood and I hated it. <br><br>' +
+            ' Not her, exactly... just what she did. Sometimes I was ashamed to walk beside her because people knew, even if it was a rather common profession in my area. Especially if you were cute, like my mom. That also drew a different kind of crew – people who paid ten times the normal amount, but were also ten times more dangerous.  <br>' +
+            '<br>' +
+            " (Long sigh) She could be kind when things were good. She'd brush my hair, sing old songs from Earth, save little pieces of candy for me. But when money was bad, or she'd been drinking, she could become angry and distant. Sometimes she'd disappear for a day or two and leave me alone. <br>" +
+            '<br>' +
+            " It's strange. (Bulging eyes) I spent years being angry with her, and now I'd give almost anything to sit in that awful little room with her again.</em>" +
+            ' ',
+        );
+      }
+      text(' ');
       if (t.sp === 21) {
         html(' <strong>You:</strong><em>Alright, "Miss Dixon". Tell me more about your parents.</em><br><br>');
         el('strong', {}, () => {
@@ -7412,7 +7512,14 @@ export default function p_RanHistory() {
     text(' ');
     if (t.spec >= 1) {
       text(' ');
-      if (t.spec >= 1 && t.spec <= 200 && t.spec !== 107 && t.spec !== 138) {
+      if (
+        t.spec >= 1 &&
+        t.spec <= 200 &&
+        t.spec !== 107 &&
+        t.spec !== 138 &&
+        t.spec !== 100 &&
+        t.specblock === undefined
+      ) {
         html(
           ' <strong>You:</strong> <em>' +
             'Alright. We know each other pretty well by now. Is it something about your past… or anything, really, that you want to tell me? Got any secrets I should know about?</em>' +
@@ -7458,6 +7565,35 @@ export default function p_RanHistory() {
           html('<br><br> captured after combat texts goes here. ');
         }
         text(' ');
+      }
+      text(' ');
+      if (t.spec === 100) {
+        html(
+          ' <strong>You:</strong> <em>' +
+            "That's a sad story. Although not very uncommon in a place like Ikaanos. Anyway, got something interesting to share? Maybe an anecdote or an experience that left a lasting impression?</em>" +
+            '<br><br>',
+        );
+        el('strong', {}, () => {
+          show(t.girlname, '_girlname');
+          text(':');
+        });
+        html(
+          ' <em>Yeah. I have something. It still brings me nightmares sometimes…  <br><br>' +
+            ' When I was fourteen, I found this old church out in Marston Swamps. Half of it had sunk into the mud, and all my friends said it was cursed, so naturally I decided I had to see what was inside. <br>' +
+            '<br>' +
+            " I thought I might find something worth selling at Redhaven market. Merchandise, metal, maybe relics. Instead, I found people. They were cultists, I suppose. A dozen of them, maybe more, all wearing these dirty robes and standing around some kind of stone altar. They were chanting, burning things in bowls... I couldn't understand a word of it. <br>" +
+            '<br>' +
+            ' After a while, I tried to leave quietly, but one of them spotted me. They caught me before I made it outside and threw me into a cage in one of the lower rooms. I was there for two days. <br>' +
+            '<br>' +
+            ' They barely spoke to me. Just brought water once and kept saying I\'d been "chosen" as their vessel. That word still makes my skin crawl. <br>' +
+            '<br>' +
+            ' On the second night, there was a storm. Water started pouring through the roof, everyone was running around upstairs, and one of the cage hinges had rusted almost completely through. <br>' +
+            '<br> I kicked it until my foot bled and eventually, it broke. <br><br>' +
+            " I crawled through a drainage tunnel, spent half the night waist-deep in swamp water and didn't stop moving until sunrise. <br>" +
+            '<br>' +
+            ' Of course, I never went back, and I stopped exploring abandoned temples alone after that. Almost.</em>' +
+            ' ',
+        );
       }
       text(' ');
       if (t.spec === 201) {

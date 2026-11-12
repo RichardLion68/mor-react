@@ -401,6 +401,32 @@ export default function p_ChrSheet() {
                   html('<br>');
                 }
                 text(' ');
+                if (s.quest_bro >= 0 && s.quest_bro <= 45) {
+                  html('<div class="invholder">THE LAST RELATIVE</div>');
+                  el('div', { class: 'invitem' }, () => {
+                    action('THE LAST RELATIVE', () => {
+                      s.tutorial = 37;
+                      text(' ');
+                      popup('ChrSheet');
+                    });
+                    html('<br><div class="smalltex"><br></div>');
+                  });
+                  html('<br>');
+                }
+                text(' ');
+                if (s.quest_bro >= 50 && s.quest_bro <= 52) {
+                  html('<div class="invholder">LADY WERNADSKA</div>');
+                  el('div', { class: 'invitem' }, () => {
+                    action('LADY WERNADSKA', () => {
+                      s.tutorial = 388;
+                      text(' ');
+                      popup('ChrSheet');
+                    });
+                    html('<br><div class="smalltex"><br></div>');
+                  });
+                  html('<br>');
+                }
+                text(' ');
                 if (s.quest_mstones >= 1 && s.quest_mstones <= 19) {
                   html('<div class="invholder">THE MAGIC STONES</div>');
                   el('div', { class: 'invitem' }, () => {
@@ -743,19 +769,6 @@ export default function p_ChrSheet() {
                   el('div', { class: 'invitem' }, () => {
                     action('LOST GIRLS', () => {
                       s.tutorial = 20;
-                      text(' ');
-                      popup('ChrSheet');
-                    });
-                    html('<br><div class="smalltex"><br></div>');
-                  });
-                  html('<br>');
-                }
-                text(' ');
-                if (s.quest_bro >= 0) {
-                  html('<div class="invholder">THE LAST RELATIVE</div>');
-                  el('div', { class: 'invitem' }, () => {
-                    action('THE LAST RELATIVE', () => {
-                      s.tutorial = 37;
                       text(' ');
                       popup('ChrSheet');
                     });
@@ -1481,6 +1494,10 @@ export default function p_ChrSheet() {
                     html('9<br><br>');
                   }
                   text(' ');
+                  if (s.activeweapon === 'ss') {
+                    html('13<br><br>');
+                  }
+                  text(' ');
                   if (s.activeweapon === 'sledge') {
                     html('15<br><br>');
                   }
@@ -1611,6 +1628,10 @@ export default function p_ChrSheet() {
                   text(' ');
                   if (s.activeweapon === 'staff') {
                     text('Med.');
+                  }
+                  text(' ');
+                  if (s.activeweapon === 'ss') {
+                    text('Fast');
                   }
                   text(' ');
                   if (s.activeweapon === 'sledge') {
@@ -3083,6 +3104,44 @@ export default function p_ChrSheet() {
                       if (s.ownspear >= 2) {
                         text('x');
                         show(s.ownspear, '$ownspear');
+                      }
+                    }
+                    html('<br>');
+                  }
+                  text(' ');
+                  if (s.ownss >= 1) {
+                    text(' ');
+                    if (s.activeweapon !== 'ss' || s.newweapons === true) {
+                      el('div', { class: 'invholder' }, () => {
+                        text('THE SILVER SWORD ');
+                        if (s.ownss >= 2) {
+                          text('x');
+                          show(s.ownss, '$ownss');
+                        }
+                      });
+                      el('div', { class: 'invitem' }, () => {
+                        action(
+                          () => {
+                            text('THE SILVER SWORD ');
+                            if (s.ownss >= 2) {
+                              text('x');
+                              show(s.ownss, '$ownss');
+                            }
+                          },
+                          () => {
+                            s.activeweapon = 'ss';
+                            s.rangedequip = false;
+                            s.meleeequip = true;
+                            s.take = 1;
+                            popup('ChrSheet');
+                          },
+                        );
+                      });
+                    } else {
+                      text('The SILVER SWORD ');
+                      if (s.ownss >= 2) {
+                        text('x');
+                        show(s.ownss, '$ownss');
                       }
                     }
                     html('<br>');

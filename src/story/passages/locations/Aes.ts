@@ -180,7 +180,7 @@ export default function p_Aes() {
                 }
               });
               el('div', { class: 'resholderbig' }, () => {
-                if (s.quest_aes11 <= 0 && s.quest_aes7 >= 2) {
+                if (s.quest_aes11 <= 1 && s.quest_aes7 >= 2) {
                   link('The armory', 'Aes', () => {
                     s.facmi = 11;
                   });
@@ -1772,6 +1772,35 @@ export default function p_Aes() {
           if (s.facmi === 11) {
             text(' ');
             t.tradesman = true;
+            text(' ');
+            if (
+              s.quest_aes11 === 1 &&
+              s.action1 !== true &&
+              s.action2 !== true &&
+              s.action3 !== true &&
+              s.action4 !== true
+            ) {
+              html(
+                ' I have been tasked with delivering supplies to the Aesir Armory in Odensborg. <br><br><strong>' +
+                  'Task:</strong> Deliver 50 Coilguns. ',
+              );
+              if (s.aes11_task1 === 1) {
+                html('<div class="green">(COMPLETED!)</div>');
+              }
+              html('<br><strong>Task:</strong> Deliver 10 Plasma rifles. ');
+              if (s.aes11_task2 === 1) {
+                html('<div class="green">(COMPLETED!)</div>');
+              }
+              html('<br><strong>Task:</strong> Deliver 500 MAG Ammunition. ');
+              if (s.aes11_task3 === 1) {
+                html('<div class="green">(COMPLETED!)</div>');
+              }
+              html('<br><strong>Task:</strong> Deliver 100 Energy cells. ');
+              if (s.aes11_task4 === 1) {
+                html('<div class="green">(COMPLETED!)</div>');
+              }
+              html('<br>');
+            }
             text(' ');
             if (s.quest_aes11 === 0) {
               html(

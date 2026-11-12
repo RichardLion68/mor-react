@@ -8395,7 +8395,7 @@ export default function p_GenBuy() {
     if (s.faction.ikaanos.prosp <= 4) {
       t.price += 1;
     }
-    if (s.faction.ikaanos.prosp <= 14 && s.faction.ikaanos.prosp >= 5) {
+    if (s.faction.ikaanos.prosp <= 14) {
       t.price += 2;
     }
     if (s.faction.ikaanos.prosp >= 75) {

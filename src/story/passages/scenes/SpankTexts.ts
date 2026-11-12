@@ -2238,6 +2238,27 @@ export default function p_SpankTexts() {
     }
     text(' ');
   }
+  text('  ');
+  t.bratran = random(1, 12);
+  text(' ');
+  if (t.npc.discipline < 60) {
+    t.bratran += 1;
+  }
+  text(' ');
+  if (
+    s.justspanked >= 1 &&
+    s.action === 3 &&
+    t.npc.pain >= 6 &&
+    t.npc.traitbrat >= 51 &&
+    t.bratran <= 2 &&
+    (t.npc.afraid >= 5 || t.npc.respect >= 15)
+  ) {
+    html('<br><br>');
+    show(s.girlnames, '$girlnames');
+    html(' <strong>Bratty trait value (-1)</strong> has decreased! ');
+    t.npc.traitbrat -= 1;
+    text(' ');
+  }
   if (s.picback === true) {
     text(' ');
     delete s.picback;

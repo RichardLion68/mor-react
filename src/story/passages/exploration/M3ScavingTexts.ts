@@ -9007,7 +9007,7 @@ export default function p_M3ScavingTexts() {
       text(' ');
       s.daycount += 1;
       html(
-        " After asking one of the door guards about Mr. Hansen, you're escorted to the backside of the large, medieval-inspired apartment complex, where your guide points toward a sorry-looking elderly man that's currently busy tending to a garden area with a rake. <br>" +
+        " After asking one of the door guards about Mr. Hansen, you're escorted to the backside of the large, medieval-inspired apartment complex, where your guide points toward a sorry-looking elderly man who's currently busy tending to a garden area with a rake. <br>" +
           '<br><strong>Guard:</strong> ',
       );
       el('em', {}, () => {
@@ -9059,11 +9059,11 @@ export default function p_M3ScavingTexts() {
       html(
         ' <strong>You:</strong> <em>What happened to it? Where is it now?</em><br><br><strong>' +
           'Mr. Hansen:</strong> <em>' +
-          'I had to sell it. I sold it back to its former owner, a warlord known as The Mad Preacher. He lives in a small castle south of Darkmere. (Long pause) I bought it from him back in the 70ies, and he supposedly got it from a scavenger. Lucky find. He made a great deal; I lost $40,000 buying it at an over-price and then selling it back. I only had ten days to come up with the money before…</em>' +
+          'I had to sell it. I sold it back to its former owner, a warlord known as The Mad Preacher. He lives in a small castle south of Darkmere. (Long pause) I bought it from him back in the 70s, and he supposedly got it from a scavenger. Lucky find. He made a great deal; I lost $40,000 buying it overpriced and then selling it back. I only had ten days to come up with the money before…</em>' +
           '<br><br>' +
           ' The old man continues to mumble for at least a minute, proclaiming his innocence, how the Two Moons have abandoned him and how miserable everything around him is. <br>' +
           '<br>' +
-          ' Eventually, he turns silent, picks up his racket and continues with what he was doing before you entered the garden. <br>' +
+          ' Eventually, he turns silent, picks up his rake and continues with what he was doing before you entered the garden. <br>' +
           '<br><strong>Mr. Hansen:</strong> <em>' +
           " Go speak with The Mad Preacher. But you'll need either an army or a heavy purse to pry it from his grasp. Word is, he uses it in his twisted rites - so I doubt he'll give it up easily.</em>",
       );
@@ -9180,7 +9180,7 @@ export default function p_M3ScavingTexts() {
         } else {
           text('them');
         }
-        text(' like retched animals. ');
+        text(' like wretched animals. ');
       });
       html(
         '<br><br><strong>Mad Preacher:</strong> <em>' +
@@ -12397,7 +12397,7 @@ export default function p_M3ScavingTexts() {
           );
         } else {
           text(
-            "'Living here' does require a strong devotion, however. We are constantly getting harassed by zealots and raider gangs. Arvannis have its own militia, but they are poorly equipped against adversaries with a military background. Thirty crossbows and quarterstaffs are now match against five automatic rifles. Even a small company of soldiers can do great harm against our community.",
+            "'Living here' does require a strong devotion, however. We are constantly getting harassed by zealots and raider gangs. Arvannis have its own militia, but they are poorly equipped against adversaries with a military background. Thirty crossbows and quarterstaffs are no match against five automatic rifles – even a small company of soldiers could do great harm against our community.",
           );
         }
         text(' ');

@@ -1214,7 +1214,7 @@ export default function p_GenSell() {
             text(' ');
             t.off = 200;
             text(' ');
-            if (s.faction.ikaanos.prosp <= 6) {
+            if (s.faction.ikaanos.prosp >= 70) {
               t.off += 10;
             }
             text(' ');
@@ -1238,7 +1238,7 @@ export default function p_GenSell() {
             text(' ');
             t.off = 2000;
             text(' ');
-            if (s.faction.ikaanos.prosp <= 6) {
+            if (s.faction.ikaanos.prosp >= 75) {
               t.off += 100;
             }
             text(' ');
@@ -1262,8 +1262,8 @@ export default function p_GenSell() {
             text(' ');
             t.off = 6000;
             text(' ');
-            if (s.faction.ikaanos.prosp <= 6) {
-              t.off += 500;
+            if (s.faction.ikaanos.prosp >= 75) {
+              t.off += 300;
             }
             text(' ');
             if (t.marseffect === true) {
@@ -1286,7 +1286,7 @@ export default function p_GenSell() {
             text(' ');
             t.off = 6;
             text(' ');
-            if (s.faction.ikaanos.prosp <= 6) {
+            if (s.faction.ikaanos.prosp >= 75) {
               t.off += 1;
             }
             text(' ');
@@ -1310,7 +1310,7 @@ export default function p_GenSell() {
             text(' ');
             t.off = 2;
             text(' ');
-            if (s.faction.ikaanos.prosp <= 6) {
+            if (s.faction.ikaanos.prosp >= 75) {
               t.off += 1;
             }
             text(' ');
@@ -1700,6 +1700,14 @@ export default function p_GenSell() {
             text(' ');
           }
           text(' ');
+          if (s.event === 131) {
+            html(' SCRAP METAL<br><br>');
+            image(s.imgpath + 'Stuff/scrap.png');
+            text(' ');
+            t.off = 0.5;
+            text(' ');
+          }
+          text(' ');
         });
       });
     });
@@ -1724,6 +1732,9 @@ export default function p_GenSell() {
   }
   if (t.cap2 >= 50000) {
     t.off *= 0.35;
+  }
+  if (s.diff >= 3 && t.off >= 100) {
+    t.off *= 0.85;
   }
   t.off = Math.round(t.off);
   el('div', { class: 'vendorinfonew vendorpos center' }, () => {
@@ -7517,6 +7528,53 @@ export default function p_GenSell() {
         );
       }
       text(' ');
+    }
+    text(' ');
+    if (s.event === 131) {
+      html('<center><strong>OFFERED PRICE: $0.5</strong></center>');
+      el('center', {}, () => {
+        html('<strong>Owned:</strong> ');
+        show(s.scrap, '$scrap');
+        text(' units');
+      });
+      html('<br>');
+      el('div', { class: 'row' }, () => {
+        if (s.scrap >= 10) {
+          el('div', { class: 'sellbutt ulvendorhalf' }, () => {
+            link('x10', s.passa, () => {
+              s.cash += 5;
+              s.scrap -= 10;
+              s.removebutt = true;
+            });
+          });
+        } else {
+          html('<div class="sellbutt ulvendorhalfown">x10</div>');
+        }
+        text('   ');
+        if (s.scrap >= 100) {
+          el('div', { class: 'sellbutt ulvendorhalf' }, () => {
+            link('x100', s.passa, () => {
+              s.cash += 50;
+              s.scrap -= 100;
+              s.removebutt = true;
+            });
+          });
+        } else {
+          html('<div class="sellbutt ulvendorhalfown">x100</div>');
+        }
+        text('   ');
+        if (s.scrap >= 1000) {
+          el('div', { class: 'sellbutt ulvendorhalf' }, () => {
+            link('x1,000', s.passa, () => {
+              s.cash += 500;
+              s.scrap -= 1000;
+              s.removebutt = true;
+            });
+          });
+        } else {
+          html('<div class="sellbutt ulvendorhalfown">x1,000</div>');
+        }
+      });
     }
   });
   t.event = s.event;

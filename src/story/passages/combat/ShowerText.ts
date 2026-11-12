@@ -849,7 +849,7 @@ export default function p_ShowerText() {
       html('<br><br>');
     }
     text(' ');
-    if (s.chance >= 1 && s.willpower >= 1) {
+    if (s.chance >= 1 && s.willpower >= 1 && s.likesadist <= 39) {
       text('  ');
       if (s.bathroom === 1) {
         s.pic = 80;
@@ -4117,6 +4117,8 @@ export default function p_ShowerText() {
           );
           if (s.bathroom <= 2) {
             text(' ');
+            s.pic = 85;
+            text(' ');
             if (s.descroll3 === 1) {
               text('You have no trouble pushing ');
               show(s.girlname, '$girlname');
@@ -4678,6 +4680,8 @@ export default function p_ShowerText() {
         if (s.facecum === true) {
           text(' ');
           t.npc.cumface += 1;
+          text(' ');
+          t.cum = true;
           text(' You pull out from ');
           show(s.girlnames, '$girlnames');
           html(' mouth and dump your load over her face in a splattering display of humiliation. <br><br>');
@@ -4883,8 +4887,9 @@ export default function p_ShowerText() {
                 'She swallows your load without hesitation and licks her lips suggestively at you while standing up. ',
               );
               if (t.cumaddict === true) {
+                show(s.girlname, '$girlname');
                 text(
-                  "She looks unusually satisfied and leans back with a broad smile on her face – a smile that doesn't fade for several minutes.",
+                  " looks unusually satisfied and leans back with a broad smile on her face – a smile that doesn't fade for several minutes.",
                 );
               }
               text(' What a good girl.');

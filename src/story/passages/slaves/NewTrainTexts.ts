@@ -1945,7 +1945,15 @@ export default function p_NewTrainTexts() {
         s.chance -= 30;
       }
       text(' ');
-      if (s.cs2_dex >= 120) {
+      if (s.cs2_dex >= 120 && s.cs2_body >= 3 && s.cs2_sex === 0) {
+        s.chance -= 130;
+      }
+      text(' ');
+      if (s.cs2_dex >= 120 && s.cs2_body >= 7 && s.cs2_sex === 1) {
+        s.chance -= 130;
+      }
+      text(' ');
+      if (s.cs2_dex >= 130) {
         s.chance -= 130;
       }
       text(' ');
@@ -2063,7 +2071,15 @@ export default function p_NewTrainTexts() {
         s.chance -= 30;
       }
       text(' ');
-      if (s.cs3_dex >= 120) {
+      if (s.cs3_dex >= 120 && s.cs3_body >= 3 && s.cs3_sex === 0) {
+        s.chance -= 130;
+      }
+      text(' ');
+      if (s.cs3_dex >= 120 && s.cs3_body >= 7 && s.cs3_sex === 1) {
+        s.chance -= 130;
+      }
+      text(' ');
+      if (s.cs3_dex >= 130) {
         s.chance -= 130;
       }
       text(' ');
@@ -2181,7 +2197,15 @@ export default function p_NewTrainTexts() {
         s.chance -= 30;
       }
       text(' ');
-      if (s.cs4_dex >= 120) {
+      if (s.cs4_dex >= 120 && s.cs4_body >= 3 && s.cs4_sex === 0) {
+        s.chance -= 130;
+      }
+      text(' ');
+      if (s.cs4_dex >= 120 && s.cs4_body >= 7 && s.cs4_sex === 1) {
+        s.chance -= 130;
+      }
+      text(' ');
+      if (s.cs4_dex >= 130) {
         s.chance -= 130;
       }
       text(' ');

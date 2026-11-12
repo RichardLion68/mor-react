@@ -213,7 +213,9 @@ export default function p_SeduceText2() {
             if (s.likesadist >= 40) {
               text(' ');
               if (s.descroll2 === 1) {
-                text('Mmm…. I’d really like those strong, manly hands to strangle me when you pound my ass later!');
+                text(
+                  'Mmm…. I’d really like those strong, manly hands to control me when you pound my ass later… Mmmh… Yes…',
+                );
               }
               text(' ');
               if (s.descroll2 === 2) {
@@ -240,7 +242,9 @@ export default function p_SeduceText2() {
                 text('.');
               }
               text(' ');
-              s.arousal += 2;
+              if (s.arousal < t.sedarousalcap) {
+                s.arousal += 2;
+              }
               text(' ');
               s.stress -= 1;
               text(' ');
@@ -527,7 +531,9 @@ export default function p_SeduceText2() {
           text(' ');
         });
         text(' ');
-        s.arousal += 1;
+        if (s.arousal < t.sedarousalcap) {
+          s.arousal += 1;
+        }
         text(' ');
       }
       text(' ');
@@ -557,13 +563,15 @@ export default function p_SeduceText2() {
         text(' ');
         if (s.descroll >= 4) {
           text(
-            'Your massage works wonders! The girl has wound down and seems to be drifting in and out of a meditative sleep. This will greatly reduce her stress and leave a lasting impact on her Happiness. ',
+            'Your massage works wonders. The girl has wound down and seems to be drifting in and out of a meditative sleep. This will greatly reduce her stress and leave a lasting impact on her Happiness. ',
           );
           s.happiness += 1;
           s.stress -= 1;
         }
         text(' ');
-        s.arousal += 1;
+        if (s.arousal < t.sedarousalcap) {
+          s.arousal += 1;
+        }
         text(' ');
         s.pain -= 1;
         text(' ');
@@ -769,8 +777,8 @@ export default function p_SeduceText2() {
         text('slave');
       }
       text(' completely naked by removing her ');
-      show(s.ubodypar, '$ubodypar');
-      text(' t. ');
+      show(s.ubodypart, '$ubodypart');
+      text('. t. ');
     }
     text(' ');
     if (s.action === 8) {
@@ -1199,7 +1207,7 @@ export default function p_SeduceText2() {
         text(' ');
       }
       text(' ');
-      if (s.likesadist >= 40) {
+      if (s.likesadist >= 60 && s.arousal <= 9) {
         s.arousal += 1;
       }
       text(' ');
@@ -1371,7 +1379,9 @@ export default function p_SeduceText2() {
       text(' ');
       s.bra = 0;
       text(' ');
-      s.arousal += 2;
+      if (s.arousal < t.sedarousalcap) {
+        s.arousal += 2;
+      }
       text(' ');
     }
     text(' ');
@@ -1469,7 +1479,7 @@ export default function p_SeduceText2() {
       text(' ');
       s.pants = 0;
       text(' ');
-      if (s.likesadist >= 50) {
+      if (s.likesadist >= 50 && s.arousal <= 10) {
         s.arousal += 2;
       }
       text(' ');
@@ -1623,7 +1633,9 @@ export default function p_SeduceText2() {
       text(' ');
       s.pants = 0;
       text(' ');
-      s.arousal += 2;
+      if (s.arousal < t.sedarousalcap) {
+        s.arousal += 2;
+      }
       text(' ');
       s.kissround = 0;
       text(' ');
@@ -1713,7 +1725,7 @@ export default function p_SeduceText2() {
         );
       }
       text(' ');
-      if (s.likesadist >= 40) {
+      if (s.likesadist >= 40 && s.arousal <= 9) {
         s.arousal += 1;
       }
       text(' ');
@@ -1931,7 +1943,9 @@ export default function p_SeduceText2() {
       text(' ');
       s.panties = 0;
       text(' ');
-      s.arousal += 2;
+      if (s.arousal < t.sedarousalcap) {
+        s.arousal += 2;
+      }
       text(' ');
       s.refuse1 = false;
       text(' ');
@@ -2086,7 +2100,10 @@ export default function p_SeduceText2() {
             text(
               "An enticed, submissive look confirms that you've also succeeded in taking her lust several steps forward with your actions.",
             );
-            s.arousal += 1;
+            if (s.arousal <= 10) {
+              s.arousal += 1;
+            }
+            text(' ');
           }
           text(' ');
         }
@@ -2577,7 +2594,9 @@ export default function p_SeduceText2() {
       text(' ');
       s.action7d = true;
       text(' ');
-      s.arousal += 1;
+      if (s.arousal < t.sedarousalcap) {
+        s.arousal += 1;
+      }
       text(' ');
     }
     text(' ');

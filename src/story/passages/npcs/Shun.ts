@@ -1,6 +1,6 @@
 // Migrated from Twine passage "Shun" (tags: gray no-transition nobr).
 import { either, el, html, image, include, link, random, s, show, t, text } from '../../api';
-import { addmins } from '../../widgets';
+import { addhours, addmins } from '../../widgets';
 
 export const meta = { name: 'Shun', tags: ['gray', 'no-transition', 'nobr'] };
 
@@ -529,6 +529,10 @@ export default function p_Shun() {
             }
             text(' ');
             if (s.daikrounds === 3) {
+              text(' ');
+              addhours(1);
+              text(' ');
+              s.daycount += 10;
               text(' ');
               t.gambling = true;
               text(' ');

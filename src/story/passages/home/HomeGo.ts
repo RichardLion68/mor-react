@@ -659,6 +659,20 @@ export default function p_HomeGo() {
       text(' ');
     }
     text(' ');
+    if (s.wopos === 171) {
+      text(' ');
+      hovertip('Exit', () => {
+        el('div', { class: 'homebutt lighthover' }, () => {
+          imageLink(s.imgpath + 'Butt/out.png', 'Maps', () => {
+            s.wopos = 170;
+            s.break = true;
+            s.music = 1;
+          });
+        });
+      });
+      text(' ');
+    }
+    text(' ');
     if (
       s.wopos === 100 ||
       s.wopos === 105 ||
@@ -673,6 +687,7 @@ export default function p_HomeGo() {
       s.wopos === 136 ||
       s.wopos === 140 ||
       s.wopos === 160 ||
+      s.wopos === 170 ||
       t.atms === true ||
       t.nogohome === true
     ) {

@@ -52,7 +52,7 @@ export default function p_Enemy1() {
   if (s.enemy1_state === 0) {
     html('<div class="combattex"><div class="tex2px"><br></div><br><br><br><br></div>');
     el('div', { class: 'cpic' }, () => {
-      if (s.enemy1_taken === 1) {
+      if (s.enemy1_taken === 1 || (s.combat >= 200 && s.enemy1_health <= 0)) {
         text(' ');
         include('EnemyInfo');
         text(' ');

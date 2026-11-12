@@ -4339,12 +4339,12 @@ export default function p_MScavingTexts() {
             text(' ');
           });
           text(' ');
-          if (t.ran2 <= 3 && s.melee < t.npc.melee + 5) {
+          if (t.ran2 <= 3 && s.melee < t.npc.melee + 5 && s.melee <= 129) {
             s.melee += 1;
             html('<br><br> Your <strong>Melee skill (+1)</strong> has increased! ');
           }
           text(' ');
-          if (t.ran2 <= 3 && t.npc.melee < s.melee) {
+          if (t.ran2 <= 3 && t.npc.melee < s.melee && t.npc.melee <= 129) {
             s.av_melee += 1;
             t.npc.melee += 1;
             html("<br><br> Rebecca's <strong>Melee skill (+1)</strong> has increased! ");
@@ -10330,7 +10330,7 @@ export default function p_MScavingTexts() {
           '<br>' +
           ' Three men, one older and two younger ones, probably in their early 20s, are standing around one of the burning heaps of garbage, laughing and talking cheerfully. <br>' +
           '<br><strong>Young man (1):</strong> <em>' +
-          'Yeah, she spreads her legs for two silver dollars. And you can fuck her for hours if you want to. That deenar is a blessing in many ways!</em>' +
+          'Yeah, she spreads her legs for two silver dollars and you can fuck her for hours if you want to. That denaar is a blessing in many ways!</em>' +
           '<br><br><strong>Old man:</strong> <em>Damn, I wish my pecker was as str…</em><br><br>' +
           ' The group of men suddenly notice your presence and turn around, looking irritated at the intruder.<br>' +
           '<br><strong>Old man:</strong> <em>And who the fuck are you? Here to sell?</em> ',
@@ -10571,7 +10571,7 @@ export default function p_MScavingTexts() {
           ' Unfortunately, this area is currently occupied by a band of hostile vagrants.   ',
       );
       if (t.genmerc !== undefined) {
-        text(' ');
+        html('<br><br>');
         el('strong', {}, () => {
           show(t.genmerc, '_genmerc');
           text(':');
@@ -12405,7 +12405,7 @@ export default function p_MScavingTexts() {
           );
           el('em', {}, () => {
             text('Can I help you, Sir? ');
-            if (s.palcred <= 1000 && s.credit <= 99999) {
+            if (s.palcred < 1000 && s.credit <= 99999) {
               text("You're not allowed to be here.");
             }
           });
@@ -16758,7 +16758,7 @@ export default function p_MScavingTexts() {
           '<br><br><strong>Averil:</strong> <em>' +
           "Ehm, that would probably be a very thrilling experience (grin). … You know I've carried him with me all this time. Mr. Yoshida gave me a gift the night before I left for Kymanto. One of the handcuff rings that bound me during my first night at his camp. Somehow, I cannot get rid of it. <br>" +
           '<br> He said: "This will always remind you of who your real master is, my flower." </em><br><br>' +
-          ' Avril turns quiet and stares out over the beautiful Red River Basin. ',
+          ' Averil turns quiet and stares out over the beautiful Red River Basin. ',
       );
       if (t.genmerc !== undefined) {
         html('<br><br>');

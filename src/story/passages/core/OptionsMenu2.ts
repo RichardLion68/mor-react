@@ -333,6 +333,31 @@ export default function p_OptionsMenu2() {
                 }
               });
             });
+            el('div', { class: 'row ulvsmall padd70right' }, () => {
+              html(
+                '<div class="resholderbig tex19px future padd20left"><div class="left"><strong>SEX SOUNDS</strong>' +
+                  '</div></div>',
+              );
+              el('div', { class: 'resholder' }, () => {
+                if (s.sexeffect === true || s.sexeffect === undefined) {
+                  text(' ');
+                  link('Off', 'OptionsMenu2', () => {
+                    s.sexeffect = false;
+                  });
+                } else {
+                  html('<p class="ulvsmallselect">Off</p>');
+                }
+              });
+              el('div', { class: 'resholder' }, () => {
+                if (s.sexeffect === false) {
+                  link('On', 'OptionsMenu2', () => {
+                    s.sexeffect = true;
+                  });
+                } else {
+                  html('<p class="ulvsmallselect">On</p>');
+                }
+              });
+            });
             if (s.vol === 1) {
               t.volshow = 10;
             }

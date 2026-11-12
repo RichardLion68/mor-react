@@ -83,7 +83,14 @@ export default function p_Golden() {
             text(' ');
           }
           t.dine = true;
-          if (s.av_wear === 'formal' || s.av_wear === 'formal2' || s.av_wear === 'eden' || s.age <= 17) {
+          if (
+            s.av_wear === 'formal' ||
+            s.av_wear === 'formal2' ||
+            s.av_wear === 'eden' ||
+            s.age <= 17 ||
+            (s.girlid === 56 && s.av_wear === 'casual') ||
+            s.credit >= 500000
+          ) {
             t.ok1 = true;
           }
           if (s.slave1state >= 1) {
@@ -962,7 +969,7 @@ export default function p_Golden() {
                 s.round === 2 &&
                 s.goldwine >= 2 &&
                 s.gonnadragon === true &&
-                (t.npc.girlid <= 17 || t.npc.girlid === 51 || t.npc.girlid === 54)
+                (t.npc.girlid <= 17 || t.npc.girlid === 51 || t.npc.girlid === 54 || t.npc.girlid === 56)
               ) {
                 text(' ');
                 if (s.action10b !== true) {
@@ -1054,6 +1061,15 @@ export default function p_Golden() {
               text(' ');
               link("Arizona's table", 'M3Scaving', () => {
                 s.m3scaving = 23;
+                s.adpos = 0;
+              });
+              text(' ');
+            }
+            text(' ');
+            if (s.gonnadragon !== true && s.quest_bro === 52 && s.daycount >= 167) {
+              text(' ');
+              link("Iryna's table", 'M4Scaving', () => {
+                s.m4scaving = 29;
                 s.adpos = 0;
               });
               text(' ');

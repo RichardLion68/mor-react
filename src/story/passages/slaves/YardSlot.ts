@@ -903,7 +903,7 @@ export default function p_YardSlot() {
                       " Unfortunately, you have to arrange a one-man-show as there's no one else present right now.<br><br>" +
                         "You've regained <strong>3 Stamina points</strong>!",
                     );
-                    s.stampoint += 3;
+                    s.stampoints += 3;
                     text(' ');
                   } else {
                     text(' All participants (');

@@ -1112,7 +1112,7 @@ export default function p_HouseR2() {
           });
         });
         t.yes = false;
-        if (s.likesadist >= 40 || s.traitnymfo >= 75 || s.traitperv >= 51) {
+        if (s.likesadist >= 50 || s.traitnymfo >= 75 || s.traitperv >= 51) {
           t.yes = true;
         }
         if (s.likesadist >= 25 && t.npc.sex === 1) {
@@ -1473,6 +1473,12 @@ export default function p_HouseR2() {
         text(' ');
         if (t.npc.assigned >= 0 || t.npc.status <= 4 || t.npc.status >= 9) {
           t.showma = true;
+        }
+        text('  ');
+        if (t.npc.status === 5 && (t.npc.willpower <= 14 || t.npc.respect >= 30)) {
+          text(' ');
+          t.showma = true;
+          text(' ');
         }
         text(' ');
         if (t.showma === true && t.npc.dayblock !== 19) {

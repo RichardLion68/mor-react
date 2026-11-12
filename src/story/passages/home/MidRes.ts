@@ -26,7 +26,35 @@ export default function p_MidRes() {
     delete s.mayorint;
   }
   include('HouseIni');
+  text('    ');
+  if (s.grittermsold === 2) {
+    text(' ');
+    delete s.gritterm;
+    text(' ');
+    delete s.gritteramount;
+    text(' ');
+    delete s.grittermsold;
+    text(' ');
+  }
+  text(' ');
+  if (s.grittermdur >= 1) {
+    text(' ');
+    s.grittermdur += 1;
+    text(' ');
+  }
   text('  ');
+  if (s.grittermdur >= 7) {
+    text(' ');
+    delete s.gritterm;
+    text(' ');
+    delete s.gritteramount;
+    text(' ');
+    delete s.grittermsold;
+    text(' ');
+    delete s.grittermdur;
+    text(' ');
+  }
+  text(' ');
   if (s.faction !== undefined) {
     text('  ');
     if (s.faction.viking.state >= 1) {
@@ -40,6 +68,12 @@ export default function p_MidRes() {
       if (s.quest_aes2 >= 4 && s.quest_aes2 <= 19) {
         text(' ');
         s.quest_aes2 += 1;
+        text(' ');
+      }
+      text('  ');
+      if (s.quest_bro >= 30 && s.quest_bro < 37) {
+        text(' ');
+        s.quest_bro += 1;
         text(' ');
       }
       text('  ');
@@ -405,7 +439,9 @@ export default function p_MidRes() {
     }
     text('  ');
   }
-  text('    ');
+  text('   ');
+  s.kah_captain = random(1, 6);
+  text('   ');
   if (s.gym1 === 0) {
     s.gym1 = 25;
   }
@@ -758,15 +794,13 @@ export default function p_MidRes() {
   text('   ');
   if (s.sats !== undefined) {
     text('  ');
-    s.sats.male += random(-1, 1);
+    s.sats.male += random(-2, 2);
     text(' ');
     s.sats.fem += random(-1, 1);
     text(' ');
     s.sats.watery += random(-1, 1);
     text(' ');
     s.sats.crystal += random(-1, 1);
-    text(' ');
-    s.sats.male += random(-1, 1);
     text('  ');
     if (s.faction.ikaanos.lib <= 74) {
       text(' ');
@@ -1782,10 +1816,16 @@ export default function p_MidRes() {
     }
     text(' ');
   }
-  text(' ');
+  text('  ');
   if (s.ownnanite >= 1) {
     text(' ');
     t.ra = random(2, 15);
+    text('  ');
+    if (s.npc.av56.dayblock === 14 && s.npc.av56.state >= 1 && s.npc.av56.bondage <= 0 && s.npc.av56.health >= 5) {
+      text(' ');
+      t.ra *= 3;
+      text(' ');
+    }
     text(' ');
     s.nanites += t.ra;
     text(' ');

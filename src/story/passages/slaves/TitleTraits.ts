@@ -188,18 +188,23 @@ export default function p_TitleTraits() {
       text(' ');
       if (t.npc.oralxp >= 30) {
         text('  ');
-        if (t.npc.traitaddict === 66 && t.npc.traitaddictstr >= 1) {
+        if (t.npc.traitaddict === 66 && t.npc.traitaddictstr >= 1 && s.ownjoyaddict >= 1 && s.joyaddict >= 1) {
           t.semensat = true;
+          s.joyaddict -= 1;
         }
         text(' ');
         if (s.load === 3) {
+          text(' ');
           t.npc.semenswallowed += 70;
+          text(' ');
         } else {
+          text(' ');
           t.npc.semenswallowed += 3;
+          text(' ');
         }
         text(' ');
       }
-      text(' ');
+      text('  ');
     } else if (t.bstype === 1) {
       text('  ');
       s.bedslavesex = 2;
@@ -565,7 +570,7 @@ export default function p_TitleTraits() {
     text('  ');
     if (t.npc.happiness >= 80 && t.npc.masterlove >= 30) {
       text(' ');
-      if (t.lossroll100 <= 1) {
+      if (t.lossroll100 <= 3) {
         t.npc.traitemo -= 1;
       }
       text(' ');

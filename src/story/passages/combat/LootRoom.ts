@@ -2244,6 +2244,7 @@ export default function p_LootRoom() {
                   s.break = true;
                   s.music = 5;
                   s.adpos = 29;
+                  s.looted = false;
                 });
               }
               text(' ');
@@ -2345,11 +2346,22 @@ export default function p_LootRoom() {
                 text(' ');
               }
               text(' ');
-              if (s.combat === 197) {
+              if (s.combat === 197 && s.gritterpirate === undefined) {
                 text(' ');
                 link('Continue', 'NRiver', () => {
                   s.break = true;
                   s.music = 1;
+                });
+                text(' ');
+              }
+              text(' ');
+              if (s.combat === 197 && s.gritterpirate >= -99) {
+                text(' ');
+                link('Continue', 'M4Scaving', () => {
+                  s.break = true;
+                  s.music = 1;
+                  s.adpos = 2;
+                  s.m4scaving = 16;
                 });
                 text(' ');
               }
@@ -2650,6 +2662,61 @@ export default function p_LootRoom() {
                   link('Continue', 'Stokke', () => {
                     s.music = 1;
                     s.break = true;
+                  });
+                  text(' ');
+                }
+                text('  ');
+                if (s.combat === 199 && s.neen === 53 && s.action !== 100) {
+                  text(' ');
+                  link('Continue', 'M4Scaving', () => {
+                    s.music = 13;
+                    s.break = true;
+                    s.adpos = 12;
+                    s.m4scaving = 18;
+                  });
+                  text(' ');
+                }
+                text('  ');
+                if (s.combat === 199 && s.neen === 54 && s.action !== 100) {
+                  text(' ');
+                  link('Continue', 'M4Scaving', () => {
+                    s.music = 5;
+                    s.break = true;
+                    s.adpos = 8;
+                    s.m4scaving = 20;
+                  });
+                  text(' ');
+                }
+                text('  ');
+                if (s.combat === 199 && s.neen === 55 && s.action !== 100) {
+                  text(' ');
+                  link('Continue', 'M4Scaving', () => {
+                    s.music = 13;
+                    s.break = true;
+                    s.adpos = 10;
+                    s.m4scaving = 21;
+                  });
+                  text(' ');
+                }
+                text('  ');
+                if (s.combat === 199 && s.neen === 56 && s.action !== 100) {
+                  text(' ');
+                  link('Continue', 'M4Scaving', () => {
+                    s.music = 13;
+                    s.break = true;
+                    s.adpos = 2;
+                    s.m4scaving = 23;
+                  });
+                  text(' ');
+                }
+                text('  ');
+                if (s.combat === 199 && s.neen === 57 && s.action !== 100) {
+                  text(' ');
+                  link('Continue', 'M4Scaving', () => {
+                    s.music = 5;
+                    s.break = true;
+                    s.adpos = 10;
+                    s.m4scaving = 24;
                   });
                   text(' ');
                 }

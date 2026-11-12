@@ -427,7 +427,7 @@ export default function p_GreatPussyEngine() {
       s.descroll2 += 1;
     }
     text(' ');
-    if (s.traitdelicate >= 50 && s.cock >= 2 && s.descroll <= 2 && s.pusswear <= 19) {
+    if (s.traitdelicate >= 50 && s.cock >= 2 && s.descroll <= 2 && s.pussywear <= 19) {
       s.pussywear += 1;
     }
     text(' ');

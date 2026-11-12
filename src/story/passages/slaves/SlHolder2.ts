@@ -992,7 +992,7 @@ export default function p_SlHolder2() {
                 text(' ');
                 hovertip(
                   () => {
-                    text('Disciple of Adem (');
+                    text('Dagosa cult (');
                     show(t.devotion, '_devotion');
                     text(')');
                   },

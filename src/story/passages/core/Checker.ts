@@ -61,6 +61,16 @@ export default function p_Checker() {
   text(' ');
   include('HouseIni');
   text('  ');
+  if (s.mcwh === undefined) {
+    text(' ');
+    s.mcwh = 85;
+    text(' ');
+    if (s.mctraitmountain >= 100) {
+      s.mcwh = 130;
+    }
+    text(' ');
+  }
+  text('  ');
   if (s.shamefixer === undefined) {
     text(' ');
     for (t.shame of values(s.npc)) {
@@ -341,6 +351,12 @@ export default function p_Checker() {
   if (s.disp_devi2 >= 1 && s.workdevi === undefined) {
     text(' ');
     s.workdevi = 0;
+    text(' ');
+  }
+  text('  ');
+  if (s.ownss === undefined) {
+    text(' ');
+    s.ownss = 0;
     text(' ');
   }
   text('  ');

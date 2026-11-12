@@ -888,6 +888,10 @@ export default function p_PEngine2() {
           if (s.pic === 121) {
             image(s.imgpath + 'Av42/mem2.jpg');
           }
+          text(' ');
+          if (s.pic === 122) {
+            image(s.imgpath + 'Av56/mem1.jpg');
+          }
           text('  ');
           if (t.nocut !== true) {
             el('div', { class: 'sexcutter' }, () => {

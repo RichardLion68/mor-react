@@ -3803,11 +3803,20 @@ export default function p_RanTexts() {
     }
     text(' ');
     if (t.dan === true) {
-      html(
-        '<br><br><center><div class="red">WILD AREA!</div><br> <strong>' +
-          ' Scavenging this location might result in an ambush! <br>' +
-          'Do not adventure here without sufficient armament or mercenaries.</strong> </center>',
-      );
+      html('<br><br>');
+      el('center', {}, () => {
+        html(
+          '<div class="red">WILD AREA!</div><br><strong>' +
+            ' Scavenging this location might result in an ambush! <br>' +
+            'Do not adventure here without sufficient armament or mercenaries.</strong> ',
+        );
+        if (s.wopos === 45) {
+          html(
+            '<br><br>Taking out the Wrool Cat Wranglers will transform Procoms into a <div class="green">' +
+              'SAFE</div> area.',
+          );
+        }
+      });
     }
     text('   ');
     if (t.rich === true || t.dan !== true) {
@@ -10112,7 +10121,7 @@ export default function p_RanTexts() {
           text(' ');
           if (t.ran2 === 2) {
             text(
-              "(Nauseous voice) Oh, hello, Sir. Things couldn’t be better with me. I've just devoured half-a-gallon of sacred manjuice from our esteemed lords. I got thirty minutes to prepare myself for Mistress Kaana so I'm sorry if I have to keep this conversation short. She wants me down between her legs and I desperately need to rest my jaws.",
+              "(Nauseous voice) Oh, hello, Sir. Things couldn’t be better with me. I've just completed another two-hour round of oral training with my other sisters. I got thirty minutes to prepare myself for Mistress Kaana so I'm sorry if I have to keep this conversation short. She wants me down between her legs and I desperately need to rest my jaws.",
             );
           }
           text(' ');
@@ -10124,13 +10133,13 @@ export default function p_RanTexts() {
           text(' ');
           if (t.ran2 === 4) {
             text(
-              "Greetings, my Lord. I am very honored by your presence. I've recently returned from The Great Meeting Room, where our sacred lords have gifted me a with a hearty meal. I have a marathon with Mistress Kaana coming up shortly so I can't talk for very long I'm afraid. ",
+              "Greetings, my Lord. I am very honored by your presence. I've recently returned from The Great Meeting Room, where I've danced and displayed my cavities for our sacred lords. I have a marathon with Mistress Kaana coming up shortly so I can't talk for very long I'm afraid. ",
             );
           }
           text(' ');
           if (t.ran2 === 5) {
             html(
-              "My honorable Lord (bows head). I am doing very well, Sir. Our esteemed senators have just given me a sacred meal that'll keep my belly stuffed for days. (Rubs ass-cheeks) They also took turns spanking my ass due to the past misdeeds I've done against them. A punishment I am most grateful for. <br>" +
+              "My honorable Lord (bows head). I am doing very well, Sir. Our esteemed senators have just inspected my oral skills – I've demonstrated my expertise when it comes to summoning orgasms for my sacred mistresses. (Rubs ass-cheeks) They also took turns spanking my ass due to the past misdeeds I've done against them. A punishment I am most grateful for. <br>" +
                 '<br>' +
                 "I'm sorry if I have to keep this conversation short, Sir, but I have an upcoming session with one of The Mistresses.",
             );

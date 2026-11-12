@@ -2956,12 +2956,12 @@ export default function p_QuestTexts() {
       text(' ');
       if (s.ownbrobook2 >= 2) {
         html(
-          " I've read the book. My brother might still be alive! Fantastic news. He writes that he wants me to prepare his return by building up our family name again. <br>" +
+          " I've read the book. My brother might still be alive. That's good news. He writes that he wants me to prepare his return by building up our family name again. <br>" +
             "<br> There's also been a runner spotted outside the family house. I should check my mailbox. ",
         );
       } else {
         html(
-          " I've found the cache. It contained my father's old revolver and an interesting book written by my dear brother. <br>" +
+          " I've found the cache. It contained my father's old revolver and an interesting book written by my brother. <br>" +
             '<br> I should read it – maybe I can find some clues about his whereabouts.  ',
         );
       }
@@ -2970,7 +2970,7 @@ export default function p_QuestTexts() {
     text(' ');
     if (s.quest_bro === 5) {
       html(
-        " I've just received a letter from the jailor in Hamilton. There's a slave there that is obviously mine.  <br>" +
+        " I've just received a letter from the jailor in Hamilton. There's a slave there that is obviously mine – another 'inheritance' from my brother.  <br>" +
           '<br>' +
           " I'll have to visit Hamilton Jail (between 6 a.m. and 10 p.m.) and check out what's going on. Maybe she knows something about my brother. ",
       );
@@ -2978,16 +2978,17 @@ export default function p_QuestTexts() {
     text(' ');
     if (s.quest_bro === 6) {
       html(
-        ' I should befriend Miss Dunham and ask her more about my brother. <br><br><strong><em>' +
-          "Reach Affection Amiable or higher with your brother's old slave to unlock special dialogue options in her Interact menu (Talk&gt;Ask something&gt;About my brother).</em>" +
-          '</strong> ',
+        ' I should befriend Miss Dunham and ask her more about my brother. <br><br> Reach <strong>' +
+          'Affection Amiable or higher</strong>' +
+          " with your brother's old slave to unlock special dialogue options in her Interact menu (Talk&gt;Ask something&gt;About my brother). ",
       );
     }
     text(' ');
     if (s.quest_bro === 7) {
       html(
         ' I should head to the borderlands of Marston Swamps and visit The Orphanage.  <br><br>' +
-          ' Maybe either Lydia Swanson or the proprietress, Mrs. Ardbegger, know something about my missing brother – as he was obviously occupied with "a task" related to the Orphanage right before his disappearance. ',
+          ' Maybe either Lydia Swanson or the proprietress, Mrs. Ardbegger, know something about my missing brother – as he was obviously occupied with "a task" related to the Orphanage right before his disappearance. <br>' +
+          '<br><strong>Special dialogues/scenes</strong> if Miss Dunham is an assigned Follower. ',
       );
     }
     text(' ');
@@ -3016,7 +3017,7 @@ export default function p_QuestTexts() {
     text(' ');
     if (s.quest_bro >= 12 && s.quest_bro <= 14) {
       html(
-        " I've spoken to Stacey. She'll translate the writings and deliver the manuscript to Redhaven. It'll take anywhere from 24-48 hours to decipher the text.  <br>" +
+        " I've spoken to Stacey. She'll translate the writings and deliver the manuscript to Redhaven. It'll take anywhere from 24-48 hours.  <br>" +
           "<br><strong>Hint:</strong> <em>Try exiting and entering your House if Stacey doesn't show up!</em> ",
       );
     }
@@ -3047,7 +3048,7 @@ export default function p_QuestTexts() {
         html("<br><br> I've also picked up an interesting letter at Mr. Atlow's apartment. ");
         if (s.quest_bro <= 14) {
           text(
-            "There's something missing, however. I need to solve the puzzle with the hieroglyphs before setting out on anything costly.",
+            "There's something missing, however. I need to solve the puzzle with the hieroglyphs before continuing.",
           );
         } else {
           text(
@@ -3079,10 +3080,97 @@ export default function p_QuestTexts() {
     text(' ');
     if (s.quest_bro === 24) {
       html(
-        " Someone obviously didn’t like having Stacey digging around asking questions about the things we've encountered so far when investigating my brother. I should talk to (Interact &gt; Ask Something) her again when I'm ready to continue this quest. (Requires Stacey to have <strong>" +
-          'Affection Amiable+</strong> and <strong>no Anger</strong>.) <br><br><strong>NOTE!</strong>' +
-          ' Last Relative Chapter 5 is still WIP!  ',
+        " Someone obviously didn’t like having Stacey digging around asking questions about the things we've encountered so far when investigating my brother.  <br>" +
+          '<br>' +
+          " I should talk to her again when I'm ready to continue this quest (Interact &gt; Ask Something). <br>" +
+          '<br> (Requires Stacey to have <strong>Affection Amiable+</strong> and <strong>no Anger</strong>). ',
       );
+    }
+    text(' ');
+    if (s.quest_bro === 25) {
+      html(
+        " We need additional information regarding Mr. Atlow and the location we uncovered in Atlow's letter. <br>" +
+          '<br> I should bring Stacey as a <strong>Follower</strong>' +
+          " to the Historical society in Whitehaven when I'm ready. Wearing a formal suit might enhance my presence. ",
+      );
+    }
+    text(' ');
+    if (s.quest_bro === 26) {
+      text(
+        " I should head over to Town Hall, with Stacey as an assigned Follower, and look up Mrs. Wernadskiy's address.  ",
+      );
+    }
+    text(' ');
+    if (s.quest_bro === 27) {
+      text(" We've found the address. Maybe it's time for a visit? ");
+    }
+    text(' ');
+    if (s.quest_bro === 28) {
+      html(
+        ' We were approached by a strange "envoy", obviously sent by Iryna Wernadskiy. Someone must\'ve informed her about Stacey asking around at the Historical Society. <br>' +
+          '<br> I and Stacey have been invited to her mansion at The Palace district. ',
+      );
+      if (s.credit <= 9999) {
+        html(
+          '<br><br> My <strong>Influence</strong>' +
+            " is insufficient to visit The Palace district. I should be able to head there with the envoy's letter of invitation, however. ",
+        );
+      }
+      text(' ');
+    }
+    text(' ');
+    if (s.quest_bro >= 29 && s.quest_bro <= 37) {
+      text(' ');
+      t.left = 37 - s.quest_bro;
+      html(
+        " I have spoken to Iryna Wernadska who will reveal the location of Gendrel's Drift in return for organizing an expedition that includes two of her associates.  <br>" +
+          "<br> There will be a vessel at Darkmere Port, ready to take us to Gritter's Cove ",
+      );
+      if (t.left === 0) {
+        el('strong', {}, () => {
+          text('today between ');
+          if (s.clock === 1) {
+            text('08:00-14:00');
+          } else {
+            text('8 am and 2 pm');
+          }
+        });
+      } else {
+        text('in ');
+        show(t.left, '_left');
+        text(' days');
+      }
+      text(
+        '. I should equip, train and prepare a powerful crew. Stacey must also be assigned as a Follower for this quest. ',
+      );
+    }
+    text(' ');
+    if (s.quest_bro === 38) {
+      html(
+        " We have arrived at Gritter's Cove. The expedition will depart tomorrow – I should arrange accommodations at The Sultan's Cup for me and my Followers. <br>" +
+          '<br><strong>OPTIONAL:</strong>' +
+          " I can also interact with the rest of the crew at the Sultan's Cup tonight if I feel I have enough energy. ",
+      );
+    }
+    text(' ');
+    if (s.quest_bro === 39) {
+      text(" The expedition is ready to take off (Gritter's Cove Map > Expedition). ");
+    }
+    text(' ');
+    if (s.quest_bro >= 40 && s.quest_bro <= 42) {
+      text(
+        ' The expedition is underway! I should observe and take notes of everything I find that could be of importance. ',
+      );
+    }
+    text(' ');
+    if (s.quest_bro === 43) {
+      text(
+        " I've found Joseph. I was too late. There are still questions that need to be answered, however. I should head back to Camp Zero as soon as possible.  ",
+      );
+    }
+    text(' ');
+    if (s.quest_bro >= 44) {
+      text(" We're currently heading back toward Ikaanos. I hope Mrs. Wernadska can shed more light over this mess.  ");
     }
     text(' ');
   }
@@ -4008,7 +4096,13 @@ export default function p_QuestTexts() {
           });
           text(' in your household (Guard power: +5, Food rations: -3/day). ');
         }
-        html('<br><br><strong>EQUIPMENT</strong><br>');
+        html('<br><br>');
+        t.meleep = t.npc.meleepower;
+        if (t.npc.melee >= 40 && t.npc.meleeweapon === 'spear' && (t.npc.dayblock === 16 || t.npc.dayblock === 17)) {
+          t.meleep += 2;
+          t.spear = true;
+        }
+        html('<strong>EQUIPMENT</strong><br>');
         show(t.girlnames, '_girlnames');
         text(' equipment currently applies the following modifiers to ');
         if (t.sex === 0) {
@@ -4017,7 +4111,10 @@ export default function p_QuestTexts() {
           text('his');
         }
         html(' Guard Power:<br><br> • <strong>Melee weapons:</strong> +');
-        show(t.npc.meleepower, '_npc.meleepower');
+        show(t.meleep, '_meleep');
+        if (t.spear === true) {
+          text(' (Spear: bonus +2 for Melee skill 40+)');
+        }
         html('.<br> • <strong>Ranged weapons:</strong> +');
         show(t.npc.rangedpower, '_npc.rangedpower');
         html('.<br> • <strong>Armor:</strong> +');
@@ -4593,7 +4690,7 @@ export default function p_QuestTexts() {
               }
             });
             el('div', { class: 'questleft future tex18px' }, () => {
-              html('<strong>Age:</strong> 12+<br>');
+              html('<strong>Age:</strong> 18+<br>');
               if (t.slote.type === 15) {
                 html(' <strong>Current workers:</strong> ');
                 show(t.slote.other5, '_slote.other5');
@@ -5120,10 +5217,7 @@ export default function p_QuestTexts() {
         } else {
           text("The guy's");
         }
-        html(
-          ' <strong>Happiness</strong> and <strong>Affection</strong>' +
-            " toward you are raised every time you're victorious in combat. <br><br>",
-        );
+        html(" <strong>Happiness</strong> is raised every time you're victorious in combat. <br><br>");
         el('strong', {}, () => {
           show(s.girlname, '$girlname');
           text(':');
@@ -5688,27 +5782,22 @@ export default function p_QuestTexts() {
       }
       text(' ');
       if (s.tutorial === 77) {
+        text(' ');
         show(t.girlname, '_girlname');
-        text(' does everything with extreme devotion and will not settle with half-measures. ');
-        if (t.sex === 0) {
-          text('She');
-        } else {
-          text('He');
-        }
         html(
-          ' can be a pain to homeschool <strong>(-20 focus)</strong> but gains a <strong>' +
-            'higher skill yield</strong>' +
-            ' in return. Assigning this NPC as a maid also provides your household with an additional <strong>' +
-            '+2 Influence</strong>. ',
+          ' does everything with extreme devotion and will not settle with half-measures.  <br><br>' +
+            ' • Is more difficult to homeschool <strong>(-20 focus)</strong> but gains a <strong>' +
+            'higher skill yield</strong> in return.<br> • Has a <strong>7% daily chance</strong>' +
+            ' of raising a random skill.<br> • Assigning this NPC as a ',
         );
         if (t.sex === 0) {
-          text('She');
+          text('maid');
         } else {
-          text('He');
+          text('footman');
         }
         html(
-          ' also has a <strong>1% daily chance</strong> of raising a random skill. <br><br>' +
-            ' Perfectionists start with a +10 boost to their Discipline. <br><br>',
+          ' provides your household with an additional <strong>+2 Influence/day</strong>.<br>' +
+            ' • Perfectionists start with a +10 boost to their Discipline. <br><br>',
         );
         el('strong', {}, () => {
           show(t.girlname, '_girlname');
@@ -5716,7 +5805,7 @@ export default function p_QuestTexts() {
         });
         html(
           '<em>' +
-            " A perfect home, a perfect body and a perfect routine put your soul to rest. I can't see what's more valuable than that.</em>" +
+            "A perfect home, a perfect body and a perfect routine put your soul to rest. I can't see what's more valuable than that.</em>" +
             ' ',
         );
       }
@@ -6338,34 +6427,17 @@ export default function p_QuestTexts() {
           } else {
             text('him');
           }
-          text(' as Head Maid (if belonging to the female sex) provides a +4 daily Influence boost, as ');
+          text(' as Head Maid provides a +4 daily Influence boost, as ');
           if (t.sex === 0) {
             text("she'll");
           } else {
             text("he'll");
           }
           html(
-            ' make your household spotless and a fine example of how diligence should look like. <br><br>' +
-              ' Workaholics start with a +15 Discipline boost and has a 15% daily chance of raising Discipline (to a maximum of 100) if ',
+            ' make your household spotless and a fine example of what diligence should look like. <br><br>' +
+              " Workaholics start with a +15 Discipline boost and have a 15% daily chance of raising Discipline (to a maximum of 100) if their Happiness is 20+, Affection toward you is Neutral or higher and if they're not too angry.  <br>" +
+              '<br>',
           );
-          if (t.sex === 0) {
-            text('her');
-          } else {
-            text('his');
-          }
-          text(' Happiness is 20+, ');
-          if (t.sex === 0) {
-            text('her');
-          } else {
-            text('his');
-          }
-          text(' Affection toward you is Neutral or higher and ');
-          if (t.sex === 0) {
-            text("she's");
-          } else {
-            text("he's");
-          }
-          html(' not too angry.  <br><br>');
           el('strong', {}, () => {
             show(t.girlname, '_girlname');
             text(':');
@@ -6717,8 +6789,21 @@ export default function p_QuestTexts() {
           html(
             '<br><br> Haiboku followers are only allowed to use ranged weapons and heavy armor (<em>' +
               'kinsei buki</em>) if defending an emissary of the sacred Oracle.  <br><br>' +
-              ' While in your household, this NPC can only use Melee weapons in combat and accepts no other armor than Padded. ',
+              ' While in your household, this NPC can only use Melee weapons in combat',
           );
+          if (t.npc.girlid !== 356) {
+            text(' and accepts no other armor than Padded');
+          }
+          text('. ');
+          if (t.npc.girlid === 356) {
+            html('<br><br>');
+            show(t.girlname, '_girlname');
+            html(
+              ' is a former high Commander of The Red Tide and is therefore exempt from the heavy armor prohibition (<em>' +
+                'Tokurei Kyoka</em>) that is otherwise tied to the warriors of The Oracle. ',
+            );
+          }
+          text(' ');
         }
         html('<br><br>');
         el('strong', {}, () => {
@@ -7761,7 +7846,7 @@ export default function p_QuestTexts() {
                 text('Mr. ');
                 show(s.pcLastName, '$pcLastName');
                 text(
-                  "! Please, get me out of here. They got to me. It's related to your brother. Gods… I… I can't take this. They are forcing me to stand naked in front of everyone! I'll repay you. I promise. I… I swear it on my dead father.",
+                  "! Please, get me out of here. They got to me. It's related to your brother. The searches I made. The people I contacted. Gods... I can't do this. I can't stand here while strangers stare at me like livestock. They make me stand naked in front of everyone who walks through those doors. They inspect me, discuss me, bargain over me... I'll repay you. I promise. I… I swear it on my father's name.",
                 );
               });
               text(' ');
@@ -8428,14 +8513,16 @@ export default function p_QuestTexts() {
             ' You need a schematic to craft a specific item. These schematics can be obtained either through quests and purchases, or by reaching a combination of skill values. <br>' +
             '<br> Some schematics also require a specific crafting station installed.  <br><br><strong>' +
             'AMMUNITION</strong><br><li> <strong>Blacksmithing:</strong> 20+</li><li> <strong>Resources:</strong>' +
-            ' Varies</li><li> <strong>Crafting station:</strong> Smithery</li><br><strong>COMBAT KNIFE</strong>' +
-            '<br><li> <strong>Blacksmithing:</strong> 10+</li><li> <strong>Resources:</strong>' +
-            ' 1 wood, 2 steel</li><li> <strong>Crafting station:</strong> None</li><br><strong>' +
-            'COMBAT STAFF</strong><br><li> <strong>Artisan:</strong> 20+</li><li> <strong>Resources:</strong>' +
-            ' 1 wood, 1 leather</li><li> <strong>Crafting station:</strong> None</li><br><strong>SPEAR</strong>' +
-            '<br><li> <strong>Blacksmithing:</strong> 20+</li><li> <strong>Resources:</strong>' +
-            ' 3 wood, 1 steel</li><li> <strong>Crafting station:</strong> None</li><br><strong>SWORD</strong><br>' +
-            '<li> <strong>Blacksmithing:</strong> 25+</li><li> <strong>Artisan:</strong> 15+</li><li> <strong>' +
+            ' Varies</li><li> <strong>Crafting station:</strong> Smithery</li><br><strong>WHIPPING CANE</strong>' +
+            '<br><li> <strong>Artisan:</strong> 10+</li><li> <strong>Resources:</strong> 1 wood, 1 leather</li>' +
+            '<li> <strong>Crafting station:</strong> None</li><br><strong>COMBAT KNIFE</strong><br><li> <strong>' +
+            'Blacksmithing:</strong> 10+</li><li> <strong>Resources:</strong> 1 wood, 2 steel</li><li> <strong>' +
+            'Crafting station:</strong> None</li><br><strong>COMBAT STAFF</strong><br><li> <strong>' +
+            'Artisan:</strong> 10+</li><li> <strong>Resources:</strong> 1 wood, 1 leather</li><li> <strong>' +
+            'Crafting station:</strong> None</li><br><strong>SPEAR</strong><br><li> <strong>' +
+            'Blacksmithing:</strong> 20+</li><li> <strong>Resources:</strong> 3 wood, 1 steel</li><li> <strong>' +
+            'Crafting station:</strong> None</li><br><strong>SWORD</strong><br><li> <strong>' +
+            'Blacksmithing:</strong> 25+</li><li> <strong>Artisan:</strong> 15+</li><li> <strong>' +
             'Resources:</strong> 1 wood, 5 steel</li><li> <strong>Crafting station:</strong> Smithery</li><br>' +
             '<strong>CROSSBOW</strong><br><li> <strong>Blacksmithing:</strong> 25+</li><li> <strong>' +
             'Resources:</strong> 2 wood, 4 steel</li><li> <strong>Crafting station:</strong> Smithery</li><br>' +
@@ -8679,9 +8766,7 @@ export default function p_QuestTexts() {
             text('RIFLE SAVANT');
             t.traitbond = true;
             t.traitkind = true;
-            text(' ');
-            t.traitrifle = true;
-            text(' ');
+            text('  ');
             t.traitmental = true;
             t.traitinno = true;
             text(' ');
@@ -9109,6 +9194,22 @@ export default function p_QuestTexts() {
         text('/100');
       }
       html('<br>');
+      if (t.npc.traitanal >= 0) {
+        text(' ');
+        if (t.npc.traitanal >= 51) {
+          el('div', { class: 'green' }, () => {
+            html('<strong>ANAL FIXATION:</strong> ');
+            show(t.npc.traitanal, '_npc.traitanal');
+            text('/100');
+          });
+        } else {
+          html(' <strong>ANAL FIXATION:</strong> ');
+          show(t.npc.traitanal, '_npc.traitanal');
+          text('/100');
+        }
+        html('<br>');
+      }
+      text(' ');
       if (t.npc.traitartisan >= 0) {
         if (t.npc.traitartisan >= 51) {
           el('div', { class: 'green' }, () => {
@@ -9175,6 +9276,22 @@ export default function p_QuestTexts() {
         text('/100');
       }
       html('<br>');
+      if (t.npc.traitemo >= 0) {
+        text(' ');
+        if (t.npc.traiemo >= 50) {
+          el('div', { class: 'green' }, () => {
+            html('<strong>DETACHED:</strong> ');
+            show(t.npc.traitemo, '_npc.traitemo');
+            text('/100');
+          });
+        } else {
+          html(' <strong>DETACHED:</strong> ');
+          show(t.npc.traitemo, '_npc.traitemo');
+          text('/100');
+        }
+        html('<br>');
+      }
+      text(' ');
       if (t.traitdom >= 51) {
         el('div', { class: 'green' }, () => {
           html('<strong>DOMINANT:</strong> ');
@@ -9238,6 +9355,16 @@ export default function p_QuestTexts() {
         html('<br>');
       }
       text(' ');
+      if (t.npc.traitman >= 100) {
+        html('<div class="green"><strong>MANHUNTER:</strong> 100/100</div>');
+      } else if (t.npc.traitman === undefined) {
+        html('<strong>MANHUNTER:</strong> 0/100');
+      } else {
+        html(' <strong>MANHUNTER:</strong> ');
+        show(t.npc.traitman, '_npc.traitman');
+        text('/100');
+      }
+      html('<br>');
       if (t.traitpure >= 75 || t.traitpure <= 24) {
         el('div', { class: 'green' }, () => {
           html('<strong>MALEVOLENT (0-24)/PURE (75+):</strong> ');
@@ -10535,7 +10662,7 @@ export default function p_QuestTexts() {
       );
       show(s.mch.liveroom.level, '$mch.liveroom.level');
       html(
-        '/day).<br> • The Lush Grove (+1/day, +2/day if fully upgraded).<br>' +
+        '/day).<br> • The Lush Grove (+1/day, +3/day if fully upgraded).<br>' +
           ' • The Stables (+1/day, +2/day if fully upgraded).<br><br><strong>Decreased by</strong><br>' +
           ' • NPCs with Happiness below 70 and Affection Abhorred or worse (-2/day, 50% chance).<br>' +
           ' • Bonded or jailed NPCs with Happiness below 70 and Affection Abhorred or worse (-1/day, 75% chance, stacks with the effect above).<br>' +
@@ -12432,7 +12559,7 @@ export default function p_QuestTexts() {
       } else {
         text('his');
       }
-      html(" life. <br><br> There's a 1% chance to decrease the Detached trait (-1/day) if ");
+      html(" life. <br><br> There's a 3% chance to decrease the Detached trait (-1/day) if ");
       show(t.girlnames, '_girlnames');
       text(' Happiness is 80+ and if ');
       if (t.sex === 0) {
@@ -12447,7 +12574,7 @@ export default function p_QuestTexts() {
       el('center', {}, () => {
         html('<div class="tex16px future"><strong>CURRENT TRAIT VALUE</strong></div>');
         el('div', { class: 'padd70right' }, () => {
-          el('meter', { class: 'traitmeter left', value: String(t.traitemo), min: '0', max: '100' });
+          el('meter', { class: 'traitmeter left', value: String(t.traitemo), min: '50', max: '100' });
         });
       });
     });
@@ -13313,7 +13440,7 @@ export default function p_QuestTexts() {
       html(
         '<center><h4>- S.W.G. INSTALLATIONS -</h4></center><hr><strong>Case file:</strong> 5562-2B<br>' +
           '<strong>Sp. Investigator:</strong> Lt. Lemar Brooks<br><br>' +
-          ' The Sangrin Wemara Group came to Raana in 2251 through their proxies on Atlantica, where they quickly became one of the leading tech companies in the security and wireless transmission departments. <br>' +
+          ' The Sanguin Wernadskiy Group came to Raana in 2251 through their proxies on Atlantica, where they quickly became one of the leading tech companies in the security and wireless transmission departments. <br>' +
           '<br>' +
           " While their brand is still well-known among the scientists of House Teresto and The Academy, few traces of their hegemony remain in Ikaanos today. I've been tasked with categorizing and investigating any known remaining tech-labs, installations or other points of interests left by SWG, and propose any necessary actions that could benefit the republic. <br>" +
           '<br><strong>LODMIN TOWER</strong><br><strong>Type:</strong> Radionic transmitter.<br><strong>' +
@@ -14176,7 +14303,7 @@ export default function p_QuestTexts() {
             } else if (s.raiderstr <= 35) {
               html(
                 '<li><strong>Rifles:</strong> +2.</li><li><strong>Swords:</strong> +1.</li><li><strong>' +
-                  'Wakazakis:</strong> +1.</li><li><strong>Merchandise:</strong> +45.</li>',
+                  'Wakizashis:</strong> +1.</li><li><strong>Merchandise:</strong> +45.</li>',
               );
             } else if (s.raiderstr <= 45) {
               html(
@@ -14574,7 +14701,7 @@ export default function p_QuestTexts() {
       show(t.girlname, '_girlname');
       text(' needs ');
       if (t.sex === 0) {
-        text('either Corruption 40+, the Perverted or the Nymphomaniac trait');
+        text('either Corruption 50+, the Perverted or the Nymphomaniac trait');
       } else {
         text('Corruption 25+');
       }
@@ -14965,6 +15092,11 @@ export default function p_QuestTexts() {
     if (t.npc.traittrad >= 75) {
       t.acabase += 30;
       t.acatrad = 30;
+    }
+    text('  ');
+    if (t.npc.traitswg >= 1) {
+      t.techbase += 40;
+      t.swgb = 40;
     }
     text(' ');
     if (t.npc.aca >= 60) {
@@ -15426,32 +15558,32 @@ export default function p_QuestTexts() {
       } else {
         text("he's");
       }
-      html(' much more resistant towards being exploited.  <br><br><strong>EFFECTS:</strong>');
-      el('ul', {}, () => {
+      html(
+        ' much more resistant towards being exploited.  <br><br><strong>EFFECTS</strong><br>' +
+          ' • A 15% chance to increase <strong>Defiance</strong>' +
+          " by one point per day (cap: 10) if the Brat's WILLPOWER is 40+.<br>" +
+          ' • A -15 penalty to all Manipulation/Threaten rolls. <br>' +
+          ' • A -20 penalty to all homeschooling sessions that don’t use a Discipline focus.<br>' +
+          " • A noticeable bonus to decreasing pupils' WILLPOWER when assigned as an Educator (Dominate setting: ON), <em>" +
+          "if</em> the Brat's WILLPOWER is higher than the pupil's.<br>" +
+          ' • Immune to Household Depravity (Happiness loss).<br>',
+      );
+      if (t.npc.age >= 18 && t.npc.sex === 0) {
         html(
-          '<li>A 15% chance to increase <strong>Defiance</strong>' +
-            " by one point per day (cap: 10) if the Brat's WILLPOWER is 40+.</li><li>" +
-            'A -15 penalty to all Manipulation/Threaten rolls. </li><li>' +
-            'A -20 penalty to all homeschooling sessions that don’t use a Discipline focus.</li><li>' +
-            "A noticeable bonus to decreasing pupils' WILLPOWER when assigned as an Educator (Dominate setting: ON), <em>" +
-            "if</em> the Brat's WILLPOWER is higher than the pupil's.</li><li>" +
-            'Immune to Household Depravity (Happiness loss).</li>',
+          '• Bratty NPCs with the Submissive Trait receive a larger Affection bonus during rough/bondage sex orgasms.<br>',
         );
-        if (t.npc.age >= 18 && t.npc.sex === 0) {
-          html(
-            '<li>' +
-              ' Bratty NPCs with the Submissive Trait receive a larger Affection bonus during rough/bondage sex orgasms.</li>',
-          );
-        }
-        html(
-          '<li>50% slower Anger recovery.</li><li>' +
-            "Placing two or more Bratty NPCs in the same room will reduce each Bratty NPC's Stamina points (up to -6/per day).</li>" +
-            '<li>Double WILLPOWER gains from most Encourage/Compliment actions.</li>',
-        );
-      });
-      text(' This trait has a 10% chance of decreasing by one point per day if ');
+      }
+      html(
+        ' • 50% slower Anger recovery.<br>' +
+          " • Placing two or more Bratty NPCs in the same room will reduce each Bratty NPC's Stamina points (up to -6/per day).<br>" +
+          ' • Double WILLPOWER gains from most Encourage/Compliment actions.<br><br><strong>' +
+          'HOW TO DECREASE</strong><br> • <strong>Spanking:</strong>' +
+          ' 10% per slap if Dominant approach, Pain is 6+ <em>and</em> either Respect is 15+ <em>or</em>' +
+          ' Fear is 5+. Chance is reduced to 5% of Discipline is below 60.<br>' +
+          ' • This trait has a 10% chance of decreasing by one point per day if ',
+      );
       show(t.girlname, '_girlname');
-      text(' is assigned at either The Arena or The Abbey. ');
+      html(' is assigned at either The Arena or The Abbey.<br>');
     });
     s.tutorial = 0;
   }
@@ -15841,7 +15973,7 @@ export default function p_QuestTexts() {
           '<br>' +
           ' Palace Rating is used to attend Senate meetings at The Old Courthouse (Palace District), which you can sway in your favor or affect in various ways by spending PR points as well as Influence and monetary bribes. <br>' +
           '<br><strong>MODIFIERS:</strong><li> <strong>NPCs with the Statesman Trait:</strong> +3/day.</li><li>' +
-          ' <strong>NPCs with the High Nobility Trait:</strong> +3/day.</li><li> <strong>' +
+          ' <strong>NPCs with the Nobility Trait:</strong> +3/day.</li><li> <strong>' +
           'NPCs with Prestige 250+:</strong> +1/day.</li><li> <strong>NPCs with Fame 1,500+:</strong>' +
           ' +1/day.</li><li> <strong>Honorary Marshal Title:</strong> +5/day.</li><li> <strong>' +
           'State Academist Title:</strong> +3/day.</li><li> <strong>Lawmaker Title:</strong> +2/day.</li><li>' +
@@ -16334,13 +16466,13 @@ export default function p_QuestTexts() {
         text('Low');
       } else if (t.npc.hate <= 12) {
         text('Medium');
-      } else if (t.npc.hate <= 19) {
-        text('Strong');
       } else if (t.npc.hate <= 29) {
-        text('Very strong');
+        text('Strong');
       } else if (t.npc.hate <= 49) {
+        text('Very strong');
+      } else if (t.npc.hate <= 69) {
         text('Consumed');
-      } else if (t.npc.hate <= 74) {
+      } else if (t.npc.hate <= 89) {
         text('Relentless');
       } else {
         text('Legendary');
@@ -18307,9 +18439,10 @@ export default function p_QuestTexts() {
       text(' ');
       if (t.npc.traitaddict === 66) {
         html(
-          ' <strong>Addiction:</strong> Semen.<br><strong>Actions that halt withdrawal effects:</strong>' +
-            ' Cumming in throat/mouth + Swallow action.<br><strong>Withdrawal effects:</strong>' +
-            ' INTELLIGENCE (up to -1/day, minimum: 59), STAMINA (up to -1/day, minimum: 39) Happiness (up to -10/day), STAMINA POINTS (-6/day).  <br>' +
+          ' <strong>Addiction:</strong> Semen (JoyCum implant).<br><strong>' +
+            'Actions that halt withdrawal effects:</strong> Cumming in throat/mouth + Swallow action.<br><strong>' +
+            'Withdrawal effects:</strong>' +
+            ' INTELLIGENCE (-1/day, 20% chance, minimum: 59), WILLPOWER (+1/day, 25% chance, minimum: 19) STAMINA (-1/day, 30% chance, minimum: 39) Happiness (up to -10/day), STAMINA POINTS (-6/day).  <br>' +
             '<br>',
         );
         show(t.girlname, '_girlname');
@@ -18520,7 +18653,7 @@ export default function p_QuestTexts() {
       '<div id="wrapper2"> <center><h2>- STAGE PRODIGY -</h2></center> <hr>' +
         ' This NPC is a natural-born star and possesses exceptional talent for singing, performance and captivating an audience. <br>' +
         '<br> <strong>EFFECTS</strong><br>' +
-        ' • The Performance and Singing skills cap at 130 (instead of 90/80) from assignments, jobs and while being under the tutorship of a Manager.<br>' +
+        ' • The Performance and Singing skills cap at 130 (instead of 90/80) from assignments, jobs and while being under the tutorship of Managers or Entertainment-focused Educators.<br>' +
         ' • A combination of the Starlet and Stage Prodigy traits, together with Performance and Singing skills of 100 or higher, provides you with +200 Influence per day if City Prosperity is 25+.<br>' +
         ' </div>',
     );
@@ -18582,6 +18715,180 @@ export default function p_QuestTexts() {
             ' -15 sexual persuasion chance penalty if target NPC is either Pure or has Corruption below 15.<br>',
         );
       }
+    });
+    s.tutorial = 0;
+  }
+  text(' ');
+  if (s.tutorial === 386) {
+    el('div', { id: 'wrapper2' }, () => {
+      html(
+        '<center><h3>- TENDSTIM ALLERGY -</h3></center><hr>' +
+          " This NPC carries the TLR4-CRX32 genetic variant, a rare mutation affecting the body's response to medical nanotechnology. <br>" +
+          '<br>' +
+          ' While most individuals tolerate TendStim nanites without issue, those with the TLR4-CRX32 variant (roughly 5% of the population) experience an aggressive immune reaction whenever nanites enter the bloodstream. Symptoms only include mild fever but the response inhibits the person to take advantage of one of the most common forms of modern medical treatment, forcing them to rely on conventional medicine and slower natural recovery. <br>' +
+          '<br><strong>EFFECTS</strong><br> • Cannot be healed by tendstims or combat injectors. <br>' +
+          " • Electrically charged nanites (found in Doctor's kits) override the TLR4-CRX32 response, allowing ",
+      );
+      show(t.girlname, '_girlname');
+      html(
+        ' to benefit from nanite-assisted <em>critical treatment</em>' +
+          ', although this process is less efficient and significantly more expensive than standard TendStims. <br>',
+      );
+    });
+    s.tutorial = 0;
+  }
+  text(' ');
+  if (s.tutorial === 387) {
+    if (t.npc.traitman >= 30) {
+      text('  ');
+      t.manchance = t.npc.traitman / 10;
+      text('   ');
+      if (t.npc.traitman >= 100) {
+        t.manchance += 5;
+      }
+      text(' ');
+      t.baseb = t.manchance;
+      text(' ');
+      t.baseb = Math.round(t.baseb);
+      text('  ');
+      if (t.npc.traitaggro <= 24 && t.npc.traitbrawler >= 51) {
+        text(' ');
+        t.manchance += 5;
+        text(' ');
+        t.pacibrawl = true;
+        text(' ');
+      }
+      text('  ');
+      if (t.npc.kind >= 75 && t.npc.traitbrawler >= 51) {
+        text(' ');
+        t.manchance += 3;
+        text(' ');
+        t.kindbrawl = true;
+        text(' ');
+      }
+      text('  ');
+      if (t.npc.traitaggro >= 75 && t.npc.melee <= 99) {
+        text(' ');
+        t.manchance -= 3;
+        text(' ');
+        t.blood = true;
+        text(' ');
+      }
+      text('  ');
+      if (t.npc.traitber >= 1) {
+        text(' ');
+        t.manchance -= 5;
+        text(' ');
+        t.ber = true;
+        text(' ');
+      }
+      text('  ');
+      if (t.npc.traitpure <= 24) {
+        text(' ');
+        t.manchance -= 3;
+        text(' ');
+        t.mal = true;
+        text(' ');
+      }
+      text(' ');
+      t.manchance = Math.round(t.manchance);
+      text(' ');
+      if (t.manchance < 0) {
+        t.manchance = 0;
+      }
+      text(' ');
+    }
+    el('div', { id: 'wrapper2' }, () => {
+      html(
+        '<center><h3>- MANHUNTER -</h3></center><hr>' +
+          ' This NPC is trained to incapacitate enemies rather than killing them. <br><br><strong>' +
+          'EFFECTS</strong><br> • <strong>Base Chance bonus from Manhunter trait:</strong> +',
+      );
+      show(t.baseb, '_baseb');
+      html('%.<br> • ');
+      if (t.pacibrawl === true) {
+        html('<div class="green">[ACTIVE]</div>');
+      } else {
+        html('<div class="red">[INACTIVE]</div>');
+      }
+      html(' Pacifist + Brawler trait combination (+5%). <br> • ');
+      if (t.kindbrawl === true) {
+        html('<div class="green">[ACTIVE]</div>');
+      } else {
+        html('<div class="red">[INACTIVE]</div>');
+      }
+      html(' Brawler trait + Kindness 75+ combination (+3%). <br> • ');
+      if (t.blood === true) {
+        html('<div class="red">[ACTIVE]</div>');
+      } else {
+        html('<div class="green">[INACTIVE]</div>');
+      }
+      html(' Bloodthirsty trait + Melee skill &lt;100 combination penalty (-3%). <br> • ');
+      if (t.ber === true) {
+        html('<div class="red">[ACTIVE]</div>');
+      } else {
+        html('<div class="green">[INACTIVE]</div>');
+      }
+      html(' Berserker trait penalty (-5%). <br> • ');
+      if (t.mal === true) {
+        html('<div class="red">[ACTIVE]</div>');
+      } else {
+        html('<div class="green">[INACTIVE]</div>');
+      }
+      html(' Malevolent trait penalty (-5%). <br> • <strong>Total incapacitation Chance bonus:</strong> +');
+      show(t.manchance, '_manchance');
+      html(
+        '%. <br><br>' +
+          ' This trait has a 50% chance of increasing with one point for every incapacitation hit performed in combat situations (ranged and melee). ',
+      );
+    });
+    s.tutorial = 0;
+  }
+  text(' ');
+  if (s.tutorial === 388) {
+    text(' ');
+    if (s.quest_bro === 50 || s.quest_bro === 51) {
+      html(
+        ' Kateryna is worried about her father and has started to distrust her grandmother. What a mess. <br>' +
+          '<br> I should wait for Iryna to contact me by letter (Home &gt; Mailbox). ',
+      );
+    }
+    text(' ');
+    if (s.quest_bro === 52) {
+      text(' Iryna has invited me to a dinner at The Golden Dragon after 5pm (17:00). I should go alone.  ');
+    }
+    text(' ');
+  }
+  text(' ');
+  if (s.tutorial === 389) {
+    el('div', { id: 'wrapper2' }, () => {
+      html('<center><h3>- SWG SCIENTIST -</h3></center><hr>');
+      show(t.npc.girlname, '_npc.girlname');
+      html(
+        " grew up surrounded by the technology and teachings of the Sanguin Wernadskiy Group (SWG), one of the most technologically advanced organizations of the pre-Severance world. From an early age, she was exposed to Old-Earth technology, advanced computer science, cybernetics, artificial intelligence and the scientific principles behind the SWG's vast technological legacy. <br>" +
+          '<br>',
+      );
+      if (t.npc.tech <= 79) {
+        text("Even if her general science skill doesn't match that of many other esteemed professors, she is ");
+      } else {
+        text('In addition to her vast knowledge in simplified Raanic tech, she is also ');
+      }
+      html(
+        'capable of analyzing, repairing and operating sophisticated systems that would be incomprehensible to most people, and she possesses a particular fascination with forgotten technologies and the remnants of Old Earth civilization. <br>' +
+          '<br><strong>EFFECTS</strong><br> • +30 Hacking bonus against gates and computers if ',
+      );
+      show(t.girlname, '_girlname');
+      html(
+        ' is assigned as a Follower. <br>' +
+          ' • Unique dialogues and effects during various quests if assigned as a Follower. <br> • <strong>' +
+          'Unique expertise:</strong> ',
+      );
+      show(t.girlname, '_girlname');
+      html(
+        ' earns an additional +$40/day if assigned as a Science Professor at Whitehaven Academy. <br>' +
+          ' • <strong>Unique expertise:</strong>' +
+          ' Nanite tube output is increased by 200% if assigned as a Janitor. <br>',
+      );
     });
     s.tutorial = 0;
   }

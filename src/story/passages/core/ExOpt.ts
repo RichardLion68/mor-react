@@ -6,6 +6,9 @@ export const meta = { name: 'ExOpt', tags: [] };
 export default function p_ExOpt() {
   delete s.passage2;
   html('<div class="tex9px"><br></div>');
+  if (s.wopos === 180) {
+    t.noscaving = true;
+  }
   t.passage = passage();
   if (s.faction.ikaanos.control <= 4) {
     t.nomap = true;
@@ -202,7 +205,7 @@ export default function p_ExOpt() {
       });
     }
     el('div', { class: 'resholder lighthover' }, () => {
-      if (t.noexopt !== true && t.atsphere !== true && t.athome !== true) {
+      if (t.noexopt !== true && t.atsphere !== true && t.athome !== true && t.noscaving === undefined) {
         text(' ');
         hovertip('Investigate area', () => {
           text(' ');

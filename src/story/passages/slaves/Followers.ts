@@ -56,6 +56,22 @@ export default function p_Followers() {
         t.okheal4 = true;
       }
       text(' ');
+      if (s.cs1_traitstima >= 100) {
+        delete t.okheal1;
+      }
+      text(' ');
+      if (s.cs2_traitstima >= 100) {
+        delete t.okheal2;
+      }
+      text(' ');
+      if (s.cs3_traitstima >= 100) {
+        delete t.okheal3;
+      }
+      text(' ');
+      if (s.cs4_traitstima >= 100) {
+        delete t.okheal4;
+      }
+      text(' ');
       if (s.stimmed === true) {
         text(' ');
         include('CheckOut');

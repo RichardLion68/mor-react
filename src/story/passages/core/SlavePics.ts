@@ -253,7 +253,7 @@ export default function p_SlavePics() {
       text(' ');
     }
     text('  ');
-    if (t.npc.sex === 0 && (t.npc.girlid <= 99 || t.npc.girlid >= 200)) {
+    if (t.npc.sex === 0 && (t.npc.girlid <= 110 || t.npc.girlid >= 200)) {
       text(' ');
       t.hasbelted = true;
       text(' ');
@@ -261,7 +261,7 @@ export default function p_SlavePics() {
     text('  ');
     if (
       t.npc.sex === 0 &&
-      (t.npc.girlid <= 99 ||
+      (t.npc.girlid <= 110 ||
         t.npc.girlid >= 200 ||
         t.npc.girlid === 138 ||
         t.npc.girlid === 140 ||
@@ -308,14 +308,18 @@ export default function p_SlavePics() {
       text('   ');
       if (
         t.tempgirlid <= 101 ||
+        t.tempgirlid === 105 ||
         t.tempgirlid === 106 ||
         t.tempgirlid === 107 ||
+        t.tempgirlid === 110 ||
+        t.tempgirlid === 112 ||
         t.tempgirlid === 132 ||
         t.tempgirlid === 138 ||
         t.tempgirlid === 212 ||
         t.tempgirlid === 218 ||
         t.tempgirlid === 201 ||
         t.tempgirlid === 204 ||
+        t.tempgirlid === 205 ||
         t.tempgirlid === 206 ||
         t.tempgirlid === 207 ||
         t.tempgirlid === 208 ||
@@ -326,6 +330,7 @@ export default function p_SlavePics() {
         t.tempgirlid === 214 ||
         t.tempgirlid === 215 ||
         t.tempgirlid === 217 ||
+        t.tempgirlid === 219 ||
         t.npc.girlid === 352
       ) {
         delete t.simplein;
@@ -339,6 +344,12 @@ export default function p_SlavePics() {
         delete t.ranok;
         text(' ');
         t.fullrandiemale = true;
+        text(' ');
+      }
+      text('  ');
+      if (t.npc.girlid === 327 || t.npc.girlid === 328 || t.npc.girlid === 329) {
+        text(' ');
+        t.butlers = true;
         text(' ');
       }
       text('  ');
@@ -608,7 +619,7 @@ export default function p_SlavePics() {
         text(' ');
         if (t.tempwear === 'maid') {
           text(' ');
-          if (t.sex === 1 && t.npc.girlid >= 99 && t.fullrandiemale !== true) {
+          if (t.sex === 1 && t.npc.girlid >= 99 && t.fullrandiemale !== true && t.butlers === undefined) {
             text('  ');
             image(t.img + 'inter_casual.png');
             text(' ');
@@ -763,7 +774,9 @@ export default function p_SlavePics() {
           t.tempgirlid === 50 ||
           t.tempgirlid === 52 ||
           t.tempgirlid === 55 ||
+          t.tempgirlid === 56 ||
           t.tempgirlid === 184 ||
+          t.tempgirlid === 204 ||
           t.tempgirlid === 213
         ) {
           text(' ');
@@ -801,7 +814,7 @@ export default function p_SlavePics() {
           text(' ');
           if (t.nobelow === undefined) {
             text(' ');
-            if (t.tempgirlid <= 99 || t.tempgirlid === 184) {
+            if (t.tempgirlid <= 99 || t.tempgirlid === 184 || t.npc.girlid === 204 || t.npc.girlid === 213) {
               text(' ');
               if (t.harnew === undefined) {
                 text(' ');

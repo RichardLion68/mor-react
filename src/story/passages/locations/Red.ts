@@ -51,7 +51,7 @@ export default function p_Red() {
             t.req = 1500;
           }
           text(' ');
-          if (s.mcrel.faith === 2 && s.mcrel.devotion >= 60) {
+          if (s.quest_bro === 28 || (s.mcrel.faith === 2 && s.mcrel.devotion >= 60)) {
             t.req = 0;
           }
           text(' ');
@@ -301,6 +301,18 @@ export default function p_Red() {
             goto('M3Scaving');
             text(' ');
             s.m3scaving = 76;
+            text(' ');
+            s.adpos = 0;
+            text(' ');
+            t.stoppe = true;
+            text(' ');
+          }
+          text('   ');
+          if (s.quest_bro === 49 && t.stoppe === undefined) {
+            text(' ');
+            goto('M4Scaving');
+            text(' ');
+            s.m4scaving = 28;
             text(' ');
             s.adpos = 0;
             text(' ');

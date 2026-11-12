@@ -27,7 +27,8 @@ export default function p_PlayerSlot() {
       s.activeweapon === 'whipstick' ||
       s.activeweapon === 'powerkatana' ||
       s.activeweapon === 'waki' ||
-      s.activeweapon === 'iceblade'
+      s.activeweapon === 'iceblade' ||
+      s.activeweapon === 'ss'
     ) {
       t.playshow = 3;
     }

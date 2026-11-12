@@ -41,6 +41,74 @@
 @import url(http://fonts.googleapis.com/css?family=Sunflower:300);
 
 
+.worldmap {
+    width: 1350px;
+    height: 89vh;
+    overflow: auto;
+    cursor: grab;
+}
+
+.worldmap:active {
+    cursor: grabbing;
+}
+
+.worldmap-inner {
+    width: 7242px;
+}
+
+
+.nudge26left{
+ position: relative;
+  left: 26px;  
+}
+
+
+
+.gc4{
+ position: absolute;
+  right: 219px;
+  top: 220px;
+}
+
+.gc3{
+ position: absolute;
+  right: 319px;
+  top: 420px;
+}
+
+.gc2{
+ position: absolute;
+  right: 329px;
+  top: 50px;
+}
+
+
+.gc1{
+ position: absolute;
+  left: 549px;
+  top: 350px;
+}
+
+
+.gmarket{
+ position: absolute;
+  left: 749px;
+  top: 150px;
+}
+
+.sultan{
+ position: absolute;
+  left: 749px;
+  top: 50px;
+}
+
+
+.irnya{
+ position: absolute;
+  left: 282px;
+  top: 350px;
+}
+
 
 .stokkewall{
  position: absolute;
@@ -8129,7 +8197,7 @@ position: absolute;
     vertical-align: bottom;
     height: 160px;
   text-align: center;
-  border: 2px ridge #330000;
+  border: 2px ridge black;
     background-image:url('Pics/troopback.jpg');
 background-repeat:no-repeat;
   background-size: 390px 160px;

@@ -148,6 +148,50 @@ export default function p_ReturnTexts() {
             text('See you later, Sir.');
           }
           text(' ');
+        } else if (t.npc.girlid === 56) {
+          text(' ');
+          if (t.ran === 1) {
+            text('That was fun. Although our Celior expedition is hard to match (laughs). Alright. See you around. ');
+            if (t.npc.likesadist >= 75) {
+              text('(Winks) Let me know if you want to do something… exciting later.');
+            }
+          }
+          text(' ');
+          if (t.ran === 2) {
+            text(
+              'Phew… The cobblestones of Ikaanos can be more exhausting than one might think. (Laughs) Anyway, catch you later.',
+            );
+          }
+          text(' ');
+          if (t.ran === 3) {
+            text("That was a good walk. Soo… Anything else planned for today? I'll be in my room if you need me. ");
+            if (t.npc.likesadist >= 75) {
+              text('(Winks) If you need me… for anything… And I mean it, ');
+              show(s.callname, '$callname');
+              text('. ');
+            }
+          }
+          text(' ');
+          if (t.ran === 4) {
+            if (t.npc.likesadist >= 75) {
+              text('So… What happens now? Shall we continue our journey down to the… basement? (winks)');
+            } else {
+              text("Phew. I'm exhausted. (Smiles) I'll be in the kitchen, drinking a gazillion glasses of water.");
+            }
+          }
+          text(' ');
+          if (t.ran === 5) {
+            text(
+              "Ooh… I'm still thinking about that wrool cat kitten we saw… I hope she made it. Alright. I'll be in the kitchen. (Smiles) Let's do something later",
+            );
+            if (t.status === 10) {
+              text(', dear');
+            } else {
+              text(', Sir');
+            }
+            text('.');
+          }
+          text(' ');
         } else {
           text(' ');
           if (t.ran === 1) {
@@ -1733,11 +1777,11 @@ export default function p_ReturnTexts() {
           if (s.willpower >= 1 && s.willpower <= 39 && s.likesadist <= 39) {
             text(' ');
             if (s.descroll === 1) {
-              text('That was terrible! Please, never do that again!');
+              text('That was terrible! Please, never do that again.');
             }
             text(' ');
             if (s.descroll === 2) {
-              text('Fuck that was so scary! Please, never, ever do that again!');
+              text('Fuck that was so scary… Please, never, ever do that again!');
             }
             text(' ');
             if (s.descroll === 3) {
@@ -2714,6 +2758,61 @@ export default function p_ReturnTexts() {
       text(' ');
     });
     text(' ');
+  }
+  text(' ');
+  if (s.returned === 22) {
+    text(' You emerge from the cellar together with Celeste, who looks both embarrassed and ');
+    if (t.npc.likesadist >= 60) {
+      text('disappointed');
+    } else {
+      text('relieved');
+    }
+    text('. ');
+    t.ran = random(1, 10);
+    html('<br><br><strong>Celeste:</strong> ');
+    el('em', {}, () => {
+      text(' ');
+      if (t.ran === 1) {
+        text('I should… return to my room.');
+      }
+      text(' ');
+      if (t.ran === 2) {
+        text("(Awkward silence)… That's… my dad…");
+      }
+      text(' ');
+      if (t.ran === 3) {
+        text('Ehm… Okay, see you later.');
+      }
+      text(' ');
+      if (t.ran === 4) {
+        text("I hope you're not too mad at him. He's always protected me like that.");
+      }
+      text(' ');
+      if (t.ran === 5) {
+        text("I hope… this won't get dad into any kind of trouble.");
+      }
+      text(' ');
+      if (t.ran === 6) {
+        text("He's always been my guardian angel. I hope you're not too mad at him.");
+      }
+      text(' ');
+      if (t.ran === 7) {
+        text('(Nervous voice) Is he in trouble now?');
+      }
+      text(' ');
+      if (t.ran >= 8) {
+        text("He's always been like that… Protecting me. I hope he's not in any trouble now.");
+      }
+      text(' ');
+    });
+    text(' ');
+  }
+  text(' ');
+  if (s.returned === 23) {
+    html(
+      ' You exit the office together with Stacey, who turns around with an excited smile on her face: <br>' +
+        "<br><em>So it begins. I'll be in my room. Let me know when you're ready.</em> ",
+    );
   }
   text('  ');
   if (t.noworke !== true) {

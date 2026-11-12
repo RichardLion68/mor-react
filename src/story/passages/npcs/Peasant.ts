@@ -27,7 +27,7 @@ export default function p_Peasant() {
       kind: 25,
       discipline: 60,
       int: 35,
-      dex: 40,
+      dex: 50,
       aca: 5,
       tech: 10,
       med: 15,

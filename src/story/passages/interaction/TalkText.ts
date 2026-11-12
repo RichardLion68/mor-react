@@ -838,7 +838,9 @@ export default function p_TalkText() {
           text(' ');
         }
         text(' ');
-        s.arousal += 2;
+        if (s.arousal < t.sedarousalcap) {
+          s.arousal += 2;
+        }
         text(' ');
         s.humiliation += 1;
         text(' ');
@@ -1159,7 +1161,9 @@ export default function p_TalkText() {
         text(' ');
         delete s.askedsex;
         text(' ');
-        s.arousal += 3;
+        if (s.arousal < t.sedarousalcap) {
+          s.arousal += 3;
+        }
         text(' ');
         s.humiliation += 1;
         text(' ');
@@ -1583,7 +1587,9 @@ export default function p_TalkText() {
         text(' ');
         delete s.askedsex;
         text(' ');
-        s.arousal += 2;
+        if (s.arousal < t.sedarousalcap) {
+          s.arousal += 2;
+        }
         text(' ');
         s.humiliation += 1;
         text(' ');
@@ -2192,7 +2198,9 @@ export default function p_TalkText() {
           text(' ');
         });
         text(' ');
-        s.arousal += 1;
+        if (s.arousal < t.sedarousalcap) {
+          s.arousal += 1;
+        }
         text(' ');
         if (s.happiness <= 79) {
           s.happiness += 1;
@@ -2213,4 +2221,5 @@ export default function p_TalkText() {
   if (s.saynow === 2) {
     s.saynow = 0;
   }
+  html('<br>');
 }

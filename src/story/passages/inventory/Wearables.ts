@@ -194,7 +194,7 @@ export default function p_Wearables() {
   if (t.npc.necklace >= 4 && t.npc.traitmat >= 51 && t.npc.happiness <= 69) {
     t.npc.happiness += 1;
   }
-  if (t.npc.necklace >= 4 && t.npc.willpower < 30 && t.lossroll <= 2) {
+  if (t.npc.necklace >= 5 && t.npc.willpower < 20 && t.lossroll <= 1) {
     t.npc.willpower += 1;
   }
   if (t.npc.necklace >= 3 && t.npc.traitmat >= 51 && t.npc.masterlove <= 59 && t.npc.scarefactor <= 0) {
@@ -572,31 +572,67 @@ export default function p_Wearables() {
       t.npc.analxp += 1;
     }
     text('  ');
-    if (t.npc.nightblock === 1 && t.ranp >= 9 && t.npc.willpower >= 20 && t.npc.likesadist <= 14) {
+    if (
+      t.npc.nightblock === 1 &&
+      t.ranp >= 9 &&
+      t.npc.willpower >= 20 &&
+      t.npc.likesadist <= 14 &&
+      t.npc.belted !== 1 &&
+      t.npc.belted !== 2
+    ) {
       t.npc.nightblock = 0;
       s.ownaplug1 += 1;
       t.npc.defcount += 1;
     }
     text(' ');
-    if (t.ranp >= 7 && t.npc.willpower >= 20 && t.npc.likesadist <= 19 && t.npc.nightblock === 2) {
+    if (
+      t.ranp >= 7 &&
+      t.npc.willpower >= 20 &&
+      t.npc.likesadist <= 19 &&
+      t.npc.nightblock === 2 &&
+      t.npc.belted !== 1 &&
+      t.npc.belted !== 2
+    ) {
       t.npc.nightblock = 0;
       s.ownaplug2 += 1;
       t.npc.defcount += 1;
     }
     text(' ');
-    if (t.npc.nightblock === 3 && t.ranp >= 6 && t.npc.willpower >= 1 && t.npc.likesadist <= 29) {
+    if (
+      t.npc.nightblock === 3 &&
+      t.ranp >= 6 &&
+      t.npc.willpower >= 1 &&
+      t.npc.likesadist <= 29 &&
+      t.npc.belted !== 1 &&
+      t.npc.belted !== 2
+    ) {
       t.npc.nightblock = 0;
       s.ownaplug3 += 1;
       t.npc.defcount += 1;
     }
     text(' ');
-    if (t.npc.nightblock === 3 && t.ranp >= 6 && t.npc.willpower <= 0 && t.npc.likesadist <= 29 && t.npc.pain >= 20) {
+    if (
+      t.npc.nightblock === 3 &&
+      t.ranp >= 6 &&
+      t.npc.willpower <= 0 &&
+      t.npc.likesadist <= 29 &&
+      t.npc.pain >= 20 &&
+      t.npc.belted !== 1 &&
+      t.npc.belted !== 2
+    ) {
       t.npc.nightblock = 0;
       s.ownaplug3 += 1;
       t.npc.defcount += 1;
     }
     text('  ');
-    if (t.ranp >= 9 && t.npc.willpower >= 20 && t.npc.likesadist <= 19 && t.npc.nightblock === 4) {
+    if (
+      t.ranp >= 9 &&
+      t.npc.willpower >= 20 &&
+      t.npc.likesadist <= 19 &&
+      t.npc.nightblock === 4 &&
+      t.npc.belted !== 1 &&
+      t.npc.belted !== 2
+    ) {
       t.npc.nightblock = 0;
       s.ownaplug4 += 1;
       t.npc.defcount += 1;

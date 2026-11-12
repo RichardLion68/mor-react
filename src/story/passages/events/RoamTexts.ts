@@ -4134,6 +4134,82 @@ export default function p_RoamTexts() {
     text('  ');
   }
   text(' ');
+  if (t.npc.girlid === 56) {
+    text('  ');
+    if (s.descroll === 1) {
+      text('Kateryna is currently locked inside her small apartment on the top floor of the Wernadskiy mansion.');
+    }
+    text(' ');
+    if (s.descroll === 2) {
+      text('Kateryna is currently occupying the living room inside her apartment.');
+    }
+    text(' ');
+    if (s.descroll === 3) {
+      text('You find Kateryna in the library section of her small apartment.');
+    }
+    html('<br><br>');
+    el('strong', {}, () => {
+      show(t.npc.girlname, '_npc.girlname');
+      text(':');
+    });
+    text(' ');
+    el('em', {}, () => {
+      text(' ');
+      if (t.npc.daysa <= 1) {
+        text(' ');
+        if (t.rand2 === 1) {
+          text("Hello, Sir. I'm ready to start my new life. Just give me the word.");
+        }
+        text(' ');
+        if (t.rand2 === 2) {
+          text('I feel like a caged dove in here. Please, let me go with you right away.');
+        }
+        text(' ');
+        if (t.rand2 === 3) {
+          text("I'm so happy you spoke with Grandmother. I can't stand this place anymore.");
+        }
+        text(' ');
+      } else {
+        text(' ');
+        if (t.npc.masterlove >= 20 && t.npc.scarefactor <= 2) {
+          text(' ');
+          if (t.rand2 === 1) {
+            text("I don’t know what happened but I'm ready to return.");
+          }
+          text(' ');
+          if (t.rand2 === 2) {
+            text('Oh, hello, Sir. You want me back?');
+          }
+          text(' ');
+          if (t.rand2 === 3) {
+            text('Are you here for me? ');
+            if (t.npc.likesadist >= 90) {
+              text("My body is ready to serve you, forever. Please, don't dismiss me again.");
+            }
+          }
+          text(' ');
+        } else {
+          text(' ');
+          if (t.rand2 === 1) {
+            text('(Angry stare) Y… Yes? What do you want?');
+          }
+          text(' ');
+          if (t.rand2 === 2) {
+            text('(Fake smile) Oh. Hello. What is it?');
+          }
+          text(' ');
+          if (t.rand2 === 3) {
+            text("Oh, you found me… I don’t know if I'm ready to return. Things weren’t exactly as I imagined them.");
+          }
+          text(' ');
+        }
+        text(' ');
+      }
+      text(' ');
+    });
+    text('  ');
+  }
+  text(' ');
   if (t.npc.girlid === 999) {
     text('  ');
     if (s.descroll === 1) {

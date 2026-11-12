@@ -2427,7 +2427,9 @@ export default function p_SerfSay() {
           s.npc.av1.tempstamina >= 5 &&
           s.npc.av1.busy === 0 &&
           s.npc.av1.cumpussy >= 25 &&
-          t.npc.likesadist >= 30
+          t.npc.likesadist >= 30 &&
+          t.npc.girlid !== 1 &&
+          s.npc.av1.state >= 1
         ) {
           text(
             "Lovisa. I know my husband likes that tight pussy of yours but you don't have to walk around acting so proud about it. Understood?",

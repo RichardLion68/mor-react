@@ -455,6 +455,130 @@ export default function p_ThreeTexts() {
         text(' ');
       });
       text(' ');
+    } else if (t.brothree === true) {
+      text(' ');
+      if (t.other.girlid === 56) {
+        t.will = t.other.willpower;
+        t.cor = t.other.likesadist;
+      } else {
+        t.will = t.npc.willpower;
+        t.cor = t.npc.likesadist;
+      }
+      html(' <strong>Stacey:</strong> ');
+      el('em', {}, () => {
+        text(' ');
+        if (t.ran2 === 1) {
+          text(
+            "(Smiles) Mmmh… I can't want to taste that young pussy of yours, Katey. Now let's make our Master proud.",
+          );
+        }
+        text(' ');
+        if (t.ran2 === 2) {
+          text("Are you nervous, Kateryna? (Smiles) You're shaking.");
+        }
+        text(' ');
+        if (t.ran2 === 3) {
+          text('I and ');
+          if (s.npc.av45.willpower >= 15) {
+            show(s.pcFirstName, '$pcFirstName');
+          } else {
+            show(s.npc.av45.callname, '$npc.av45.callname');
+          }
+          text(' here are going to give you the experience of a life time, Kateryna.');
+        }
+        text(' ');
+        if (t.ran2 === 4) {
+          text("Just lean back and enjoy yourself. I know, deep down, that you've been craving this, Katey.");
+        }
+        text(' ');
+        if (t.ran2 === 5) {
+          text('Now ready that cute mouth of yours, Kateryna. And stick your butt out for our ');
+          if (s.npc.av45.willpower >= 15) {
+            text('stallion');
+          } else {
+            text('Master');
+          }
+          text(' here. He wants you as badly as I.');
+        }
+        text(' ');
+      });
+      html('<br><br><strong>Kateryna:</strong> ');
+      el('em', {}, () => {
+        text(' ');
+        if (t.will <= 24 && t.cor <= 59) {
+          text(' ');
+          if (t.ran2 === 1) {
+            text('(Submissive gaze) Of… of course. Lead me, Stacey.');
+          }
+          text(' ');
+          if (t.ran2 === 2) {
+            text('(Shivering smile) I… I am. Please, be gentle with me. (Gazes submissively toward you) Both of you.');
+          }
+          text(' ');
+          if (t.ran2 === 3) {
+            text('(Nervous smile) Looking… forward to it.');
+          }
+          text(' ');
+          if (t.ran2 === 4) {
+            text("I… I'm always open for new… adventures (nervous smile)…");
+          }
+          text(' ');
+          if (t.ran2 === 5) {
+            text("(Nervous sigh) I… I hope I won't disappoint you, Mistress… (Gazes toward you) Master…");
+          }
+          text(' ');
+        } else if (t.cor >= 60) {
+          text(' ');
+          if (t.ran2 === 1) {
+            text("Oooh… Yes… Please, eat me, Mistress… I've been a good girl. I deserve it…");
+          }
+          text(' ');
+          if (t.ran2 === 2) {
+            text(
+              '(Smiles) Oh… well, you never know what the two of you are up to… But I am certain I will enjoy myself either way…',
+            );
+          }
+          text(' ');
+          if (t.ran2 === 3) {
+            text('(Submissive gaze) I know you will, Mistress. Thank you!');
+          }
+          text(' ');
+          if (t.ran2 === 4) {
+            text('Of course, Mistress. Licking your pussy is one of my sacred duties around here.');
+          }
+          text(' ');
+          if (t.ran2 === 5) {
+            text(
+              "(Submissive smile) I will not disappoint you, Mistress… Master. Use my body in any way you want. It's yours.",
+            );
+          }
+          text(' ');
+        } else {
+          text(' ');
+          if (t.ran2 === 1) {
+            text('(Fake smile) O… Oh… Okay… ');
+          }
+          text(' ');
+          if (t.ran2 === 2) {
+            text("Of… Of course I'm nervous. I don’t know if this is… right…");
+          }
+          text(' ');
+          if (t.ran2 === 3) {
+            text("(Sighs) Well, I hope that experience won't… traumatize me too much…");
+          }
+          text(' ');
+          if (t.ran2 === 4) {
+            text('Oooh… I don’t know… (Nervous, fake smile)…');
+          }
+          text(' ');
+          if (t.ran2 === 5) {
+            text('(Nervous gaze, mumbles something that sounds like a prayer)…');
+          }
+          text(' ');
+        }
+        text(' ');
+      });
+      text(' ');
     } else {
       text(' ');
       if (t.npc.likesadist >= 50 || t.npc.traitperv >= 70 || t.npc.traitnymfo >= 70 || t.npc.lesbian >= 75) {
@@ -5369,7 +5493,7 @@ export default function p_ThreeTexts() {
         );
         show(t.other.girlnames, '_other.girlnames');
         text(
-          ' pussy seems to have completely struck her off balance and she doesn’t seem know how to handle the situation. . ',
+          ' pussy seems to have completely struck her off balance and she doesn’t seem know how to handle the situation. ',
         );
         show(t.npc.girlnames, '_npc.girlnames');
         html(

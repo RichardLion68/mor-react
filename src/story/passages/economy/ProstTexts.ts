@@ -264,6 +264,14 @@ export default function p_ProstTexts() {
     t.kidroll = random(1, 100);
     text(' ');
     t.robroll = random(1, 100);
+    text('  ');
+    if (t.apnpc.belted >= 1 && t.apnpc.prostloc === 1) {
+      text(' ');
+      t.raperoll = 999;
+      text(' ');
+      t.kidroll = 999;
+      text(' ');
+    }
     text(' ');
     t.apnpc.prostscore += 1;
     text(' ');

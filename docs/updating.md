@@ -1,0 +1,35 @@
+# Updating to a newer release of the original game
+
+The TypeScript passages are now the source of truth, so a new Twine release (a new `start_game.html`) has to be merged in, not just re-imported.
+This is how version **0.8.5 -> 0.8.5.1** was applied (2026-11-12), and how to repeat it for the next release.
+
+## What the update contained (0.8.5 -> 0.8.5.1)
+
+- 3 new passages: `HomePics` (home), `Kateryna` (npcs), `Sultan` (locations: the new Sultan's Cup tavern in Gritter's Cove).
+- 201 existing passages changed (204 in the Twine markup; 3 differed only in whitespace/comments). Biggest: `M4ScavingTexts`, `M4Scaving`, `Mid`, `Jobs`, `ScavEngineTexts`, `GenEn`, `SerfDoEngine`, `QuestTexts`.
+- Script: drag-to-scroll world map (`.worldmap`, now `src/engine/worldmap.ts`); stamina bar tooltip fix.
+- Stylesheet: world-map and map-marker classes (`.worldmap`, `.gc1`-`.gc4`, `.sultan`, ...).
+- Media: 633 new pictures (new maps, character art), 4 new sounds, 85 updated files. Your previous copies of the 85 replaced files are in `MOR/_backup_before_0.8.5.1_update/`.
+
+## Safe procedure (what was done)
+
+1. **Extract the new file into a scratch copy of this project** and run the same conversion pipeline there
+   (`tools/extract.mjs <new.html>`, `tools/analyze.ts`, `tools/compile-story.ts --really-overwrite-all-passages`, `tools/gen-state.ts`, prettier, `tools/ts-suppress.ts`, `tools/group-passages.ts --apply`).
+   Never run the conversion in the real project: it overwrites everything.
+2. **Compare scratch vs. your files by passage name** (`meta.name`). Because the conversion is deterministic, a passage whose Twine text did not change converts to a byte-identical
+   file, so the set of differing files is exactly the set of upstream changes.
+3. **Only copy a changed file over yours if you have not edited it** (`git status` / `git diff` is clean for that file). If you *have* edited a passage that also changed upstream,
+   merge by hand: keep the scratch version next to it (e.g. `Foo.incoming.ts`) and diff the two.
+4. Copy new passages into the folder that fits them; add them to `docs/analysis/passage-areas.json`.
+5. Replace `public/passages.json`, `src/data/story.css` (re-apply the one-line CSS typo fix `opacity; 1;` -> `opacity: 1;` if it is still there) and `docs/original/user-script.js`;
+   port any new script behaviour into `src/engine/` by hand.
+6. Regenerate `src/story/state.gen.ts` (`npx tsx tools/gen-state.ts`) and run `npm run typecheck`.
+7. Verify with the differential test against the **new** original (`docs/testing.md`; serve the folder that contains the new `start_game.html` on port 8081).
+8. Sync new media: `rsync -a --ignore-existing --exclude=.DS_Store NEW/Pics/ MOR/Pics/` (same for `Sounds`), and decide separately about files that differ (back them up first).
+
+Result for 0.8.5.1: 568 of 676 passages identical to the new original and 102 failing identically (needing link context) on the newest save; the rest are the known meter-markup and `StoryInit` test artifacts.
+
+## If you edit passages that upstream also changes
+
+Keep your edits in separate passages/files where possible (new files never conflict). For edits to existing passages, commit them in git first; the commit history then shows exactly what you changed
+relative to the converted original, which makes a three-way merge (original -> your version, original -> new release) straightforward.

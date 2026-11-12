@@ -338,13 +338,13 @@ export default function p_AdLoot() {
             if (s.masterage >= 40) {
               text(', so many years ago');
             } else {
-              text(', when you knew nothing about the harsh reality that awaited that young boy you once were');
+              text(', back when you knew nothing of the harsh realities waiting for the young boy you once were');
             }
             html(
               '. <br><br>' +
-                " Tucked away in one of your father's soft cotton shirts, you observe his famous revolver. A genuine <strong>" +
+                " Wrapped carefully inside one of your father's soft cotton shirts rests his famous revolver. A genuine <strong>" +
                 'Colt .45 Peacemaker</strong>' +
-                ", brought to Raana by your ancestors, who in turn have kept it safe for centuries. It's priceless.  ",
+                ', brought to Raana by your ancestors and safeguarded by each generation for centuries. Its value is beyond measure. ',
             );
             if (s.ownbrobook2 >= 1) {
               html('<br><br><strong><em>Book (The Great House) added to library!</em></strong> ');

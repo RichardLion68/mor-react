@@ -211,6 +211,12 @@ export default function p_NewSounds() {
         text(' ');
       }
       text(' ');
+      if (s.music === 24) {
+        text(' ');
+        audio('greatcity', 'loop', 'play');
+        text(' ');
+      }
+      text(' ');
       delete s.break;
       text('  ');
     }
@@ -472,6 +478,18 @@ export default function p_NewSounds() {
       audio('eat', 'play');
       text(' ');
       delete s.eat;
+      text(' ');
+    }
+    text(' ');
+    if (s.monstergrowl2 === true) {
+      text(' ');
+      audio('monstergrowl2', 'play');
+      text(' ');
+    }
+    text(' ');
+    if (s.voidfiend === true) {
+      text(' ');
+      audio('voidfiend', 'play');
       text(' ');
     }
     text(' ');
@@ -775,6 +793,12 @@ export default function p_NewSounds() {
       text(' ');
     }
     text(' ');
+    if (s.boat === true) {
+      text(' ');
+      audio('boat', 'play');
+      text(' ');
+    }
+    text(' ');
     if (s.crows === true) {
       text(' ');
       audio('crows', 'play');
@@ -965,149 +989,57 @@ export default function p_NewSounds() {
       text(' ');
     }
     text('   ');
-    if (s.ouch1 === true) {
+    if (s.sexeffect === true || s.sexeffect === undefined) {
       text(' ');
-      audio('ouch1', 'play');
-      text(' ');
-      delete s.ouch1;
-      text(' ');
-    }
-    text(' ');
-    if (s.ouch2 === true) {
-      text(' ');
-      audio('ouch2', 'play');
-      text(' ');
-      delete s.ouch2;
-      text(' ');
-    }
-    text(' ');
-    if (s.nippled === true) {
-      text(' ');
-      audio('ouch6', 'play');
-      text(' ');
-      delete s.nippled;
-      text(' ');
-    }
-    text(' ');
-    if (s.clitted === true) {
-      text(' ');
-      audio('ouch8', 'play');
-      text(' ');
-      delete s.clitted;
-      text(' ');
-    }
-    text(' ');
-    if (s.spanking === true || s.justslapped === true) {
-      text(' ');
-      t.spankroll = random(1, 3);
-      text(' ');
-      t.whiproll2 = random(1, 12);
-      text(' ');
-      if (t.spankroll === 1) {
-        audio('spank1', 'play');
-      }
-      text(' ');
-      if (t.spankroll === 2) {
-        audio('spank2', 'play');
-      }
-      text(' ');
-      if (t.spankroll === 3) {
-        audio('spank3', 'play');
-      }
-      text(' ');
-      if (t.whiproll2 === 1) {
+      if (s.ouch1 === true) {
+        text(' ');
         audio('ouch1', 'play');
+        text(' ');
+        delete s.ouch1;
+        text(' ');
       }
       text(' ');
-      if (t.whiproll2 === 2) {
+      if (s.ouch2 === true) {
+        text(' ');
         audio('ouch2', 'play');
+        text(' ');
+        delete s.ouch2;
+        text(' ');
       }
       text(' ');
-      if (t.whiproll2 === 3) {
-        audio('ouch3', 'play');
-      }
-      text(' ');
-      if (t.whiproll2 === 4) {
-        audio('ouch4', 'play');
-      }
-      text(' ');
-      if (t.whiproll2 === 5) {
-        audio('ouch5', 'play');
-      }
-      text(' ');
-      if (t.whiproll2 === 6) {
+      if (s.nippled === true) {
+        text(' ');
         audio('ouch6', 'play');
+        text(' ');
+        delete s.nippled;
+        text(' ');
       }
       text(' ');
-      if (t.whiproll2 === 7) {
-        audio('ouch7', 'play');
-      }
-      text(' ');
-      if (t.whiproll2 === 8) {
+      if (s.clitted === true) {
+        text(' ');
         audio('ouch8', 'play');
+        text(' ');
+        delete s.clitted;
+        text(' ');
       }
       text(' ');
-      if (t.whiproll2 === 9) {
-        audio('ouch9', 'play');
-      }
-      text(' ');
-      if (t.whiproll2 === 10) {
-        audio('ouch10', 'play');
-      }
-      text(' ');
-      if (t.whiproll2 === 11) {
-        audio('ouch11', 'play');
-      }
-      text(' ');
-      if (t.whiproll2 === 12) {
-        audio('ouchpussy2', 'play');
-      }
-      text(' ');
-      delete s.justslapped;
-      text(' ');
-    }
-    text(' ');
-    if (s.whipping === true || t.whipping === true) {
-      text(' ');
-      t.whiproll = random(1, 8);
-      text(' ');
-      t.whiproll2 = random(1, 15);
-      text(' ');
-      t.whiproll3 = random(1, 2);
-      text(' ');
-      if (t.whiproll === 1) {
-        audio('whip1', 'play');
-      }
-      text(' ');
-      if (t.whiproll === 2) {
-        audio('whip2', 'play');
-      }
-      text(' ');
-      if (t.whiproll === 3) {
-        audio('whip3', 'play');
-      }
-      text(' ');
-      if (t.whiproll === 4) {
-        audio('whip4', 'play');
-      }
-      text(' ');
-      if (t.whiproll === 5) {
-        audio('whip5', 'play');
-      }
-      text(' ');
-      if (t.whiproll === 6) {
-        audio('whip6', 'play');
-      }
-      text(' ');
-      if (t.whiproll === 7) {
-        audio('whip7', 'play');
-      }
-      text(' ');
-      if (t.whiproll === 8) {
-        audio('whip8', 'play');
-      }
-      text(' ');
-      if (s.action12b !== true) {
+      if (s.spanking === true || s.justslapped === true) {
+        text(' ');
+        t.spankroll = random(1, 3);
+        text(' ');
+        t.whiproll2 = random(1, 12);
+        text(' ');
+        if (t.spankroll === 1) {
+          audio('spank1', 'play');
+        }
+        text(' ');
+        if (t.spankroll === 2) {
+          audio('spank2', 'play');
+        }
+        text(' ');
+        if (t.spankroll === 3) {
+          audio('spank3', 'play');
+        }
         text(' ');
         if (t.whiproll2 === 1) {
           audio('ouch1', 'play');
@@ -1157,60 +1089,156 @@ export default function p_NewSounds() {
           audio('ouchpussy2', 'play');
         }
         text(' ');
-        if (t.whiproll2 === 13) {
-          audio('ouch12', 'play');
-        }
-        text(' ');
-        if (t.whiproll2 === 14) {
-          audio('ouch13', 'play');
-        }
-        text(' ');
-        if (t.whiproll2 === 15) {
-          audio('ouch14', 'play');
-        }
-        text(' ');
-      } else {
-        text(' ');
-        if (t.whiproll3 === 1) {
-          audio('ouchpussy1', 'play');
-        }
-        text(' ');
-        if (t.whiproll3 === 2) {
-          audio('ouchpussy2', 'play');
-        }
+        delete s.justslapped;
         text(' ');
       }
       text(' ');
-      delete s.whipping;
-      text(' ');
-    }
-    text(' ');
-    t.orgroll = random(1, 3);
-    text(' ');
-    if (s.callorgasm === true) {
-      text(' ');
-      if (t.orgroll === 1) {
+      if (s.whipping === true || t.whipping === true) {
         text(' ');
-        audio('ouchgag1', 'play');
+        t.whiproll = random(1, 8);
         text(' ');
-      } else if (t.orgroll === 2) {
+        t.whiproll2 = random(1, 15);
+        text(' ');
+        t.whiproll3 = random(1, 2);
+        text(' ');
+        if (t.whiproll === 1) {
+          audio('whip1', 'play');
+        }
+        text(' ');
+        if (t.whiproll === 2) {
+          audio('whip2', 'play');
+        }
+        text(' ');
+        if (t.whiproll === 3) {
+          audio('whip3', 'play');
+        }
+        text(' ');
+        if (t.whiproll === 4) {
+          audio('whip4', 'play');
+        }
+        text(' ');
+        if (t.whiproll === 5) {
+          audio('whip5', 'play');
+        }
+        text(' ');
+        if (t.whiproll === 6) {
+          audio('whip6', 'play');
+        }
+        text(' ');
+        if (t.whiproll === 7) {
+          audio('whip7', 'play');
+        }
+        text(' ');
+        if (t.whiproll === 8) {
+          audio('whip8', 'play');
+        }
+        text(' ');
+        if (s.action12b !== true) {
+          text(' ');
+          if (t.whiproll2 === 1) {
+            audio('ouch1', 'play');
+          }
+          text(' ');
+          if (t.whiproll2 === 2) {
+            audio('ouch2', 'play');
+          }
+          text(' ');
+          if (t.whiproll2 === 3) {
+            audio('ouch3', 'play');
+          }
+          text(' ');
+          if (t.whiproll2 === 4) {
+            audio('ouch4', 'play');
+          }
+          text(' ');
+          if (t.whiproll2 === 5) {
+            audio('ouch5', 'play');
+          }
+          text(' ');
+          if (t.whiproll2 === 6) {
+            audio('ouch6', 'play');
+          }
+          text(' ');
+          if (t.whiproll2 === 7) {
+            audio('ouch7', 'play');
+          }
+          text(' ');
+          if (t.whiproll2 === 8) {
+            audio('ouch8', 'play');
+          }
+          text(' ');
+          if (t.whiproll2 === 9) {
+            audio('ouch9', 'play');
+          }
+          text(' ');
+          if (t.whiproll2 === 10) {
+            audio('ouch10', 'play');
+          }
+          text(' ');
+          if (t.whiproll2 === 11) {
+            audio('ouch11', 'play');
+          }
+          text(' ');
+          if (t.whiproll2 === 12) {
+            audio('ouchpussy2', 'play');
+          }
+          text(' ');
+          if (t.whiproll2 === 13) {
+            audio('ouch12', 'play');
+          }
+          text(' ');
+          if (t.whiproll2 === 14) {
+            audio('ouch13', 'play');
+          }
+          text(' ');
+          if (t.whiproll2 === 15) {
+            audio('ouch14', 'play');
+          }
+          text(' ');
+        } else {
+          text(' ');
+          if (t.whiproll3 === 1) {
+            audio('ouchpussy1', 'play');
+          }
+          text(' ');
+          if (t.whiproll3 === 2) {
+            audio('ouchpussy2', 'play');
+          }
+          text(' ');
+        }
+        text(' ');
+        delete s.whipping;
+        text(' ');
+      }
+      text(' ');
+      t.orgroll = random(1, 3);
+      text(' ');
+      if (s.callorgasm === true) {
+        text(' ');
+        if (t.orgroll === 1) {
+          text(' ');
+          audio('ouchgag1', 'play');
+          text(' ');
+        } else if (t.orgroll === 2) {
+          text(' ');
+          audio('femaleorg1', 'play');
+          text(' ');
+        } else if (t.orgroll === 3) {
+          text(' ');
+          audio('femaleorg2', 'play');
+          text(' ');
+        }
+        text(' ');
+      }
+      text('  ');
+      if (s.femaleorg1 === true) {
         text(' ');
         audio('femaleorg1', 'play');
         text(' ');
-      } else if (t.orgroll === 3) {
-        text(' ');
-        audio('femaleorg2', 'play');
-        text(' ');
       }
       text(' ');
     }
-    text('  ');
-    if (s.femaleorg1 === true) {
-      text(' ');
-      audio('femaleorg1', 'play');
-      text(' ');
-    }
-    text('    ');
+    text('     ');
   }
   text(' ');
   if (s.startshowering === true) {
@@ -1342,4 +1370,10 @@ export default function p_NewSounds() {
   delete s.callorgasm;
   text(' ');
   delete s.femaleorg1;
+  text(' ');
+  delete s.voidfiend;
+  text(' ');
+  delete s.monstergrowl2;
+  text(' ');
+  delete s.boat;
 }

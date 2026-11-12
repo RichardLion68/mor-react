@@ -30,6 +30,8 @@ export default function p_Darkmere() {
           include('ResetAllValues');
           text(' ');
           include('Checker');
+          text(' ');
+          include('GirlCheck');
           text('  ');
           if (s.wopos === 160) {
             text('  ');
@@ -205,6 +207,16 @@ export default function p_Darkmere() {
                   text(' ');
                 },
               );
+            });
+          }
+          text(' ');
+          if (s.state === 0 || (t.staceyhere === true && s.quest_bro === 37)) {
+            el('div', { class: 'abandswamp lighthover' }, () => {
+              imageLink(s.imgpath + 'Maps/expedition.png', 'M4Scaving', () => {
+                s.m4scaving = 18;
+                s.adpos = 0;
+                s.adpos2 = 0;
+              });
             });
           }
         });

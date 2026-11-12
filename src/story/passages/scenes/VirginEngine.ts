@@ -1043,6 +1043,18 @@ export default function p_VirginEngine() {
       s.likepussy += 10;
       text(' ');
       s.arousal = 0;
+      text('  ');
+      if (t.npc.orgtoday === undefined) {
+        t.npc.orgtoday = 0;
+      }
+      text(' ');
+      if (t.npc.orgtot === undefined) {
+        t.npc.orgtot = 0;
+      }
+      text(' ');
+      t.npc.orgtoday += 1;
+      text(' ');
+      t.npc.orgtot += 1;
       text(' ');
     }
     text(' ');

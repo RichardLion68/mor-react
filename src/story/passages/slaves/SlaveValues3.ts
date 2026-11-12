@@ -380,7 +380,7 @@ export default function p_SlaveValues3() {
       t.rel = 'Hindu';
     }
     if (t.traitrel === 11) {
-      t.rel = 'Adem';
+      t.rel = 'Dagosa';
     }
     if (t.traitrel === 12) {
       t.rel = 'Hellenist';

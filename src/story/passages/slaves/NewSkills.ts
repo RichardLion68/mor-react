@@ -1,5 +1,5 @@
 // Migrated from Twine passage "NewSkills" (tags: nobr).
-import { broken, either, html, include, random, s, t, text } from '../../api';
+import { either, html, include, random, s, t, text } from '../../api';
 
 export const meta = { name: 'NewSkills', tags: ['nobr'] };
 
@@ -132,10 +132,6 @@ export default function p_NewSkills() {
   text(' ');
   if (t.npc.girlid === 17) {
     t.npc.traitnobi = 50;
-  }
-  text('  ');
-  if (t.npc.girlid >= 100) {
-    t.npc.orgbody = t.npc.body;
   }
   text('  ');
   if (t.npc.sex === 0) {
@@ -347,6 +343,12 @@ export default function p_NewSkills() {
       t.npc.warfame = 65;
     }
     text(' ');
+    if (t.npc.girlid === 56) {
+      t.npc.warfame = 5;
+      t.npc.prest = 105;
+      t.npc.taint = 7;
+    }
+    text(' ');
     if (t.npc.girlid === 207) {
       t.npc.warfame = 70;
     }
@@ -358,11 +360,15 @@ export default function p_NewSkills() {
     t.npc.traitscav = 100;
     text(' ');
   }
-  text(' ');
-  if (t.npc.admin === undefined || (t.npc.admin <= 0 && t.npc.girlid <= 99)) {
+  text('  ');
+  if (t.npc.girlid <= 99 && (t.npc.admin === undefined || t.npc.admin <= 0)) {
     text(' ');
     t.npc.admin = either(5, 10, 0, 5, 5, 15);
     text(' ');
+  }
+  text(' ');
+  if (t.npc.girlid === 3) {
+    t.npc.admin = 40;
   }
   text(' ');
   if (t.npc.girlid === 11) {
@@ -393,14 +399,20 @@ export default function p_NewSkills() {
     text(' ');
   }
   text('  ');
-  if (s.broway === 12 && t.npc.girlid === 14) {
+  if (t.npc.girlid === 14) {
     text(' ');
-    t.npc.traitloyal = 100;
+    if (s.broway === 12) {
+      text(' ');
+      t.npc.traitloyal = 100;
+      text(' ');
+    }
+    text('  ');
+    if (s.broway === 13 || s.broway === 23 || s.broway === 33) {
+      text(' ');
+      t.npc.admin = random(15, 30);
+      text(' ');
+    }
     text(' ');
-  }
-  text(' ');
-  if (t.npc.girlid === 3) {
-    t.npc.admin = 40;
   }
   text(' ');
   if (t.npc.girlid === 21) {
@@ -437,10 +449,6 @@ export default function p_NewSkills() {
     t.npc.mother = s.mother;
     t.npc.status = 9;
     s.status9 = true;
-  }
-  text(' ');
-  if (t.npc.traitrifle === undefined) {
-    t.npc.traitrifle = 0;
   }
   text(' ');
   if (t.npc.traitatt === undefined) {
@@ -530,10 +538,6 @@ export default function p_NewSkills() {
   }
   text(' ');
   delete s.secretblock;
-  text(' ');
-  if (t.npc.girlid === 31) {
-    t.npc.traitrifle = 100;
-  }
   text(' ');
   if (t.npc.girlid === 33 || t.npc.girlid === 31) {
     t.npc.traitcrack = 100;
@@ -1166,6 +1170,18 @@ export default function p_NewSkills() {
     text(' ');
     t.npc.occult = 18;
     text(' ');
+    t.npc.discipline = 85;
+    text(' ');
+    t.npc.str = 68;
+    text(' ');
+    t.npc.dex = 95;
+    text(' ');
+    t.npc.melee = 85;
+    text(' ');
+    t.npc.maxstamina = 87;
+    text(' ');
+    t.npc.int = 69;
+    text(' ');
   }
   text('  ');
   if (t.npc.girlid === 207) {
@@ -1189,6 +1205,8 @@ export default function p_NewSkills() {
     t.npc.prest = 5;
     text(' ');
     t.npc.warfame = 75;
+    text(' ');
+    t.npc.traitman = 100;
     text(' ');
     t.npc.dex = 65;
     text(' ');
@@ -1233,8 +1251,6 @@ export default function p_NewSkills() {
     t.npc.masterlove = 10;
     text('  ');
     t.npc.scarefactor = 4;
-    text(' ');
-    t.npc.traitaggro = either(0, 0, 0, 100);
     text(' ');
     t.npc.traitperf = 50;
     text(' ');
@@ -1947,6 +1963,7 @@ export default function p_NewSkills() {
     t.npc.ah = 195;
     t.npc.aw = 110;
     t.npc.traitshame = 50;
+    t.npc.traitman = 100;
   }
   text('  ');
   if (t.npc.girlid === 355) {
@@ -2305,7 +2322,9 @@ export default function p_NewSkills() {
     text(' ');
     t.npc.traittech = 100;
     text(' ');
-    broken('_npc.happiness to 35> <<set _npc.traitshame to 50');
+    t.npc.happiness = 35;
+    text(' ');
+    t.npc.traitshame = 50;
     text(' ');
     t.npc.dex = 25;
     text(' ');
@@ -2758,6 +2777,8 @@ export default function p_NewSkills() {
     text(' ');
     t.npc.traitpure = 50;
     text(' ');
+    t.npc.traitstarlet = 0;
+    text(' ');
     t.npc.traitemo = 100;
     text(' ');
     t.npc.traitjaded = 75;
@@ -2811,6 +2832,8 @@ export default function p_NewSkills() {
     t.npc.traitpure = 0;
     text(' ');
     t.npc.traitperv = 100;
+    text(' ');
+    t.npc.traitman = random(60, 100);
     text(' ');
     t.npc.hygiene = 0;
     text(' ');
@@ -3689,6 +3712,8 @@ export default function p_NewSkills() {
     t.npc.beauty = 40;
     text(' ');
     t.npc.kind = 70;
+    text('  ');
+    t.npc.garden = 85;
     text('    ');
     t.npc.body = 7;
     text(' ');
@@ -3786,57 +3811,6 @@ export default function p_NewSkills() {
     text(' ');
   }
   text('  ');
-  t.sup = random(1, 20);
-  text(' ');
-  if (t.npc.girlid >= 100 && t.npc.girlid <= 299 && t.npc.traitrel !== 9) {
-    text(' ');
-    if (t.sup === 1) {
-      t.npc.traitsu = 100;
-    }
-    text(' ');
-  }
-  text('  ');
-  t.sloppy = random(1, 30);
-  text(' ');
-  if (t.npc.girlid >= 100 && t.npc.traitrel !== 9 && t.npc.discipline <= 49) {
-    text(' ');
-    if (t.sloppy === 1) {
-      t.npc.traitperf = 0;
-    }
-    text(' ');
-  }
-  text('  ');
-  t.bratty = random(1, 25);
-  text(' ');
-  if (
-    t.npc.girlid >= 100 &&
-    t.npc.girlid <= 299 &&
-    t.npc.traitrel !== 9 &&
-    t.npc.kind <= 49 &&
-    t.npc.back >= 20 &&
-    t.npc.age <= 45
-  ) {
-    text(' ');
-    if (t.bratty === 1) {
-      t.npc.traitbrat = 100;
-    }
-    text(' ');
-  }
-  text('  ');
-  t.jester = random(1, 25);
-  text(' ');
-  if (t.npc.girlid >= 100 && t.npc.traitrel !== 9 && t.npc.kind >= 40 && t.npc.traitpure >= 50) {
-    text('  ');
-    if (t.npc.girlid >= 201 && t.npc.girlid <= 299) {
-      t.jester = 99;
-    }
-    text(' ');
-    if (t.jester === 1) {
-      t.npc.traitjester = 100;
-    }
-    text(' ');
-  }
-  text('  ');
   if (t.npc.girlid === 39) {
     t.npc.warfame = 1200;
   }
@@ -3879,6 +3853,8 @@ export default function p_NewSkills() {
     t.npc.aw = s.ran_we;
     text(' ');
     t.npc.body = s.ran_body;
+    text(' ');
+    t.npc.orgbody = t.npc.body;
     text('  ');
     if (s.aback !== undefined) {
       t.npc.aback = s.aback;
@@ -4078,7 +4054,7 @@ export default function p_NewSkills() {
       t.npc.traitvanilla = 0;
     }
     text(' ');
-    if (s.ran_traitshame >= 1) {
+    if (s.ran_traitshame >= 0) {
       t.npc.traitshame = s.ran_traitshame;
     } else {
       t.npc.traitshame = 50;
@@ -4198,6 +4174,14 @@ export default function p_NewSkills() {
       t.npc.traitacti = 0;
     }
     text(' ');
+    if (s.ran_traitstima >= 1) {
+      t.npc.traitstima = s.ran_traitstima;
+    }
+    text(' ');
+    if (s.ran_traitman >= 1) {
+      t.npc.traitman = s.ran_traitman;
+    }
+    text(' ');
     if (s.ran_traitemo >= 1) {
       t.npc.traitemo = s.ran_traitemo;
     } else {
@@ -4232,6 +4216,12 @@ export default function p_NewSkills() {
       t.npc.traitwork = s.ran_traitwork;
     } else {
       t.npc.traitwork = 0;
+    }
+    text(' ');
+    if (s.ran_traitjester >= 1) {
+      t.npc.traitjester = s.ran_traitjester;
+    } else {
+      t.npc.traitjester = 0;
     }
     text(' ');
     if (s.ran_traitdelicate >= 1) {

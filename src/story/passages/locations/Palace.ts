@@ -1,5 +1,5 @@
 // Migrated from Twine passage "Palace" (tags: nobr gray).
-import { el, html, image, imageLink, include, s, t, text } from '../../api';
+import { el, goto, hovertip, html, image, imageLink, include, s, t, text } from '../../api';
 import { addhours, addmins } from '../../widgets';
 
 export const meta = { name: 'Palace', tags: ['nobr', 'gray'] };
@@ -38,6 +38,12 @@ export default function p_Palace() {
           }
           text(' ');
           s.pic = 0;
+          text('  ');
+          if (s.state === 0) {
+            text(' ');
+            t.openall = true;
+            text(' ');
+          }
           text(' ');
           include('TellCrew');
           text(' ');
@@ -71,6 +77,16 @@ export default function p_Palace() {
           text('  ');
           if (s.smrfight1 >= 1 || s.smrfight2 >= 1 || s.smrfight3 >= 1 || s.smrfight4 >= 1 || s.smrfight5 >= 1) {
             t.allblocked = true;
+          }
+          text(' ');
+          if (t.allblocked === undefined && s.quest_bro === 29) {
+            text(' ');
+            goto('M4Scaving');
+            text(' ');
+            s.m4scaving = 15;
+            text(' ');
+            s.adpos = 0;
+            text(' ');
           }
           text(' ');
           if (s.daycount >= 50 && s.daycount <= 200) {
@@ -145,7 +161,7 @@ export default function p_Palace() {
                 text(' ');
               }
             });
-            if (s.quest_smr === 28 && s.smraria === true && t.kansashere === true) {
+            if (t.openall === true || (s.quest_smr === 28 && s.smraria === true && t.kansashere === true)) {
               el('div', { class: 'weber lighthover' }, () => {
                 imageLink(s.imgpath + 'Maps/weber.png', 'M3Scaving', () => {
                   s.m3scaving = 28;
@@ -155,7 +171,7 @@ export default function p_Palace() {
               });
             }
             text(' ');
-            if (s.quest_smr === 31 && s.daycount >= 100 && s.daycount <= 200) {
+            if (t.openall === true || (s.quest_smr === 31 && s.daycount >= 100 && s.daycount <= 200)) {
               el('div', { class: 'weber lighthover' }, () => {
                 imageLink(s.imgpath + 'Maps/weber.png', 'M3Scaving', () => {
                   s.m3scaving = 30;
@@ -165,7 +181,7 @@ export default function p_Palace() {
               });
             }
             text(' ');
-            if (s.quest_ai === 1) {
+            if (s.quest_ai === 1 || t.openall === true) {
               el('div', { class: 'amir lighthover' }, () => {
                 imageLink(s.imgpath + 'Maps/amir.png', 'MScaving', () => {
                   s.mscaving = 15;
@@ -191,6 +207,38 @@ export default function p_Palace() {
                   s.mscaving = 19;
                   s.adpos = 0;
                   s.adpos2 = 0;
+                });
+              });
+            }
+            text(' ');
+            if (s.quest_bro === 28) {
+              el('div', { class: 'irnya lighthover' }, () => {
+                imageLink(s.imgpath + 'Maps/irnya.png', 'M4Scaving', () => {
+                  s.m4scaving = 14;
+                  s.adpos = 0;
+                  s.adpos2 = 0;
+                });
+              });
+            }
+            text(' ');
+            if (s.quest_bro === 45) {
+              el('div', { class: 'irnya lighthover' }, () => {
+                imageLink(s.imgpath + 'Maps/irnya.png', 'M4Scaving', () => {
+                  s.m4scaving = 27;
+                  s.adpos = 0;
+                  s.adpos2 = 0;
+                });
+              });
+            }
+            text(' ');
+            if (s.quest_bro === 53 && s.npc.av56.state === 0) {
+              el('div', { class: 'irnya lighthover' }, () => {
+                hovertip('kateryna', () => {
+                  text(' ');
+                  imageLink(s.imgpath + 'Maps/mercicon.png', 'RoamAdd', () => {
+                    s.c_npc = 'av56';
+                  });
+                  text(' ');
                 });
               });
             }

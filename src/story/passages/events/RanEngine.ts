@@ -85,7 +85,11 @@ export default function p_RanEngine() {
             }
             text(' ');
             if (s.wopos === 45) {
-              text('Procoms');
+              text('Procoms ');
+              if (s.killedkira === undefined) {
+                text(' ');
+                t.dan = true;
+              }
             }
             text(' ');
             if (s.wopos === 50) {
@@ -222,6 +226,14 @@ export default function p_RanEngine() {
             text(' ');
             if (s.wopos === 145) {
               text('Zapin Fields');
+            }
+            text(' ');
+            if (s.wopos === 160) {
+              text('Arvannis');
+            }
+            text(' ');
+            if (s.wopos === 170) {
+              text("Gritter's Cove");
             }
             text(' ');
             if (s.wopos === 201) {
@@ -1128,6 +1140,14 @@ export default function p_RanEngine() {
                 image(s.imgpath + 'Exterior/loc_zapin.jpg');
               }
               text(' ');
+              if (s.wopos === 160) {
+                image(s.imgpath + 'Exterior/loc_arvannis.jpg');
+              }
+              text(' ');
+              if (s.wopos === 170) {
+                image(s.imgpath + 'Exterior/gritters_town.jpg');
+              }
+              text(' ');
               if (s.wopos === 201) {
                 image(s.imgpath + 'qpics/avonmore.jpg');
               }
@@ -1150,7 +1170,7 @@ export default function p_RanEngine() {
               text(' ');
               if (t.bhdesc !== true && s.gemstone === undefined && s.goldpan === undefined) {
                 text(' ');
-                if (s.action1 !== true) {
+                if (s.action1 !== true && s.stampoints >= 5) {
                   link('Scavenge area', 'RanEngine', () => {
                     s.action = 1;
                     s.action1 = true;

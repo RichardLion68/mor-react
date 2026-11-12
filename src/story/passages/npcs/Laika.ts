@@ -158,7 +158,7 @@ export default function p_Laika() {
       ownhorse: 0,
       per1: 0,
       per2: 0,
-      armorwear: 'leather',
+      armorwear: 'padded',
       weapon: 'none',
       meleeweapon: 'fists',
       nipir: 0,

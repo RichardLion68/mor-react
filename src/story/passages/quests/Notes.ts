@@ -284,6 +284,17 @@ export default function p_Notes() {
               text(' ');
             }
           });
+          el('div', { class: 'mailbox lighthover' }, () => {
+            if (s.quest_bro === 51) {
+              text(' ');
+              imageLink(s.imgpath + 'Stuff/letter.png', 'Notes', () => {
+                s.openbook = true;
+                s.noclick = true;
+                s.action = 15;
+              });
+              text(' ');
+            }
+          });
         });
       }
       text(' ');

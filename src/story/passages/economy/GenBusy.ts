@@ -83,7 +83,7 @@ export default function p_GenBusy() {
       text('  ');
       if (t.checkbusy.dayoff >= 1) {
         text(' ');
-        t.checkbusy.busy = 4;
+        t.checkbusy.busy = 5;
         text(' ');
       }
       text('  ');

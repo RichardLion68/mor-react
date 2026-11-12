@@ -308,7 +308,7 @@ export default function p_GreatAnalEngine() {
       s.analwear += 1;
     }
     text(' ');
-    if (s.traitdelicate >= 50 && s.analwear <= 29 && s.decsroll3 <= 6) {
+    if (s.traitdelicate >= 50 && s.analwear <= 29 && s.descroll3 <= 6) {
       s.analwear += 1;
     }
     text(' ');

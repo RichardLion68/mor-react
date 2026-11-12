@@ -322,25 +322,25 @@ export default function p_SerfDoEngine() {
             text(' ');
             if (t.npc.sex === 0) {
               text(' ');
-              if (s.girlroll <= 0) {
+              if (s.girlroll <= 1) {
                 show(s.girlname, '$girlname');
                 text(
                   " hasn't started her maidly duties yet, currently lingering in the kitchen, yawning and drinking water, while soaking some morning light from the kitchen.",
                 );
               }
               text(' ');
-              if (s.girlroll === 1) {
+              if (s.girlroll === 2) {
                 show(s.girlname, '$girlname');
                 text(' is currently lingering in your kitchen, sitting on a chair with her eyes closed. ');
               }
               text(' ');
-              if (s.girlroll === 2) {
+              if (s.girlroll === 3) {
                 text(
                   "Your maid hasn’t started her duties yet. She's currently in the kitchen, trying to get an extra snack before another dreary day of chores will overwhelm her.",
                 );
               }
               text(' ');
-              if (s.girlroll >= 3) {
+              if (s.girlroll >= 4) {
                 text(
                   "You catch your maid in the living room, where she's sitting in one of your armchairs. She does a half-hearted attempt at straightening the cushions but it's obvious she hasn’t started doing any real maid duties yet.",
                 );
@@ -348,7 +348,7 @@ export default function p_SerfDoEngine() {
               text(' ');
             } else {
               text(' ');
-              if (s.girlroll <= 0) {
+              if (s.girlroll <= 1) {
                 text("You find your footman in the kitchen where he's ");
                 if (t.slaves >= 3) {
                   text('currently chatting with one of your slaves.');
@@ -357,21 +357,21 @@ export default function p_SerfDoEngine() {
                 }
               }
               text(' ');
-              if (s.girlroll === 1) {
+              if (s.girlroll === 2) {
                 text('Your footman is currently standing in a corner with his eyes closed, looking like a statue.');
               }
               text(' ');
-              if (s.girlroll === 2) {
+              if (s.girlroll === 3) {
                 text(
                   "You find your footman inside your kitchen where he's splashing his face with water, trying to energize himself for today's upcoming chores.",
                 );
               }
               text(' ');
-              if (s.girlroll === 3) {
+              if (s.girlroll === 4) {
                 text("Your footman is currently sitting on a chair in the foyer, where he's doing absolutely nothing.");
               }
               text(' ');
-              if (s.girlroll >= 4) {
+              if (s.girlroll >= 5) {
                 text(
                   'Your footman is currently idling in a corner, trying his best to avoid the usual morning chores associated with his profession.',
                 );
@@ -383,7 +383,7 @@ export default function p_SerfDoEngine() {
             text(' ');
           } else {
             text('  ');
-            if (s.girlroll <= 0) {
+            if (s.girlroll <= 1) {
               text('You catch ');
               show(t.npc.girlname, '_npc.girlname');
               text(' sitting in your kitchen, where ');
@@ -403,7 +403,7 @@ export default function p_SerfDoEngine() {
               );
             }
             text(' ');
-            if (s.girlroll === 1) {
+            if (s.girlroll === 2) {
               show(t.npc.girlname, '_npc.girlname');
               text(' is currently loitering in your living room. So far, there are no indications that ');
               if (t.sex === 0) {
@@ -420,7 +420,7 @@ export default function p_SerfDoEngine() {
               text(' day. ');
             }
             text(' ');
-            if (s.girlroll === 2) {
+            if (s.girlroll === 3) {
               show(t.npc.girlname, '_npc.girlname');
               text(' is currently doing ');
               if (t.sex === 0) {
@@ -440,7 +440,7 @@ export default function p_SerfDoEngine() {
               text(' ');
             }
             text(' ');
-            if (s.girlroll === 3) {
+            if (s.girlroll === 4) {
               show(t.npc.girlname, '_npc.girlname');
               text(' is still in ');
               if (t.sex === 0) {
@@ -457,7 +457,7 @@ export default function p_SerfDoEngine() {
               text(' about to get up and start the day. ');
             }
             text(' ');
-            if (s.girlroll >= 4) {
+            if (s.girlroll >= 5) {
               text('You catch ');
               show(t.npc.girlname, '_npc.girlname');
               text(' in the living room, lying slouched over your sofa.');
@@ -480,23 +480,23 @@ export default function p_SerfDoEngine() {
             text(' ');
             if (t.npc.sex === 0) {
               text(' ');
-              if (s.girlroll <= 0) {
+              if (s.girlroll <= 1) {
                 text("You find your maid in the living room where she's currently doing some cleaning chores.");
               }
               text(' ');
-              if (s.girlroll === 1) {
+              if (s.girlroll === 2) {
                 text(
                   "Your maid is currently helping with yesterday's dishes inside your kitchen. She doesn’t seem to be doing much progress, however, probably due to the early hour.",
                 );
               }
               text(' ');
-              if (s.girlroll === 2) {
+              if (s.girlroll === 3) {
                 text('You catch ');
                 show(t.npc.girlname, '_npc.girlname');
                 text(" inside your bathroom, where she's folding towels and cleaning the sink.");
               }
               text(' ');
-              if (s.girlroll >= 3) {
+              if (s.girlroll >= 4) {
                 text(
                   "Your maid has slowly started her morning duties. She's currently making the beds on the upper floor of your mansion.",
                 );
@@ -504,19 +504,19 @@ export default function p_SerfDoEngine() {
               text(' ');
             } else {
               text(' ');
-              if (s.girlroll <= 0) {
+              if (s.girlroll <= 1) {
                 text(
                   'Your footman is currently following you around the household, standing ready just a few meters away, should you require his services.',
                 );
               }
               text(' ');
-              if (s.girlroll === 1) {
+              if (s.girlroll === 2) {
                 text(
                   "You catch your footman outside in your yard, where he's soaking the morning light. He looks a bit tired.",
                 );
               }
               text(' ');
-              if (s.girlroll === 2) {
+              if (s.girlroll === 3) {
                 show(t.npc.girlname, '_npc.girlname');
                 text(
                   " has currently stationed himself outside in the guard tower, where he's listening to the sounds of a city waking up after a long night. ",
@@ -524,13 +524,13 @@ export default function p_SerfDoEngine() {
                 t.newserfs = 116;
               }
               text(' ');
-              if (s.girlroll === 3) {
+              if (s.girlroll === 4) {
                 text('You find ');
                 show(t.npc.girlname, '_npc.girlname');
                 text(" down in the basement, where he's inspecting the great dorms room. ");
               }
               text(' ');
-              if (s.girlroll >= 4) {
+              if (s.girlroll >= 5) {
                 text("You find your footman on the top floor of your house, where he's straightening the curtains. ");
                 t.newserfs = 117;
               }
@@ -606,25 +606,25 @@ export default function p_SerfDoEngine() {
             text(' ');
             if (t.npc.sex === 0) {
               text(' ');
-              if (s.girlroll <= 0) {
+              if (s.girlroll <= 1) {
                 text(
                   "You catch your maid inside your bedroom, where she's currently occupied with straightening the pillows and cleaning the floor.",
                 );
               }
               text(' ');
-              if (s.girlroll === 1) {
+              if (s.girlroll === 2) {
                 show(t.npc.girlname, '_npc.girlname');
                 text(
                   " has been up before sunlight, doing her morning chores with uttermost diligence. Right now, she's going through the entire ground floor, looking for anything that needs a maid's touch.",
                 );
               }
               text(' ');
-              if (s.girlroll === 2) {
+              if (s.girlroll === 3) {
                 show(t.npc.girlname, '_npc.girlname');
                 text(' is currently wiping the floors in your living room – a task she does with uttermost diligence.');
               }
               text(' ');
-              if (s.girlroll >= 3) {
+              if (s.girlroll >= 4) {
                 text("Even if it's still morning, ");
                 show(t.npc.girlname, '_npc.girlname');
                 text(
@@ -634,7 +634,7 @@ export default function p_SerfDoEngine() {
               text(' ');
             } else {
               text(' ');
-              if (s.girlroll <= 0) {
+              if (s.girlroll <= 1) {
                 show(t.npc.girlname, '_npc.girlname');
                 text(' is doing what is expected from a ');
                 if (t.npc.title === 1) {
@@ -647,7 +647,7 @@ export default function p_SerfDoEngine() {
                 );
               }
               text(' ');
-              if (s.girlroll === 1) {
+              if (s.girlroll === 2) {
                 show(t.npc.girlname, '_npc.girlname');
                 text(" is doing what's expected from a ");
                 if (t.npc.title === 1) {
@@ -660,7 +660,7 @@ export default function p_SerfDoEngine() {
                 );
               }
               text(' ');
-              if (s.girlroll === 2) {
+              if (s.girlroll === 3) {
                 text('You catch your ');
                 if (t.npc.title === 1) {
                   text('butler');
@@ -670,7 +670,7 @@ export default function p_SerfDoEngine() {
                 text(" inside your living room, where he's doing his round of morning inspections. ");
               }
               text(' ');
-              if (s.girlroll === 3) {
+              if (s.girlroll === 4) {
                 text('Your ');
                 if (t.npc.title === 1) {
                   text('butler');
@@ -681,7 +681,7 @@ export default function p_SerfDoEngine() {
                 t.newserfs = 118;
               }
               text(' ');
-              if (s.girlroll >= 4) {
+              if (s.girlroll >= 5) {
                 text('You catch ');
                 show(t.npc.girlname, '_npc.girlname');
                 text(
@@ -751,24 +751,24 @@ export default function p_SerfDoEngine() {
             text(' ');
             if (t.npc.sex === 0) {
               text(' ');
-              if (s.girlroll <= 0) {
+              if (s.girlroll <= 1) {
                 text(
                   'You find your maid inside her designated sleeping chamber, nodding on and off while reading through a magazine.',
                 );
               }
               text(' ');
-              if (s.girlroll === 1) {
+              if (s.girlroll === 2) {
                 text('You catch your maid inside your kitchen, where she isn’t performing any form of chore at all.');
               }
               text(' ');
-              if (s.girlroll === 2) {
+              if (s.girlroll === 3) {
                 show(t.npc.girlname, '_npc.girlname');
                 text(
                   ' is currently outside in your yard, "inspecting" things that have nothing to do with her assignment.',
                 );
               }
               text(' ');
-              if (s.girlroll >= 3) {
+              if (s.girlroll >= 4) {
                 show(t.npc.girlname, '_npc.girlname');
                 text(
                   " is currently in your living room, where she's yawning herself through her day. She doesn’t seem to have anything planned at the moment.",
@@ -777,26 +777,26 @@ export default function p_SerfDoEngine() {
               text(' ');
             } else {
               text(' ');
-              if (s.girlroll <= 0) {
+              if (s.girlroll <= 1) {
                 text(
                   "Your footman is currently standing inside an alcove in one of your corridors. His eyes are closed – it's hard to tell if he's sleeping or not. ",
                 );
               }
               text(' ');
-              if (s.girlroll === 1) {
+              if (s.girlroll === 2) {
                 show(t.npc.girlname, '_npc.girlname');
                 text(
                   ' is currently sitting on a chair inside your kitchen, not doing anything that is required from his assignment.',
                 );
               }
               text(' ');
-              if (s.girlroll === 2) {
+              if (s.girlroll === 3) {
                 text('You catch ');
                 show(t.npc.girlname, '_npc.girlname');
                 text(' outside in your yard, where he\'s currently "inspecting" a shed.');
               }
               text(' ');
-              if (s.girlroll === 3) {
+              if (s.girlroll === 4) {
                 text('Right now, ');
                 show(t.npc.girlname, '_npc.girlname');
                 text(
@@ -804,7 +804,7 @@ export default function p_SerfDoEngine() {
                 );
               }
               text(' ');
-              if (s.girlroll >= 4) {
+              if (s.girlroll >= 5) {
                 text('You catch ');
                 show(t.npc.girlname, '_npc.girlname');
                 text(' inside his designated sleeping chamber, where he\'s currently "polishing" his shoes.');
@@ -1326,7 +1326,7 @@ export default function p_SerfDoEngine() {
           text(' outside in your yard, getting a fresh breath of air.');
         }
         text(' ');
-        t.newsefs = 121;
+        t.newserfs = 121;
         text(' ');
       } else {
         text('  ');
@@ -1806,254 +1806,672 @@ export default function p_SerfDoEngine() {
     text(' ');
     if (t.npc.girldo <= 1 && t.stopbelow !== true) {
       text('  ');
-      if (s.girlroll <= 0) {
-        text('You find ');
-        show(t.npc.girlname, '_npc.girlname');
-        text(' sitting on a chair on the small patio leading up to the entrance of the main house. ');
-        if (t.sex === 0) {
-          text("She's");
-        } else {
-          text("He's");
-        }
-        text(' probably not going to do anything fruitful for the next couple of hours.');
-      }
-      text(' ');
-      if (s.girlroll === 1) {
-        text('You catch ');
-        show(t.npc.girlname, '_npc.girlname');
-        text(' inside your kitchen, where ');
-        if (t.sex === 0) {
-          text("she's");
-        } else {
-          text("he's");
+      if (t.npc.girlid === 56) {
+        text(' ');
+        if (s.girlroll <= 0) {
+          show(t.girlname, '_girlname');
+          text(
+            " is currently occupying her designated bedchamber, where she's lying on the bedsheets reading an old magazine.",
+          );
         }
         text(' ');
-        if (t.slaves >= 2) {
-          text('telling stories about ');
+        if (s.girlroll === 1) {
+          text('You catch ');
+          show(t.girlname, '_girlname');
+          text(" sitting in an armchair in a secluded part of your household. She's currently reading ");
+          if (s.weatherroll <= 1) {
+            text('an old magazine about home decoration. ');
+          } else if (s.weatherroll <= 2) {
+            text('an old novel set in a historical era. ');
+          } else if (s.weatherroll <= 3) {
+            text('from a thick fantasy book. ');
+          } else if (s.weatherroll <= 5) {
+            text('an old magazine about Raanic politics. ');
+          } else if (s.weatherroll <= 6) {
+            text("an old book about Earth's geography. ");
+          } else if (s.weatherroll <= 7) {
+            text('a magazine that details various famous people in Ikaanos. ');
+          } else {
+            text('an old fantasy novel called Lord of the Rings. ');
+          }
+          text(' ');
+        }
+        text(' ');
+        if (s.girlroll === 2) {
+          text('You find ');
+          show(t.girlname, '_girlname');
+          text(" in your living room, where she's taking a small nap.");
+        }
+        text(' ');
+        if (s.girlroll >= 3) {
+          text("You're able to find ");
+          show(t.girlname, '_girlname');
+          text(" outside in your yard, where she's admiring various plants and trees.");
+        }
+        text(' ');
+        if (s.serfsay >= 1) {
+          t.ranserf = random(1, 10);
+          html('<br><br>');
+          el('strong', {}, () => {
+            show(t.girlname, '_girlname');
+            text(':');
+          });
+          text(' ');
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranserf === 1) {
+              text("(Yawns) Oh. Hello. What's going on?");
+            }
+            text(' ');
+            if (t.ranserf === 2) {
+              text('Hello, ');
+              show(s.callname, '$callname');
+              text('. Any plans for today?');
+            }
+            text(' ');
+            if (t.ranserf === 3) {
+              text("Oh. Sorry. Didn’t see you. I don't have much plans for today. Something happening later?");
+            }
+            text(' ');
+            if (t.ranserf === 4) {
+              text("Hi! I was just wondering what everyone was doing today. It's been kind of quiet.");
+            }
+            text(' ');
+            if (t.ranserf === 5) {
+              text('Oh, hey. Need me for something, or are you just passing by? ');
+              if (s.likesadist >= 90) {
+                text(
+                  "(Whispers, smiling) If you're… interested in a good fuck down in the dungeon, don't hesitate to drag me down there.",
+                );
+              }
+            }
+            text(' ');
+            if (t.ranserf === 6) {
+              text('Hello, ');
+              show(s.callname, '$callname');
+              text(". I hope there's something interesting happening today. I'm getting a little bored.");
+            }
+            text(' ');
+            if (t.ranserf === 7) {
+              text('There you are. I was starting to think everyone had disappeared somewhere without telling me.');
+            }
+            text(' ');
+            if (t.ranserf === 8) {
+              text(
+                "Hi. I don't really have anything important to do right now, so... if you need help with something, I guess I'm available.",
+              );
+            }
+            text(' ');
+            if (t.ranserf >= 9) {
+              text('Oh! Hello. I was just thinking about finding something to do. Got any ideas?');
+            }
+            text(' ');
+          });
+          text(' ');
+        }
+        text(' ');
+      } else {
+        text(' ');
+        if (s.girlroll <= 0) {
+          text('You find ');
+          show(t.npc.girlname, '_npc.girlname');
+          text(' sitting on a chair on the small patio leading up to the entrance of the main house. ');
+          if (t.sex === 0) {
+            text("She's");
+          } else {
+            text("He's");
+          }
+          text(' probably not going to do anything fruitful for the next couple of hours.');
+        }
+        text(' ');
+        if (s.girlroll === 1) {
+          text('You catch ');
+          show(t.npc.girlname, '_npc.girlname');
+          text(' inside your kitchen, where ');
+          if (t.sex === 0) {
+            text("she's");
+          } else {
+            text("he's");
+          }
+          text(' ');
+          if (t.slaves >= 2) {
+            text('telling stories about ');
+            if (t.sex === 0) {
+              text('her');
+            } else {
+              text('his');
+            }
+            text(' past to one of your slaves.');
+          } else {
+            text('rummaging through the "luxury" compartment for something edible.');
+          }
+          text(' ');
+        }
+        text(' ');
+        if (s.girlroll === 2) {
+          text('You find ');
+          show(t.npc.girlname, '_npc.girlname');
+          text(' inside the living room, where ');
+          if (t.sex === 0) {
+            text("she's");
+          } else {
+            text("he's");
+          }
+          text('  helping ');
+          if (t.sex === 0) {
+            text('herself');
+          } else {
+            text('himself');
+          }
+          text(' to some of your expensive liquor. ');
+          t.liq = true;
+          t.cashdec = true;
+          text(' ');
+        }
+        text(' ');
+        if (s.girlroll >= 3) {
+          show(t.npc.girlname, '_npc.girlname');
+          text(' isn’t doing much right now, ');
+          if (t.sex === 0) {
+            text("she's");
+          } else {
+            text("he's");
+          }
+          text(' been keeping ');
+          if (t.sex === 0) {
+            text('herself');
+          } else {
+            text('himself');
+          }
+          text(' busy by walking between the kitchen and your living room. ');
+        }
+        text(' ');
+        if (s.serfsay >= 1) {
+          t.serfdia = 10;
+          html('<br><br>');
+          include('SerfSay');
+          text(' ');
+        }
+        text(' ');
+      }
+      text('  ');
+    }
+    text('  ');
+    if (t.npc.girldo >= 2 && t.npc.girldo <= 3 && t.stopbelow !== true) {
+      text('  ');
+      if (t.npc.girlid === 56) {
+        text(' ');
+        if (s.girlroll <= 0) {
+          show(t.girlname, '_girlname');
+          text(
+            " is currently in her designated bedchamber, where she's sitting near the window with a cup of something warm, quietly watching the household grounds while lost in thought.",
+          );
+        }
+        text(' ');
+        if (s.girlroll === 1) {
+          text('You catch ');
+          show(t.girlname, '_girlname');
+          html(
+            ' sitting in an armchair in a quiet part of your household with a blank book balanced across her knees. <br>' +
+              '<br>',
+          );
+          if (s.weatherroll <= 1) {
+            text('She appears to be making a list of things she wants to do over the coming days. ');
+          } else if (s.weatherroll <= 2) {
+            text('She seems to be writing down a few personal memories, pausing every now and then to think. ');
+          } else if (s.weatherroll <= 3) {
+            text(
+              "She's sketching out ideas for a story, with several names and short notes scattered across the page. ",
+            );
+          } else if (s.weatherroll <= 5) {
+            text("She appears to be copying down bits of news and political gossip she's picked up around Ikaanos. ");
+          } else if (s.weatherroll <= 6) {
+            text(
+              "She's carefully writing notes about places on Earth, apparently from memory or something she's recently read. ",
+            );
+          } else if (s.weatherroll <= 7) {
+            text(
+              "She seems to be making a list of people she's met in Ikaanos, along with short comments beside each name. ",
+            );
+          } else {
+            text(
+              "She's writing what looks suspiciously like the beginning of a fantasy adventure, complete with kingdoms, monsters and a heroic protagonist. ",
+            );
+          }
+          text(' ');
+        }
+        text(' ');
+        if (s.girlroll === 2) {
+          text('You find ');
+          show(t.girlname, '_girlname');
+          text(
+            ' in the living room, seated comfortably with a drink beside her while studying an old map of Ikaanos spread across the table. Several locations have been marked in pencil.',
+          );
+        }
+        text(' ');
+        if (s.girlroll === 3) {
+          text('You find ');
+          show(t.girlname, '_girlname');
+          text(
+            ' outside in the yard, slowly wandering among the trees and flowerbeds. She seems to be enjoying the quiet, occasionally stopping to examine something that catches her interest.',
+          );
+        }
+        text(' ');
+        if (s.girlroll === 4) {
+          text('You find ');
+          show(t.girlname, '_girlname');
+          text(' in the living room, ');
+          if (s.ownenter === true) {
+            text('listening to an old recording on you ENSYS unit');
+          } else {
+            text('humming quietly to herself');
+          }
+          text(' while browsing through a stack of books and magazines. ');
+          if (t.npc.masterlove >= 60 && t.npc.scarefactor <= 1) {
+            text('She looks perfectly at home.');
+          }
+        }
+        text(' ');
+        if (s.girlroll >= 5) {
+          text('You find ');
+          show(t.girlname, '_girlname');
+          text(
+            ' up on the walls surrounding your household, sitting somewhere with a good view of the closest neighborhood. She appears to be enjoying some time to herself, watching people and traffic in the distance.',
+          );
+        }
+        text(' ');
+        if (s.serfsay >= 1) {
+          t.ranserf = random(1, 10);
+          html('<br><br>');
+          el('strong', {}, () => {
+            show(t.girlname, '_girlname');
+            text(':');
+          });
+          text(' ');
+          el('em', {}, () => {
+            text(' ');
+            if (s.girlroll >= 5) {
+              text(' ');
+              if (t.ranserf === 1) {
+                text("Oh, hello. I've just been watching people come and go for a while. It's surprisingly relaxing.");
+              }
+              text(' ');
+              if (t.ranserf === 2) {
+                text(
+                  "Hi. There's always more happening out here than you'd think. I LOVE being out of the palace. Redhaven feels so alive.",
+                );
+              }
+              text(' ');
+              if (t.ranserf === 3) {
+                text(
+                  "Oh! Hey. See that little boy over there? He's been following the same stray dog for ages. I think the dog has accidentally adopted him.",
+                );
+              }
+              text(' ');
+              if (t.ranserf === 4) {
+                text(
+                  'Hello. You just missed something cool. A family passed by with two wrool cats a little while ago. Huge things, but they behaved like good dogs.',
+                );
+              }
+              text(' ');
+              if (t.ranserf === 5) {
+                text(
+                  "Ah, hi. I've mostly been watching the neighborhood. Wagons, pedestrians, animals... (Smiles) I'm in love with Redhaven.",
+                );
+              }
+              text(' ');
+              if (t.ranserf === 6) {
+                text(
+                  "There you are. I saw a wrool cat stretched out by someone's gate earlier. It looked like it owned the entire street. ",
+                );
+                if (t.npc.daysa <= 99) {
+                  text("Redhaven is my new favorite place. Don't miss the palace at all.");
+                }
+              }
+              text(' ');
+              if (t.ranserf === 7) {
+                text(
+                  "Oh, hello. I like sitting here. It's like an old VR ENSYS unit. Fascinating. I don't miss the palace at all. Such a boring place.",
+                );
+              }
+              text(' ');
+              if (t.ranserf === 8) {
+                text(
+                  "Hi. There were some children playing nearby a moment ago. I've never seen kids so happy before. At least not in the palace district.",
+                );
+              }
+              text(' ');
+              if (t.ranserf >= 9) {
+                text('Hello, ');
+                show(s.callname, '$callname');
+                text(". I've just been watching the neighborhood for a bit. It's fascinating.");
+              }
+            } else {
+              text(' ');
+              if (t.ranserf === 1) {
+                text("Oh, hello. I didn't hear you coming.");
+              }
+              text(' ');
+              if (t.ranserf === 2) {
+                text("Ah, there you are. I was wondering when I'd see you today.");
+              }
+              text(' ');
+              if (t.ranserf === 3) {
+                text('Oh! Hello, ');
+                show(s.callname, '$callname');
+                text('. I was a little lost in thought.');
+              }
+              text(' ');
+              if (t.ranserf === 4) {
+                text("Hi. Come to check what I'm up to?");
+              }
+              text(' ');
+              if (t.ranserf === 5) {
+                text('Oh, hello. I was just keeping myself occupied for a while.');
+              }
+              text(' ');
+              if (t.ranserf === 6) {
+                text('There you are. I was starting to think everyone had vanished somewhere.');
+              }
+              text(' ');
+              if (t.ranserf === 7) {
+                text('Ah, hello. Perfect timing, actually. I was getting a little bored.');
+              }
+              text(' ');
+              if (t.ranserf === 8) {
+                text("Oh, hi. I hope I'm not in the way here.");
+              }
+              text(' ');
+              if (t.ranserf >= 9) {
+                text('Hello, ');
+                show(s.callname, '$callname');
+                text('. Anything interesting happening?');
+              }
+              text(' ');
+            }
+            text(' ');
+          });
+          text(' ');
+        }
+        text(' ');
+      } else {
+        text(' ');
+        if (s.girlroll <= 0) {
+          show(t.npc.girlname, '_npc.girlname');
+          text(' is currently busy with a long meditation session inside ');
           if (t.sex === 0) {
             text('her');
           } else {
             text('his');
           }
-          text(' past to one of your slaves.');
-        } else {
-          text('rummaging through the "luxury" compartment for something edible.');
-        }
-        text(' ');
-      }
-      text(' ');
-      if (s.girlroll === 2) {
-        text('You find ');
-        show(t.npc.girlname, '_npc.girlname');
-        text(' inside the living room, where ');
-        if (t.sex === 0) {
-          text("she's");
-        } else {
-          text("he's");
-        }
-        text('  helping ');
-        if (t.sex === 0) {
-          text('herself');
-        } else {
-          text('himself');
-        }
-        text(' to some of your expensive liquor. ');
-        t.liq = true;
-        t.cashdec = true;
-        text(' ');
-      }
-      text(' ');
-      if (s.girlroll >= 3) {
-        show(t.npc.girlname, '_npc.girlname');
-        text(' isn’t doing much right now, ');
-        if (t.sex === 0) {
-          text("she's");
-        } else {
-          text("he's");
-        }
-        text(' been keeping ');
-        if (t.sex === 0) {
-          text('herself');
-        } else {
-          text('himself');
-        }
-        text(' busy by walking between the kitchen and your living room. ');
-      }
-      text(' ');
-      if (s.serfsay >= 1) {
-        t.serfdia = 10;
-        html('<br><br>');
-        include('SerfSay');
-        text(' ');
-      }
-      text(' ');
-    }
-    text('  ');
-    if (t.npc.girldo >= 2 && t.npc.girldo <= 3 && t.stopbelow !== true) {
-      text('  ');
-      if (s.girlroll <= 0) {
-        show(t.npc.girlname, '_npc.girlname');
-        text(' is currently busy with a long meditation session inside ');
-        if (t.sex === 0) {
-          text('her');
-        } else {
-          text('his');
-        }
-        text(' appointed sleeping quarters. ');
-        if (t.sex === 0) {
-          text('She');
-        } else {
-          text('He');
-        }
-        text(' temporarily aborts ');
-        if (t.sex === 0) {
-          text('her');
-        } else {
-          text('his');
-        }
-        text(' mental adventure and looks up as you enter the room.');
-      }
-      text(' ');
-      if (s.girlroll === 1) {
-        show(t.npc.girlname, '_npc.girlname');
-        text(' is currently having a small snack inside your kitchen');
-        if (t.slaves >= 2) {
-          text(', talking to one of your household slaves.');
-        } else {
-          text(' while skimming through an old OKEJ3000 magazine.');
-        }
-      }
-      text(' ');
-      if (s.girlroll === 2) {
-        if (t.slaves >= 2) {
-          show(t.npc.girlname, '_npc.girlname');
-          text(' is currently busy talking to one of your household slaves. ');
+          text(' appointed sleeping quarters. ');
           if (t.sex === 0) {
             text('She');
           } else {
             text('He');
           }
-          text(' turns around as you enter the room. ');
-        } else {
-          text('Right now, ');
-          show(t.npc.girlname, '_npc.girlname');
-          text(' is going through ');
+          text(' temporarily aborts ');
           if (t.sex === 0) {
             text('her');
           } else {
             text('his');
           }
-          text(' weaponry and any other adventure gear that might need some attention.');
+          text(' mental adventure and looks up as you enter the room.');
         }
-      }
-      text(' ');
-      if (s.girlroll >= 3) {
-        text('You find ');
-        show(t.npc.girlname, '_npc.girlname');
-        text(' as ');
-        if (t.sex === 0) {
-          text("she's");
-        } else {
-          text("he's");
+        text(' ');
+        if (s.girlroll === 1) {
+          show(t.npc.girlname, '_npc.girlname');
+          text(' is currently having a small snack inside your kitchen');
+          if (t.slaves >= 2) {
+            text(', talking to one of your household slaves.');
+          } else {
+            text(' while skimming through an old OKEJ3000 magazine.');
+          }
         }
-        text('  taking a casual walk outside in your yard. ');
-        if (t.npc.girlid === 34 && t.rachelhere === 1 && s.weatherroll >= 6) {
-          text(
-            "Rachel is strolling on his left side and it's quite obvious what Felix' intentions are, judging from his smeary words:",
-          );
-          t.rachelhere = 2;
+        text(' ');
+        if (s.girlroll === 2) {
+          if (t.slaves >= 2) {
+            show(t.npc.girlname, '_npc.girlname');
+            text(' is currently busy talking to one of your household slaves. ');
+            if (t.sex === 0) {
+              text('She');
+            } else {
+              text('He');
+            }
+            text(' turns around as you enter the room. ');
+          } else {
+            text('Right now, ');
+            show(t.npc.girlname, '_npc.girlname');
+            text(' is going through ');
+            if (t.sex === 0) {
+              text('her');
+            } else {
+              text('his');
+            }
+            text(' weaponry and any other adventure gear that might need some attention.');
+          }
         }
-      }
-      text(' ');
-      if (s.serfsay >= 1) {
-        t.serfdia = 11;
-        html('<br><br>');
-        include('SerfSay');
+        text(' ');
+        if (s.girlroll >= 3) {
+          text('You find ');
+          show(t.npc.girlname, '_npc.girlname');
+          text(' as ');
+          if (t.sex === 0) {
+            text("she's");
+          } else {
+            text("he's");
+          }
+          text('  taking a casual walk outside in your yard. ');
+          if (t.npc.girlid === 34 && t.rachelhere === 1 && s.weatherroll >= 6) {
+            text(
+              "Rachel is strolling on his left side and it's quite obvious what Felix' intentions are, judging from his smeary words:",
+            );
+            t.rachelhere = 2;
+          }
+        }
+        text(' ');
+        if (s.serfsay >= 1) {
+          t.serfdia = 11;
+          html('<br><br>');
+          include('SerfSay');
+          text(' ');
+        }
         text(' ');
       }
-      text(' ');
+      text('  ');
     }
     text('  ');
     if (t.npc.girldo >= 4 && t.stopbelow !== true) {
       text('  ');
-      if (s.girlroll <= 0) {
-        text('You find ');
-        show(t.npc.girlname, '_npc.girlname');
-        text(' outside in your yard, ');
-        if (t.sex === 0) {
-          text('her');
-        } else {
-          text('his');
+      if (t.npc.girlid === 56) {
+        text(' ');
+        if (s.girlroll <= 1) {
+          text('You find ');
+          show(t.girlname, '_girlname');
+          text(
+            ' in one of the larger rooms, carefully practicing a sequence of controlled stretches and balance exercises. She seems completely focused on maintaining form and rhythm.',
+          );
         }
-        text(' face covered in sweat after performing a tough workout session. ');
-      }
-      text(' ');
-      if (s.girlroll === 1) {
-        text('You catch ');
-        show(t.npc.girlname, '_npc.girlname');
-        text(
-          ' doing a long session of dismantling and reassembling an old rifle down in your basement, obviously trying to improve ',
-        );
-        if (t.sex === 0) {
-          text('her');
-        } else {
-          text('his');
+        text(' ');
+        if (s.girlroll === 2) {
+          text('You come across ');
+          show(t.girlname, '_girlname');
+          text(
+            " in the household library, where she's standing beside a shelf comparing several old reference books. She appears to be checking facts rather than reading for leisure.",
+          );
         }
-        text(" general weapon's knowledge. ");
-      }
-      text(' ');
-      if (s.girlroll === 2) {
-        text('Right now, ');
-        show(t.npc.girlname, '_npc.girlname');
-        text(' is keeping ');
-        if (t.sex === 0) {
-          text('herself');
-        } else {
-          text('himself');
+        text(' ');
+        if (s.girlroll === 3) {
+          text('You catch ');
+          show(t.girlname, '_girlname');
+          text(
+            " in the kitchen, where she's inspecting a piece of household equipment, turning it over carefully and testing its moving parts. She seems more interested in understanding how it works than actually using it.",
+          );
         }
-        text(" busy by alternating between weapon's maintenance, workouts and meditation sessions.");
-      }
-      text(' ');
-      if (s.girlroll === 3) {
-        show(t.npc.girlname, '_npc.girlname');
-        text(
-          ' is currently sitting on the couch in your living room, reading an intellectual book about battle tactics. ',
-        );
-        if (t.sex === 0) {
-          text('She');
-        } else {
-          text('He');
+        text(' ');
+        if (s.girlroll === 4) {
+          if (s.weatherroll <= 5) {
+            text('You find ');
+            show(t.girlname, '_girlname');
+            text(
+              ' walking the perimeter of the household grounds at an unhurried pace, apparently checking entrances, sightlines, and the general condition of the property.',
+            );
+          } else {
+            text(' You find ');
+            show(t.girlname, '_girlname');
+            text(
+              ' in the library, sorting through a collection of maps and old documents spread across a table, comparing routes and locations with obvious concentration. ',
+            );
+          }
         }
-        text(' looks up with attentive eyes as you approach ');
-        if (t.sex === 0) {
-          text('her');
-        } else {
-          text('him');
+        text(' ');
+        if (s.girlroll >= 5) {
+          text('You come across ');
+          show(t.girlname, '_girlname');
+          text(
+            " speaking quietly with another member of the household. From the serious tone and occasional gestures, it appears she's discussing plans or responsibilities rather than making casual conversation.",
+          );
         }
-        text('.');
-      }
-      text(' ');
-      if (s.girlroll >= 4) {
-        text('You find ');
-        show(t.npc.girlname, '_npc.girlname');
-        text(
-          ' close at hand, ready to follow you out, give council or participate in any other matter that would require ',
-        );
-        if (t.sex === 0) {
-          text('her');
-        } else {
-          text('his');
+        text(' ');
+        if (s.serfsay >= 1) {
+          t.ranserf = random(1, 10);
+          html('<br><br>');
+          el('strong', {}, () => {
+            show(t.girlname, '_girlname');
+            text(':');
+          });
+          text(' ');
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranserf === 1) {
+              text('Oh. Hello, ');
+              show(s.callname, '$callname');
+              text('. (Smiles) I was just finishing up here.');
+            }
+            text(' ');
+            if (t.ranserf === 2) {
+              text('Good timing. I was about to move on to the next thing. ');
+              if (s.likesadist >= 80) {
+                text('(Whispers) Maybe that next thing could involve… something downstairs?');
+              }
+            }
+            text(' ');
+            if (t.ranserf === 3) {
+              text('Hello. (Smiles) Need something, or were you just checking in?');
+            }
+            text(' ');
+            if (t.ranserf === 4) {
+              text("Ah, there you are. I've been keeping myself occupied here.");
+            }
+            text(' ');
+            if (t.ranserf === 5) {
+              text('Hello, ');
+              show(s.callname, '$callname');
+              text('. Everything seems to be in order so far.');
+            }
+            text(' ');
+            if (t.ranserf === 6) {
+              text("Oh, hi. I didn't notice you at first. I was concentrating.");
+            }
+            text(' ');
+            if (t.ranserf === 7) {
+              text('There you are. I was wondering if anything needed my attention today. Up to something?');
+            }
+            text(' ');
+            if (t.ranserf === 8) {
+              text("Hello. I've still got a few things I want to get done, but I can spare a moment.");
+            }
+            text(' ');
+            if (t.ranserf >= 9) {
+              text('Ah, hello. (Friendly smile) Keeping busy today, I hope?');
+            }
+            text(' ');
+          });
+          text(' ');
         }
-        text(' skills.');
-      }
-      text(' ');
-      if (s.serfsay >= 1) {
-        t.serfdia = 12;
-        html('<br><br>');
-        include('SerfSay');
+        text(' ');
+      } else {
+        text(' ');
+        if (s.girlroll <= 1) {
+          text('You find ');
+          show(t.npc.girlname, '_npc.girlname');
+          text(' outside in your yard, ');
+          if (t.sex === 0) {
+            text('her');
+          } else {
+            text('his');
+          }
+          text(' face covered in sweat after performing a tough workout session. ');
+        }
+        text(' ');
+        if (s.girlroll === 2) {
+          text('You catch ');
+          show(t.npc.girlname, '_npc.girlname');
+          text(
+            ' doing a long session of dismantling and reassembling an old rifle down in your basement, obviously trying to improve ',
+          );
+          if (t.sex === 0) {
+            text('her');
+          } else {
+            text('his');
+          }
+          text(" general weapon's knowledge. ");
+        }
+        text(' ');
+        if (s.girlroll === 3) {
+          text('Right now, ');
+          show(t.npc.girlname, '_npc.girlname');
+          text(' is keeping ');
+          if (t.sex === 0) {
+            text('herself');
+          } else {
+            text('himself');
+          }
+          text(" busy by alternating between weapon's maintenance, workouts and meditation sessions.");
+        }
+        text(' ');
+        if (s.girlroll === 4) {
+          show(t.npc.girlname, '_npc.girlname');
+          text(
+            ' is currently sitting on the couch in your living room, reading an intellectual book about battle tactics. ',
+          );
+          if (t.sex === 0) {
+            text('She');
+          } else {
+            text('He');
+          }
+          text(' looks up with attentive eyes as you approach ');
+          if (t.sex === 0) {
+            text('her');
+          } else {
+            text('him');
+          }
+          text('.');
+        }
+        text(' ');
+        if (s.girlroll >= 5) {
+          text('You find ');
+          show(t.npc.girlname, '_npc.girlname');
+          text(
+            ' close at hand, ready to follow you out, give council or participate in any other matter that would require ',
+          );
+          if (t.sex === 0) {
+            text('her');
+          } else {
+            text('his');
+          }
+          text(' skills.');
+        }
+        text(' ');
+        if (s.serfsay >= 1) {
+          t.serfdia = 12;
+          html('<br><br>');
+          include('SerfSay');
+          text(' ');
+        }
         text(' ');
       }
-      text(' ');
+      text('  ');
     }
     text('  ');
   }
@@ -2064,13 +2482,13 @@ export default function p_SerfDoEngine() {
       text('  ');
       if (t.npc.sex === 0) {
         text(' ');
-        if (s.girlroll <= 0) {
+        if (s.girlroll <= 1) {
           text(
             "Your daughter currently occupies her father's bedchamber, where she's reading some old magazines left by your older brother Joseph.",
           );
         }
         text(' ');
-        if (s.girlroll === 1) {
+        if (s.girlroll === 2) {
           text("Right now, your daughter is occupying a chair inside the kitchen, where she's ");
           if (s.headmaid >= 1) {
             text('talking to your head maid about something uninteresting.');
@@ -2079,13 +2497,13 @@ export default function p_SerfDoEngine() {
           }
         }
         text(' ');
-        if (s.girlroll === 2) {
+        if (s.girlroll === 3) {
           text(
             "Right now, your daughter is occupying an armchair in the living room, where she's reading an old paperback.",
           );
         }
         text(' ');
-        if (s.girlroll === 3) {
+        if (s.girlroll === 4) {
           text(' ');
           if (t.age <= 13) {
             text(
@@ -2098,7 +2516,7 @@ export default function p_SerfDoEngine() {
           }
         }
         text(' ');
-        if (s.girlroll >= 4) {
+        if (s.girlroll >= 5) {
           text(
             "You find your daughter inside one of your many rooms, where she's drawing doodles and other unintelligent gibberish on a piece of paper.",
           );
@@ -2106,7 +2524,7 @@ export default function p_SerfDoEngine() {
         text(' ');
       } else {
         text(' ');
-        if (s.girlroll <= 0) {
+        if (s.girlroll <= 1) {
           if (t.slaves >= 3 && t.npc.likesadist >= 15) {
             text(
               "You find your son following one of your female slaves around, with eyes that tell exactly what he'd like to do with the poor girl. ",
@@ -2119,19 +2537,19 @@ export default function p_SerfDoEngine() {
           }
         }
         text(' ');
-        if (s.girlroll === 1) {
+        if (s.girlroll === 2) {
           text(
             "You catch your son as he's rummaging through the cupboards in the kitchen, looking for something tasty to eat.",
           );
         }
         text(' ');
-        if (s.girlroll === 2) {
+        if (s.girlroll === 3) {
           text('Right now, your son is occupying one of your bathrooms, with no intention of leaving anytime soon.');
           t.nointer = true;
           text(' ');
         }
         text(' ');
-        if (s.girlroll === 3) {
+        if (s.girlroll === 4) {
           text(
             'Your son has locked himself inside his designated room, with no intention of getting out anytime soon. ',
           );
@@ -2139,7 +2557,7 @@ export default function p_SerfDoEngine() {
           text(' ');
         }
         text(' ');
-        if (s.girlroll >= 4) {
+        if (s.girlroll >= 5) {
           if (t.npc.age <= 13) {
             text("You find your son in one of the sheds, where he's currently playing with some of his toys.");
           } else {
@@ -2164,7 +2582,7 @@ export default function p_SerfDoEngine() {
       text('  ');
       if (t.npc.sex === 0) {
         text(' ');
-        if (s.girlroll <= 0) {
+        if (s.girlroll <= 1) {
           text(" You find your daughter outside in one of the sheds, where she's ");
           if (t.npc.age <= 12) {
             text('playing with an old doll house left from your ancestors.');
@@ -2178,20 +2596,20 @@ export default function p_SerfDoEngine() {
           text(' ');
         }
         text(' ');
-        if (s.girlroll === 1) {
+        if (s.girlroll === 2) {
           text(
             "You catch your daughter as she's heading out on a small errand with a friend that lives further down the street.",
           );
         }
         text(' ');
-        if (s.girlroll === 2) {
+        if (s.girlroll === 3) {
           text('Your daughter is currently trying to mend one of her favorite dresses with a needle and thread. ');
           if (s.headmaid >= 1) {
             text('Your Head maid is standing close by, ready to give the girl a helping hand if need be. ');
           }
         }
         text(' ');
-        if (s.girlroll === 3) {
+        if (s.girlroll >= 4) {
           if (t.npc.age <= 15) {
             html(
               "You catch your daughter out in the main corridor, where she's practicing doing cartwheels.  <br><br>",
@@ -2230,23 +2648,23 @@ export default function p_SerfDoEngine() {
         text(' ');
       } else {
         text(' ');
-        if (s.girlroll <= 0) {
+        if (s.girlroll <= 1) {
           text("You find your son in the basement, where he's going through some old stuff left by your brother. ");
           t.brotalk = true;
           text(' ');
         }
         text(' ');
-        if (s.girlroll === 1) {
+        if (s.girlroll === 2) {
           text(
             "You catch your son as he's about to head out on a small adventure with a friend that lives further down the street.",
           );
         }
         text(' ');
-        if (s.girlroll === 2) {
+        if (s.girlroll === 3) {
           text("You bump into your son as he's speeding down the stairwell in your foyer.");
         }
         text(' ');
-        if (s.girlroll === 3) {
+        if (s.girlroll === 4) {
           if (t.npc.age <= 12) {
             text('You find your son playing with an old miniature fortress inside his designated room.');
           } else {
@@ -2257,7 +2675,7 @@ export default function p_SerfDoEngine() {
           text(' ');
         }
         text(' ');
-        if (s.girlroll >= 4) {
+        if (s.girlroll >= 5) {
           if (t.npc.age <= 12) {
             text('Your son is currently busy playing knights and villains with ');
             if (t.guards >= 1) {
@@ -2289,13 +2707,13 @@ export default function p_SerfDoEngine() {
       text('  ');
       if (t.npc.sex === 0) {
         text(' ');
-        if (s.girlroll <= 0) {
+        if (s.girlroll <= 1) {
           text(
             'You find your daughter walking around like a cute doll in your living room. Her attentive eyes land on you as you enter the chamber.',
           );
         }
         text(' ');
-        if (s.girlroll === 1) {
+        if (s.girlroll === 2) {
           text('You catch your ');
           if (t.npc.beauty >= 60) {
             text('beautiful');
@@ -2305,7 +2723,7 @@ export default function p_SerfDoEngine() {
           );
         }
         text(' ');
-        if (s.girlroll === 2) {
+        if (s.girlroll === 3) {
           text('Your diligent daughter is currently inside the kitchen, overlooking the ');
           if (t.slaves >= 2) {
             text('slaves working there');
@@ -2315,7 +2733,7 @@ export default function p_SerfDoEngine() {
           text('. She turns to you with a smile on her face:');
         }
         text(' ');
-        if (s.girlroll === 3) {
+        if (s.girlroll === 4) {
           if (t.npc.age <= 14) {
             text(
               "Your cute daughter is currently busy inside your bedroom, where she's straitening the cushions and making sure your bed cloth lies in straight lines. ",
@@ -2327,7 +2745,7 @@ export default function p_SerfDoEngine() {
           }
         }
         text(' ');
-        if (s.girlroll >= 4) {
+        if (s.girlroll >= 5) {
           text(
             'Your daughter is currently outside in your yard, alternating between training sessions, meditating and sorting out old stuff in the sheds.',
           );
@@ -2335,27 +2753,27 @@ export default function p_SerfDoEngine() {
         text(' ');
       } else {
         text(' ');
-        if (s.girlroll <= 0) {
+        if (s.girlroll <= 1) {
           text("You catch your son inside his room, where he's going through his adventure gear.");
         }
         text(' ');
-        if (s.girlroll === 1) {
+        if (s.girlroll === 2) {
           text('Your son is currently performing a lengthy workout session outside in the yard.');
         }
         text(' ');
-        if (s.girlroll === 2) {
+        if (s.girlroll === 3) {
           text(
             'Right now, your son has taken the initiative to work as a stand-in guard, by placing himself on the walls, looking attentively out over the streets of Redhaven.',
           );
         }
         text(' ');
-        if (s.girlroll === 3) {
+        if (s.girlroll === 4) {
           text(
             "You catch your son inside one of the dusty sheds, where he's performing a workout session – mainly by throwing punches against a large beanbag.",
           );
         }
         text(' ');
-        if (s.girlroll >= 4) {
+        if (s.girlroll >= 5) {
           text("You catch your son as he's performing an inspection run outside in the yard. ");
           if (t.npc.age <= 14) {
             text(
@@ -2420,7 +2838,7 @@ export default function p_SerfDoEngine() {
         text('  ');
         if (t.npc.girldo <= 1) {
           text('  ');
-          if (s.girlroll <= 0) {
+          if (s.girlroll <= 1) {
             text('Your ');
             show(t.call, '_call');
             text(
@@ -2432,13 +2850,13 @@ export default function p_SerfDoEngine() {
             text(' ');
           }
           text(' ');
-          if (s.girlroll === 1) {
+          if (s.girlroll === 2) {
             text('You find your ');
             show(t.call, '_call');
             text(" downstairs, where she's taking her second round of morning coffee.");
           }
           text(' ');
-          if (s.girlroll === 2) {
+          if (s.girlroll === 3) {
             text('Your ');
             show(t.call, '_call');
             text(
@@ -2448,7 +2866,7 @@ export default function p_SerfDoEngine() {
             text(' ');
           }
           text(' ');
-          if (s.girlroll >= 3) {
+          if (s.girlroll >= 4) {
             text('Right now, your ');
             show(t.call, '_call');
             text(
@@ -2467,30 +2885,30 @@ export default function p_SerfDoEngine() {
         text('  ');
         if (t.npc.girldo >= 2 && t.npc.girldo <= 3) {
           text('  ');
-          if (s.girlroll <= 0) {
+          if (s.girlroll <= 1) {
             text('You find your ');
             show(t.call, '_call');
             text(" inside the office, where she's going through some old photographs from when you were a child.");
           }
           text(' ');
-          if (s.girlroll === 1) {
+          if (s.girlroll === 2) {
             text('Right now, your ');
             show(t.call, '_call');
             text(' is outside in the yard, doing a round of rather undisciplined warmups.');
           }
           text(' ');
-          if (s.girlroll === 2) {
+          if (s.girlroll === 3) {
             text('You catch your ');
             show(t.call, '_call');
             text(' watering the big flower plants that crown the main entrance of your building. ');
           }
           text(' ');
-          if (s.girlroll === 3) {
+          if (s.girlroll === 4) {
             show(t.npc.girlname, '_npc.girlname');
             text(' is currently having a light snack in the kitchen. ');
           }
           text(' ');
-          if (s.girlroll >= 4) {
+          if (s.girlroll >= 5) {
             if (t.wives >= 3) {
               show(t.npc.girlname, '_npc.girlname');
               text(' is currently discussing some important household matters with one of your other wives.');
@@ -2512,14 +2930,14 @@ export default function p_SerfDoEngine() {
         text('  ');
         if (t.npc.girldo >= 4) {
           text('  ');
-          if (s.girlroll <= 0) {
+          if (s.girlroll <= 1) {
             show(t.npc.girlname, '_npc.girlname');
             text(
               " has been up since the early hours, doing some extra cleaning duties and making sure today's tasks will be performed in a diligent manner.",
             );
           }
           text(' ');
-          if (s.girlroll === 1) {
+          if (s.girlroll === 2) {
             show(t.npc.girlname, '_npc.girlname');
             text(' has already consumed two cups of coffee and been doing her chores since almost before daybreak. ');
             if (t.npc.girldo >= 5) {
@@ -2529,13 +2947,13 @@ export default function p_SerfDoEngine() {
             }
           }
           text(' ');
-          if (s.girlroll === 2) {
+          if (s.girlroll === 3) {
             text('Right now, ');
             show(t.npc.girlname, '_npc.girlname');
             text(' is performing a rather impressive morning session of exter-yoga down in the living room.');
           }
           text(' ');
-          if (s.girlroll === 3) {
+          if (s.girlroll === 4) {
             text('You catch your ');
             show(t.call, '_call');
             text(
@@ -2543,7 +2961,7 @@ export default function p_SerfDoEngine() {
             );
           }
           text(' ');
-          if (s.girlroll >= 4) {
+          if (s.girlroll >= 5) {
             text('You catch your ');
             show(t.call, '_call');
             text(" inside the kitchen, where she's prepared a healthy breakfast for herself. ");
@@ -2564,7 +2982,7 @@ export default function p_SerfDoEngine() {
         text('  ');
         if (t.npc.girldo <= 1) {
           text('  ');
-          if (s.girlroll <= 0) {
+          if (s.girlroll <= 1) {
             text('You find your ');
             show(t.call, '_call');
             text(
@@ -2572,18 +2990,18 @@ export default function p_SerfDoEngine() {
             );
           }
           text(' ');
-          if (s.girlroll === 1) {
+          if (s.girlroll === 2) {
             show(t.npc.girlname, '_npc.girlname');
             text(" is currently occupying your living room, where she's skimming through some magazines.");
           }
           text(' ');
-          if (s.girlroll === 2) {
+          if (s.girlroll === 3) {
             text('You catch ');
             show(t.npc.girlname, '_npc.girlname');
             text(' in the hallways between your kitchen and the living room.');
           }
           text(' ');
-          if (s.girlroll === 3) {
+          if (s.girlroll === 4) {
             if (s.weatherroll >= 6 && s.daycount <= 190) {
               text('Your ');
               show(t.call, '_call');
@@ -2599,7 +3017,7 @@ export default function p_SerfDoEngine() {
             text(' ');
           }
           text(' ');
-          if (s.girlroll >= 4) {
+          if (s.girlroll >= 5) {
             text('Right now, ');
             show(t.npc.girlname, '_npc.girlname');
             text(
@@ -2618,7 +3036,7 @@ export default function p_SerfDoEngine() {
         text('  ');
         if (t.npc.girldo >= 2 && t.npc.girldo <= 3) {
           text('  ');
-          if (s.girlroll <= 0) {
+          if (s.girlroll <= 1) {
             text('You catch your ');
             show(t.call, '_call');
             text(
@@ -2626,20 +3044,20 @@ export default function p_SerfDoEngine() {
             );
           }
           text(' ');
-          if (s.girlroll === 1) {
+          if (s.girlroll === 2) {
             text('Your ');
             show(t.call, '_call');
             text(' is currently going through a household-related ledger inside the office.');
           }
           text(' ');
-          if (s.girlroll === 2) {
+          if (s.girlroll === 3) {
             show(t.npc.girlname, '_npc.girlname');
             text(" is currently outside in the yard, where she's inspecting her humble domains. ");
             t.house = true;
             text(' ');
           }
           text(' ');
-          if (s.girlroll >= 3) {
+          if (s.girlroll >= 4) {
             text('You find your wife standing on the upper balcony, looking out over the courtyard below. ');
             t.house = true;
           }
@@ -2655,7 +3073,7 @@ export default function p_SerfDoEngine() {
         text('  ');
         if (t.npc.girldo >= 4) {
           text('  ');
-          if (s.girlroll <= 0) {
+          if (s.girlroll <= 1) {
             text('You catch ');
             show(t.npc.girlname, '_npc.girlname');
             text(' in the courtyard, just when she was about to start ');
@@ -2667,7 +3085,7 @@ export default function p_SerfDoEngine() {
             text(' inspection run. ');
           }
           text(' ');
-          if (s.girlroll === 1) {
+          if (s.girlroll === 2) {
             show(t.npc.girlname, '_npc.girlname');
             text(' is currently ');
             if (t.slaves >= 3) {
@@ -2684,7 +3102,7 @@ export default function p_SerfDoEngine() {
             }
           }
           text(' ');
-          if (s.girlroll === 2) {
+          if (s.girlroll === 3) {
             text('You catch your ');
             show(t.call, '_call');
             text(
@@ -2693,7 +3111,7 @@ export default function p_SerfDoEngine() {
             t.char = true;
           }
           text(' ');
-          if (s.girlroll === 3) {
+          if (s.girlroll === 4) {
             text('Your ');
             show(t.call, '_call');
             text(
@@ -2702,7 +3120,7 @@ export default function p_SerfDoEngine() {
             t.admin = true;
           }
           text(' ');
-          if (s.girlroll >= 4) {
+          if (s.girlroll >= 5) {
             if (t.npc.willpower >= 5) {
               text('You catch your ');
               show(t.call, '_call');

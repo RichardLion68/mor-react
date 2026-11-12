@@ -17,6 +17,8 @@ export default function p_NRiver() {
       text(' ');
       delete s.piratehaggle;
       text(' ');
+      delete s.gritterpirate;
+      text(' ');
       image(s.imgpath + 'Exterior/map.jpg');
       text('   ');
       if (s.pirate1 >= 1) {

@@ -838,11 +838,11 @@ export default function p_PartySay() {
         }
         text(' ');
         if (t.ran3 === 2) {
-          text('xx');
+          text("Hey, my man, this is just how I like my tunes. Didn't know we were so synched, bro.");
         }
         text(' ');
         if (t.ran3 === 3) {
-          text('xx');
+          text("Bro. We're so synched. These are my favorite tunes.");
         }
         text(' ');
       });

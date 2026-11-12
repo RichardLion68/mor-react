@@ -402,7 +402,7 @@ export default function p_Events66() {
           text('That clumsy ');
           show(t.domnpc.girlname, '_domnpc.girlname');
           html(
-            ' broke a large window earlier today which costed you <strong>200 hard earned dollars</strong>' +
+            ' broke a large window earlier today which cost you <strong>200 hard earned dollars</strong>' +
               ' to repair!',
           );
         }
@@ -2473,9 +2473,9 @@ export default function p_Events66() {
         if (s.event66roll === 5) {
           text('replace the worn rugs covering the bottom floor.');
         }
-        html('<br><br> This endeavor would cost a total of $');
+        text(' This endeavor would cost a total of $');
         print(setup.formatNumber(s.event3roll));
-        html(". Ignoring your wife's wishes will decrease her <strong>Affection (-2)!</strong>. ");
+        html(".  <br><br> Ignoring your wife's wishes will decrease her <strong>Affection (-2)!</strong>. ");
       }
       text(' ');
       if (s.say66 === 1) {

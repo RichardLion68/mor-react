@@ -197,6 +197,7 @@ export default function p_Ellen() {
       traitperf: 100,
       traitjaded: 100,
       traitnerd: 100,
+      traitman: 20,
       traitaggro: 50,
       traitmat: 0,
       traitstarlet: 0,

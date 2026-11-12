@@ -1,5 +1,5 @@
 // Migrated from Twine passage "MasterSleep".
-import { s, t, text } from '../../api';
+import { random, s, t, text } from '../../api';
 
 export const meta = { name: 'MasterSleep', tags: [] };
 
@@ -12,6 +12,8 @@ export default function p_MasterSleep() {
   if (s.marno === 0) {
     delete s.marno;
   }
+  text(' ');
+  t.mcroll = random(1, 100);
   text(' ');
   if (s.masterstamina <= 19) {
     s.stampoints += 10;
@@ -145,4 +147,5 @@ export default function p_MasterSleep() {
   }
   text(' ');
   s.tired = false;
+  text(' ');
 }

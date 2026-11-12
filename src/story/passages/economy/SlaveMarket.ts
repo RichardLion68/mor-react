@@ -46,8 +46,14 @@ export default function p_SlaveMarket() {
             if (s.faction.ikaanos.lib <= 89) {
               text(' ');
               if (s.wopos === 93) {
+                text(' You enter the ');
+                if (s.faction.ikaanos.corruption <= 29) {
+                  text('notorious');
+                } else {
+                  text('renowned');
+                }
                 html(
-                  " You enter the renown Crystal Height's slave market. Once a distinguished pre-severance opera house, this towering building now acts as a transit hall for human goods. <br>" +
+                  " Crystal Height's slave market. Once a distinguished pre-severance opera house, this towering building now acts as a transit hall for human goods. <br>" +
                     '<br>' +
                     ' A slave master can either try his luck at the auction hall or buy slaves at set prices in the gallery. ',
                 );

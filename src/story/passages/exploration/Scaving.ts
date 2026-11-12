@@ -500,12 +500,40 @@ export default function p_Scaving() {
               text(' ');
             }
             text(' ');
-            if (s.adpos >= 2) {
+            if (s.adpos === 2) {
               text(' ');
-              image(s.imgpath + 'qpics/barrow1.jpg');
+              if (t.kathere === true) {
+                text(' ');
+                image(s.imgpath + 'qpics/barrow1kat.jpg');
+                text(' ');
+              } else {
+                text(' ');
+                image(s.imgpath + 'qpics/barrow1.jpg');
+                text(' ');
+              }
               text(' ');
             }
-            text('  ');
+            text(' ');
+            if (s.adpos === 3) {
+              text(' ');
+              if (t.kathere === true) {
+                text(' ');
+                image(s.imgpath + 'qpics/barrow2kat.jpg');
+                text(' ');
+              } else {
+                text(' ');
+                image(s.imgpath + 'qpics/barrow2.jpg');
+                text(' ');
+              }
+              text(' ');
+            }
+            text(' ');
+            if (s.adpos === 4) {
+              text(' ');
+              image(s.imgpath + 'qpics/barrow3.jpg');
+              text(' ');
+            }
+            text(' ');
           }
           text(' ');
           if (s.scaving === 12) {
@@ -570,7 +598,15 @@ export default function p_Scaving() {
             text(' ');
             if (s.adpos <= 1) {
               text(' ');
-              image(s.imgpath + 'qpics/jail.jpg');
+              if (t.anselhere === true) {
+                text(' ');
+                image(s.imgpath + 'qpics/jailansel.jpg');
+                text(' ');
+              } else {
+                text(' ');
+                image(s.imgpath + 'qpics/jail.jpg');
+                text(' ');
+              }
               text(' ');
             }
             text(' ');
@@ -1124,7 +1160,15 @@ export default function p_Scaving() {
           text(' ');
           if (s.pic === 89) {
             text('  ');
-            image(s.imgpath + 'qpics/isle3.jpg');
+            if (t.dunhamhere === true) {
+              text(' ');
+              image(s.imgpath + 'qpics/isle3dunham.jpg');
+              text(' ');
+            } else {
+              text(' ');
+              image(s.imgpath + 'qpics/isle3.jpg');
+              text(' ');
+            }
             text(' ');
           }
           text(' ');
@@ -1284,7 +1328,15 @@ export default function p_Scaving() {
           text(' ');
           if (s.scaving === 64) {
             text('  ');
-            image(s.imgpath + 'qpics/bro10.jpg');
+            if (t.bside === true) {
+              text(' ');
+              image(s.imgpath + 'qpics/bro10b.jpg');
+              text(' ');
+            } else {
+              text(' ');
+              image(s.imgpath + 'qpics/bro10.jpg');
+              text(' ');
+            }
             text(' ');
           }
           text(' ');
@@ -3804,12 +3856,12 @@ export default function p_Scaving() {
               }
               text(' ');
               if (s.adpos === 1) {
-                text(' ');
-                link('Great work! (polite)', 'Scaving', () => {
+                html('<p class="usedpass">let\'s hear it!</p>');
+                link('Great job! (polite)', 'Scaving', () => {
                   s.adpos = 2;
                 });
                 text(' ');
-                link('Great work! (charm)', 'Scaving', () => {
+                link('Great job! (charm)', 'Scaving', () => {
                   s.adpos = 3;
                 });
                 text(' ');

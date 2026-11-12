@@ -1354,6 +1354,8 @@ export default function p_NewRanBack() {
     text('  ');
     s.ran_survival += random(1, 6);
     text(' ');
+    s.ran_traitman += either(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 100);
+    text(' ');
     if (s.asex === 1) {
       text(' ');
       s.ran_str += random(15, 50);
@@ -1470,6 +1472,8 @@ export default function p_NewRanBack() {
         s.ran_melee += 15;
         text(' ');
         s.ran_traitwarrior += 15;
+        text(' ');
+        s.ran_traitman += either(0, 0, 0, 100);
         text(' ');
       }
       text(' ');
@@ -1726,6 +1730,8 @@ export default function p_NewRanBack() {
   text('   ');
   if (s.aback === 16 || s.aback === 17) {
     text('  ');
+    s.ran_traitman += either(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 100);
+    text(' ');
     s.ran_survival += random(1, 10);
     text(' ');
     s.ran_maxstamina += random(5, 15);
@@ -1747,6 +1753,8 @@ export default function p_NewRanBack() {
     t.allowedpic = 2;
     text('  ');
     if (s.aback3 <= 2) {
+      text(' ');
+      s.ran_traitman += either(0, 0, 0, 100);
       text(' ');
       s.ran_traitjaded += random(5, 25);
       text(' ');
@@ -1847,6 +1855,8 @@ export default function p_NewRanBack() {
     }
     text('  ');
     if (s.aback3 === 5) {
+      text(' ');
+      s.ran_traitman += either(0, 0, 0, 0, 100);
       text(' ');
       s.ran_kind -= random(1, 15);
       text(' ');
@@ -2043,6 +2053,8 @@ export default function p_NewRanBack() {
   text('   ');
   if (s.aback === 18) {
     text('  ');
+    s.ran_traitman += either(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 100);
+    text(' ');
     s.ran_dex += random(1, 6);
     text(' ');
     s.ran_maxstamina += random(1, 6);

@@ -3869,7 +3869,7 @@ export default function p_ServiceText() {
                     });
                     html(
                       '<br><br>' +
-                        "Your slave smiles as she moves down and engulfs your cockhead with the wet warmness of her mouth. It's a tremendous experience, that grows in intensity for every new part of your groin that her tongue satiates.",
+                        "The girl smiles as she moves down and engulfs your cockhead with the wet warmness of her mouth. It's a tremendous experience, that grows in intensity for every new part of your groin that her tongue satiates.",
                     );
                   }
                   html(

@@ -1841,19 +1841,28 @@ export default function p_SlaveSay() {
           }
           text(' ');
         });
-        html('<br><br> Your words have increased ');
-        show(t.npc.girlnames, '_npc.girlnames');
-        html(' <strong>Happiness (+2)</strong> and <strong>Affection (+1)</strong> toward you! ');
+        html('<br><br>');
         if (t.npc.masterlove <= 89) {
+          text('Your words have increased ');
+          show(t.npc.girlnames, '_npc.girlnames');
+          html(' <strong>Affection (+1)</strong> toward you!');
           t.npc.masterlove += 1;
+          t.also = true;
+          html('<br><br>');
         }
         text(' ');
-        if (t.npc.happiness <= 79) {
+        if (t.npc.masterlove <= 89) {
+          html('Her <strong>Happiness (+2)</strong> has ');
+          if (t.also === true) {
+            text('also ');
+          }
+          text('increased!');
           t.npc.happiness += 2;
+          html('<br><br>');
         }
         text(' ');
         if (s.skillroll >= 45 && s.skillroll <= 50 && t.npc.willpower <= 89) {
-          html('<br><br> They have also raised her <strong>WILLPOWER (+1)!</strong> ');
+          html(' Your encouraging words have increased her <strong>WILLPOWER (+1)!</strong> ');
           t.npc.willpower += 1;
           text(' ');
         }
@@ -1960,7 +1969,7 @@ export default function p_SlaveSay() {
         el('em', {}, () => {
           text(' ');
           if (t.ran === 1) {
-            text('Hehe (Blushing)… Well, okay, thanks I guess…');
+            text('(Blushing)… Well, okay, thanks I guess…');
           }
           text(' ');
           if (t.ran === 2) {
@@ -1986,17 +1995,21 @@ export default function p_SlaveSay() {
           text(' ');
         });
         html('<br><br>');
-        el('strong', {}, () => {
-          text('Your words affect ');
-          show(t.npc.girlname, '_npc.girlname');
-          text('! Her Happiness and Affection toward you have increased!');
-        });
-        text(' ');
         if (t.npc.masterlove <= 89) {
+          text('Your words have increased ');
+          show(t.npc.girlnames, '_npc.girlnames');
+          html(' <strong>Affection (+1)</strong> toward you!');
           t.npc.masterlove += 1;
+          t.also = true;
+          html('<br><br>');
         }
         text(' ');
-        if (t.npc.happiness <= 79) {
+        if (t.npc.masterlove <= 89) {
+          html('Her <strong>Happiness (+2)</strong> has ');
+          if (t.also === true) {
+            text('also ');
+          }
+          text('increased!');
           t.npc.happiness += 2;
         }
         text(' ');
@@ -2110,16 +2123,22 @@ export default function p_SlaveSay() {
           }
           text(' ');
         });
-        html('<br><br> Your words affect ');
-        show(t.npc.girlname, '_npc.girlname');
-        html(
-          '. Her <strong>Happiness (+2)</strong> and <strong>Affection (+1)</strong>' + ' toward you have increased! ',
-        );
+        html('<br><br>');
         if (t.npc.masterlove <= 89) {
+          text('Your words have increased ');
+          show(t.npc.girlnames, '_npc.girlnames');
+          html(' <strong>Affection (+1)</strong> toward you!');
           t.npc.masterlove += 1;
+          t.also = true;
+          html('<br><br>');
         }
         text(' ');
-        if (t.npc.happiness <= 79) {
+        if (t.npc.masterlove <= 89) {
+          html('Her <strong>Happiness (+2)</strong> has ');
+          if (t.also === true) {
+            text('also ');
+          }
+          text('increased!');
           t.npc.happiness += 2;
         }
         text(' ');
@@ -3005,7 +3024,7 @@ export default function p_SlaveSay() {
     }
     text('   ');
   }
-  text('     ');
+  text('      ');
   if (t.partysay === true) {
     text(' ');
     el('em', {}, () => {
@@ -5241,10 +5260,95 @@ export default function p_SlaveSay() {
         }
         text('   ');
       }
+      text('   ');
+      if (t.girlids === 56) {
+        text('  ');
+        if (t.ran3 === 1) {
+          text(' ');
+          s.pic = 122;
+          html(
+            " Oh. I have a good one. I don’t think I've told you this before. <br><br>" +
+              ' Anyway, when I was twelve, perhaps thirteen, Iryna gave me a book about the SWG, its companies, research divisions and the old facilities they had left scattered across Ikaanos, and I became completely obsessed with it. It was a "wow" revelation. For weeks I studied maps and old records until I convinced myself I was going to become some grand explorer. <br>' +
+              '<br>' +
+              " So one morning I left our house, tricked myself through the gates of the palace, and followed one of those maps to an abandoned SWG facility somewhere in the woodlands past South Redhaven. I wasn't running away, mind you; I fully intended to be home before anyone noticed. And I didn’t come unprepared. I equipped myself with two trustworthy blades from the armory and brought two tendstims, should anything serious happen. <br>" +
+              '<br>' +
+              ' I reached the place, eventually, and it was mostly ruined, but I thought it was magnificent. While I was exploring, I found two girls about my age living nearby, both terribly thin, so I tried to give them some of the food I had brought with me. Obviously urchins. <br>' +
+              '<br> That was when Yuriy appeared. <br><br>' +
+              " I hadn't realized he'd been following me the entire time. The girls ran the moment they saw him, and Yuriy immediately began scolding me, saying I had no idea what kind of danger I had put myself in and that Iryna would be furious. <br>" +
+              '<br>' +
+              ' By the time we returned, I was crying. Iryna asked why I had disobeyed her, and I told her, "I only wanted to see our legacy, Grandmother. The things you always talk about." <br>' +
+              '<br> When she realized I had gone looking for old SWG ruins, she just... smirked. <br><br>' +
+              ' I expected punishment but instead, the next day, she took me to see another site herself, one with intact consoles, sealed rooms abnd things I had only ever read about. After that, she occasionally ordered Yuriy to take me to old SWG facilities or other preserved ruins so I could learn to recognize pre-Severance technology and understand the history of our House firsthand. <br>' +
+              '<br>' +
+              ' She gave him one very clear instruction, though; my safety came before everything else. If he sensed danger, he was to drag me home whether I liked it or not. <br>' +
+              '<br>' +
+              ' And Yuriy has always been very good at following orders. Or… was… I say that despite what happened in Celior. Oh, Yuriy… I miss him. ',
+          );
+        }
+        text('   ');
+        if (t.ran3 === 2) {
+          html(
+            ' Hmm, worst things I know? That would have to be bullies. People who prey on the weak. Let me explain why. <br>' +
+              '<br>' +
+              ' I was a very small child growing up. Delicate. Fragile. Thin enough that Iryna used to complain a strong breeze might carry me away. When I was 10, I weighed maybe 45 pounds. <br>' +
+              '<br>' +
+              ' And then there was this boy from a neighboring Palace household. Fourteen, perhaps. Fat, loud, spoiled... an absolute menace. Julius Kessarin. <br>' +
+              '<br> He used to call me "Match." Because I was thin and had red hair. Matchstick, you see. <br><br>' +
+              ' "Careful, Match, don\'t catch fire." <br><br>' +
+              ' He thought it was terribly clever. That kid used to pull my hair, steal my books, blocked my way outside when I was allowed out. Once he pushed me into a hedge and left me there crying. <br>' +
+              '<br>' +
+              ' Eventually Iryna noticed. She asked why my dress was torn. I lied and said I had fallen. She just looked at me and said, "Kateryna, if you intend to lie to me, at least make it convincing." <br>' +
+              '<br> So, I told her the truth. <br><br>' +
+              ' Three days later, the boy was gone. His family left not long after. I asked Iryna what happened, and she only said, "That child will not trouble you again." <br>' +
+              '<br>' +
+              ' As a ten-year-old, I thought that was wonderful and I was so proud of my grandmother who "fixed things". <br>' +
+              '<br>' +
+              ' Now...? Well, now I know Iryna somewhat better, and I think there are some childhood mysteries I would rather leave unsolved. <br>' +
+              '<br>' +
+              ' Oh, sorry, I changed the subject completely here. To answer your question, again, people who exploit the weak for their own gain or amusement. Although I feel sorry for the boy. What really happened to him? ',
+          );
+          if (s.katsay2 === 1) {
+            text(' ');
+            s.missiontake = true;
+            text(' ');
+            s.katsay2 = 2;
+            text(' ');
+          }
+          text(' ');
+        }
+        text('     ');
+        if (t.ran3 === 3) {
+          html(
+            ' <strong>Kateryna:</strong> <em>' +
+              "My favorite interest? That's easy. Reading fantasy and science fiction, without question, although I enjoy them for rather different reasons. <br>" +
+              '<br>' +
+              ' I think science fiction has the better lore. I love reading about ancient civilizations, forgotten technologies and the little details that make a world feel real. Iryna once caught me calculating the agricultural output of a fictional planet because I thought the author had made its population far too large. (Faint laugh) She called it a waste of my education, then spent twenty minutes correcting my calculations. <br>' +
+              '<br>' +
+              ' Fantasy, though, has the better characters and stories. And, if I should be perfectly honest, better romances. <br>' +
+              '<br>' +
+              ' I have always had a weakness for a strong, capable hero that wins the heart of a fair maiden through courage, wits and charm. Not that the maiden has to be entirerly helpless, though. I simply prefer romances where the characters admire one another. You know what I am talking about? <br>' +
+              '<br>' +
+              ' Science fiction can be rather disappointing in the romance department. Characters in science fiction are so… flawed… Sometimes makes me wonder why they entered a romance in the first place. <br>' +
+              '<br>' +
+              ' (Laughs) This is embarrassing, and totally out of character but I once threw a book across my bedroom and out through the window because the heroine abandoned a perfectly decent man to become a starship captain, even after he offered to accompany her. <br>' +
+              '<br>' +
+              ' These days, I think she should have married him and taken the starship. Surely a woman can have both, right?. </em>' +
+              ' ',
+          );
+        }
+        text('   ');
+      }
       text('  ');
     });
     text('  ');
-    if (t.girlid !== 42 && t.girlid !== 45 && t.girlid !== 51 && t.girlid !== 52 && t.girlid !== 54) {
+    if (
+      t.girlid !== 42 &&
+      t.girlid !== 45 &&
+      t.girlid !== 51 &&
+      t.girlid !== 52 &&
+      t.girlid !== 54 &&
+      t.girlids !== 56
+    ) {
       text(' ');
       if (
         t.girlids >= 33 ||

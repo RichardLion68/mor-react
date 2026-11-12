@@ -108,6 +108,38 @@ export default function p_EndRes() {
   if (s.quest_aria >= 20 && s.quest_aria <= 38) {
     s.quest_aria += 1;
   }
+  text('  ');
+  if (s.quest_bro === 38) {
+    s.quest_bro = 39;
+  }
+  text('  ');
+  if (s.quest_bro === 40) {
+    s.quest_bro = 41;
+  }
+  text('  ');
+  if (s.quest_bro === 43) {
+    s.quest_bro = 44;
+  }
+  text('  ');
+  if (s.quest_bro === 50) {
+    s.quest_bro = 51;
+  }
+  text('  ');
+  if (s.quest_bro >= 46 && s.quest_bro <= 48) {
+    s.quest_bro += 1;
+  }
+  text('  ');
+  if (s.quest_bro >= 46) {
+    text(' ');
+    if (s.quest_bro2 === undefined) {
+      s.quest_bro2 = 0;
+    }
+    text(' ');
+    if (s.quest_bro2 <= 4) {
+      s.quest_bro2 += 1;
+    }
+    text(' ');
+  }
   text(' ');
   if (s.nursehappy >= 1 && s.lossroll === 1) {
     s.nursehappy -= 1;
@@ -120,6 +152,14 @@ export default function p_EndRes() {
   s.dockstuff[1] = 1;
   text(' ');
   s.dockstuff[7] = 0;
+  text('  ');
+  s.gritterm2 = random(1, 10);
+  text(' ');
+  s.gritterm2amount = either(50, 150, 200, 225, 250, 300);
+  text(' ');
+  s.gritterm3 = random(1, 10);
+  text(' ');
+  s.gritterm3amount = either(80, 160, 210, 225, 250, 280);
   text(' ');
   if (s.dung1 === 0 && s.lossroll <= 2) {
     s.dung1 = 1;

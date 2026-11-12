@@ -105,6 +105,7 @@ export default function p_Gym() {
               t.npc.girlid === 16 ||
               t.npc.girlid === 41 ||
               t.npc.girlid === 42 ||
+              t.npc.girlid === 56 ||
               t.npc.girlid === 18 ||
               t.npc.girlid === 128 ||
               t.npc.girlid === 204

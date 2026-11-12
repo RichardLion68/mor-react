@@ -18,7 +18,7 @@ export default function p_Tutor() {
         t.img = s.imgpath + 'AvRan/Av' + s.girlid + '/';
         text(' ');
       }
-      if (s.girlid <= 90 && s.girlid >= 17) {
+      if (s.girlid <= 90 && s.girlid >= 18) {
         t.onetrain = true;
       }
       if (s.girlid === 9 || s.girlid === 12 || s.girlid === 4) {
@@ -28,19 +28,35 @@ export default function p_Tutor() {
         delete t.onetrain;
       }
       if (
-        t.npc.girlid <= 2 ||
-        t.npc.girlid === 4 ||
-        t.npc.girlid === 6 ||
+        t.npc.girlid <= 6 ||
+        t.npc.girlid === 8 ||
+        t.npc.girlid === 9 ||
         t.npc.girlid === 11 ||
+        t.npc.girlid === 12 ||
         t.npc.girlid === 13 ||
+        t.npc.girlid === 14 ||
         t.npc.girlid === 16 ||
+        t.npc.girlid === 17 ||
+        t.npc.girlid === 45 ||
+        t.npc.girlid === 56 ||
         t.npc.girlid === 212 ||
         t.npc.girlid === 215
       ) {
         text(' ');
         t.newedu = true;
         text('  ');
-        if (t.npc.girlid === 2 || t.npc.girlid === 4 || t.npc.girlid === 215) {
+        if (
+          t.npc.girlid === 2 ||
+          t.npc.girlid === 3 ||
+          t.npc.girlid === 4 ||
+          t.npc.girlid === 8 ||
+          t.npc.girlid === 9 ||
+          t.npc.girlid === 12 ||
+          t.npc.girlid === 17 ||
+          t.npc.girlid === 45 ||
+          t.npc.girlid === 56 ||
+          t.npc.girlid === 215
+        ) {
           text(' ');
           t.simp = true;
           text(' ');
@@ -386,6 +402,17 @@ export default function p_Tutor() {
               t.focusgive += 15;
               t.fnpc += 15;
             }
+            text('  ');
+            if (
+              s.girlid === 14 &&
+              t.npc.masterlove >= 20 &&
+              t.npc.happiness >= 20 &&
+              t.npc.scarefactor <= 0 &&
+              s.broway === 13
+            ) {
+              t.focusgive += 20;
+              t.fnpc += 20;
+            }
             text(' ');
             if (s.girlid === 201) {
               t.focusgive += 15;
@@ -474,7 +501,7 @@ export default function p_Tutor() {
               text(' ');
               if (s.girlid === 54) {
                 t.rheadance = -20;
-                t.focusegive -= 20;
+                t.focusgive -= 20;
               }
               text(' ');
             }

@@ -199,6 +199,7 @@ export default function p_Dexter() {
       traitperf: 50,
       traitjaded: 100,
       traitnerd: 100,
+      traitman: 100,
       traitaggro: 50,
       traitmat: 0,
       traitstarlet: 0,

@@ -41,6 +41,8 @@ export default function p_StoryInit() {
   cacheAudio('combat3', 'Sounds/outside/combat3.mp3');
   html('<br>');
   cacheAudio('combat4', 'Sounds/outside/combat4.mp3');
+  html('<br>');
+  cacheAudio('greatcity', 'Sounds/outside/greatcity.mp3');
   html('<br><br><br>');
   cacheAudio('storm', 'Sounds/outside/storm.mp3');
   html('<br>');
@@ -261,6 +263,12 @@ export default function p_StoryInit() {
   cacheAudio('noxipededeath', 'Sounds/effects/noxipededeath.mp3');
   html('<br>');
   cacheAudio('siren', 'Sounds/effects/siren.mp3');
+  html('<br>');
+  cacheAudio('voidfiend', 'Sounds/effects/voidfiend.mp3');
+  html('<br>');
+  cacheAudio('monstergrowl2', 'Sounds/effects/monstergrowl2.mp3');
+  html('<br>');
+  cacheAudio('boat', 'Sounds/effects/boat.mp3');
   html('<br><br><br>');
   cacheAudio('goodhack', 'Sounds/effects/goodhack.mp3');
   html('<br>');

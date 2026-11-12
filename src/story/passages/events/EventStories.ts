@@ -7419,26 +7419,30 @@ export default function p_EventStories() {
         text(' ');
       }
       text(' ');
-      if (s.pollroll === 25 && t.ika.state === 2) {
+      if (s.nsfw !== 1) {
         text(' ');
-        if (s.npc.av11.likesadist >= 40) {
-          text('  ');
-          image(s.imgpath + 'Exterior/poll19.jpg');
+        if (s.pollroll === 25 && t.ika.state === 2) {
           text(' ');
-        } else {
+          if (s.npc.av11.likesadist >= 40) {
+            text('  ');
+            image(s.imgpath + 'Exterior/poll19.jpg');
+            text(' ');
+          } else {
+            text('  ');
+            image(s.imgpath + 'Exterior/poll20.jpg');
+            text(' ');
+          }
+          text(' ');
+        }
+        text(' ');
+        if (s.pollroll === 25 && t.ika.state === 1) {
           text('  ');
           image(s.imgpath + 'Exterior/poll20.jpg');
           text(' ');
         }
         text(' ');
       }
-      text(' ');
-      if (s.pollroll === 25 && t.ika.state === 1) {
-        text('  ');
-        image(s.imgpath + 'Exterior/poll20.jpg');
-        text(' ');
-      }
-      text(' ');
+      text('  ');
       if (s.pollroll === 40 || s.pollroll === 41 || s.pollroll === 35 || s.pollroll === 37) {
         text(' ');
         if (t.ika.state === 1) {
@@ -7469,7 +7473,11 @@ export default function p_EventStories() {
       text(' ');
       if (s.pollroll === 31) {
         text('  ');
-        image(s.imgpath + 'Exterior/poll23.jpg');
+        if (s.nsfw !== 1) {
+          text(' ');
+          image(s.imgpath + 'Exterior/poll23.jpg');
+          text(' ');
+        }
         text(' ');
       }
       text(' ');
@@ -7517,13 +7525,17 @@ export default function p_EventStories() {
       text(' ');
       if (s.pollroll === 54) {
         text('  ');
-        if (s.paineevent !== 2) {
+        if (s.nsfw !== 1) {
           text(' ');
-          image(s.imgpath + 'Exterior/poll31.jpg');
-          text(' ');
-        } else {
-          text(' ');
-          image(s.imgpath + 'Exterior/poll32.jpg');
+          if (s.paineevent !== 2) {
+            text(' ');
+            image(s.imgpath + 'Exterior/poll31.jpg');
+            text(' ');
+          } else {
+            text(' ');
+            image(s.imgpath + 'Exterior/poll32.jpg');
+            text(' ');
+          }
           text(' ');
         }
         text(' ');
@@ -10687,8 +10699,11 @@ export default function p_EventStories() {
           text(' ');
           if (s.ariadesc === 4) {
             text(
-              'has recently announced a state-run "to the masses" event that she hopes will give Ikaanos a cultural, economic and social boost.',
+              'has recently announced a state-run "to the masses" event that she hopes will give Ikaanos a cultural, economic and social boost. ',
             );
+            if (s.npc.av11.likesadist >= 60) {
+              s.descroll = 2;
+            }
           }
           text(' ');
           if (s.ariadesc === 5) {
@@ -10839,7 +10854,7 @@ export default function p_EventStories() {
                   show(s.pushcash, '$pushcash');
                 });
               } else {
-                el('div', { class: 'green' }, () => {
+                el('div', { class: 'red' }, () => {
                   text('-');
                   show(s.pushcash, '$pushcash');
                 });
@@ -10852,7 +10867,7 @@ export default function p_EventStories() {
                 show(s.pushcash, '$pushcash');
               });
             });
-            html('<li><strong>Money (Ikaanos):</strong> <div class="red">-$20,000</div></li>');
+            html('<li><strong>Money (Ikaanos):</strong> <div class="red">-$40,000</div></li>');
           }
           text(' ');
           if (s.ariadesc === 5) {
@@ -10909,7 +10924,7 @@ export default function p_EventStories() {
               } else {
                 t.ika.corruption -= s.pushcash;
               }
-              t.ika.money -= 20000;
+              t.ika.money -= 40000;
               t.ika.prosp += s.pushcash;
             }
             text(' ');
@@ -11259,17 +11274,14 @@ export default function p_EventStories() {
           );
         }
         html(
-          '<br><br><strong>EFFECTS:</strong><br><li><strong>Control (Ikaanos):</strong> <div class="red">' +
-            '-2</div></li>',
+          '<br><br><strong>EFFECTS:</strong><br> • <strong>Control (Ikaanos):</strong><div class="red">-2</div>' +
+            '<br> • <strong>Soldiers (Ikaanos):</strong>',
         );
-        el('li', {}, () => {
-          html('<strong>Soldiers (Ikaanos):</strong>');
-          el('div', { class: 'red' }, () => {
-            text('-');
-            print(setup.formatNumber(s.pushcash));
-          });
+        el('div', { class: 'red' }, () => {
+          text('-');
+          print(setup.formatNumber(s.pushcash));
         });
-        html('<li><strong>Men (Rebels):</strong> <div class="red">-25</div></li><br>');
+        html('<br> • <strong>Men (Rebels):</strong><div class="red">-25</div><br><br>');
         if (s.pollapp === undefined) {
           text(' ');
           t.ika.control -= 2;
@@ -11313,17 +11325,14 @@ export default function p_EventStories() {
           );
         }
         html(
-          '<br><br><strong>EFFECTS:</strong><br><li><strong>Control (Ikaanos):</strong> <div class="green">' +
-            '+2</div></li>',
+          '<br><br><strong>EFFECTS:</strong><br> • <strong>Control (Ikaanos):</strong><div class="green">' +
+            '+2</div><br> • <strong>Men (Rebels):</strong>',
         );
-        el('li', {}, () => {
-          html('<strong>Men (Rebels):</strong>');
-          el('div', { class: 'red' }, () => {
-            text('-');
-            print(setup.formatNumber(s.pushcash));
-          });
+        el('div', { class: 'red' }, () => {
+          text('-');
+          print(setup.formatNumber(s.pushcash));
         });
-        html('<li><strong>Soldiers (Ikaanos):</strong> <div class="red">-30</div></li><br>');
+        html('<br> • <strong>Soldiers (Ikaanos):</strong><div class="red">-30</div><br><br>');
         if (s.pollapp === undefined) {
           text(' ');
           t.ika.control += 2;

@@ -4,6 +4,7 @@ import { action, el, goto, html, link, replace, s, show, t, text, textbox, value
 export const meta = { name: 'ProstEngine', tags: ['no-transition', 'gray'] };
 
 export default function p_ProstEngine() {
+  text(' ');
   for (t.ch of values(s.npc)) {
     text(' ');
     if (t.ch.prostring >= 1 && t.ch.health >= 10 && t.ch.pussywear <= 99 && t.ch.dayoff !== 1) {

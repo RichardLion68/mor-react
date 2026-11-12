@@ -14,12 +14,18 @@ export default function p_Actives() {
   text('  ');
   if (
     t.npc.girlid <= 32 ||
+    t.npc.girlid === 41 ||
     t.npc.girlid === 42 ||
     t.npc.girlid === 45 ||
     t.npc.girlid === 50 ||
+    t.npc.girlid === 51 ||
     t.npc.girlid === 52 ||
+    t.npc.girlid === 54 ||
     t.npc.girlid === 55 ||
+    t.npc.girlid === 56 ||
     t.npc.girlid === 100 ||
+    t.npc.girlid === 207 ||
+    t.npc.girlid === 212 ||
     t.npc.girlid === 213 ||
     t.npc.girlid === 215
   ) {
@@ -28,7 +34,7 @@ export default function p_Actives() {
     text(' ');
   }
   text('  ');
-  if (t.npc.girlid === 1 || t.npc.girlid === 45 || t.npc.girlid === 52) {
+  if (t.npc.girlid === 1 || t.npc.girlid === 11 || t.npc.girlid === 45 || t.npc.girlid === 52) {
     if (s.oralgag === true) {
       t.oralgagse = true;
     }
@@ -44,11 +50,21 @@ export default function p_Actives() {
     t.oraldis = true;
   }
   text('  ');
-  if (t.npc.girlid === 18 || t.npc.girlid === 204 || t.npc.girlid === 209 || t.npc.girlid === 215) {
+  if (t.npc.girlid === 56) {
+    t.doggyin = true;
+  }
+  text('  ');
+  if (
+    t.npc.girlid === 18 ||
+    t.npc.girlid === 204 ||
+    t.npc.girlid === 209 ||
+    t.npc.girlid === 215 ||
+    t.npc.girlid === 218
+  ) {
     t.bdsmfo = true;
   }
   text('  ');
-  if (t.npc.girlid === 204) {
+  if (t.npc.girlid === 132 || t.npc.girlid === 204) {
     t.ranmissionready = true;
   }
   text('  ');
@@ -132,6 +148,14 @@ export default function p_Actives() {
         if (s.state === 1) {
           t.img3 = 'Mods/Animations/Pics/AvRan/' + 'Av' + s.girlid + '/';
         }
+        text(' ');
+      }
+      text('  ');
+      if (t.npc.girlid === 118) {
+        text(' ');
+        t.gensexani = true;
+        text(' ');
+        t.gensexanis = t.img3 + 'gensex_ani.mp4';
         text(' ');
       }
       text('  ');
@@ -562,6 +586,7 @@ export default function p_Actives() {
         t.npc.girlid === 206 ||
         t.npc.girlid === 207 ||
         t.npc.girlid === 208 ||
+        t.npc.girlid === 209 ||
         t.npc.girlid === 210 ||
         t.npc.girlid === 211 ||
         t.npc.girlid === 212 ||
@@ -864,7 +889,15 @@ export default function p_Actives() {
         text(' ');
       } else {
         text(' ');
-        image(t.img + 'gensex.jpg');
+        if (t.gensexani === true) {
+          text(' ');
+          video(t.gensexanis);
+          text(' ');
+        } else {
+          text(' ');
+          image(t.img + 'gensex.jpg');
+          text(' ');
+        }
         text(' ');
       }
       text(' ');
@@ -2201,7 +2234,15 @@ export default function p_Actives() {
         text(' ');
       } else {
         text(' ');
-        image(t.img + 'assready.jpg');
+        if (s.analnow !== true && t.doggyin === true) {
+          text(' ');
+          image(t.img + 'assready_doggy.jpg');
+          text(' ');
+        } else {
+          text(' ');
+          image(t.img + 'assready.jpg');
+          text(' ');
+        }
         text(' ');
       }
       text(' ');

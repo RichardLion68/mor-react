@@ -1547,9 +1547,9 @@ export default function p_PlantText() {
           if (s.descroll3 === 4) {
             html(
               " You throw a few jokes and try to gain your coworkers' attention, making sure they conceive you as a pleasant and respectable man. You’re pretty good at what you’re doing – after less than 30 minutes, several of your station friends are talking about personal issues and laugh cheerfully at your stories, almost like a gang of brothers would do over the dinner table. <br>" +
-                '<br>Your <b>Influence</b> is raised by +5 as a result!',
+                '<br>Your <b>Influence (+5)</b> is raised as a result!',
             );
-            s.credit + 5;
+            s.credit += 5;
           }
           text(' ');
         }

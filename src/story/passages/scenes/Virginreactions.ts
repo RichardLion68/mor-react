@@ -273,6 +273,16 @@ export default function p_Virginreactions() {
               "You are my rod, my Master. I throw my naked body in your arms. Guide me, show me. It is the Lord's will, since you commanded it.</em>" +
               ' ',
           );
+        } else if (t.npc.girlid === 56) {
+          html(' <strong>Kateryna:</strong> ');
+          el('em', {}, () => {
+            text('Yes, ');
+            show(s.callname, '$callname');
+            text(
+              ". House Wernadskiy is ready to give you your ultimate reward; the virginity of one of its daughters. Please, lead the way, and I hope you'll enjoy my young body.",
+            );
+          });
+          text(' ');
         } else {
           text(' ');
           if (s.descroll2 === 1) {
@@ -344,6 +354,18 @@ export default function p_Virginreactions() {
               'You:</strong> <em>I do, Rhea. I do believe it. No, I know it.</em><br><br><strong>Rhea:</strong>' +
               ' <em>Then so be it. I throw myself at your feet. Show me the way of the flesh.</em> ',
           );
+        } else if (t.npc.girlid === 56) {
+          html(' <strong>Kateryna:</strong> ');
+          el('em', {}, () => {
+            text(" If you say it's time, I guess it's time. ");
+            if (t.npc.masterlove <= 19) {
+              text('(Fake smile) ');
+            }
+            text(
+              "I'm happy you're the man who'll take my virginity. I've only read about how it might feel so I... Eh, I'm talking too much.  ",
+            );
+          });
+          text(' ');
         } else {
           text(' ');
           if (s.scarefactor <= 1 && s.masterlove >= 10) {
@@ -480,6 +502,14 @@ export default function p_Virginreactions() {
               "I… I… guess if it's the Lord's will. I am ready. I throw my naked body into your arms. Show me the way. Be my guide.</em>" +
               ' ',
           );
+        } else if (t.npc.girlid === 56) {
+          html(
+            " <strong>Kateryna:</strong> <em>(Nervous smile) I guess it's time.</em><br><br>" +
+              ' The girl moves toward you and presses her body against yours, trembling slightly. <br><br><strong>' +
+              'Kateryna:</strong> <em>' +
+              "May you enjoy the ultimate reward from House Wernadskiy; one of their virgin daughters. Come, let's go…</em>" +
+              ' ',
+          );
         } else {
           text(' ');
           if (s.descroll2 === 1) {
@@ -535,7 +565,7 @@ export default function p_Virginreactions() {
               text(
                 "I’ll do it, but only if you’re really careful, okay? I cant stress how serious I am when saying that. You're gonna regret yourself if you do anything stupid. ",
               );
-              if (s.wsex >= 1) {
+              if (t.npc.status === 10) {
                 text('Got it, husband?');
               }
             });
@@ -654,7 +684,7 @@ export default function p_Virginreactions() {
             el('em', {}, () => {
               if (s.girlid === 1) {
                 text(
-                  "Ehm… I… I think I'll pass. Okay? I remember how Mr. Robert once said that I was a very special flower that a very special man should pluck one day. I… I think those words were very vise.",
+                  "Ehm… I… I think I'll pass. Okay? I remember how Mr. Robert once said that I was a very special flower that a very special man should pluck one day. I… I think he told me those words for a reason. ",
                 );
               } else {
                 text('No, I’d prefer not to. I’m actually a bit tired to this is not a good day.');
@@ -677,7 +707,7 @@ export default function p_Virginreactions() {
             });
             text(' ');
             el('em', {}, () => {
-              if (s.wsex === 1) {
+              if (t.npc.status === 10) {
                 text(
                   "I… I know I'm your wife and that I have certain… obligations. But… I don’t think I'm ready yet… Sorry, husband.",
                 );

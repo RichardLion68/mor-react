@@ -770,8 +770,27 @@ export default function p_ClearSlot() {
         if (t.npc.age <= 64 && t.npc.dex <= 0) {
           t.cause = 'loss of motor control';
         }
+        text('  ');
+        t.datee = String.format(
+          '{1} {2}, {3}',
+          GameDays[s.gameDate.getDay()],
+          GameMonths[s.gameDate.getMonth()],
+          s.gameDate.getDate(),
+          s.gameDate.getFullYear(),
+        );
         text(' ');
-        t.name1 = t.npc.girlname + ' ' + t.npc.last + ' (day: ' + s.days + ', COD: ' + t.cause + ')';
+        t.name1 =
+          '• ' +
+          t.npc.girlname +
+          ' ' +
+          t.npc.last +
+          ' died on ' +
+          t.datee +
+          ' (days in household: ' +
+          t.npc.daysa +
+          ', COD: ' +
+          t.cause +
+          ').';
         text(' ');
         s.graveyard.push(t.name1);
         text(' ');
@@ -1210,6 +1229,14 @@ export default function p_ClearSlot() {
       t.npc.traitgstar = 0;
     }
     text(' ');
+    if (t.npc.traitstima >= 1) {
+      t.npc.traitstima = 0;
+    }
+    text(' ');
+    if (t.npc.traitman >= 1) {
+      t.npc.traitman = 0;
+    }
+    text(' ');
     if (t.npc.newrandie === true) {
       t.npc.newrandie = false;
     }
@@ -1263,6 +1290,8 @@ export default function p_ClearSlot() {
     t.npc.deepxp = 0;
     text(' ');
     t.npc.daysa = 0;
+    text(' ');
+    t.npc.prest = 0;
     text(' ');
     t.npc.singing = 0;
     text(' ');

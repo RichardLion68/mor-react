@@ -6,28 +6,11 @@ export const meta = { name: 'RanCheck', tags: ['nobr'] };
 export default function p_RanCheck() {
   include('PicCheck');
   t.testres = t.respic;
-  if (t.girlid >= 18 && t.girlid !== 42 && t.girlid !== 45 && t.girlid !== 52) {
+  if (t.girlid >= 18 && t.girlid !== 42 && t.girlid !== 45 && t.girlid !== 52 && t.girlid !== 56) {
     text(' ');
     if (
-      t.girlid <= 113 ||
-      t.girlid === 116 ||
-      t.girlid === 117 ||
-      t.girlid === 118 ||
-      t.girlid === 119 ||
-      t.girlid === 120 ||
-      t.girlid === 126 ||
-      t.girlid === 129 ||
-      t.girlid === 133 ||
-      t.girlid === 134 ||
-      t.girlid === 136 ||
+      t.girlid <= 140 ||
       t.girlid === 154 ||
-      t.girlid === 124 ||
-      t.girlid === 129 ||
-      t.girlid === 133 ||
-      t.girlid === 135 ||
-      t.girlid === 138 ||
-      t.girlid === 137 ||
-      t.girlid === 140 ||
       t.girlid === 168 ||
       t.girlid === 170 ||
       t.girlid === 179 ||

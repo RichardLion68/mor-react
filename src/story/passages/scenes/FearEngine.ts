@@ -1756,7 +1756,7 @@ export default function p_FearEngine() {
             text(' ');
             if (t.ran >= 5) {
               text(
-                "Try me, asshole. Yeah, go ahead. Try to power-fuck me and we'll see how's alive when dawn comes. Are you done?",
+                "Try me, asshole. Yeah, go ahead. Try to fuck me and we'll see who's alive when dawn comes. Are you done?",
               );
             }
             text(' ');

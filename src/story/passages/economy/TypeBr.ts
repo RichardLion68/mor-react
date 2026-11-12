@@ -19,4 +19,8 @@ export default function p_TypeBr() {
     }
     text(' ');
   }
+  text(' ');
+  if (t.enemytype === 218 || t.enemytype === 219) {
+    html('<br><div class="tex8px"><br></div>');
+  }
 }

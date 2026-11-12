@@ -77,8 +77,20 @@ export default function p_ScavOut() {
             if (s.scaving === 85) {
               text('abandoned camp');
             }
+            text(' ');
+            if (s.scaving === 172) {
+              text("Gritter's Market");
+            }
           });
-          include('ScavEngineTexts');
+          if (s.scaving === 172) {
+            text(' ');
+            include('M4ScavingTexts');
+            text(' ');
+          } else {
+            text(' ');
+            include('ScavEngineTexts');
+            text(' ');
+          }
         });
         el('div', { class: 'pic' }, () => {
           if (s.scaving === 10) {
@@ -564,12 +576,36 @@ export default function p_ScavOut() {
             image(s.imgpath + 'qpics/oldone4_9d.jpg');
             text(' ');
           }
+          text(' ');
+          if (s.scaving === 172) {
+            text(' ');
+            image(s.imgpath + 'qpics/gmarket.jpg');
+            text(' ');
+          }
         });
       });
       el('div', { class: 'row' }, () => {
         el('div', { class: 'acts' }, () => {
           el('div', { class: 'alt1' }, () => {
             include('OptionsMain');
+            text(' ');
+            if (s.scaving === 172) {
+              text(' ');
+              if (s.adpos !== 1) {
+                text(' ');
+                link('purchase goods', 'ScavOut', () => {
+                  s.adpos = 1;
+                });
+                text(' ');
+              } else {
+                text(' ');
+                link('view trades', 'ScavOut', () => {
+                  s.adpos = 0;
+                });
+                text(' ');
+              }
+              text(' ');
+            }
             text(' ');
             if (s.scaving === 10) {
               text(' ');
@@ -1413,6 +1449,14 @@ export default function p_ScavOut() {
               }
               text(' ');
             }
+            text(' ');
+            if (s.scaving === 172 && s.grittermsold === undefined && t.sellok === true) {
+              text(' ');
+              link('sell goods', 'ScavOut', () => {
+                s.grittermsold = 1;
+              });
+              text(' ');
+            }
           });
           el('div', { class: 'alt2' }, () => {
             include('OptionsOther');
@@ -1671,6 +1715,12 @@ export default function p_ScavOut() {
             }
             text(' ');
             if (s.scaving === 85 && s.oldone4 === 15) {
+              text(' ');
+              link('Leave', 'Maps');
+              text(' ');
+            }
+            text(' ');
+            if (s.scaving === 172) {
               text(' ');
               link('Leave', 'Maps');
               text(' ');

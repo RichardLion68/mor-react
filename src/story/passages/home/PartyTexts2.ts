@@ -413,7 +413,8 @@ export default function p_PartyTexts2() {
           t.gue.traitaddict <= 55 &&
           t.gue.traitaddictstr >= 1 &&
           t.drugshere === true &&
-          t.gue.traitaddict !== 4
+          t.gue.traitaddict !== 4 &&
+          t.gue.traitaddict !== 6
         ) {
           text(' ');
           el('strong', {}, () => {
@@ -452,7 +453,7 @@ export default function p_PartyTexts2() {
           t.gue.traitaddictgood = 1;
         }
         text(' ');
-        if (t.gue.atparty === 1 && t.gue.traitaddictstr >= 1 && t.boozehere === true && t.gue.traitaddict === 5) {
+        if (t.gue.atparty === 1 && t.gue.traitaddictstr >= 1 && t.boozehere === true && t.gue.traitaddict === 6) {
           text(' ');
           el('strong', {}, () => {
             text('Alcohol addiction satisfied (');

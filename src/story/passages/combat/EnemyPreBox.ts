@@ -816,6 +816,18 @@ export default function p_EnemyPreBox() {
         image(s.imgpath + 'Combat/eriflepunk_box.png');
         text(' ');
       }
+      text(' ');
+      if (t.type === 218) {
+        text(' ');
+        image(s.imgpath + 'Combat/emutant1_box.png');
+        text(' ');
+      }
+      text(' ');
+      if (t.type === 219) {
+        text(' ');
+        image(s.imgpath + 'Combat/ebro_box.png');
+        text(' ');
+      }
       text('  ');
       if (t.type === 100) {
         text(' ');

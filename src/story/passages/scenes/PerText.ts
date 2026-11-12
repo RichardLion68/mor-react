@@ -182,7 +182,7 @@ export default function p_PerText() {
               s.nooralday = true;
             }
             text(' ');
-            if (s.gotanal === true) {
+            if (s.gotoanal === true) {
               text('Your catastrophic failure has turned off ');
               show(s.girlname, '$girlname');
               text(
@@ -2607,10 +2607,10 @@ export default function p_PerText() {
             } else {
               text("I’m… I'm ready… ");
               show(s.callname, '$callname');
-              text('. ');
+              text('.');
             }
             if (s.scarefactor >= 1 || s.masterlove <= 19) {
-              text('(Sobbing) I… I love it when you treat me like a fuck-toy. ');
+              text(' (Sobbing) I… I love it when you treat me like a fuck-toy. ');
               if (t.npc.status === 10) {
                 text("That is… A wife's most sacred duties.");
               }

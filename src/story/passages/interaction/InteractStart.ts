@@ -101,7 +101,7 @@ export default function p_InteractStart() {
       text(' ');
       if (s.oldint !== 1) {
         text('  ');
-        if (t.endok === true) {
+        if (t.endok === true && t.genquestion === undefined) {
           el('div', { class: 'ul' }, () => {
             link('End interaction', 'Home');
           });
@@ -111,7 +111,7 @@ export default function p_InteractStart() {
         text(' ');
       } else {
         html('<br>');
-        if (t.endok === true) {
+        if (t.endok === true && t.genquestion === undefined) {
           el('div', { class: 'ulvendor' }, () => {
             link('End interaction', 'Home');
           });
@@ -164,7 +164,13 @@ export default function p_InteractStart() {
                 },
                 () => {
                   text(' ');
-                  if (t.npc.health < t.npc.toughness && s.ownstimb >= 1 && s.intalk !== true && t.isinevent !== true) {
+                  if (
+                    t.npc.health < t.npc.toughness &&
+                    s.ownstimb >= 1 &&
+                    s.intalk !== true &&
+                    t.isinevent !== true &&
+                    t.npc.traitstima !== 100
+                  ) {
                     el('div', { class: 'lighthover' }, () => {
                       action(
                         () => {
@@ -534,7 +540,7 @@ export default function p_InteractStart() {
       });
     }
     text(' ');
-    if (s.interacting === true && t.endok === true && s.stampoints >= 1) {
+    if (s.interacting === true && t.endok === true && s.stampoints >= 1 && t.genquestion === undefined) {
       el('div', { class: 'ulsmall' }, () => {
         html('<br>');
         el('center', {}, () => {

@@ -324,6 +324,7 @@ export default function p_Interact() {
           text('  ');
           if (
             t.npc.traitbrat >= 51 &&
+            t.npc.sex === 0 &&
             s.weatherroll <= 2 &&
             s.bratevent === undefined &&
             t.npc.willpower >= 20 &&
@@ -362,6 +363,7 @@ export default function p_Interact() {
           }
           text('  ');
           if (
+            s.returned === 0 &&
             t.npc.traitaddict === 66 &&
             t.npc.traitaddictstr >= 1 &&
             t.npc.traitaddictgood <= 0 &&
@@ -376,6 +378,34 @@ export default function p_Interact() {
             t.genevent = 17;
             text(' ');
             s.cumaddictevent = 1;
+            text(' ');
+          }
+          text('  ');
+          if (t.npc.girlid === 56 && s.katsay1 >= 1 && s.katsay1 <= 4) {
+            text(' ');
+            t.genevent = 18;
+            text(' ');
+            t.stopall = true;
+            text(' ');
+            t.nointer = true;
+            text(' ');
+            t.hideopaq = true;
+            text(' ');
+            t.genquestion = true;
+            text(' ');
+          }
+          text('  ');
+          if (t.npc.girlid === 45 && s.quest_bro2 === 5) {
+            text(' ');
+            t.genevent = 19;
+            text(' ');
+            t.stopall = true;
+            text(' ');
+            t.nointer = true;
+            text(' ');
+            t.hideopaq = true;
+            text(' ');
+            t.genquestion = true;
             text(' ');
           }
           text('  ');
@@ -1545,6 +1575,32 @@ export default function p_Interact() {
               text(' ');
             }
             text(' ');
+            if (t.genevent === 18 && s.katsay1 === 1) {
+              text(' ');
+              link('A friend', 'Interact', () => {
+                s.katsay1 = 2;
+              });
+              text(' ');
+              link('A servant', 'Interact', () => {
+                s.katsay1 = 3;
+              });
+              text(' ');
+              link('A concubine', 'Interact', () => {
+                s.katsay1 = 4;
+              });
+              text(' ');
+            }
+            text(' ');
+            if (t.genevent === 19) {
+              text(' ');
+              link("let's go", 'M4Scaving', () => {
+                s.m4scaving = 30;
+                s.adpos = 0;
+                s.adpos2 = 0;
+              });
+              text(' ');
+            }
+            text(' ');
             if (s.bondage >= 1 && s.bondage <= 9) {
               text(' ');
               link('Bondage', 'Bondagemaster');
@@ -1557,7 +1613,8 @@ export default function p_Interact() {
               t.sex === 0 &&
               t.bld !== true &&
               t.blss !== true &&
-              t.npc.away !== true
+              t.npc.away !== true &&
+              t.justwbed !== true
             ) {
               text(' ');
               if (s.busy === 0 && t.ariano === undefined) {
@@ -1835,7 +1892,8 @@ export default function p_Interact() {
                 s.tempstamina >= 1 &&
                 s.avatarunc === false &&
                 s.bondage === 0 &&
-                t.nointer !== true
+                t.nointer !== true &&
+                t.justwbed !== true
               ) {
                 text(' ');
                 if (
@@ -1993,11 +2051,17 @@ export default function p_Interact() {
               text(' ');
               if (s.health <= 9 && s.gifts !== true && s.busy === 0) {
                 text(' ');
-                link('Use Tendstim!', 'Interact', () => {
-                  s.health += 20;
-                  s.applied = true;
-                  s.stimmed = true;
-                });
+                if (t.npc.traitstima >= 100) {
+                  html('<p class="usedpass">Tendstim allergy!</p>');
+                } else {
+                  text(' ');
+                  link('Use Tendstim!', 'Interact', () => {
+                    s.health += 20;
+                    s.applied = true;
+                    s.stimmed = true;
+                  });
+                  text(' ');
+                }
                 text(' ');
               }
               text(' ');
@@ -2016,6 +2080,14 @@ export default function p_Interact() {
               link('Back', 'Interact', () => {
                 s.treattime = false;
                 s.giving = 0;
+              });
+              text(' ');
+            }
+            text(' ');
+            if (t.genevent === 18 && s.katsay1 >= 2) {
+              text(' ');
+              link('leave', 'Home', () => {
+                s.katsay1 = 99;
               });
               text(' ');
             }

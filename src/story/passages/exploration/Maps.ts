@@ -1,6 +1,6 @@
 // Migrated from Twine passage "Maps" (tags: out).
 import { el, goto, hovertip, html, image, imageLink, include, link, passage, random, s, show, t, text } from '../../api';
-import { addmins } from '../../widgets';
+import { addhours, addmins } from '../../widgets';
 
 export const meta = { name: 'Maps', tags: ['out'] };
 
@@ -20,6 +20,8 @@ export default function p_Maps() {
           if (s.ownbanedung >= 4 && s.quest_mai === 8) {
             s.quest_mai = 9;
           }
+          text(' ');
+          delete s.sultanroom;
           text(' ');
           s.pic = 0;
           text(' ');
@@ -1334,6 +1336,138 @@ export default function p_Maps() {
                 });
               });
             });
+          }
+          text(' ');
+          if (s.wopos === 170) {
+            text(' ');
+            t.name = "GRITTER'S COVE";
+            text(' ');
+            if (s.backfromgc === true) {
+              text(' ');
+              addhours(3);
+              text(' ');
+              s.daycount += 30;
+              text(' ');
+              s.stampoints -= 5;
+              text(' ');
+              delete s.backfromgc;
+              text(' ');
+            }
+            text(' ');
+            if (s.daycount >= 50 && s.daycount <= 200) {
+              text(' ');
+              image(s.imgpath + 'Maps/gritters.jpg');
+              text(' ');
+            } else {
+              text(' ');
+              image(s.imgpath + 'Maps/gritters_night.jpg');
+              text(' ');
+            }
+            text(' ');
+            if (s.quest_bro !== 44) {
+              el('div', { class: 'kaseyband1 lighthover' }, () => {
+                imageLink(s.imgpath + 'Maps/travel.png', 'Travel', () => {
+                  s.travel = 99;
+                });
+              });
+            }
+            el('div', { class: 'sultan lighthover' }, () => {
+              imageLink(s.imgpath + 'Maps/sultan.png', 'Sultan', () => {
+                s.inside = true;
+                s.music = 3;
+                s.break = true;
+              });
+            });
+            el('div', { class: 'gmarket lighthover' }, () => {
+              imageLink(s.imgpath + 'Maps/poiicon.png', 'ScavOut', () => {
+                s.scaving = 172;
+                s.m4scaving = 17;
+              });
+            });
+            if (s.quest_bro === 39) {
+              el('div', { class: 'stokkespec1 lighthover' }, () => {
+                imageLink(s.imgpath + 'Maps/expedition.png', 'M4Scaving', () => {
+                  s.m4scaving = 20;
+                  s.adpos = 0;
+                  s.adpos2 = 0;
+                });
+              });
+            }
+            text(' ');
+            if (s.quest_bro === 44) {
+              el('div', { class: 'kaseyband1 lighthover' }, () => {
+                imageLink(s.imgpath + 'Maps/travel.png', 'M4Scaving', () => {
+                  s.m4scaving = 26;
+                  s.adpos = 0;
+                  s.adpos2 = 0;
+                });
+              });
+            }
+            text(' ');
+          }
+          text(' ');
+          if (s.wopos === 180) {
+            text(' ');
+            t.name = 'THE GREAT CITY';
+            text(' ');
+            if (s.daycount >= 50 && s.daycount <= 200) {
+              text(' ');
+              image(s.imgpath + 'Maps/greatcity.jpg');
+              text(' ');
+            } else {
+              text(' ');
+              image(s.imgpath + 'Maps/greatcity_night.jpg');
+              text(' ');
+            }
+            text(' ');
+            if (s.quest_bro === 41) {
+              el('div', { class: 'gc1 lighthover' }, () => {
+                imageLink(s.imgpath + 'Maps/expedition.png', 'M4Scaving', () => {
+                  s.m4scaving = 21;
+                  s.adpos = 0;
+                  s.adpos2 = 0;
+                  s.adpos3 = 0;
+                });
+              });
+            }
+            text(' ');
+            if (s.quest_bro >= 42) {
+              text('  ');
+              if (s.gc2 === 1) {
+                el('div', { class: 'gc2 lighthover' }, () => {
+                  imageLink(s.imgpath + 'Maps/poiicon.png', 'M4Scaving', () => {
+                    s.m4scaving = 22;
+                    s.adpos = 0;
+                    s.adpos2 = 0;
+                    s.adpos3 = 0;
+                  });
+                });
+              }
+              text('  ');
+              if (s.gc3 === 1 && s.gc2 === undefined) {
+                el('div', { class: 'gc3 lighthover' }, () => {
+                  imageLink(s.imgpath + 'Maps/poiicon.png', 'M4Scaving', () => {
+                    s.m4scaving = 23;
+                    s.adpos = 0;
+                    s.adpos2 = 0;
+                    s.adpos3 = 0;
+                  });
+                });
+              }
+              text('  ');
+              if (s.gc3 === undefined && s.gc4 === 1) {
+                el('div', { class: 'gc4 lighthover' }, () => {
+                  imageLink(s.imgpath + 'Maps/poiicon.png', 'M4Scaving', () => {
+                    s.m4scaving = 24;
+                    s.adpos = 0;
+                    s.adpos2 = 0;
+                    s.adpos3 = 0;
+                  });
+                });
+              }
+              text(' ');
+            }
+            text(' ');
           }
         });
       });

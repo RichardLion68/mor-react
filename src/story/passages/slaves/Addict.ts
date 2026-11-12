@@ -266,12 +266,16 @@ export default function p_Addict() {
       text('  ');
       if (t.npc.traitaddict === 66) {
         text(' ');
-        if (t.npc.int >= 60) {
-          t.npc.int -= random(0, 1);
+        if (t.npc.int >= 60 && t.lossroll100 <= 20) {
+          t.npc.int -= 1;
         }
         text(' ');
-        if (t.npc.maxstamina >= 40) {
-          t.npc.maxstamina -= random(0, 2);
+        if (t.npc.willpower >= 20 && t.lossroll100 <= 25) {
+          t.npc.willpower -= 1;
+        }
+        text(' ');
+        if (t.npc.maxstamina >= 40 && t.lossroll <= 30) {
+          t.npc.maxstamina -= 1;
         }
         text(' ');
         t.npc.happiness -= random(2, 10);

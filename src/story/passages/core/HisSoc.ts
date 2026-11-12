@@ -8,6 +8,7 @@ export default function p_HisSoc() {
     el('div', { id: 'wrapper' }, () => {
       el('div', { class: 'row' }, () => {
         el('div', { class: 'story' }, () => {
+          include('GirlCheck');
           if (s.faction.his === undefined) {
             text(' ');
             s.faction.his = {
@@ -176,6 +177,15 @@ export default function p_HisSoc() {
                 text(' ');
                 link('regarding berryl ape artifact', 'M3Scaving', () => {
                   s.m3scaving = 14;
+                  s.adpos = 0;
+                });
+                text(' ');
+              }
+              text(' ');
+              if (s.quest_bro === 25 && t.staceyhere === true) {
+                text(' ');
+                link('Investigate Atlow', 'M4Scaving', () => {
+                  s.m4scaving = 12;
                   s.adpos = 0;
                 });
                 text(' ');

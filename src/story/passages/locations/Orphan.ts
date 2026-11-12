@@ -9,6 +9,7 @@ export default function p_Orphan() {
       el('div', { class: 'row' }, () => {
         el('div', { class: 'story' }, () => {
           s.wopos = 56;
+          include('GirlCheck');
           if (s.inve === undefined) {
             text(' ');
             s.inve = { orph: { money: 0, main: 0, sec: 0, three: 0, four: 0, standing: 0, yield: 0 } };
@@ -19,17 +20,25 @@ export default function p_Orphan() {
             text(' ');
             s.dooropen1 = true;
             html(
-              ' You enter Redhaven Orphanage.  <br><br>' +
-                ' This building, which is currently under the control of "Mother Ardbegger", was orginally a tavern before its foundation was deemed too insecure by the former owner. The tavern keeper sold the building to a Mrs. Keenan about thirty years ago, who later passed on the building to her sister, Mrs. Ardbegger. It now harbors at least two dozen children aged 9-13. <br>' +
+              ' You enter Redhaven Orphanage. <br><br>' +
+                ' The building, currently overseen by "Mother Ardbegger", was originally a tavern. Roughly thirty years ago, the former owner deemed its aging foundations unsafe and sold the property to a Mrs. Keenan. Upon her passing, ownership was inherited by her sister, Mrs. Ardbegger, who converted the establishment into an orphanage. Today, it provides shelter for more than two dozen children between the ages of nine and thirteen. <br>' +
                 '<br>',
             );
             if (s.weatherroll <= 4) {
               text(
-                "You don't even get enough time to shake off the rain from your coat before a gang of curious girls surround you in the hallway.",
+                ' You barely have time to brush the rain from your coat before a crowd of curious girls descends upon you in the entrance hall. ',
               );
             } else {
               text(
-                "A gang of curious girls surround you in the hallway just a couple of seconds after you've entered through the main door.",
+                ' No sooner have you stepped inside than a crowd of curious girls gathers around you, eager to inspect the unexpected visitor. ',
+              );
+            }
+            text(' ');
+            if (s.quest_bro === 7 && t.dunhamhere === true) {
+              html(
+                '<br><br><strong>Miss Dunham:</strong> <em>' +
+                  "Home... (Long sigh) I'll stay in the background if you don't mind. The memories are almost too much.</em>" +
+                  ' ',
               );
             }
             text(' ');
@@ -61,7 +70,7 @@ export default function p_Orphan() {
                 ' <strong>You:</strong> <em>' +
                   'How do you manage this place all by yourself? There are raider camps just a couple of hundred yards away.</em>' +
                   '<br><br><strong>Mrs. Ardbegger:</strong> <em>' +
-                  "Haha. I have my ways. You don't have to worry about that. Was there anything else?</em> ",
+                  "(Confident smile) I have my ways. You don't have to worry about that. Was there anything else?</em> ",
               );
               s.action1 = true;
               text(' ');
@@ -83,7 +92,7 @@ export default function p_Orphan() {
                 });
                 html(
                   '<br><br><strong>Mrs. Ardbegger:</strong> <em>' +
-                    "Ehm. No. We're fine. ... I know your type. Don't bother. There's nothing for you to fetch here. I get a monthly sum of cash from the government. It's meager but it's enough to get us food on the table.</em>" +
+                    "Ehm. No. We're fine. ... I know your type. Don't bother. There's nothing for you to fetch here. I get a monthly sum of cash from the town hall in Hamilton Square. It's meager but it's enough to get us food on the table.</em>" +
                     ' ',
                 );
               } else {
@@ -125,10 +134,30 @@ export default function p_Orphan() {
                   }
                   text(' to ask you about my brother, Joseph ');
                   show(s.pcLastName, '$pcLastName');
-                  text(
-                    ". He, ehm, acquired a girl from you several years ago. Miss Dunham. I'm looking into his disappearance and there are still many unanswered questions. Joseph might've been here a couple of weeks before he went missing, asking for a Miss Lydia Swanson. I wonder if I could talk to her?",
+                  text('. He, ehm, acquired a girl from you several years ago. Miss Dunham');
+                  if (t.dunhamhere === true) {
+                    text(" - who's actually with me here today");
+                    t.showdunham = true;
+                  }
+                  html(
+                    '.  <br><br>' +
+                      " I'm looking into his disappearance and there are still many unanswered questions. Joseph might've been here a couple of weeks before he went missing, asking for a Miss Lydia Swanson. I wonder if I could talk to her?",
                   );
                 });
+                text(' ');
+                if (t.dunhamhere === true) {
+                  html(
+                    '<br><br>' +
+                      ' Mrs. Ardbegger ignores your question and instead directs her attention toward Miss Dunham, whose sudden unease is impossible to miss. <br>' +
+                      '<br><strong>Mrs. Ardbegger:</strong> <em>' +
+                      "Miss Dunham. Well look at you. You've grown into a beautiful young woman. (Wry smile) It's so nice to see you're keeping up your health.</em>" +
+                      '<br><br><strong>Miss Dunham:</strong> <em>(Gaze fixed at the floor) H... Hello Mother.</em><br><br>',
+                  );
+                  show(s.npc.av14.girlnames, '$npc.av14.girlnames');
+                  html(' <strong>Stress (+4)</strong> has increased! ');
+                  s.npc.av14.stress += 4;
+                  html('<br><br> Mrs. Ardbegger smiles again before turning her eyes back on you. ');
+                }
                 text(' ');
               } else {
                 html(
@@ -159,8 +188,12 @@ export default function p_Orphan() {
                   s.quest_bro = 8;
                   text(' ');
                 } else {
+                  text(" Miss Lydia Swanson? No, Sorry. I don't allow my girls alone together with strangers");
+                  if (t.dunhamhere === true) {
+                    text(" - doesn't matter if you're the owner of Miss Dunham here");
+                  }
                   text(
-                    " Miss Lydia Sw... Ha. No, Sorry. I don't allow my girls alone together with strangers. Anyway. I might have a faint memory of this Joseph you're talking about. There are lots of... wholesome Masters around here looking for cheap household maids.  ",
+                    ". Anyway. I might have a faint memory of this Joseph you're talking about. There are lots of... wholesome Masters around here looking for cheap household maids.  ",
                   );
                   t.mustcash = true;
                   text(' ');
@@ -256,7 +289,15 @@ export default function p_Orphan() {
           text(' ');
           if (s.action === 2) {
             text(' ');
-            image(s.imgpath + 'Interiors/orph4.jpg');
+            if (t.showdunham === true) {
+              text(' ');
+              image(s.imgpath + 'Interiors/orph4dunham.jpg');
+              text(' ');
+            } else {
+              text(' ');
+              image(s.imgpath + 'Interiors/orph4.jpg');
+              text(' ');
+            }
             text(' ');
           }
           text(' ');

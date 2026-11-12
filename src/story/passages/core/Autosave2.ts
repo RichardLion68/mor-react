@@ -587,6 +587,12 @@ export default function p_Autosave2() {
                           text(' ');
                         }
                         text(' ');
+                        if (s.tavernroom === 4) {
+                          text(' ');
+                          link('Continue', 'Sultan');
+                          text(' ');
+                        }
+                        text(' ');
                       }
                       text(' ');
                     } else {

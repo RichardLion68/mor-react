@@ -573,7 +573,7 @@ export default function p_CityEn() {
     text(' ');
     s.enemy2_id = 7;
     text(' ');
-    s.enemy3_type = 217;
+    s.enemy3_type = 216;
     text(' ');
     s.enemy3_pos = 1;
     text(' ');

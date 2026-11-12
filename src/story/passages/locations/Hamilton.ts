@@ -15,7 +15,7 @@ export default function p_Hamilton() {
           } else {
             t.req = 1500;
           }
-          if (s.mcrel.faith === 2 && s.mcrel.devotion >= 50) {
+          if (s.quest_bro === 28 || (s.mcrel.faith === 2 && s.mcrel.devotion >= 50)) {
             t.req = 0;
           }
           if (s.wopos >= 100) {
@@ -73,8 +73,23 @@ export default function p_Hamilton() {
           delete s.prowkill;
           text(' ');
           if (s.oldone3 === 3) {
+            text(' ');
             s.combat = 112;
+            text(' ');
             goto('CombatRoom');
+            text(' ');
+            t.stoppe = true;
+            text(' ');
+          }
+          text('  ');
+          if (s.quest_bro === 27 && t.stoppe === undefined) {
+            text(' ');
+            goto('M4Scaving');
+            text(' ');
+            s.m4scaving = 13;
+            text(' ');
+            s.adpos = 0;
+            text(' ');
           }
           text(' ');
           if (s.daycount >= 50 && s.daycount <= 200) {

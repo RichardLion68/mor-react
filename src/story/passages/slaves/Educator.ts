@@ -805,6 +805,18 @@ export default function p_Educator() {
         text('  ');
         if (t.npc.template7 === true) {
           text(' ');
+          t.singingcap = 80;
+          text(' ');
+          t.singingroll = random(1, 130);
+          text(' ');
+          if (t.slave.traitgstar >= 51) {
+            text(' ');
+            t.singingcap = 130;
+            text(' ');
+            t.singingroll += 25;
+            text(' ');
+          }
+          text(' ');
           t.perroll = random(1, 130);
           text(' ');
           t.dancingroll = random(1, 130);
@@ -817,12 +829,20 @@ export default function p_Educator() {
           text(' ');
           t.charroll -= t.slave.charisma;
           text(' ');
+          if (t.slave.singing >= 0) {
+            t.singingroll -= t.slave.singing;
+          }
+          text(' ');
           if (t.slave.per < t.npc.per && t.perroll >= 1 && t.slave.per <= 99) {
             t.slave.per += 1;
           }
           text(' ');
           if (t.slave.dancing < t.npc.dancing && t.dancingroll >= 1) {
             t.slave.dancing += 1;
+          }
+          text(' ');
+          if (t.slave.singing < t.singingcap && t.singingroll >= 1) {
+            t.slave.singing += 1;
           }
           text('  ');
           if (t.npc.traitextro >= 75 && t.slave.happiness >= 60 && t.npc.template3 === true) {

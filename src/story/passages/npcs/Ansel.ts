@@ -197,6 +197,7 @@ export default function p_Ansel() {
       traitperf: 50,
       traitjaded: 100,
       traitnerd: 0,
+      traitman: 50,
       traitaggro: 50,
       traitmat: 0,
       traitstarlet: 0,

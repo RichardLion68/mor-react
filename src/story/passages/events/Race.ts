@@ -85,6 +85,9 @@ export default function p_Race() {
   if (t.girlid === 51) {
     t.race = 'Old American';
   }
+  if (t.girlid === 56) {
+    t.race = 'Ukrainian';
+  }
   if (t.girlid === 128 || t.girlid === 102 || t.girlid === 107 || t.girlid === 154) {
     t.race = 'Scandinavian';
   }

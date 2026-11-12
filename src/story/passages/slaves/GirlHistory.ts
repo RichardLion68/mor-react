@@ -148,20 +148,14 @@ export default function p_GirlHistory() {
       } else {
         text('his');
       }
-      text(
-        ' background and history, trying to find any useful or interesting information that could build your relationship or be used in other ways. ',
+      html(
+        ' background and history, trying to find any useful or interesting information that could build your relationship or be used in other ways. <br>' +
+          '<br>',
       );
-      if (t.masterlove <= 19) {
-        html('<br><br>');
-      }
     }
     text(' ');
     if (t.masterlove >= 20 && s.action1 === false && s.action2 === false && t.girlid <= 22 && t.girlid !== 16) {
       html(' You’ve managed to gather the following information so far: <br><br>');
-    }
-    text(' ');
-    if (t.girlid >= 99 && s.action1 === false && s.action2 === false && s.hideme !== true) {
-      text('  ');
     }
     text(' ');
     if (t.masterlove <= 19 && t.willpower <= 0) {
@@ -584,7 +578,7 @@ export default function p_GirlHistory() {
       html('<br><br>');
       el('b', {}, () => {
         el('em', {}, () => {
-          text('You need to improve your standing with ');
+          text('You need to improve your Disposition with ');
           show(t.girlname, '_girlname');
           text(' if you want to delve deeper into ');
           if (t.sex === 0) {
@@ -2796,7 +2790,7 @@ export default function p_GirlHistory() {
         });
         html(
           '. <br><br>' +
-            " Slave hunters attacked Laika's tribe some months ago, and she and her brother worked as gritter slaves for several weeks before they had a chance to run away. By then, the children's parents had been sold to the slave ranches and disappeared into the gray masses of workers, hundreds of miles away from the ruins their daughter and son now call their home. <br>" +
+            " Slave hunters attacked their tribe some months ago, and the siblings were forced to work as gritter slaves for several weeks before they had a chance to run away. By then, the children's parents had been sold to the slave ranches and disappeared into the gray masses of workers, hundreds of miles away from the ruins their daughter and son now call their home. <br>" +
             '<br>',
         );
         el('b', {}, () => {
@@ -5425,6 +5419,115 @@ export default function p_GirlHistory() {
       }
       text(' ');
     }
+    text('   ');
+    if (t.girlid === 56) {
+      text(' ');
+      if (t.masterlove >= 20 && s.action1 === false && s.action2 === false) {
+        html(
+          ' Kateryna Wernadska was born into the fallen noble House of Wernadskiy, but she remembers almost nothing of her close family before its downfall. She was only two or three years old when her parents were removed from power, leaving her with little more than fragments of memory and stories told by others. <br>' +
+            '<br> Her mother ',
+        );
+        show(t.npc.mother, '_npc.mother');
+        html(
+          ", in particular, became more legend than person. Kateryna remembers almost nothing of the woman she truly was. Instead, she grew up with an idealized image created from her father's stories: graceful, intelligent and almost impossibly perfect. <br>" +
+            '<br> According to what she was told, ',
+        );
+        show(t.npc.mother, '_npc.mother');
+        html(
+          ' worked as a slave maid at the Wernadskiy household, with whom Myroslav, her father, became romantically involved.  <br>' +
+            '<br>' +
+            ' Her memories of her father are more shrouded and stranger. She mostly remembers him blindfolded, or otherwise deprived of his sight, usually under the influence of strong narcotics. <br>' +
+            '<br><strong>Kateryna:</strong> <em>' +
+            'One rainy night, the carriage my parents were traveling in was attacked by raiders. They came out of the darkness and surrounded them before the guards had time to react. Mother was killed. Father survived, but they blinded him before leaving him there. I was too young to remember any of it myself. Everything I know comes from what Father and Iryna told me later. <br>' +
+            '<br>' +
+            ' Father always said Mother was incredibly brave that night. That she never begged them, never lost her composure… I used to imagine it all when I was little. The rain, the nanite lamps, the horses screaming… Mother standing there without fear while Father tried to protect her. <br>' +
+            '<br> Awful… But also… comforting…  </em><br><br>',
+        );
+        el('b', {}, () => {
+          text(' ');
+          if (t.masterlove <= 29) {
+            text(' You need to raise ');
+            show(t.girlnames, '_girlnames');
+            text(' Disposition if you want to learn more! ');
+          }
+          text(' ');
+          if (t.masterlove >= 30) {
+            el('em', {}, () => {
+              link('More information available!', t.passage, () => {
+                s.action1 = true;
+              });
+            });
+          }
+          text(' ');
+        });
+        text(' ');
+      }
+      text(' ');
+      if (t.masterlove >= 30 && s.action1 === true) {
+        html(
+          " After her parent's death, Kateryna was raised almost entirely by Iryna and a few select nannies. <br>" +
+            '<br>' +
+            ' Iryna spared no expense on her education. Kateryna was taught by private tutors, scholars, instructors and specialists chosen from among the best available. She received lessons in history, etiquette, languages, politics, acrobatics and the surviving knowledge of the old world.  <br>' +
+            '<br><strong>Kateryna:</strong> <em>' +
+            " From an early age, I was also basically taught that I didn't belong only to myself. I belonged to House Wernadskiy. I saw nothing wrong with it. It's a… concept of Family Duty, a concept that Iryna believes strongly in. <br>" +
+            '<br>' +
+            ' She says that names survive longer than people. Bloodlines carry certain obligations. Let me quote her… "Personal desires are secondary to the restoration and preservation of the greater family." </em>' +
+            '<br><br>' +
+            ' Iryna also filled her childhood with stories of Earth, the SWG, Roman Wernadsky and the origins of the Great Houses. She taught Kateryna how the old SWG order had collapsed and how powerful families had seized its technology, wealth and infrastructure to carve out their own domains across Raana. <br>' +
+            '<br>' +
+            ' To Kateryna, these were not just simple history lessons; they were the "mythology" of her bloodline. <br>' +
+            '<br>' +
+            ' Iryna repeatedly told her that one day she would marry a powerful man, and through that marriage help restore House Wernadskiy to its rightful place. Kateryna grew up accepting this almost as destiny. Love, marriage, children and even her own body were never presented to her as entirely private matters. They were assets belonging, at least in part, to the House. <br>' +
+            '<br><strong>Kateryna:</strong> <em>' +
+            'I was a perfect little girl. Cute, smiling, glowing like a sun. But there was a small incident that somehow changed things. </em>' +
+            '<br><br>' +
+            ' When Kateryna was around 11 years old, Iryna gave her a cat. Kateryna adored it. When the animal eventually died, Iryna could not bring herself to tell her granddaughter the truth. Instead, she claimed that the cat had run away to a wonderful place where cats lived together in endless comfort and safety. <br>' +
+            '<br> Kateryna believed her, but years later, she realized what had really happened. <br><br>' +
+            " The incident became strangely representative of their relationship. Iryna protected Kateryna through carefully chosen lies, often convincing herself that deception was justified if the truth would hurt or distract her. Kateryna, in turn, learned to accept Iryna's explanations almost without question, even if she knew there was often more to it. <br>" +
+            '<br><strong>Kateryna:</strong> <em>' +
+            'I know many would define grandmother as utterly false. But… Her constant "modifications of the truth" had a greater purpose. It was love, in a way, even if I knew I could never really trust her.</em>' +
+            '<br><br>',
+        );
+        el('b', {}, () => {
+          text(' ');
+          if (t.masterlove <= 59) {
+            text(' You need to raise ');
+            show(t.girlnames, '_girlnames');
+            text(' Disposition if you want to learn more! ');
+          }
+          text(' ');
+          if (t.masterlove >= 60) {
+            el('em', {}, () => {
+              link('More information available!', t.passage, () => {
+                s.action2 = true;
+              });
+            });
+          }
+          text(' ');
+        });
+        text(' ');
+        s.action1 = false;
+        text(' ');
+      }
+      text(' ');
+      if (t.masterlove >= 60 && s.action2 === true) {
+        html(
+          ' For most of her childhood, Kateryna had no real friends. <br><br>' +
+            ' She was surrounded by teachers, servants, guards and adults who treated her according to her name and position, but very few people who treated her simply as little Kateryna. She grew up sheltered, more or less completely isolated from ordinary childhood experiences. <br>' +
+            '<br> Books became her refuge. <br><br>' +
+            ' Kateryna read constantly and developed into an obsessive reader, devouring history, travel accounts, old Earth literature, biographies and whatever fiction she could obtain. Books gave her companions when she had none and allowed her to experience lives far beyond the walls surrounding her. <br>' +
+            '<br>' +
+            ' Her rare excursions outside were usually made under the protection of Yuriy, who guarded her when she was still small. These brief journeys left a lasting impression. Forests, open fields, strange ruins, distant roads, wild animals and even ordinary travelers fascinated her. <br>' +
+            '<br> For a girl raised like a bird in a golden cage, the outside world became irresistible. <br><br>' +
+            ' She developed a quiet love of nature and an intense curiosity about distant places. Beneath the discipline, noble manners and devotion to House Wernadskiy lies a deeply suppressed desire to travel Raana simply for the sake of seeing it. <br>' +
+            '<br>' +
+            ' It is one of the few desires Kateryna considers entirely her own. Something that nobody can touch. ',
+        );
+        s.action2 = false;
+        text(' ');
+      }
+      text(' ');
+    }
     text('  ');
     if (t.girlid === 99) {
       text(' ');
@@ -5553,8 +5656,8 @@ export default function p_GirlHistory() {
       text(' ');
     }
     text('  ');
-    if (t.npc.newrandie === true && t.npc.masterlove >= 20) {
-      html('<br><br>');
+    if (t.npc.newrandie === true && t.masterlove >= 20) {
+      text(' ');
       include('NewRanHistory');
       text(' ');
     }
@@ -6681,7 +6784,9 @@ export default function p_GirlHistory() {
           el('em', {}, () => {
             text('Teaching ');
             show(t.girlname, '_girlname');
-            text(' at home provides her with a +20 success bonus, as long as her Anger toward you is 0.');
+            text(
+              ' at home provides a +20 success bonus, as long as her Anger is 0, her Happiness is 20+ and her Affection toward you is Uninterested+ .',
+            );
           });
         });
       }
@@ -6995,6 +7100,36 @@ export default function p_GirlHistory() {
       html(
         ' as an assigned Follower will increase her <strong>Warrior Trait Value</strong>' +
           ' with 5 points per fight. <br><br>',
+      );
+      t.noscold = true;
+    }
+    text(' ');
+    if (t.npc.girlid === 56) {
+      html(' <strong>Kateryna:</strong> ');
+      el('em', {}, () => {
+        html(
+          "I suppose my greatest dream is still the same one I had when I was little: to see the world beyond the walls of our 'great city'. <br>" +
+            '<br> I would rather not do it alone, however. <br><br>' +
+            " My wish is to travel Raana together with you and Stacey, if she would come with us. The three of us could explore old SWG facilities, visit distant settlements uncover forgotten pieces of history... perhaps even find something that Iryna's books never mentioned. <br>" +
+            '<br>' +
+            ' I know it sounds terribly romantic, but I would love to have a little group of our own. Not an expedition organized for the benefit of House Wernadskiy, with guards and servants and a dozen instructions about every little thing. It should be just us, choosing where to go and discovering things together. <br>' +
+            '<br>' +
+            ' Of course, I would probably spend half the journey reading maps and arguing with Stacey about which ruin we should investigate next. (Laughs) And you would have to make sure neither of us got carried away. <br>' +
+            '<br>' +
+            ' As for Stacey... Well, I have grown rather fond of her. More than I expected, if I am being honest. ',
+        );
+        if (t.npc.likesadist >= 80 || t.npc.lesbian >= 40) {
+          html(
+            '<br><br>' +
+              " (Lustful smile) And… I'm not entirely opposed to involve myself romantically… or sexually with her. I like the way she commands me. It's a big turn on. Though I should probably confess that, between the two of you, I am rather more taken with you, Sir (winks). ",
+          );
+        }
+        text(' ');
+      });
+      html(
+        '<br><br><center><strong>INSIGHT REACHED!</strong></center>' +
+          " Spending a night in a camp with only Stacey and Kateryna as assigned Followers will increase Kateryna's <strong>" +
+          'Happiness (+3)</strong>.  <br><br>',
       );
       t.noscold = true;
     }

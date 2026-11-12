@@ -177,6 +177,15 @@ export default function p_SalScript() {
     t.affgain = 0;
     text(' ');
   }
+  if (t.npc.traitrel === 9 && t.npc.devotion >= 60) {
+    text(' ');
+    t.happgain = 0;
+    text(' ');
+    t.angergain = 0;
+    text(' ');
+    t.affgain = 0;
+    text(' ');
+  }
   if (t.salcheck === true) {
     text(' ');
     if (t.npc.girlid === 27) {

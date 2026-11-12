@@ -94,7 +94,7 @@ export default function p_Success() {
     show(s.chance, '$chance');
     text(')!');
   });
-  if (t.atcrit === true) {
+  if (t.atcrit === true && t.sex === 0) {
     html('<br><br><em><strong>Critical success (Attractive trait) +60!</strong></em>');
   }
 }

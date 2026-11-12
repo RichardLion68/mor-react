@@ -386,7 +386,7 @@ export default function p_ComSounds() {
           text(' ');
         }
         text(' ');
-        if (s.equipped === 'gaxe') {
+        if (s.equipped === 'gaxe' || s.equipped === 'mal') {
           text(' ');
           audio('gaxe', 'play');
           text(' ');
@@ -404,7 +404,7 @@ export default function p_ComSounds() {
           text(' ');
         }
         text(' ');
-        if (s.equipped === 'staff') {
+        if (s.equipped === 'staff' || s.equipped === 'ss') {
           text(' ');
           audio('staffhit', 'play');
           text(' ');
@@ -619,7 +619,12 @@ export default function p_ComSounds() {
             text(' ');
             audio('noxipededeath', 'play');
             text(' ');
-          } else if ((t.enemytyp >= 100 && t.enemytyp <= 199) || t.enemytyp === 73) {
+          } else if (
+            (t.enemytyp >= 100 && t.enemytyp <= 199) ||
+            t.enemytyp === 73 ||
+            t.enemytyp === 218 ||
+            t.enemytyp === 219
+          ) {
             text(' ');
             audio('monsterdie', 'play');
             text(' ');

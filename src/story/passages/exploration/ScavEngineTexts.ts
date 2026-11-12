@@ -2,6 +2,7 @@
 import {
   action,
   audio,
+  either,
   el,
   goto,
   html,
@@ -81,15 +82,12 @@ export default function p_ScavEngineTexts() {
     text(' ');
     if (s.action2 === true) {
       text(
-        ' You move closer to the wall and observe a string of letters. You have no idea what they mean, but something tells you that they might be good to remember. ',
+        ' You move closer to the wall and observe a string of letters. You have no idea what they mean, but something tells you that they might be good to remember.  ',
       );
       if (s.quest_swg === undefined) {
-        html(
-          '<br><br>Maybe you could investigate this further at Town Hall in Hamilton Square.<br><br>' +
-            '<div class="blink_me"><strong>Journal updated!</strong></div>',
-        );
+        html('<br><br> Maybe you could investigate this further at the Town Hall in Hamilton Square. ');
       }
-      html('<br><br>');
+      text(' ');
       if (
         t.genmerc !== undefined &&
         s.quest_swg === undefined &&
@@ -101,23 +99,45 @@ export default function p_ScavEngineTexts() {
           t.genmerc === 'Loren' ||
           t.genmerc === 'Doyle')
       ) {
-        text(' ');
+        html('<br><br>');
         el('strong', {}, () => {
           show(t.genmerc, '_genmerc');
           text(': ');
         });
         html(
           '<em>' +
-            'It looks like a military identification. SWG. I saw it on a crawler once when I did guard duty outside. The other part was, ehm, was not exactly the same as this, but I recognize the structure.</em>' +
+            "Looks like some kind of military identification. SWG. I saw markings like that on a crawler once, back when I was pulling guard duty outside. The rest wasn't exactly the same, but… yeah. I recognize the layout.</em>" +
             ' ',
         );
+        t.said = true;
+        text(' ');
       }
+      text(' ');
+      if (t.kathere === true && s.quest_swg === undefined) {
+        html('<br><br><strong>Kateryna:</strong> ');
+        el('em', {}, () => {
+          text(' ');
+          if (t.said === true) {
+            html(
+              " Almost. It is an identification code, but not a military one. This place must've housed an SWG laboratory – probably something dealing with radionics and experimental signal technology.  <br>" +
+                '<br>' +
+                ' Hmm… (Long pause, studies the wall) The second block identifies the facility, while these smaller numbers probably refer to the research division and containment sector. Very interesting! ',
+            );
+          } else {
+            text(
+              " Oh… This is an SWG facility code. Not military – but scientific. Judging by the classification marks, this place must've housed a laboratory dealing with radionics and experimental signal technology. The second block identifies the facility, while these smaller numbers probably refer to the research division and containment sector. ",
+            );
+          }
+          html("<br><br> I don't remember much details but yes, the Town Hall could be a good place to start. ");
+        });
+        text(' ');
+      }
+      html('<br><br>');
+      include('Journal');
       text(' ');
       if (s.quest_swg === undefined) {
         text(' ');
         s.quest_swg = 1;
-        text(' ');
-        s.missiontake = true;
         text(' ');
       }
       text(' ');
@@ -856,8 +876,60 @@ export default function p_ScavEngineTexts() {
       text(' ');
       s.pic = 30;
       text(
-        ' You approach an old factory building that strikes you with as much nostalgia as it does sorrow. Countless of hours were spent in here together with your brother and the occasional friend, years ago, acting like a clubhouse where you could party, test scavenged weapons or light up a big fire without anyone giving a fuck. ',
+        ' You approach an old factory building, a place that fills you with as much nostalgia as sorrow. Countless hours were spent here with your brother and the occasional friend years ago. It served as your clubhouse – a place to party, test scavenged weapons or build roaring fires without anyone giving a damn. ',
       );
+      if (t.genmerc !== undefined) {
+        html('<br><br>');
+        t.ran = random(1, 10);
+        el('strong', {}, () => {
+          show(t.genmerc, '_genmerc');
+          text(':');
+        });
+        text(' ');
+        el('em', {}, () => {
+          text(' ');
+          if (t.ran === 1) {
+            text("I'll watch your back, Commander.");
+          }
+          text(' ');
+          if (t.ran === 2) {
+            text("So, this is the place you were tellin' me about, Commander.");
+          }
+          text(' ');
+          if (t.ran === 3) {
+            text('Looks abandoned. Just the way scavengers like it.');
+          }
+          text(' ');
+          if (t.ran === 4) {
+            text('Hard to believe kids used to hang around a dump like this.');
+          }
+          text(' ');
+          if (t.ran === 5) {
+            text("If there's something hidden in there, we'll find it.");
+          }
+          text(' ');
+          if (t.ran === 6) {
+            text('Funny how old places can stick with you. Even after all these years.');
+          }
+          text(' ');
+          if (t.ran === 7) {
+            text(
+              '(Looks behind shoulder) I think I saw something back down the road. (Long pause) Something that spells trouble.',
+            );
+          }
+          text(' ');
+          if (t.ran === 8) {
+            text('You guys certainly were adventurous, hanging around a place like this.');
+          }
+          text(' ');
+          if (t.ran >= 9) {
+            text("This must be pre-Severance. They don't build gates like those anymore.");
+          }
+          text(' ');
+        });
+        text(' ');
+      }
+      text(' ');
       if (s.quest_bro === 3 && s.effect === true) {
         text(' ');
         s.crows = true;
@@ -890,7 +962,7 @@ export default function p_ScavEngineTexts() {
           }
           text(' ');
           if (t.ran === 4) {
-            text('What a nest. Haha, no wonder you liked this place as a kid.');
+            text('What a nest. (Laughs) no wonder you liked this place as a kid.');
           }
           text(' ');
         });
@@ -907,7 +979,7 @@ export default function p_ScavEngineTexts() {
         html(
           ' You enter the building through a sliding door and step right into what feels like home – more home than that mansion up in Redhaven.  <br>' +
             '<br>' +
-            " The sound of pigeons, the rustling of the leaves outside and the faint smell of oil is like a rush of the most pristine denaar resin. Even if the skyscrapers of Hamilton Square tower in the background, it feels like you're a million miles away right now. <br>" +
+            " The sound of pigeons, the rustling of the leaves outside and the faint smell of oil is like a rush of the most pristine denaar resin. Even if the skyscrapers of Hamilton Square tower in the background, it feels like you're a million miles away from civilization right now. <br>" +
             "<br> There's a strange-looking hieroglyph recently painted on the brick wall to the north. ",
         );
         if (s.aca_wolf >= 4) {
@@ -964,18 +1036,18 @@ export default function p_ScavEngineTexts() {
     text(' ');
     if (s.action1 === true && s.broloot === 1) {
       html(
-        ' Hidden underneath an old crate, you find the fabled "silver sword" – which is actually a DuraSteel rod from an old spaceship. Your brother knighted many urchins for his "kiddy army", as he called it. Their main use was to keep your clubhouse intact and free from scavengers – which worked surprisingly well. <br>' +
-          "<br> There's also other debris and odd items that you think could be worth something. <br><br>",
+        ' Hidden beneath an old crate, you find the legendary "Silver Sword" – which is, in reality, nothing more than a DuraSteel support rod salvaged from an ancient spaceship. Your brother used it to knight countless local urchins into what he proudly called his "kiddy army." Their job was simple: keep the clubhouse safe, intact and free of scavengers. Somehow, it worked far better than anyone would have expected. <br>' +
+          '<br> There are also other debris and odd items that you think could be worth something. <br><br>',
       );
       s.take = 1;
       el('strong', {}, () => {
         html(
-          ' 1 unit of Durasteel added to Inventory.<br> 2 units of Steel added to Inventory.<br>' +
-            ' 1 Combat Knife added to Inventory.<br> 10 units of Merchandise added to Inventory. ',
+          ' "The Silver Sword" added to Inventory.<br> Steel (x5) added to Inventory.<br>' +
+            ' Combat Knife (x1) added to Inventory.<br> Merchandise (x12) added to Inventory. ',
         );
-        s.durasteel += 1;
-        s.steel += 2;
-        s.swag += 10;
+        s.ownss += 1;
+        s.steel += 5;
+        s.swag += 12;
         s.ownknife += 1;
         text(' ');
       });
@@ -1010,7 +1082,7 @@ export default function p_ScavEngineTexts() {
       text(' ');
       if (s.actions2 === 0 && s.lidhealth <= 99 && s.lidhealth >= 1) {
         text(
-          " There's also an old hatch in one of the corners, covering the entrance to you and your brother's old hiding place. ",
+          " There's also an old hatch tucked away in one of the corners, concealing the entrance to the secret hideout you and your brother used years ago. ",
         );
       }
       text(' ');
@@ -1105,8 +1177,11 @@ export default function p_ScavEngineTexts() {
         );
       }
       el('div', { class: 'storybottom' }, () => {
+        if (s.lidhealth < 0) {
+          s.lidhealth = 0;
+        }
         el('center', {}, () => {
-          html('<strong>Health (metal hatch):</strong> ');
+          html('<strong>HEALTH (METAL HATCH)</strong><br>');
           if (s.lidhealth >= 50) {
             el('div', { class: 'green' }, () => {
               show(s.lidhealth, '$lidhealth');
@@ -1147,7 +1222,7 @@ export default function p_ScavEngineTexts() {
         text(' ');
         if (s.action2 !== true) {
           html(
-            ' You climb down into a dark room filled with staleness and decrepitude. However, this place feels more like a warm, motherly womb to you, despite all the debris and decay. <br>' +
+            ' You climb down into a dark room thick with stale air and the weight of years gone by. But despite the dust, debris and decay, the place feels strangely comforting – almost like a warm, motherly womb welcoming you home. <br>' +
               '<br>' +
               " There's a familiar chest tucked away underneath the staircase. You remember it from your childhood years. It's unlocked. ",
           );
@@ -1232,7 +1307,7 @@ export default function p_ScavEngineTexts() {
                   text('Oh, ');
                   show(s.pcFirstName, '$pcFirstName');
                   html(
-                    ". Haha. Have another beer. I know you're still a horny, mindless teenager that just wants to screw and/or kill everything. But don’t bring that attitude to the Academy, okay? That is, if you still plan on enrolling? <br>" +
+                    ". (Laughs) Have another beer. I know you're still a horny, mindless teenager that just wants to screw and/or kill everything. But don’t bring that attitude to the Academy, okay? That is, if you still plan on enrolling? <br>" +
                       '<br>' +
                       "You should. Knowledge is everything. Knowledge is the light that guards us from spiraling down into complete anarchy. It's our damn Moongiven responsibility to pass on that knowledge. Who knows, maybe we're the last piece of humanity in the entire universe?",
                   );
@@ -2840,8 +2915,16 @@ export default function p_ScavEngineTexts() {
     }
     text(' ');
     if (s.adpos === 2) {
-      text(
-        " The reinforced door leads into a long tunnel built with haalwood logs. There's a bright light coming from something that's burning further down the tunnel. It smells weird in here, almost like ozone or from someone who's just fired a plasma rifle.  ",
+      text(' ');
+      addmins(6);
+      text(' ');
+      s.daycount += 1;
+      html(
+        ' The reinforced door leads into a long passageway, its construction most likely dating back to the pre-Severance era. The walls are smooth and industrial, with rows of nanite lamps that are still glowing from the ceiling after all these years. <br>' +
+          '<br>' +
+          ' Farther ahead, a harsher light glows against the walls. Something is obviously burning or glowing deeper inside the tunnel. <br>' +
+          '<br>' +
+          ' The air carries a sharp, metallic smell; a combination of ozone, scorched circuitry and something unpleasantly similar to the residue left behind after a plasma rifle has been fired. ',
       );
       if (s.lootbarrow === undefined) {
         html(
@@ -2855,17 +2938,39 @@ export default function p_ScavEngineTexts() {
     text(' ');
     if (s.adpos === 3) {
       html(
-        " You pull yourself closer to the burning flame in the middle of Imogen's Barrow. It smells really strange. Chemical. In a bad way. <br>" +
+        " You make your way deeper into Imogen's Barrow, toward the fierce glow at its center. The closer you get, the stranger the air becomes; dry, metallic and tainted by a sharp chemical scent that scratches at the back of your throat. <br>" +
           '<br>' +
-          " You're forced to stop half way when the heat suddenly increases dramatically. The rather pleasant dryness transforms into an almost unbearable heaviness. It's a feeling you've never experienced before.  <br>" +
-          '<br>',
+          ' Halfway there, you have to stop as the temperature suddenly rises with startling speed. What had felt like an almost pleasant warmth suddenly becomes oppressive; filling your lungs with heavy, scorching air. ',
       );
-      if (t.genmerc !== undefined) {
+      if (t.genmerc !== undefined && t.genmerc !== 'Kateryna') {
+        html('<br><br>');
         el('strong', {}, () => {
           show(t.genmerc, '_genmerc');
           text(':');
         });
-        html(' <em>Seriously. We need to… Turn back… That… That thing is not safe.</em>');
+        html(' <em>Seriously. We need to… Turn back… That… That thing is not safe.</em> ');
+      }
+      text(' ');
+      if (t.kathere === true && s.quest_barrow === undefined) {
+        html(
+          '<br><br><strong>Kateryna:</strong> <em>' +
+            "(Gasping) I remember now... We're standing inside the old Veltrox II fusion plant. It's an old SWG facility. Grandmother talked about this place several years ago. The reactor is unstable, and its plasma has been circulating in an elliptical pattern for more than 120 years. <br>" +
+            '<br>' +
+            ' (Short pause) You know, there may still be a way to stabilize the reactor and shut it down safely. If we can find an intact control station, perhaps we could bring the containment system back into balance long enough to initiate a proper shutdown. <br>' +
+            '<br>' +
+            ' And if we manage that... Well, the inner sections of this plant could be a veritable time capsule. No one has been able to reach them for decades, perhaps longer. There might be preserved equipment, old SWG records, reactor components... things that would be worth a fortune to the right people. </em>' +
+            ' ',
+        );
+        s.quest_barrow = 1;
+        text(' ');
+        s.missiontake = true;
+        text(' ');
+      }
+      text(' ');
+      if (s.stampoints >= 5) {
+        html('<br><br> Your <strong>Stamina Points (-3)</strong> has decreased! ');
+        s.stampoints -= 3;
+        text(' ');
       }
       text(' ');
       addmins(12);
@@ -2888,10 +2993,7 @@ export default function p_ScavEngineTexts() {
           show(t.genmerc, '_genmerc');
           text(':');
         });
-        html(
-          ' <em>' +
-            'This is Skyguard stuff. Look at the cases. But… What the fuck is that shit further down the tunnel?</em>',
-        );
+        html(' <em>This is Skyguard stuff. Look at the cases.</em>');
       }
       text(' ');
       s.cboards += 42;
@@ -3410,37 +3512,50 @@ export default function p_ScavEngineTexts() {
     if (s.adpos === 0) {
       text(' ');
       s.dooropen2 = true;
+      text(
+        " After explaining your business to the desk clerk, you're escorted through the reinforced doors of Hamilton Jail. Deep gouges still scar the metal from a botched rescue attempt several years ago, when a band of raiders tried to free their self-proclaimed king. ",
+      );
+      if (t.anselhere === true && s.broway === undefined) {
+        html(
+          '<br><br>' +
+            ' Ansel removes one of his gloves and runs his fingers along a particularly deep gash in the steel. <br>' +
+            '<br><strong>Ansel:</strong> <em>' +
+            "I remember this. The whole city was on edge for weeks afterward. Half-drunk raiders charging a prison sounded ridiculous at the time, but they nearly pulled it off. (Laughs) That's why you should never put too much faith in the authorities. When things really go to hell, you're the one who'll have to protect yourself. Good thing we've got that mansion of yours, brother. Strong walls, a good position. Yeah, that's how I like it.</em>" +
+            '  ',
+        );
+      }
       html(
-        " After stating your business to a desk clerk, you're directed through the reinforced doors of Hamilton Jail. They still carry deep cuts from a botched rescue attempt a few years ago when a group of raiders tried to break out their self-proclaimed king. <br>" +
+        '<br><br>' +
+          " There's a brawny man in his fifties standing behind an old haalwood counter at the far end of the corridor. You also spot at least three other men, all dressed in Skyguard protective gear, moving quickly between rooms on various errands. <br>" +
           '<br>' +
-          " There's a brawny man in his 50s standing behind an old haalwood counter at the other end of the corridor. You also spot at least three other men, all dressed in Skyguard's protective gear, running errands between rooms. While the Skyguard officers hold the markings of being simple privates, the middle-aged man proudly carries the golden insignia of the <em>" +
-          "Head Jailor</em>. He's obviously the boss around here.  <br><br><strong>Jailor:</strong>",
+          ' While the Skyguard officers only bear the markings of simple privates, the middle-aged man in front of you proudly wears the golden insignia of the <em>' +
+          'Head Jailor</em>. He is clearly the one in charge here. <br><br><strong>Jailor:</strong>',
       );
       el('em', {}, () => {
         text(' ');
         if (s.broway === undefined) {
           text(' ');
           if (t.ran === 1) {
-            text('Yes? What?');
+            text('(Nods) State your business.');
           }
           text(' ');
           if (t.ran === 2) {
-            text('Yes? What is it?');
+            text('What brings you to my jail?');
           }
           text(' ');
           if (t.ran === 3) {
             text("What's your business here?");
           }
           text(' ');
-          if (s.arenascore >= 60 && s.credit <= 9999) {
-            text('Oh, sorry! I didn’t notice you, Mr. ');
+          if (s.arenascore >= 60 && s.credit <= 24999) {
+            text('Oh, sorry. I didn’t notice you, Mr. ');
             show(s.pcLastName, '$pcLastName');
-            text('. That last fight was great! How can I be of service?');
+            text('. That last fight at the arena was great, by the way. How can I be of service?');
           }
           text(' ');
-          if (s.credit >= 10000) {
-            text(' Oh, sorry! I didn’t notice it was you, Mr. ');
-            show(s.pcLastName, '$pcLastName');
+          if (s.credit >= 25000) {
+            text(' Oh, sorry, Sir. I didn’t notice it was you, ');
+            show(s.mctitle, '$mctitle');
             text('. How can I be of service? ');
           }
           text(' ');
@@ -3479,7 +3594,7 @@ export default function p_ScavEngineTexts() {
           '<br><div class="tex10px"><br></div>' +
             ' You hand over the letter with the printed slave ID. The jailor looks through it with tired eyes before responding: <br>' +
             '<div class="tex10px"><br></div><em>' +
-            'Aye. I think I know who you mean. That sweet thing down in room six. Do you know what the little bitch goes by? She refuses to tell us her name.</em>' +
+            'Aye. I think I know who you mean. That sweet little thing down in room six. Do you know what she goes by? She refuses to tell us her name.</em>' +
             '<br><div class="tex10px"><br></div>',
         );
         if (s.broname === undefined) {
@@ -3540,7 +3655,7 @@ export default function p_ScavEngineTexts() {
         } else {
           html(' <strong>You:</strong> ');
           el('em', {}, () => {
-            text('I think I remember. Her name is ');
+            text('Yeah. I think I remember. Her name is ');
             show(s.broname, '$broname');
             text('.');
           });
@@ -3548,7 +3663,7 @@ export default function p_ScavEngineTexts() {
           el('em', {}, () => {
             text(' ');
             show(s.broname, '$broname');
-            text("? Never would've guessed. Cute! Alright, this way.");
+            text("? Never would've guessed. Alright, this way.");
           });
           text(' ');
         }
@@ -3569,9 +3684,9 @@ export default function p_ScavEngineTexts() {
           '<br>' +
           " The jailor opens the cell door, causing the girl to jump up on her feet as if she's expecting an ambush. She looks up at you with suspicious eyes as you step into her temporary abode. <br>" +
           '<br><strong>Jailor:</strong> <em>' +
-          "Here's your stuff. The girl's been down here for some time now. Almost dead when we found her in a ruin in Marston Swamps. She looked like a skeleton. But we've been feeding her, so she's in a much better state now than just a couple o' weeks ago. Alright, miss, it's your lucky day. We found your owner. Get out of the cell.</em>" +
+          "Here she is. The girl's been down here for some time now. Almost dead when we found her in a ruin in Marston Swamps. Looked like a skeleton. But we've been feeding her, so she's in a much better state now than just a couple of weeks ago. Alright, miss, it's your lucky day. We found your owner. Get out of the cell.</em>" +
           '<br><br>' +
-          " The girl immediately responds to the jailor's orders. She walks up toward you while looking submissively down on the floor. ",
+          " The girl immediately obeys the jailor's command. Keeping her eyes lowered to the floor, she approaches you with a submissive posture. ",
       );
     }
     text(' ');
@@ -3579,11 +3694,11 @@ export default function p_ScavEngineTexts() {
       html(' <strong>You:</strong> ');
       el('em', {}, () => {
         text(
-          "Well, well… I don’t think we've been properly introduced. The officers here told me that you belonged to my brother before he went missing. Joseph ",
+          "I don’t think we've been properly introduced. The officers here told me that you belonged to my brother before he went missing. Joseph ",
         );
         show(s.pcLastName, '$pcLastName');
         html(
-          ". Does that name ring a bell? … Unfortunately, me and old Joe haven't kept in touch very well these past years, due to various… circumstances. And now he's… missing.  <br>" +
+          ". Does that name ring a bell? … Unfortunately, me and old Joe haven't kept in touch very well these past years, due to various circumstances. And now he's… missing.  <br>" +
             '<br> So… Where do you fit in all of this? ',
         );
       });
@@ -3594,7 +3709,7 @@ export default function p_ScavEngineTexts() {
       });
       text(' ');
       el('em', {}, () => {
-        text('Ehm… Yes, of course, Sir. Mr. ');
+        text('(Clears her throat) Yes, of course, Sir. Mr. ');
         show(s.pcLastName, '$pcLastName');
         text(
           ". Actually, I… I think I remember your face. You've visited my Master. But it must've been several years ago. Oh, sorry… Where are my manners… I'm ",
@@ -3712,7 +3827,7 @@ export default function p_ScavEngineTexts() {
             html(
               'Oh… Well… He did to me what most masters do to their slaves. He locked me inside his household and instructed me in the chores a slave should learn – cleaning, washing clothes, cooking food. <br>' +
                 '<br>' +
-                'Sara served as his bed maid, but I joined her after some time… But that wasn’t my main task. Fortunately. Because your brother is… or, was… very well-equipped. ',
+                "Sara served as his bed maid, but I joined her after some time… But that wasn’t my main task, fortunately. (Awkward silence) Not that your brother couldn't perform his manly tasks. On the contrary… He was a very well-equipped and active man, in all regards.",
             );
             s.broway = 21;
             text(' ');
@@ -3792,16 +3907,16 @@ export default function p_ScavEngineTexts() {
           }
           text(' ');
           if (s.action4 === true) {
-            html(
-              "Oh… Ehm, well, that's a long story. Apart from using me as his bed maid and whipping slave after he grew tired of Sara, the older girl? …  <br>" +
-                '<br>',
+            text(
+              "Oh… Ehm, well, that's a long story. Apart from using me as his bed slave after he grew tired of Sara, the older girl, Mr. ",
+            );
+            show(s.pcLastName, '$pcLastName');
+            text(
+              " decided to drill me in the Academical subjects. He was an intemperate Master who punished me if I said something wrong or didn’t soak up knowledge fast enough. I spent many naked days besides his desk, struggling with both the disgrace of nudity in front of a much older man, but also with tiresome books about Earth's history and Raanic geography. ",
             );
             s.broway = 33;
-            text(' Anyway, to answer your question, Sir… Mister ');
-            show(s.pcLastName, '$pcLastName');
             html(
-              " decided to drill me in the Academical subjects right away. He was an intemperate Master who punished me if I said something wrong or didn’t soak up knowledge fast enough. I spent many naked days besides his desk, struggling with both the disgrace of nudity in front of a much older man, but also with tiresome books about Earth's history and Raanic geography. <br>" +
-                '<br>' +
+              '<br><br>' +
                 " A couple of years later, when I was 18, I served him both as a money-generating homeschooling teacher at a nobleman's household during the day, and as his fuck toy at night. <br>" +
                 "<br> That's… my whole life's story. That's the great book of ",
             );
@@ -3811,9 +3926,9 @@ export default function p_ScavEngineTexts() {
           text(' ');
           if (s.action5 === true) {
             html(
-              'Wh… What he used me for? Well… What else is it that a slave should do other than to serve her Master sexually? I don’t remember any details, or when he started to train me… It was after some time, when he grew tired of his older slave, Sara.<br>' +
+              'Wh… What he used me for? (Long pause) What else should a slave do than to serve her Master sexually? I don’t remember any details, or when he started to train me… It was after some time, when he grew tired of his older slave, Sara.<br>' +
                 '<br>' +
-                ' The days were… All the same. I woke up in his bed, cleaned his cock with my tongue for a couple of hours, gave him a blowjob down in his office. Sara made lunch… After lunch, he usually forced me to go down on Sara, before he was hard and ready again. The nights were foggy, filled with rough sex and unending orgasms, both for me, Sara, and for our beloved Master. <br>' +
+                ' The days were… All the same. I woke up in his bed, cleaned his cock with my tongue for a couple of hours, gave him a blowjob down in his office. Sara made lunch… After lunch, he usually told me to go down on Sara, before he was hard and ready again. The nights were foggy, filled with rough sex and unending orgasms, both for me, Sara, and for our beloved Master. He was a rough man, but knew the art of sex in ways that belong to legends.  <br>' +
                 '<br>',
             );
             s.broway = 34;
@@ -7274,7 +7389,7 @@ export default function p_ScavEngineTexts() {
       text(' ');
       s.knock = true;
       html(
-        " After knocking on the entrance to one of Crystal Heights' fashionable town houses, a tall man in his 60s opens the door, dressed in a waiter's uniform.  <br>" +
+        " After knocking on the entrance to one of Crystal Heights' fashionable town houses, a tall man in his 60s opens the door, dressed in a butler's uniform.  <br>" +
           '<br>' +
           " As you're a relatively well-known figure in Ikaanos, it only takes a couple of minutes before you're granted an audience with the master of the household, the esteemed businessman Patrick Keller. <br>" +
           '<br>' +
@@ -10420,10 +10535,47 @@ export default function p_ScavEngineTexts() {
     if (s.adpos === 2) {
       text(' ');
       s.pic = 89;
+      text(" You're standing inside an old control room");
+      if (s.quest_bro <= 10) {
+        text(', the air still thick with smoke from a recently abandoned raider campfire');
+      }
       html(
-        " You're standing inside an old control room. You don’t have to be a science nerd to understand that this building was indeed one of the old pumping stations that emptied the swampy regions of Marston Hills roughly three centuries ago. <br>" +
+        '. <br><br>' +
+          " You don't need to be an engineer to recognize what this place once was. The rusted machinery, corroded pipes and faded control panels all point to the same conclusion: this was one of the pumping stations used to drain the swamplands of Marston Hills nearly three centuries ago. <br>" +
+          '<br>' +
+          ' Though time has taken its toll, enough of the facility remains intact to hint at the scale of the undertaking. Before The Severance, these machines helped transform a vast stretch of marshland into habitable territory, a land now partly reclaimed by nature. <br>' +
           '<br>',
       );
+      if (t.dunhamhere === true && s.quest_bro <= 10) {
+        text(' ');
+        t.ran = random(1, 5);
+        html(' <strong>Miss Dunham:</strong> ');
+        el('em', {}, () => {
+          text(' ');
+          if (t.ran === 1) {
+            text('I think I heard something.');
+          }
+          text(' ');
+          if (t.ran === 2) {
+            text('(Nervous voice) What was that?');
+          }
+          text(' ');
+          if (t.ran === 3) {
+            text('(Nervous voice) Are we really alone in here? What was that?');
+          }
+          text(' ');
+          if (t.ran === 4) {
+            text("I have no idea what Joseph might've wanted from a place like this.");
+          }
+          text(' ');
+          if (t.ran === 5) {
+            text('Are you sure we are alone?');
+          }
+          text(' ');
+        });
+        html('<br><br>');
+      }
+      text(' ');
       if (s.swamploot1 === 1) {
         html(
           "There's some leftover loot lying around, probably stored by the bandits who claimed this place as their home.<br>" +
@@ -10515,8 +10667,14 @@ export default function p_ScavEngineTexts() {
       if (s.adpos2 === 0) {
         text(' ');
         s.pic = 90;
-        text(
-          " You walk through the new passageway and enter a large, damp room that smells horrible – like something crawled in here and died. But the sight is also a sorrowful one; what was once the main pumping chamber is now just a shredded remnant of the great pre-severance technical ingenuity that tamed Raana's natural forces. All copper pipes have been ripped out centuries ago and the lowlifes currently occupying this building have scattered debris, human excrement and other junk across the floor.  ",
+        html(
+          " You make your way through the newly opened passage and step into a large, damp chamber. There's a foul stench in here - an overpowering mix of rot, stagnant water and something that seems to have died long ago and never been removed. <br>" +
+            '<br>' +
+            " The sight before you is no less depressing. What was once the station's main pumping chamber now stands as a ruined shadow of its former self, a monument to the decay of the technological mastery that once allowed humanity to tame Raana's untamed wetlands. <br>" +
+            '<br>' +
+            ' The massive copper pipes that once carried water through the facility were stripped away centuries ago. What remains are jagged mounting brackets, rusted machinery and empty conduits disappearing into cracked walls. <br>' +
+            '<br>' +
+            " The current occupants have done little to improve the chamber's atmosphere. Debris litters every corner of the room and other unspeakable filth cover much of the floor.  ",
         );
       }
       text(' ');
@@ -10848,7 +11006,7 @@ export default function p_ScavEngineTexts() {
       );
       el('em', {}, () => {
         text(
-          "Haha. We'll save the bonus story for later. Okay, this must've been many months ago, when you were younger. A man calling himself Joseph ",
+          "(Laugh) We'll save the bonus story for later. Okay, this must've been many months ago, when you were younger. A man calling himself Joseph ",
         );
         show(s.pcLastName, '$pcLastName');
         text(
@@ -10972,15 +11130,23 @@ export default function p_ScavEngineTexts() {
     }
     text(' ');
     if (s.adpos === 1) {
+      text(' ');
+      t.bside = true;
       html(
-        ' You hand out your copy of the odd writings found down in the old pumping station, allowing the men to analyze it thoroughly.  <br>' +
+        ' You hand over your copy of the strange writings recovered from the old pumping station, allowing the assembled scholars to examine it closely. <br>' +
           '<br>' +
-          ' They discuss the paper for a couple of minutes, mumbling incoherently with each other, before Mr. Holcombe speaks out again: <br>' +
-          '<br><em>This is… Fascinating. Where did you find it?</em> ',
+          ' One of them, Professor Bentley, a renowned geographer from Whitehaven Academy, retrieves a pair of candleholders and places them nearby, casting enough light for the group to study the text in greater detail. <br>' +
+          '<br>' +
+          ' The men study the document for several minutes, exchanging hushed observations and theories among themselves. Most of it is unintelligible; a stream of academic jargon and half-finished conclusions. <br>' +
+          '<br>' +
+          ' Mr. Holcombe eventually looks up from the paper and turns his head toward you, his eyes lit with an almost childish curiosity: <br>' +
+          '<br><em>This is... fascinating. Where did you find it?</em> ',
       );
     }
     text(' ');
     if (s.adpos === 2 || s.adpos === 3) {
+      text(' ');
+      t.bside = true;
       html(' <strong>You:</strong> ');
       el('em', {}, () => {
         if (s.adpos === 2) {
@@ -11001,21 +11167,50 @@ export default function p_ScavEngineTexts() {
           text('Oh, I see. Interesting.');
         }
         text(
-          " Anyway. I recognize it. I've seen such writings before. Even if they're very rare. It has been ruled to be ",
+          " (Pauses for a moment) I recognize it. I've encountered writings like these before, though only on a handful of occasions. The academic consensus is that they're ",
         );
         action('First Wave', () => {
           s.history = 13;
           popup('History');
         });
         html(
-          " gibberish but I've always believed it's older than that. Much older. <br><br>" +
-            " I'm sorry that I can't be of any help deciphering them. These writings are… not a subject I've had the time to explore thoroughly, other than with my own personal amazement whenever I've had the honor of stumbling upon something of the same nature as this.  <br>" +
+          " gibberish, but I've never subscribed to that conclusion. I believe they're older than the First Wave. Much older. <br>" +
             '<br>' +
-            " I'll give you something else, though. There's a young woman in Crow's End. An artifact collector. Miss Stacey McClung. Her father, Professor Arth McClung, was a renowned member of the academy before he went missing many years ago. I know she's been working on deciphering these types of texts – because, believe it or not, there actually exists a form of Rosetta Stone for this language, written by first wavers. That's why it's officially declared to be some made-up writings of a lost kingdom or tribe. <br>" +
+            " I'm afraid I can't help you decipher them. These writings are... not a field I've had the opportunity to study in any serious capacity. My knowledge extends little beyond a personal fascination and a sense of wonder whenever I've had the privilege of encountering something similar. <br>" +
             '<br>' +
-            " I'm afraid that's all. And I don’t believe we have any serious books regarding this matter. Sorry.",
+            " I'll give you another lead, though. There's a young woman in Crow's End – an artifact collector by the name of Miss Stacey McClung. Her father, Professor Arth McClung, was one of the Academy's most respected scholars before he vanished years ago. <br>" +
+            '<br>' +
+            " From what I've heard, she's devoted a great deal of time to studying texts like these. And, believe it or not, there actually exists a sort of Rosetta Stone for this language – a First Wave document that appears to translate portions of it. <br>" +
+            '<br>' +
+            " That's the primary reason the Academy officially classifies these writings as the invention of some lost kingdom or forgotten tribe. Another theory is that First Wavers discovered the language and attempted to record or interpret it themselves. <br>" +
+            '<br>' +
+            ' Personally, I find all those contradicting explanations unsatisfying. If anything, the existence of such a translation suggests the opposite: that whoever wrote these symbols came long before the First Wave ever set foot on this planet. <br>' +
+            '<br>' +
+            " I'm afraid that's all I can tell you. As far as I'm aware, we don't possess any serious literature on the subject here at the Academy.",
         );
       });
+      html('<br><br>');
+      if (s.aca >= 60) {
+        html(
+          '<div class="green">Educated response effect (Academics 60+)!</div><br>' +
+            ' You nod respectfully to the assembled gentlemen and say: <br><br><em>' +
+            'If these writings truly predate the First Wave, then someone must have left them behind. Miss McClung sounds like exactly the person I need to speak with. <br>' +
+            '<br>' +
+            ' Anyway, thank you. Even unanswered questions can point a person in the right direction. I appreciate your help, gentlemen. Have a good day.</em>' +
+            '<br><br> Your <strong>Historical Society Standing (+1)</strong> has increased! ',
+        );
+        s.faction.his.standing += 1;
+        text(' ');
+      } else {
+        html(
+          '<div class="red">Uneducated response effect (Academics &lt;59)!</div><br>' +
+            ' You nod to the assembled gentlemen and say: <br><br><em>' +
+            'Well, if someone wrote all this nonsense, then somebody had to be around before the First Wave. I dunno. Sounds like this Miss McClung gal is the one I ought to talk to next. <br>' +
+            '<br>' +
+            " Anyway, thanks for the help. (Disappointed sigh) Didn't get the answers I was looking for, but at least I've got somewhere to start. Cheers, gentlemen.</em>" +
+            ' ',
+        );
+      }
       html('<br><br>');
       el('center', {}, () => {
         include('Journal');
@@ -11030,20 +11225,30 @@ export default function p_ScavEngineTexts() {
     text(' ');
     if (s.adpos === 0) {
       text(
-        "You're standing in front of what you believe is the house of Stacey McClung. It's a typical Crow's End upper-class structure, built in the classic Neo-Victorian style that took Europe with storm during the 22nd century.",
+        " You're standing before what you believe to be the residence of Stacey McClung. Like many of Crow's End's wealthier homes, it is a stately Neo-Victorian structure, its ornate façade and steep gables reflecting an architectural style that swept across Europe during the 22nd century. ",
       );
-      s.pic = 102;
+      if (t.dunhamhere === true && s.quest_bro <= 11) {
+        html(
+          '<br><br><strong>Miss Dunham:</strong> <em>' +
+            "Maybe we'll find some answers about Joseph here. I can't explain it, but I've got a good feeling about this girl.</em>" +
+            ' ',
+        );
+      }
       text(' ');
+      s.pic = 102;
+      text('  ');
     }
     text(' ');
     if (s.adpos === 1) {
       s.knock = true;
       html(
-        ' You walk up toward the reinforced door and give it a good knock. <br><br>' +
-          ' It takes almost a minute before the locking mechanism turns and the door swings open. <br><br>' +
-          " A young woman, probably in her early 20s, opens the heavy door with a slight effort before taking a step back, looking at you with a polite smile across her face. She has an exotic blend of beauty and intelligence, a mix that's clearly shown in her sparkling, green eyes. <br>" +
-          '<br> A large combat dagger decorates her belt. <br><br><strong>Woman:</strong> <em>' +
-          'Hello. How may I help you?</em> ',
+        ' You walk up to the reinforced door and give it a firm knock. <br><br>' +
+          ' Nearly a minute passes before you hear the clunk of locks disengaging from within. A moment later, the heavy door swings open. <br>' +
+          '<br>' +
+          ' The woman standing on the other side appears to be in her early twenties. She has to put a little weight behind the door to open it fully before stepping aside and greeting you with a polite smile. There is an unusual blend of beauty and intelligence about her, reflected most clearly in her bright green eyes and attentive expression. <br>' +
+          '<br>' +
+          " A large combat dagger hangs from her belt, serving as a subtle reminder that Crow's End, despite its well-kept facades, is not the sort of place where one leaves their safety entirely to chance – especially not if you're a young woman living alone. <br>" +
+          '<br><strong>Woman:</strong> <em>Hello. How may I help you?</em> ',
       );
       s.pic = 103;
       text(' ');
@@ -11054,27 +11259,27 @@ export default function p_ScavEngineTexts() {
       el('em', {}, () => {
         text('My name is ');
         show(s.pcFirstName, '$pcFirstName');
-        text('. I am the owner of the ');
+        text('. I own the ');
         show(s.pcLastName, '$pcLastName');
-        text(" estate down in Redhaven. You're Stacey, right?");
+        text(" estate down in Redhaven. You're Stacey McClung, correct?");
       });
       html('<br><br><strong>Stacey:</strong> ');
       el('em', {}, () => {
-        text("That's right. The one and only (smile). ");
+        text("That's right. (Smiles) The one and only. ");
         if (s.credit >= 10000) {
           text('I know who you are, Mr. ');
           show(s.pcLastName, '$pcLastName');
-          text(". A name that's on many people's lips here in Ikaanos. ");
+          text('. Your name comes up quite often here in Ikaanos.');
         }
       });
       html(
         '<br><br><strong>You:</strong> <em>' +
-          "Great. I have a matter I wanted to discuss with you. A recent… finding that I'd need help to interpret.</em>" +
-          '<br><br>' +
-          ' The woman smiles again and allows you inside the foyer, which looks like it belongs in a miniature castle with its stone stairwells and impressive wall-hangings. <br>' +
+          "Good. There's something I'd like to discuss with you. I recently came across... well, something unusual, and I was told you might be able to help me make sense of it.</em>" +
+          "<br><br> Stacey's smile widens slightly. Stepping aside, she gestures for you to enter. <br><br>" +
+          ' The foyer beyond is far grander than you expected. Stone staircases rise toward the upper floors, while ornate tapestries and antique decorations adorn the walls, giving the impression of a miniature castle rather than a private residence. <br>' +
           '<br><strong>Stacey:</strong> <em>' +
-          "Well, of course. I hope I can help. I'm pretty good at… looking at things. Hopefully. Haha. Come.</em>" +
-          '  ',
+          "Well, of course. I hope I can help. Looking at strange things is one of the few things I'm actually good at. (Laughs) At least most of the time. Come in.</em>" +
+          ' ',
       );
       s.pic = 104;
       text('  ');
@@ -11091,23 +11296,25 @@ export default function p_ScavEngineTexts() {
       s.chance -= s.skillroll;
       html(
         ' <strong>You:</strong> <em>' +
-          "Oh, Stacey, right? I thought you'd be older. Much older. Haha. Beautiful and smart. Hard to find that combination in Ikaanos today (charming smile).</em>" +
+          "Oh, you're Stacey, right? I'll admit, I expected someone a bit older. Much older, actually. (Chuckles) Instead I find someone who's both beautiful and smart. That's a rare combination in Ikaanos these days. (Charming smile)</em>" +
           '<br><br>',
       );
       if (s.chance >= 1) {
         text('  ');
         include('Success');
         html(
-          '<br><br> The girl blushes, obviously caught off-guard by your charms and good looks. <br><br>' +
-            "<strong>Stacey:</strong> <em>Oh, haha. Stop it. I'm nothing special. But thank you. Ehm… </em><br>" +
+          '<br><br> The girl blushes, clearly caught off guard by the compliment. <br><br><strong>' +
+            'Stacey:</strong> <em>' +
+            "(Laughs) Oh, stop it. I'm really not that special. But... thank you. Ehm...</em><br><br>" +
+            ' For a moment she seems to lose her train of thought, her cheeks still carrying a hint of color. <br>' +
             '<br>' +
-            ' The woman smiles again and allows you inside the foyer, which looks like it belongs in a miniature castle with its stone stairwells and impressive wall-hangings. <br>' +
+            ' Stepping aside, she invites you into the foyer. The interior resembles a miniature castle, complete with stone staircases, ornate wall hangings and enough antique decorations to fill a museum. <br>' +
             '<br><strong>Stacey:</strong> <em>' +
-            'What… Ehm, what… Sorry. I lost my track here. Oh! Haha. What do you want? You got artifacts to sell?</em>' +
+            "What... Ehm, what was I...? Sorry. (Laughs) Oh! Right. What can I do for you? Got some artifacts you're looking to sell?</em>" +
             '<br><br><strong>You:</strong> <em>' +
-            "Ah. No. In fact, I have another matter I wanted to discuss with you. A recent… finding that I'd need help to interpret.</em>" +
+            'Actually, no. I came to discuss something else. I recently found something rather unusual, and I was hoping you could help me figure out what it is.</em>' +
             '<br><br><strong>Stacey:</strong> <em>' +
-            "Well, of course. I'm pretty good at that. Hopefully. Haha. Alright, let's have a look shall we.</em>" +
+            "Well, of course. That's more my field anyway. (Laughs) At least I hope it is. Alright then, let's have a look, shall we?</em>" +
             ' ',
         );
         s.stasex = 1;
@@ -11119,15 +11326,15 @@ export default function p_ScavEngineTexts() {
         include('Fail');
         html(
           '<br><br>' +
-            ' The girl smiles politely at you, obviously used to getting sexual comments thrown at her by older men. <br>' +
+            " The girl offers you a polite smile, though the reaction suggests she's heard similar compliments many times before. <br>" +
             '<br><strong>Stacey:</strong> <em>' +
-            'Ah, thank you Sir. (long pause) Anyway. What kind of business did you have, other than courting me? You have artifacts to sell?</em>' +
+            "Why, thank you, Sir. (Long pause) Anyway... was there some business you wished to discuss, besides trying to court me? Got any artifacts you're looking to sell?</em>" +
             '<br><br>' +
-            ' The woman allows you inside the foyer, which looks like it belongs in a miniature castle with its stone stairwells and impressive wall-hangings. <br>' +
+            ' She steps aside and gestures for you to enter. The foyer beyond looks more like the entrance hall of a miniature castle than a private home, complete with stone staircases and impressive wall hangings. <br>' +
             '<br><strong>You:</strong> <em>' +
-            "Ah. No. In fact, I have another matter I wanted to discuss with you. A recent… finding that I'd need help to interpret.</em>" +
+            'Actually, no. I came about another matter. I recently came across a rather unusual find, and I was hoping you could help me interpret it.</em>' +
             '<br><br><strong>Stacey:</strong> <em>' +
-            "Well, of course. I'm pretty good at that. Hopefully. Haha. Alright, let's have a look shall we.</em>" +
+            "Well, of course. That's supposed to be my specialty. (Laughs) Hopefully, anyway. Alright then, let's have a look, shall we?</em>" +
             ' ',
         );
       }
@@ -11139,12 +11346,13 @@ export default function p_ScavEngineTexts() {
     if (s.adpos === 4 && s.adpos2 === 0) {
       html(
         ' <strong>You:</strong> <em>' +
-          "Alright. Here it is. This is a copy from a large stone I've recently… examined. Do you recognize it?</em>" +
+          'Alright. Here it is. This is a copy of a large stone I recently examined. Do you recognize it?</em>' +
           '<br><br>' +
-          ' Before giving your paper a closer look, Stacey leads you over to a large studio room adjacent to the entry hallway. She places your copy on an old drawing board and begins to study it thoroughly. <br>' +
+          ' Before taking a closer look, Stacey leads you into an adjoining studio room off the entry hall. She places the copy onto an old drawing board and begins studying it intently. <br>' +
           '<br><strong>Stacey:</strong> <em>' +
-          "Yes. Yes. I believe I do. Interesting. This is a pretty obscure version. Probably older than the others I've had the pleasure to examine. It feels incomplete. </em>" +
-          '<br><br> Stacey continues to examine the writings in silence. ',
+          "Yes... yes, I think I do. Interesting. This is a rather obscure variant. Probably older than the others I've had the pleasure of examining. It feels... incomplete.</em>" +
+          '<br><br>' +
+          ' Stacey falls silent as she continues to study the writing, her focus fully absorbed in the text. ',
       );
       s.pic = 105;
       text('  ');
@@ -11155,36 +11363,36 @@ export default function p_ScavEngineTexts() {
       s.pic = 106;
       html(
         ' <strong>You:</strong> <em>' +
-          "I'm really interested in what it means. The Academy mentioned you had some way of deciphering writings of this nature. Please, it's of a very personal matter. I need to know!</em>" +
+          "I'm really interested in what it means. The Academy mentioned you had some way of deciphering writings of this nature. Please – it's personal. I need to know.</em>" +
           '<br><br>' +
-          " Stacey looks at you with a smile on her face – as if she's just about to hold a lecture on her favorite subject. <br>" +
+          " Stacey looks at you with a faint smile, as though she's about to launch into a lecture on a subject she genuinely enjoys. <br>" +
           '<br><strong>Stacey:</strong> ',
       );
       el('em', {}, () => {
         html(
-          'I guess you want to know the long version. Considering your obvious eagerness for answers (smile). So, I\'m a professional. I will not ask where you found this. It\'s up to you. A "personal matter", as you called it. <br>' +
+          "I suppose you want the long answer, given how eager you are for results. (Smiles) Don't worry - I won't ask where you found it. That's your business. A \"personal matter,\" as you said. <br>" +
             '<br>' +
-            " Anyway, there are many theories about this language. Some say it's a cult that died out long ago. Before The Second Wave landed on Raana. Pre-Severance scientists showed some interest when they found a couple of limestones with these markings in Westside but then ",
+            " Anyway, there are several competing theories about this language. Some claim it's tied to a cult that died out long before the Second Wave reached Raana. In the pre-Severance era, scholars even recovered a few limestone fragments with similar markings in Westside. But then ",
         );
         action('The Severance', () => {
           s.history = 2;
           popup('History');
         });
         html(
-          ' came, the dark ages and all that, and Ikaanians were more interested in enslaving and raping first wavers than making further studies of their culture. So it all died out.  <br>' +
+          ' happened, the so-called dark age, and academic interest collapsed. After that, Ikaanians were more concerned with enslaving and exploiting First Wavers than preserving their culture. <br>' +
             '<br>' +
-            ' But if you study tribalist legends from certain remote valleys, valleys untouched by slave hunters, an observant researcher can fetch the most fascinating stories about meetings with "angelic creatures" and other things that cannot be explained. The politically correct scientists say it\'s just the work of hallucinogens but there\'s overwhelming evidence to contradict those statements. <br>' +
+            ' There are also older tribal legends, from isolated valleys untouched by slave hunters, describing encounters with what they called "angelic beings." Mainstream academics dismiss it as hallucination or ritual intoxication, but the consistency across regions is difficult to ignore. <br>' +
             '<br>' +
-            ' I believe that this language, which I\'ve named "The Illarian Alphabet" is from an intelligent alien race that once occupied Raana. Maybe they still dwell in deep caverns somewhere, or on remote continents, but it was not that long ago, maybe just three centuries, they made contact with the recently arrived first wavers. <strong>' +
-            'The Illarian cipher</strong>' +
-            " is proof of this. One of my grandfather's colleagues found it by chance in an abandoned temple about 50 years ago. <br>" +
+            " Personally, (smiles proudly) I believe this script, what I've started calling the Illarian Alphabet, originates from an intelligent non-human species that once inhabited Raana. Perhaps they still exist, deep underground or in distant, unexplored regions. It may even be that they made contact with early First Wave arrivals only a few centuries ago. The Illarian Cipher, as some call it, supports that idea. It was first identified by one of my grandfather's colleagues roughly fifty years ago in an abandoned temple. <br>" +
             '<br>' +
-            ' Suddenly, the learned elite of Ikaanos could translate a dozen alien stones that had been found in various caves or during construction work over the past two centuries. The translated texts were marvelous. They spoke of unknown places, and some were dedicated to great star travelers that had lived for millennia, bearing tremendous wisdom and experience that a human could never comprehend. <br>' +
+            ' Since then, it has allowed scholars to translate a handful of previously incomprehensible stones discovered across the continent over the last two centuries. The contents are extraordinary – descriptions of unknown realms, and references to ancient travelers who supposedly lived for millennia, carrying knowledge far beyond human understanding. <br>' +
             '<br>' +
-            ' I… I could translate your copy if you want? No one has discovered a new stone for over 75 years so this is a fantastic find. For those who believe in the Illarian theory. <br>' +
+            " I... I could try to translate your copy, if you'd like. No new inscriptions have surfaced in over seventy-five years, so this is quite an extraordinary find, at least for those of us who still study the Illarian theory. <br>" +
             '<br>' +
-            " And sorry if I'm rambling too much. I tend to do that when people ask me questions about things that I'm really into. It's okay to say \"stop, Stacey\" (smile).  ",
+            " And forgive me if I'm rambling. I tend to do that when I get excited about my field. You're allowed to tell me to stop, ",
         );
+        show(s.mctitle, '$mctitle');
+        text(' (smiles). ');
       });
       text(' ');
       s.action1 = true;
@@ -11208,15 +11416,15 @@ export default function p_ScavEngineTexts() {
     if (s.adpos2 === 3 && s.action3 !== true) {
       html(
         ' <strong>You:</strong> <em>' +
-          'So, ehm, you live here alone? I heard your father was a well-liked teacher up at the Academy? And a collector of… peculiar things?</em>' +
+          'So, ehm… do you live here alone? I heard your father was a well-liked professor at the Academy. A collector of… peculiar things?</em>' +
           '<br><br>' +
-          " Stacey's professional smile melts away as you steer your conversation into alleys she's obviously not very comfortable to talk about with strangers. <br>" +
+          ' Stacey’s professional smile fades slightly as the conversation shifts into more personal territory – subjects she seems less comfortable discussing with strangers. <br>' +
           '<br><strong>Stacey:</strong> <em>' +
-          "He is. Yes. A so called \"esteemed\" professor - despite his odd theories and obsession with artifacts. A little hobby I've picked up after his… choice to leave Ikaanos. While I've tried to teach as a lecturer at The Academy, I don’t really feel I belong there. That's a different world. I'm all adventure – books and studies are just tools for preparing your next expedition. <br>" +
+          'He is... yes. A so-called "esteemed" professor, despite his rather unusual theories and obsession with artifacts. That’s a hobby I ended up inheriting after his… decision to leave Ikaanos. I did try lecturing at the Academy myself, but it never quite felt like my world. I belong out there – on expeditions, not behind a desk. Books and research are just tools for what comes next. <br>' +
           '<br>' +
-          ' My father collected things from all continents, especially after serving as a scout in The Border Wars. He acquired odd crafts from Gandaria, had an entire collection of Beryll Monkey tools and at least three samples of undocumented gemstones. But he collected artifacts from Earth too; there are all sorts of stuff in this house - a working miniature railway dating back to the 1970s, magazines, 18th century art and a large set of Weiss paintings.   <br>' +
+          ' My father collected things from all over the continents, especially after serving as a scout during the Border Wars. He brought back strange crafts from Gandaria, kept an entire collection of Beryll monkey tools, and even acquired several undocumented gemstones. His interest wasn’t limited to Raana either – he collected Earth artifacts as well. There’s a working miniature railway from the 1970s somewhere in this house, along with old magazines, 18th-century artwork and a substantial collection of Weiss paintings. <br>' +
           '<br>' +
-          " But there's still room for more and I have a whole arena of customers. If you find anything that could be deemed as a special, unique item, I'm willing to pay for it. </em>" +
+          ' But there’s always room for more. I have buyers and collectors across the world. If you ever come across anything unusual or unique, I would be more than willing to pay for it.</em>' +
           ' ',
       );
       s.action3 = true;
@@ -11236,7 +11444,7 @@ export default function p_ScavEngineTexts() {
     if (s.adpos === 6) {
       html(
         '<strong>You:</strong> <em>' +
-          "I'll be waiting for you. Thank you again. We'll discuss a fair price once it's all done. I promise.</em>" +
+          "I'll be waiting for you. Thank you again. We'll discuss a fair price once you've finished. I promise.</em>" +
           '<br><br><strong>Stacey:</strong> <em>' +
           'Sounds good, Sir. Well. I better get to work! See you later.</em>',
       );
@@ -11272,7 +11480,7 @@ export default function p_ScavEngineTexts() {
           '<br>' +
           ' Silently, with a wry smile on her face, Stacey removes her backpack and takes out your copy of the unknown inscriptions, placing it on the table between you. She then reveals a scroll made out of parchment, filled with small, meticulous letters. Fortunately, those letters belong to the familiar Latin alphabet. <br>' +
           '<br><strong>Stacey:</strong> <em>' +
-          "Alright. There's one thing you need to know about the Illairan writing language. One hieroglyph can contain up to a dozen sentences. It's very, very advanced. You can compare it to Hanzi, but with six additional dimensions. It's all in the curls and their interactions with the line you drew before. It's very neat, in a way. Very intelligent. You can write a minor novel with just three spirals. <br>" +
+          "Alright. There's one thing you need to know about the Illarian written language. A single hieroglyph can contain up to a dozen sentences. It's very, very advanced. Compare it to Hanzi, but with six additional dimensions. It's all in the curls and their interactions with the line you drew before. It's very neat, in a way. Very intelligent. You can write a minor novel with just three spirals. <br>" +
           '<br>' +
           " Anyway, this also means it's a ton of text we're dealing with here. I have it all copied down but it'll probably take several hours should I read it out loud so I'll present the short, audience-friendly version, okay? <br>" +
           '<br>' +
@@ -11280,7 +11488,7 @@ export default function p_ScavEngineTexts() {
           '<br>' +
           ' I suspect the machinery is just a lock to enter something that reveals an even grander secret inside. Considering how advanced the lock seems to be – at least in the simple minds of us humans, and the effort to put it all down in writing, I believe this could be instructions on how to open a "city gateway" – at least that\'s what they\'re called. You see, other stones have briefly mentioned such gateways and how they were created to protect its inhabitants from a dangerous threat coming from "the darkness between the stars".  <br>' +
           '<br>' +
-          " There's no guidance on where this gateway is, however, so the excitement stops at that. Unless you happen to have a map somewhere. Haha. Anyway. That's all, I guess.  </em>" +
+          " There's no guidance on where this gateway is, however, so the excitement stops at that. (Smiles curiously) Unless you happen to have a map somewhere. Anyway. That's all.  </em>" +
           ' ',
       );
       s.pic = 108;
@@ -11349,21 +11557,27 @@ export default function p_ScavEngineTexts() {
     if (s.adpos2 === 1 && s.action2 !== true) {
       html(
         ' <strong>You:</strong> <em>' +
-          "By the way. This is a rather odd question and I don’t know if there's ever gonna be a rescue mission but, ehm…</em>" +
-          '<br><br><strong>Stacey:</strong> <em>Sorry. Rescue mission?</em><br><br><strong>You:</strong> ',
+          'By the way… this is a rather odd question, and I don’t even know if there will be any kind of rescue mission, but…</em>' +
+          '<br><br><strong>Stacey:</strong> <em>Sorry – rescue mission?</em><br><br><strong>You:</strong> ',
       );
       el('em', {}, () => {
-        text("Yeah. Okay. I'm gonna tell you the whole story. My older brother, Joseph ");
+        text('Yes. Alright, I’ll explain. (Long pause) My older brother, Joseph ');
         show(s.pcLastName, '$pcLastName');
         text(
-          " went missing several months ago. I believe these writings were of great importance to him somehow. There are still too many unanswered questions and I haven’t prepared anything yet but I… I was wondering if you'd be interested in joining me on that expedition. Or… Rescue mission. I believe you could both be useful in recovering his whereabouts and it would probably give you a chance to study this mystery further. ",
+          ', went missing many months ago. I have reason to believe these writings were important to him somehow. There are still too many unanswered questions, and I’m not prepared for everything yet, but I… I was wondering if you might be interested in joining me on an expedition. Or a rescue mission, if you will.',
         );
       });
       html(
-        '<br><br> Stacey smiles at you, her lips shivering from excitement. <br><br><strong>Stacey:</strong>' +
-          ' <em>' +
-          "Eh. Well, I guess I could make some room in my schedule (smile). I'd love to! I mean, I would find that very interesting. Just tell me a day or two before heading out so I can call a replacement for my shop.</em>" +
-          '<br><br><strong>You:</strong> <em>Sounds great!</em> ',
+        '<br><br><em>' +
+          'I think you could be very useful in helping track down his whereabouts, and it would also give you a chance to study this mystery further.</em>' +
+          '<br><br>' +
+          ' Stacey looks at you for a moment – then her smile returns, brighter now, edged with excitement. <br>' +
+          '<br><strong>Stacey:</strong> <em>' +
+          'Oh! Well… I suppose I could make some room in my schedule. (Smiles) I’d love to, actually. That sounds fascinating. Just give me a day or two notice so I can arrange someone to look after the house while I’m away. <br>' +
+          '<br>' +
+          " I'll also do some additional research about this and everything else you've found. That'll probably take a week. Come by my residence in half-a-dozen days or so. Use the back entrance to the kitchen, sometimes I won't hear if anyone's knocking on the front door.  </em>" +
+          '<br><br><strong>You:</strong> <em>' +
+          'Sounds great. A week from now. Back entrance. (Smiles) Got it.</em> ',
       );
       s.action2 = true;
       text(' ');
@@ -11449,14 +11663,14 @@ export default function p_ScavEngineTexts() {
           '<br><strong>Guardsmaid:</strong> ',
       );
       el('em', {}, () => {
-        if (s.mcpower >= 10) {
-          text('Yes, what d… Oh, sorry, I didn’t recognize you. Mr. ');
+        if (s.mcpower >= 25) {
+          text('Yes, what d… Oh, sorry, I didn’t recognize you, Mr. ');
           show(s.pcLastName, '$pcLastName');
-          text(' is it? How can I help you?');
+          text('. How can I help you?');
         } else {
           text("(Cough) Hello, Sir. What do you want? I see you're not a resident here. Do you have an appointment?");
-          if (s.crew >= 3) {
-            text("You're brining quite the crowd inside.");
+          if (s.followers >= 3) {
+            text(" (Eyes your Followers) You're brining quite the crowd inside.");
           }
         }
       });
@@ -11471,7 +11685,7 @@ export default function p_ScavEngineTexts() {
         ' <strong>You:</strong> <em>' +
           "I'll be off fairly quickly. I'm searching for Mr. Henry Atlow. Can you help me?</em><br><br><strong>" +
           'Guardsmaid:</strong> <em>' +
-          "Oh. Mr. Atlow. Yes. Haven't you heard? Are you an associate of his? I'm sorry but young Mr. Atlow went missing many months ago.  </em>" +
+          "Oh. Mr. Atlow. Yes. (Long pause) Haven't you heard? Are you an associate of his? I'm sorry but young Mr. Atlow went missing many months ago.  </em>" +
           ' ',
       );
       s.action1 = true;
@@ -11530,7 +11744,7 @@ export default function p_ScavEngineTexts() {
           );
           show(s.pcLastName, '$pcLastName');
           text(
-            ", I guess a quick look wouldn’t hurt. You're in luck. His uncle in New Tokyo paid three years in advanced for his rent so his room should be intact. Here's the key. Room number 14.",
+            ", I guess a quick look wouldn’t hurt. You're in luck. His uncle in New Tokyo paid three years in advance for his rent so his room should be intact. Here's the key. Room number 14.",
           );
         });
         text('  ');
@@ -11543,7 +11757,7 @@ export default function p_ScavEngineTexts() {
           include('Success');
           html(
             '<br><br><strong>Guardsmaid:</strong> <em>' +
-              "Oh. Well. Normally that’s not allowed but I guess it wouldn’t hurt anyone. On the contrary! And you're really in luck. His uncle in New Tokyo paid three years in advanced for his rent so his room should be intact. Normally I'd have his room vacated and rented out to someone else by now. You have ten minutes. Here's the key. Room number 14.</em>" +
+              "Oh. Well. Normally that’s not allowed but I guess it wouldn’t hurt anyone. And you're in luck. His uncle in New Tokyo paid three years in advance for his rent so his room should still be intact. Normally I'd have his room vacated and rented out to someone else by now. Here's the key. Room number 14.</em>" +
               ' ',
           );
         }
@@ -11616,9 +11830,8 @@ export default function p_ScavEngineTexts() {
     text(' ');
     if (s.adpos === 8) {
       html(
-        ' You decide to pick up and open the letter. <br><br><strong><em>' +
-          "Note! You should read the paper you've found (Clues &amp; Discoveries) before leaving.</em></strong>" +
-          ' ',
+        ' You decide to pick up and open the letter. <br><br><strong>NOTE!</strong>' +
+          " You must read the paper you've found (Clues &amp; Discoveries) before leaving. ",
       );
       s.atlow = 3;
       text(' ');
@@ -11965,6 +12178,8 @@ export default function p_ScavEngineTexts() {
       t.av_str = t.npc.str;
       text(' ');
       t.girlname = t.npc.girlname;
+      text(' ');
+      t.girlnames = t.npc.girlnames;
       text(' ');
       t.girlid = t.npc.girlid;
       text(' ');
@@ -12549,6 +12764,90 @@ export default function p_ScavEngineTexts() {
       text(
         ' You enter "The Goat\'s Toe" – an inconspicuous tavern that offers cold beer and simple beds to hunters and adventurers that pass through this area. ',
       );
+      if (s.masteradmin >= 60) {
+        html('<br><br>');
+        if (s.gritterm === undefined) {
+          text(' ');
+          s.gritterm = random(1, 8);
+          text(' ');
+          s.grittermdur = 1;
+          text(' ');
+          if (s.gritterm === 1) {
+            s.gritteramount = either(100, 150, 200, 250, 300, 400, 500);
+          }
+          text(' ');
+          if (s.gritterm === 2) {
+            s.gritteramount = either(120, 75, 50, 85, 60, 40, 50, 100, 140);
+          }
+          text(' ');
+          if (s.gritterm === 3) {
+            s.gritteramount = either(200, 150, 300, 500, 1200, 1000);
+          }
+          text(' ');
+          if (s.gritterm === 4) {
+            s.gritteramount = either(20, 30, 25, 50, 22, 30);
+          }
+          text(' ');
+          if (s.gritterm === 5) {
+            s.gritteramount = either(400, 450, 600, 350, 300, 400, 500);
+          }
+          text(' ');
+          if (s.gritterm === 6) {
+            s.gritteramount = either(200, 350, 200, 250, 300, 400, 500);
+          }
+          text(' ');
+          if (s.gritterm === 7) {
+            s.gritteramount = either(200, 250, 200, 250, 300, 400, 500);
+          }
+          text(' ');
+          if (s.gritterm === 8) {
+            s.gritteramount = either(200, 150, 200, 150, 200, 300, 400);
+          }
+          text(' ');
+          s.grittermerch = either(
+            'John Snowe',
+            'Malcom Fitta',
+            'Taneus Guild',
+            'Dravenhart Guild',
+            'Arkwell Merchant House',
+            'Ravencroft Corporation',
+            'Tancred Vanderholt',
+            'Telsam Sacamano',
+            'House Virelli',
+            'Richard Vandalay',
+            'House Blackmere',
+            'Johan Simonsson',
+            'Roger Cyker',
+            'Local Guild',
+            'Ashborne Traders',
+            "Luke's Empire",
+            'George de la Rocha',
+          );
+          text(' ');
+        }
+        html('<div class="green">Successful Business competence checker!</div><br>');
+        if (s.gritterm === 1) {
+          html(' <strong>Pelts</strong> are ');
+        } else if (s.gritterm === 2) {
+          html(' <strong>30-06 Rifles</strong> are ');
+        } else if (s.gritterm === 3) {
+          html(' <strong>Food rations</strong> are ');
+        } else if (s.gritterm === 4) {
+          html(' <strong>.50 cal Rifles</strong> are ');
+        } else if (s.gritterm === 5) {
+          html(' <strong>30-06 ammunition</strong> is ');
+        } else if (s.gritterm === 6) {
+          html(' <strong>Ropes</strong> are ');
+        } else if (s.gritterm === 7) {
+          html(' <strong>.50 cal ammunition</strong> is ');
+        } else if (s.gritterm === 8) {
+          html(' <strong>Wine</strong> is ');
+        }
+        text(
+          "currently in high demand at Gritter's Cove, a settlement farther upstream. Selling that type of goods there would yield a noticeable profit. ",
+        );
+      }
+      text(' ');
       s.action = 1;
       text(' ');
     }

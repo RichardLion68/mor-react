@@ -508,6 +508,24 @@ export default function p_NewSell() {
           html('<div class="tex5px"><br></div>');
         }
         text(' ');
+        if (s.scrap >= 1) {
+          action(
+            () => {
+              text('Scrap Metal ');
+              if (s.scrap >= 2) {
+                text('(x');
+                show(s.scrap, '$scrap');
+                text(')');
+              }
+            },
+            () => {
+              goto(s.passa);
+              s.event = 131;
+            },
+          );
+          html('<div class="tex5px"><br></div>');
+        }
+        text(' ');
         if (s.wood >= 1) {
           action(
             () => {

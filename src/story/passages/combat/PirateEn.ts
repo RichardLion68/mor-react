@@ -1,5 +1,5 @@
 // Migrated from Twine passage "PirateEn" (tags: nobr).
-import { el, html, include, print, random, s, setup, t, text } from '../../api';
+import { el, html, include, print, random, s, setup, show, t, text } from '../../api';
 
 export const meta = { name: 'PirateEn', tags: ['nobr'] };
 
@@ -339,6 +339,176 @@ export default function p_PirateEn() {
           html(
             ' The Pirate captain refuses to negotiate about the price. <br><br><strong>Pirate captain:</strong>' +
               " <em>I don't like hawkers. PAY UP or die.</em> ",
+          );
+        }
+        text(' ');
+      }
+      text(' ');
+    }
+    text(' ');
+  }
+  text('  ');
+  if (s.piratefight === 3) {
+    html('<br><br>');
+    t.price = 4000;
+    t.gogritter = true;
+    t.ran = random(1, 10);
+    if (s.piratehaggle === undefined) {
+      text(' The Captain of the ship is willing to let your vessel through for ');
+      el('strong', {}, () => {
+        text('$');
+        print(setup.formatNumber(t.price));
+      });
+      html('. <br><br><strong>Pirate captain:</strong> ');
+      el('em', {}, () => {
+        text(' ');
+        if (t.ran === 1) {
+          text("So what's it gonna be? I'm the king of this here river.");
+        }
+        text(' ');
+        if (t.ran === 2) {
+          text("You're better off payin' than dyin'.");
+        }
+        text(' ');
+        if (t.ran === 3) {
+          text("Come on. We haven't got all day. Sultan's Cup's waitin'.");
+        }
+        text(' ');
+        if (t.ran === 4) {
+          text("You wanna enjoy Gritter's Cove? Gotta pay a ticket for that.");
+        }
+        text(' ');
+        if (t.ran === 5) {
+          text("Don't try anything stupid. We rule this river.");
+        }
+        text(' ');
+        if (t.ran === 6) {
+          text('I am the king of this river. Pay, or die, city-boy.');
+        }
+        text(' ');
+        if (t.ran === 7) {
+          text('Pay up!');
+        }
+        text(' ');
+        if (t.ran === 8) {
+          text("I'll even give ye free passage all the way up to Gritter's. All included in the price.");
+        }
+        text(' ');
+        if (t.ran === 9) {
+          text("That's a generous sum. I'm really of the kind type.");
+        }
+        text(' ');
+        if (t.ran === 10) {
+          text("How's it gonna be?");
+        }
+        text(' ');
+      });
+      text(' ');
+    }
+    text(' ');
+    if (s.piratehaggle === 1) {
+      text(' ');
+      include('DiceRolls');
+      text(' ');
+      s.chance = s.manipulate;
+      text(' ');
+      s.chance -= s.skillroll;
+      text(' ');
+      if (s.mcpower >= 500) {
+        s.chance += 15;
+      }
+      text(' ');
+      if (s.mcpower >= 1000) {
+        s.chance += 15;
+      }
+      text(' ');
+      if (s.faction.bandit.standing >= 25) {
+        s.chance += 15;
+      }
+      text(' ');
+      if (s.gritterpirate >= 1) {
+        s.chance += s.gritterpirate;
+      }
+      text(' ');
+      s.chance -= 50;
+      text(' ');
+      t.mani = true;
+      text(' ');
+      if (s.chance >= 1) {
+        text(' ');
+        include('Success');
+        html('<br><br> Through guile and negotiation, you manage to cut the passage fee by 50%. ');
+        if (s.gritterpirate >= 1) {
+          html('<br><br> The Captain of your ship added a positive ');
+          el('strong', {}, () => {
+            text('modifier (+');
+            show(s.gritterpirate, '$gritterpirate');
+            text(')');
+          });
+          text(' to the haggle attempt. ');
+        }
+        html('<br><br><strong>Pirate captain:</strong> ');
+        el('em', {}, () => {
+          text(' ');
+          if (t.ran === 1) {
+            text("Alright, I'm in a decent mood. You’ve got yourself a deal.");
+          }
+          text(' ');
+          if (t.ran === 2) {
+            text('Fair enough. Half it is.');
+          }
+          text(' ');
+          if (t.ran === 3) {
+            text('Hmph. You make a solid case. I’ll take fifty percent.');
+          }
+          text(' ');
+          if (t.ran === 4) {
+            text('Not many talk like that to me and walk away. Half, then.');
+          }
+          text(' ');
+          if (t.ran === 5) {
+            text('ALRIGHT. I’ll settle for half.');
+          }
+          text(' ');
+          if (t.ran === 6) {
+            text("You're bold. I respect that. Alright, fifty percent.");
+          }
+          text(' ');
+          if (t.ran === 7) {
+            text('Fine. I’ll go with your offer.');
+          }
+          text(' ');
+          if (t.ran === 8) {
+            text('You’re not wrong. I can settle for half.');
+          }
+          text(' ');
+          if (t.ran === 9) {
+            text('We’ll take the deal. Fifty it is.');
+          }
+          text(' ');
+          if (t.ran === 10) {
+            text('Reasonable enough. I’ll accept half.');
+          }
+          text(' ');
+        });
+        text(' ');
+        t.price = 2000;
+        text(' ');
+      } else {
+        text(' ');
+        include('Fail');
+        html('<br><br>');
+        if (s.chance <= -40) {
+          html(
+            ' You manage to upset the pirate captain, who now demands <strong>$8,000</strong>' +
+              ' for your safe passage to Hamah Bay. ',
+          );
+          t.price = 8000;
+          text(' ');
+        } else {
+          html(
+            ' The Pirate captain refuses to negotiate about the price. <br><br><strong>Pirate captain:</strong>' +
+              " <em>You heard me. It's 4k or that boat yer travellin' up for sale.</em> ",
           );
         }
         text(' ');

@@ -3516,8 +3516,8 @@ export default function p_HuntingText() {
     text(' ');
     t.chancesv = random(1, 100);
     text(' ');
-    if (s.chance <= 0) {
-      t.chancesv += 2;
+    if (s.chance >= 1) {
+      t.chancesv -= 2;
     }
     text('  ');
     if (s.survival <= 39 && t.chancesv <= 17) {

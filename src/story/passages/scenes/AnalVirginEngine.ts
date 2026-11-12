@@ -1429,7 +1429,7 @@ export default function p_AnalVirginEngine() {
         text('Suddenly, ');
         show(s.girlname, '$girlname');
         text(
-          " burst out in a loud scream as she's ridden by an orgasm! You can feel her sphincter pulling together in delicious cramps as it tightens around your shaft.",
+          " burst out in a loud scream as she's ridden by an intense orgasm! You can feel her sphincter pulling together in delicious cramps as it tightens around your shaft.",
         );
       });
       text(' ');
@@ -1446,11 +1446,26 @@ export default function p_AnalVirginEngine() {
       s.sexfeel += 3;
       text(' ');
       s.likesadist += 2;
+      text('  ');
+      if (t.npc.orgtoday === undefined) {
+        t.npc.orgtoday = 0;
+      }
+      text(' ');
+      if (t.npc.orgtot === undefined) {
+        t.npc.orgtot = 0;
+      }
+      text(' ');
+      t.npc.orgtoday += 1;
+      text(' ');
+      t.npc.orgtot += 1;
+      text(' ');
+      t.npc.orgtoday += 1;
+      text(' ');
+      t.npc.orgtot += 1;
       text(' ');
     }
     text(' ');
     s.analvirgin = false;
     text(' ');
   }
-  html('<br>');
 }

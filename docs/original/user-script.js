@@ -6,6 +6,38 @@ Config.saves.slots = 13
 
 Config.history.maxStates = 1;
 
+$(document).on("mousedown", ".worldmap", function (e) {
+    const $map = $(this);
+
+    $map.data("dragging", true);
+    $map.data("startX", e.pageX);
+    $map.data("startY", e.pageY);
+    $map.data("scrollLeft", $map.scrollLeft());
+    $map.data("scrollTop", $map.scrollTop());
+
+    e.preventDefault();
+});
+
+$(document).on("mousemove", function (e) {
+    $(".worldmap").each(function () {
+        const $map = $(this);
+
+        if (!$map.data("dragging")) return;
+
+        const dx = e.pageX - $map.data("startX");
+        const dy = e.pageY - $map.data("startY");
+
+        $map.scrollLeft($map.data("scrollLeft") - dx);
+        $map.scrollTop($map.data("scrollTop") - dy);
+    });
+});
+
+$(document).on("mouseup", function () {
+    $(".worldmap").data("dragging", false);
+});
+
+
+
 Macro.add('video', {
     handler: function () {
         if (this.args.length < 1) {
@@ -96,7 +128,7 @@ window.Stamina = function (stampoints, maxstam, BarID, Horizontal, Container) {
 		BarElement.css({ height: Stamina + "%" });
 	}
 	BarElement.attr("title", stampoints + "/" + maxstam + " Stamina Points");
-	$(Container).find("#" + BarID + "sbkg").attr("title", stampoints + "/" + maxstam + " Stamina");
+	$(Container).find("#" + BarID + "bkg").attr("title", stampoints + "/" + maxstam + " Stamina");
 };
 /* Stamina Bar code - End */
 

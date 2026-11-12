@@ -522,7 +522,7 @@ export default function p_HouseSlot() {
             text(' ');
             if (t.ran === 8) {
               text(
-                ' You spend roughly three hours diving into several interesting books that detail the theoretical revere-engineering of circuit boards. So far, no scientist or factory on post-Severance Raana has been able to produce something that can match the nano-tech devices of old Earth. They are instead doomed to use century-old devices that are prone to failure.  ',
+                ' You spend roughly three hours diving into several interesting books that detail the theoretical reverse-engineering of circuit boards. So far, no scientist or factory on post-Severance Raana has been able to produce something that can match the nano-tech devices of old Earth. They are instead doomed to use century-old devices that are prone to failure.  ',
               );
             }
             text(' ');

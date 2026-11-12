@@ -1340,7 +1340,7 @@ export default function p_Oden() {
                 text(' ');
                 t.court = 5;
                 text(' ');
-                if (s.crystalspec === true) {
+                if (s.crystalspec >= 1) {
                   t.cry = true;
                 }
                 text(' ');
@@ -1357,7 +1357,7 @@ export default function p_Oden() {
                 );
               } else if (t.court === 2) {
                 text(
-                  " a red-haired beauty hailing from the wast wilderness of New Klamath. She's served as a slave at Odensborg for several years. ",
+                  " a red-haired beauty hailing from the vast wilderness of New Klamath. She's served as a slave at Odensborg for several years. ",
                 );
               } else if (t.court === 3) {
                 text(
@@ -1783,12 +1783,13 @@ export default function p_Oden() {
             include('OptionsMain');
             text(' ');
             if (
-              s.mcrel.faith !== 2 &&
-              s.action !== 2 &&
-              s.quest_aes1 >= 1 &&
-              s.aesfeastdone === 0 &&
-              s.daycount >= 178 &&
-              s.daycount <= 240
+              s.state === 0 ||
+              (s.mcrel.faith !== 2 &&
+                s.action !== 2 &&
+                s.quest_aes1 >= 1 &&
+                s.aesfeastdone === 0 &&
+                s.daycount >= 178 &&
+                s.daycount <= 240)
             ) {
               text(' ');
               if (s.faction.viking.standing >= 5) {

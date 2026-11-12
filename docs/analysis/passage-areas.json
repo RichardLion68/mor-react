@@ -671,5 +671,8 @@
  "UnsetRan": "events",
  "Drugs": "inventory",
  "Wearables": "inventory",
- "GenOp": "core"
+ "GenOp": "core",
+ "Kateryna": "npcs",
+ "HomePics": "home",
+ "Sultan": "locations"
 }

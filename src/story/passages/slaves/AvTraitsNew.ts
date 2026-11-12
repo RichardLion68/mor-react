@@ -19,7 +19,7 @@ export default function p_AvTraitsNew() {
   if (t.npc.traitartisan >= 51) {
     t.traitList.push({ name: 'Artisan', tutorial: 371 });
   }
-  if (t.traitatt >= 1) {
+  if (t.traitatt >= 5) {
     t.traitList.push({ name: 'Att. whore', tutorial: 100 });
   }
   if (t.traitber >= 1) {
@@ -123,6 +123,9 @@ export default function p_AvTraitsNew() {
   }
   if (t.girlid === 352) {
     t.traitList.push({ name: 'Manager', tutorial: 108 });
+  }
+  if (t.npc.traitman >= 30) {
+    t.traitList.push({ name: 'manhunter', tutorial: 387 });
   }
   if (t.traitmat >= 51) {
     t.traitList.push({ name: 'Materialistic', tutorial: 72 });
@@ -232,11 +235,17 @@ export default function p_AvTraitsNew() {
   if (t.npc.traitsu >= 75) {
     t.traitList.push({ name: 'Superficial', tutorial: 321 });
   }
+  if (t.npc.traitstima >= 100) {
+    t.traitList.push({ name: 'stim allergy', tutorial: 386 });
+  }
   if (t.npc.traitsmr >= 1) {
     t.traitList.push({ name: 'The swallow', tutorial: 351 });
   }
   if (t.traitsweet >= 75) {
     t.traitList.push({ name: 'Sweet Tooth', tutorial: 86 });
+  }
+  if (t.npc.traitswg >= 1) {
+    t.traitList.push({ name: 'SWG Scientist', tutorial: 389 });
   }
   if (t.traittech >= 51) {
     t.traitList.push({ name: 'Techie', tutorial: 87 });

@@ -3549,7 +3549,7 @@ export default function p_FurryText() {
         }
         html(
           '<br><br><strong>Barmaid:</strong> <em>' +
-            "(Whispers) Sometimes the bartender uses is to scare us bar girls. \"You're sloppy! If you do that again, there's a log waitin' for ya backdoors.\" Not that I'd ever let him do it to me, but the thought still sends shivers down my spine. </em>" +
+            "(Whispers) Sometimes the bartender uses it to scare us bar girls. \"You're sloppy! If you do that again, there's a log waitin' for ya backdoors.\" Not that I'd ever let him do it to me, but the thought still sends shivers down my spine. </em>" +
             ' ',
         );
       }

@@ -163,5 +163,13 @@ export default function p_Conclude() {
       s.eventroll66 = 99;
     }
     text(' ');
+    if (s.tavernroom === 4) {
+      text(' ');
+      s.sultansleep = true;
+      text(' ');
+      s.action = 1;
+      text(' ');
+    }
+    text(' ');
   });
 }

@@ -633,7 +633,7 @@ export default function p_BusinessEngine() {
                   s.faction.warlord1.standfill += 15;
                 }
                 text(' ');
-                if (s.donatepower >= 5 && s.donatepower <= 15) {
+                if (s.donatepower >= 5 && s.donatepower <= 17) {
                   s.faction.warlord1.power += 1;
                 }
                 text(' ');
@@ -1206,10 +1206,10 @@ export default function p_BusinessEngine() {
                 });
               }
               text(' ');
-              if (s.invest === 2 && s.wateryen3 !== 2 && s.cash >= 1100 && s.mctraitlaw === undefined) {
+              if (s.invest === 2 && s.wateryen3 !== 2 && s.cash >= 1500 && s.mctraitlaw === undefined) {
                 link('Accept', 'BusinessEngine', () => {
                   s.wateryen3 = 2;
-                  s.cash -= 1100;
+                  s.cash -= 1500;
                 });
               }
               text(' ');

@@ -27,7 +27,7 @@ export default function p_Black() {
       kind: 40,
       discipline: 80,
       int: 40,
-      dex: 40,
+      dex: 50,
       aca: 25,
       tech: 20,
       med: 25,

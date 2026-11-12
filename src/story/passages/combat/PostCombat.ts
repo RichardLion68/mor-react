@@ -838,6 +838,14 @@ export default function p_PostCombat() {
           t.gameover = true;
         }
         text(' ');
+        if (s.combat === 197 && s.gritterpirate >= -99) {
+          html(
+            ' The pirates overpower your crew, strip the vessel of anything valuable and disappear downriver. <br>' +
+              '<br>',
+          );
+          t.massloot = true;
+        }
+        text(' ');
         if (s.combat === 199 && s.neen <= 12) {
           html(
             '<center> You\'ve been killed! <br><br> <div class="red blink_me"><strong>GAME OVER!</strong></div>' +
@@ -886,7 +894,7 @@ export default function p_PostCombat() {
         text(' ');
         if (s.combat === 199 && s.neen >= 31 && s.neen <= 50) {
           html(
-            ' The hunt has proven to difficult.  <br><br>' +
+            ' The hunt has proven too difficult.  <br><br>' +
               ' There will be a new target available at Odensborg in a couple of days. <br><br>',
           );
           s.quest_aes4quest = 2;
@@ -903,6 +911,28 @@ export default function p_PostCombat() {
         if (s.combat === 199 && s.neen === 52) {
           html(' You were unable to break through the walls of Fort Stokke this time. <br><br>');
           s.stokkewall = s.enemy6_health;
+        }
+        text('  ');
+        if (s.combat === 199 && s.neen === 53) {
+          html(
+            '<center> You\'ve been killed by The Pirates of Kahill River! <br><br> <div class="red blink_me">' +
+              '<strong>GAME OVER!</strong></div> </center>',
+          );
+          s.specialcombat = true;
+          t.gameover = true;
+        }
+        text('  ');
+        if (s.combat === 199 && (s.neen === 54 || s.neen === 55 || s.neen === 56 || s.neen === 57 || s.neen === 58)) {
+          html(
+            '<center>' +
+              " You've been killed and the truth about your brother's fate will remain buried in the jungles of Celior for eons. <br>" +
+              '<br> <div class="red blink_me"><strong>GAME OVER!</strong></div> </center>',
+          );
+          if (s.neen === 55) {
+            t.speciald = true;
+          }
+          s.specialcombat = true;
+          t.gameover = true;
         }
         text('  ');
       }
@@ -2948,8 +2978,6 @@ export default function p_PostCombat() {
           );
           s.faction.bandit.men -= 2;
           text(' ');
-          s.loot = 4000;
-          text(' ');
         }
         text(' ');
         if (s.combat === 190) {
@@ -3208,13 +3236,12 @@ export default function p_PostCombat() {
         text(' ');
         if (s.combat === 197) {
           html(
-            ' You have defeated a crew of Red River Pirates! <br><br><strong><em>' +
-              'Bandit faction troops decreased (-5)!</em></strong><br><br> Your <strong>Influence (+150)</strong>' +
-              ' has increased! ',
+            ' You have defeated a crew of Red River Pirates! <br><br><strong>Soldiers (Bandit faction):</strong>' +
+              '<div class="red">-5.</div><br><strong>Influence:</strong><div class="green">+150.</div>',
           );
           if (s.lakewar >= 2 && s.lakewar <= 7 && s.warpoints <= 24) {
             s.warpoints += 1;
-            html('<br><br><strong>War supplies (Town Hall):</strong><div class="green">+1.</div>');
+            html('<br><strong>War supplies (Town Hall):</strong><div class="green">+1.</div>');
           }
           text(' ');
           if (s.lossroll <= 5) {
@@ -3743,7 +3770,7 @@ export default function p_PostCombat() {
           text(' ');
           if (s.diff <= 2) {
             html(' Your <strong>BEAUTY (-1)</strong> has decreased!');
-            s.masterbeauty -= 2;
+            s.masterbeauty -= 1;
             text(' ');
           } else {
             html(
@@ -3782,7 +3809,7 @@ export default function p_PostCombat() {
             text(' ');
           } else if (s.melee >= 100) {
             html(
-              ' Your <strong>Melee skill (-10)</strong>' +
+              ' Your <strong>Melee skill (-12)</strong>' +
                 ' has greatly decreased due to permanently damaged neural pathways.',
             );
             s.melee -= 12;
@@ -3799,7 +3826,7 @@ export default function p_PostCombat() {
           text(' ');
           if (s.diff <= 2) {
             html(' Your <strong>DEXTERITY (-3)</strong> has decreased due to damaged tendons.');
-            s.melee -= 3;
+            s.masterdex -= 3;
             text(' ');
           } else if (s.masterdex >= 100) {
             html(
@@ -3832,10 +3859,23 @@ export default function p_PostCombat() {
           if (s.descroll4 === s.cash && s.cash >= 800) {
             s.descroll4 -= 500;
           }
+          if (t.massloot === true) {
+            text(' ');
+            s.descroll4 = random(1000, 20000);
+            text('  ');
+            if (s.descroll4 >= s.cash) {
+              s.descroll4 = s.cash;
+            }
+            text(' ');
+          }
           s.cash -= s.descroll4;
-          html("<br><br> You're also relieved from some of your money – ");
-          show(s.descroll4, '$descroll4');
-          text(' dollars in total.  ');
+          html("<br><br> You're also relieved from some of your money ");
+          el('strong', {}, () => {
+            text('(-$');
+            print(setup.formatNumber(s.descroll4));
+            text(')');
+          });
+          text('.  ');
         }
         text(' ');
         s.masterhealth = 2;
@@ -4380,7 +4420,7 @@ export default function p_PostCombat() {
       text(' ');
       t.spe2 = random(1, 5);
       text(' ');
-      t.spe3 = random(1, 6);
+      t.spe3 = random(1, 4);
       text(' ');
       t.spe4 = random(-5, 5);
       text(' ');
@@ -4389,6 +4429,14 @@ export default function p_PostCombat() {
       t.golde = random(4, 20);
       text(' ');
       t.dura = random(-2, 20);
+      text(' ');
+      t.mats = random(0, 1);
+      text(' ');
+      t.fasteners = random(1, 20);
+      text(' ');
+      t.wood = random(1, 20);
+      text(' ');
+      t.steel = random(1, 20);
       text(' ');
       t.merch = random(-5, 25);
       text(' ');
@@ -4402,19 +4450,21 @@ export default function p_PostCombat() {
           text(' ');
           t.spe11 = random(0, 3);
           text(' ');
+          t.spe2 = 0;
+          text(' ');
         }
         text(' ');
         if (s.marschar === 4) {
           text('  ');
           t.spe11 = random(0, 4);
           text(' ');
+          t.mats = 0;
+          text(' ');
         }
         text(' ');
         if (s.marschar >= 3) {
           text(' ');
           t.spe1 += 1;
-          text(' ');
-          t.spe2 += 1;
           text(' ');
           t.spe3 += 1;
           text(' ');
@@ -4435,6 +4485,13 @@ export default function p_PostCombat() {
         if (s.stokkechar === 5) {
           t.merch += random(25, 400);
           t.golde += random(0, 10);
+        }
+        text('  ');
+        if (s.stokkechar === 4) {
+          t.merch += random(15, 40);
+          text(' ');
+          t.spe2 = 0;
+          t.spe6 = 0;
         }
         text(' ');
         if (s.stokkechar === 6) {
@@ -4460,7 +4517,7 @@ export default function p_PostCombat() {
           s.ownrifle += t.spe1;
         }
         text(' ');
-        if (t.spe2 >= 3) {
+        if (t.spe2 >= 2) {
           html('.50 cal Rifles (x_spe2) added to Inventory!<br>');
           s.own50c += t.spe2;
         }
@@ -4498,6 +4555,13 @@ export default function p_PostCombat() {
         if (t.dura >= 1) {
           html('Durasteel (x_dura) added to Inventory!<br>');
           s.durasteel += t.dura;
+        }
+        text(' ');
+        if (t.mats >= 1) {
+          html('Materials (x_fasteners Fasteners, x_wood Wood and x_steel Steel) added to Inventory!<br>');
+          s.wood += t.wood;
+          s.connect += t.fasteners;
+          s.steel += t.steel;
         }
         text(' ');
         if (t.merch >= 1) {
@@ -5315,7 +5379,7 @@ export default function p_PostCombat() {
             text(' ');
           }
           text(' ');
-          if (s.cs1_traitaggro >= 90 && s.cslot1 >= 1 && s.cs1_happiness <= 79 && t.ranny >= 22) {
+          if (s.cs1_traitaggro >= 75 && s.cslot1 >= 1 && s.cs1_happiness <= 79 && t.ranny >= 22) {
             html('<br>');
             show(s.cs1_name, '$cs1_name');
             html("'s <strong>Happiness (+1)</strong> has increased (Bloodthirsty Trait Effect)! ");
@@ -5323,7 +5387,7 @@ export default function p_PostCombat() {
             text(' ');
           }
           text(' ');
-          if (s.cs2_traitaggro >= 90 && s.cslot2 >= 1 && s.cs2_happiness <= 79 && t.ranny >= 22) {
+          if (s.cs2_traitaggro >= 75 && s.cslot2 >= 1 && s.cs2_happiness <= 79 && t.ranny >= 22) {
             html('<br>');
             show(s.cs2_name, '$cs2_name');
             html("'s <strong>Happiness (+1)</strong> has increased (Bloodthirsty Trait Effect)! ");
@@ -5331,7 +5395,7 @@ export default function p_PostCombat() {
             text(' ');
           }
           text(' ');
-          if (s.cs3_traitaggro >= 90 && s.cslot3 >= 1 && s.cs3_happiness <= 79 && t.ranny >= 21) {
+          if (s.cs3_traitaggro >= 75 && s.cslot3 >= 1 && s.cs3_happiness <= 79 && t.ranny >= 21) {
             html('<br>');
             show(s.cs3_name, '$cs3_name');
             html("'s <strong>Happiness (+1)</strong> has increased (Bloodthirsty Trait Effect)! ");
@@ -5339,7 +5403,7 @@ export default function p_PostCombat() {
             text(' ');
           }
           text(' ');
-          if (s.cs4_traitaggro >= 90 && s.cslot4 >= 1 && s.cs4_happiness <= 79 && t.ranny <= 20) {
+          if (s.cs4_traitaggro >= 75 && s.cslot4 >= 1 && s.cs4_happiness <= 79 && t.ranny <= 20) {
             html('<br>');
             show(s.cs4_name, '$cs4_name');
             html("'s <strong>Happiness (+1)</strong> has increased (Bloodthirsty Trait Effect)! ");

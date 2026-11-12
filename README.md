@@ -1,6 +1,7 @@
 # Masters of Raana — React port
 
-A React + TypeScript + Vite port of the Twine/SugarCube game in `../operations.html`.
+A React + TypeScript + Vite port of the Twine/SugarCube game *Slavemasters of Haalu / Masters of Raana*, currently at game version **0.8.5.1**
+(source: `MOR2/start_game.html`; the earlier 0.8.5 file `operations.html` was superseded).
 Local, single-player. The original files are untouched.
 
 **New to this? Start with [`docs/authoring.md`](docs/authoring.md)**: every passage is now a TypeScript file you can edit
@@ -86,6 +87,7 @@ src/engine/            runtime, markup parser (legacy ?markup mode), renderer, d
 docs/original/         the original user script, for reference
 docs/analysis/         generated graph/variable reports
 docs/authoring.md      how to add and change story content
+docs/updating.md       how to merge a newer release of the original game (done once: 0.8.5 -> 0.8.5.1)
 docs/mods.md           mods: how they plug in, install check, what is missing here
 docs/testing.md        how to run the differential tests
 tools/                 extract, parse-check, analyze, diff harness/relay/compare

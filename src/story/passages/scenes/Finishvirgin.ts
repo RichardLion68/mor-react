@@ -108,6 +108,11 @@ export default function p_Finishvirgin() {
                 html('<br><br>');
                 if (s.girlid === 54) {
                   html(" <strong>Rhea:</strong> <em>I… I must've deserved that… Oh Lord, have mercy on me…</em> ");
+                } else if (t.npc.girlid === 56) {
+                  html(
+                    '<strong>Kateryna:</strong> <em>' +
+                      "(Sobbing faintly) That… That was not how I imagined it. And you're too big… it hurts… </em> ",
+                  );
                 } else {
                   text(' ');
                   if (s.descroll2 === 1) {
@@ -188,6 +193,8 @@ export default function p_Finishvirgin() {
                     ' <strong>Rhea:</strong> <em>' +
                       "That wasn't what I expected… But I guess it's all part of God's plan.</em> ",
                   );
+                } else if (t.npc.girlid === 56) {
+                  html('<strong>Kateryna:</strong> <em>(Long sigh) I guess… It takes some time getting used to…</em> ');
                 } else {
                   text(' ');
                   if (s.descroll2 === 1) {
@@ -258,6 +265,14 @@ export default function p_Finishvirgin() {
                       'That felt really strange, brother. You were rough, like an Arvannian plow, surging through my body… (Long silence)</em>' +
                       ' ',
                   );
+                } else if (t.npc.girlid === 56) {
+                  html('<strong>Kateryna:</strong> ');
+                  el('em', {}, () => {
+                    text('You were too… rough, ');
+                    show(s.callname, '$callname');
+                    text('. And the whole act felt too invasive. I don’t know how I am going to get used to this….');
+                  });
+                  text(' ');
                 } else {
                   text(' ');
                   if (s.descroll2 === 1) {
@@ -328,6 +343,12 @@ export default function p_Finishvirgin() {
                   html(
                     ' <strong>Rhea:</strong> <em>' +
                       "I… I enjoyed that. In a strange way. (Long pause) I hope I'm allowed to enjoy it.</em> ",
+                  );
+                } else if (t.npc.girlid === 56) {
+                  html(
+                    '<strong>Kateryna:</strong> <em>' +
+                      "That was… fun… and exciting. (Smiles) I hope we can try it again sometime? I'm a bit sore at the moment, so we probably have to wait a couple of days.</em>" +
+                      ' ',
                   );
                 } else {
                   text(' ');
@@ -400,13 +421,17 @@ export default function p_Finishvirgin() {
                       '<br><br><strong>You:</strong> ',
                   );
                   el('em', {}, () => {
-                    text("It isn't. Enjoy the moment. It is ");
+                    text("It isn't. Enjoy the moment. It is");
                     if (s.mcrel.faith !== 5) {
-                      text('your');
+                      text(' your');
                     }
                     text(" God's true force you're feeling. He created you. Remember. What you do is his will.");
                   });
                   text(' ');
+                } else if (t.npc.girlid === 56) {
+                  html(
+                    '<strong>Kateryna:</strong> <em>WOW! That was… wonderful. Thank you, thank you for everything.</em> ',
+                  );
                 } else {
                   text(' ');
                   if (s.descroll2 === 1) {
@@ -500,6 +525,12 @@ export default function p_Finishvirgin() {
                   text(" God's plan.");
                 });
                 text(' ');
+              } else if (t.npc.girlid === 56) {
+                html(
+                  '<strong>Kateryna:</strong> <em>' +
+                    "Ooow…. Yes… I've never… ever experienced something like that before. Feeling you inside me… I want you to fuck me again. Please, even if it hurts… I'm such a lucky girl!</em>" +
+                    ' ',
+                );
               } else {
                 text(' ');
                 if (s.descroll2 === 1) {

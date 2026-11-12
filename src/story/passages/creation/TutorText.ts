@@ -56,7 +56,7 @@ export default function p_TutorText() {
   }
   text(' ');
   if (s.traitperf >= 90) {
-    s.chance -= 10;
+    s.chance -= 20;
   }
   text(' ');
   if (s.action2 === true) {
@@ -516,7 +516,7 @@ export default function p_TutorText() {
         text("You're new here so I'm gonna run down the rules really quick. I prefer to have my ");
         show(t.callthem, '_callthem');
         text(
-          " completely naked when I educate them. That'll make it easier for you to maintain your focus, and it'll teach you a good amount of humility. So, get your clothes off!",
+          " completely naked when I educate them. It'll teach you a humility – the most important lesson in my household. Clothes off. Now.",
         );
       }
       text(' ');
@@ -525,7 +525,7 @@ export default function p_TutorText() {
         if (s.event !== 5 && s.event !== 6) {
           text(' ');
           if (s.descroll === 1) {
-            text('Alright, get your clothes off. I want you naked and ready in one minute! ');
+            text('Alright, get your clothes off. I want you naked and ready in one minute. ');
             if (s.event === 2) {
               text("(Smiles) We're studying medicine, after all.");
             }

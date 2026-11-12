@@ -410,6 +410,7 @@ export interface State {
   attempted?: any;
   attribo?: any; // number
   augirls?: any; // number
+  aunob?: any;
   autoprost?: any;
   autoriflecap?: any; // number
   autosave?: any; // number
@@ -656,6 +657,7 @@ export interface State {
   back_sold?: any; // number
   back_war?: any;
   backdoc?: any;
+  backfromgc?: any;
   background?: any;
   backslave?: any;
   backsold?: any;
@@ -743,6 +745,7 @@ export interface State {
   blowjobfail?: any;
   blowname?: any; // string
   blowngirl?: any; // number
+  boat?: any;
   body?: any; // number
   bodykissround?: any;
   bodysemen?: any;
@@ -796,8 +799,11 @@ export interface State {
   brian?: any; // number
   brolearn?: any; // number
   broloot?: any; // number
+  bromoney?: any;
   broname?: any; // string
+  bropirate?: any;
   broway?: any; // number
+  btgoods?: any;
   budcall?: any; // number
   budman?: any; // number
   budok?: any;
@@ -876,6 +882,9 @@ export interface State {
   cccpintcap?: any;
   cccpskillpage?: any;
   cccptraitpage?: any;
+  cel_likesadist?: any;
+  cel_masterlove?: any;
+  cel_willpower?: any;
   celior?: any;
   cellardoor?: any; // number
   cens?: any;
@@ -1138,6 +1147,7 @@ export interface State {
   cs1_traitjag?: any; // number
   cs1_traitscav?: any; // number
   cs1_traitstealth?: any; // number
+  cs1_traitstima?: any;
   cs1_transformed?: any; // array
   cs1_warrior?: any; // number
   cs1_wear?: any; // string
@@ -1198,6 +1208,7 @@ export interface State {
   cs2_traitjag?: any; // number
   cs2_traitscav?: any; // number
   cs2_traitstealth?: any; // number
+  cs2_traitstima?: any;
   cs2_transformed?: any; // array
   cs2_warrior?: any; // number
   cs2_wear?: any; // string
@@ -1258,6 +1269,7 @@ export interface State {
   cs3_traitjag?: any; // number
   cs3_traitscav?: any; // number
   cs3_traitstealth?: any; // number
+  cs3_traitstima?: any;
   cs3_transformed?: any; // array
   cs3_warrior?: any; // number
   cs3_wear?: any; // string
@@ -1318,6 +1330,7 @@ export interface State {
   cs4_traitjag?: any; // number
   cs4_traitscav?: any; // number
   cs4_traitstealth?: any; // number
+  cs4_traitstima?: any;
   cs4_transformed?: any; // array
   cs4_warrior?: any; // number
   cs4_wear?: any; // string
@@ -1394,7 +1407,6 @@ export interface State {
   debref?: any;
   debug?: any;
   debugg?: any;
-  decsroll3?: any;
   deepcum?: any;
   deeprounds?: any;
   deeptime?: any;
@@ -1560,6 +1572,7 @@ export interface State {
   elisaid?: any;
   elit?: any;
   elite?: any;
+  embinfo?: any;
   embryl?: any; // number
   emerald?: any; // number
   en3inc?: any;
@@ -1959,6 +1972,11 @@ export interface State {
   gavepusycred_once?: any;
   gaveteddy?: any;
   gavewrix?: any;
+  gc2?: any;
+  gc3?: any;
+  gc4?: any;
+  gc5?: any;
+  gc6?: any;
   gemstone?: any;
   genround?: any; // number
   geroinvest?: any;
@@ -2023,7 +2041,6 @@ export interface State {
   goooo?: any;
   gooooga?: any;
   goout?: any; // boolean
-  gotanal?: any;
   gothit?: any; // boolean
   gotoanal?: any; // boolean
   gotoanalvirgin?: any; // boolean
@@ -2045,6 +2062,16 @@ export interface State {
   gr5?: any; // object
   gr6?: any; // object
   graveyard?: any; // array
+  gritteramount?: any;
+  gritterm?: any;
+  gritterm2?: any;
+  gritterm2amount?: any;
+  gritterm3?: any;
+  gritterm3amount?: any;
+  grittermdur?: any;
+  grittermerch?: any;
+  grittermsold?: any;
+  gritterpirate?: any;
   groadd?: any;
   groass?: any;
   gropedass?: any;
@@ -2237,7 +2264,6 @@ export interface State {
   inspectbody?: any;
   inspectbutt?: any;
   inspecten?: any;
-  int?: any;
   intalk?: any; // boolean
   interacting?: any; // boolean
   interdress?: any;
@@ -2319,6 +2345,7 @@ export interface State {
   justsold?: any;
   justspanked?: any;
   justwhipped?: any;
+  kah_captain?: any;
   kansasfirst?: any;
   kansasfirst2?: any;
   kansassay?: any;
@@ -2336,6 +2363,12 @@ export interface State {
   kaseyquest?: any; // number
   kaseytrade?: any; // number
   katanacap?: any; // number
+  katbadbath?: any;
+  katcharm?: any;
+  katsay1?: any;
+  katsay2?: any;
+  katsay3?: any;
+  katsultan?: any;
   keepall?: any;
   keepdown?: any;
   key?: any; // number
@@ -2529,7 +2562,6 @@ export interface State {
   masterhealth?: any; // number
   masterhealth_at?: any; // number
   masterhunger?: any; // number
-  masterin_cr?: any;
   masterint?: any; // number
   masterint_at?: any; // number
   masterint_cr?: any; // number
@@ -2552,7 +2584,6 @@ export interface State {
   masterwill?: any; // number
   masterwill_at?: any; // number
   masterwill_cr?: any; // number
-  mastewill_at?: any;
   maxarenanpcs?: any; // number
   maxcyl?: any; // number
   maxmasters?: any; // number
@@ -2650,6 +2681,7 @@ export interface State {
   mctraitww?: any;
   mctraitz?: any; // number
   mcwear?: any; // string
+  mcwh?: any;
   mcwore?: any;
   mcwpslot1?: any; // string
   mcwpslot2?: any; // string
@@ -2742,6 +2774,7 @@ export interface State {
   mona_herald?: any;
   monster?: any;
   monstergrowl?: any;
+  monstergrowl2?: any;
   monsterhere?: any;
   monsters?: any;
   morepout?: any; // boolean
@@ -2856,6 +2889,7 @@ export interface State {
   nogeller?: any;
   nogroups?: any; // boolean
   nohook?: any;
+  noiryna?: any;
   nokids?: any;
   nokym?: any;
   noloop?: any;
@@ -3086,6 +3120,7 @@ export interface State {
   owngrenade?: any; // number
   owngrenade2?: any; // number
   owngridkey?: any; // number
+  owngrobot?: any;
   owngs?: any;
   owngsword?: any; // number
   owngsword2?: any; // number
@@ -3219,6 +3254,7 @@ export interface State {
   ownspartanhelmet?: any;
   ownspear?: any; // number
   ownspear2?: any; // number
+  ownss?: any;
   ownstaff?: any; // number
   ownstaff2?: any; // number
   ownstatue?: any;
@@ -3245,6 +3281,7 @@ export interface State {
   ownwega?: any; // boolean
   ownwhipstick?: any; // number
   ownwhipstick2?: any; // number
+  ownwmap?: any;
   ownyouth?: any; // number
   ownzapin?: any;
   paddedsoak?: any; // number
@@ -3436,7 +3473,6 @@ export interface State {
   pur?: any;
   purefester?: any; // number
   pushcash?: any;
-  pusswear?: any;
   pussycred?: any; // boolean
   pussycum?: any;
   pussynow?: any;
@@ -3489,12 +3525,14 @@ export interface State {
   quest_armand?: any;
   quest_ave?: any;
   quest_baddy?: any; // number
+  quest_barrow?: any;
   quest_black?: any;
   quest_book?: any; // number
   quest_book2?: any;
   quest_book3?: any;
   quest_book4?: any;
   quest_bro?: any; // number
+  quest_bro2?: any;
   quest_bud?: any;
   quest_cat?: any; // number
   quest_catho1?: any; // number
@@ -3666,6 +3704,7 @@ export interface State {
   ran_traitjaded?: any;
   ran_traitjester?: any;
   ran_traitmal?: any;
+  ran_traitman?: any;
   ran_traitmanhunter?: any; // number
   ran_traitmat?: any;
   ran_traitmental?: any;
@@ -3685,6 +3724,7 @@ export interface State {
   ran_traitsize?: any;
   ran_traitsport?: any;
   ran_traitstarlet?: any;
+  ran_traitstima?: any;
   ran_traitsu?: any;
   ran_traitsub?: any;
   ran_traitsweet?: any; // number
@@ -3715,7 +3755,6 @@ export interface State {
   ranop?: any;
   ranop2?: any;
   ranroll?: any;
-  rant_raitjaded?: any;
   rantrait1?: any;
   rantrait2?: any;
   rantrait3?: any;
@@ -3970,6 +4009,7 @@ export interface State {
   sevefirstask?: any;
   sex?: any;
   sexacts?: any; // boolean
+  sexeffect?: any;
   sexfeel?: any; // number
   sexfocus?: any;
   sexoffer?: any;
@@ -4132,7 +4172,6 @@ export interface State {
   staffcap?: any;
   stairs?: any;
   stam0?: any;
-  stampoint?: any;
   stampoints?: any; // number
   standing?: any;
   starep?: any;
@@ -4215,6 +4254,8 @@ export interface State {
   suggestdone?: any; // boolean
   suggestroll?: any;
   suggestsuccess?: any; // number
+  sultanroom?: any;
+  sultansleep?: any;
   superhealth?: any;
   superior?: any;
   survival?: any; // number
@@ -4331,6 +4372,9 @@ export interface State {
   testsound?: any;
   testtroop?: any;
   textile?: any; // number
+  tfish?: any;
+  tgoods?: any;
+  tgoodsamount?: any;
   theft1?: any; // boolean
   theft2?: any; // boolean
   thetrip?: any;
@@ -4451,6 +4495,7 @@ export interface State {
   trycha?: any;
   tryingplug?: any; // number
   tryplug?: any;
+  tscav?: any;
   tuned?: any;
   tuner?: any; // number
   tunnelhealth?: any;
@@ -4458,7 +4503,6 @@ export interface State {
   tutorial?: any; // number
   twomoons?: any;
   ubody?: any; // number
-  ubodypar?: any;
   ubodypart?: any; // string
   uncheck?: any;
   undeadinf?: any;
@@ -4510,6 +4554,7 @@ export interface State {
   voidbeast?: any;
   voidbeast2?: any;
   voidbeastdef?: any;
+  voidfiend?: any;
   vol?: any; // number
   w_afraid?: any;
   w_analwear?: any;
@@ -4598,7 +4643,6 @@ export interface State {
   wcash?: any;
   weaponadd?: any;
   weatherini?: any; // boolean
-  weatherrol?: any;
   weatherroll?: any; // number
   weavesoak?: any; // number
   wegacap?: any; // number

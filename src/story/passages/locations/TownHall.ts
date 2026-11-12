@@ -26,6 +26,7 @@ export default function p_TownHall() {
     el('div', { id: 'wrapper' }, () => {
       el('div', { class: 'row' }, () => {
         el('div', { class: 'story' }, () => {
+          include('GirlCheck');
           if (s.bhpoints === undefined) {
             s.bhpoints = 0;
           }
@@ -284,6 +285,15 @@ export default function p_TownHall() {
                     html('<br>');
                   }
                   text(' ');
+                  if (s.quest_bro === 26 && t.staceyhere === true) {
+                    text(' ');
+                    link('Iryna Wernadska', 'TownHall', () => {
+                      s.event14 = true;
+                      s.action4b = true;
+                    });
+                    html('<br>');
+                  }
+                  text(' ');
                   if (s.studyraxior === true) {
                     text(' ');
                     link('Leonard Raxior', 'TownHall', () => {
@@ -481,7 +491,7 @@ export default function p_TownHall() {
                   '<div class="padd80side"> <strong>AMIR HASAN</strong> <br><br> <strong>Born: </strong>' +
                     "02-05-2440, King's Hospital<br> <strong>Died: </strong> X<br> <strong>Occupation:</strong>" +
                     ' Chief-engineer, Onyx Corp.<br> <strong>Married:</strong> 07-07-2470. Amani (b. 2450)<br> <strong>' +
-                    'Residence:</strong> Tumbleweed Ave. 3, N. Crystal Heights<br> <strong>Children: </strong>' +
+                    'Residence:</strong> Tumbleweed Ave. 3, The Palace District<br> <strong>Children: </strong>' +
                     ' Aisha, daughter (b. 2471)<br> <strong>Father:</strong> Muhammed Hasan (b. 2399, d. 2480)<br>' +
                     ' <strong>Mother:</strong> Esheia (b. 2412, d. 2488) </div><br><br>',
                 );
@@ -585,6 +595,27 @@ export default function p_TownHall() {
                 );
                 s.catho5letter = 2;
                 s.event13 = false;
+              }
+              text(' ');
+              if (s.event14 === true) {
+                html(
+                  '<div class="padd80side"> <strong>IRYNA WERNADSKA</strong> <br><br> <strong>Born: </strong>' +
+                    '06-01-2297, location unknown<br> <strong>Died: </strong> -<br> <strong>Occupation:</strong>' +
+                    ' Unknown<br> <strong>Married:</strong> Jasper Valcoryn (2442-2450) <br> <strong>Residence:</strong>' +
+                    ' Tumbleweed Ave. 1, The Palace District<br> <strong>Children: </strong> Myroslav (b. 2449)<br>' +
+                    ' <strong>Father:</strong> Volodymyr Wernadskiy (b. 2205, d. 2360)<br> <strong>Mother:</strong>' +
+                    ' Kateryna Melnykska (b. 2260, d. 2340) <br><br> <div class="blink_me"> <strong>' +
+                    'NEW POI ADDED (The Palace &gt; Iryna)!</strong> </div> </div>',
+                );
+                s.missiontake = true;
+                s.quest_bro = 27;
+                html('<br><br><strong>Stacey:</strong> <em>There she is. Alright, shall we head to The Palace?</em> ');
+                addmins(12);
+                text(' ');
+                s.daycount += 2;
+                text(' ');
+                delete s.event14;
+                text(' ');
               }
               text(' ');
               s.action4 = false;

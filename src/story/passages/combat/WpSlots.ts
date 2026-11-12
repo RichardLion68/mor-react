@@ -123,6 +123,10 @@ export default function p_WpSlots() {
       s.owniceblade -= 1;
     }
     text(' ');
+    if (s.weaponadd === 'ss') {
+      s.ownss -= 1;
+    }
+    text(' ');
     if (s.weaponadd === 'pistol') {
       s.ownpistol -= 1;
     }
@@ -266,6 +270,9 @@ export default function p_WpSlots() {
   }
   if (t.addback === 'iceblade') {
     s.owniceblade += 1;
+  }
+  if (t.addback === 'ss') {
+    s.ownss += 1;
   }
   if (t.addback === 'pistol') {
     s.ownpistol += 1;

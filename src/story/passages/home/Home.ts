@@ -45,6 +45,8 @@ export default function p_Home() {
           text(' ');
           include('HouseIni');
           text(' ');
+          include('GuardPool');
+          text(' ');
           delete s.ticket;
           text(' ');
           delete s.kidarray;
@@ -112,10 +114,6 @@ export default function p_Home() {
           delete s.fcevent;
           text('   ');
           s.ranan = either(0, 1, 4, 6, 11, 12, 13, 16, 17, 20, 27, 30, 42, 55);
-          text(' ');
-          if (s.state === 0) {
-            s.ranan = 27;
-          }
           text(' ');
           if (s.quest_dengi === 4) {
             s.checkdengihome = true;
@@ -199,6 +197,10 @@ export default function p_Home() {
           text(' ');
           if (s.battleship === 1) {
             s.battleship = 2;
+          }
+          text(' ');
+          if (s.repairfester < 0) {
+            s.repairfester = 0;
           }
           text(' ');
           s.pic = 0;
@@ -473,27 +475,6 @@ export default function p_Home() {
                 }
                 text(' ');
               }
-              text('   ');
-              if (
-                s.quest_tori === 11 &&
-                s.npc.av1.state >= 1 &&
-                s.npc.av1.bondage <= 0 &&
-                s.npc.av42.state >= 1 &&
-                s.npc.av42.bondage <= 0 &&
-                s.helm1 === undefined &&
-                s.helm2 === undefined &&
-                t.gombj !== true
-              ) {
-                text(' ');
-                s.quest_tori = 12;
-                text(' ');
-                s.m2scaving = 3;
-                text(' ');
-                goto('M2Scaving');
-                text(' ');
-                s.adpos = 0;
-                text(' ');
-              }
               text(' ');
               if (s.foodlow === true && t.stopfoode !== true) {
                 html(
@@ -722,6 +703,27 @@ export default function p_Home() {
             s.adpos = 0;
             text(' ');
           }
+          if (
+            s.quest_tori === 11 &&
+            s.npc.av1.state >= 1 &&
+            s.npc.av1.bondage <= 0 &&
+            s.npc.av42.state >= 1 &&
+            s.npc.av42.bondage <= 0 &&
+            s.helm1 === undefined &&
+            s.helm2 === undefined &&
+            t.gombj !== true &&
+            t.stoppe === undefined
+          ) {
+            text(' ');
+            s.quest_tori = 12;
+            text(' ');
+            s.m2scaving = 3;
+            text(' ');
+            goto('M2Scaving');
+            text(' ');
+            s.adpos = 0;
+            text(' ');
+          }
           if (s.quest_oldone >= 9 || s.quest_oldone === undefined) {
             t.oldokay = true;
           }
@@ -764,6 +766,11 @@ export default function p_Home() {
             text(' ');
           }
           if (s.oldone4 === 16) {
+            text(' ');
+            t.noted = true;
+            text(' ');
+          }
+          if (s.quest_bro === 51) {
             text(' ');
             t.noted = true;
             text(' ');
@@ -862,124 +869,7 @@ export default function p_Home() {
           }
         });
         el('div', { class: 'pic' }, () => {
-          if (s.nsfw === undefined && s.bedgirls >= 0 && (s.comesfromdream === true || s.comesfromservice === true)) {
-            text(' ');
-            if (s.bedgirls >= 0 && s.bedgirls <= 4) {
-              text(' ');
-              image(s.imgpath + 'Interiors/wakeup' + s.bedgirls + '.jpg');
-              text(' ');
-            }
-            text(' ');
-            if (s.bedgirls >= 5) {
-              text(' ');
-              image(s.imgpath + 'Interiors/wakeup5.jpg');
-              text(' ');
-            }
-            text(' ');
-          } else {
-            text(' ');
-            s.liveroom = s.mch.liveroom.level;
-            text(' ');
-            s.liveroom += 1;
-            text(' ');
-            if (
-              s.girlid === 1 ||
-              s.girlid === 2 ||
-              s.girlid === 3 ||
-              s.girlid === 5 ||
-              s.girlid === 14 ||
-              s.girlid === 10 ||
-              s.girlid === 15 ||
-              s.girlid === 16
-            ) {
-              text(' ');
-              t.okgirl = true;
-              text(' ');
-              if (s.state === 0) {
-                text(' ');
-                t.path = 'C:/Telsior/Pics/Av' + s.girlid;
-                text(' ');
-              }
-              text(' ');
-              if (s.state === 1) {
-                text(' ');
-                t.path = 'Pics/Av' + s.girlid;
-                text(' ');
-              }
-              text(' ');
-            }
-            text(' ');
-            if (s.bondage >= 1 || s.avatarunc === true || s.busy >= 1 || s.nsfw === 1) {
-              t.okgirl = false;
-            }
-            text(' ');
-            if (t.showboosterpic !== true && t.useshrine !== true) {
-              text(' ');
-              if (s.weatherroll <= 2) {
-                text(' ');
-                image(s.imgpath + 'Interiors/housec.jpg');
-                text(' ');
-              } else {
-                text(' ');
-                if (s.daycount >= 60 && s.daycount <= 190) {
-                  text('  ');
-                  if (s.liveroom <= 1) {
-                    if (t.okgirl === true) {
-                      image(t.path + '/home1.jpg');
-                    } else {
-                      image(s.imgpath + 'Interiors/house1d.jpg');
-                    }
-                  }
-                  text(' ');
-                  if (s.liveroom === 2) {
-                    if (t.okgirl === true) {
-                      image(t.path + '/home2.jpg');
-                    } else {
-                      image(s.imgpath + 'Interiors/house2d.jpg');
-                    }
-                  }
-                  text(' ');
-                  if (s.liveroom === 3) {
-                    image(s.imgpath + 'Interiors/house3d.jpg');
-                  }
-                  text(' ');
-                  if (s.liveroom === 4) {
-                    image(s.imgpath + 'Interiors/house4d.jpg');
-                  }
-                  text(' ');
-                } else {
-                  text('  ');
-                  if (s.liveroom <= 1) {
-                    image(s.imgpath + 'Interiors/house1n.jpg');
-                  }
-                  text(' ');
-                  if (s.liveroom === 2) {
-                    image(s.imgpath + 'Interiors/house2n.jpg');
-                  }
-                  text(' ');
-                  if (s.liveroom === 3) {
-                    image(s.imgpath + 'Interiors/house3n.jpg');
-                  }
-                  text(' ');
-                  if (s.liveroom === 4) {
-                    image(s.imgpath + 'Interiors/house4n.jpg');
-                  }
-                  text(' ');
-                }
-                text(' ');
-              }
-              text(' ');
-            } else {
-              text(' ');
-              if (t.useshrine !== true) {
-                text(' ');
-                image(s.imgpath + 'Interiors/booster.jpg');
-                text(' ');
-              }
-              text(' ');
-            }
-            text(' ');
-          }
+          include('HomePics');
         });
       });
       el('div', { class: 'row' }, () => {
@@ -1900,6 +1790,12 @@ export default function p_Home() {
                 s.randesc = random(1, 4);
                 s.descroll = random(1, 4);
                 s.goweather = 1;
+              });
+              text(' ');
+              include('Kateryna');
+              text(' ');
+              link('npc', 'RoamAdd', () => {
+                s.c_npc = 'av56';
               });
               text(' ');
               link('GenCou', 'GenCou', () => {

@@ -1487,13 +1487,7 @@ export default function p_PutinTexts() {
       if (s.masterfilth <= 24) {
         text(' ');
         if (s.descroll === 1) {
-          text(' Like the excellent cum ');
-          if (s.wsex >= 1) {
-            text('wife');
-          } else {
-            text('slave');
-          }
-          text(" you've taught her to be, ");
+          text(" Like the excellent cum slave you've taught her to be, ");
           show(s.girlname, '$girlname');
           text(
             ' takes your cock in her hands and wraps her lips around the reeking shaft before sinking it to the back of her throat. ',
@@ -1636,6 +1630,12 @@ export default function p_PutinTexts() {
         text(' ');
         if (s.descroll === 3) {
           text('She inserts a substantial part of your shaft after giving the cockhead a flurry of welcoming kisses. ');
+          if (s.arousal >= 4 && s.likesadist >= 25) {
+            text(
+              "You're able to feel her entire mouth tremble from arousal – it's obvious she's looking forward to blowing your cock.",
+            );
+          }
+          text(' ');
         }
         text(' ');
         if (s.descroll === 4) {

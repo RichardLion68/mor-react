@@ -95,7 +95,7 @@ export default function p_WeatherTimeEffect2() {
         text('    \t  \t');
       }
       text('                \t');
-      if (t.joblist.includes(t.jobnpc.dayblock)) {
+      if (t.joblist.includes(t.jobnpc.dayblock) && t.jobnpc.dayoff !== 1) {
         text('       \t\t');
         t.jobnpcs.push(t.jobnpc);
         text('       \t');
@@ -245,7 +245,7 @@ export default function p_WeatherTimeEffect2() {
         s.quest_cat += 1;
       }
       text(' ');
-      if (s.quest_cat === 10 && s.ver >= 10830) {
+      if (s.quest_cat === 10) {
         s.npc.av13.busy = 0;
       }
       text(' ');
@@ -258,7 +258,7 @@ export default function p_WeatherTimeEffect2() {
         s.npc.av13.busy = 56;
       }
       text('  ');
-      if (s.quest_cat === 19 && s.ver >= 10830) {
+      if (s.quest_cat === 19) {
         s.npc.av13.busy = 0;
       }
       text(' ');

@@ -11,6 +11,12 @@ export default function p_RanSlaveDesc() {
   text(' ');
   t.ran2 = random(1, 4);
   text(' ');
+  if (s.aunob === undefined) {
+    text(' ');
+    s.aunob = 0;
+    text(' ');
+  }
+  text(' ');
   if (t.sellback === 1) {
     text(' ');
     addmins(30);
@@ -219,7 +225,7 @@ export default function p_RanSlaveDesc() {
     text(' ');
     if (s.aback === 9) {
       text(
-        " This woman here was raised by poor city dwellers that were something... Carpenters? Leather workers? Theatre folk? I have no idea, and I don't really care. You'll have to find out for yourselves. ",
+        " This woman here was raised by poor city dwellers that were something... Carpenters? Leather workers? Theatre folk? I have no idea, and I don't really care. You'll have to find out yourselves. ",
       );
       if (s.adisplay <= 119) {
         text('Anyway. Look at that sweet little thing, gentlemen! She really needs a daddy to take care of her.');
@@ -665,11 +671,11 @@ export default function p_RanSlaveDesc() {
     text(' ');
     if (s.aback === 35) {
       text('  ');
+      s.aunob += 1;
+      text(' ');
       if (t.ran === 1) {
-        text('This fine lady is just that, a lady. Born to a nobleman, ');
-        show(s.aage, '$aage');
         text(
-          " years ago. Her parents? It's none of my business. Go ahead and ask her after bringing her home, if talking is what you wanna use her for.",
+          "This fine lady is just that, a lady, belonging to the household of a nobleman. But who her parents were? It's none of my business. Magnates… Commanders… I dunno. Go ahead and ask her after bringing her home, if talking is what you wanna use her for.",
         );
       } else {
         text(
@@ -688,6 +694,8 @@ export default function p_RanSlaveDesc() {
     }
     text(' ');
     if (s.aback === 36) {
+      text(' ');
+      s.aunob += 1;
       text(' ');
       if (t.ran === 1) {
         text(
@@ -774,7 +782,7 @@ export default function p_RanSlaveDesc() {
         );
       } else {
         text(
-          "Alright, gents! This here's the daughter of a treason-sentenced father. His entire family got sentenced to a lifetime of slavery, related to something that had to do with the Aria Bianchi rebellion. Tough luck. Girlie here's ready to pay for her father's sins. With her ass! ",
+          "Alright, gents! This here's the daughter of a treasonous father. His entire family got sentenced to a lifetime of slavery, related to something that had to do with the Aria Bianchi rebellion. Tough luck. Girlie here's ready to pay for her father's sins. With her ass! ",
         );
       }
       text('  ');
@@ -786,6 +794,8 @@ export default function p_RanSlaveDesc() {
     }
     text(' ');
     if (s.aback === 41) {
+      text(' ');
+      s.aunob += 1;
       text(
         " Alright, gents. This one's rare, straight from the high nobility. A real princess. Even I'm not cleared to ask questions about her background, so don't bother trying to dig. Think of it as a sealed box: you don't know what's inside, but you can bet it's worth it. (Smiles) Trust me – you won't be disappointed.  ",
       );

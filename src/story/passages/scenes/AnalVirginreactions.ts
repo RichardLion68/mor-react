@@ -302,6 +302,11 @@ export default function p_AnalVirginreactions() {
             text(". If you deem it to be… God's will, I accept.");
           });
           text(' ');
+        } else if (t.npc.girlid === 56) {
+          html(
+            '<strong>Kateryna:</strong> <em>' +
+              "My… my ass? Okay. Anal sex is so exotic… But I guess it's time… Be VERY gentle, though.</em> ",
+          );
         } else {
           text(' ');
           if (s.descroll2 === 1) {
@@ -386,6 +391,12 @@ export default function p_AnalVirginreactions() {
               "Do whatever you think is best, if you deem me ready for this new… adventure. I strongly believe it is God's will, should it happen.</em>" +
               ' ',
           );
+        } else if (t.npc.girlid === 56) {
+          html(
+            '<strong>Kateryna:</strong> <em>' +
+              "Hmm… Is that even natural? (Sigs) Okay, let's try it, even if I don't think you'll fit inside me.</em>" +
+              ' ',
+          );
         } else {
           text(' ');
           if (s.descroll2 === 1) {
@@ -454,6 +465,12 @@ export default function p_AnalVirginreactions() {
             text(". My rod in this world. If you deem it to be… God's will, I accept.");
           });
           text(' ');
+        } else if (t.npc.girlid === 56) {
+          html(
+            '<strong>Kateryna:</strong> <em>' +
+              "(Sighs) Okay, okay. Let's do it. But be very, very gentle, please. You know I'm a very small girl.</em>" +
+              ' ',
+          );
         } else {
           text(' ');
           if (s.descroll2 === 1) {

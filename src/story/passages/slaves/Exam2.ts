@@ -306,6 +306,8 @@ export default function p_Exam2() {
             html('<strong>Vaginal state:</strong>   ');
             if (t.virgin === true) {
               text('Virgin ');
+            } else if (t.npc.traitdelicate >= 50) {
+              text('Very tight  ');
             } else if (t.pussyxp < 10) {
               text('Very tight ');
             } else if (t.pussyxp < 30) {
@@ -360,6 +362,10 @@ export default function p_Exam2() {
                 text('Well-hung');
               } else if (t.npc.girlid === 362) {
                 text('Very small');
+              } else if (t.npc.body === 8) {
+                text('Well-hung');
+              } else if (t.npc.body >= 9) {
+                text('Horse');
               } else {
                 text('Normal');
               }
@@ -374,10 +380,13 @@ export default function p_Exam2() {
       if (t.blocksex !== true && t.npc.sex === 0) {
         html('<div class="signvendor">ANAL STATUS</div>');
         el('div', { class: 'padd30left' }, () => {
-          html('<b>Anal state:</b> ');
+          html('<b>Anal state:</b>  ');
           if (t.analvirgin === true) {
-            text('Virgin');
+            text('Virgin ');
+          } else if (t.npc.traitdelicate >= 50) {
+            text('Very tight  ');
           } else {
+            text(' ');
             if (t.analxp <= 9) {
               text('Incredibly tight');
             }
@@ -385,15 +394,19 @@ export default function p_Exam2() {
             if (t.analxp >= 10 && t.analxp <= 29) {
               text('Tight');
             }
+            text(' ');
             if (t.analxp >= 30 && t.analxp <= 69) {
               text('Normal');
             }
+            text(' ');
             if (t.analxp >= 70 && t.analxp <= 129) {
               text('Flexible');
             }
+            text(' ');
             if (t.analxp >= 130) {
               text('Very flexible');
             }
+            text(' ');
           }
           html('<br><b>Anal plug:</b> ');
           if (s.nightblock === 1) {

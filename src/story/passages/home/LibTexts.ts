@@ -87,19 +87,17 @@ export default function p_LibTexts() {
     }
     text(' ');
     if (s.action === 3) {
-      el('div', { class: 'written tex15px bold' }, () => {
+      el('div', { class: 'written tex14px bold' }, () => {
         if (t.side === 1) {
           text(' Dear ');
           show(s.pcFirstName, '$pcFirstName');
           html(
-            '! <br><div class="tex10px"><br></div>' +
-              " I don't know why I call you dear. That's not like me. But hey, things have changed. We're not trying to get our father's attention anymore and I have nothing to prove.  <br>" +
+            '!<br>' +
+              " I don't know why I call you \"dear.\" That's never really been my style. But I guess things are different now. We're not fighting for our father's attention anymore, and I don't feel like I have anything left to prove. <br>" +
               '<div class="tex10px"><br></div>' +
-              ' I wish I never left you alone as a kid. I wish we could have lived a better life together. That is one of my biggest regrets. <br>' +
+              " I wish I hadn't left you alone when we were kids. I wish we'd had the chance to grow up together under better circumstances. That's something I've carried with me for a long time, and one of the regrets that weighs on me the most. But I don’t have time for setting things straight and I certainly don't have time to write you a fancy letter telling how much I love you and that I'm so sorry things turned out the way they did. <br>" +
               '<div class="tex10px"><br></div>' +
-              " But I don’t have time for setting things straight and I certainly don't have time to write you a fancy letter telling how much I love you and that I'm so sorry things turned out the way they did. <br>" +
-              '<div class="tex10px"><br></div>' +
-              " As you've noticed, I signed my house over to you. With everything in it. It's not so impressive once you walk inside. I intended to renovate this place and turn it into one of Redhaven's finest condos. But again. Time. The one thing I don’t have. So much for our Great House! ",
+              " As you've probably noticed by now, I signed my house and belongings over to you. It’s not nearly as impressive once you step inside. I always meant to renovate it and turn it into one of Redhaven’s finest condos. But once again, time got in the way. The one thing I never had enough of. ",
           );
         }
         text(' ');
@@ -108,8 +106,9 @@ export default function p_LibTexts() {
             '<br>' +
               " I'll go and leave the owner's document to the sheriff later tonight but there's a special box I don’t feel comfortable handing over to that corrupted asshole. A locked chest containing what's left of my fortune; and our past. <br>" +
               '<div class="tex10px"><br></div>' +
-              ' Remember our old clubhouse down in Stokke Hills? Where we spent so many days and nights partying? Well, at least I did. You were mostly too young, even if you could throw a scene when you wanted to. <br>' +
-              " I have left everything there. Buried. Below the factory floor. You know the old hatch? I've covered it with dirt. Impossible to find unless you know what you're looking for. Bring a SLEDGEHAMMER. <br>" +
+              ' Remember our old clubhouse down in Stokke Hills? We spent so many days and nights there together. Well, at least I did. You were usually still too young to join in, though that never stopped you from making a scene whenever you felt like it. <br>' +
+              '<div class="tex10px"><br></div>' +
+              " I've left everything there. Buried beneath the factory floor. You remember the old hatch, don't you? I've covered it with dirt and debris. No one will ever find it unless they know exactly where to look. Bring a sledgehammer. <br>" +
               '<div class="tex10px"><br></div> Until we meet again, <br><em>Joseph</em><br><br>',
           );
           if (s.quest_bro === 2) {
@@ -284,25 +283,25 @@ export default function p_LibTexts() {
     }
   });
   if (s.action === 6) {
-    el('div', { class: 'written tex16px bold' }, () => {
+    el('div', { class: 'written tex15px bold' }, () => {
       if (t.side === 1) {
         html('<br> To ');
         show(s.pcFirstName, '$pcFirstName');
         html(
-          '! <br><br>' +
-            ' Our parents never saw their own potential. They never thought about what our NAME demanded of them. Now our family is almost gone, lost in the shrouds of history.  <br>' +
-            '<br>' +
-            ' I intend to change all that. You and I have talked so much about our legacy when we were younger; lying awake at night, figuring out ways to become the true Masters of Raana. I am certain it was not just two naive boys lost in their imaginations.  <br>' +
-            '<br>' +
-            " That's why I'm heading out on a long journey. I might be gone for months, if not years. In case of my unfortunate demise, I transferred all my possessions to you. Keep them safe. Build on our legacy while I'm away. ",
+          '!<br>' +
+            ' Our parents never understood the potential they carried in their blood. They never stopped to consider what our NAME demanded of them. And now our family is nearly gone, fading into the shrouds of history. <br>' +
+            '<div class="tex10px"><br></div>' +
+            " I intend to change that. You and I spent countless nights talking about our legacy when we were younger – lying awake in the dark, dreaming of how we'd one day become the true Masters of Raana. I refuse to believe those were merely the fantasies of two naïve boys lost in their imaginations. <br>" +
+            '<div class="tex10px"><br></div>' +
+            " That's why I'm setting out on a long journey. I may be gone for months – perhaps even years. If fate should decide otherwise and I never return, I've transferred everything I own to you. Keep it safe. Protect what remains of our family, and continue building our legacy while I'm gone. ",
         );
       }
       text(' ');
       if (t.side === 2) {
         html(
           '<br>' +
-            " I'm sorry I can't give you any more details. You would think I'm crazy. And I don't want you to lie awake at night when we need you to focus on the family business in Ikaanos. <br>" +
-            '<br> I wish you the very best, my dear brother! <br><br><br>',
+            " I'm sorry I can't tell you more. You'd probably think I've lost my mind. Besides, I don't want you lying awake at night worrying about things you can't change when your focus needs to be on the family business in Ikaanos. <br>" +
+            '<div class="tex10px"><br></div> I wish you the very best, my dear brother! <br><br><br>',
         );
         el('div', { class: 'future center' }, () => {
           if (s.ownbrobook2 !== 2) {
@@ -811,7 +810,7 @@ export default function p_LibTexts() {
         html(
           '<br> Eve leaves The Garden of Eden tomorrow. <br><br> Kill her followers and burn their bodies. <br>' +
             '<br> Take Eve to the canyon. The Snake wants her alive. <br><br>' +
-            ' Alastor has been informed and knows her route. Rendezvous at the old location before strike.  <br>' +
+            ' Alastor has been informed and knows her route. Rendezvous at the old location before striking.  <br>' +
             '<br><strong>Merihem</strong> ',
         );
       }
@@ -839,7 +838,7 @@ export default function p_LibTexts() {
           '<div class="tex5px"><br></div>' +
           ' I believe we are standing on the threshold of breaching the Delta barrier with this new discovery. My project is however in need of a second cylinder as I have to cross their oscillation into a quantum state. Maybe your connections with USS Seneca might help in procuring another unit. Let me know if that is possible.  <br>' +
           '<div class="tex5px"><br></div>' +
-          ' I am also sorry to hear about your recent backlash with the Lords of our House. Know that I believe in your research, that what you do is decades ahead of its time. You are indeed a pioneer whose name will be solidified in history books to come. <br>' +
+          ' I am also sorry to hear about your recent backlash with the Lords of our House. Know that I believe in your research, what you do is decades ahead of its time. You are indeed a pioneer whose name will be recorded in history books to come. <br>' +
           '<br> Amir Hasan<br> 01.02.2487 </div>',
       );
     }

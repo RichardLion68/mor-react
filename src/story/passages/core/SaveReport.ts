@@ -75,6 +75,7 @@ export default function p_SaveReport() {
           ['pussyxp', 'Vaginal skill:'],
           ['analxp', 'Anal proficiency:'],
           ['oralxp', 'Oral skill:'],
+          ['deepxp', 'Deepthroat skill:'],
           ['kissingxp', 'Kissing skill:'],
           ['str', 'Strength:'],
           ['dex', 'Dexterity:'],

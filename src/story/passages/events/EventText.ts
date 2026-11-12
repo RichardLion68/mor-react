@@ -31,15 +31,19 @@ export default function p_EventText() {
     }
     text(' ');
     if (t.status === 4 || t.status === 5) {
-      text(
-        ' You decide to take your hired mercenary out for a walk along the beautiful Red River, hoping the expansive views will provide ',
-      );
+      text(' You decide to take ');
+      show(t.girlname, '_girlname');
+      text(' out for a walk along the beautiful Red River, hoping the expansive views will provide ');
       if (t.sex === 0) {
         text('her');
       } else {
         text('him');
       }
-      text(' with some much-needed stress relief. ');
+      text(' with some ');
+      if (t.npc.stress >= 5 || t.npc.tempstamina <= 15) {
+        text('much-needed ');
+      }
+      text('stress relief. ');
     }
     text(' ');
     if (t.status === 9 && t.sex === 0) {
@@ -839,7 +843,13 @@ export default function p_EventText() {
         }
         text(' ');
         if (t.status >= 4 && t.status <= 7) {
-          text(' Your mercenary smiles as you present ');
+          text(' ');
+          if (t.sex === 0) {
+            text('The girl');
+          } else {
+            text('Your mercenary');
+          }
+          text(' smiles as you present ');
           if (t.sex === 0) {
             text('her');
           } else {
@@ -865,22 +875,51 @@ export default function p_EventText() {
           text(' ');
           el('em', {}, () => {
             text(' ');
-            if (t.ran === 1) {
-              text("I'll still watch your back, though! Okay. Let's get going.");
-            }
-            text(' ');
-            if (t.ran === 2) {
-              text('I hope this patrol gets extended (wink).');
-            }
-            text(' ');
-            if (t.ran === 3) {
-              text('Great initiative, Sir. After you!');
-            }
-            text(' ');
-            if (t.ran === 4) {
-              text(
-                "I'm ready. This will be good. For the both of us. And don’t worry, I'll keep eyes and ears open if there's any trouble.",
-              );
+            if (t.npc.girlid === 56) {
+              text(' ');
+              if (t.ran === 1) {
+                text("I'm on love with this neighborhood. It's so much more… alive than the palace.");
+              }
+              text(' ');
+              if (t.ran === 2) {
+                text("I'm really happy I moved here. I was so bored with life I could've killed myself.");
+              }
+              text(' ');
+              if (t.ran === 3) {
+                text('(Grabs your arm) If you ever want to talk about your brother, ');
+                show(s.pcFirstName, '$pcFirstName');
+                text('. Know that I am here. ');
+                if (t.npc.likesadist >= 90 || t.npc.willpower <= 0) {
+                  text('Both my hand and my young body… Ready to comfort you.');
+                }
+              }
+              text(' ');
+              if (t.ran === 4) {
+                text(
+                  "I really want to taste the neighborhood today. (Excited smile) I hope we'll experience a great mini-adventure. ",
+                );
+              }
+              text(' ');
+            } else {
+              text(' ');
+              if (t.ran === 1) {
+                text("I'll still watch your back, though! Okay. Let's get going.");
+              }
+              text(' ');
+              if (t.ran === 2) {
+                text('I hope this patrol gets extended (wink).');
+              }
+              text(' ');
+              if (t.ran === 3) {
+                text('Great initiative, Sir. After you!');
+              }
+              text(' ');
+              if (t.ran === 4) {
+                text(
+                  "I'm ready. This will be good. For the both of us. And don’t worry, I'll keep eyes and ears open if there's any trouble.",
+                );
+              }
+              text(' ');
             }
             text(' ');
           });
@@ -1812,7 +1851,7 @@ export default function p_EventText() {
     if (s.action1 === true && s.action1b === false) {
       text(' ');
       s.action1b = true;
-      text(' ');
+      text('  ');
       if (s.action === 2) {
         text(' ');
         addhours(2);
@@ -5569,6 +5608,67 @@ export default function p_EventText() {
           text(' ');
         }
         text(' ');
+        if (t.npc.girlid === 14 && t.npc.masterlove >= 20 && t.npc.daysa <= 99) {
+          html('<br><br>');
+          el('strong', {}, () => {
+            show(t.npc.girlname, '_npc.girlname');
+            text(':');
+          });
+          text(' ');
+          el('em', {}, () => {
+            text(' ');
+            if (t.ran === 1) {
+              text("That's an interesting observation, ");
+              show(s.callname, '$callname');
+              text(
+                '. Your brother did many things and I knew, or know, him well but the two of you are so strikingly different. ',
+              );
+            }
+            text(' ');
+            if (t.ran === 2) {
+              text('(Laughter) Your brother had many theories about that too. ');
+              if (s.broway >= 30) {
+                text(
+                  'I listened to him talking about it with others, when I was busy blowing him from underneath the table.',
+                );
+              } else {
+                text(
+                  'He didn’t tell me much about it but when he got in a talkative mood, the things he knew… It was impressive.',
+                );
+              }
+              text(' ');
+            }
+            text(' ');
+            if (t.ran === 3) {
+              text(
+                "I've lived in Redhaven for several years, at your household, but I never knew about that. Interesting.",
+              );
+            }
+            text(' ');
+            if (t.ran === 4) {
+              text(
+                'Interesting. So, your father was well-educated too? Joseph never discussed much about his parents.',
+              );
+            }
+            text(' ');
+          });
+          text(' ');
+          if (t.npc.masterlove <= 59 && s.quest_bro <= 7) {
+            html('<br><br> Talking about her past');
+            if (s.broway >= 30) {
+              text(', despite the many things she had to endure,');
+            }
+            text(' has increased ');
+            show(t.girlnames, '_girlnames');
+            html(' <strong>Affection (+1)</strong> toward you! ');
+            s.masterlove += 1;
+            text(' ');
+            t.npc.masterlove += 1;
+            text(' ');
+          }
+          text(' ');
+        }
+        text(' ');
         if (s.masterlove <= 9 || s.scarefactor >= 2) {
           html('<br><br> Unfortunately, ');
           if (t.sex === 0) {
@@ -5977,6 +6077,59 @@ export default function p_EventText() {
       text(
         "'s bad mental state adds a gloominess that’s very depressing. It affects all actions you'll undertake during tonight's dinner. ",
       );
+    }
+    text('  ');
+    if (t.npc.girlid === 14 && t.npc.masterlove >= 20 && t.npc.scarefactor <= 2) {
+      html('<br><br>');
+      el('strong', {}, () => {
+        show(t.girlname, '_girlname');
+        text(':');
+      });
+      text(' ');
+      el('em', {}, () => {
+        text(' ');
+        if (t.ran === 1) {
+          if (t.npc.daysa <= 2) {
+            text("I'm very honored to be taken out like this, ");
+            show(s.callname, '$callname');
+            text('. Your brother never really enjoyed casual dinners.');
+          } else {
+            text('This will be nice. I really like getting out of the household every now and then.');
+          }
+        }
+        text(' ');
+        if (t.ran === 2) {
+          if (t.npc.daysa <= 2) {
+            text("So, Joseph… Do we really know what happened to him? It all feels so strange. I should've done more…");
+          } else {
+            text('Oh, this will be so nice. Thanks for taking me out.');
+          }
+        }
+        text(' ');
+        if (t.ran === 3) {
+          if (t.npc.daysa <= 2) {
+            text('I still feel so strange walking here next to you, ');
+            show(s.callname, '$callname');
+            text(". Being Joseph's slave, it wasn't long ago I walked beside him. Even if it feels like a lifetime.");
+          } else {
+            text("You really want to treat me well. That's nice of you, Sir.");
+          }
+        }
+        text(' ');
+        if (t.ran === 4) {
+          if (s.broway >= 30) {
+            text(
+              "This still feels so… strange. When your brother had a dinner, he only wanted me down on my knees, naked, serving him with my mouth. I'll never really get used to being treated like a normal person.",
+            );
+          } else {
+            text("(Friendly smile) You didn't have to do this, ");
+            show(s.callname, '$callname');
+            text('.');
+          }
+        }
+        text(' ');
+      });
+      text(' ');
     }
     text(' ');
     if (t.npc.wear === 'hakusan' && s.faction.ikaanos.corruption >= 40) {
@@ -6533,15 +6686,15 @@ export default function p_EventText() {
       text(' ');
       s.daycount += 5;
       text(' ');
-      s.hunger += 45;
+      s.hunger += 25;
       text(' ');
       if (s.mctraitmountain >= 100) {
         text(' ');
-        s.masterhunger += 20;
+        s.masterhunger += 10;
         text(' ');
       } else {
         text(' ');
-        s.masterhunger += 40;
+        s.masterhunger += 25;
         text(' ');
       }
       text(' ');
@@ -7683,7 +7836,7 @@ export default function p_EventText() {
       }
       text(' ');
       if (s.girlid === 30) {
-        s.chance += 150;
+        s.chance += 50;
       }
       text(' ');
       if (s.chance >= 1) {
@@ -7705,7 +7858,7 @@ export default function p_EventText() {
           } else {
             text('he');
           }
-          text(' laughs heartedly at the funny situation. ');
+          text(' laughs heartily at the funny situation. ');
         }
         text(' ');
         if (s.descroll === 2) {
@@ -7816,7 +7969,9 @@ export default function p_EventText() {
               if (s.descroll3 === 2) {
                 text("You're the best comedian I know, ");
                 show(s.callname, '$callname');
-                text('. Haha!');
+                text(
+                  '. (Fake laughter) So funny. You could become a star. A… Brighter star than what you already are.',
+                );
               }
               text(' ');
               if (s.descroll3 === 3) {
@@ -7826,7 +7981,7 @@ export default function p_EventText() {
               }
               text(' ');
               if (s.descroll3 === 4) {
-                text('Haha, you make me laugh so hard, ');
+                text('(Fake laugh) you make me laugh so hard, ');
                 show(s.callname, '$callname');
                 text(". You… You're such a funny guy.");
               }
@@ -7864,7 +8019,7 @@ export default function p_EventText() {
             }
             text(' ');
             if (s.descroll3 === 4) {
-              text('Haha. That was a good one! Yeah, really funny.');
+              text('(Laughs) That was a good one! Yeah, really funny.');
             }
             text(' ');
           }
@@ -7886,7 +8041,7 @@ export default function p_EventText() {
               }
               text(' ');
               if (s.descroll3 === 4) {
-                text('I didn’t know that! Haha, so funny!');
+                text('I didn’t know that! (Laughs) So funny!');
               }
               text(' ');
             } else {
@@ -8322,8 +8477,10 @@ export default function p_EventText() {
       text(' ');
       s.charmcount += 1;
       text(' ');
-      if (s.state === 0) {
-        s.charmcount += 5;
+      if (s.hadfood !== true && s.descroll3 <= 2) {
+        text(' ');
+        s.charmcount -= 1;
+        text(' ');
       }
       text(' ');
       if (s.mastercharm <= 109 && s.charmcount >= 10) {
@@ -8342,6 +8499,10 @@ export default function p_EventText() {
         s.charmcount = 0;
         text(' ');
       }
+      text(' ');
+      addmins(12);
+      text(' ');
+      s.daycount += 2;
       text(' ');
       s.action3b = true;
       text(' ');
@@ -8546,7 +8707,7 @@ export default function p_EventText() {
             text(' ');
             if (t.ran === 1) {
               if (s.procbirth === 2) {
-                text('You just took me to the Golden Dragon, and now this? Wow, Thanks!');
+                text("Wow. Thanks for taking me here, on my birthday and everything. I'm really going to enjoy this.");
               } else {
                 text(
                   "You're really generous. Thanks! I never went here with Mr. Robert. He used to take me to the Golden Dragon for my birthday.",
@@ -8558,7 +8719,7 @@ export default function p_EventText() {
             if (t.ran === 2) {
               if (s.procbirth === 2) {
                 text(
-                  'Golden Dragon, and now time for a movie? Have I ended up in Moon Heaven? Anyway, thanks. Appreciate it.',
+                  'I just love coming here. Mr. Robert never took me out to see a movie but I did visit this place with Tori a few times.',
                 );
               } else {
                 text('Wow, I really appreciate this. Maybe we could buy some snacks too? ');
@@ -8582,9 +8743,7 @@ export default function p_EventText() {
             text(' ');
             if (t.ran === 2) {
               if (s.procbirth === 2) {
-                text(
-                  'Me, a simple raider girl, getting dinner at Golden Dragon and then this? What have I done? What do you want from me (chuckle)?',
-                );
+                text('Me, a simple raider girl? What have I done? What do you want from me (chuckle)?');
               } else {
                 text("Okay, you're the boss tonight. Let's head inside. Oh, and thanks, I guess.");
               }
@@ -8601,9 +8760,7 @@ export default function p_EventText() {
             text(' ');
             if (t.ran === 1) {
               if (s.procbirth === 2) {
-                text(
-                  "Hombre, you continue to impress me. I'm still full from that Golden Dragon meal. Now this? Wow. I'll soon start to smile. Haha.",
-                );
+                text("Hombre, you continue to impress me. Wow. (Laughs) I'll soon start to smile.");
               } else {
                 text("Okay, fancy cinema. No dinner? We'll start here, hombre and see how it goes.");
               }
@@ -8625,7 +8782,7 @@ export default function p_EventText() {
             if (t.ran === 1) {
               if (s.procbirth === 2) {
                 text(
-                  'This isn’t away to pry secret information from my mind I hope? (Smile). First Golden Dragon and then this? What are you up to, Sir? Haha, okay, lets head inside.',
+                  'This isn’t away to pry secret information from my mind I hope? (Smile). What are you up to, Sir? (Smiles) Okay, lets head inside.',
                 );
               } else {
                 text('This was… unexpected. Thanks, I guess.');
@@ -8635,12 +8792,10 @@ export default function p_EventText() {
             text(' ');
             if (t.ran === 2) {
               if (s.procbirth === 2) {
-                text(
-                  "You really like walking around with me like a trophy, don’t you? First Golden Dragon, and now this? Haha. Okay. Let's head inside.",
-                );
+                text("You really like walking around with me like a trophy, don’t you? Okay. Let's head inside.");
               } else {
                 text(
-                  'Showing your latest catch to the esteemed people of Whitehaven. Sure, why not (laughter). After you.-.',
+                  'Showing your latest catch to the esteemed people of Whitehaven. Sure, why not (laughter). After you...',
                 );
               }
               text(' ');
@@ -8780,15 +8935,15 @@ export default function p_EventText() {
       html('<br><br> Where do you place yourselves? ');
       s.happiness += 1;
       text(' ');
-      s.hunger += 30;
+      s.hunger += 20;
       text(' ');
       if (s.mctraitmountain >= 100) {
         text(' ');
-        s.masterhunger += 10;
+        s.masterhunger += 5;
         text(' ');
       } else {
         text(' ');
-        s.masterhunger += 20;
+        s.masterhunger += 10;
         text(' ');
       }
       text(' ');

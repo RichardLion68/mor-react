@@ -45,7 +45,7 @@ export default function p_Stacey() {
       happiness: 12,
       str: 55,
       maxstamina: 80,
-      tempstamina: 80,
+      tempstamina: 20,
       health: 80,
       toughness: 80,
       beauty: 75,

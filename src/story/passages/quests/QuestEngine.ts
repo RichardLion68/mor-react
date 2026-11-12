@@ -8888,7 +8888,7 @@ export default function p_QuestEngine() {
         if (t.torihere === true) {
           html(
             '<br><br><strong>Tori:</strong> <em>' +
-              'Gosh. I really liked this place. Okay it was a but run-down even back then but we were free.</em>' +
+              'Gosh. I really liked this place. Okay it was a bit run-down even back then but we were free.</em>' +
               '<br><br><strong>Lovisa:</strong> <em>' +
               "No Tori. We had it better at Mr. Robert's. Cleaner, more food, more… everything.</em><br><br>" +
               '<strong>Tori:</strong> <em>' +
@@ -10110,16 +10110,18 @@ export default function p_QuestEngine() {
     text(' ');
     if (s.adpos === 0 && s.action === 0) {
       html(
-        ' You decide to bring Miss Dunham into your office and interrogate her about your brother. There are still too many unanswered questions regarding his disappearance.  <br>' +
-          '<br><strong>You:</strong> ',
+        ' You decide to bring Miss Dunham into your office and question her about your brother. There are still too many unanswered questions surrounding his disappearance. <br>' +
+          '<br><strong>You:</strong> <em>Give us some privacy.</em><br><br>' +
+          ' Miss Dunham nods and quietly shuts the door behind her. <br><br><strong>You:</strong> ',
       );
       el('em', {}, () => {
-        text(
-          "Close the door. Good. Alright. I want to discuss a rather important matter. It's about my brother Joseph ",
-        );
+        text("Good. Alright. I want to discuss a rather important matter. It's about my brother, Joseph ");
         show(s.pcLastName, '$pcLastName');
-        text(
-          '. Your old Master. We both know that something happened to him and I really need to know all the details – especially about his doings right before he went missing. Do you know anything you believe could shed a light on this mystery?',
+        html(
+          '. Your former employer. <br><br>' +
+            ' We both know that something happened to him, and I need to know everything you can tell me. Especially about what he was doing in the days leading up to his disappearance. <br>' +
+            '<br>' +
+            ' Any detail, no matter how insignificant it may seem, could prove important. Is there anything you know that might help shed some light on this mystery?',
         );
       });
       html('<br><br><strong>Miss Dunham:</strong> ');
@@ -10127,7 +10129,7 @@ export default function p_QuestEngine() {
         text(' ');
         if (s.broway <= 19) {
           text(
-            'I… I don’t know if I can be of any help, It was such a long time ago and… the time I spent in the swamps did a number on my memory.',
+            'I… I don’t know if I can be of any help. It was such a long time ago and… the time I spent in the swamps seems to have affected my memory.',
           );
         }
         text(' ');
@@ -10139,7 +10141,7 @@ export default function p_QuestEngine() {
         text(' ');
         if (s.broway >= 30) {
           text(
-            'My Mast… Your brother was a great mystery himself. I don’t believe I perceived anything useful during the hours I spent in here while he read his strange books. I was too focused on catching my breath between all the deepthroating sessions. He was as occupied with his hieroglyphs as he was extending the record I could be without air.',
+            'My Mast… Your brother was a great mystery himself. I don’t believe I perceived anything useful during the hours I spent in here while he read his strange books. I was too focused on catching my breath between all the… deepthroat sessions he performed on me. He was as occupied with his hieroglyphs as he was extending the record I could be without air.',
           );
         }
         text(' ');
@@ -10172,11 +10174,18 @@ export default function p_QuestEngine() {
           );
         }
         html(
-          '<br><br>' +
-            ' I should mention that he asked a lot of strange questions about the orphanage the week before he went missing. But I guess that was just one of his projects. Maybe prospecting a new servant or something.  ',
+          '<br><br> Miss Dunham suddenly turns silent, as if she remembers something. <br><br><strong>' +
+            'Miss Dunham:</strong> ',
         );
       });
-      text(' ');
+      html(
+        'Now that you mention it... there was something unusual. <br><br>' +
+          " The week before he disappeared, Master Joseph kept asking questions about the orphanage. A lot of questions. More than I'd ever heard him ask before. <br>" +
+          '<br>' +
+          " At the time, I didn't think much of it. Your brother was always involved in one project or another, and I assumed he was looking for a promising servant to sponsor or recruit. And I know a lot about that place considering I've lived most of my life there. <br>" +
+          '<br>' +
+          ' But looking back... he seemed unusually interested. Almost obsessed. He kept requesting records and names of girls he could really trust. ',
+      );
     }
     text(' ');
     if (s.adpos2 === 1 && s.action2 !== true) {
@@ -10205,7 +10214,7 @@ export default function p_QuestEngine() {
         text(' ');
         if (s.broway >= 30) {
           html(
-            'Ehm. Oh, well, there were all sorts of… other men passing through here. Men that he forced me to serve with my body. I don’t recall… Hmm, Wait. There was this very odd fellow visiting just a couple of weeks before he disappeared. <br>' +
+            'Ehm. Oh, well, there were all sorts of… other men passing through here. Some of them I had serve with my body, others were here for his "meetings". I don’t recall… Hmm, Wait. There was this very odd fellow visiting just a couple of weeks before he disappeared. <br>' +
               '<br>' +
               "I did as I was instructed. After they'd placed themselves here in the office, I fell to my knees and begun tugging at the strange man's pants; but he shoved me away, said that he didn’t want to get distracted. That he had something of great importance to discuss. <br>" +
               '<br>' +
@@ -10224,23 +10233,24 @@ export default function p_QuestEngine() {
       html(
         ' <strong>You:</strong> <em>' +
           'Regarding the orphanage. Could you be more precise? What questions did he ask?</em><br><br><strong>' +
-          'Miss Dunham:</strong> ',
+          'Miss Dunham:</strong> <em>' +
+          ' Ehm. Well. It was mostly about the older girls and boys. Whom he could trust. The best "runners" and the ones that knew the surrounding Marston Swamps. Maybe he was planning something, I don’t know. I directed him to Lydia Swanson and her gang of scavvies. She\'s one of the few teenage girls still residing there.</em>' +
+          ' ',
       );
-      el('em', {}, () => {
-        text(
-          ' Ehm. Well. It was mostly about the older girls and boys. Whom he could trust. The best "runners" and the ones that knew the surrounding Marston Swamps. Maybe he was planning something, I don’t know. I directed him to Lydia Swanson and her gang of scavvies. She\'s one of the few teenage girls still residing there. ',
+      if (s.broway >= 30) {
+        html(
+          ' <em>Him disappearing was probably the best outcome for those kids, anyway.</em><br><br>' +
+            " A jolt of fear suddenly runs through Miss Dunham's face. She bends her head downwards before saying: <br>" +
+            '<br><em>' +
+            "Oh, sorry. Where are my manners. I… I didn’t mean to offend your brother, Sir. It's just the way of things.</em>" +
+            '  ',
         );
-        if (s.broway >= 30) {
-          text(
-            'Him disappearing was probably the best outcome for those kids, anyway. Oh, sorry. I… I didn’t mean to offend your brother, Sir. ',
-          );
-        }
-        text(' ');
-      });
+      }
+      html('<br><br>');
       s.action3 = true;
-      html('<br><br><br><br>');
       s.quest_bro = 7;
-      html('<div class="center blink_me"><strong>Journal updated!</strong></div>');
+      include('Journal');
+      text(' ');
     }
     text(' ');
     if (s.action8 === true) {

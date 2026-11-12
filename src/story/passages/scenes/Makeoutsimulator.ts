@@ -11,6 +11,16 @@ export default function p_Makeoutsimulator() {
         el('div', { class: 'story' }, () => {
           include('NewLoad');
           text(' ');
+          t.sedarousalcap = 10;
+          text(' ');
+          if (t.npc.likesadist >= 60) {
+            t.sedarousalcap += 2;
+          }
+          text(' ');
+          if (t.npc.orgtoday >= 1) {
+            t.sedarousalcap += t.npc.orgtoday;
+          }
+          text(' ');
           s.pussypart = 'pussy';
           text(' ');
           s.boobparts = 'boobs';

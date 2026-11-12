@@ -115,6 +115,52 @@ export default function p_GenComb() {
         text(' ');
       }
       text('  ');
+      if (t.gencomb.traitman >= 30) {
+        text('  ');
+        t.manchance = t.gencomb.traitman / 10;
+        text('   ');
+        if (t.gencomb.traitman >= 100) {
+          t.manchance += 5;
+        }
+        text('  ');
+        if (t.gencomb.traitaggro <= 24 && t.gencomb.traitbrawler >= 51) {
+          text(' ');
+          t.manchance += 5;
+          text(' ');
+        }
+        text('  ');
+        if (t.gencomb.kind >= 75 && t.gencomb.traitbrawler >= 51) {
+          text(' ');
+          t.manchance += 3;
+          text(' ');
+        }
+        text('  ');
+        if (t.gencomb.traitaggro >= 75 && t.gencomb.melee <= 99) {
+          text(' ');
+          t.manchance -= 3;
+          text(' ');
+        }
+        text('  ');
+        if (t.gencomb.traitber >= 1) {
+          text(' ');
+          t.manchance -= 5;
+          text(' ');
+        }
+        text('  ');
+        if (t.gencomb.traitpure <= 24) {
+          text(' ');
+          t.manchance -= 3;
+          text(' ');
+        }
+        text(' ');
+        t.manchance = Math.round(t.manchance);
+        text(' ');
+        if (t.manchance < 0) {
+          t.manchance = 0;
+        }
+        text(' ');
+      }
+      text('   ');
       if (
         t.gencomb.traitaddict >= 1 &&
         t.gencomb.traitaddictstr >= 1 &&
@@ -281,6 +327,8 @@ export default function p_GenComb() {
       if (t.gencomb.dex <= 9 || t.gencomb.str <= 9) {
         t.cch_crip -= 60;
       }
+      text('  ');
+      t.cch_wrongweapon = 0;
       text(' ');
       t.cch = 0;
       text('  ');

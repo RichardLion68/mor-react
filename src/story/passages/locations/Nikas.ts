@@ -1145,7 +1145,7 @@ export default function p_Nikas() {
               text(' ');
               t.npc.nipir = 1;
               t.npc.nipplewear += 15;
-              if (t.npc.niphain === 1) {
+              if (t.npc.nipchain === 1) {
                 t.npc.nipchain = 0;
                 s.ownnipplechains += 1;
               }

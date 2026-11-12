@@ -123,6 +123,14 @@ export default function p_InvCo() {
     html(' <strong>Stamina Points (+25)</strong> and <strong>Anger (-2)</strong> have been modified! ');
   }
   text(' ');
+  if (s.embinfo === true) {
+    html(' <strong>NOTE!</strong><br> Wearing an Embryl necklace may increase ');
+    show(t.girlnames, '_girlnames');
+    html(' <strong>WILLPOWER (+1/day, 15% chance)</strong> up to a maximum of 20. ');
+    delete s.embinfo;
+    text(' ');
+  }
+  text(' ');
   if (s.galechance === true) {
     text(' ');
     t.ro = random(1, 3);
@@ -550,7 +558,7 @@ export default function p_InvCo() {
     html('. <br><br>');
     t.ran = random(1, 10);
     t.ran2 = random(1, 10);
-    html('<strong>Crime committed:</strong>  ');
+    html('<strong>New Status:</strong> Convict.<br><strong>Crime committed:</strong>  ');
     if (t.ran === 1) {
       text('Burglary.');
     }
@@ -3094,5 +3102,4 @@ export default function p_InvCo() {
   }
   text(' ');
   include('ClothCheck');
-  html('<br>');
 }

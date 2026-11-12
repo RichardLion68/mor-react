@@ -173,6 +173,10 @@ export default function p_LoadFollow() {
   delete s.cs2_traitcompany;
   delete s.cs3_traitcompany;
   delete s.cs4_traitcompany;
+  delete s.cs1_traitstima;
+  delete s.cs2_traitstima;
+  delete s.cs3_traitstima;
+  delete s.cs4_traitstima;
   if (s.followers >= 1) {
     text(' ');
     if (s.cslot1 === undefined && s.foslots.slot1 >= 0) {
@@ -288,6 +292,8 @@ export default function p_LoadFollow() {
       s.cs1_traitheal = t.fo1.traitheal;
       text(' ');
       s.cs1_traitcompany = t.fo1.traitcompany;
+      text(' ');
+      s.cs1_traitstima = t.fo1.traitstima;
       text(' ');
       t.stopfo = true;
       text(' ');
@@ -411,6 +417,8 @@ export default function p_LoadFollow() {
       text(' ');
       s.cs2_traitcompany = t.fo1.traitcompany;
       text(' ');
+      s.cs2_traitstima = t.fo1.traitstima;
+      text(' ');
       t.stopfo = true;
       text(' ');
       if (s.foslots.slot3 >= 0) {
@@ -532,6 +540,8 @@ export default function p_LoadFollow() {
       s.cs3_traitheal = t.fo1.traitheal;
       text(' ');
       s.cs3_traitcompany = t.fo1.traitcompany;
+      text(' ');
+      s.cs3_traitstima = t.fo1.traitstima;
       text(' ');
       t.stopfo = true;
       text(' ');
@@ -656,6 +666,8 @@ export default function p_LoadFollow() {
       s.cs4_traitheal = t.fo1.traitheal;
       text(' ');
       s.cs4_traitcompany = t.fo1.traitcompany;
+      text(' ');
+      s.cs4_traitstima = t.fo1.traitstima;
       text(' ');
       t.stopfo = true;
       text(' ');

@@ -287,7 +287,7 @@ export default function p_Chini() {
     text(' ');
     s.traits.t15.state = 1;
     text(' ');
-    s.mastewill_at = 15;
+    s.masterwill_at = 15;
     text(' ');
     s.masterint_at = 5;
     text(' ');
@@ -905,7 +905,7 @@ export default function p_Chini() {
       s.masterdex_cr += 3;
       s.masterbeauty_cr += 3;
       s.masterwill_cr -= 1;
-      s.masterin_cr -= 1;
+      s.masterint_cr -= 1;
     }
     text(' ');
     if (s.masterage <= 21) {

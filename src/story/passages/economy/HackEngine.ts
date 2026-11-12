@@ -63,9 +63,19 @@ export default function p_HackEngine() {
           }
           for (t.tech of values(s.npc)) {
             text(' ');
-            if (t.tech.state >= 1 && t.tech.health >= 5 && t.tech.traittech >= 51 && t.tech.dayblock === 999) {
-              text(' ');
-              s.chance += 15;
+            if (t.tech.state >= 1 && t.tech.health >= 5 && t.tech.dayblock === 999) {
+              text('  ');
+              if (t.tech.traittech >= 51) {
+                text(' ');
+                s.chance += 15;
+                text(' ');
+              }
+              text('  ');
+              if (t.tech.girlid === 56) {
+                text(' ');
+                s.chance += 30;
+                text(' ');
+              }
               text(' ');
             }
             text(' ');

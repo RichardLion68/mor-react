@@ -256,6 +256,7 @@ export default function p_Pussysimulation() {
                 if (s.arousal >= 6 && s.pussyrounds >= 2) {
                   link('Hold it', 'Pussysimulation', () => {
                     s.stoporg = 1;
+                    s.comesfromchange = false;
                   });
                 }
                 text(' ');

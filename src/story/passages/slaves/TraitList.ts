@@ -123,13 +123,21 @@ export default function p_TraitList() {
     text(' ');
   }
   text(' ');
-  if (t.ran1 === 17 && s.girlid !== 3) {
+  if (
+    t.ran1 === 17 &&
+    s.girlid !== 3 &&
+    s.girlid !== 1 &&
+    s.girlid !== 5 &&
+    s.girlid !== 6 &&
+    s.girlid !== 7 &&
+    s.girlid !== 9
+  ) {
     text(' ');
     s.traitbrawler = 100;
     text(' ');
   }
   text(' ');
-  if (t.ran1 === 18 && s.traitextro >= 50 && s.traitsub <= 50) {
+  if (t.ran1 === 18 && s.traitextro >= 50 && s.traitsub <= 50 && s.girlid !== 1 && s.girlid !== 5) {
     text(' ');
     s.traitdom = 100;
     text(' ');
@@ -197,13 +205,13 @@ export default function p_TraitList() {
     text(' ');
   }
   text(' ');
-  if (t.ran1 === 31 && s.traitaggro >= 50) {
+  if (t.ran1 === 31 && s.traitaggro >= 50 && s.girlid !== 5 && s.girlid !== 1) {
     text(' ');
     s.traitwarrior = 100;
     text(' ');
   }
   text(' ');
-  if (t.ran1 === 32) {
+  if (t.ran1 === 32 && s.girlid !== 1 && s.girlid !== 5 && s.girlid !== 6) {
     text(' ');
     s.traitwild = 100;
     text(' ');

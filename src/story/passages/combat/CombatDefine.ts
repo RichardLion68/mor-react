@@ -43,6 +43,8 @@ export default function p_CombatDefine() {
   text(' ');
   delete s.nuslgirl;
   text(' ');
+  s.looted = false;
+  text(' ');
   if (s.dd === 1) {
     text(' ');
     s.nuslmale = 0;
@@ -5559,7 +5561,7 @@ export default function p_CombatDefine() {
       }
       text(' ');
       if (s.descroll3 === 3) {
-        text('inside a dead-end valley with tall, concrete walls on either side.');
+        text('inside a dead-end alley with tall, concrete walls on either side.');
       }
       text(' ');
       if (s.descroll3 === 4) {
@@ -13975,9 +13977,9 @@ export default function p_CombatDefine() {
     text(' ');
     s.amb = true;
     html(
-      " You're viewing a locally (in)famous Aesir raider who've occupied an old apartment complex on Strooker Avenue.  <br>" +
+      " You're viewing a locally (in)famous Aesir raider who's occupied an old apartment complex on Strooker Avenue.  <br>" +
         '<br>' +
-        ' The raider, Truls, has the vantage point and will attack you first if you attempt to storm his stronghold.  ',
+        ' The raider, Truls, has the vantage point and will attack first if you attempt to storm his stronghold.  ',
     );
     s.enemy1_type = 34;
     text(' ');
@@ -15552,7 +15554,7 @@ export default function p_CombatDefine() {
       text("Look boys! It's ");
       show(s.interro_spec, '$interro_spec');
       text(
-        "'s new house lord! Did the sucker spill any more information about's old gang, hey? Guess we'll never know. Attack!",
+        "'s new house lord. Did the sucker spill any more information about the old gang? (Short pause) Guess we'll never know. Attack em'!",
       );
     });
     text(' ');
@@ -16026,7 +16028,7 @@ export default function p_CombatDefine() {
     s.enemy3_strength = 150;
     s.enemy3_level = 11;
     s.enemy3_id = 5;
-    s.loot = 1000;
+    s.loot = 2000;
   }
   text(' ');
   if (s.combat === 190) {

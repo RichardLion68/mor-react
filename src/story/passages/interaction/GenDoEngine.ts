@@ -160,17 +160,32 @@ export default function p_GenDoEngine() {
       s.quest_rach = 0;
       text(' You catch ');
       show(t.girlname, '_girlname');
-      text(" as she's setting up a worn poster of ");
+      text(
+        " in her designated sleeping chamber, where she's currently busy redecorating. The girl has just put up a worn poster of ",
+      );
       action('Leslie Winnipeg', () => {
         s.tutorial = 289;
         popup('QuestTexts');
       });
-      html(' in her designated sleeping chamber. <br><br>');
+      text(' over ');
+      if (t.npc.sleep === 1 || t.npc.sleep === 3) {
+        text('your');
+      } else {
+        text('her');
+      }
+      html(' bed, eyeing it with pride. <br><br>');
       el('strong', {}, () => {
         show(t.girlname, '_girlname');
         text(':');
       });
-      html(' <em>I hope this is okay? Lessie is my idol. I wanna become just like her one day.</em> ');
+      text(' ');
+      el('em', {}, () => {
+        text('I hope this is okay? Lessie is my idol. I wanna become just like her one day. ');
+        if (t.npc.sleep === 3) {
+          text("If I'm going to be sleeping on the floor, at least I want something pretty to look at.");
+        }
+      });
+      text(' ');
     }
     text(' ');
     if (s.rachpos === 1) {
@@ -256,17 +271,23 @@ export default function p_GenDoEngine() {
     text(' ');
     if (s.staceyspec1 === 1) {
       html(
-        " You catch Stacey in her designated sleeping chamber, which she's equipped with a collection of books taken from one of your brother's old bookshelves. <br>" +
+        " You find Stacey in the sleeping chamber you've assigned to her. The room has already begun to take on a more personal touch, with several books borrowed from your brother's old collection stacked neatly beside her bed. <br>" +
           '<br><strong>Stacey:</strong> ',
       );
       el('em', {}, () => {
         text('Oh. Hello, ');
         show(s.pcFirstName, '$pcFirstName');
         text(
-          '. I hope you don’t mind if I borrow some literature from the house? I really need to get my mind of things. (Long pause) And about my servitude to this household. I know my way around The Academy, but my skills would be better utilized if you appointed me as a relic hunter. That way, we can go on expeditions together. Just let me know where you want me. ',
+          ". I hope you don't mind me borrowing a few books from the house. I needed something to keep my mind occupied.",
         );
       });
-      text(' ');
+      html(
+        '<br><br> She closes one of the volumes and sets it aside. <br><br><strong>Stacey:</strong> <em>' +
+          "And about my place in this household... I've been giving it some thought. I know my way around the Academy and could probably be of some use there, but I think my skills would be put to better use as a relic hunter. That way, we could accompany each other on expeditions and investigations.</em>" +
+          '<br><br> She gives a small shrug before continuing: <br><br><em>' +
+          "In the end, it's your decision. Just tell me where you need me, and I'll do my best. I am forever in your debt.</em>" +
+          ' ',
+      );
     }
     text(' ');
     if (s.staceyspec1 === 2) {
@@ -1438,7 +1459,7 @@ export default function p_GenDoEngine() {
   if (t.genevent === 16) {
     text(' ');
     if (s.valksay1 === 0) {
-      text(' You catch up ');
+      text(' You catch ');
       show(s.girlname, '$girlname');
       html(" outside in your yard, where she's suspiciously eyeing the guard towers. <br><br>");
       el('strong', {}, () => {
@@ -1853,5 +1874,143 @@ export default function p_GenDoEngine() {
     html('<br><br><strong>Semen addiction effect!</strong><br>');
     show(s.girlname, '$girlname');
     text(' is craving your cum right now. Persuading her to engage in oral sex receives a massive Chance bonus. ');
+  }
+  text('   ');
+  if (t.genevent === 18) {
+    text(' ');
+    if (s.katsay1 === 1) {
+      html(" You catch Kateryna in your hallway, where she's looking at some old family oil paintings.  <br><br>");
+      el('strong', {}, () => {
+        show(s.girlname, '$girlname');
+        text(':');
+      });
+      text(' ');
+      el('em', {}, () => {
+        text('So this is Hansor ');
+        show(s.pcLastName, '$pcLastName');
+        text(
+          "? The famous scientist. Our families connect in many ways, Sir. Throughout the course of history. I understand he was involved with the SWG somehow. As a security guard? He's a very handsome man.",
+        );
+      });
+      html(
+        '<br><br><strong>You:</strong> <em>' +
+          "(Smile) Yes, that's him. You know, that painting was actually found by… Joseph, tucked away in a shed outside. It was half-ruined, but he had it restored and put up here. He cared a lot about family.</em>" +
+          '<br><br><strong>Kateryna:</strong> <em>(Faint laugh) Sounds like a nicer version of Iryna. <br><br>' +
+          " Anyway, now that I'm here, what exactly do you want me? How can I be of service? </em> ",
+      );
+    }
+    text(' ');
+    if (s.katsay1 === 2) {
+      html(
+        " <strong>You:</strong> <em>(Smile) Maybe you don't have to be of service all the time.</em><br><br>" +
+          "<strong>Kateryna:</strong> <em>I don't understand? You don't want me to stay here?</em><br><br>" +
+          '<strong>You:</strong> <em>' +
+          "Don’t be silly. Of course I want that. But we can just be friends, Kateryna. And when we get the chance, we'll go see Raana together. The forests, the ruins all those places you've dreamed about. I know you want to get back out there as soon as possible. <br>" +
+          '<br>' +
+          " As long as you bring that bright spirit I came to know in Celior, I'll be happy. Of course, I wouldn't mind putting some of your expertise to good use as well.</em>" +
+          '<br><br><strong>Kateryna:</strong> <em>' +
+          "...(Smiles) You're so… wonderful. So, kind. I'm not used to this. Thank you, again, Sir.  <br><br>" +
+          ' Anyway, I should go to my room and drop off my gear. See you soon… friend. </em><br><br>',
+      );
+      show(s.girlnames, '$girlnames');
+      html(
+        ' <strong>Respect (+2)</strong>, <strong>WILLPOWER (+2)</strong> and <strong>Affection (+3)</strong>' +
+          ' toward you have increased! ',
+      );
+      s.respect += 2;
+      text(' ');
+      s.willpower += 2;
+      text(' ');
+      s.masterlove += 3;
+      text(' ');
+    }
+    text(' ');
+    if (s.katsay1 === 3) {
+      html(
+        ' <strong>You:</strong> <em>' +
+          'What I want is an obedient servant who understands her duties and is ready to work for this household. Someone willing to get her hands dirty, break a sweat, and do what needs to be done without complaint. <br>' +
+          '<br>' +
+          " Your expertise will be useful, of course - but first and foremost, I expect discipline, loyalty and hard work. I demand that from everyone and I won't treat you differently.</em>" +
+          '<br><br><strong>Kateryna:</strong> <em>' +
+          '(Long pause) ...A servant? Well… I was raised to administer a house, I studied diplomacy, history... I was not exactly prepared for... scrubbing floors and carrying firewood. <br>' +
+          '<br>' +
+          " Still... if that is truly what you expect of me, I suppose I will have to adapt. Just don't expect me to enjoy being ordered around like a kitchen maid.</em>" +
+          '<br><br><strong>You:</strong> <em>' +
+          "We'll find a good place for you, don't worry, Kateryna. Now, go and get yourself installed and drop of your gear. I'll find you a position in the meantime. </em>" +
+          '<br><br>',
+      );
+      show(s.girlnames, '$girlnames');
+      html(' <strong>WILLPOWER (-2)</strong> and <strong>Affection (-4)</strong> toward you have decreased! ');
+      s.willpower -= 2;
+      text(' ');
+      s.masterlove -= 4;
+      text(' ');
+    }
+    text(' ');
+    if (s.katsay1 === 4) {
+      html(
+        " You take a step forward and grab Kateryna's shoulder carefully but firmly. She stiffens slightly at the unexpected closeness. <br>" +
+          '<br><strong>You:</strong> <em>' +
+          "I think what happened between us in Celior was something special. And I don't intend to let it become some little episode we look back on years from now. <br>" +
+          '<br>' +
+          " I want you, Kateryna. I want your body. I want the complete package. That is why you're here. You will serve as my concubine, and if what grows between us becomes deeper than that... then I am willing to let it.</em>" +
+          '<br><br><strong>Kateryna:</strong> ',
+      );
+      el('em', {}, () => {
+        text("(Blushes) I… I don't think I'm… really prepared for that, Sir. I'm still a virgin");
+        if (s.masterage >= 38) {
+          text(" - and you're twice my age! I thought of you like a father or older brother. Not… Not like that.");
+        } else {
+          text(" and… eh, I've never even kissed another man except you.");
+        }
+        html(
+          '<br><br>' +
+            " So, with all respect, I don't think I can offer what you want right now. Ooh… I didn't expect this when I came here a couple of days ago. <br>" +
+            '<br> (Long, awkward silence) I should… install myself in my room. ',
+        );
+      });
+      html(
+        '<br><br><strong>You:</strong> <em>' +
+          "(Smile) Don't worry. You will, eventually, enjoy my company. Trust me. Now, go. I will call on you later.</em>" +
+          '<br><br>',
+      );
+      show(s.girlnames, '$girlnames');
+      html(
+        ' <strong>WILLPOWER (-4)</strong> and <strong>Affection (-6)</strong> toward you have decreased! <br>' +
+          '<br> Her <strong>Anger (+3)</strong> has also increased! ',
+      );
+      s.scarefactor += 3;
+      text(' ');
+      s.willpower -= 4;
+      text(' ');
+      s.masterlove -= 6;
+      text(' ');
+    }
+    text(' ');
+  }
+  text('   ');
+  if (t.genevent === 19) {
+    html(
+      ' You encounter Stacey in the hallway, carrying a thick bundle of notes under one arm. <br><br>' +
+        '<strong>Stacey:</strong> ',
+    );
+    el('em', {}, () => {
+      text('There you are');
+      if (t.npc.willpower <= 14) {
+        text(', ');
+        show(s.callname, '$callname');
+      }
+      html(
+        ". (Smiles) I've finished the translations from the Gallery. Well... as much of them as I think anyone can finish without spending another ten years staring at those walls. <br>" +
+          '<br>' +
+          " Anyway… They're extraordinary. I mean that. Whatever I expected to find in those inscriptions, it wasn't this. There are names, dates, entire stretches of history... things that could change what we know about Raana. <br>" +
+          '<br>' +
+          " We should talk somewhere private. Your office, perhaps? Trust me, you'll want to sit down for this. And maybe have something strong to drink. ",
+      );
+      if (s.daycount <= 160) {
+        text("I know it's still early, but… we're gonna need it.");
+      }
+    });
+    text(' ');
   }
 }

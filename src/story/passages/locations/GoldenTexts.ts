@@ -5053,6 +5053,12 @@ export default function p_GoldenTexts() {
           text(' So, Rhea. Are you still hearing those voices? ');
         }
         text(' ');
+        if (t.girlids === 56) {
+          text(
+            ' After you came to my household, desperately asking me to take you in, how… did you talk to Iryna about that? (Laughs) To my surprise, she gave you up willingly, treating you almost like an asset. ',
+          );
+        }
+        text(' ');
       });
       html('<br><br>');
       if (t.girlids === 1 && t.ran === 1) {
@@ -5441,6 +5447,45 @@ export default function p_GoldenTexts() {
               " …It's strange. Even after everything that happened, I still find myself wondering about the true nature of what I've experienced. We've been through much. My mind's been through so much… Since everything started. <br>" +
                 '<br>' +
                 " I try to piece together what they were, where they came from… what they wanted. And you ask me if I still hear them, but… no. Not anymore. Not in any way that resembles what it used to be. I don't know if that's good or bad. If whatever they did to me down there in the dungeon made them stop, or if it is the Lord who's guided me into a new path.  ",
+            );
+          }
+          text('   ');
+          if (t.girlids === 56) {
+            html(
+              ' (Long pause) Let me start from the beginning. When I returned from Celior, she wanted to know everything. What I had learned about Roman Wernadskiy, Joseph... and, of course, you. <br>' +
+                '<br> I told her what I knew, and she spent a very long time thinking about it. <br><br>' +
+                " Eventually, she said she believed Roman had been killed by the Dagosa Cult, some two hundred years ago. She also suspected that the cult might somehow be connected to the Severance, somehow, though she wouldn't explain exactly why. <br>" +
+                '<br>' +
+                ' According to her, Joseph later stumbled upon the same enemy while trying to discover what had happened to Roman, and that was what doomed him. <br>' +
+                '<br>' +
+                " I didn't understand much of it at the time. I still don't, but some of what she said has begun to make more sense. <br>" +
+                '<br>' +
+                ' She was particularly interested in you, though. She said that if Ikaanos were to fall, any hope of restoring the SWG would fall with it, and that House Wernadskiy could not afford to stand without allies. She saw you as a possible ally.  <br>' +
+                '<br>' +
+                " To be frank, our house doesn't have many allies left. It's been politically and economically shrouded for the past century with very few resources left.  <br>" +
+                '<br>' +
+                ' (Takes a sip from her drink) She told me that I would soon have to fulfill my duty to the family. I knew what she meant, of course. She has been preparing me for that possibility since I was a little girl. <br>' +
+                '<br> I also told her about our kiss. <br><br>' +
+                ' I expected a lecture in response. Or at least one of those long, disappointed silences she is so good at. Instead, she just smiled. Not a polite smile; she seemed genuinely pleased, which actually surprised me. <br>' +
+                '<br>' +
+                ' She said that perhaps I was finally beginning to understand that duty and personal happiness need not always be enemies. <br>' +
+                '<br>' +
+                " I know Iryna can be manipulative, Sir. I am not quite as blind as I once was. She has a way of making her own wishes sound like 'the natural order of the universe'. She's very, very smart. <br>" +
+                '<br> (Takes a bit from her meal) <br><br>' +
+                ' But I do believe she sincerely regards the Dagosa Leader as an enemy. Whatever else she may be planning, there was nothing calculated about the way she spoke of him. For a moment, she sounded almost... afraid - and Iryna is not a woman who frightens easily. <br>' +
+                '<br> And all I know for certainty now is that House ',
+            );
+            show(s.pcLastName, '$pcLastName');
+            html(
+              ' and House Wernadskiy have a common enemy.  <br><br>' +
+                " (Long pause) I actually think Iryna would offer herself to you if she believed it would benefit our House. And knowing her, she would probably call it a 'matter of family duty'. <br>" +
+                '<br>' +
+                ' I based that assumption on the fact that she speaks of you differently now. Your accomplishments, your position and what you have managed to build... she seems to regard them as proof that you possess qualities our House are currently lacking. <br>' +
+                '<br>' +
+                ' Grandmother has always believed that bloodlines matter, but lately she has become rather interested in what might come of joining ours with yours. <br>' +
+                '<br>' +
+                " But I believe it's something more than just a political union; I can tell it from that little sparkle in her eyes when she talks about you. Eh… It is difficult to explain, but I have seen it before when she discusses something she wants very badly and is trying not to show it. <br>" +
+                '<br><em> </em>',
             );
           }
           text('  ');

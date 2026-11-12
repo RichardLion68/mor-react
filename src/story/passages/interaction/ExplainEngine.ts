@@ -1,8 +1,8 @@
-// Migrated from Twine passage "ExplainEngine".
+// Migrated from Twine passage "ExplainEngine" (tags: nobr).
 import { el, html, include, random, s, show, t, text } from '../../api';
 import { addmins } from '../../widgets';
 
-export const meta = { name: 'ExplainEngine', tags: [] };
+export const meta = { name: 'ExplainEngine', tags: ['nobr'] };
 
 export default function p_ExplainEngine() {
   include('DiceRolls');
@@ -1280,7 +1280,7 @@ export default function p_ExplainEngine() {
             text(' ');
             if (s.descroll2 === 4) {
               text(' I know I could be your father. There’s an age difference. But I also know my way around a ');
-              if (s.age <= 9) {
+              if (s.age <= 19) {
                 text('teenage');
               } else {
                 text('young woman’s');
@@ -1770,7 +1770,7 @@ export default function p_ExplainEngine() {
             }
             text(' ');
             if (s.descroll2 === 5) {
-              text('You… You sound… Really… Twised…');
+              text('You… You sound… Really twisted…');
             }
             text(' ');
           }

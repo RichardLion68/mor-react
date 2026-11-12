@@ -7105,64 +7105,115 @@ export default function p_AskEngine() {
         text(' ');
         if (t.blocksex !== true && t.blocksex2 !== true) {
           text(' ');
-          if (s.descroll2 === 1) {
-            el('b', {}, () => {
-              show(s.girlname, '$girlname');
-              text(':');
-            });
-            html(
-              ' <em>' +
-                'I don’t want anything else than to have your cock deep inside my ass, ramming me over and over.</em>',
-            );
-          }
-          text(' ');
-          if (s.descroll2 === 2) {
-            el('b', {}, () => {
-              show(s.girlname, '$girlname');
+          if (t.npc.girlid === 56) {
+            text(' ');
+            el('strong', {}, () => {
+              show(t.girlname, '_girlname');
               text(':');
             });
             text(' ');
             el('em', {}, () => {
-              text('I hope to become your whip-slave, ');
-              show(s.callname, '$callname');
-              text('. For the rest of my life. Complete servitude is my only wish.');
-            });
-          }
-          text(' ');
-          if (s.descroll2 === 3) {
-            el('b', {}, () => {
-              show(s.girlname, '$girlname');
-              text(':');
-            });
-            html(' <em>You know I dream of nothing else than to serve you. For the rest of my life.</em>');
-          }
-          text(' ');
-          if (s.descroll2 === 4) {
-            el('b', {}, () => {
-              show(s.girlname, '$girlname');
-              text(':');
+              text(' ');
+              if (s.descroll2 === 1) {
+                text('I have no other dream than offering my body to House ');
+                show(s.pcLastName, '$pcLastName');
+                text('.');
+              }
+              text(' ');
+              if (s.descroll2 === 2) {
+                text(
+                  "Our Houses have joined, you own me, and are free to use me in any way you want. My only dream is to fulfill my grandmother's wish.",
+                );
+              }
+              text(' ');
+              if (s.descroll2 === 3) {
+                text(
+                  '(Lustful smile) I have come to understand my ultimate purpose, what Grandmother intended me for. My only dream is to offer my young body to you, ',
+                );
+                show(s.callname, '$callname');
+                text(
+                  '. I take pleasure in getting rammed by your cock and swallowing your load. There is nothing more I want.',
+                );
+              }
+              text(' ');
+              if (s.descroll2 === 4) {
+                text('All I want is your manhood inside my tight body, ');
+                show(s.callname, '$callname');
+                text('. That is my only true purpose in life. ');
+              }
+              text(' ');
+              if (s.descroll2 === 5) {
+                text('My only dream is to continue being your cum-bucket, ');
+                show(s.callname, '$callname');
+                text('. Grandmother sold me to House ');
+                show(s.pcLastName, '$pcLastName');
+                text(' and you are therefore free to use my body in any depraved way imaginable. ');
+              }
+              text(' ');
             });
             text(' ');
-            el('em', {}, () => {
-              text('You know the answer to that, ');
-              show(s.callname, '$callname');
-              text('. I want you to use my body in any way you want - every day for the rest of my life!');
-            });
-          }
-          text(' ');
-          if (s.descroll2 === 5) {
-            el('b', {}, () => {
-              show(s.girlname, '$girlname');
-              text(':');
-            });
+          } else {
             text(' ');
-            el('em', {}, () => {
-              text(
-                'There’s nothing else I want than to taste your hot cum each morning and feel your huge cock inside my little asshole. You know that ',
+            if (s.descroll2 === 1) {
+              el('b', {}, () => {
+                show(s.girlname, '$girlname');
+                text(':');
+              });
+              html(
+                ' <em>' +
+                  'I don’t want anything else than to have your cock deep inside my ass, ramming me over and over.</em>',
               );
-              show(s.callname, '$callname');
-              text('.');
-            });
+            }
+            text(' ');
+            if (s.descroll2 === 2) {
+              el('b', {}, () => {
+                show(s.girlname, '$girlname');
+                text(':');
+              });
+              text(' ');
+              el('em', {}, () => {
+                text('I hope to become your whip-slave, ');
+                show(s.callname, '$callname');
+                text('. For the rest of my life. Complete servitude is my only wish.');
+              });
+            }
+            text(' ');
+            if (s.descroll2 === 3) {
+              el('b', {}, () => {
+                show(s.girlname, '$girlname');
+                text(':');
+              });
+              html(' <em>You know I dream of nothing else than to serve you. For the rest of my life.</em>');
+            }
+            text(' ');
+            if (s.descroll2 === 4) {
+              el('b', {}, () => {
+                show(s.girlname, '$girlname');
+                text(':');
+              });
+              text(' ');
+              el('em', {}, () => {
+                text('You know the answer to that, ');
+                show(s.callname, '$callname');
+                text('. I want you to use my body in any way you want - every day for the rest of my life!');
+              });
+            }
+            text(' ');
+            if (s.descroll2 === 5) {
+              el('b', {}, () => {
+                show(s.girlname, '$girlname');
+                text(':');
+              });
+              text(' ');
+              el('em', {}, () => {
+                text(
+                  'There’s nothing else I want than to taste your hot cum each morning and feel your huge cock inside my little asshole. You know that ',
+                );
+                show(s.callname, '$callname');
+                text('.');
+              });
+            }
+            text(' ');
           }
           text(' ');
         } else {

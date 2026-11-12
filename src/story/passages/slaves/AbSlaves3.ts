@@ -2140,7 +2140,7 @@ export default function p_AbSlaves3() {
               el('div', { class: 'ab2 ulsmall' }, () => {
                 if (t.npc.status <= 3 && t.npc.bondage <= 0 && t.npc.girlid !== 353 && t.tasksok === true) {
                   text(' ');
-                  if (s.mch.yardslot10.other5 <= 740) {
+                  if (s.mch.yardslot10.other5 <= 74) {
                     text(' ');
                     link('send off! (kah)', 'MScaving', () => {
                       s.mscaving = 1005;
@@ -2230,7 +2230,7 @@ export default function p_AbSlaves3() {
               el('div', { class: 'ab2 ulsmall' }, () => {
                 if (t.npc.status <= 3 && t.npc.bondage <= 0 && t.npc.girlid !== 353 && t.tasksok === true) {
                   text(' ');
-                  if (s.mch.yardslot11.other5 <= 740) {
+                  if (s.mch.yardslot11.other5 <= 74) {
                     text(' ');
                     link('send off! (silf)', 'MScaving', () => {
                       s.mscaving = 1006;
@@ -2332,7 +2332,7 @@ export default function p_AbSlaves3() {
               el('div', { class: 'ab2 ulsmall' }, () => {
                 if (t.npc.status <= 3 && t.npc.bondage <= 0 && t.npc.girlid !== 353 && t.tasksok === true) {
                   text(' ');
-                  if (s.mch.yardslot20.other5 <= 7400) {
+                  if (s.mch.yardslot20.other5 <= 74) {
                     text(' ');
                     link('send off! (dar)', 'MScaving', () => {
                       s.mscaving = 1007;

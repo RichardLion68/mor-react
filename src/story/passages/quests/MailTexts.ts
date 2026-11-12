@@ -250,5 +250,23 @@ export default function p_MailTexts() {
       );
       s.hawaii = 1;
     }
+    text(' ');
+    if (s.action === 15) {
+      el('div', { class: 'written' }, () => {
+        text(' Dear ');
+        show(s.mctitle, '$mctitle');
+        html(
+          '! <br>' +
+            " I'd like to invite you to dinner at the Golden Dragon at Crystal Hills, where we can discuss the recent expedition, its findings and what has transpired since your return. <br>" +
+            "<br> I'll be awaiting you at 5 PM. <br><br> Iryna Wernadska ",
+        );
+      });
+      html('<br><br>');
+      s.missiontake = true;
+      include('Journal');
+      text(' ');
+      s.quest_bro = 52;
+      text(' ');
+    }
   });
 }

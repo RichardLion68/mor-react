@@ -10,7 +10,7 @@ export default function p_EnemyPic() {
     text('  ');
     t.enemysex = s.enemy1_sex;
     text('  ');
-    if (s.enemy1_taken === 1) {
+    if (s.enemy1_taken === 1 || (s.combat >= 200 && s.enemy1_health <= 0)) {
       t.type2 = 0;
     }
     text(' ');
@@ -941,6 +941,18 @@ export default function p_EnemyPic() {
       if (t.type2 === 217) {
         text(' ');
         image(s.imgpath + 'Combat/eriflepunk.png');
+        text(' ');
+      }
+      text(' ');
+      if (t.type2 === 218) {
+        text(' ');
+        image(s.imgpath + 'Combat/emutant1.png');
+        text(' ');
+      }
+      text(' ');
+      if (t.type2 === 219) {
+        text(' ');
+        image(s.imgpath + 'Combat/ebro.png');
         text(' ');
       }
     });

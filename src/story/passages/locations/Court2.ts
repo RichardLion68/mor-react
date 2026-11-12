@@ -2716,7 +2716,7 @@ export default function p_Court2() {
                       'Liberty (Ikaanos):</strong> <div class="green">+1.</div></li>',
                   );
                   s.faction.ikaanos.lib += 1;
-                  s.faction.ikaanos.corr -= 1;
+                  s.faction.ikaanos.corruption -= 1;
                 } else if (s.weatherroll <= 6) {
                   html(
                     '<li><strong>Liberty (Ikaanos):</strong> <div class="green">+1.</div></li><li><strong>' +

@@ -1086,6 +1086,10 @@ export default function p_IniTop() {
       t.npc.singing = 22;
     }
     text(' ');
+    if (t.npc.girlid === 56) {
+      t.npc.singing = 30;
+    }
+    text(' ');
     if (t.npc.girlid === 209) {
       t.npc.singing = 45;
     }

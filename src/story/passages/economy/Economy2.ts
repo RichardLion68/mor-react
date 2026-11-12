@@ -645,7 +645,6 @@ export default function p_Economy2() {
   text(' ');
   if (s.foodm === 1) {
     s.foodstuffadd -= 1;
-    s.credtot -= 1;
   }
   text(' ');
   if (s.foodm === 2) {
@@ -992,17 +991,13 @@ export default function p_Economy2() {
   t.drainshow += t.mainshow;
   text('   ');
   if (s.quest_cat >= 25) {
+    text(' ');
     t.otherincshow += 125;
+    text(' ');
     s.cashtot += 125;
-    t.catbus += 125;
-    t.busshow += 125;
-    if (s.mcrel.faith === 8 && s.mcrel.devotion >= 50) {
-      t.otherincshow += 10;
-      s.cashtot += 10;
-      t.busshow += 10;
-      t.islambus += 10;
-      t.catbus += 10;
-    }
+    text(' ');
+    t.retabus += 125;
+    text(' ');
   }
   text(' ');
   if (s.retainer === 1) {
@@ -2429,6 +2424,11 @@ export default function p_Economy2() {
             s.cashtot += 25;
             t.acashow += 25;
           }
+          text('  ');
+          if (t.testnpc.traitswg >= 1) {
+            s.cashtot += 40;
+            t.acashow += 40;
+          }
           text(' ');
         }
         text('  ');
@@ -2741,6 +2741,10 @@ export default function p_Economy2() {
         text(' ');
         t.famgold = Math.round(t.famgold);
         text(' ');
+        if (t.famgold >= 10000) {
+          t.famgold = 10000;
+        }
+        text(' ');
         if (t.testnpc.prostloc >= 2) {
           t.totgold += 10;
         }
@@ -2803,6 +2807,16 @@ export default function p_Economy2() {
         text(' ');
         if (s.faction.ikaanos.corruption >= 90) {
           t.totgold *= 1.5;
+        }
+        text(' ');
+        if (t.testnpc.traitnobi >= 100) {
+          text(' ');
+          t.totgold *= 3.5;
+          text(' ');
+        } else if (t.testnpc.traitnobi >= 50) {
+          text(' ');
+          t.totgold *= 2;
+          text(' ');
         }
         text(' ');
         t.totgold = Math.round(t.totgold);

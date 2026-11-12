@@ -2964,6 +2964,12 @@ export default function p_MScaving() {
               text(' ');
             }
             text(' ');
+            if (s.mscaving === 21 && s.credit <= 9999 && s.quest_bro === 28) {
+              text(' ');
+              link("Use Irnya's invitation", 'Palace');
+              text(' ');
+            }
+            text(' ');
             if (s.mscaving === 24) {
               text('  ');
               if (s.adpos !== 1) {

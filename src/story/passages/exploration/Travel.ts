@@ -1,5 +1,6 @@
 // Migrated from Twine passage "Travel" (tags: no-transition menu out).
 import { action, el, goto, html, image, include, link, random, s, show, t, text } from '../../api';
+import { addhours } from '../../widgets';
 
 export const meta = { name: 'Travel', tags: ['no-transition', 'menu', 'out'] };
 
@@ -10,7 +11,18 @@ export default function p_Travel() {
         el('div', { class: 'story' }, () => {
           include('GirlCheck');
           s.pic = 0;
-          html('<div class="headsign">RED RIVER</div>');
+          if (s.kah_captain === undefined) {
+            text('  ');
+            s.kah_captain = random(1, 6);
+            text(' ');
+          }
+          el('div', { class: 'headsign' }, () => {
+            if (s.wopos === 170) {
+              text('Kahill river');
+            } else {
+              text('RED RIVER');
+            }
+          });
           if (s.travel === 1) {
             html(
               " You're standing at the old piers of Darkmere's Ferry.  <br><br>" +
@@ -62,13 +74,20 @@ export default function p_Travel() {
                   });
                   html('<br>');
                 });
-                html('<div class="vendorleft"> <p class="ulvendorown">Kingsport</p>  </div>');
+                html('<div class="vendorleft"> <p class="ulvendorown">Kingsport</p> </div>');
               });
             });
           }
           text(' ');
           if (s.travel === 99) {
             text(' Do you want to leave your current location? ');
+            if (s.wopos === 170) {
+              html(
+                '<br><br>' +
+                  " The captain who brought you to Gritter's Cove is waiting by the boat, ready to depart as agreed.",
+              );
+            }
+            text(' ');
           }
         });
         el('div', { class: 'pic' }, () => {
@@ -252,11 +271,34 @@ export default function p_Travel() {
           el('div', { class: 'alt1' }, () => {
             include('OptionsMain');
             text(' ');
-            if (s.travel === 99) {
+            if (s.travel === 99 && s.wopos !== 170) {
               text(' ');
               action('Yes. Set sail!', () => {
                 goto('NRiver');
                 delete s.travel;
+                s.paddle = true;
+              });
+              text(' ');
+            }
+            text(' ');
+            if (s.travel === 99 && s.wopos === 170) {
+              text(' ');
+              action('Yes. Set sail!', () => {
+                goto('NRiver');
+                delete s.travel;
+                s.paddle = true;
+                addhours(2);
+                s.daycount += 20;
+              });
+              text(' ');
+            }
+            text(' ');
+            if (s.wopos === 130) {
+              text(' ');
+              action("travel to Gritter's cove", () => {
+                goto('M4Scaving');
+                s.m4scaving = 16;
+                s.adpos = 0;
                 s.paddle = true;
               });
               text(' ');

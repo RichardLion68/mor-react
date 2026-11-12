@@ -753,7 +753,7 @@ export default function p_CombatEngine() {
             t.csnow = s.cs4_id;
             t.csam = s.cs4_traitammo;
           }
-          text(' ');
+          text('  ');
           if (s.round === 1) {
             t.cs_se = s.mc_se;
             if (s.masterhealth < s.mastermaxhealth) {
@@ -809,6 +809,152 @@ export default function p_CombatEngine() {
             t.curstr = s.cs4_str;
             t.aff = s.cs4_aff;
             t.curwill = s.cs4_will;
+          }
+          text(' ');
+          if (s.round === 1) {
+            text(' ');
+            t.cs_se = s.mc_se;
+            text(' ');
+            if (s.masterhealth < s.mastermaxhealth) {
+              t.healthlow = true;
+            }
+            text(' ');
+            t.curstr = s.masterstrength;
+            text(' ');
+            t.curwill = s.masterwill;
+            text(' ');
+            t.actnpc = -99;
+            text(' ');
+            t.ironorder = s.mctraitiron;
+            text(' ');
+          }
+          text(' ');
+          if (s.round === 2) {
+            text(' ');
+            t.cs_se = s.cs1_se;
+            text(' ');
+            if (s.cs1_health < s.cs1_maxh) {
+              t.healthlow = true;
+            }
+            text(' ');
+            t.combatid = s.cs1_girlid;
+            text(' ');
+            t.traitrel = s.cs1_rel;
+            text(' ');
+            t.curstr = s.cs1_str;
+            text(' ');
+            t.aff = s.cs1_aff;
+            text(' ');
+            t.curwill = s.cs1_will;
+            text(' ');
+            t.combatprow = s.cs1_combatprow;
+            text(' ');
+            t.actnpc = s.cs1_actnpc;
+            text(' ');
+            t.happiness = s.cs1_happiness;
+            text(' ');
+            t.rangedw = s.cs1_rweapon;
+            text(' ');
+            t.ironorder = s.cs1_traitiron;
+            text(' ');
+            t.traitstima = s.cs1_traitstima;
+            text(' ');
+          }
+          text(' ');
+          if (s.round === 3) {
+            text(' ');
+            t.cs_se = s.cs2_se;
+            text(' ');
+            if (s.cs2_health < s.cs2_maxh) {
+              t.healthlow = true;
+            }
+            text(' ');
+            t.combatid = s.cs2_girlid;
+            text(' ');
+            t.traitrel = s.cs2_rel;
+            text(' ');
+            t.curstr = s.cs2_str;
+            text(' ');
+            t.aff = s.cs2_aff;
+            text(' ');
+            t.curwill = s.cs2_will;
+            text(' ');
+            t.combatprow = s.cs2_combatprow;
+            text(' ');
+            t.actnpc = s.cs2_actnpc;
+            text(' ');
+            t.happiness = s.cs2_happiness;
+            text(' ');
+            t.rangedw = s.cs2_rweapon;
+            text(' ');
+            t.ironorder = s.cs2_traitiron;
+            text(' ');
+            t.traitstima = s.cs2_traitstima;
+            text(' ');
+          }
+          text(' ');
+          if (s.round === 4) {
+            text(' ');
+            t.cs_se = s.cs3_se;
+            text(' ');
+            if (s.cs3_health < s.cs3_maxh) {
+              t.healthlow = true;
+            }
+            text(' ');
+            t.combatid = s.cs3_girlid;
+            text(' ');
+            t.traitrel = s.cs3_rel;
+            text(' ');
+            t.curstr = s.cs3_str;
+            text(' ');
+            t.aff = s.cs3_aff;
+            text(' ');
+            t.curwill = s.cs3_will;
+            text(' ');
+            t.combatprow = s.cs3_combatprow;
+            text(' ');
+            t.actnpc = s.cs3_actnpc;
+            text(' ');
+            t.happiness = s.cs3_happiness;
+            text(' ');
+            t.rangedw = s.cs3_rweapon;
+            text(' ');
+            t.ironorder = s.cs3_traitiron;
+            text(' ');
+            t.traitstima = s.cs3_traitstima;
+            text(' ');
+          }
+          text(' ');
+          if (s.round === 5) {
+            text(' ');
+            t.cs_se = s.cs4_se;
+            text(' ');
+            if (s.cs4_health < s.cs4_maxh) {
+              t.healthlow = true;
+            }
+            text(' ');
+            t.combatid = s.cs4_girlid;
+            text(' ');
+            t.traitrel = s.cs4_rel;
+            text(' ');
+            t.curstr = s.cs4_str;
+            text(' ');
+            t.aff = s.cs4_aff;
+            text(' ');
+            t.curwill = s.cs4_will;
+            text(' ');
+            t.combatprow = s.cs4_combatprow;
+            text(' ');
+            t.actnpc = s.cs4_actnpc;
+            text(' ');
+            t.happiness = s.cs4_happiness;
+            text(' ');
+            t.rangedw = s.cs4_rweapon;
+            text(' ');
+            t.ironorder = s.cs4_traitiron;
+            text(' ');
+            t.traitstima = s.cs4_traitstima;
+            text(' ');
           }
           text('   ');
           if (s.round <= 5 && t.combatid === 30 && t.aff >= 60 && s.equipped !== 'cybercannon') {

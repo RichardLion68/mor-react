@@ -339,25 +339,25 @@ export default function p_OrgEngine() {
       text(' ');
       t.callorg = 'Legendary';
       text(' ');
-      t.affinc += 2;
+      t.incaff += 2;
       text(' ');
     } else if (s.arousal >= 20) {
       text(' ');
       t.callorg = 'Massive';
       text(' ');
-      t.affinc += 1;
+      t.incaff += 1;
       text(' ');
     } else if (s.arousal >= 18) {
       text(' ');
       t.callorg = 'Powerful';
       text(' ');
-      t.affinc += 1;
+      t.incaff += 1;
       text(' ');
     } else if (s.arousal >= 16) {
       text(' ');
       t.callorg = 'Intense';
       text(' ');
-      t.affinc += random(0, 1);
+      t.incaff += random(0, 1);
       text(' ');
     } else if (s.arousal >= 12) {
       text(' ');
@@ -1357,8 +1357,18 @@ export default function p_OrgEngine() {
       s.willpower -= 1;
       text(' ');
     }
+    text('  ');
+    if (t.bondorg === true || t.whiporg === true) {
+      text(' ');
+      t.kalic = t.ran1;
+      text(' ');
+    } else {
+      text(' ');
+      t.kalic = 0;
+      text(' ');
+    }
     text(' ');
-    if (s.arousal >= 25) {
+    if (s.arousal >= 25 && t.kalic <= 2) {
       text(' ');
       if (t.npc.traitkali !== 100) {
         html('<br><br>');

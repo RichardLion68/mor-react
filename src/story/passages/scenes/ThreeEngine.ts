@@ -155,6 +155,28 @@ export default function p_ThreeEngine() {
               t.smrthree = true;
               text(' ');
             }
+            text(' ');
+            t.excuseme = true;
+            text('  ');
+            if (t.npc.girlid === 56 && t.other.girlid === 45) {
+              text(' ');
+              t.excuseme2 = true;
+              text(' ');
+              t.three = 'three6';
+              text(' ');
+              t.brothree = true;
+              text(' ');
+            }
+            text(' ');
+            if (t.npc.girlid === 45 && t.other.girlid === 56) {
+              text(' ');
+              t.three = 'three6';
+              text(' ');
+              t.pos = 'b';
+              text(' ');
+              t.brothree = true;
+              text(' ');
+            }
             text('  ');
           }
           text('  ');
@@ -353,6 +375,12 @@ export default function p_ThreeEngine() {
                               if (t.npc.girlid === 11) {
                                 s.others.push(52);
                               }
+                              if (t.npc.girlid === 56) {
+                                s.others.push(45);
+                              }
+                              if (t.npc.girlid === 45) {
+                                s.others.push(56);
+                              }
                               el('div', { class: 'ab1 lighthover' }, () => {
                                 if (s.others.includes(t.other.girlid)) {
                                   hovertip('available scenes!', () => {
@@ -537,6 +565,12 @@ export default function p_ThreeEngine() {
                               }
                               if (t.npc.girlid === 11) {
                                 s.others.push(52);
+                              }
+                              if (t.npc.girlid === 56) {
+                                s.others.push(45);
+                              }
+                              if (t.npc.girlid === 45) {
+                                s.others.push(56);
                               }
                               el('div', { class: 'ab1 lighthover' }, () => {
                                 if (s.others.includes(t.other.girlid)) {

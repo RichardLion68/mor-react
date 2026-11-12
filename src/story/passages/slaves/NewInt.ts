@@ -6,7 +6,7 @@ export const meta = { name: 'NewInt', tags: ['nobr'] };
 export default function p_NewInt() {
   el('div', { class: 'row' }, () => {
     el('div', { class: 'resholdersmall' }, () => {
-      if (s.occult3 >= 100) {
+      if (s.occult3 >= 100 && t.nospells === undefined) {
         text(' ');
         t.mind = true;
         text(' ');
@@ -41,7 +41,7 @@ export default function p_NewInt() {
       }
     });
     el('div', { class: 'resholdersmall' }, () => {
-      if (s.occult6 >= 100) {
+      if (s.occult6 >= 100 && t.nospells === undefined) {
         text(' ');
         t.aff = true;
         text(' ');

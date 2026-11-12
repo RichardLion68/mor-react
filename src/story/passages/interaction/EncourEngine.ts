@@ -2780,7 +2780,7 @@ export default function p_EncourEngine() {
     }
     text(' ');
   }
-  text(' ');
+  text('  ');
   if (s.action === 16) {
     text(' ');
     if (s.adpos === 0) {
@@ -3066,6 +3066,13 @@ export default function p_EncourEngine() {
           );
         }
         text(' ');
+      } else if (t.npc.girlid === 56) {
+        text(' ');
+        s.tpic = 1;
+        html(
+          " Kateryna… I've given this a lot of thought. The only way I can truly protect you is if you sign yourself over to me. You're still a free woman. That can get you into trouble. With your grandmother, with other factions… Trust me on this. I know how to 'play the game'. <br>" +
+            '<br> Sign this slave contract, and your future will be safe here at my household. ',
+        );
       } else {
         text(' ');
         if (t.ran === 1) {
@@ -3138,6 +3145,18 @@ export default function p_EncourEngine() {
           } else {
             text(
               ' Well, alright. I had a really fucking hard time before meeting you. Things here seems okay. I accept. But don’t try anything, okay? ',
+            );
+          }
+          text(' ');
+        } else if (t.npc.girlid === 56) {
+          text(' ');
+          if (t.npc.likesadist >= 60) {
+            text(
+              ' I… Have wanted to become your slave ever since you grabbed my body at the fireplace in Celior. I knew then, deep inside, that my fate was meant to be formed by a strong and resourceful man. (Smiles) I accept. I understand it is my destiny. ',
+            );
+          } else {
+            text(
+              " Oh… Well, technically, I've been a slave ever since I was born. I really don't know anything else, even if I grew up surrounded by wealth and servants. Your words are comforting… I… accept. Maybe I don’t have any other choice.  ",
             );
           }
           text(' ');

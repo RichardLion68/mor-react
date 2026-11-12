@@ -597,7 +597,9 @@ export default function p_SeduceText() {
           );
         }
         text(' ');
-        s.arousal += 1;
+        if (s.arousal < t.sedarousalcap) {
+          s.arousal += 1;
+        }
         text(' ');
       }
       text(' ');
@@ -615,7 +617,9 @@ export default function p_SeduceText() {
       text(' ');
       s.kissround += 1;
       text(' ');
-      s.arousal += 1;
+      if (s.arousal < t.sedarousalcap) {
+        s.arousal += 1;
+      }
       text(' ');
       s.action = 1;
       text(' ');
@@ -1238,7 +1242,9 @@ export default function p_SeduceText() {
       text(' ');
       s.refuse10 = false;
       text(' ');
-      s.arousal += 2;
+      if (s.arousal < t.sedarousalcap) {
+        s.arousal += 2;
+      }
       text(' ');
       s.action = 2;
       text(' ');
@@ -2458,8 +2464,10 @@ export default function p_SeduceText() {
         if (s.descroll <= 2) {
           text('By now, feelings of submissive arousal and lust entwine ');
           show(s.girlnames, '$girlnames');
-          text(' mind. The girl’s entire body begs you to take command and fuck her hard.');
-          s.arousal += 2;
+          text(' mind. The girl’s entire body begs you to take command and fuck her hard. ');
+          if (s.arousal < t.sedarousalcap) {
+            s.arousal += 2;
+          }
           if (s.likesadist <= 19) {
             s.likesadist += 1;
           }
@@ -2492,7 +2500,9 @@ export default function p_SeduceText() {
       text(' ');
       s.aggroround += 1;
       text(' ');
-      s.arousal += 2;
+      if (s.arousal < t.sedarousalcap) {
+        s.arousal += 2;
+      }
       text(' ');
       s.pain += 1;
       text(' ');
@@ -3326,7 +3336,9 @@ export default function p_SeduceText() {
           text(
             "The girl gives you an affectionate look that shows her willingness to take this one step further. There's no mistake - you've succeeded in enticing the girl's yearning for intimacy, and you should choose your next step carefully. ",
           );
-          s.arousal += 1;
+          if (s.arousal < t.sedarousalcap) {
+            s.arousal += 1;
+          }
         }
         text(' ');
         if (s.descroll === 2) {
@@ -3358,7 +3370,9 @@ export default function p_SeduceText() {
       text(' ');
       s.action = 4;
       text(' ');
-      s.arousal += 1;
+      if (s.arousal < t.sedarousalcap) {
+        s.arousal += 1;
+      }
       text(' ');
       if (s.arousal <= -1) {
         s.arousal = 0;

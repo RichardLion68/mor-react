@@ -6,7 +6,10 @@ export const meta = { name: 'Library', tags: ['gray', 'no-transition', 'menu'] }
 export default function p_Library() {
   el('div', { id: 'borderwrapem' }, () => {
     el('div', { id: 'wrapper' }, () => {
-      html('<div class="headsign">library books</div>');
+      if (s.action !== 999) {
+        html('<div class="headsign">library books</div>');
+      }
+      text(' ');
       if (
         s.ownprowler !== 1 &&
         s.quest_bro !== 2 &&
@@ -28,6 +31,7 @@ export default function p_Library() {
         s.action = 99;
         text(' ');
       }
+      text(' ');
       if (s.action === 99) {
         html(
           '<div class="tex18px"> <br><br><br> <center> <em><strong>' +
@@ -109,6 +113,17 @@ export default function p_Library() {
                     popup('QuestTexts');
                   },
                 );
+              });
+            }
+          });
+          el('div', { class: 'libbooks' }, () => {
+            if (s.ownwmap >= 1 || s.state === 0) {
+              el('div', { class: 'lighthover' }, () => {
+                imageLink(s.imgpath + 'Stuff/books/wmap.png', 'Library', () => {
+                  s.action = 999;
+                  s.openbook = true;
+                  s.noclick = true;
+                });
               });
             }
           });
@@ -283,7 +298,7 @@ export default function p_Library() {
         });
       }
       text('  ');
-      if (s.action >= 1 && s.action !== 99) {
+      if (s.action >= 1 && s.action !== 99 && s.action !== 999) {
         text(' ');
         if (s.showletteri === undefined) {
           text(' ');
@@ -302,6 +317,14 @@ export default function p_Library() {
           el('div', { class: 'libright' }, () => {
             t.side = 2;
             include('LibTexts');
+          });
+        });
+      } else if (s.action === 999) {
+        el('div', { class: 'nudge26left' }, () => {
+          el('div', { class: 'worldmap' }, () => {
+            el('div', { class: 'worldmap-inner' }, () => {
+              image(s.imgpath + 'Stuff/wmap1.jpg');
+            });
           });
         });
       }

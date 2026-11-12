@@ -264,7 +264,7 @@ export default function p_GirlDoEngine() {
                   }
                   text(' ');
                   if (t.capran === 3) {
-                    text("Don't think for a second I'll become your pet. Just end me off to the mines or whatever.");
+                    text("Don't think for a second I'll become your pet. Just send me off to the mines or whatever.");
                   }
                   text(' ');
                   if (t.capran === 4) {
@@ -2317,11 +2317,8 @@ export default function p_GirlDoEngine() {
             text(' ');
             if (s.phase1spec2 === false) {
               html('<br><br>');
-              el('em', {}, () => {
-                html('Your <strong>Influence (+5)</strong> has increased thanks to ');
-                show(s.girlname, '$girlname');
-                text(' great efforts!');
-              });
+              show(s.girlnames, '$girlnames');
+              html(' efforts has increased your <strong>Influence (+5)</strong>!');
               s.credit += 5;
               text(' ');
               s.phase1spec2 = true;
@@ -3216,32 +3213,26 @@ export default function p_GirlDoEngine() {
             text(' ');
             if (s.descroll === 1 && s.phase2spec1 === false) {
               html('<br><br>');
-              if (s.girlroll !== 2) {
+              if (s.girlroll !== 2 && s.av_str <= 79) {
                 text(' ');
-                el('b', {}, () => {
-                  el('em', {}, () => {
-                    show(s.girlnames, '$girlnames');
-                    html(' discipline has increased her <strong>STRENGTH</strong> by one point!');
-                  });
-                });
-                text(' ');
+                show(s.girlnames, '$girlnames');
+                html(' discipline has increased her <strong>STRENGTH (+1)</strong>! ');
                 s.av_str += 1;
+                text(' ');
                 s.tempstamina -= 5;
+                text(' ');
                 if (s.tempstamina <= 0) {
                   s.tempstamina = 2;
                 }
+                text(' ');
               }
               text(' ');
-              if (s.girlroll === 2) {
+              if (s.girlroll === 2 && s.av_ranged <= 119) {
                 text(' ');
-                el('b', {}, () => {
-                  el('em', {}, () => {
-                    show(s.girlnames, '$girlnames');
-                    html(' studies have increased her <strong>Ranged combat</strong> skill by one point!');
-                  });
-                });
-                text(' ');
+                show(s.girlnames, '$girlnames');
+                html(' studies have increased her <strong>Ranged combat skill (+1)!</strong> ');
                 s.av_ranged += 1;
+                text(' ');
               }
               text(' ');
               s.phase2spec1 = true;
@@ -4192,10 +4183,10 @@ export default function p_GirlDoEngine() {
             );
             s.sedpos = 40;
             text(' ');
-            if (s.phase3spec1 === false && s.descroll === 1) {
+            if (s.phase3spec1 === false && s.descroll === 1 && s.av_dex <= 119) {
               html('<br><br>');
               show(s.girlnames, '$girlnames');
-              html(' <strong>DEXTERITY</strong> increases by one point! ');
+              html(' <strong>DEXTERITY (+1)</strong> has increased! ');
               s.phase3spec1 = true;
               s.av_dex += 1;
               text(' ');
@@ -4334,7 +4325,7 @@ export default function p_GirlDoEngine() {
               );
             }
             text(' ');
-            if (s.weatherroll === 4 || s.weatherrol === 5) {
+            if (s.weatherroll === 4 || s.weatherroll === 5) {
               text(
                 'She’s currently taking the trash out, but hurries through the yard as the nightly shadows seem to almost come alive around her. ',
               );
@@ -4378,7 +4369,7 @@ export default function p_GirlDoEngine() {
         if (s.girlroll === 5) {
           if (s.masterlove >= 40 || s.willpower <= 9 || s.likesadist >= 40) {
             text(
-              'However, she’s recently finished her last work for tonight and is now following you around the house, indicating that she’s ready to preform her sexual responsibility if you’d crave for it. ',
+              'However, she’s recently finished her last work for tonight and is now following you around the house, indicating that she’s ready to perform her sexual responsibility if you’d crave for it. ',
             );
           } else {
             text('She’s currently using her last energy to clean the hallway one more time before bedtime.');

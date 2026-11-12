@@ -63,6 +63,8 @@ export default function p_SellSystem() {
     text(' ');
     t.dancing = s.ran_dancing + 11;
     text(' ');
+    t.per = s.ran_per + 5;
+    text(' ');
     t.aca = s.ran_aca + 10;
     text(' ');
     t.tech = s.ran_tech + 10;
@@ -86,6 +88,8 @@ export default function p_SellSystem() {
     t.traitextro = s.ran_traitextro;
     text(' ');
     t.traitfem = s.ran_traitfem;
+    text(' ');
+    t.traitwork = s.ran_traitwork;
     text(' ');
     if (s.ran_pussyxp <= 0) {
       text(' ');
@@ -641,6 +645,10 @@ export default function p_SellSystem() {
       t.money += 2000;
     }
     text(' ');
+    if (t.body >= 7) {
+      t.money += 800;
+    }
+    text(' ');
     if (t.ranged >= 80 || t.npc.melee >= 80) {
       text(' ');
       if (t.willpower <= 20) {
@@ -785,6 +793,12 @@ export default function p_SellSystem() {
   text(' ');
   if (t.dancing >= 120) {
     t.money += 2500;
+  }
+  text(' ');
+  if (t.per >= 25) {
+    text(' ');
+    t.money += t.per * 50;
+    text(' ');
   }
   text(' ');
   if (t.acro >= 30) {
@@ -1125,6 +1139,24 @@ export default function p_SellSystem() {
     text(' ');
   }
   text('  ');
+  if (t.traitwork >= 75) {
+    text(' ');
+    t.money += 1200;
+    text(' ');
+  }
+  text('  ');
+  if (t.traitperf >= 90) {
+    text(' ');
+    t.money += 1200;
+    text(' ');
+  }
+  text('  ');
+  if (t.traitmental >= 50) {
+    text(' ');
+    t.money -= 1500;
+    text(' ');
+  }
+  text('  ');
   if (t.traitaddict >= 1 && t.traitaddict <= 55) {
     text(' ');
     t.money -= 700;
@@ -1415,14 +1447,14 @@ export default function p_SellSystem() {
     text(' ');
   }
   text('  ');
-  if (t.aubidding !== true && s.state >= 1) {
+  if (t.aubidding !== true) {
     text(' ');
     if (t.daysa <= 2) {
-      t.money *= 0.35;
+      t.money *= 0.25;
     }
     text(' ');
     if (t.daysa === 3) {
-      t.money *= 0.5;
+      t.money *= 0.4;
     }
     text(' ');
     if (t.daysa === 4) {

@@ -325,6 +325,76 @@ export default function p_Bondagemaster() {
               });
             });
           }
+          text(' ');
+          if (
+            s.connorcheck === undefined &&
+            t.npc.girlid === 218 &&
+            (s.offcloth === 1 || (s.offcloth >= 2 && s.chance >= 1))
+          ) {
+            text('  ');
+            include('DiceRolls');
+            text(' ');
+            t.chance = s.masterstealth;
+            text(' ');
+            t.chance += 40;
+            text(' ');
+            t.chance -= s.skillroll;
+            text(' ');
+            t.chance -= s.npc.av23.int;
+            text(' ');
+            t.stealth = true;
+            text(' ');
+            for (t.con of values(s.npc)) {
+              text(' ');
+              if (
+                t.con.state >= 1 &&
+                t.con.bondage <= 0 &&
+                t.con.girlid === 23 &&
+                t.con.likesadist <= 89 &&
+                t.npc.status !== 10 &&
+                t.con.health >= 5 &&
+                t.con.dayblock !== 409 &&
+                t.con.dayblock !== 413 &&
+                (t.con.busy === 0 ||
+                  t.con.dayblock === 15 ||
+                  t.con.dayblock === 17 ||
+                  t.con.dayblock === 0 ||
+                  t.con.dayblock === 14 ||
+                  t.con.dayblock === 15 ||
+                  t.con.dayblock === 999)
+              ) {
+                text(' ');
+                if (t.chance >= 1) {
+                  text(' ');
+                  include('Success');
+                  html('<br><br> Your dungeon session with ');
+                  show(t.girlname, '_girlname');
+                  text(' goes unnoticed by her father, Connor Sunderland. ');
+                } else {
+                  text(' ');
+                  goto('M4Scaving');
+                  text(' ');
+                  s.m4scaving = 10;
+                  text(' ');
+                  s.adpos = 0;
+                  text(' ');
+                  s.interacting = false;
+                  text(' ');
+                  s.cel_willpower = t.npc.willpower;
+                  text(' ');
+                  s.cel_masterlove = t.npc.masterlove;
+                  text(' ');
+                  s.cel_likesadist = t.npc.likesadist;
+                  text(' ');
+                }
+                text('  ');
+              }
+              text('  ');
+            }
+            text(' ');
+            s.connorcheck = true;
+            text(' ');
+          }
         });
         el('div', { class: 'pic' }, () => {
           include('Actives');
@@ -378,6 +448,12 @@ export default function p_Bondagemaster() {
               }
               text(' ');
               if (t.npc.status <= 2) {
+                text(' ');
+                t.bruteok = true;
+                text(' ');
+              }
+              text(' ');
+              if (t.npc.girlid === 56) {
                 text(' ');
                 t.bruteok = true;
                 text(' ');

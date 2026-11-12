@@ -186,7 +186,7 @@ export default function p_FoPic() {
     text(' ');
   } else {
     text(' ');
-    if (t.curhp <= -15 && s.ironman >= 1) {
+    if (t.curhp <= -20 && s.ironman >= 1) {
       el('div', { class: 'baw' }, () => {
         image(s.imgpath + 'Combat/' + t.dir + '.png');
       });

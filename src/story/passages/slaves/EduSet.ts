@@ -403,7 +403,7 @@ export default function p_EduSet() {
                 } else {
                   show(t.npc.dancing, '_npc.dancing');
                 }
-                html(').<br> Charisma (cap: ');
+                html(').<br> Singing (Cap: 80).<br> Charisma (cap: ');
                 if (t.npc.charisma >= 101) {
                   text('100');
                 } else {

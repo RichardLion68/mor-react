@@ -133,6 +133,10 @@ export default function p_NewRan() {
   text(' ');
   s.ran_traitgstar = 0;
   text(' ');
+  s.ran_traitstima = 0;
+  text(' ');
+  s.ran_traitman = 0;
+  text(' ');
   s.ran_himp = 0;
   text('  ');
   s.ran_willpower = 0;
@@ -243,7 +247,7 @@ export default function p_NewRan() {
   text('  ');
   if (t.capto === true) {
     text('  ');
-    s.aback = either(1, 2, 1, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 14, 16, 17, 17, 17, 18, 18, 27);
+    s.aback = either(1, 2, 1, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 14, 16, 17, 17, 17, 18, 18, 19, 20, 23);
     text('  ');
     s.aback1 = either(1, 2, 3, 4, 6, 8, 10, 12, 15);
     text('  ');
@@ -285,6 +289,9 @@ export default function p_NewRan() {
         324,
         325,
         326,
+        327,
+        328,
+        329,
         330,
       );
       text(' ');
@@ -450,7 +457,7 @@ export default function p_NewRan() {
       text(' ');
       s.ran_ranged += random(12, 15);
       text(' ');
-      s.ran_melee += random(35, 40);
+      s.ran_melee += random(25, 40);
       text(' ');
       s.ran_dex += random(15, 25);
       text(' ');
@@ -478,7 +485,7 @@ export default function p_NewRan() {
       text(' ');
       s.ran_str += random(5, 30);
       text(' ');
-      s.ran_dex += random(15, 35);
+      s.ran_dex += random(10, 35);
       text(' ');
       s.ran_maxstamina += random(5, 15);
       text(' ');
@@ -508,11 +515,11 @@ export default function p_NewRan() {
       text(' ');
       s.ran_ranged += random(15, 20);
       text(' ');
-      s.ran_melee += random(40, 65);
+      s.ran_melee += random(40, 60);
       text(' ');
-      s.ran_str += random(15, 45);
+      s.ran_str += random(10, 35);
       text(' ');
-      s.ran_dex += random(15, 45);
+      s.ran_dex += random(10, 35);
       text(' ');
       s.ran_maxstamina += random(15, 25);
       text(' ');
@@ -524,7 +531,7 @@ export default function p_NewRan() {
       text(' ');
       s.ran_warfame += 25;
       text(' ');
-      s.ran_ranged += random(45, 69);
+      s.ran_ranged += random(45, 60);
       text(' ');
       s.ran_melee += random(18, 20);
       text(' ');
@@ -550,11 +557,11 @@ export default function p_NewRan() {
       text(' ');
       s.ran_ranged += random(18, 20);
       text(' ');
-      s.ran_melee += random(45, 69);
+      s.ran_melee += random(45, 60);
       text(' ');
-      s.ran_str += random(25, 45);
+      s.ran_str += random(15, 35);
       text(' ');
-      s.ran_dex += random(25, 45);
+      s.ran_dex += random(15, 35);
       text(' ');
       s.ran_maxstamina += random(25, 45);
       text(' ');
@@ -724,6 +731,24 @@ export default function p_NewRan() {
       );
       text(' ');
     }
+    text('  ');
+    if (
+      t.carryname === 'HURAIJ' ||
+      t.carryname === 'NINJA' ||
+      t.carryname === 'TOUZOKU' ||
+      t.carryname === 'MASTER RUI' ||
+      t.carryname === 'MASTER GAI' ||
+      t.carryname === 'MASTER KAKKA'
+    ) {
+      text(' ');
+      s.adisplay = either(334, 335, 336, 337);
+      text(' ');
+      if (s.adisplay === 335) {
+        s.aage = random(38, 50);
+        t.newage = true;
+      }
+      text(' ');
+    }
     text('   ');
     if (
       t.carryname === 'ZEALOT' ||
@@ -796,6 +821,32 @@ export default function p_NewRan() {
       t.giveaes = true;
       text(' ');
       t.scriptrel = true;
+      text(' ');
+    }
+    text('  ');
+    if (t.carryname === 'MASTER RUI') {
+      text(' ');
+      t.newaname = 'Genja';
+      text(' ');
+      t.newalast = 'Rui';
+      text(' ');
+      s.ran_traitbrawler += 80;
+      text(' ');
+      s.ran_kind -= 8;
+      text(' ');
+    }
+    text(' ');
+    if (t.carryname === 'MASTER GAI') {
+      text(' ');
+      t.newaname = 'Tensi';
+      text(' ');
+      t.newalast = 'Gai';
+      text(' ');
+      s.ran_traitbrawler += 80;
+      text(' ');
+      s.ran_kind -= 12;
+      text(' ');
+      s.ran_maxstamina += 15;
       text(' ');
     }
     text('  ');
@@ -956,9 +1007,9 @@ export default function p_NewRan() {
       text(' ');
       s.secretblock = true;
       text('  ');
-      s.ran_ranged += random(15, 20);
+      s.ran_ranged += random(10, 15);
       text(' ');
-      s.ran_melee += random(15, 20);
+      s.ran_melee += random(10, 15);
       text(' ');
       s.ran_body = either(6, 7);
       text(' ');
@@ -1064,15 +1115,15 @@ export default function p_NewRan() {
       text(' ');
       if (t.name === 'VIKING' || t.name === 'AESIR VETERAN') {
         text(' ');
-        s.ran_str += 30;
+        s.ran_str += random(20, 30);
         text(' ');
-        s.ran_ranged += random(15, 30);
+        s.ran_ranged += random(15, 25);
         text(' ');
-        s.ran_melee += random(15, 30);
+        s.ran_melee += random(15, 25);
         text(' ');
-        s.ran_survival += 40;
+        s.ran_survival += random(15, 30);
         text(' ');
-        s.ran_discipline += random(15, 30);
+        s.ran_discipline += random(10, 30);
         text(' ');
         s.ran_willpower += random(15, 30);
         text(' ');
@@ -1228,13 +1279,13 @@ export default function p_NewRan() {
         text(' ');
         t.newalast = 'Kakka';
         text(' ');
-        s.ran_str += 40;
+        s.ran_str += 30;
         text(' ');
-        s.ran_dex += 50;
+        s.ran_dex += 40;
         text(' ');
         s.ran_ranged += 15;
         text(' ');
-        s.ran_melee += 65;
+        s.ran_melee += 55;
         text(' ');
         s.ran_traitwarrior += 80;
         text(' ');
@@ -1242,7 +1293,7 @@ export default function p_NewRan() {
         text(' ');
         s.ran_kind -= 10;
         text(' ');
-        s.ran_maxstamina += 70;
+        s.ran_maxstamina += 60;
         text(' ');
       }
       text(' ');
@@ -3515,7 +3566,7 @@ export default function p_NewRan() {
       text(' ');
       s.ran_maxstamina += random(15, 55);
       text(' ');
-      s.rant_raitjaded += random(15, 55);
+      s.ran_traitjaded += random(15, 55);
       text(' ');
       s.ran_str += random(5, 25);
       text(' ');
@@ -5585,7 +5636,7 @@ export default function p_NewRan() {
     text(' ');
   }
   text('   ');
-  if (t.ranran <= 15 && s.ran_discipline >= 15 && s.ran_traitperf >= 25) {
+  if (t.ranran100 <= 15 && s.ran_discipline >= 15 && s.ran_traitperf >= 25) {
     text(' ');
     s.ran_discipline += random(5, 25);
     text(' ');
@@ -6114,6 +6165,22 @@ export default function p_NewRan() {
     s.ran_singing += random(75, 120);
     text(' ');
   }
+  text('  ');
+  if (t.ranran100 <= 1) {
+    text(' ');
+    s.ran_traitstima = 100;
+    text('  ');
+    if (s.aback === -20 || (s.aback >= 14 && s.aback <= 20)) {
+      text(' ');
+      if (s.weatherroll <= 3) {
+        text(' ');
+        delete s.ran_traitstima;
+        text(' ');
+      }
+      text(' ');
+    }
+    text(' ');
+  }
   text(' ');
   if (s.ran_traitun <= 0 && s.ran_willpower >= 40 && t.ranran100 <= 1) {
     text(' ');
@@ -6239,8 +6306,12 @@ export default function p_NewRan() {
     s.ran_traitfrigid += either(0, 0, 0, 0, 0, 0, 0, 0, 100);
     text(' ');
   }
-  text(' ');
-  s.ran_traitatt = either(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 98, 100);
+  text('  ');
+  if (t.ranroll100 <= 5 && s.ran_traitatt === 0) {
+    text(' ');
+    s.ran_traitatt = either(98, 100);
+    text(' ');
+  }
   text('  ');
   if (s.ran_traitnymfo >= 51) {
     text(' ');
@@ -6429,7 +6500,7 @@ export default function p_NewRan() {
       s.ran_melee = 50;
     }
     text(' ');
-    if (s.ran_str > 60 && s.abody <= 7) {
+    if (s.ran_str > 60 && s.ran_body <= 7) {
       s.ran_str = 60;
     }
     text(' ');
@@ -6445,7 +6516,7 @@ export default function p_NewRan() {
       s.ran_melee = 60;
     }
     text(' ');
-    if (s.ran_str > 70 && s.abody <= 7) {
+    if (s.ran_str > 70 && s.ran_body <= 7) {
       s.ran_str = 70;
     }
     text(' ');
@@ -6461,7 +6532,7 @@ export default function p_NewRan() {
       s.ran_melee = 70;
     }
     text(' ');
-    if (s.ran_str > 80 && s.abody <= 7) {
+    if (s.ran_str > 80 && s.ran_body <= 7) {
       s.ran_str = 80;
     }
     text(' ');
@@ -6475,16 +6546,32 @@ export default function p_NewRan() {
     s.ran_willpower = 150;
   }
   text(' ');
-  if (s.ran_str >= 131) {
-    s.ran_str = 130;
+  if (s.ran_str >= 101 && s.ran_body <= 7) {
+    s.ran_str = 100;
   }
   text(' ');
-  if (s.ran_dex >= 131) {
-    s.ran_dex = 130;
+  if (s.ran_str >= 121 && s.ran_body <= 9) {
+    s.ran_str = 120;
+  }
+  text(' ');
+  if (s.ran_dex >= 111) {
+    s.ran_dex = 110;
+  }
+  text(' ');
+  if (s.ran_maxstamina >= 121) {
+    s.ran_maxstamina = 120;
   }
   text(' ');
   if (s.ran_pussyxp >= 151) {
     s.ran_pussy = 150;
+  }
+  text(' ');
+  if (s.ran_melee >= 101) {
+    s.ran_melee = 100;
+  }
+  text(' ');
+  if (s.ran_ranged >= 101) {
+    s.ran_ranged = 100;
   }
   text('  ');
   if (s.wopos === 93 || s.wopos === 63 || t.captrev === true) {

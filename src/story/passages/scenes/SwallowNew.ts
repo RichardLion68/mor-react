@@ -116,7 +116,7 @@ export default function p_SwallowNew() {
     }
     text(' ');
   }
-  if (t.checkadd === true && s.ownjoyaddict >= 1) {
+  if (t.checkadd === true && s.ownjoyaddict >= 1 && s.joyaddict >= 1) {
     text(' ');
     t.addroll = random(1, 10);
     text(' ');

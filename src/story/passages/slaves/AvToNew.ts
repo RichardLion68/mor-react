@@ -202,39 +202,11 @@ export default function p_AvToNew() {
   if (t.cccp !== true) {
     text(' ');
     if (t.patching !== true) {
-      text(' ');
-      t.npc.back = s.back[0];
-      text(' ');
-      t.npc.back1 = s.back[1];
-      text(' ');
-      t.npc.back2 = s.back[2];
-      text(' ');
-      t.npc.back3 = s.back[3];
-      text(' ');
-      t.npc.back4 = s.back[4];
-      text(' ');
-      t.npc.back5 = s.back[5];
-      text(' ');
-      t.npc.back6 = s.back[6];
-      text(' ');
+      text('  ');
     } else {
       text(' ');
       if (s.back !== undefined) {
-        text(' ');
-        t.npc.back = s.back[0];
-        text(' ');
-        t.npc.back1 = s.back[1];
-        text(' ');
-        t.npc.back2 = s.back[2];
-        text(' ');
-        t.npc.back3 = s.back[3];
-        text(' ');
-        t.npc.back4 = s.back[4];
-        text(' ');
-        t.npc.back5 = s.back[5];
-        text(' ');
-        t.npc.back6 = s.back[6];
-        text(' ');
+        text('  ');
       }
       text(' ');
     }

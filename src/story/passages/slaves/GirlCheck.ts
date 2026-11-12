@@ -154,6 +154,11 @@ export default function p_GirlCheck() {
     t.cathere = true;
     text(' ');
   }
+  if (s.cs1_girlid === 14 || s.cs2_girlid === 14 || s.cs3_girlid === 14 || s.cs4_girlid === 14) {
+    text(' ');
+    t.dunhamhere = true;
+    text(' ');
+  }
   if (s.cs1_girlid === 16 || s.cs2_girlid === 16 || s.cs3_girlid === 16 || s.cs4_girlid === 16) {
     text(' ');
     if (s.cs1_girlid === 16) {
@@ -337,6 +342,11 @@ export default function p_GirlCheck() {
   if (s.cs1_girlid === 55 || s.cs2_girlid === 55 || s.cs3_girlid === 55 || s.cs4_girlid === 55) {
     text(' ');
     t.valkhere = true;
+    text(' ');
+  }
+  if (s.cs1_girlid === 56 || s.cs2_girlid === 56 || s.cs3_girlid === 56 || s.cs4_girlid === 56) {
+    text(' ');
+    t.kathere = true;
     text(' ');
   }
   if (s.cs1_girlid === 208 || s.cs2_girlid === 208 || s.cs3_girlid === 208 || s.cs4_girlid === 208) {

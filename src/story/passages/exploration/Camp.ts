@@ -10,6 +10,22 @@ export default function p_Camp() {
       el('div', { class: 'row' }, () => {
         el('div', { class: 'story' }, () => {
           include('GirlCheck');
+          if (s.wopos === 170 && (s.quest_bro === 40 || s.quest_bro === 41)) {
+            text(' ');
+            t.baltak = true;
+            text(' ');
+          }
+          if (s.wopos !== 170) {
+            text(' ');
+            if (s.quest_bro === 43 || s.quest_bro === 44) {
+              text(' ');
+              t.justcon = true;
+              text(' ');
+              t.baltak2 = true;
+              text(' ');
+            }
+            text(' ');
+          }
           t.campchecker = true;
           t.nogo = true;
           html('<div class="headsign">MY CAMP</div>');
@@ -153,15 +169,35 @@ export default function p_Camp() {
         el('div', { class: 'pic' }, () => {
           if (s.action4 !== true) {
             text(' ');
-            if (s.comesfromcamp !== true) {
+            if (t.baltak !== true && t.baltak2 !== true) {
               text(' ');
-              image(s.imgpath + 'Exterior/camp.jpg');
+              if (s.comesfromcamp !== true) {
+                text(' ');
+                image(s.imgpath + 'Exterior/camp.jpg');
+                text(' ');
+              }
               text(' ');
-            }
-            text(' ');
-            if (s.comesfromcamp === true) {
+              if (s.comesfromcamp === true) {
+                text(' ');
+                image(s.imgpath + 'Exterior/camp2.jpg');
+                text(' ');
+              }
               text(' ');
-              image(s.imgpath + 'Exterior/camp2.jpg');
+            } else if (t.baltak === true) {
+              text(' ');
+              if (t.dunhamhere === true) {
+                text(' ');
+                image(s.imgpath + 'qpics/bro62dunham.jpg');
+                text(' ');
+              } else {
+                text(' ');
+                image(s.imgpath + 'qpics/bro62.jpg');
+                text(' ');
+              }
+              text(' ');
+            } else if (t.baltak2 === true) {
+              text(' ');
+              image(s.imgpath + 'qpics/bro98.jpg');
               text(' ');
             }
             text(' ');
@@ -216,7 +252,7 @@ export default function p_Camp() {
               );
             }
             text(' ');
-            if (s.stampoints >= 3) {
+            if (s.stampoints >= 3 && t.baltak === undefined) {
               html('<br><br><br>');
               el('div', { class: 'lowbottom2' }, () => {
                 el('div', { class: 'row' }, () => {
@@ -260,42 +296,72 @@ export default function p_Camp() {
             text(' ');
             include('Conclude');
             text(' ');
-            if (s.action3 !== true) {
-              link('Relax', 'Camp', () => {
-                s.action3 = true;
-                s.action4 = false;
-              });
-            } else {
-              html('<p class="usedpass">Relax</p>');
-            }
-            text(' ');
-            if (s.action4 !== true) {
-              link('Prepare materials', 'Camp', () => {
-                s.action4 = true;
-              });
-            } else {
-              html('<p class="usedpass">Prepare food</p>');
-            }
-            text(' ');
-            if (s.camp >= 2) {
-              link('Crafting', 'CraftingStation', () => {
-                s.comesfromcamp2 = true;
-                s.action4 = false;
-              });
-            } else {
-              html('<p class="usedpass">Crafting (N/A)</p>');
+            if (t.baltak !== true && t.justcon !== true) {
+              text(' ');
+              if (s.action3 !== true) {
+                link('Relax', 'Camp', () => {
+                  s.action3 = true;
+                  s.action4 = false;
+                });
+              } else {
+                html('<p class="usedpass">Relax</p>');
+              }
+              text(' ');
+              if (s.action4 !== true) {
+                link('Prepare materials', 'Camp', () => {
+                  s.action4 = true;
+                });
+              } else {
+                html('<p class="usedpass">Prepare food</p>');
+              }
+              text(' ');
+              if (s.camp >= 2) {
+                link('Crafting', 'CraftingStation', () => {
+                  s.comesfromcamp2 = true;
+                  s.action4 = false;
+                });
+              } else {
+                html('<p class="usedpass">Crafting (N/A)</p>');
+              }
+              text(' ');
             }
           });
           el('div', { class: 'alt2' }, () => {
             include('OptionsOther');
             text(' ');
-            action(
-              'Break camp',
-              () => {
-                delete s.noclick;
-              },
-              s.return,
-            );
+            if (t.justcon !== true) {
+              text(' ');
+              if (t.baltak !== true) {
+                text(' ');
+                action(
+                  'Break camp',
+                  () => {
+                    delete s.noclick;
+                  },
+                  s.return,
+                );
+                text(' ');
+              }
+              text(' ');
+              if (s.quest_bro === 41 && t.baltak === true) {
+                text(' ');
+                link('break camp', 'M4Scaving', () => {
+                  s.m4scaving = 20;
+                  s.adpos = 9;
+                });
+                text(' ');
+              }
+              text(' ');
+            }
+            text(' ');
+            if (s.quest_bro === 44 && s.wopos === 180) {
+              text(' ');
+              link("return to gritter's cove", 'Maps', () => {
+                s.wopos = 170;
+                s.backfromgc = true;
+              });
+              text(' ');
+            }
           });
           el('div', { class: 'alt3' }, () => {
             include('InteractStart');

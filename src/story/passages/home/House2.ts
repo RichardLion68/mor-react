@@ -701,7 +701,7 @@ export default function p_House2() {
                     t.rep += 1;
                   }
                   text(' ');
-                  if (s.int >= 90) {
+                  if (s.masterint >= 90) {
                     t.rep += 1;
                   }
                   text(' ');

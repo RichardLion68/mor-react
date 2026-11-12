@@ -26,6 +26,10 @@ export default function p_AutoTarget() {
     t.enemies += 1;
   }
   text(' ');
+  if (s.enemy6_state >= 1) {
+    t.enemies += 1;
+  }
+  text(' ');
   if (s.action === 1 && t.enemies <= 1) {
     text(' ');
     if (s.enemy1_state >= 1) {

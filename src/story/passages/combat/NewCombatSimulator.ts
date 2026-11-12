@@ -311,7 +311,7 @@ export default function p_NewCombatSimulator() {
           delete t.nature;
           text(' ');
         }
-        if (s.combat === 199 && (s.neen === 17 || s.neen === 22 || s.neen === 36)) {
+        if (s.combat === 199 && (s.neen === 17 || s.neen === 22 || s.neen === 36 || s.neen === 57)) {
           text(' ');
           t.droom2 = true;
           text(' ');
@@ -385,7 +385,7 @@ export default function p_NewCombatSimulator() {
           delete t.swamps;
           text(' ');
         }
-        if (s.combat === 197) {
+        if (s.combat === 197 || (s.combat === 199 && s.neen === 53)) {
           text(' ');
           t.pirate = true;
           text(' ');
@@ -1834,31 +1834,31 @@ export default function p_NewCombatSimulator() {
                 }
                 text('  ');
                 if (s.round === 1) {
-                  if (s.masterhealth < s.mastermaxhealth) {
+                  if (s.masterhealth < s.mastermaxhealth && s.mctraitstima === undefined) {
                     t.healthlow = true;
                   }
                 }
                 text(' ');
                 if (s.round === 2) {
-                  if (s.cs1_health < s.cs1_maxhealth) {
+                  if (s.cs1_health < s.cs1_maxhealth && t.traitstima !== 100) {
                     t.healthlow = true;
                   }
                 }
                 text(' ');
                 if (s.round === 3) {
-                  if (s.cs2_health < s.cs2_maxhealth) {
+                  if (s.cs2_health < s.cs2_maxhealth && t.traitstima !== 100) {
                     t.healthlow = true;
                   }
                 }
                 text(' ');
                 if (s.round === 4) {
-                  if (s.cs3_health < s.cs3_maxhealth) {
+                  if (s.cs3_health < s.cs3_maxhealth && t.traitstima !== 100) {
                     t.healthlow = true;
                   }
                 }
                 text(' ');
                 if (s.round === 5) {
-                  if (s.cs4_health < s.cs4_maxhealth) {
+                  if (s.cs4_health < s.cs4_maxhealth && t.traitstima !== 100) {
                     t.healthlow = true;
                   }
                 }

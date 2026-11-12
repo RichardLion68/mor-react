@@ -1,13 +1,11 @@
-// Migrated from Twine passage "CampText".
+// Migrated from Twine passage "CampText" (tags: nobr).
 import { el, html, random, s, show, t, text, values } from '../../api';
 
-export const meta = { name: 'CampText', tags: [] };
+export const meta = { name: 'CampText', tags: ['nobr'] };
 
 export default function p_CampText() {
   t.ran = random(1, 5);
-  text(' ');
   t.ran2 = random(1, 5);
-  text(' ');
   if (s.action1 === true) {
     text('  ');
     if (s.weatherroll <= 2) {
@@ -82,9 +80,30 @@ export default function p_CampText() {
         text(' ');
       }
       text(' ');
-    }
-    text(' ');
-    if (s.wopos >= 100) {
+    } else if (t.baltak === true) {
+      html(
+        " You're able to gather enough dry firewood and salvage a surprising amount of useful equipment left behind by the previous expedition to establish a comfortable camp among the ruins. With tents raised, supplies organized and a small fire crackling nearby, the site begins to feel almost livable again. <br>" +
+          '<br><strong>Kateryna:</strong> <em>' +
+          'Now this is the very essence of an adventure. A warm fire, a proper camp and ancient ruins all around us... (Smiles) I could get used to this.</em>' +
+          '<br><br><strong>Stacey:</strong> <em>' +
+          "Once you do, there's no going back. I've been in this business for years. Never gets old.</em><br>" +
+          '<br><strong>Kateryna:</strong> <em>' +
+          "(Nods in appreciation) Despite all the horrors we've encountered, I feel more alive than ever.</em> ",
+      );
+      if (t.dunhamhere === true) {
+        html('<br><br>');
+        el('strong', {}, () => {
+          show(s.npc.av14.girlname, '$npc.av14.girlname');
+          text(':');
+        });
+        html(
+          ' <em>' +
+            'I know what you mean. I never imagined tracking down my old Master would lead to an adventure like this.</em>' +
+            ' ',
+        );
+      }
+      text(' ');
+    } else if (s.wopos >= 100) {
       text(' You decide to establish your camp in a clearing ');
       if (t.ran === 1) {
         text('next to a small babbling brook.');

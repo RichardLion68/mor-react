@@ -743,7 +743,7 @@ export default function p_Start() {
             });
             el('div', { class: 'gameversion' }, () => {
               el('strong', {}, () => {
-                text('Version: 0.8.5 (');
+                text('Version: 0.8.5.1 (');
                 if (s.invhold === 5) {
                   text('Tier2+');
                 }

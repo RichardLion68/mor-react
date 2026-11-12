@@ -75,6 +75,26 @@ export default function p_CheckFo() {
       text(' ');
     }
     text('  ');
+    if (s.combat === 199 && (s.neen === 53 || s.neen === 54 || s.neen === 55 || s.neen === 56)) {
+      text(' ');
+      if (s.cs1_girlid === 45) {
+        t.no1 = true;
+      }
+      text(' ');
+      if (s.cs2_girlid === 45) {
+        t.no2 = true;
+      }
+      text(' ');
+      if (s.cs3_girlid === 45) {
+        t.no3 = true;
+      }
+      text(' ');
+      if (s.cs4_girlid === 45) {
+        t.no4 = true;
+      }
+      text(' ');
+    }
+    text('  ');
     if (s.combat === 199 && s.neen <= 2) {
       text(' ');
       if (s.cs1_girlid === 48) {

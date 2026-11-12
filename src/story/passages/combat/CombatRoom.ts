@@ -965,6 +965,25 @@ export default function p_CombatRoom() {
               text(' ');
             }
             text(' ');
+            if (t.gogritter === true && s.piratehaggle === undefined) {
+              text(' ');
+              link('Haggle', 'CombatRoom', () => {
+                s.piratehaggle = 1;
+              });
+              text(' ');
+            }
+            text(' ');
+            if (t.gogritter === true && s.cash >= t.price) {
+              text(' ');
+              link('Pay', 'M4Scaving', () => {
+                s.m4scaving = 16;
+                s.adpos = 2;
+                s.removebutt = true;
+                s.cash -= t.price;
+              });
+              text(' ');
+            }
+            text(' ');
             if (
               s.combat === 199 &&
               s.encatho2 >= 1 &&
@@ -1258,7 +1277,7 @@ export default function p_CombatRoom() {
               text(' ');
             }
             text(' ');
-            if (s.combat === 197) {
+            if (s.combat === 197 && s.gritterpirate === undefined) {
               text(' ');
               link('Leave', 'NRiver');
               text(' ');

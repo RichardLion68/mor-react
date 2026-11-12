@@ -866,15 +866,15 @@ export default function p_TakenSl() {
         }
         text(' ');
         if (t.takenid === 14) {
-          s.cashg += either(2000, 1750, 1600);
+          s.cashg += either(1800, 1750, 1600);
         }
         text(' ');
         if (t.takenid === 15) {
-          s.cashg += either(3000, 3150, 3170);
+          s.cashg += either(2000, 2150, 3170);
         }
         text(' ');
         if (t.takenid === 16) {
-          s.cashg += either(3000, 3500, 4000);
+          s.cashg += either(2000, 2500, 3000);
         }
         text(' ');
         if (t.takenid === 17) {

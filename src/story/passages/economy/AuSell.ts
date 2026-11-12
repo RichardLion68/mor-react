@@ -840,23 +840,23 @@ export default function p_AuSell() {
       text(' added to Inventory!  ');
       if (s.auxp >= -99) {
         text(' ');
-        s.auxp += 1;
+        s.auxp += 2;
         text(' ');
         if (s.slaveprice >= 15000) {
           text(' ');
-          s.auxp += 1;
+          s.auxp += 2;
           text(' ');
         }
         text(' ');
         if (s.slaveprice >= 25000) {
           text(' ');
-          s.auxp += 1;
+          s.auxp += 2;
           text(' ');
         }
         text(' ');
         if (s.slaveprice >= 50000) {
           text(' ');
-          s.auxp += 1;
+          s.auxp += 2;
           text(' ');
         }
         text(' ');

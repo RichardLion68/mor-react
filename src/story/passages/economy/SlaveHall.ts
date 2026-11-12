@@ -780,18 +780,18 @@ export default function p_SlaveHall() {
                         text(' has been added to your household!');
                       });
                     });
-                    t.xp = 2;
+                    t.xp = 3;
                     if (s.avalue >= 15) {
-                      t.xp += 2;
+                      t.xp += 4;
                     }
                     if (s.avalue >= 25) {
-                      t.xp += 2;
+                      t.xp += 4;
                     }
                     if (s.avalue >= 50) {
-                      t.xp += 2;
+                      t.xp += 4;
                     }
                     if (s.avalue >= 100) {
-                      t.xp += 2;
+                      t.xp += 4;
                     }
                     s.auxp += t.xp;
                     s.finau += 1;

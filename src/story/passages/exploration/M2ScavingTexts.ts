@@ -1146,8 +1146,6 @@ export default function p_M2ScavingTexts() {
           text(' ');
           s.masterlove -= 5;
           text(' ');
-          s.scarefactor -= 5;
-          text(' ');
         } else {
           text(' ');
           t.info = true;
@@ -4684,7 +4682,7 @@ export default function p_M2ScavingTexts() {
         " You're in luck. After keeping an eye on The Secret Garden Bookstore for almost 30 minutes, you catch a very strange-looking woman leaving the shop, matching ",
       );
       show(s.bookclue2.girlname, '$bookclue2.girlname');
-      text("'s description. She's not hard to miss – the woman's unusually tall, measuring ");
+      text("'s description. She's hard to miss – the woman's unusually tall, measuring ");
       if (s.measure === 1) {
         text('almost 190 cm in height');
       } else {
@@ -5491,7 +5489,19 @@ export default function p_M2ScavingTexts() {
   if (s.m2scaving === 30) {
     text(' ');
     if (s.adpos === 0) {
-      text(" You knock on the door of McClung House's main entrance. There's no response.  ");
+      text(
+        ' You make your way behind the McClung residence and knock on kitchen entrance door. There is no response. ',
+      );
+      if (t.dunhamhere === true) {
+        html('<br><br><strong>Miss Dunham:</strong> ');
+        el('em', {}, () => {
+          text("This is so exciting. It'll be very interesting to see what she's found out about Joseph. ");
+          if (s.broway >= 30) {
+          }
+        });
+        text(' ');
+      }
+      text(' ');
     }
     text(' ');
     if (s.adpos === 1) {
@@ -5504,7 +5514,11 @@ export default function p_M2ScavingTexts() {
           show(t.genmerc, '_genmerc');
           text(':');
         });
-        html(" <em>She's probably out on an errand. Maybe try again in a couple of hours?</em> ");
+        html(
+          ' <em>' +
+            "She's probably out on an errand. Maybe try again in a couple of hours? Or maybe we should try the front door, Commander?</em>" +
+            ' ',
+        );
       }
       html(
         '<br><br>' +
@@ -5532,15 +5546,24 @@ export default function p_M2ScavingTexts() {
           ' <em>' +
           'A group of soldiers came, not even a day ago, led by a state magistrate. They took her. And ransacked her belongings. They loaded a cart with various items and returned not once but two times, filling the cart with more objects.</em>' +
           '<br><br> After a long pause, the man continues to speak in his slow, droning voice: <br><br><em>' +
-          "I guess dabbling in the unknown has its price. But she was a lovely girl, Stacey, and I hope she'll be back soon. I knew… Or know, her well. I'm assigned as a caretaker here at The Gymnasium, making sure the girls are properly cared for. In some way, I also cared for Stacey, even if she was strong enough to take care of herself. Although I always told her that her profession was a dangerous path; a path that attracted evil powers – not only powers created by mankind, but also powers coming from eon-brooding forces that men should never dabble in</em>",
+          "I guess dabbling in the unknown has its price. But she was a lovely girl, Stacey, and I hope she'll be back soon. I knew… Or know, her well. I'm assigned as a caretaker here at The Gymnasium, making sure the girls are properly cared for. In some way, I also cared for Stacey, even if she was strong enough to take care of herself. Although I always told her that her profession was a dangerous path; a path that attracted evil powers – not only powers created by mankind, but also powers coming from eon-brooding forces that men should never dabble in.</em>" +
+          ' ',
       );
+      if (t.genmerc !== undefined) {
+        html('<br><br>');
+        el('strong', {}, () => {
+          show(t.genmerc, '_genmerc');
+          text(':');
+        });
+        html(" <em>(Whispers) This guy's a nutcase. You sure we can trust him?</em> ");
+      }
       s.quest_bro = 21;
       html('<br><br>');
       include('Journal');
       text(' ');
       addmins(6);
       text(' ');
-      s.dayount += 1;
+      s.daycount += 1;
       text(' ');
     }
     text(' ');
@@ -5553,14 +5576,37 @@ export default function p_M2ScavingTexts() {
         ' <strong>You:</strong> <em>' +
           'Have you noticed anything strange lately? Odd… "men" skulking about? Strange visitors?</em><br><br>' +
           '<strong>Young man:</strong> <em>' +
-          "(Laughter, Long pause) Sir, you are describing a common workday in the life of Stacey McClung. She did seem… more troubled than usual lately. I and Stacey had this tradition – once every two weeks, we'd climb the tower of her estate and sit on the rooftops, looking out over Ikaanos, counting stars, talking about distant worlds. Our last session however, never happened, which was a first. I’ve seen her moving about, stressed, with a worrisome darkness in her eyes. Not the kind of sleep-deprived exhaustion you get from being involved in an exciting adventure. No, this was more like she was… afraid. I've never seen her like that before, looking more like a scared urchin than the powerful and independent woman she actually is. <br>" +
-          "<br> I'm sorry I don’t have more to say. (Long pause) Stacey very rarely talked about her work.</em>" +
-          '<br><br><strong>You:</strong> <em>Alright. Thank you.</em><br><br><strong>Young man:</strong> ',
+          "(Laughter, Long pause) Sir, you are describing a common workday in the life of Stacey McClung. She did seem… more troubled than usual lately. I and Stacey had this tradition – once every two weeks, we'd climb the tower of her estate and sit on the rooftops, looking out over Ikaanos, counting stars, talking about distant worlds.  <br>" +
+          '<br>' +
+          ' Our last session, however, never happened. Which was a first. I’ve seen her moving about since then, visibly stressed, with a kind of dark unease settling in her expression. Not the usual exhaustion you get from long nights of work or an exciting expedition, either. This felt different. Heavier. Like she was carrying something she didn’t want to acknowledge. <br>' +
+          '<br>' +
+          ' (Theatrical gestures) She wasn’t herself. There was a tension in the way she spoke, the way she moved, always alert, always watching. At times she seemed almost afraid to be in her own house. I’ve never seen her like that before. Not Stacey. She’s usually so composed, so confident… the kind of person who fills a room without trying. But lately she looked less like the capable, independent woman I know and more like a frightened street urchin trying to stay out of sight. <br>' +
+          '<br>' +
+          ' I’m sorry I can’t offer anything more concrete. (Long pause) Stacey has always been careful about what she shares regarding her work. Almost deliberately so.</em>' +
+          '<br><br>' +
+          ' The man suddenly stops speaking and lifts his gaze toward the trees lining the shared garden behind the surrounding mansions. His eyes linger there, unfocused, as if he has drifted somewhere far beyond the conversation. ',
       );
+      if (s.med >= 30) {
+        html(
+          '<br><br><div class="green">Successful Medicine skill check!</div>' +
+            ' His dilated pupils and the faint, rhythmic sway of his posture all point toward denaar intoxication. The droning quality of his voice and the overuse of words are also consistent with prolonged exposure, suggesting his perception and memory of recent events may be chemically influenced.',
+        );
+      }
+      html('<br><br><strong>You:</strong> ');
       el('em', {}, () => {
-        text('No trouble at all. Happy to be of service. ');
+        text('Alright.');
+        if (s.med >= 30) {
+          text(' Ehm…');
+        }
+        text(' Thank you.');
+      });
+      html('<br><br><strong>Young man:</strong> ');
+      el('em', {}, () => {
+        text('(Bows deeply) No trouble at all. Happy to be of service. ');
         if (t.ariach === true) {
-          text("OH! I didn’t notice. My mind must've been in other places. The Chancellor! An… honor to meet you.");
+          text(
+            "(Over-confident smile) OH! I didn’t notice. (Laughs) My mind must've been in other places. The Chancellor! An… honor to meet you.",
+          );
         }
       });
       text(' ');
@@ -5586,8 +5632,8 @@ export default function p_M2ScavingTexts() {
       text(' ');
       s.daycount += 5;
       html(
-        ' After a tiresome 30-minute wait, one of the magistrates receives you in her office. <br><br>' +
-          '<strong>Magistrate:</strong>',
+        " You're forced to spend nearly thirty minutes in the waiting area before you're finally summoned into the office of one of the magistrates. <br>" +
+          '<br><strong>Magistrate:</strong>',
       );
       el('em', {}, () => {
         text(' ');
@@ -5615,7 +5661,7 @@ export default function p_M2ScavingTexts() {
       s.daycount += 1;
       html(
         ' <strong>You:</strong> <em>' +
-          "I have some questions about a certain Stacey McClung. She was apprehended by the authorities a couple of days ago. I would like to know why and where she's currently… residing.</em>" +
+          "I have a few questions regarding a certain Stacey McClung. My understanding is that she was taken into custody by the authorities several days ago. I'd like to know the charges against her, as well as her current place of residence... if that's still the appropriate term.</em>" +
           '<br><br><strong>Magistrate:</strong>',
       );
       el('em', {}, () => {
@@ -5629,13 +5675,13 @@ export default function p_M2ScavingTexts() {
         } else {
           text(' ');
           if (s.mcpower >= 50) {
-            text(
-              "Hmm… Well, I guess I could be of service, my Lord. I'll go get her papers. Wait here. Be right back (smile). ",
-            );
+            text('Hmm… Well, I guess I could be of service, ');
+            show(s.mctitle, '$mctitle');
+            text(". I'll go get her papers. Wait here, I'll be right back (smile). ");
             t.info = true;
           } else {
             text(
-              "Miss Stacey McClung? Hmm. That name is familiar. I handled that case just the other day. I can't give out any information I'm afraid, that would be against the rules. All I can say is that she's been sentenced for asset violations. The cost involves… herself, and she's been transferred to the Slave Gallery in Crystal Hills. That's the official information, and unfortunately the only information I can give.",
+              "Miss Stacey McClung? Hmm. That name is familiar. I handled her case just the other day. I can't give out any information I'm afraid, that would be against the rules. All I can say is that she's been sentenced for asset violations. The cost involves… herself, and she's been transferred to the Slave Gallery in Crystal Hills. That's the official information, and unfortunately the only information I can give.",
             );
           }
           text(' ');
@@ -5647,23 +5693,43 @@ export default function p_M2ScavingTexts() {
         html(
           '<br><br> The magistrate returns after a couple of minutes, holding a thin paper folder. <br><br>' +
             '<strong>Magistrate:</strong> <em>' +
-            "Alright. Let's see. Yes. Miss Stacey McClung. Asset violations. Her estate has been subjected to \"additional debt\", way past what she was able to pay. Claim number 33bc. Two million dollars. A hefty sum, indeed. That's a decade of carousing at The Orient (chuckle). Her estate has been transferred to her creditors and she's been put up for sale at The Slave Gallery in Crystal Hills. All the information is here.</em>" +
-            ' ',
+            'Alright, let\'s have a look... Yes, Stacey McClung. According to the records, she was charged with asset violations. It appears her estate accrued what is classified as "additional debt" – far beyond her ability to repay. Claim number 33BC. Total liability: two million dollars.</em>' +
+            '<br><br><em>' +
+            "A considerable sum, I must say. Why, that's enough to fund a decade of revelry at The Orient.</em>" +
+            '<br><br> She lets out a dry chuckle as she scans the file. <br><br><strong>Magistrate:</strong> <em>' +
+            'As a result, her assets have been seized and transferred to her creditors. Miss McClung herself was declared collateral under the terms of the claim and has since been listed for sale through the Slave Gallery in Crystal Hills.</em>' +
+            '<br><br> The magistrate taps a finger against the document before sliding it across the desk. <br>' +
+            '<br><em>Everything we have on the matter is contained in these records.</em> ',
         );
         if (t.ariach === true) {
           html(
-            '<br><br><strong>Aria:</strong> <em>' +
-              "That's outrageous, Magistrate. Who filed this claim? And when was it filed?</em><br><br><strong>" +
-              'Magistrate:</strong> <em>' +
-              "(Nervous gaze) I… I don’t… It does seem a bit odd; I can admit that. If there's any foul play involved, the perpetrators hid their tracks well. The debt document is very clean. Like it was newly written. That is also strange. But… There's not much I can do. I only sign the enact papers. I didn’t have anything to do with this. She's under the \"care\" of another department and might get sold at any minute. I don’t even know if she's still at The Gallery or at the household of some Slave Lord in a far-away barony.</em>" +
-              ' ',
+            "<br><br> Aria: <em>That's outrageous, Magistrate. Who filed this claim? And when was it filed?</em>" +
+              '<br><br>' +
+              " The color drains slightly from the Magistrate's face as she glances back at the documents. <br><br>" +
+              "<strong>Magistrate:</strong> <em>I... I couldn't tell you. Not with any certainty.</em><br><br>" +
+              ' She nervously adjusts a stack of papers on her desk before continuing: <br><br><em>' +
+              'To be honest, the entire matter strikes me as unusual. Not illegal, mind you, at least not on paper, but unusual. If someone manipulated the process, they covered their tracks exceptionally well.</em>' +
+              '<br><br>' +
+              " The magistrate's eyes linger on the debt certificate and you notice a slight tremor running through her hands before she says: <br>" +
+              '<br><em>' +
+              "The claim itself is immaculate. Every signature is in place. Every authorization has been approved. Every seal is authentic. We haven't done anything wrong, here, Chancellor. Yet... it almost looks too perfect. As if the document was drafted yesterday and somehow inserted into records that should have been years old.</em>" +
+              '<br><br> She lowers her voice and continues: <br><br><em>' +
+              'That alone is strange. Debt files this large are usually worn from years of disputes and legal challenges. This one appeared fully formed and uncontested.</em>' +
+              '<br><br>' +
+              ' The magistrate quickly straightens in her chair, as though regretting having said even that much. <br>' +
+              '<br><strong>Magistrate:</strong> <em>' +
+              'But none of this falls under my jurisdiction. I merely review the paperwork and sign the enactment orders. The claim was approved long before it reached my desk. I had no involvement in the investigation or the seizure proceedings.</em>' +
+              '<br><br> She shakes her head: <br><br><em>' +
+              "Miss McClung is now under the care of another department. If you intend to help her, I would advise you not to waste time questioning me. She could be sold at any moment. For all I know, she's still awaiting auction at The Gallery... or she's already been purchased and shipped off to the estate of some Slave Lord in a distant barony.</em>" +
+              '<br><br> Her expression turns grim: <br><br><em>' +
+              'Once that happens, finding her becomes considerably more difficult.</em> ',
           );
         }
         html('<br><br><strong>You:</strong> ');
         el('em', {}, () => {
-          text('Alright. Thank you. ');
+          text("Alright. Thank you. That's probably all I need to know. ");
           if (t.ariach === true) {
-            text('I don’t think we should spend any more time here.');
+            text('(Glance at Aria) I don’t think we should spend any more time here, Chancellor.');
           }
         });
         text(' ');
@@ -5680,15 +5746,21 @@ export default function p_M2ScavingTexts() {
     text(' ');
     if (s.adpos === 0) {
       html(
-        " As you enter into your domain and close the doors behind you, all of Stacey's built-up tension is immediately released. The girl lets out a loud sigh that's an odd mix of relief and despair. She's having a tough time keeping her tears away but manages to maintain a frail aura of self-control as she looks up at you. <br>" +
+        " As you step into your domain and shut the doors behind you, the tension Stacey has been carrying finally breaks. She lets out a long, shaky sigh – equal parts relief and despair. She's close to tears, but manages to hold herself together, looking up at you with only the faintest semblance of composure. <br>" +
           "<br><strong>Stacey:</strong> <em>Those fucking bastards. I can't… I can't believe it.</em><br><br>" +
-          '<strong>You:</strong> <em>You know who did this?</em><br><br><strong>Stacey:</strong> <em>' +
-          "I guess it wouldn’t be too hard to deduce whoever's responsible for this absolute, fucking mess. Sorry about my language but I'm so mad right now. (Long pause).  <br>" +
-          '<br>' +
-          ' Some really strange things started to happen when I began investigating the Atlow expedition and the sponsors of that "so called" failed little adventure. I got a visit from this really creepy guy that said he had some artifacts for sale. He gave me a warning, subtle but very clear, about my investigations. I also felt I was being followed while walking to the grocery store down at Hamilton Square. Shadows in the streets, cloak-clad figures in dark alleys. <br>' +
-          '<br>' +
-          ' Then suddenly, one early morning, five Skyguard police officers led by an old, laughing magistrate broke through my door and apprehended me. I didn’t even get a chance to put on my real clothes. I was thrown into a cart that drove me to a cell in the Hamilton Jail. Not 12 hours later, I was up for display, naked and still in shock, at that awful slave market in Crystal Heights.  <br>' +
-          "<br> (Faint sob) Fuck… It's over. It's all fucking over.  </em> ",
+          '<strong>You:</strong> <em>You know who did this?</em><br><br>' +
+          ' Stacey walks up to the old oak tree and leans toward it, obviously exhausted. <br><br> Stacey: <em>' +
+          "I don't think it takes a genius to figure out who's behind this absolute fucking mess. Sorry about my language, but I'm furious right now.</em>" +
+          '<br><br> Stacey pauses again in a desperate attempt to control her emotions. <br><br><strong>' +
+          'Stacey:</strong> <em>' +
+          'Things started getting strange shortly after I began digging into the Atlow expedition and the people who sponsored that "so-called" failed adventure. One day, a really creepy man showed up at my office claiming he had artifacts for sale. He never threatened me directly, but the message was clear enough. He knew what I was investigating, and he wanted me to stop.</em>' +
+          '<br><br><em>' +
+          "After that, I kept feeling like I was being watched. On my way to Hamilton Square, I'd catch glimpses of people lingering where they shouldn't be. Shadows at street corners. Cloaked figures standing in alleys. Maybe some of it was paranoia, but not all of it.</em>" +
+          '<br><br><em>' +
+          "Then one morning, just before dawn, five Skyguard officers kicked in my front door. They were led by this old magistrate who couldn't stop laughing the entire time. They didn't give me a chance to explain anything. Didn't even let me get properly dressed. They dragged me out of my own home, threw me into a cart, and hauled me off to a cell in Hamilton Jail.</em>" +
+          '<br><br><em>' +
+          'Less than twelve hours later, I was standing naked and terrified at that disgusting slave market in Crystal Heights, being inspected like a piece of livestock by complete strangers.</em>' +
+          "<br><br> (Faint sob) Fuck… It's over. It's all fucking over.  <em> </em>",
       );
     }
     text(' ');
@@ -5700,24 +5772,25 @@ export default function p_M2ScavingTexts() {
       text(' ');
       s.staceyspec3 = 1;
       html(
-        ' <strong>You:</strong> <em>' +
-          "Okay. But what happens now? I still feel we should follow my brother's footsteps. This… quest isn’t over.</em>" +
-          '<br><br>' +
+        ' You: <em>' +
+          "Alright. But what happens now? I still think we should follow my brother's trail. Whatever he uncovered, it's connected to all of this.</em>" +
+          "<br><br><em>This ISN'T over. Not by a long shot.</em><br><br>" +
           " Stacey pauses for a second before responding with a tone of resignation in her voice – a tone that is very unfamiliar with the Stacey you've come to know: <br>" +
           '<br>',
       );
       el('em', {}, () => {
-        text('I don’t know, ');
+        text("I don't know, ");
         show(s.pcFirstName, '$pcFirstName');
-        html(
-          '. That would be completely up to you. I… I feel I don’t want anything to do with this. Your brother… Damn… Whatever it was he was looking for… it has given us some very, very powerful enemies, powerful enough to completely eradicate my legacy – with the simple stroke of a pen. <br>' +
-            '<br>' +
-            " I can still help you, of course. Maybe I have no choice now that I'm your property. But I'd advise you against it. <br>" +
-            '<br>' +
-            " And about that property thing. Is there any chance you could resolve my bondage? I'll pay you back, not just with cash but with my undying loyalty in whatever path you chose to take.  ",
-        );
+        text(". At this point, that's entirely up to you.");
       });
-      text('   ');
+      html(
+        '<br><br> She lowers her gaze for a moment. <br><br><strong>Stacey:</strong> <em>' +
+          "I... don't think I want any part of this anymore. Your brother... Damn it. Whatever he was searching for, whatever he stumbled across, it earned us some very powerful enemies. Powerful enough to erase everything I've built with nothing more than a signature and an official seal.</em>" +
+          '<br><br><em>' +
+          "I can still help you, of course. Maybe I don't have much choice now. But if you're asking for my advice, I'd tell you to walk away from this while you still can.</em>" +
+          '<br><br> After a brief pause, she shifts uncomfortably: <em>' +
+          "And about this whole property situation... Is there any chance you could put an end to it? I'll pay you back. Not just financially, either. You'll have my loyalty – whatever path you decide to take from here.</em>",
+      );
     }
     text(' ');
     if (s.adpos === 2) {
@@ -5770,23 +5843,25 @@ export default function p_M2ScavingTexts() {
     if (s.adpos === 4) {
       html(
         ' <strong>You:</strong> <em>' +
-          "And Stacey. You don’t have to worry about anything. We got this under control. I'm protecting you now. These walls, my people, MY legacy, will keep you safe.</em>" +
-          '<br><br><strong>Stacey:</strong> ',
+          "And Stacey, you don't have to worry anymore. We've got this under control. You're safe here. These walls, my people, my legacy – they'll protect you. Nobody is taking you from me.</em>" +
+          '<br><br>' +
+          " A faint smile appears on her face, the first genuine one you've seen since rescuing her from the slave gallery. <br>" +
+          '<br><strong>Stacey:</strong> <em>' +
+          "Thank you. And I do want to see this through. I want to make it to the other side of this storm and find out what's waiting for us there.</em>" +
+          '<br><br> She takes a deep breath and straightens her posture slightly before continuing: <br><br>',
       );
       el('em', {}, () => {
-        text(
-          "You're right. I really want to sail through this storm as well and see what's on the other side. I promise, ",
-        );
+        text('I promise you, ');
         show(s.pcFirstName, '$pcFirstName');
         text(
-          ". I will never, ever give up. I'm just feeling a bit down right now. I'll be back on my horse in a couple of days.",
+          ". I will never, ever give up. I'm just... a little shaken right now. Give me a couple of days, and I'll be back in the saddle.",
         );
       });
       html(
-        "<br><br> Stacey's <strong>WILLPOWER (+3)</strong> and <strong>Affection (+3)</strong>" +
+        "<br><br> Stacey's <strong>WILLPOWER (+3)</strong> and <strong>Affection (+1)</strong>" +
           ' toward you have increased! ',
       );
-      s.npc.av45.masterlove += 3;
+      s.npc.av45.masterlove += 1;
       text(' ');
       s.npc.av45.willpower += 3;
       text(' ');
@@ -13144,7 +13219,7 @@ export default function p_M2ScavingTexts() {
     text(' ');
     if (s.adpos === 0) {
       html(
-        " After discretely asking the innkeeper about Mr. Decker, he points to a table in the middle of the great hall where you're able to find a man who's just finished a hearty vegetable stew. He's put his utensils back in perfect order and sports a well-trimmed chin and haircut that are unusual to find on dwellers this far from Ikaanos. <br>" +
+        " After discreetly asking the innkeeper about Mr. Decker, he points to a table in the middle of the great hall where you're able to find a man who's just finished a hearty vegetable stew. He's put his utensils back in perfect order and sports a well-trimmed chin and haircut that are unusual to find on dwellers this far from Ikaanos. <br>" +
           '<br>' +
           " A young woman, adorned with tribalist tattoos, is standing right behind him. She's eyeing his empty food bowl with a hungry gaze. <br>" +
           '<br><strong>Mr. Decker:</strong> <em>' +
@@ -14036,7 +14111,7 @@ export default function p_M2ScavingTexts() {
           ' <em>' +
           'Thank you for seeing me on such a short notice, Sir. (Long pause) Yes, my boss, well, my old boss has reached out to me regarding a very delicate matter.  <br>' +
           '<br>' +
-          " There's been an \"incident\" at the Bank of Ikaanos and I thought I'd bring it to your attention. The Bank Manager, Mr. Fisher, asked me to speak with you. He knows you're a man that can handle things discretely. This is definitely not something we'd want ending up in The White Herald.</em>" +
+          " There's been an \"incident\" at the Bank of Ikaanos and I thought I'd bring it to your attention. The Bank Manager, Mr. Fisher, asked me to speak with you. He knows you're a man that can handle things discreetly. This is definitely not something we'd want ending up in The White Herald.</em>" +
           ' ',
       );
     }
@@ -14044,7 +14119,7 @@ export default function p_M2ScavingTexts() {
     if (s.adpos === 1) {
       html(
         ' <strong>You:</strong> <em>Go on. Maybe I can help.</em><br><br><strong>Armand:</strong> <em>' +
-          "Yeah, I think you can. There's been a heist. Out vault got breached less than 24 hours ago by an unknown group of people using high-tech, fusion-powered burrower equipment they must've stolen from The Mastersphere. It's like something from an old Earth spy novel. <br>" +
+          "Yeah, I think you can. There's been a heist. Our vault got breached less than 24 hours ago by an unknown group of people using high-tech, fusion-powered burrower equipment they must've stolen from The Mastersphere. It's like something from an old Earth spy novel. <br>" +
           '<br>' +
           ' The Bank Manager wants to outsource this – it cannot be brought to the attention of the press or the Skyguard. And especially not to the owners of the things that were stolen. </em>' +
           ' ',
@@ -14065,7 +14140,7 @@ export default function p_M2ScavingTexts() {
           ' <em>' +
           "I knew I could count on you. I'll let Mr. Fisher know immediately. You have full access to the vault and the tunnel they used to access it. Head over to The Bank in Crystal Heights and see if you can find any clues. Then use those clues and your contacts to track them down. <br>" +
           '<br>' +
-          " You won't be interacting personally with Mr. Fisher or any other high-ranking member of the bank. This must be done very discretely. A teller, Mr. Wilcox, will be your contact. He's been briefed about the situation. <br>" +
+          " You won't be interacting personally with Mr. Fisher or any other high-ranking member of the bank. This must be done very discreetly. A teller, Mr. Wilcox, will be your contact. He's been briefed about the situation. <br>" +
           '<br>' +
           " It's best if you and I are NOT seen together as well – just act as a normal bank customer and a normal bounty hunter – completely unaware to any issues related to the bank. Good luck, Sir!   <br>" +
           '<br> </em> ',
@@ -14101,7 +14176,7 @@ export default function p_M2ScavingTexts() {
     text(' ');
     if (s.adpos === 0) {
       html(
-        " After asking discretely for Mr. Wilcox, the bank teller who's been informed about your arrival, you're immediately led down to the BOI's cellar. <br>" +
+        " After asking discreetly for Mr. Wilcox, the bank teller who's been informed about your arrival, you're immediately led down to the BOI's cellar. <br>" +
           '<br><strong>Mr. Wilcox:</strong> ',
       );
       el('em', {}, () => {
@@ -14194,7 +14269,7 @@ export default function p_M2ScavingTexts() {
               text(' ');
               if (s.quest_armand === 10) {
                 text(
-                  'There are several odd coincidences regarding the targeted holding boxes and the names associated with those compartments. This could probably be investigated further at Town Hall. ',
+                  'There are several odd coincidences regarding the targeted holding boxes and the names associated with those compartments. This could probably be investigated further at the Town Hall. ',
                 );
               }
               text(' ');

@@ -415,26 +415,24 @@ export default function p_BondAnal() {
   }
   text(' ');
   if (s.descroll3 === 8) {
-    text('You continue to brutalize ');
+    text('You continue to fuck ');
     show(s.girlnames, '$girlnames');
     text(
-      ' ass with sadistic, rough thrusts that go all the way inside and all the way out, causing her rectal cavity to become expanded in a highly unnatural way.',
+      ' ass with rough, savage thrusts that go all the way inside and all the way out, causing her rectal cavity to become expanded in a highly unnatural way.',
     );
   }
   text(' ');
   if (s.descroll3 === 9) {
-    text('The scene that unfolds is nothing else than a display of extreme savagery as you pound ');
+    text('The scene that unfolds is nothing else but a display of lustful savagery as you pound ');
     show(s.girlnames, '$girlnames');
-    text(
-      " butt with brutal thrusts that shake her body senseless and make her go limb from exhaustion. There's also a fight going down between her anus and your cock as it ravages her opening. She's forced to clench it shut to hinder you from tearing it apart.",
-    );
+    text(' butt with hard thrusts that shake her body senseless and make her go limp from exhaustion.');
   }
   text(' ');
   if (s.descroll3 === 10) {
     text('You continue to fuck ');
     show(s.girlname, '$girlname');
     text(
-      ' anally with extreme viciousness. Your thrusts are pounding the girl dizzy and you’re throwing her body from side to side during the rough and degrading act that goes on for over ten minutes without losing its pace.',
+      ' anally with uncontrolled, lustful thrusts that pound the girl dizzy as you throw her body from side to side during the rough and degrading act, which goes on for almost ten minutes without losing its pace.',
     );
   }
   html('<br><br>');

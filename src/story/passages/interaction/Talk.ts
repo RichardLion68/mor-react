@@ -42,14 +42,13 @@ export default function p_Talk() {
               );
             }
             text(' ');
-            if (s.likesadist >= 40) {
+            if (s.likesadist >= 60) {
               html('<br><br>');
-              el('center', {}, () => {
-                el('div', { class: 'red tex18px' }, () => {
-                  show(s.girlnames, '$girlnames');
-                  text(' CORRUPTION is too high! Intimidation will not have any effect! ');
-                });
+              el('strong', {}, () => {
+                show(s.girlnames, '$girlnames');
+                text(' CORRUPTION is too high! Intimidation will not have any effect!');
               });
+              text(' ');
             }
             el('center', {}, () => {
               html('<br><br>');
@@ -465,7 +464,14 @@ export default function p_Talk() {
                 });
               }
               text('  ');
-              if (s.girlid === 45 && s.quest_stacey === 199) {
+              if (s.girlid === 45 && s.quest_bro === 24) {
+                link('About my brother', 'M4Scaving', () => {
+                  s.m4scaving = 11;
+                });
+                t.blockrelic = true;
+              }
+              text('  ');
+              if (s.girlid === 45 && s.quest_stacey === 199 && t.blockrelic === undefined) {
                 link('About relic', 'M2Scaving', () => {
                   s.m2scaving = 33;
                   s.adpos = 0;
@@ -737,8 +743,8 @@ export default function p_Talk() {
                   s.action = 13;
                 });
               }
-              text(' ');
-              if (t.npc.status === 5 && (t.npc.girlid === 40 || t.npc.girlid === 34)) {
+              text('  ');
+              if (t.npc.status === 5 && (t.npc.girlid === 40 || t.npc.girlid === 34 || t.npc.girlid === 56)) {
                 t.parok = true;
               }
               text(' ');
@@ -861,7 +867,7 @@ export default function p_Talk() {
             text(' ');
             if (s.talk4 === true) {
               text(' ');
-              if (s.fearpoints >= 1 && s.likesadist <= 39) {
+              if (s.fearpoints >= 1 && s.likesadist <= 59) {
                 text(' ');
                 link('Frighten', 'Talk', () => {
                   s.action = 1;

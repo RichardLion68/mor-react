@@ -87,7 +87,8 @@ export default function p_Service() {
                 t.girlid === 12 ||
                 t.girlid === 18 ||
                 t.girlid === 14 ||
-                t.girlid === 39
+                t.girlid === 39 ||
+                t.girlid === 56
               ) {
                 text(' ');
                 t.restblow = true;

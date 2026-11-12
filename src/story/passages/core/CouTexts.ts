@@ -114,7 +114,7 @@ export default function p_CouTexts() {
         html(
           ' Professor Hemme moves on to his next chapter – the rise of the mega corporations and their zealot attempt at harnessing the planets discovered during the 22nd century. <br>' +
             '<div class="tex9px"><br></div><strong>Prof. Hemme:</strong> <em>' +
-            " Around 2230, Earth was dominated by four… let's call them “Great Houses,” though comparing them to our own Raanic Houses would be like comparing a single grain of sand to an entire beach. One of these was Aetherion Dynamics, renowned for its advances in space technology and starship construction. Zhìyuán Kējì specialized in AI research and robotics, pushing the boundaries of machine intelligence. The most influential mega-corporations, however, were SkyGate, the pioneers of fusion power and nanotechnology, and the Sanguin Wayland Group, two conglomerates that often collaborated to consolidate their reach across multiple industries. Together, they dabbled in security, Revital research and the study of alien artifacts recovered during the companies' far-reaching expeditions.</em>" +
+            " Around 2230, Earth was dominated by four… let's call them “Great Houses,” though comparing them to our own Raanic Houses would be like comparing a single grain of sand to an entire beach. One of these was Aetherion Dynamics, renowned for its advances in space technology and starship construction. Zhìyuán Kējì specialized in AI research and robotics, pushing the boundaries of machine intelligence. The most influential mega-corporations, however, were SkyGate, the pioneers of fusion power and nanotechnology, and the Sanguin Wernadskiy Group, two conglomerates that often collaborated to consolidate their reach across multiple industries. Together, they dabbled in security, Revital research and the study of alien artifacts recovered during the companies' far-reaching expeditions.</em>" +
             ' ',
         );
         s.couadvance += 1;
@@ -151,7 +151,7 @@ export default function p_CouTexts() {
         html(
           " venture. It was also the SWG consortium that financed and oversaw the construction of the USS Govinda, the pioneering spacecraft that discovered the first quantum star gate behind Mars in 2098 - a breakthrough that would forever change humanity's reach into the cosmos. <br>" +
             '<br><strong>Prof. Hemme:</strong> <em>' +
-            ' Rumors say they were interested in… something on Raana; precious minerals, alien artifacts… who can say for certain? Whatever it was, it was lucrative enough that the CEO of SWG, Roman Vernadskiy, made frequent visits to our lovely planet.  <br>' +
+            ' Rumors say they were interested in… something on Raana; precious minerals, alien artifacts… who can say for certain? Whatever it was, it was lucrative enough that the founder of SWG, Roman Wernadskiy, made frequent visits to our lovely planet.  <br>' +
             '<br>' +
             ' Tales tell of him inspecting sites personally, accompanied by entire teams of engineers, scientists and security operatives. Some say his presence alone could intimidate local officials, while others claim he simply loved the thrill of discovering the unknown. Either way, his involvement ensured that Raana became a hub of corporate ambition, intrigue, and, of course, endless speculation.</em>' +
             '  ',

@@ -16,6 +16,7 @@ const renderPassage = (name: string, into: HTMLElement | DocumentFragment) => {
 };
 
 import './assets'; // reports files that fail to load (missing mod files)
+import './worldmap'; // drag-to-scroll world map
 import { Story, State } from './compat'; // also registers the SugarCube-compatible globals
 
 // ---------- SugarCube's native-object extensions used by passages ----------
@@ -57,7 +58,7 @@ const bar = (cur: number, max: number, id: string, horizontal: boolean, containe
 };
 Object.assign(window, {
   Health: (c: number, m: number, id: string, h: boolean, ct?: any) => bar(c, m, id, h, ct, 'Health', 'bkg', 'HP'),
-  Stamina: (c: number, m: number, id: string, h: boolean, ct?: any) => bar(c, m, id, h, ct, 'Stamina Points', 'sbkg', 'Stamina'),
+  Stamina: (c: number, m: number, id: string, h: boolean, ct?: any) => bar(c, m, id, h, ct, 'Stamina Points', 'bkg', 'Stamina'),
   Healthnpc: (c: number, m: number, id: string, h: boolean, ct?: any) => bar(c, m, id, h, ct, 'Health', 'bkg', 'HP'),
 });
 

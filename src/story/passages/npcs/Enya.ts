@@ -189,6 +189,7 @@ export default function p_Enya() {
       traitpure: 50,
       traitdelicate: either(0, 0, 0, 0, 100),
       traitmind: 50,
+      traitman: 70,
       traitadvoc: 0,
       traitbrawler: 100,
       traitdom: 0,

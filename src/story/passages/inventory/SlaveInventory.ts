@@ -2791,6 +2791,7 @@ export default function p_SlaveInventory() {
                             link('Necklace (Embryl)', 'SlaveInventory', () => {
                               t.npc.necklace = 5;
                               s.ownnecklace5 -= 1;
+                              s.embinfo = true;
                             });
                           } else {
                             html('<div class="opac">Necklace (Embryl)</div>');
@@ -3420,6 +3421,7 @@ export default function p_SlaveInventory() {
                           t.npc.happiness -= 20;
                           s.write = true;
                           s.docsigned = true;
+                          s.owncondoc -= 1;
                         });
                       });
                       html('<div class="invvalue green">0</div><div class="invvalue red">0</div>');
