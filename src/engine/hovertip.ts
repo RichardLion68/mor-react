@@ -35,12 +35,15 @@ function position(parent: HTMLElement, el: HTMLElement) {
   let left = Math.round((parent.offsetWidth - el.offsetWidth) / 2);
   el.style.top = top + 'px';
   el.style.left = left + 'px';
+  // Only containers stacked above the tooltip itself (dialogs) constrain it. `walk` is the child of that container,
+  // exactly like the original script (it re-assigned `parent` while climbing), so the tooltip stays inside the dialog.
   let box: DOMRect | null = null;
-  let p: HTMLElement | null = parent;
-  while (p && p.parentElement && p.parentElement !== document.documentElement) {
-    const z = getComputedStyle(p.parentElement).zIndex;
-    if (z !== 'auto' && parseInt(z, 10) > 0) { box = parent.getBoundingClientRect(); break; }
-    p = p.parentElement;
+  const tipZ = parseInt(getComputedStyle(el).zIndex, 10) || 0;
+  let walk: HTMLElement = parent;
+  while (walk.parentElement && walk.parentElement !== document.documentElement) {
+    const z = getComputedStyle(walk.parentElement).zIndex;
+    if (z !== 'auto' && parseInt(z, 10) > tipZ) { box = walk.getBoundingClientRect(); break; }
+    walk = walk.parentElement;
   }
   let r = el.getBoundingClientRect();
   if (r.top > innerHeight - r.height - 10) top -= r.top - (innerHeight - r.height - 10);
