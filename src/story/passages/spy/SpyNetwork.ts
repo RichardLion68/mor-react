@@ -47,7 +47,7 @@ export default function p_SpyNetwork() {
               html(
                 '<strong>Spy Chief:</strong> <span class="red">none</span><br>' +
                   '<em>Appoint a household member in their Titles menu (open any household member, then Titles, then "spy chief"). ' +
-                  'Intelligence, Perception, Charisma, Discipline, Willpower and Affection all matter.</em><br>',
+                  'Intelligence, Administration, Charisma, Discipline, Willpower and Affection all matter.</em><br>',
               );
             }
             if (!st.active) html(`<div class="red">The network is dark. ${st.reason ?? ''}</div>`);

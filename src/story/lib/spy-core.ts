@@ -6,7 +6,7 @@
 /** Minimum stats to be appointed Spy Chief (any status may be appointed). */
 export const REQUIREMENTS = [
   { key: 'int', label: 'Intelligence', min: 50 },
-  { key: 'per', label: 'Perception', min: 15 },
+  { key: 'admin', label: 'Administration', min: 20 },
   { key: 'charisma', label: 'Charisma', min: 40 },
   { key: 'discipline', label: 'Discipline', min: 40 },
   { key: 'willpower', label: 'Willpower', min: 25 },
@@ -55,10 +55,10 @@ export const INTEL_DECAY = 3; // daily loss on targets that have no spies
 // ---------------------------------------------------------------- types
 export interface Candidate {
   int: number;
-  per: number;
   charisma: number;
   admin: number;
   aca: number;
+  survival?: number;
   discipline: number;
   willpower: number;
   masterlove: number;
@@ -67,7 +67,7 @@ export interface Candidate {
   state: number;
   traitstealth?: number;
 }
-export type StatKey = 'int' | 'per' | 'charisma' | 'admin' | 'aca' | 'discipline';
+export type StatKey = 'int' | 'survival' | 'charisma' | 'admin' | 'aca' | 'discipline';
 export interface Target {
   id: string;
   label: string;
@@ -109,7 +109,7 @@ export const TARGETS: Target[] = [
     id: 'docks',
     label: 'The Docks',
     blurb: 'Cargo, smugglers and who is arriving or leaving.',
-    stat: 'per',
+    stat: 'survival',
     reports: [
       'A crate was unloaded at night with no manifest.',
       'Dockhands say a certain captain is paying for silence.',
@@ -186,13 +186,13 @@ export function unmetRequirements(n: Candidate): Unmet[] {
   }));
 }
 
-/** 0-100. Intelligence 35%, Perception 25% (x2, capped), Charisma 15%, Administration/Academics 15%, Discipline 10%, +5 stealth trait. */
+/** 0-100. Intelligence 35%, Administration 25% (x2, capped), Charisma 15%, Academics 10%, Discipline 10%, +5 stealth trait. */
 export function spyRating(n: Candidate): number {
   const r =
     0.35 * n.int +
-    0.25 * Math.min(100, n.per * 2) +
+    0.25 * Math.min(100, n.admin * 2) +
     0.15 * n.charisma +
-    0.15 * Math.min(100, n.admin * 1.5 + n.aca * 0.3) +
+    0.1 * Math.min(100, n.aca) +
     0.1 * n.discipline +
     ((n.traitstealth ?? 0) > 0 ? 5 : 0);
   return Math.max(0, Math.min(100, Math.round(r)));

@@ -50,7 +50,7 @@ function body() {
       );
   });
   html(
-    '<em>Rating</em> is mostly Intelligence and Perception, then Charisma, Administration/Academics and Discipline (+5 for a stealth trait).<br><br>',
+    '<em>Rating</em> is mostly Intelligence and Administration, then Charisma, Academics and Discipline (+5 for a stealth trait).<br><br>',
   );
 
   html('<strong>UPGRADES</strong> (one-time cost, from the spy network screen)<br>');

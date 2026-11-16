@@ -21,9 +21,11 @@ spies available). It also becomes the backbone for the "stolen research" quest i
 - **Quartermaster is the template:** each bonus has a minimum skill, each penalty a matching low-skill risk, and Affection (Neutral+) is required.
 - **Skulduggerist** (Rebecca-only unique title) already turns "information" into daily income from gangs. The Spy Chief is about information
   *quality and network size*, not income, so they do not overlap.
-- **NPC stats available:** Intelligence (`int`), Perception (`per`), Charisma, Administration (`admin`), Academics (`aca`), Willpower, Discipline, Affection
-  (`masterlove`), Acrobatics (`acro`), Survival, plus the `traitstealth` trait. NPCs have **no Stealth or Manipulate skill** (only the MC does).
-- **Perception is low across the household** (median 9, upper quarter 20, max 84) so its minimum must be low.
+- **NPC stats available** (as the game's own LOG screen labels them): attributes Strength, Dexterity, Stamina, Intelligence (`int`), Willpower, Kindness, Charisma, Beauty;
+  skills Academics (`aca`), Science, Administration (`admin`), Medicine, Discipline, Domestic, Acrobatics (`acro`), Ranged, Melee, Dancing, **Performance** (field `per`), Gardening, Survival,
+  plus Affection (`masterlove`), Respect, Fear, Happiness, Corruption and the `traitstealth` trait. NPCs have **no Stealth, Manipulate or Perception**
+  (only the MC has Stealth/Manipulate). *Correction (2026-11-16): the first draft used "Perception" for the `per` field; it is Performance, so it was removed.*
+- **Administration is low across the household** (median 7, upper quarter 10, a few high: Armand 92, Stacey 60), so its minimum is modest (20) and acts as a real filter.
 - **Investment records** (`s.inve.cat` is Caitlin's clinic: `{ money, main, sec, three, standing, yield }`) are a ready template for a network record `s.inve.spy`.
 
 ## Role design
@@ -33,18 +35,18 @@ spies available). It also becomes the backbone for the "stolen research" quest i
 | Stat | Minimum | Reason |
 |---|---|---|
 | Intelligence | 50 | analysis, avoiding false leads |
-| Perception | 15 | deliberately low (almost nobody has more) |
+| Administration | 20 | running an organisation; few have it, so it filters |
 | Charisma | 40 | handling informants |
 | Discipline | 40 | keeps the network quiet |
 | Willpower | 25 | resists being turned |
 | Affection | 50 | loyalty (Quartermaster uses Neutral = 30) |
 
-On the newest save this admits 4 of ~50 NPCs: Stacey, Nicole, Celeste, Wilma. A narrow pool is intended: appointing is a real choice.
+On the newest save this admits Stacey, Doyle, Ayden and Ellen (Armand has Administration 92 but Willpower 10). A narrow pool is intended: appointing is a real choice.
 
 ### Spy Rating (0-100)
 
-Roughly: Intelligence 35%, Perception 25% (scaled x2, capped), Charisma 15%, Administration/Academics 15%, Discipline 10%, +5 for the stealth trait.
-On the newest save: Stacey 79, Armand 61, Nicole 57; household median 38.
+Intelligence 35%, Administration 25% (scaled x2, capped at 100), Charisma 15%, Academics 10%, Discipline 10%, +5 for the stealth trait.
+On the newest save: Stacey 88 (Spymaster), Doyle 60 (Professional), Ayden 58 and Ellen 58 (Established); household median 34. The Docks target's bonus uses Survival.
 
 | Tier | Rating | Spies available | Info bonus |
 |---|---|---|---|
@@ -139,12 +141,12 @@ margin >= 0 lead, >= 20 confirmed, >= 40 secret.
 ## Tuning
 
 Everything balance-related is a constant at the top of `src/story/lib/spy-core.ts` (requirements, tiers, wages, costs, exposure, roll bonuses). The report texts are
-generic placeholders in the same file (`TARGETS[].reports`): rewrite them in your own voice. `npm run test:spy` re-checks the rules (15 tests, including against your save).
+generic placeholders in the same file (`TARGETS[].reports`): rewrite them in your own voice. `npm run test:spy` re-checks the rules (16 tests, including against your save).
 Browser console: `__mor.spy.status()`, `__mor.spy.intelRoll('docks', 50)`, `__mor.spy.daily()`.
 
 ## Verified
 
-- 15 unit tests of the rules; typecheck clean.
+- 16 unit tests of the rules (after the Perception correction); typecheck clean.
 - In the running game, against the newest save: appointing Stacey through the real Titles menu (title 14, `s.spychief` = 45; a second candidate is blocked), the network screen
   (assignments respect capacity; the upgrade charges real money), a real day-end through `WeatherTimeEffect2` (day advanced, surveillance = spies x 2 x (1 + bonus/20), report written,
   wages exactly -$210 for 6 spies at $35), 200 simulated days (stable network, no invalid state, replacements cost money and wait if you are broke), catch rate 1.36% vs 1.37% expected,

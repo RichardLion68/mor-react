@@ -8,7 +8,7 @@ import * as c from '../src/story/lib/spy-core.ts';
 let n = 0;
 const test = (name: string, fn: () => void) => { fn(); n++; console.log('ok  ' + name); };
 const lv = (recruit = 0, training = 0, safehouses = 0) => ({ recruit, training, safehouses });
-const base: c.Candidate = { int: 50, per: 15, charisma: 40, admin: 0, aca: 0, discipline: 40, willpower: 25, masterlove: 50, health: 10, bondage: 0, state: 1 };
+const base: c.Candidate = { int: 50, charisma: 40, admin: 20, aca: 0, discipline: 40, willpower: 25, masterlove: 50, health: 10, bondage: 0, state: 1 };
 
 test('a candidate exactly on every minimum is eligible', () => assert.deepEqual(c.unmetRequirements(base), []));
 test('each requirement is enforced and reported', () => {
@@ -25,8 +25,8 @@ test('tier boundaries', () => {
   assert.equal(c.tierOf(80).name, 'Spymaster'); assert.equal(c.tierOf(100).name, 'Spymaster');
 });
 test('rating is clamped to 0..100 and the stealth trait adds 5', () => {
-  assert.equal(c.spyRating({ ...base, int: 999, per: 999, charisma: 999, admin: 999, aca: 999, discipline: 999 }), 100);
-  assert.equal(c.spyRating({ ...base, int: 0, per: 0, charisma: 0, discipline: 0 }), 0);
+  assert.equal(c.spyRating({ ...base, int: 999, charisma: 999, admin: 999, aca: 999, discipline: 999 }), 100);
+  assert.equal(c.spyRating({ ...base, int: 0, admin: 0, charisma: 0, discipline: 0 }), 0);
   assert.equal(c.spyRating({ ...base, traitstealth: 100 }) - c.spyRating(base), 5);
 });
 test('capacity: tier + recruitment, minus caught spies, capped at 12', () => {
@@ -88,13 +88,18 @@ const savePath = path.resolve(new URL('../../../MOR2/slavemasters-of-haalu-20260
 if (fs.existsSync(savePath)) {
   const vars = JSON.parse(LZString.decompressFromBase64(fs.readFileSync(savePath, 'utf8'))!).state.delta[0].variables;
   const byName = Object.fromEntries(Object.values<any>(vars.npc).filter((x) => x?.girlname).map((x) => [x.girlname, x]));
-  test('save: Stacey (the strongest) is eligible and rates 79; Nicole 57', () => {
-    assert.deepEqual(c.unmetRequirements(byName.Stacey), []); assert.equal(c.spyRating(byName.Stacey), 79);
-    assert.deepEqual(c.unmetRequirements(byName.Nicole), []); assert.equal(c.spyRating(byName.Nicole), 57);
+  test('save: eligible characters and their ratings (Stacey 88, Doyle 60, Ayden 58, Ellen 58)', () => {
+    for (const [name, rating] of [['Stacey', 88], ['Doyle', 60], ['Ayden', 58], ['Ellen', 58]] as const) {
+      assert.deepEqual(c.unmetRequirements(byName[name]), [], name);
+      assert.equal(c.spyRating(byName[name]), rating, name);
+    }
+    assert.equal(c.tierOf(88).name, 'Spymaster');
   });
-  test('save: Armand (Perception 5, Willpower 10) is not eligible, and the reasons name those stats', () => {
-    const labels = c.unmetRequirements(byName.Armand).map((u) => u.label);
-    assert.ok(labels.includes('Perception') && labels.includes('Willpower'));
+  test('save: Armand (Administration 92) is blocked only by Willpower 10, and the reason says so', () => {
+    assert.deepEqual(c.unmetRequirements(byName.Armand).map((u) => u.label), ['Willpower']);
+  });
+  test('save: Nicole fails only on Administration (8 of 20)', () => {
+    assert.deepEqual(c.unmetRequirements(byName.Nicole).map((u) => u.label), ['Administration']);
   });
   test('save: only a small, interesting pool qualifies', () => {
     const ok = Object.values<any>(byName).filter((x) => x.state >= 1 && c.unmetRequirements(x).length === 0);
