@@ -4,7 +4,7 @@ import { REQUIREMENTS, TIERS, UPGRADES, spyRating, unmetRequirements } from '../
 
 export const meta = { name: 'SpyTexts', tags: [] };
 
-export default function p_SpyTexts() {
+function body() {
   const npc = t.npc; // the household member whose Titles menu opened this popup
   html('<h3><center><strong>- SPY CHIEF –</strong></center></h3><hr>');
   el('div', { class: 'row' }, () => {
@@ -68,4 +68,10 @@ export default function p_SpyTexts() {
   });
   text(' ');
   if (s.spychief) html('<br><em>A Spy Chief is currently appointed.</em>');
+}
+
+// `wrapper2` is the parchment-style container every other title info popup (Quartermaster, Nanny, ...) is rendered in;
+// without it the text lands on the dialog's dark background.
+export default function p_SpyTexts() {
+  el('div', { id: 'wrapper2' }, body);
 }
