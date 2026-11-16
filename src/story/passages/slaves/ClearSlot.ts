@@ -550,6 +550,9 @@ export default function p_ClearSlot() {
     s.quarter = 0;
     delete s.qtech;
   }
+  if (t.npc.title === 14) {
+    s.spychief = 0;
+  }
   if (t.npc.title === 4) {
   }
   if (t.npc.title === 5) {

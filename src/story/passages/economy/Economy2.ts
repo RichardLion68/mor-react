@@ -1,5 +1,6 @@
 // Migrated from Twine passage "Economy2" (tags: nobr).
 import { include, s, t, text, values } from '../../api';
+import { spyWagesPerDay } from '../../lib/spy';
 
 export const meta = { name: 'Economy2', tags: ['nobr'] };
 
@@ -1743,6 +1744,10 @@ export default function p_Economy2() {
       text(' ');
     }
     text(' ');
+    t.spywages = spyWagesPerDay(); // spy network wages (only spies put to work are paid)
+    if (t.spywages > 0) {
+      s.cashtot -= t.spywages;
+    }
     if (s.inve.kira !== undefined) {
       text(' ');
       s.cashtot += s.inve.kira.yield;

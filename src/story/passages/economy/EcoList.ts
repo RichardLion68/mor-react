@@ -128,6 +128,10 @@ export default function p_EcoList() {
                 link('Achievements', 'Ach');
               });
               html('<br>');
+              el('div', { class: 'ulvendor' }, () => {
+                link('spy network', 'SpyNetwork');
+              });
+              html('<br>');
               if (s.action !== 7) {
                 el('div', { class: 'ulvendor' }, () => {
                   link('power', 'EcoList', () => {

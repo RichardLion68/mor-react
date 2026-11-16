@@ -88,6 +88,7 @@ docs/original/         the original user script, for reference
 docs/analysis/         generated graph/variable reports
 docs/authoring.md      how to add and change story content
 docs/updating.md       how to merge a newer release of the original game (done once: 0.8.5 -> 0.8.5.1)
+docs/design/spy-chief.md the Spy Chief title and spy network (built; how it plays, how quests use it, tuning)
 docs/mods.md           mods: how they plug in, install check, what is missing here
 docs/testing.md        how to run the differential tests
 tools/                 extract, parse-check, analyze, diff harness/relay/compare

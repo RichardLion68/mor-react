@@ -557,6 +557,9 @@ export default function p_MasterChange() {
       s.qtech = t.npc.tech;
       s.quarter = t.npc.girlid;
     }
+    if (s.titlechange === 14) {
+      s.spychief = t.npc.girlid;
+    }
     text(' ');
     if (s.titlechange === 4) {
     }
@@ -624,6 +627,9 @@ export default function p_MasterChange() {
     if (t.npc.title === 3) {
       s.quarter = 0;
       delete s.qtech;
+    }
+    if (t.npc.title === 14) {
+      s.spychief = 0;
     }
     text(' ');
     if (t.npc.title === 4) {

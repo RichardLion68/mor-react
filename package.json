@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "parse-check": "tsx tools/parse-all.ts",
     "new:passage": "tsx tools/new-passage.ts",
-    "check:mods": "tsx tools/check-mods.ts"
+    "check:mods": "tsx tools/check-mods.ts",
+    "test:spy": "tsx tools/test-spy.ts"
   },
   "dependencies": {
     "lz-string": "^1.5.0",

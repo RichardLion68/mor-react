@@ -1,0 +1,270 @@
+// Spy Chief / spy network: the pure rules. No game state in here, so it can be unit-tested (`npm run test:spy`)
+// and tuned in one place. Everything you are likely to want to rebalance is a constant at the top of this file.
+// See docs/design/spy-chief.md for the reasoning.
+
+// ---------------------------------------------------------------- tuning knobs
+/** Minimum stats to be appointed Spy Chief (any status may be appointed). */
+export const REQUIREMENTS = [
+  { key: 'int', label: 'Intelligence', min: 50 },
+  { key: 'per', label: 'Perception', min: 15 },
+  { key: 'charisma', label: 'Charisma', min: 40 },
+  { key: 'discipline', label: 'Discipline', min: 40 },
+  { key: 'willpower', label: 'Willpower', min: 25 },
+  { key: 'masterlove', label: 'Affection', min: 50 },
+] as const;
+
+/** Rating tiers: how many spies the chief can run on their own and the bonus they add to every intel roll. */
+export const TIERS = [
+  { name: 'Rookie', min: 0, spies: 2, bonus: 0 },
+  { name: 'Established', min: 40, spies: 4, bonus: 5 },
+  { name: 'Professional', min: 60, spies: 6, bonus: 10 },
+  { name: 'Spymaster', min: 80, spies: 8, bonus: 15 },
+] as const;
+
+export const MAX_SPIES = 12;
+/** One-time purchases (dollars). `costs[level]` is the price of the NEXT level. */
+export const UPGRADES = {
+  recruit: { label: 'Recruitment', max: 4, costs: [2000, 5000, 10000, 20000], effect: '+1 spy per level' },
+  training: {
+    label: 'Training',
+    max: 3,
+    costs: [3000, 8000, 20000],
+    effect: '+3 to every intel roll and +$10 wage per spy per level',
+  },
+  safehouses: {
+    label: 'Safehouses',
+    max: 3,
+    costs: [2500, 7500, 18000],
+    effect: '-0.75% daily exposure per spy per level',
+  },
+} as const;
+export type UpgradeKey = keyof typeof UPGRADES;
+
+export const BASE_WAGE = 25; // dollars per active spy per day
+export const WAGE_PER_TRAINING = 10;
+export const REPLACE_COST = 200; // dollars to replace a caught spy once the slot recovers
+export const RECOVERY_DAYS = 5; // a caught spy's slot comes back every this many days
+export const BASE_EXPOSURE = 4; // % chance per spy per day of being caught, before reductions
+export const MIN_EXPOSURE = 0.5;
+export const SPY_ROLL_BONUS = 4; // per spy on the target
+export const SPY_ROLL_CAP = 20;
+export const INTEL_PER_SPY = 2; // daily surveillance gained per spy (scaled by the info bonus)
+export const INTEL_MAX = 100;
+export const INTEL_DECAY = 3; // daily loss on targets that have no spies
+
+// ---------------------------------------------------------------- types
+export interface Candidate {
+  int: number;
+  per: number;
+  charisma: number;
+  admin: number;
+  aca: number;
+  discipline: number;
+  willpower: number;
+  masterlove: number;
+  health: number;
+  bondage: number;
+  state: number;
+  traitstealth?: number;
+}
+export type StatKey = 'int' | 'per' | 'charisma' | 'admin' | 'aca' | 'discipline';
+export interface Target {
+  id: string;
+  label: string;
+  blurb: string;
+  /** which chief stat adds a situational bonus when running this target */
+  stat: StatKey;
+  /** target is only available when the game says so (see spy.ts) */
+  needs?: 'tavern' | 'clinic';
+  reports: string[];
+}
+
+// ---------------------------------------------------------------- targets
+// The report lines are generic placeholders: rewrite them in your own voice.
+export const TARGETS: Target[] = [
+  {
+    id: 'tavern_own',
+    label: 'Your tavern',
+    blurb: 'Patrons talk freely where they think they are among friends.',
+    stat: 'charisma',
+    needs: 'tavern',
+    reports: [
+      'A regular let slip who has been spending far more than they earn.',
+      'Your staff overheard a quarrel between two merchants over a missing ledger.',
+      'A drunk traveller bragged about work he was paid not to discuss.',
+    ],
+  },
+  {
+    id: 'tavern_other',
+    label: 'Other taverns',
+    blurb: 'Plant listeners in the rival taverns of the city.',
+    stat: 'charisma',
+    reports: [
+      'Two men at a corner table went quiet whenever the barkeep came near.',
+      'A stranger has been buying rounds and asking about your household.',
+      'Rumours about a theft are circulating among the late-night crowd.',
+    ],
+  },
+  {
+    id: 'docks',
+    label: 'The Docks',
+    blurb: 'Cargo, smugglers and who is arriving or leaving.',
+    stat: 'per',
+    reports: [
+      'A crate was unloaded at night with no manifest.',
+      'Dockhands say a certain captain is paying for silence.',
+      'Smuggler activity is up along the east pier.',
+    ],
+  },
+  {
+    id: 'market',
+    label: 'The Market',
+    blurb: 'Prices, shortages and who is cornering what.',
+    stat: 'int',
+    reports: [
+      'A merchant is quietly buying up an entire shipment.',
+      'Prices of medical supplies jumped without explanation.',
+      'A stall owner knows more about your affairs than she should.',
+    ],
+  },
+  {
+    id: 'academy',
+    label: 'Whitehaven Academy',
+    blurb: 'Scholars, rivals and stolen papers.',
+    stat: 'aca',
+    reports: [
+      'A junior researcher is suddenly very well funded.',
+      'Two faculty members are feuding over credit for a paper.',
+      'A restricted archive was accessed outside of hours.',
+    ],
+  },
+  {
+    id: 'palace',
+    label: 'The Palace and Senate',
+    blurb: 'Court politics and who is whispering to whom.',
+    stat: 'admin',
+    reports: [
+      'A senator cancelled three meetings and was seen leaving by a side gate.',
+      'A clerk is selling copies of private correspondence.',
+      'The court is divided over a proposal that has not been made public.',
+    ],
+  },
+  {
+    id: 'factions',
+    label: 'Faction agents',
+    blurb: 'Eyes inside the other powers of the city.',
+    stat: 'int',
+    reports: [
+      'A faction courier made an unscheduled trip across the city.',
+      'A rival power is recruiting among your former contacts.',
+      'An informant reports unrest in one of the faction barracks.',
+    ],
+  },
+  {
+    id: 'clinic',
+    label: "Caitlin's clinic",
+    blurb: 'Guard the research and watch who is curious about it.',
+    stat: 'int',
+    needs: 'clinic',
+    reports: [
+      'A visitor asked the nurses about the filing room.',
+      'Somebody has been loitering outside the clinic after dark.',
+      'A supplier offered to deliver packages straight to the office.',
+    ],
+  },
+];
+
+// ---------------------------------------------------------------- rules
+export type Unmet = { label: string; have: number; min: number };
+
+/** Requirements the candidate does not meet (empty array = may be appointed). */
+export function unmetRequirements(n: Candidate): Unmet[] {
+  return REQUIREMENTS.filter((r) => (n[r.key] ?? 0) < r.min).map((r) => ({
+    label: r.label,
+    have: n[r.key] ?? 0,
+    min: r.min,
+  }));
+}
+
+/** 0-100. Intelligence 35%, Perception 25% (x2, capped), Charisma 15%, Administration/Academics 15%, Discipline 10%, +5 stealth trait. */
+export function spyRating(n: Candidate): number {
+  const r =
+    0.35 * n.int +
+    0.25 * Math.min(100, n.per * 2) +
+    0.15 * n.charisma +
+    0.15 * Math.min(100, n.admin * 1.5 + n.aca * 0.3) +
+    0.1 * n.discipline +
+    ((n.traitstealth ?? 0) > 0 ? 5 : 0);
+  return Math.max(0, Math.min(100, Math.round(r)));
+}
+
+export const tierOf = (rating: number) => [...TIERS].reverse().find((t) => rating >= t.min) ?? TIERS[0];
+
+/** Why the chief cannot run the network right now (null = active). */
+export function unavailableReason(n: Candidate | undefined): string | null {
+  if (!n) return 'No Spy Chief is appointed.';
+  if (n.state < 1) return 'The Spy Chief is no longer in your household.';
+  if (n.health < 1) return 'The Spy Chief is incapacitated.';
+  if (n.bondage > 0) return 'The Spy Chief is restrained.';
+  return null;
+}
+
+export interface Levels {
+  recruit: number;
+  training: number;
+  safehouses: number;
+}
+
+export function capacity(rating: number, lv: Levels, burned: number): number {
+  return Math.max(0, Math.min(MAX_SPIES, tierOf(rating).spies + lv.recruit) - burned);
+}
+export const infoBonus = (rating: number, lv: Levels) => tierOf(rating).bonus + lv.training * 3;
+export const exposurePct = (rating: number, lv: Levels) =>
+  Math.max(MIN_EXPOSURE, BASE_EXPOSURE - rating / 30 - lv.safehouses * 0.75);
+export const wagePerSpy = (lv: Levels) => BASE_WAGE + lv.training * WAGE_PER_TRAINING;
+export const statBonus = (target: Target, n: Candidate) => Math.min(5, Math.floor((n[target.stat] ?? 0) / 20));
+export const upgradeCost = (key: UpgradeKey, level: number): number | null => {
+  const u = UPGRADES[key];
+  return level >= u.max ? null : u.costs[level];
+};
+
+export const QUALITY = ['rumor', 'solid lead', 'confirmed', 'secret'] as const;
+export const qualityLabel = (q: number): string => (q < 0 ? 'no coverage' : QUALITY[Math.min(3, q)]);
+export type Quality = -1 | 0 | 1 | 2 | 3; // -1 = no coverage
+
+/** margin = roll total minus difficulty. */
+export const qualityOf = (margin: number): 0 | 1 | 2 | 3 => (margin >= 40 ? 3 : margin >= 20 ? 2 : margin >= 0 ? 1 : 0);
+
+export interface RollInput {
+  rng: () => number; // 0..1
+  infoBonus: number;
+  spies: number;
+  statBonus: number;
+  intel: number; // accumulated surveillance on this target, 0-100
+  extra?: number; // situational (e.g. owning a tavern)
+  difficulty?: number;
+}
+export interface RollResult {
+  roll: number;
+  total: number;
+  difficulty: number;
+  margin: number;
+  quality: Quality;
+  label: string;
+}
+
+export function intelRollCore(i: RollInput): RollResult {
+  const difficulty = i.difficulty ?? 50;
+  if (i.spies <= 0) return { roll: 0, total: 0, difficulty, margin: -999, quality: -1, label: 'no coverage' };
+  const roll = Math.floor(i.rng() * 100) + 1;
+  const total =
+    roll +
+    i.infoBonus +
+    Math.min(SPY_ROLL_CAP, i.spies * SPY_ROLL_BONUS) +
+    i.statBonus +
+    Math.floor(i.intel / 10) +
+    (i.extra ?? 0);
+  const margin = total - difficulty;
+  const quality = qualityOf(margin);
+  return { roll, total, difficulty, margin, quality, label: QUALITY[quality] };
+}

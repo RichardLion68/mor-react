@@ -15,6 +15,7 @@ import {
   text,
   values,
 } from '../../api';
+import { spyDaily } from '../../lib/spy';
 import { adddays, addmins } from '../../widgets';
 
 export const meta = { name: 'WeatherTimeEffect2', tags: ['nobr'] };
@@ -287,6 +288,7 @@ export default function p_WeatherTimeEffect2() {
       if (s.cashtot >= -999999999999) {
         s.cash += s.cashtot;
       }
+      spyDaily(); // spy network: surveillance, exposure, reports
       text(' ');
       if (s.credtot >= -999999999999) {
         s.credit += s.credtot;

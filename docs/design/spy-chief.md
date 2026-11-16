@@ -1,6 +1,6 @@
 # Design: the Spy Chief title and spy network
 
-Status: **plan, nothing built yet.** Numbers are starting values to tune. Written 2026-11-15 from a read of the code and the newest save
+Status: **built (2026-11-15)**: the title, the network screen, wages and the daily tick. The Caitlin quest that will use it is not built yet. Numbers are starting values to tune. Written 2026-11-15 from a read of the code and the newest save
 (`MOR2/slavemasters-of-haalu-20260811-152139.save`).
 
 ## Goal
@@ -94,10 +94,59 @@ Put the new logic in new files and keep edits to existing big passages to one-li
 Each lead (own tavern, other taverns, clinic staff, the Academy) becomes an `intelRoll`; a stronger network gives better clues. The quest triggers 10 days after
 the clinic opens (`s.inve.cat` exists, `s.npc.av13.state === 0`; add an `opened: s.days` stamp where the clinic record is created in `events/RoamTexts.ts`).
 
-## Open questions
+## Decisions (2026-11-15)
 
-1. Single holder only (as Quartermaster), or more than one chief?
-2. Slaves too, or free household members only? (Quartermaster accepts any status.)
-3. Real money per day, only Influence, or both?
-4. Open to anyone who qualifies, or tied to a unique character like Skulduggerist/Rebecca?
-5. How visible: a simple popup showing the rating, or a full "Spy network" screen where each spy is assigned a target?
+1. **One holder only** (`s.spychief` = girlid, like `s.quarter`).
+2. **Any status**: slaves and free household members alike.
+3. **Real money per day**: wages are charged through the daily economy (`Economy2`), upgrades are one-time purchases.
+4. **Open to anyone who qualifies** (no unique character).
+5. **Full spy network screen** (`SpyNetwork`, linked from the Household Overview / `EcoList`), not just a popup.
+
+Money scale (tunable in `src/story/lib/spy-core.ts`): wages $25/spy/day (+$10 per training level); upgrades $2k-$20k.
+Your saves hold tens of millions of cash (test saves), but a normal daily net is roughly -$400..+$2,700, so prices target that.
+
+## Implementation map (built)
+
+- `src/story/lib/spy-core.ts`: pure rules (requirements, rating, tiers, capacity, bonuses, exposure, wages, targets, roll maths). Unit-tested by `npm run test:spy`.
+- `src/story/lib/spy.ts`: game-state side (chief lookup, assignment, upgrades, `spyWagesPerDay()`, `spyDaily()`, `intelRoll()`).
+- `src/story/passages/spy/SpyNetwork.ts`: the network screen. `spy/SpyTexts.ts`: the title info popup.
+- Hooks: `AbSlaves3` (title menu entry), `MasterChange` (apply/revoke), `ClearSlot` (NPC leaves), `Economy2` (wages), `WeatherTimeEffect2` (daily tick), `EcoList` (link).
+- New variables: `s.spychief`, `s.spynet`.
+- Not built: the Caitlin quest (intentionally postponed).
+
+## How it plays
+
+1. Open a household member's menu, **Titles**, and choose **spy chief** (the (i) button explains the role). Anyone who meets the minimums can be appointed; the title is
+   taken by one person at a time. If they are not eligible, hover the greyed entry to see which stats are short.
+2. **Household Overview > spy network** opens the network screen: status, upgrades, and a row per target with `[-] n [+]` to assign spies.
+3. Each day (at the daily economy tick): working spies build **surveillance** on their target, may be **caught** (exposure %), and sometimes produce a **report**.
+   Wages ($25/spy/day, +$10 per training level) are part of the daily economy (`Economy2`). A caught spy is replaced every 5 days for $200 and returns to the same target.
+4. If the chief is revoked, leaves, is injured or restrained, the network goes dark (no work, no wages; surveillance fades 3/day).
+
+## For quests (the Caitlin quest will use this)
+
+```ts
+import { intelRoll } from '../../lib/spy';
+const r = intelRoll('tavern_other', 55);   // target id, difficulty (default 50)
+// r.quality: -1 no spies on that target, 0 rumor, 1 solid lead, 2 confirmed, 3 secret;  r.label is the word
+if (r.quality >= 2) { /* reveal the clue */ }
+```
+
+Target ids: `tavern_own`, `tavern_other`, `docks`, `market`, `academy`, `palace`, `factions`, `clinic`. The roll is `1d100 + tier bonus + training + 4 per spy on the target (max 20)
++ chief-stat bonus (0-5) + surveillance/10 + 5 for your own tavern (3 for other taverns if you own one)` against the difficulty;
+margin >= 0 lead, >= 20 confirmed, >= 40 secret.
+
+## Tuning
+
+Everything balance-related is a constant at the top of `src/story/lib/spy-core.ts` (requirements, tiers, wages, costs, exposure, roll bonuses). The report texts are
+generic placeholders in the same file (`TARGETS[].reports`): rewrite them in your own voice. `npm run test:spy` re-checks the rules (15 tests, including against your save).
+Browser console: `__mor.spy.status()`, `__mor.spy.intelRoll('docks', 50)`, `__mor.spy.daily()`.
+
+## Verified
+
+- 15 unit tests of the rules; typecheck clean.
+- In the running game, against the newest save: appointing Stacey through the real Titles menu (title 14, `s.spychief` = 45; a second candidate is blocked), the network screen
+  (assignments respect capacity; the upgrade charges real money), a real day-end through `WeatherTimeEffect2` (day advanced, surveillance = spies x 2 x (1 + bonus/20), report written,
+  wages exactly -$210 for 6 spies at $35), 200 simulated days (stable network, no invalid state, replacements cost money and wait if you are broke), catch rate 1.36% vs 1.37% expected,
+  save/load round trip, and a full re-render of every passage (same 102 context-dependent error markers as before, no new ones).
+- Not tested by hand: how it feels to play, balance of costs against a normal early/mid-game economy, and the NPC-leaves path (`ClearSlot` mirrors the Quartermaster handling).

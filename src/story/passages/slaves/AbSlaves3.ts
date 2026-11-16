@@ -1,5 +1,6 @@
 // Migrated from Twine passage "AbSlaves3" (tags: nobr).
 import { action, el, goto, hovertip, html, image, imageLink, include, link, popup, s, show, t, text } from '../../api';
+import { unmetRequirements } from '../../lib/spy';
 
 export const meta = { name: 'AbSlaves3', tags: ['nobr'] };
 
@@ -2444,6 +2445,9 @@ export default function p_AbSlaves3() {
       if (t.title === 13) {
         t.titled = 'Skulduggerist';
       }
+      if (t.title === 14) {
+        t.titled = 'Spy chief';
+      }
       el('div', { class: 'signvendor' }, () => {
         show(t.titled, '_titled');
       });
@@ -2625,6 +2629,53 @@ export default function p_AbSlaves3() {
                 text(' ');
               } else {
                 html('<p class="ulsmallused">Quartermaster</p>');
+              }
+            });
+            el('div', { class: 'ab3' }, () => {
+              include('JobEX');
+            });
+          });
+        });
+        html('<div class="tex3px"><br></div>');
+        el('div', { class: 'abholder' }, () => {
+          el('div', { class: 'row' }, () => {
+            el('div', { class: 'ab1 lighthover' }, () => {
+              t.title2 = 14;
+              action(
+                () => {
+                  image(s.imgpath + 'Butt/info.png');
+                },
+                () => {
+                  popup('SpyTexts');
+                },
+              );
+            });
+            el('div', { class: 'ab2 ulsmall' }, () => {
+              const unmet = unmetRequirements(t.npc);
+              if (t.title === 0 && !s.spychief && unmet.length === 0) {
+                link('spy chief', 'SMenu2', () => {
+                  s.titlechange = 14;
+                });
+              } else if (t.title === 14) {
+                link('Revoke title', 'SMenu2', () => {
+                  s.titlechange = 0;
+                });
+              } else {
+                hovertip(
+                  () => {
+                    if (t.title !== 0) html('<center>Already has another title.</center>');
+                    else if (s.spychief) html('<center>The Spy Chief position is already filled.</center>');
+                    else
+                      html(
+                        '<center>Requirements not met:<br>' +
+                          unmet.map((u) => `${u.label} ${u.have}/${u.min}`).join('<br>') +
+                          '</center>',
+                      );
+                  },
+                  () => {
+                    html('<p class="ulsmallused">spy chief</p>');
+                  },
+                );
               }
             });
             el('div', { class: 'ab3' }, () => {
