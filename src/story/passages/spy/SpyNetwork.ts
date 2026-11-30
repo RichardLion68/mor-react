@@ -90,63 +90,78 @@ export default function p_SpyNetwork() {
         // ------------------------------------------------------------ right: targets and reports
         el('div', { class: 'slavesides' }, () => {
           html('<div class="paddstory2"> <div class="headsign">TARGETS</div> </div><br>');
-          el('div', { class: 'padd20left tex14px left' }, () => {
-            const row = (tg: Target, compact: boolean) => {
-              const blocked = targetBlocked(tg);
-              const spies = n.assign[tg.id] ?? 0;
-              const intel = Math.round(n.intel[tg.id] ?? 0);
-              el('div', { class: 'padd10left' }, () => {
-                if (compact) html(`<strong>${tg.label}</strong> &nbsp; `);
-                else html(`<strong>${tg.label}</strong> &nbsp; <span class="tex12px">${tg.blurb}</span><br>`);
-                if (blocked) {
-                  html(`<span class="red">${blocked}</span><br>${compact ? '' : '<br>'}`);
-                  return;
-                }
-                text('Spies: ');
-                if (spies > 0)
-                  link('[-]', 'SpyNetwork', () => {
-                    s.spymsg = assign(tg.id, -1);
+          el(
+            'div',
+            {
+              class: 'padd20left tex14px left',
+              style: 'max-height:calc(100vh - 150px);overflow-y:auto;padding-right:12px',
+            },
+            () => {
+              const row = (tg: Target, compact: boolean) => {
+                const blocked = targetBlocked(tg);
+                const spies = n.assign[tg.id] ?? 0;
+                const intel = Math.round(n.intel[tg.id] ?? 0);
+                el('div', { class: 'padd10left' }, () => {
+                  if (compact) html(`<strong>${tg.label}</strong> &nbsp; `);
+                  else html(`<strong>${tg.label}</strong> &nbsp; <span class="tex12px">${tg.blurb}</span><br>`);
+                  if (blocked) {
+                    html(`<span class="red">${compact ? 'not active' : blocked}</span><br>${compact ? '' : '<br>'}`);
+                    return;
+                  }
+                  if (!compact) text('Spies: ');
+                  if (spies > 0)
+                    link('[-]', 'SpyNetwork', () => {
+                      s.spymsg = assign(tg.id, -1);
+                    });
+                  else html('[-]');
+                  html(` <strong>${spies}</strong> `);
+                  link('[+]', 'SpyNetwork', () => {
+                    s.spymsg = assign(tg.id, 1);
                   });
-                else html('[-]');
-                html(` <strong>${spies}</strong> `);
-                link('[+]', 'SpyNetwork', () => {
-                  s.spymsg = assign(tg.id, 1);
-                });
-                const typical = intelRollCore({
-                  rng: () => 0.5,
-                  infoBonus: st.infoBonus,
-                  spies: st.active ? spies : 0,
-                  statBonus: st.chief ? statBonus(tg, st.chief) : 0,
-                  intel,
-                  extra: tg.id === 'tavern_own' ? 5 : tg.id === 'tavern_other' && ownsTavern() ? 3 : 0,
-                });
-                html(' &nbsp; Surveillance: ');
-                hovertip(
-                  () =>
+                  const typical = intelRollCore({
+                    rng: () => 0.5,
+                    infoBonus: st.infoBonus,
+                    spies: st.active ? spies : 0,
+                    statBonus: st.chief ? statBonus(tg, st.chief) : 0,
+                    intel,
+                    extra: tg.id === 'tavern_own' ? 5 : tg.id === 'tavern_other' && ownsTavern() ? 3 : 0,
+                  });
+                  const surveillanceTip = () =>
                     html(
-                      `<center>Builds up daily while spies work here,<br>and adds +${Math.floor(intel / 10)} to information rolls.</center>`,
-                    ),
-                  () => html(`${intel}/${INTEL_MAX}`),
-                );
-                html(
-                  ` &nbsp; Typical result: <strong>${qualityLabel(typical.quality)}</strong><br>${compact ? '' : '<br>'}`,
-                );
+                      `<center>Surveillance builds up daily while spies work here,<br>and adds +${Math.floor(intel / 10)} to information rolls.` +
+                        (compact ? `<br>Typical result: ${qualityLabel(typical.quality)}` : '') +
+                        '</center>',
+                    );
+                  if (compact) {
+                    // one short line per faction: the typical result is in the hover tip
+                    html(' &nbsp; ');
+                    hovertip(surveillanceTip, () => html(`${intel}/${INTEL_MAX}`));
+                    html('<br>');
+                  } else {
+                    html(' &nbsp; Surveillance: ');
+                    hovertip(surveillanceTip, () => html(`${intel}/${INTEL_MAX}`));
+                    html(` &nbsp; Typical result: <strong>${qualityLabel(typical.quality)}</strong><br><br>`);
+                  }
+                });
+              };
+              for (const tg of TARGETS) if (!tg.faction) row(tg, false);
+
+              // One row per faction: pick which powers to watch.
+              html('<div class="signvendor">faction agents</div>');
+              html(
+                '<div class="tex12px padd10left"><em>Put spies inside the faction you want to watch. Each faction is its own target.</em></div><br>',
+              );
+              // (the whole targets column scrolls inside the frame, see above)
+              el('div', { class: 'tex12px' }, () => {
+                for (const tg of TARGETS) if (tg.faction) row(tg, true);
               });
-            };
-            for (const tg of TARGETS) if (!tg.faction) row(tg, false);
+              html('<br>');
 
-            // One row per faction: pick which powers to watch.
-            html('<div class="signvendor">faction agents</div>');
-            html(
-              '<div class="tex12px padd10left"><em>Put spies inside the faction you want to watch. Each faction is its own target.</em></div><br>',
-            );
-            for (const tg of TARGETS) if (tg.faction) row(tg, true);
-            html('<br>');
-
-            html('<div class="signvendor">recent reports</div><br>');
-            if (!n.reports.length) html('<em>Nothing yet. Put spies to work and check back after a few days.</em>');
-            for (const r of n.reports.slice(0, 10)) html(`<div class="padd10left tex12px">${r}</div>`);
-          });
+              html('<div class="signvendor">recent reports</div><br>');
+              if (!n.reports.length) html('<em>Nothing yet. Put spies to work and check back after a few days.</em>');
+              for (const r of n.reports.slice(0, 10)) html(`<div class="padd10left tex12px">${r}</div>`);
+            },
+          );
         });
       });
     });
