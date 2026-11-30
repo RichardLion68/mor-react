@@ -257,6 +257,45 @@ export default function p_House2() {
               t.active = s.mch.room13;
               text(' ');
             }
+            if (s.activeroom === 24) {
+              text(' ');
+              t.active = s.mch.classroom;
+              text('  ');
+              if (t.active.level === 0) {
+                t.active.occ = 0;
+              }
+              text(' ');
+              if (t.active.level === 1) {
+                t.active.occ = 4;
+              }
+              text(' ');
+              if (t.active.level >= 2) {
+                t.active.occ = 8;
+              }
+              text('  ');
+              t.furn12ok = true;
+              text(' ');
+              t.furn3ok = 2;
+              text(' ');
+              t.furn4ok = 4;
+              text('  ');
+              t.noren = true;
+              text('  ');
+              if (s.classroomAssistNow === true) {
+                text(' ');
+                s.mch.classroom.assistday = s.days;
+                text(' ');
+                s.daycount = 150;
+                text(' ');
+                s.gameDate.setHours(15, 0, 0, 0);
+                text(' ');
+                delete s.classroomAssistNow;
+                text(' ');
+                setup.raanaClassroomResolveDay();
+                text(' ');
+              }
+              text(' ');
+            }
             if (s.demcom === true) {
               text(' ');
               t.active.name = 'Empty room';
@@ -651,6 +690,22 @@ export default function p_House2() {
                 text(' ');
               }
               text('  ');
+              if (t.active.type === 46) {
+                text(' ');
+                if (t.active.level === 0) {
+                  t.ucost = 50000;
+                }
+                text(' ');
+                if (t.active.level === 1) {
+                  t.ucost = 200000;
+                }
+                text(' ');
+                if (t.active.level >= 2) {
+                  t.ucost = -99;
+                }
+                text(' ');
+              }
+              text('  ');
               if (t.active.type === 45) {
                 text(' ');
                 if (t.active.level === 0) {
@@ -793,7 +848,7 @@ export default function p_House2() {
                 }
                 text(' ');
               }
-              el('div', { class: 'houseactions' }, () => {
+              el('div', { class: 'houseactions<<if _active.type is 46>> raana-classroom-scroll<</if>>' }, () => {
                 el('div', { class: 'row' }, () => {
                   el('div', { class: 'vendorleft ulsmall' }, () => {
                     html('<div class="signvendor">ACTIONS</div><br>');
@@ -1230,6 +1285,110 @@ export default function p_House2() {
                           html('<div class="tex9px"><br></div>');
                         }
                         text('   ');
+                        if (t.active.type === 46) {
+                          text(' ');
+                          if (t.active.level === 0) {
+                            text(' ');
+                            link('Build classroom ($50,000)', 'House2', () => {
+                              s.event = 1;
+                            });
+                            html('<div class="tex9px"><br></div>');
+                          } else if (t.active.level === 1) {
+                            text(' ');
+                            link('Upgrade classroom ($200,000)', 'House2', () => {
+                              s.event = 1;
+                            });
+                            html('<div class="tex9px"><br></div>');
+                            if (s.viewstudents === undefined) {
+                              text(' ');
+                              link('View students', 'House2', () => {
+                                s.viewstudents = true;
+                              });
+                              text(' ');
+                            } else {
+                              text(' ');
+                              link('Hide students', 'House2');
+                              text(' ');
+                            }
+                            html('<div class="tex9px"><br></div>');
+                            link('Add furniture', 'House2', () => {
+                              s.furnadd = 1;
+                            });
+                            html('<div class="tex9px"><br></div>');
+                            if (s.classroomSetupMenu !== true) {
+                              text(' ');
+                              link('Class Setup', 'House2', () => {
+                                s.classroomSetupMenu = true;
+                              });
+                              text(' ');
+                            } else {
+                              text(' ');
+                              link('Back', 'House2', () => {
+                                s.classroomSetupMenu = false;
+                              });
+                              text(' ');
+                            }
+                            html('<div class="tex9px"><br></div>');
+                            if (s.daycount < 150 && t.active.assistday !== s.days) {
+                              text(' ');
+                              link("Assist today's class", 'House2', () => {
+                                s.classroomAssistNow = true;
+                              });
+                              text(' ');
+                            } else if (t.active.assistday === s.days) {
+                              html('<p class="ulsmallselect">Class assisted today (+5)</p>');
+                            } else {
+                              html('<p class="ulsmallused">Class already ended (15:00)</p>');
+                            }
+                            html('<div class="tex9px"><br></div>');
+                          } else {
+                            html('<p class="ulsmallselect">Upgraded!</p><div class="tex9px"><br></div>');
+                            if (s.viewstudents === undefined) {
+                              text(' ');
+                              link('View students', 'House2', () => {
+                                s.viewstudents = true;
+                              });
+                              text(' ');
+                            } else {
+                              text(' ');
+                              link('Hide students', 'House2');
+                              text(' ');
+                            }
+                            html('<div class="tex9px"><br></div>');
+                            link('Add furniture', 'House2', () => {
+                              s.furnadd = 1;
+                            });
+                            html('<div class="tex9px"><br></div>');
+                            if (s.classroomSetupMenu !== true) {
+                              text(' ');
+                              link('Class Setup', 'House2', () => {
+                                s.classroomSetupMenu = true;
+                              });
+                              text(' ');
+                            } else {
+                              text(' ');
+                              link('Back', 'House2', () => {
+                                s.classroomSetupMenu = false;
+                              });
+                              text(' ');
+                            }
+                            html('<div class="tex9px"><br></div>');
+                            if (s.daycount < 150 && t.active.assistday !== s.days) {
+                              text(' ');
+                              link("Assist today's class", 'House2', () => {
+                                s.classroomAssistNow = true;
+                              });
+                              text(' ');
+                            } else if (t.active.assistday === s.days) {
+                              html('<p class="ulsmallselect">Class assisted today (+5)</p>');
+                            } else {
+                              html('<p class="ulsmallused">Class already ended (15:00)</p>');
+                            }
+                            html('<div class="tex9px"><br></div>');
+                          }
+                          text(' ');
+                        }
+                        text('   ');
                         if (t.active.type === 45) {
                           text(' ');
                           if (t.ucost !== -99) {
@@ -1262,7 +1421,13 @@ export default function p_House2() {
                             t.occok = false;
                           }
                           text(' ');
-                          if (t.active.type !== 10 && s.activeroom >= 11 && t.occok === true && t.active.type !== 36) {
+                          if (
+                            t.active.type !== 10 &&
+                            s.activeroom >= 11 &&
+                            t.occok === true &&
+                            t.active.type !== 36 &&
+                            t.active.type !== 46
+                          ) {
                             text(' ');
                             link('clear', 'House2', () => {
                               s.event = 99;
@@ -1284,153 +1449,217 @@ export default function p_House2() {
                       text(' ');
                       if (s.furnadd === 1) {
                         text(' ');
-                        if (s.ownsofa1 >= 1 && t.furn12ok === true && t.active.furn1 === 0 && t.active.furn2 === 0) {
-                          link('Sofa', 'House2', () => {
-                            s.ownsofa1 -= 1;
-                            t.active.furn1 += 1;
-                          });
-                        }
-                        text(' ');
-                        if (t.active.furn1 >= 1) {
-                          html('<p class="ulsmallselect">Sofa</p>');
-                        }
-                        text(' ');
-                        if (t.active.furn2 >= 1 && t.active.furn1 === 0) {
-                          html('<p class="ulsmallused">sofa</p>');
-                        }
-                        text(' ');
-                        if (s.ownsofa2 >= 1 && t.furn12ok === true && t.active.furn2 === 0 && t.active.furn1 === 0) {
-                          link('Luxury sofa', 'House2', () => {
-                            s.ownsofa2 -= 1;
-                            t.active.furn2 += 1;
-                          });
-                        }
-                        text(' ');
-                        if (t.active.furn2 >= 1) {
-                          html('<p class="ulsmallselect">Luxury sofa</p>');
-                        }
-                        text(' ');
-                        if (t.active.furn1 >= 1 && t.active.furn2 === 0) {
-                          html('<p class="ulsmallused">Luxury sofa</p>');
-                        }
-                        text(' ');
-                        if (s.owngchair >= 1 && t.furn3ok >= 1 && t.active.furn3 <= 2) {
-                          link('arm chair', 'House2', () => {
-                            s.owngchair -= 1;
-                            t.active.furn3 += 1;
-                          });
-                        }
-                        text(' ');
-                        if (t.active.furn3 >= 3) {
-                          html('<p class="ulsmallselect">arm chair (max)</p>');
-                        }
-                        text(' ');
-                        if (s.ownshelf >= 1 && t.furn4ok >= 1 && t.active.furn4 < t.furn4ok) {
-                          link('book Shelf', 'House2', () => {
-                            s.ownshelf -= 1;
-                            t.active.furn4 += 1;
-                          });
-                        }
-                        text(' ');
-                        if (t.active.furn4 >= t.furn4ok) {
-                          html('<p class="ulsmallselect">book s. (max)</p>');
-                        }
-                        text(' ');
-                        if (s.ownapeskull >= 1 && t.furn11ok === true) {
-                          link('beryll skull', 'House2', () => {
-                            s.ownapeskull -= 1;
-                            t.active.furn11 += 1;
-                          });
-                        }
-                        text(' ');
-                        if (s.owndinnerset >= 1 && t.furn5ok === true && t.active.furn5 <= 0) {
-                          link('dinner table', 'House2', () => {
-                            s.owndinnerset -= 1;
-                            t.active.furn5 += 1;
-                          });
-                        }
-                        text(' ');
-                        if (t.active.furn5 >= 1) {
-                          html('<p class="ulsmallselect">dinner table</p>');
-                        }
-                        text(' ');
-                        if (s.ownbed1 >= 1 && t.furn6ok >= 1 && t.active.furn6 < t.furn6ok && t.active.furn13 <= 0) {
-                          link('single bed', 'House2', () => {
-                            s.ownbed1 -= 1;
-                            t.active.furn6 += 1;
-                          });
-                        }
-                        text(' ');
-                        if (t.active.furn6 >= t.furn6ok) {
-                          html('<p class="ulsmallselect">beds (max)</p>');
-                        }
-                        text(' ');
-                        if (s.ownbed2 >= 1 && t.furn7ok >= 1 && t.active.furn7 < t.furn7ok && t.active.furn13 <= 0) {
-                          link('double bed', 'House2', () => {
-                            s.ownbed2 -= 1;
-                            t.active.furn7 += 1;
-                          });
-                        }
-                        text(' ');
-                        if (t.active.furn7 >= 1) {
-                          html('<p class="ulsmallselect">d. bed (max)</p>');
-                        }
-                        text(' ');
-                        if (
-                          s.ownmegabed >= 1 &&
-                          t.furn13ok >= 1 &&
-                          t.active.furn13 < t.furn13ok &&
-                          t.active.furn7 <= 0 &&
-                          t.active.furn6 <= 0
-                        ) {
-                          link('mega bed', 'House2', () => {
-                            s.ownmegabed -= 1;
-                            t.active.furn13 += 1;
-                          });
-                        }
-                        text(' ');
-                        if (t.active.furn13 >= 1) {
-                          html('<p class="ulsmallselect">mega bed (max)</p>');
-                        }
-                        text(' ');
-                        if (s.owntwins >= 1 && t.furn14ok >= 1 && t.active.furn14 < t.furn14ok) {
-                          link('the twins', 'House2', () => {
-                            s.owntwins -= 1;
-                            t.active.furn14 += 1;
-                          });
-                        }
-                        text(' ');
-                        if (s.owndesk >= 1 && t.furn8ok === true && t.active.furn8 <= 0) {
-                          link('work desk', 'House2', () => {
-                            s.owndesk -= 1;
-                            t.active.furn8 += 1;
-                          });
-                        }
-                        text(' ');
-                        if (t.active.furn8 >= 1) {
-                          html('<p class="ulsmallselect">work desk</p>');
-                        }
-                        text(' ');
-                        if (s.ownartifact3 >= 1 && t.furn9ok === true && t.active.furn9 <= 9) {
-                          link('Rare artifact', 'House2', () => {
-                            s.ownartifact3 -= 1;
-                            t.active.furn9 += 1;
-                          });
-                        }
-                        text(' ');
-                        if (t.active.furn9 >= 10) {
-                          html('<p class="ulsmallselect">rare artifact</p>');
-                        }
-                        text(' ');
-                        if (s.ownart >= 1 && t.active.furn10 <= 5) {
-                          link('Art', 'House2', () => {
-                            s.ownart -= 1;
-                            t.active.furn10 += 1;
-                          });
-                        }
-                        text(' ');
-                        if (t.active.furn10 >= 6) {
-                          html('<p class="ulsmallselect">Art (max)</p>');
+                        if (t.active.type === 46) {
+                          text('  ');
+                          t.classSofas = t.active.furn1 + t.active.furn2;
+                          html(' <strong>SOFAS</strong> (');
+                          show(t.classSofas, '_classSofas');
+                          text(' / 2) ');
+                          if (t.classSofas >= 2) {
+                            html('<p class="ulsmallselect">Sofas (max)</p>');
+                          } else {
+                            text(' ');
+                            if (s.ownsofa1 >= 1) {
+                              link('Add Sofa', 'House2', () => {
+                                s.ownsofa1 -= 1;
+                                t.active.furn1 += 1;
+                              });
+                            } else {
+                              html('<p class="ulsmallused">Sofa (none available)</p>');
+                            }
+                            text(' ');
+                            if (s.ownsofa2 >= 1) {
+                              link('Add Luxury sofa', 'House2', () => {
+                                s.ownsofa2 -= 1;
+                                t.active.furn2 += 1;
+                              });
+                            } else {
+                              html('<p class="ulsmallused">Luxury sofa (none available)</p>');
+                            }
+                            text(' ');
+                          }
+                          html('<div class="tex9px"><br></div><strong>ARM CHAIRS</strong> (');
+                          show(t.active.furn3, '_active.furn3');
+                          text(' / 2) ');
+                          if (t.active.furn3 >= 2) {
+                            html('<p class="ulsmallselect">Arm chairs (max)</p>');
+                          } else if (s.owngchair >= 1) {
+                            text(' ');
+                            link('Add arm chair', 'House2', () => {
+                              s.owngchair -= 1;
+                              t.active.furn3 += 1;
+                            });
+                            text(' ');
+                          } else {
+                            html('<p class="ulsmallused">Arm chair (none available)</p>');
+                          }
+                          html('<div class="tex9px"><br></div><strong>BOOK SHELVES</strong> (');
+                          show(t.active.furn4, '_active.furn4');
+                          text(' / 4) ');
+                          if (t.active.furn4 >= 4) {
+                            html('<p class="ulsmallselect">Book shelves (max)</p>');
+                          } else if (s.ownshelf >= 1) {
+                            text(' ');
+                            link('Add book shelf', 'House2', () => {
+                              s.ownshelf -= 1;
+                              t.active.furn4 += 1;
+                            });
+                            text(' ');
+                          } else {
+                            html('<p class="ulsmallused">Book shelf (none available)</p>');
+                          }
+                          text(' ');
+                        } else {
+                          text(' ');
+                          if (s.ownsofa1 >= 1 && t.furn12ok === true && t.active.furn1 === 0 && t.active.furn2 === 0) {
+                            link('Sofa', 'House2', () => {
+                              s.ownsofa1 -= 1;
+                              t.active.furn1 += 1;
+                            });
+                          }
+                          text(' ');
+                          if (t.active.furn1 >= 1) {
+                            html('<p class="ulsmallselect">Sofa</p>');
+                          }
+                          text(' ');
+                          if (t.active.furn2 >= 1 && t.active.furn1 === 0) {
+                            html('<p class="ulsmallused">sofa</p>');
+                          }
+                          text(' ');
+                          if (s.ownsofa2 >= 1 && t.furn12ok === true && t.active.furn2 === 0 && t.active.furn1 === 0) {
+                            link('Luxury sofa', 'House2', () => {
+                              s.ownsofa2 -= 1;
+                              t.active.furn2 += 1;
+                            });
+                          }
+                          text(' ');
+                          if (t.active.furn2 >= 1) {
+                            html('<p class="ulsmallselect">Luxury sofa</p>');
+                          }
+                          text(' ');
+                          if (t.active.furn1 >= 1 && t.active.furn2 === 0) {
+                            html('<p class="ulsmallused">Luxury sofa</p>');
+                          }
+                          text(' ');
+                          if (s.owngchair >= 1 && t.furn3ok >= 1 && t.active.furn3 <= 2) {
+                            link('arm chair', 'House2', () => {
+                              s.owngchair -= 1;
+                              t.active.furn3 += 1;
+                            });
+                          }
+                          text(' ');
+                          if (t.active.furn3 >= 3) {
+                            html('<p class="ulsmallselect">arm chair (max)</p>');
+                          }
+                          text(' ');
+                          if (s.ownshelf >= 1 && t.furn4ok >= 1 && t.active.furn4 < t.furn4ok) {
+                            link('book Shelf', 'House2', () => {
+                              s.ownshelf -= 1;
+                              t.active.furn4 += 1;
+                            });
+                          }
+                          text(' ');
+                          if (t.active.furn4 >= t.furn4ok) {
+                            html('<p class="ulsmallselect">book s. (max)</p>');
+                          }
+                          text(' ');
+                          if (s.ownapeskull >= 1 && t.furn11ok === true) {
+                            link('beryll skull', 'House2', () => {
+                              s.ownapeskull -= 1;
+                              t.active.furn11 += 1;
+                            });
+                          }
+                          text(' ');
+                          if (s.owndinnerset >= 1 && t.furn5ok === true && t.active.furn5 <= 0) {
+                            link('dinner table', 'House2', () => {
+                              s.owndinnerset -= 1;
+                              t.active.furn5 += 1;
+                            });
+                          }
+                          text(' ');
+                          if (t.active.furn5 >= 1) {
+                            html('<p class="ulsmallselect">dinner table</p>');
+                          }
+                          text(' ');
+                          if (s.ownbed1 >= 1 && t.furn6ok >= 1 && t.active.furn6 < t.furn6ok && t.active.furn13 <= 0) {
+                            link('single bed', 'House2', () => {
+                              s.ownbed1 -= 1;
+                              t.active.furn6 += 1;
+                            });
+                          }
+                          text(' ');
+                          if (t.active.furn6 >= t.furn6ok) {
+                            html('<p class="ulsmallselect">beds (max)</p>');
+                          }
+                          text(' ');
+                          if (s.ownbed2 >= 1 && t.furn7ok >= 1 && t.active.furn7 < t.furn7ok && t.active.furn13 <= 0) {
+                            link('double bed', 'House2', () => {
+                              s.ownbed2 -= 1;
+                              t.active.furn7 += 1;
+                            });
+                          }
+                          text(' ');
+                          if (t.active.furn7 >= 1) {
+                            html('<p class="ulsmallselect">d. bed (max)</p>');
+                          }
+                          text(' ');
+                          if (
+                            s.ownmegabed >= 1 &&
+                            t.furn13ok >= 1 &&
+                            t.active.furn13 < t.furn13ok &&
+                            t.active.furn7 <= 0 &&
+                            t.active.furn6 <= 0
+                          ) {
+                            link('mega bed', 'House2', () => {
+                              s.ownmegabed -= 1;
+                              t.active.furn13 += 1;
+                            });
+                          }
+                          text(' ');
+                          if (t.active.furn13 >= 1) {
+                            html('<p class="ulsmallselect">mega bed (max)</p>');
+                          }
+                          text(' ');
+                          if (s.owntwins >= 1 && t.furn14ok >= 1 && t.active.furn14 < t.furn14ok) {
+                            link('the twins', 'House2', () => {
+                              s.owntwins -= 1;
+                              t.active.furn14 += 1;
+                            });
+                          }
+                          text(' ');
+                          if (s.owndesk >= 1 && t.furn8ok === true && t.active.furn8 <= 0) {
+                            link('work desk', 'House2', () => {
+                              s.owndesk -= 1;
+                              t.active.furn8 += 1;
+                            });
+                          }
+                          text(' ');
+                          if (t.active.furn8 >= 1) {
+                            html('<p class="ulsmallselect">work desk</p>');
+                          }
+                          text(' ');
+                          if (s.ownartifact3 >= 1 && t.furn9ok === true && t.active.furn9 <= 9) {
+                            link('Rare artifact', 'House2', () => {
+                              s.ownartifact3 -= 1;
+                              t.active.furn9 += 1;
+                            });
+                          }
+                          text(' ');
+                          if (t.active.furn9 >= 10) {
+                            html('<p class="ulsmallselect">rare artifact</p>');
+                          }
+                          text(' ');
+                          if (s.ownart >= 1 && t.active.furn10 <= 5) {
+                            link('Art', 'House2', () => {
+                              s.ownart -= 1;
+                              t.active.furn10 += 1;
+                            });
+                          }
+                          text(' ');
+                          if (t.active.furn10 >= 6) {
+                            html('<p class="ulsmallselect">Art (max)</p>');
+                          }
+                          text(' ');
                         }
                         text(' ');
                       }
@@ -1440,7 +1669,13 @@ export default function p_House2() {
                         if (s.upact >= 1) {
                           text(' ');
                           el('strong', {}, () => {
-                            html('Are you sure you want to <br>upgrade "');
+                            html('Are you sure you want to <br>');
+                            if (t.active.type === 46 && t.active.level === 0) {
+                              text('build');
+                            } else {
+                              text('upgrade');
+                            }
+                            text(' "');
                             show(t.active.name, '_active.name');
                             text('"?');
                           });
@@ -2216,6 +2451,220 @@ export default function p_House2() {
                             text('%/day');
                           });
                         });
+                        html('<br>');
+                      }
+                      text('   ');
+                      if (t.active.type === 46 && t.active.level >= 1) {
+                        html('<br>');
+                        t.classBonus = 0;
+                        if (t.active.level >= 2) {
+                          t.classBonus += 5;
+                        }
+                        if (t.active.assistday === s.days) {
+                          t.classBonus += 5;
+                        }
+                        if (s.classroomSetupMenu === true) {
+                          el('div', { class: 'raana-class-setup' }, () => {
+                            el('div', { class: 'raana-class-setup-title' }, () => {
+                              action('TEACHING MODE', () => {
+                                text(' ');
+                                popup('ClassroomTeachingModeInfo');
+                                text(' ');
+                              });
+                            });
+                            el('div', { class: 'raana-class-choice' }, () => {
+                              if (t.active.course === 5) {
+                                html('<p class="ulsmallused">Loving (unavailable for Corruption)</p>');
+                              } else if (t.active.mode === 1) {
+                                html('<p class="ulsmallselect">Loving</p>');
+                              } else {
+                                link('Loving', 'House2', () => {
+                                  t.active.mode = 1;
+                                });
+                              }
+                            });
+                            el('div', { class: 'raana-class-choice' }, () => {
+                              if (t.active.mode === 2) {
+                                html('<p class="ulsmallselect">Normal</p>');
+                              } else {
+                                link('Normal', 'House2', () => {
+                                  t.active.mode = 2;
+                                });
+                              }
+                            });
+                            el('div', { class: 'raana-class-choice' }, () => {
+                              if (t.active.mode === 3) {
+                                html('<p class="ulsmallselect">Discipline</p>');
+                              } else {
+                                link('Discipline', 'House2', () => {
+                                  t.active.mode = 3;
+                                });
+                              }
+                            });
+                            html('<div class="tex12px"><br></div>');
+                            el('div', { class: 'raana-class-setup-title' }, () => {
+                              action('COURSES', () => {
+                                text(' ');
+                                popup('ClassroomCoursesInfo');
+                                text(' ');
+                              });
+                            });
+                            el('div', { class: 'raana-class-choice' }, () => {
+                              if (t.active.course === 1) {
+                                html('<p class="ulsmallselect">Domestic</p>');
+                              } else {
+                                link('Domestic', 'House2', () => {
+                                  t.active.course = 1;
+                                });
+                              }
+                            });
+                            el('div', { class: 'raana-class-choice' }, () => {
+                              if (t.active.course === 2) {
+                                html('<p class="ulsmallselect">Education</p>');
+                              } else {
+                                link('Education', 'House2', () => {
+                                  t.active.course = 2;
+                                });
+                              }
+                            });
+                            el('div', { class: 'raana-class-choice' }, () => {
+                              if (t.active.course === 3) {
+                                html('<p class="ulsmallselect">Administration</p>');
+                              } else {
+                                link('Administration', 'House2', () => {
+                                  t.active.course = 3;
+                                });
+                              }
+                            });
+                            el('div', { class: 'raana-class-choice' }, () => {
+                              if (t.active.course === 4) {
+                                html('<p class="ulsmallselect">Survival</p>');
+                              } else {
+                                link('Survival', 'House2', () => {
+                                  t.active.course = 4;
+                                });
+                              }
+                            });
+                            el('div', { class: 'raana-class-choice' }, () => {
+                              if (t.active.mode === 1) {
+                                html('<p class="ulsmallused">Corruption (unavailable with Loving)</p>');
+                              } else if (t.active.course === 5) {
+                                html('<p class="ulsmallselect">Corruption</p>');
+                              } else {
+                                link('Corruption', 'House2', () => {
+                                  t.active.course = 5;
+                                });
+                              }
+                            });
+                          });
+                          t.noren = true;
+                        } else if (s.viewstudents === true) {
+                          html(' <strong>STUDENTS</strong>');
+                          el('div', { class: 'left padd50left' }, () => {
+                            t.classStudentCount = 0;
+                            for (t.classStu of values(s.npc)) {
+                              text(' ');
+                              if (t.classStu.dayblock === 200) {
+                                t.classStudentCount += 1;
+                                el('li', {}, () => {
+                                  show(t.classStu.girlname, '_classStu.girlname');
+                                  text(' ');
+                                  show(t.classStu.last, '_classStu.last');
+                                });
+                              }
+                              text(' ');
+                            }
+                            text(' ');
+                            if (t.classStudentCount === 0) {
+                              html('<li>No students assigned.</li>');
+                            }
+                          });
+                        } else {
+                          html(' <strong>FROM ROOM</strong>');
+                          el('div', { class: 'left padd50left' }, () => {
+                            t.classStudentCount = 0;
+                            t.classTeacherName = 'Not assigned';
+                            for (t.classNpc of values(s.npc)) {
+                              text(' ');
+                              if (t.classNpc.dayblock === 200) {
+                                t.classStudentCount += 1;
+                              }
+                              text(' ');
+                              if (t.classNpc.dayblock === 201) {
+                                t.classTeacherName = t.classNpc.girlname + ' ' + t.classNpc.last;
+                              }
+                              text(' ');
+                            }
+                            html('<li><strong>Class hours:</strong> 08:00-15:00.</li>');
+                            el('li', {}, () => {
+                              html('<strong>Teacher:</strong> ');
+                              show(t.classTeacherName, '_classTeacherName');
+                              text('.');
+                            });
+                            el('li', {}, () => {
+                              html('<strong>Students:</strong> ');
+                              show(t.classStudentCount, '_classStudentCount');
+                              text(' / ');
+                              show(t.active.occ, '_active.occ');
+                              text('.');
+                            });
+                            el('li', {}, () => {
+                              html('<strong>Course:</strong> ');
+                              if (t.active.course === 0) {
+                                text('Not selected');
+                              } else if (t.active.course === 1) {
+                                text('Domestic');
+                              } else if (t.active.course === 2) {
+                                text('Education');
+                              } else if (t.active.course === 3) {
+                                text('Administration');
+                              } else if (t.active.course === 4) {
+                                text('Survival');
+                              } else {
+                                text('Corruption');
+                              }
+                              text('.');
+                            });
+                            el('li', {}, () => {
+                              html('<strong>Teaching mode:</strong> ');
+                              if (t.active.mode === 0) {
+                                text('Not selected');
+                              } else if (t.active.mode === 1) {
+                                text('Loving');
+                              } else if (t.active.mode === 2) {
+                                text('Normal');
+                              } else {
+                                text('Discipline');
+                              }
+                              text('.');
+                            });
+                            el('li', {}, () => {
+                              html('<strong>Learning roll bonus:</strong> +');
+                              show(t.classBonus, '_classBonus');
+                              text('.');
+                            });
+                            if (t.active.level >= 2) {
+                              html('<li>Improved Classroom: +5.</li>');
+                            }
+                            text(' ');
+                            if (t.active.assistday === s.days) {
+                              html('<li>MC assistance today: +5.</li>');
+                            }
+                            t.classLibraryCount = setup.raanaClassroomFullLibraryCount();
+                            el('li', {}, () => {
+                              html('<strong>Full Libraries:</strong> ');
+                              show(t.classLibraryCount, '_classLibraryCount');
+                              text(' (');
+                              el('strong', {}, () => {
+                                text('+');
+                                print(t.classLibraryCount * 2);
+                                text('% final chance');
+                              });
+                              text(').');
+                            });
+                          });
+                        }
+                        delete s.viewstudents;
                         html('<br>');
                       }
                       text('   ');
@@ -3628,6 +4077,18 @@ export default function p_House2() {
                   }
                   text(' ');
                 }
+                text('  ');
+                if (t.active.type === 46) {
+                  el('div', { class: 'raana-classroom-typepic' }, () => {
+                    if (t.active.level === 0) {
+                      html(' <img src="Mods/HouseWars/classroom0.png"> ');
+                    } else if (t.active.level === 1) {
+                      html(' <img src="Mods/HouseWars/classroom1.png"> ');
+                    } else {
+                      html(' <img src="Mods/HouseWars/classroom2.png"> ');
+                    }
+                  });
+                }
                 text(' ');
                 if (t.active.type === 45) {
                   text(' ');
@@ -3923,9 +4384,7 @@ export default function p_House2() {
               }
               text(' ');
               if (s.floor === 0) {
-                text(' ');
-                image(s.imgpath + 'Home/house0.png');
-                text(' ');
+                html('<div class="raana-basement-map"><img src="Mods/HouseWars/Home0.1.png"></div>');
                 if (s.luitalk1 === 1) {
                   el('div', { class: 'blackg1 lighthover' }, () => {
                     imageLink(s.imgpath + 'Maps/lui.png', 'M3Scaving', () => {
@@ -3963,6 +4422,16 @@ export default function p_House2() {
                       text(' ');
                     },
                   );
+                });
+                el('div', { class: 'raana-classroom lighthover' }, () => {
+                  hovertip('Classroom', () => {
+                    text(' ');
+                    imageLink('Mods/HouseWars/classroom.png', 'House2', () => {
+                      s.activeroom = 24;
+                      s.action2 = 0;
+                    });
+                    text(' ');
+                  });
                 });
                 el('div', { class: 'croom1 lighthover' }, () => {
                   hovertip(

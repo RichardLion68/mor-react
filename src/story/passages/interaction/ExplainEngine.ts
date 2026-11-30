@@ -1,5 +1,5 @@
 // Migrated from Twine passage "ExplainEngine" (tags: nobr).
-import { el, html, include, random, s, show, t, text } from '../../api';
+import { el, html, include, random, s, setup, show, t, text } from '../../api';
 import { addmins } from '../../widgets';
 
 export const meta = { name: 'ExplainEngine', tags: ['nobr'] };
@@ -16,6 +16,20 @@ export default function p_ExplainEngine() {
   s.chance = s.manipulate;
   text(' ');
   s.chance -= s.skillroll;
+  text('  ');
+  if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+    text(' ');
+    if (s.masterwill < t.npc.willpower) {
+      text(' ');
+      s.chance -= 100;
+      text(' ');
+    } else if (s.masterwill < t.npc.willpower + 40) {
+      text(' ');
+      s.chance -= 30;
+      text(' ');
+    }
+    text(' ');
+  }
   text(' ');
   if (s.willpower <= 0) {
     s.chance += 120;
@@ -89,7 +103,7 @@ export default function p_ExplainEngine() {
     s.chance += 10;
   }
   text(' ');
-  if (s.likesadist >= 15) {
+  if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 15) {
     s.chance += 12;
   }
   text(' ');
@@ -241,7 +255,7 @@ export default function p_ExplainEngine() {
       text(' ');
     }
     text(' ');
-    if (s.likesadist >= 40 && s.happiness >= 10) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40 && s.happiness >= 10) {
       text(' ');
       show(s.girlname, '$girlname');
       html(
@@ -284,7 +298,7 @@ export default function p_ExplainEngine() {
       text(' ');
     }
     text(' ');
-    if (s.willpower <= 0 && s.likesadist <= 39 && s.happiness >= 10) {
+    if (s.willpower <= 0 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39 && s.happiness >= 10) {
       html(' The girl responds obediently: <br><br>');
       el('b', {}, () => {
         show(s.girlname, '$girlname');
@@ -325,7 +339,7 @@ export default function p_ExplainEngine() {
       text(' ');
     }
     text(' ');
-    if (s.happiness >= 10 && s.likesadist <= 39 && s.willpower >= 1) {
+    if (s.happiness >= 10 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39 && s.willpower >= 1) {
       text(' ');
       if (s.action3 === false) {
         text(' ');
@@ -734,7 +748,7 @@ export default function p_ExplainEngine() {
     text(' ');
     addmins(18);
     text(' ');
-    if (s.willpower <= 0 && s.likesadist <= 59 && s.masterlove <= 79) {
+    if (s.willpower <= 0 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 59 && s.masterlove <= 79) {
       text(' ');
       el('b', {}, () => {
         el('em', {}, () => {
@@ -745,7 +759,7 @@ export default function p_ExplainEngine() {
       text(' ');
     }
     text(' ');
-    if (s.likesadist >= 60) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 60) {
       text(' ');
       el('b', {}, () => {
         show(s.girlname, '$girlname');
@@ -756,7 +770,7 @@ export default function p_ExplainEngine() {
       text(' ');
     }
     text(' ');
-    if (s.masterlove >= 80 && s.likesadist <= 59) {
+    if (s.masterlove >= 80 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 59) {
       text(' ');
       el('b', {}, () => {
         show(s.girlname, '$girlname');
@@ -804,7 +818,7 @@ export default function p_ExplainEngine() {
       text(' ');
     }
     text(' ');
-    if (s.masterlove <= 79 && s.likesadist <= 59 && s.willpower >= 1) {
+    if (s.masterlove <= 79 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 59 && s.willpower >= 1) {
       text('  ');
       if (s.action3 === true) {
         text(' You decide to use all of your masculine domination in an attempt to convince ');

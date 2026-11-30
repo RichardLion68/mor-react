@@ -67,11 +67,17 @@ export default function p_Creation4() {
                     " The life as a soldier has been an adventurous experience but there is one big thing that's missing. You've not had any chance to settle down, contemplate on your life or ponder about your future legacy. It's been something that has bothered you lately. ",
                   );
                 } else if (s.back_aca >= 3) {
+                  text(' ');
+                  if (s.bookname === undefined) {
+                    s.bookname = 'Hazorian Culture';
+                  }
                   text(
-                    " You've had a good career as a professor for the last couple of years, scoring several acknowledgements, especially for your published book, ",
+                    ' You\'ve had a good career as a professor for the last couple of years, scoring several acknowledgements, especially for your published book "',
                   );
                   show(s.bookname, '$bookname');
-                  text(". There's always been something missing, however, and you've lately felt terribly rootless.  ");
+                  text(
+                    "\". There's always been something missing, however, and you've lately felt terribly rootless.  ",
+                  );
                 } else if (s.back_slave >= 3) {
                   text(
                     " You've lived an interesting life as a slaver – delving deep into the mire of the human consciousness. Your current card, Adora Sanor, has been the greatest catch ever but she's also aroused ideas about settling down and starting a family.  ",
@@ -207,5 +213,4 @@ export default function p_Creation4() {
       });
     });
   });
-  html('<br>');
 }

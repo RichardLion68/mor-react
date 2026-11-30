@@ -38,8 +38,7 @@ export default function p_Devious() {
           if (s.action1 === false) {
             html(
               " You're standing inside <em>Devious Tools</em>" +
-                '. Neatly arranged shelves in an east-asian atmosphere offer the visitor a broad assortment of bondage devices that beg to be applied, inserted, or lashed over a new victim. <br>' +
-                '<br>',
+                '. Neatly arranged shelves in an east-asian atmosphere offer the visitor a broad assortment of bondage devices that beg to be applied, inserted, or lashed over a new victim. ',
             );
             if (s.aca_devi <= 7 && s.daycount >= 161) {
               html("<br><br><em><strong>Miss Devious' bondage course is only available before 4 p.m!</strong></em> ");

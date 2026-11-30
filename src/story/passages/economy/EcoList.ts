@@ -436,7 +436,7 @@ export default function p_EcoList() {
                   el('div', { class: 'padd30left tex15px left' }, () => {
                     el('div', { class: 'row' }, () => {
                       html(
-                        '<div class="econame"> <strong>Garden:</strong><br> <strong>News Office:</strong><br> <strong>' +
+                        '<div class="econame"> <strong>Garden:</strong><br> <strong>Gold walkers:</strong><br> <strong>' +
                           'Other revenues:</strong> </div>',
                       );
                       el('div', { class: 'econr' }, () => {
@@ -452,13 +452,8 @@ export default function p_EcoList() {
                         } else {
                           show(t.showe, '_showe');
                         }
-                        html('<br>');
-                        if (s.nicpower >= -200) {
-                          text('+$');
-                          print(setup.formatNumber(t.newsincome));
-                        } else {
-                          text('+$0');
-                        }
+                        html('<br> +$');
+                        print(setup.formatNumber(t.whoreshow));
                         html('<br>');
                         if (t.pettyshow < 0) {
                           t.pettyshow2 = t.pettyshow;
@@ -485,7 +480,7 @@ export default function p_EcoList() {
                     el('div', { class: 'row' }, () => {
                       html(
                         '<div class="econame"> <strong>Vendors:</strong><br> <strong>Academy work:</strong><br> <strong>' +
-                          'Gold walkers:</strong> </div>',
+                          "Doctor's Hall:</strong><br> </div>",
                       );
                       el('div', { class: 'econr' }, () => {
                         text(' +$');
@@ -493,7 +488,7 @@ export default function p_EcoList() {
                         html('<br> +$');
                         show(t.acashow, '_acashow');
                         html('<br> +$');
-                        print(setup.formatNumber(t.whoreshow));
+                        show(t.docshow, '_docshow');
                       });
                     });
                   });

@@ -1,5 +1,5 @@
 // Migrated from Twine passage "CommandSed".
-import { el, html, include, s, show, text } from '../../api';
+import { el, html, include, s, setup, show, t, text } from '../../api';
 
 export const meta = { name: 'CommandSed', tags: [] };
 
@@ -50,7 +50,7 @@ export default function p_CommandSed() {
         text(' ');
       });
       html('<br><br>');
-      if (s.willpower <= 0 || s.likesadist >= 40) {
+      if (s.willpower <= 0 || setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
         text(' ');
         if (s.descroll === 1) {
           text('Your obedient ');
@@ -78,7 +78,7 @@ export default function p_CommandSed() {
         text(' ');
         if (s.descroll >= 4) {
           text('The girl ');
-          if (s.likesadist >= 40) {
+          if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
             text('seems to shiver from arousal and looks at you with a suggestive gaze');
           } else {
             text('shivers and hesitates for a moment');
@@ -112,7 +112,12 @@ export default function p_CommandSed() {
         text(' ');
       }
       text(' ');
-      if (s.chance <= 0 && s.willpower >= 1 && s.willpower <= 29 && s.likesadist <= 39) {
+      if (
+        s.chance <= 0 &&
+        s.willpower >= 1 &&
+        s.willpower <= 29 &&
+        setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39
+      ) {
         text(' ');
         if (s.descroll <= 2) {
           s.event = 11;
@@ -237,7 +242,12 @@ export default function p_CommandSed() {
         text(' ');
       }
       text(' ');
-      if (s.chance <= 0 && s.willpower >= 30 && s.willpower <= 39 && s.likesadist <= 39) {
+      if (
+        s.chance <= 0 &&
+        s.willpower >= 30 &&
+        s.willpower <= 39 &&
+        setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39
+      ) {
         text(' ');
         if (s.descroll === 1) {
           text('The girl looks at you with both fear and resentment. She’s obviously not going to follow your orders.');
@@ -345,7 +355,7 @@ export default function p_CommandSed() {
         html(' refuses to remove her clothes. Her <strong>Affection (-2)</strong> toward you has decreased! ');
       }
       text(' ');
-      if (s.chance <= 0 && s.willpower >= 40 && s.likesadist <= 39) {
+      if (s.chance <= 0 && s.willpower >= 40 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
         text(' ');
         if (s.descroll === 1) {
           text('The ');
@@ -473,14 +483,18 @@ export default function p_CommandSed() {
         text(' ');
       }
       text(' ');
-      if (s.chance >= 1 && s.willpower >= 1 && s.likesadist <= 39) {
+      if (s.chance >= 1 && s.willpower >= 1 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
+        t.raanaRealCorrGuard109_8 =
+          !setup.raanaLaraPendingV1699(t.npc) || (s.chance >= 1 && s.willpower >= 1 && s.likesadist <= 39);
         text(' ');
         if (s.descroll === 1) {
           text(
             'The girl becomes overly excited as you sound just dominating enough to arouse her. She starts to undress with shivering hands…',
           );
           s.arousal += 2;
-          s.likesadist += 1;
+          if (t.raanaRealCorrGuard109_8) {
+            s.likesadist += 1;
+          }
         }
         text(' ');
         if (s.descroll === 2) {
@@ -496,7 +510,9 @@ export default function p_CommandSed() {
             " to obey. She slowly takes her clothes off and positions her shivering body, which's now completely nude, just a few yards away from you. The girl isn’t shy; she’s just standing there and doesn't even attempt to cover her body's more private parts. ",
           );
           s.arousal += 2;
-          s.likesadist += 1;
+          if (t.raanaRealCorrGuard109_8) {
+            s.likesadist += 1;
+          }
           text(' ');
         }
         text(' ');
@@ -930,7 +946,7 @@ export default function p_CommandSed() {
         text(' ');
       });
       html('<br><br>');
-      if (s.willpower <= 0 || s.likesadist >= 40) {
+      if (s.willpower <= 0 || setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
         text(' ');
         if (s.descroll === 1) {
           text('Your undressed ');
@@ -955,7 +971,7 @@ export default function p_CommandSed() {
         text(' ');
         if (s.descroll === 3) {
           text('The girl turns around and bends over ');
-          if (s.likesadist <= 39) {
+          if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
             text('after a long, agonizing sigh');
           } else {
             text('after taking a few breaths of almost uncontrollable arousal');
@@ -1046,7 +1062,12 @@ export default function p_CommandSed() {
         s.pic = 74;
       }
       text(' ');
-      if (s.chance <= 0 && s.willpower >= 1 && s.willpower <= 39 && s.likesadist <= 39) {
+      if (
+        s.chance <= 0 &&
+        s.willpower >= 1 &&
+        s.willpower <= 39 &&
+        setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39
+      ) {
         text(' ');
         if (s.descroll === 1) {
           text('The girl shakes her head. She’s not interested in your proposal and refuses to obey!');
@@ -1118,7 +1139,7 @@ export default function p_CommandSed() {
         text(' ');
       }
       text(' ');
-      if (s.chance <= 0 && s.willpower >= 40 && s.likesadist <= 39) {
+      if (s.chance <= 0 && s.willpower >= 40 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
         text(' ');
         if (s.descroll === 1) {
           text('The girl looks at you with defiance and dismay.');
@@ -1233,7 +1254,9 @@ export default function p_CommandSed() {
         text(' ');
       }
       text(' ');
-      if (s.chance >= 1 && s.willpower >= 1 && s.likesadist <= 39) {
+      if (s.chance >= 1 && s.willpower >= 1 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
+        t.raanaRealCorrGuard109_9 =
+          !setup.raanaLaraPendingV1699(t.npc) || (s.chance >= 1 && s.willpower >= 1 && s.likesadist <= 39);
         text(' ');
         s.pic = 74;
         text(' ');
@@ -1251,7 +1274,9 @@ export default function p_CommandSed() {
             "You notice a spark of something submissively arousing in the girl’s eyes as your dominating words sink in. She turns around, bends over, and spreads her buttocks apart without hesitation. It's obvious that by her reaction she is agreeable, and her body almost begs you to continue degrading her.",
           );
           s.arousal += 3;
-          s.likesadist += 2;
+          if (t.raanaRealCorrGuard109_9) {
+            s.likesadist += 2;
+          }
         }
         text(' ');
         if (s.descroll === 3) {

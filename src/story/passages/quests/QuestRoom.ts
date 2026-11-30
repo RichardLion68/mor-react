@@ -653,7 +653,7 @@ export default function p_QuestRoom() {
             text(' ');
             if (s.insideware !== true) {
               text(' ');
-              if (s.action !== 1 && s.action !== 3 && s.action !== 11) {
+              if (s.action !== 1 && s.action !== 3 && s.action !== 11 && s.action !== 2) {
                 text(' ');
                 if (s.state === 0) {
                   html('<img src="Pics/qpics/kym1.jpg">');
@@ -678,15 +678,9 @@ export default function p_QuestRoom() {
               }
               text(' ');
               if (s.action === 2) {
-                el('div', { class: 'vendorplace' }, () => {
-                  if (s.state === 0) {
-                    html('<img src="Pics/qpics/char/cykerguard.png">');
-                  }
-                  text(' ');
-                  if (s.state === 1) {
-                    html('<img src="Pics/qpics/char/cykerguard.png">');
-                  }
-                });
+                text(' ');
+                image(s.imgpath + 'qpics/kym1b.jpg');
+                text(' ');
               }
               text(' ');
             }
@@ -695,13 +689,7 @@ export default function p_QuestRoom() {
               text(' ');
               if (t.notyet === true) {
                 text(' ');
-                if (s.state === 0) {
-                  html('<img src="Pics/qpics/kym1.jpg">');
-                }
-                text(' ');
-                if (s.state === 1) {
-                  html('<img src="Pics/qpics/kym1.jpg">');
-                }
+                image(s.imgpath + 'qpics/kym1.jpg');
                 text(' ');
               }
               text(' ');

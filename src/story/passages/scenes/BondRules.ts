@@ -1,5 +1,5 @@
 // Migrated from Twine passage "BondRules".
-import { include, random, s, t, text } from '../../api';
+import { include, random, s, setup, t, text } from '../../api';
 
 export const meta = { name: 'BondRules', tags: [] };
 
@@ -37,12 +37,14 @@ export default function p_BondRules() {
   }
   text(' ');
   s.chance -= s.skillroll;
+  text('  ');
+  s.chance += setup.raanaNinaMCSlaveRollBonusV1642(t.npc, 'bondage');
   text(' ');
   if (s.bondboost === true) {
     s.chance += 30;
   }
   text(' ');
-  if (s.likesadist <= 19 && s.plimp[5] >= 1) {
+  if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 19 && s.plimp[5] >= 1) {
     s.chance += 40;
   }
   text(' ');
@@ -132,29 +134,29 @@ export default function p_BondRules() {
   text(' ');
   if (t.rheaspec === undefined) {
     text(' ');
-    if (s.likesadist <= 0) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 0) {
       s.chance -= 15;
     }
     text(' ');
-    if (s.likesadist <= 3) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 3) {
       s.chance -= 10;
     }
     text(' ');
-    if (s.likesadist >= 5) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 5) {
       s.chance -= 5;
     }
     text(' ');
   }
   text(' ');
-  if (s.likesadist >= 15) {
+  if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 15) {
     s.chance += 5;
   }
   text(' ');
-  if (s.likesadist >= 25) {
+  if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 25) {
     s.chance += 5;
   }
   text(' ');
-  if (s.likesadist >= 35) {
+  if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 35) {
     s.chance += 8;
   }
   text(' ');
@@ -174,7 +176,7 @@ export default function p_BondRules() {
     text(' ');
   }
   text(' ');
-  if (s.traitpure >= 75) {
+  if (t.npc.traitpure >= 75) {
     s.chance -= 15;
   }
   text(' ');
@@ -186,7 +188,7 @@ export default function p_BondRules() {
     s.chance -= 15;
   }
   text(' ');
-  if (s.traitfem >= 1 && s.willpower >= 25 && s.likesadist <= 39) {
+  if (s.traitfem >= 1 && s.willpower >= 25 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
     s.chance -= 25;
   }
   text(' ');
@@ -230,7 +232,12 @@ export default function p_BondRules() {
     s.chance += 60;
   }
   text(' ');
-  if (s.chance >= 1 && s.likesadist >= 15 && s.arouser >= 1 && s.arousal <= 7) {
+  if (
+    s.chance >= 1 &&
+    setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 15 &&
+    s.arouser >= 1 &&
+    s.arousal <= 7
+  ) {
     s.arousal += 1;
   }
   text(' ');
@@ -242,7 +249,12 @@ export default function p_BondRules() {
   text(' ');
   t.roll = random(1, 20);
   text(' ');
-  if (s.chance <= 0 && s.likesadist <= 39 && t.roll === 1 && s.afraid <= 15) {
+  if (
+    s.chance <= 0 &&
+    setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39 &&
+    t.roll === 1 &&
+    s.afraid <= 15
+  ) {
     s.afraid += 1;
   }
   text(' ');
@@ -265,7 +277,7 @@ export default function p_BondRules() {
     s.likesadist -= 1;
   }
   text(' ');
-  if (s.girlid === 13 && s.likesadist <= 29) {
+  if (s.girlid === 13 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29) {
     s.chance -= 20;
   }
   text(' ');
@@ -299,5 +311,19 @@ export default function p_BondRules() {
   text(' ');
   if (s.mch.bondroom.level2 >= 3) {
     s.chance += 1;
+  }
+  text('  ');
+  if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+    text(' ');
+    if (s.masterwill < t.npc.willpower) {
+      text(' ');
+      s.chance -= 100;
+      text(' ');
+    } else if (s.masterwill < t.npc.willpower + 40) {
+      text(' ');
+      s.chance -= 30;
+      text(' ');
+    }
+    text(' ');
   }
 }

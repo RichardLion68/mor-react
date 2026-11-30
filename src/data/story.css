@@ -41,6 +41,25 @@
 @import url(http://fonts.googleapis.com/css?family=Sunflower:300);
 
 
+.implantholder {
+  position: relative;
+  width: 210px;
+  height: 250px;
+  padding-left: 60px;
+    text-align: center;
+
+}
+
+
+.critholder {
+  position: absolute;
+  bottom: 15px;
+  left: 439px;
+  text-align: center;
+  width: 150px;
+  height: 60px;
+}
+
 .worldmap {
     width: 1350px;
     height: 89vh;
@@ -9507,3 +9526,139 @@ color: black;
   bottom: 7px;
   position: absolute;
 }
+
+/* RAANA V16.71 REDHAVEN HOUSE MAP / EQUIPMENT LOOT */
+.raana-neighbor-house img{width:270px;height:255px}
+.raana-dual-katana-loot-v1671 { width:108px; height:84px; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+.raana-dual-katana-loot-v1671 a { width:108px; height:84px; display:flex; align-items:center; justify-content:center; }
+.raana-dual-katana-loot-v1671 img { max-width:105px !important; max-height:78px !important; width:auto !important; height:auto !important; object-fit:contain; }
+
+/* RAANA OCCUPIED HOUSE ECO TWO-COLUMN LAYOUT V16.71 */
+#borderwrapeco .raana-occupied-layout { display:flex; align-items:flex-start; justify-content:space-between; width:100%; margin:0; }
+#borderwrapeco .raana-occupied-left { box-sizing:border-box; flex:0 0 50%; width:50%; height:735px; padding:16px 26px 12px 28px; overflow-y:auto; font-size:15px; }
+#borderwrapeco .raana-occupied-right { box-sizing:border-box; flex:0 0 50%; width:50%; height:735px; padding:12px 22px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+#borderwrapeco .raana-occupied-right img { display:block; max-width:100%; max-height:690px; width:auto; height:auto; object-fit:contain; }
+
+/* RAANA URBAN TITANS UI AND SURRENDER LOOT V16.72 */
+/* Uses borderwrapem.jpg like the vanilla Library, without fake bottom bars. */
+#borderwrapem .raana-garrison-panel-v1672{
+    box-sizing:border-box; width:calc(100% - 124px); max-height:708px;
+    margin:16px auto 0; padding:12px 24px 30px;
+    overflow-y:auto; overflow-x:hidden; font-size:15px; line-height:1.42;
+}
+#borderwrapem .raana-garrison-panel-v1672 h3{margin:4px 0 12px;}
+
+
+/* RAANA GARRISON ROOM LAYOUT V16.73 */
+#borderwrapeco .raana-garrison-layout-v1673 { display:flex; align-items:stretch; justify-content:space-between; width:100%; margin:0; }
+#borderwrapeco .raana-garrison-left-v1673 { box-sizing:border-box; width:50%; flex:0 0 50%; height:735px; padding:16px 24px 18px 26px; overflow-y:auto; font-size:15px; }
+#borderwrapeco .raana-garrison-right-v1673 { box-sizing:border-box; width:50%; flex:0 0 50%; height:735px; padding:14px; display:flex; justify-content:center; align-items:center; overflow:hidden; }
+#borderwrapeco .raana-garrison-right-v1673 img { display:block; max-width:100%; max-height:700px; width:auto; height:auto; object-fit:contain; }
+#borderwrapeco .raana-garrison-left-v1673 a { cursor:pointer; }
+
+
+
+/* RAANA GARRISON LAYOUT PADDING V16.74 */
+#borderwrapeco .raana-garrison-left-v1673 { padding:12px 0 20px 0 !important; }
+#borderwrapeco .raana-garrison-body-v1674 { box-sizing:border-box; width:100%; padding: 5px 25px 24px 30px; }
+#borderwrapeco .raana-garrison-info-v1674 { display:inline-flex; margin:0 8px 0 8px; vertical-align:middle; }
+#borderwrapeco .raana-garrison-info-v1674 img { max-width:23px; max-height:23px; }
+#borderwrapeco .raana-garrison-body-v1674 .raana-garrison-scene-v1674 { margin:16px 0 24px; font-style:italic; line-height:1.55; }
+#borderwrapeco .raana-garrison-body-v1674 .raana-garrison-actions-v1674 { margin:16px 0 10px; }
+
+
+/* RAANA V16.82 — CITY JOBS, GARRISON ICONS, ART ALIGNMENT */
+.raana-city-jobs-scroll-v1682{box-sizing:border-box;width:245px;height:414px;overflow-y:auto;overflow-x:hidden;margin:0 auto;padding:0 8px 4px 0;}
+.raana-city-jobs-scroll-v1682 .ab2{white-space:nowrap;}
+.raana-city-jobs-scroll-v1682 .ab2 a{white-space:nowrap;font-size:12px;}
+.raana-city-jobs-scroll-v1682 .ab2 p{white-space:nowrap;font-size:12px;}
+.raana-garrison-cardjob-v1682 img{width:40px;height:43px;object-fit:contain;vertical-align:top;}
+.raana-neighbor-house img{width:270px;height:195px}
+#borderwrapeco .raana-occupied-layout:not(.raana-titan-ambush-v1683):not(.raana-lara-victory-v1683) .raana-occupied-right img{transform:translateX(-15px);}
+.raana-lara-victory-art-v1682{display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.raana-lara-victory-art-v1682 img{display:block;width:auto!important;height:auto!important;max-width:min(600px,100%)!important;max-height:500px!important;object-fit:contain;}
+.raana-dual-katana-loot-v1671{background-image:none;background-color:transparent;}
+
+/* RAANA LARA VICTORY ECO PANEL AND ART ALIGNMENT V16.83 */
+#borderwrapeco .raana-titan-ambush-v1683 .raana-occupied-right img{transform:translateX(15px);}
+#borderwrapeco .raana-lara-victory-v1683 .raana-occupied-right{padding:10px 8px;}
+#borderwrapeco .raana-lara-victory-v1683 .raana-occupied-right img{transform:none;}
+#borderwrapeco .raana-lara-victory-v1683 .raana-lara-victory-actions-v1683{margin-top:22px;padding-bottom:24px;}
+
+.raana-katana-combat-v16102 img{max-width:190px;max-height:75px;width:auto;height:auto;object-fit:contain;}
+.raana-lara-negotiation-v16102{max-height:365px;overflow-y:auto;text-align:left;padding:4px 12px 4px 0;box-sizing:border-box;}
+.raana-lara-negotiation-v16102 .raana-lara-quest-art-v1696{max-height:140px!important;max-width:100%;object-fit:contain;}
+.raana-lara-negotiation-v16102 a{white-space:normal;max-width:100%;box-sizing:border-box;}
+
+/* RAANA LARA VANILLA EXPLORATION V16.104 */
+.raana-lara-two-art-v16104 .raana-lara-quest-art-v1696{max-height:205px!important;object-fit:contain;}
+
+/* RAANA LARA PLAYTEST V16.105 */
+
+/* RAANA LARA PLAYTEST V16.106 */
+
+/* RAANA HD ARTWORK V16.107 */
+/* RAANA RESPONSIVE ARTWORK V16.123 */
+/* RAANA AVA INTRINSIC ARTWORK V16.134 */
+img[src^="Mods/HouseWars/AvA/"] {
+  max-width:min(100%, 663px); max-height:520px;
+}
+.pic img[src^="Mods/HouseWars/AvA/"] {
+  display:block; width:auto; height:auto;
+  max-width:min(100%, 663px); max-height:520px;
+  object-fit:contain; object-position:center;
+}
+.pic img.raana-lara-quest-art-v1696 {
+  display:block; width:100% !important; height:520px !important;
+  max-width:100% !important; max-height:520px !important;
+  object-fit:cover !important; object-position:center;
+}
+img[src="Mods/HouseWars/AvA/stealth.png"],
+img[src="Mods/HouseWars/AvA/stealth_r.png"],
+img[src="Mods/HouseWars/AvA/floorcr.png"],
+img[src="Mods/HouseWars/AvA/floorcr1.png"],
+.pic img[src="Mods/HouseWars/AvA/stealth.png"],
+.pic img[src="Mods/HouseWars/AvA/stealth_r.png"],
+.pic img[src="Mods/HouseWars/AvA/floorcr.png"],
+.pic img[src="Mods/HouseWars/AvA/floorcr1.png"] {
+  max-width:min(100%, 308px); max-height:520px;
+  object-fit:contain;
+}
+img[src="Mods/HouseWars/AvA/edu_good.png"],
+img[src="Mods/HouseWars/AvA/edu_bad.png"],
+.pic img[src="Mods/HouseWars/AvA/edu_good.png"],
+.pic img[src="Mods/HouseWars/AvA/edu_bad.png"] {
+  max-width:min(100%, 250px); max-height:300px;
+  object-fit:contain;
+}
+img[src="Mods/HouseWars/AvA/troop.png"] {
+  width:auto; height:auto; zoom:0.5; object-fit:cover;
+}
+/* END RAANA HD ARTWORK */
+
+/* RAANA LARA HIDEOUT ART V16.117 */
+.raana-hideout-door-v16117 img{max-width:100%;max-height:520px;width:auto;height:auto;object-fit:contain;}
+
+/* RAANA LARA FINAL UI V16.118 */
+.raana-lara-gameover-v16118 { position:fixed; inset:0; z-index:100000; background:#000; overflow:hidden; }
+.raana-lara-gameover-v16118 > a { display:flex!important; width:100%; height:100%; align-items:center; justify-content:center; margin:0; padding:0; border:0; background:#000; cursor:pointer; text-decoration:none; }
+.raana-lara-gameover-v16118 > a > img { display:block; width:100%; height:100%; max-width:100%; max-height:100%; object-fit:contain; margin:0; padding:0; border:0; }
+body:has(.raana-lara-gameover-v16118) { overflow:hidden; }
+#raana-lara-quest-dialogue-v1696 .raana-lara-choice-list-v16118 > a { display:block; color:#24201b; font-weight:bold; line-height:1.45; margin:0 0 9px; text-decoration:none; }
+#raana-lara-quest-dialogue-v1696 .raana-lara-choice-list-v16118 > a:hover { color:#24201b; text-decoration:underline; }
+#raana-lara-quest-dialogue-v1696 .raana-lara-choice-list-v16118 > br { display:none; }
+#raana-lara-quest-dialogue-v1696 #raana-lara-spoilers-v16106 a { color:#e60000; font-weight:bold; }
+
+
+/* RAANA UNIQUE NPC STAR V16.136 */
+.raana-unique-star-v16136 { color:#d7a52e; text-shadow:0 0 1px #3c280c; font-size:.72em; margin-left:.33em; vertical-align:.12em; cursor:help; white-space:nowrap; }
+
+/* RAANA ANCESTRY ARCHIVE V16.137 */
+.raana-ancestry-scroll-v16137 {max-width:75vw;max-height:65vh;overflow:auto;padding:12px;min-width:250px;}
+.raana-ancestry-tree-v16137,.raana-ancestry-tree-v16137 ul {list-style:none;margin:0;padding-left:20px;}
+.raana-ancestry-tree-v16137 ul {border-left:1px solid #ad9365;margin-left:8px;}
+.raana-ancestry-tree-v16137 li {position:relative;margin:8px 0;}
+.raana-ancestry-tree-v16137 ul>li:before {content:"";position:absolute;left:-20px;top:12px;width:17px;border-top:1px solid #ad9365;}
+.raana-ancestry-name-v16137 {display:inline-block;padding:4px 9px;border:1px solid #ad9365;white-space:nowrap;}
+.raana-ancestry-root-v16137>.raana-ancestry-name-v16137 {font-weight:bold;border-color:#d7a52e;}
+.raana-ancestry-help-v16137 {font-size:.85em;margin-left:4px;}

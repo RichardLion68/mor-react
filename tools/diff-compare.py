@@ -3,8 +3,8 @@ sv=sys.argv[1]
 widgets=set(json.load(open('public/passages.json')) and [p['name'] for p in json.load(open('public/passages.json'))['passages'] if 'widget' in p['tags']])
 def get(kind):
     out=[]
-    for a in range(0,675,120):
-        out+=json.loads(subprocess.run(['curl','-s',f'http://127.0.0.1:8082/res-{kind}-{sv}-{a}'],capture_output=True,text=True).stdout)
+    for a in range(0,900,120):
+        out+=json.loads(subprocess.run(['curl','-s',f'http://127.0.0.1:8082/res-{kind}-{sv}-{a}'],capture_output=True,text=True).stdout) or []
     return {x['n']:x for x in out}
 o,p=get('orig'),get('port')
 names=[n for n in o if n not in widgets]

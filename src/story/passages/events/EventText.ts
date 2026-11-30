@@ -1,5 +1,5 @@
 // Migrated from Twine passage "EventText" (tags: nobr).
-import { el, html, include, random, s, show, t, text, values } from '../../api';
+import { el, html, include, random, s, setup, show, t, text, values } from '../../api';
 import { addhours, addmins } from '../../widgets';
 
 export const meta = { name: 'EventText', tags: ['nobr'] };
@@ -888,8 +888,8 @@ export default function p_EventText() {
               if (t.ran === 3) {
                 text('(Grabs your arm) If you ever want to talk about your brother, ');
                 show(s.pcFirstName, '$pcFirstName');
-                text('. Know that I am here. ');
-                if (t.npc.likesadist >= 90 || t.npc.willpower <= 0) {
+                text(', know that I am here. ');
+                if (setup.raanaEffectiveCorruptionV16109(t.npc, t.npc.likesadist) >= 90 || t.npc.willpower <= 0) {
                   text('Both my hand and my young body… Ready to comfort you.');
                 }
               }
@@ -1302,7 +1302,7 @@ export default function p_EventText() {
       );
       s.credit += 5;
       text(' ');
-      if (t.npc.likesadist <= 39) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, t.npc.likesadist) <= 39) {
         html('<br><br>');
         show(s.girlnames, '$girlnames');
         html(' <strong>Humiliation (+2)</strong> has increased! ');
@@ -1312,7 +1312,7 @@ export default function p_EventText() {
       text(' ');
     }
     text('  ');
-    if (t.npc.wear === 'reveal' && t.npc.likesadist <= 39) {
+    if (t.npc.wear === 'reveal' && setup.raanaEffectiveCorruptionV16109(t.npc, t.npc.likesadist) <= 39) {
       html('<br><br><strong>Revealing outfit effect!</strong><br> Taking ');
       show(s.girlname, '$girlname');
       html(' out for a walk wearing a revealing outfit has increased her <strong>Humiliation (+1)</strong>! ');
@@ -1322,7 +1322,7 @@ export default function p_EventText() {
     text(' ');
     if (t.npc.wear === 'naked' && t.npc.sex === 0) {
       html('<br><br>');
-      if (t.npc.likesadist <= 39) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, t.npc.likesadist) <= 39) {
         text(' ');
         show(s.girlname, '$girlname');
         text(' is completely naked');
@@ -1438,7 +1438,7 @@ export default function p_EventText() {
         text(' ');
         s.humiliation += 2;
         text(' ');
-      } else if (t.npc.likesadist <= 69) {
+      } else if (setup.raanaEffectiveCorruptionV16109(t.npc, t.npc.likesadist) <= 69) {
         text(' ');
         show(s.girlname, '$girlname');
         text(" is unbothered by the fact that she's walking around naked");
@@ -1457,7 +1457,12 @@ export default function p_EventText() {
         );
         s.arousal += 2;
         text(' ');
-        if (t.npc.likesadist >= 75 && t.npc.happiness >= 75 && s.descroll4 >= 6 && t.npc.traitshame >= 1) {
+        if (
+          setup.raanaEffectiveCorruptionV16109(t.npc, t.npc.likesadist) >= 75 &&
+          t.npc.happiness >= 75 &&
+          s.descroll4 >= 6 &&
+          t.npc.traitshame >= 1
+        ) {
           html('<br><br> Her <strong>Exhibitionist Trait Value (+1)</strong> has also increased! ');
           t.npc.traitshame -= 1;
           text(' ');
@@ -2188,7 +2193,7 @@ export default function p_EventText() {
                     '<br>',
                 );
                 if (s.descroll4 === 1) {
-                  if (s.likesadist <= 19 && t.sex === 0) {
+                  if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 19 && t.sex === 0) {
                     show(s.girlname, '$girlname');
                     html(
                       " feels repulsed by what she sees — half-naked teenagers providing blowjobs for a short fix, sickly beggars and ravenous stares from men who would promptly abduct her if you weren't there as her protector. <br>" +
@@ -3453,7 +3458,11 @@ export default function p_EventText() {
                     text(' ');
                   }
                   text(' ');
-                  if (s.willpower <= 0 && s.likesadist <= 39 && s.masterlove <= 39) {
+                  if (
+                    s.willpower <= 0 &&
+                    setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39 &&
+                    s.masterlove <= 39
+                  ) {
                     text('in which your humble ');
                     show(t.callit, '_callit');
                     text(' extols the virtues of everything you do for ');
@@ -3963,7 +3972,7 @@ export default function p_EventText() {
                 text(". I am… happy that you're reconsidering how you chose to treat me. ");
               }
               text(' ');
-              if (t.npc.likesadist >= 50) {
+              if (setup.raanaEffectiveCorruptionV16109(t.npc, t.npc.likesadist) >= 50) {
                 text(
                   "But… Please don't stop doing those things you've shown me down in the basement. I find them… quite arousing… ",
                 );
@@ -3993,7 +4002,7 @@ export default function p_EventText() {
                 text('. ');
               }
               text(' ');
-              if (t.npc.likesadist >= 40) {
+              if (setup.raanaEffectiveCorruptionV16109(t.npc, t.npc.likesadist) >= 40) {
                 text("Also know that some things you do… are actually quite arousing. As long as you don't push it.");
               }
               text(' ');
@@ -4023,7 +4032,7 @@ export default function p_EventText() {
                 );
               }
               text(' ');
-              if (t.npc.likesadist >= 40) {
+              if (setup.raanaEffectiveCorruptionV16109(t.npc, t.npc.likesadist) >= 40) {
                 text(
                   "But you should know that some of the things we've done together… are actually quite arousing. I hope you won't turn into a vanilla guy now.",
                 );
@@ -4104,7 +4113,7 @@ export default function p_EventText() {
                 text('Your words are… fantastic… But trust cannot be bought with mere words… Only actions can…');
               }
               text(' ');
-              if (t.npc.likesadist >= 40) {
+              if (setup.raanaEffectiveCorruptionV16109(t.npc, t.npc.likesadist) >= 40) {
                 text(
                   "I've actually… enjoyed some of the things we've done together. But my emotions are too… corrupted… ",
                 );
@@ -4691,7 +4700,11 @@ export default function p_EventText() {
                   text(
                     'I really appreciate what you’re saying and I like you. I’m not… where you’re at right now, but who knows what might happen. ',
                   );
-                  if (t.npc.likesadist >= 50 && t.npc.masterlove >= 50 && t.npc.cumpussy >= 5) {
+                  if (
+                    setup.raanaEffectiveCorruptionV16109(t.npc, t.npc.likesadist) >= 50 &&
+                    t.npc.masterlove >= 50 &&
+                    t.npc.cumpussy >= 5
+                  ) {
                     text('Although I really enjoy having sex with you.');
                   }
                   text(' ');
@@ -4726,7 +4739,7 @@ export default function p_EventText() {
                 text('You’re really something special! I love you too! I love you so much! ');
                 if (t.blocksex !== true) {
                   text(' You know what? How about we do something… sexy when we get back home? ');
-                  if (s.age <= 19 && s.likesadist >= 15) {
+                  if (s.age <= 19 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 15) {
                     text('I want you to fuck my teenage ass tonight.');
                   }
                   html('<br><br>');
@@ -4748,7 +4761,11 @@ export default function p_EventText() {
                 text('You’re so sweet… ');
                 if (t.blocksex !== true) {
                   text('You know what? I’m really wet down there. Should we head home and do something… naughty? ');
-                  if (s.masterage >= 46 && s.body <= 2 && s.likesadist >= 15) {
+                  if (
+                    s.masterage >= 46 &&
+                    s.body <= 2 &&
+                    setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 15
+                  ) {
                     text('You want to thrust yourself into my teenage body?');
                   }
                   html('<br><br>');
@@ -4974,7 +4991,7 @@ export default function p_EventText() {
             text(
               "This place is bad. You better stay close to me. I'm the only guy around here who doesn’t want to rape you ",
             );
-            if (t.npc.likesadist >= 70) {
+            if (setup.raanaEffectiveCorruptionV16109(t.npc, t.npc.likesadist) >= 70) {
               text('- even if I know the thought of that turns you on (wink)');
             }
             text('. (Long pause) Have I told you how much I love you?');
@@ -5533,7 +5550,7 @@ export default function p_EventText() {
           text(' attention.');
         }
         text(' ');
-        if (s.av_int >= 50 || s.av_aca >= 50 || s.av_tech >= 50 || s.av_chem >= 60) {
+        if (s.av_int >= 50 || s.av_aca >= 50 || s.av_tech >= 50 || s.av_med >= 60) {
           text('And you know that ');
           show(s.girlname, '$girlname');
           text(' is far from dumb. ');
@@ -5726,7 +5743,7 @@ export default function p_EventText() {
         text(' ');
       }
       text(' ');
-      if (s.chance <= 0 && s.willpower >= 1) {
+      if (s.chance <= 0 && s.willpower >= 5) {
         text(' ');
         include('Fail');
         html('<br><br>');
@@ -5898,7 +5915,7 @@ export default function p_EventText() {
         text(' ');
       }
       text(' ');
-      if (s.chance <= 0 && s.willpower <= 0) {
+      if (s.chance <= 0 && s.willpower <= 4) {
         text(' ');
         include('Fail');
         html('<br><br>');
@@ -6141,7 +6158,7 @@ export default function p_EventText() {
       );
       s.credit += 5;
       text(' ');
-      if (t.npc.likesadist <= 39) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, t.npc.likesadist) <= 39) {
         html('<br><br>');
         show(s.girlnames, '$girlnames');
         html(' <strong>Humiliation (+2)</strong> has increased! ');
@@ -6540,7 +6557,7 @@ export default function p_EventText() {
           text('Your ');
           show(t.callit, '_callit');
           text(' starts right away and finishes the meal while laughing and talking to you in a relaxed manner. ');
-          if (s.willpower <= 69 || s.traitpure >= 60 || s.masterlove >= 75) {
+          if (s.willpower <= 69 || t.npc.traitpure >= 50 || s.masterlove >= 75) {
             if (t.sex === 0) {
               text("She's");
             } else {
@@ -6585,7 +6602,7 @@ export default function p_EventText() {
         }
         text(' ');
         if (s.descroll === 3) {
-          if (s.willpower <= 70 || s.traitpure >= 55) {
+          if (s.willpower <= 70 || t.npc.traitpure >= 50) {
             show(s.girlname, '$girlname');
             text(' enjoys the meal and shows ');
             if (t.sex === 0) {
@@ -6765,7 +6782,7 @@ export default function p_EventText() {
                 text('. I am ready to continue serving you, for eternity, if that is demanded of me.');
               }
               text(' ');
-              if (t.npc.likesadist >= 50) {
+              if (setup.raanaEffectiveCorruptionV16109(t.npc, t.npc.likesadist) >= 50) {
                 text(
                   "But… I beg you not to stop doing those things you've shown me down in the basement. I find them… quite arousing… ",
                 );
@@ -6795,7 +6812,7 @@ export default function p_EventText() {
                 );
               }
               text(' ');
-              if (t.npc.likesadist >= 40) {
+              if (setup.raanaEffectiveCorruptionV16109(t.npc, t.npc.likesadist) >= 40) {
                 text(
                   "I have however come to appreciate some of the things you've done to me… down in the basement, or when… fucking my body hard. Please, don't stop that. ",
                 );
@@ -6827,7 +6844,7 @@ export default function p_EventText() {
                 );
               }
               text(' ');
-              if (t.npc.likesadist >= 40) {
+              if (setup.raanaEffectiveCorruptionV16109(t.npc, t.npc.likesadist) >= 40) {
                 text(
                   "(Laughs) I DO hope you won't turn into a vanilla guy now. Some of the things I've experienced at your merciless hands were quite arousing.",
                 );
@@ -8535,7 +8552,7 @@ export default function p_EventText() {
       );
       s.credit += 5;
       text(' ');
-      if (t.npc.likesadist <= 39) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, t.npc.likesadist) <= 39) {
         html('<br><br>');
         show(s.girlnames, '$girlnames');
         html(' <strong>Humiliation (+2)</strong> has increased! ');
@@ -9560,7 +9577,7 @@ export default function p_EventText() {
       text(' ');
       include('Currentfeelingengine');
       text(' ');
-      if (s.likesadist >= 40) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
         s.like = true;
       }
       text(' ');
@@ -9652,19 +9669,19 @@ export default function p_EventText() {
         s.chance += 20;
       }
       text(' ');
-      if (s.likesadist >= 20) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 20) {
         s.chance += 10;
       }
       text(' ');
-      if (s.likesadist >= 50) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 50) {
         s.chance += 40;
       }
       text(' ');
-      if (s.likesadist >= 60) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 60) {
         s.chance += 40;
       }
       text(' ');
-      if (s.likesadist >= 80) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 80) {
         s.chance += 60;
       }
       text(' ');
@@ -9921,7 +9938,7 @@ export default function p_EventText() {
                   }
                   text(' ');
                   if (s.descroll3 === 4) {
-                    if (s.likesadist <= 29) {
+                    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29) {
                       text("That's just the way – ask a lady politely, and you'll turn her on. Get your pants off!");
                     } else {
                       text(
@@ -10137,7 +10154,7 @@ export default function p_EventText() {
                   "You notice a groan of disgust when she becomes aware of your cock's uncleaned state, but it doesn't stop her from continuing the oral intercourse as she's bound to honor the agreement.",
                 );
                 s.humiliation += 1;
-                if (s.likesadist <= 39) {
+                if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
                   s.masterlove -= 1;
                 }
               }
@@ -10818,7 +10835,11 @@ export default function p_EventText() {
                 text(' ');
               }
               text(' ');
-              if (s.masterlove <= 39 && s.likesadist <= 19 && s.likeoral <= 69) {
+              if (
+                s.masterlove <= 39 &&
+                setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 19 &&
+                s.likeoral <= 69
+              ) {
                 s.scarefactor += 1;
                 s.masterlove -= 2;
                 s.humiliation += 1;
@@ -11376,7 +11397,12 @@ export default function p_EventText() {
           html('<br><br>');
           if (s.load === 1) {
             text(' ');
-            if (s.willpower <= 39 || s.likesadist >= 30 || s.likeoral >= 30 || t.cumaddict === true) {
+            if (
+              s.willpower <= 39 ||
+              setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 30 ||
+              s.likeoral >= 30 ||
+              t.cumaddict === true
+            ) {
               text(' ');
               if (s.descroll3 === 1) {
                 text(
@@ -11414,7 +11440,12 @@ export default function p_EventText() {
               text(' ');
               s.humiliation += 1;
               text(' ');
-              s.oralxp += 1;
+              if (s.oralxp <= 99) {
+                html('<br><br>');
+                show(s.girlnames, '$girlnames');
+                html(' <strong>Oral skill (+1)</strong> and <strong>Humiliation (+1)</strong> have increased!');
+                s.oralxp += 1;
+              }
               text(' ');
               include('Swallow');
               text(' ');
@@ -11422,7 +11453,12 @@ export default function p_EventText() {
               text(' ');
             }
             text(' ');
-            if (s.willpower >= 40 && s.likesadist <= 29 && s.likeoral <= 29 && t.cumaddict !== true) {
+            if (
+              s.willpower >= 40 &&
+              setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29 &&
+              s.likeoral <= 29 &&
+              t.cumaddict !== true
+            ) {
               text(' ');
               if (s.descroll3 === 1) {
                 text(
@@ -11482,7 +11518,12 @@ export default function p_EventText() {
           text(' ');
           if (s.load >= 2) {
             text(' ');
-            if (s.willpower <= 29 || s.likesadist >= 35 || s.likeoral >= 40 || t.cumaddict === true) {
+            if (
+              s.willpower <= 29 ||
+              setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 35 ||
+              s.likeoral >= 40 ||
+              t.cumaddict === true
+            ) {
               text(' ');
               if (s.descroll3 === 1) {
                 show(s.girlnames, '$girlnames');
@@ -11529,15 +11570,24 @@ export default function p_EventText() {
               text(' ');
               s.humiliation += 2;
               text(' ');
-              s.oralxp += 1;
-              text(' ');
+              if (s.oralxp <= 99) {
+                html('<br><br>');
+                show(s.girlnames, '$girlnames');
+                html(' <strong>Oral skill (+1)</strong> and <strong>Humiliation (+2)</strong> have increased!');
+                s.oralxp += 1;
+              }
               include('Swallow');
               text(' ');
               t.npc.cummouth += 1;
               text(' ');
             }
             text(' ');
-            if (s.willpower >= 30 && s.likesadist <= 34 && s.likeoral <= 39 && t.cumaddict !== true) {
+            if (
+              s.willpower >= 30 &&
+              setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 34 &&
+              s.likeoral <= 39 &&
+              t.cumaddict !== true
+            ) {
               text(' ');
               if (s.descroll3 === 1) {
                 text('You bury all traces of ');
@@ -11610,7 +11660,11 @@ export default function p_EventText() {
           html('<br><br>');
           if (s.load === 1) {
             text(' ');
-            if (s.willpower <= 39 || s.likesadist >= 30 || s.likeoral >= 30) {
+            if (
+              s.willpower <= 39 ||
+              setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 30 ||
+              s.likeoral >= 30
+            ) {
               text(' ');
               if (s.descroll3 === 1) {
                 text('Another dose of regret fills ');
@@ -11688,7 +11742,11 @@ export default function p_EventText() {
               );
             }
             text(' ');
-            if (s.willpower >= 40 && s.likesadist <= 29 && s.likeoral <= 29) {
+            if (
+              s.willpower >= 40 &&
+              setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29 &&
+              s.likeoral <= 29
+            ) {
               text(' ');
               if (s.descroll3 === 1) {
                 show(s.girlname, '$girlname');
@@ -11732,7 +11790,13 @@ export default function p_EventText() {
           text(' ');
           if (s.load >= 2) {
             text(' ');
-            if (s.willpower <= 19 || s.likesadist >= 40 || s.likeoral >= 50) {
+            if (
+              s.willpower <= 19 ||
+              setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40 ||
+              s.likeoral >= 50
+            ) {
+              t.raanaRealCorrGuard109_10 =
+                !setup.raanaLaraPendingV1699(t.npc) || s.willpower <= 19 || s.likesadist >= 40 || s.likeoral >= 50;
               text(' ');
               if (s.descroll3 === 1) {
                 text('Instead of letting ');
@@ -11785,7 +11849,9 @@ export default function p_EventText() {
                 text(' ');
                 s.likeoral += 3;
                 text(' ');
-                s.likesadist += 1;
+                if (t.raanaRealCorrGuard109_10) {
+                  s.likesadist += 1;
+                }
                 text(' ');
                 t.npc.cummouth += 1;
                 text(' ');
@@ -11800,7 +11866,11 @@ export default function p_EventText() {
               text(' ');
             }
             text(' ');
-            if (s.willpower >= 20 && s.likesadist <= 39 && s.likeoral <= 49) {
+            if (
+              s.willpower >= 20 &&
+              setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39 &&
+              s.likeoral <= 49
+            ) {
               text(' ');
               if (s.descroll3 === 1) {
                 show(s.girlname, '$girlname');
@@ -12593,7 +12663,7 @@ export default function p_EventText() {
           s.chance += 5;
         }
         text(' ');
-        if (s.likesadist >= 60) {
+        if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 60) {
           s.chance += 30;
         }
         text(' ');
@@ -12646,7 +12716,7 @@ export default function p_EventText() {
           t.mani = true;
           include('Success');
           html('<br><br>');
-          if (s.likesadist >= 60) {
+          if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 60) {
             text(' Your dominant approach seems to have turned ');
             show(s.girlname, '$girlname');
             html(' on.  <br><br>');
@@ -12720,7 +12790,7 @@ export default function p_EventText() {
           t.mani = true;
           include('Fail');
           html('<br><br>');
-          if (s.likesadist >= 60) {
+          if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 60) {
             text(' Even if ');
             show(s.girlname, '$girlname');
             html(' appreciates a dominant master, she isn’t positively affected by your approach. <br><br>');

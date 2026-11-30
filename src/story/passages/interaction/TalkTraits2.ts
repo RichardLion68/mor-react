@@ -762,7 +762,16 @@ export default function p_TalkTraits2() {
               }
             }
             text(' ');
-            if (s.afraid >= 25) {
+            if (s.afraid >= 25 && s.afraid <= 49) {
+              if (s.shownum !== true) {
+                text('Terrified!');
+              } else {
+                show(s.afraid, '$afraid');
+                text('/100');
+              }
+            }
+            text(' ');
+            if (s.afraid >= 50) {
               if (s.shownum !== true) {
                 text('Petrified!');
               } else {

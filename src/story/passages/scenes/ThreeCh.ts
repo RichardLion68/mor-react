@@ -28,5 +28,4 @@ export default function p_ThreeCh() {
     t.threeok = true;
     text(' ');
   }
-  text(' <</if>>');
 }

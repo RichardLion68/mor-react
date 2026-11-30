@@ -138,12 +138,19 @@ export default function p_Overview2() {
             if (t.npc.dayblock === 25 || t.npc.dayblock === 26) {
               delete t.tasksok;
             }
-            if (t.chancellor === true) {
-              delete t.tasksok;
-            }
             if (t.catbusy === true) {
               delete t.tasksok;
             }
+            if (t.npc.mychild === true && t.npc.status === 9 && t.npc.age >= 10 && t.npc.age < 18) {
+              html('<div class="tex3px"><br></div>');
+              link('Send off (House)', 'RaanaChildFactionSendoff', () => {
+                s.raanaSendoffNpc = t.npc.actnpc;
+                s.raanaSendoffDest = null;
+                s.raanaSendoffDone = false;
+              });
+              text(' ');
+            }
+            text(' ');
             if (t.tasksok === true) {
               text(' ');
               if (s.facen.e9 >= 1 && s.faction.ikaanos.control <= 19) {
@@ -210,6 +217,10 @@ export default function p_Overview2() {
                 t.docok = false;
                 t.docclose = true;
               }
+              text('  ');
+              if (t.machine === true) {
+                t.docok = false;
+              }
               text(' ');
               if (s.sawdoctor >= 1 && t.docok === true && t.npc.bondage <= 0 && s.credit >= t.req) {
                 html('<div class="tex3px"><br></div>');
@@ -228,7 +239,13 @@ export default function p_Overview2() {
                 });
               }
               text(' ');
-              if (s.huntslave >= 1 && t.smraria !== true && t.npc.girlid !== 11 && s.credit >= t.req) {
+              if (
+                s.huntslave >= 1 &&
+                t.smraria !== true &&
+                t.npc.girlid !== 11 &&
+                s.credit >= t.req &&
+                t.chancellor !== true
+              ) {
                 text(' ');
                 if (
                   s.huntslave >= 1 &&
@@ -294,15 +311,15 @@ export default function p_Overview2() {
               }
               text(' ');
               if (
-                s.state === 0 ||
-                (t.npc.sex === 1 &&
-                  t.npc.bondage <= 0 &&
-                  t.npc.girlid !== 353 &&
-                  s.quest_catho6 >= 1 &&
-                  t.npc.traitrel === 5 &&
-                  t.npc.devotion >= 80 &&
-                  t.npc.ranged >= 90 &&
-                  t.npc.melee >= 90)
+                t.npc.sex === 1 &&
+                t.npc.bondage <= 0 &&
+                t.npc.girlid !== 353 &&
+                s.quest_catho6 >= 1 &&
+                t.npc.traitrel === 5 &&
+                t.npc.devotion >= 80 &&
+                t.npc.ranged >= 90 &&
+                t.npc.melee >= 90 &&
+                t.chancellor !== true
               ) {
                 html('<div class="tex3px"><br></div>');
                 link('iron order', 'MScaving', () => {
@@ -983,31 +1000,35 @@ export default function p_Overview2() {
                   html('<br><br>');
                   if (s.credit >= t.costing) {
                     text(' ');
-                    action('free slave!', () => {
-                      text(' ');
-                      goto('SMenu2');
-                      text(' ');
-                      delete s.execommand;
-                      text(' ');
-                      t.npc.status = 3;
-                      text(' ');
-                      if (t.npc.ostatus === 5) {
-                        t.npc.status = 5;
-                      }
-                      text(' ');
-                      if (t.npc.ostatus <= 3) {
+                    if (setup.raanaLaraPendingV1699(t.npc)) {
+                      text('Lara refuses to discuss this before settling her own affairs.');
+                    } else {
+                      action('free slave!', () => {
                         text(' ');
-                        t.npc.happiness += 5;
+                        goto('SMenu2');
                         text(' ');
-                        t.npc.masterlove += 10;
+                        delete s.execommand;
                         text(' ');
-                      }
-                      text(' ');
-                      if (t.costing >= 1) {
-                        s.credit -= t.costing;
-                      }
-                      text(' ');
-                    });
+                        t.npc.status = 3;
+                        text(' ');
+                        if (t.npc.ostatus === 5) {
+                          t.npc.status = 5;
+                        }
+                        text(' ');
+                        if (t.npc.ostatus <= 3) {
+                          text(' ');
+                          t.npc.happiness += 5;
+                          text(' ');
+                          t.npc.masterlove += 10;
+                          text(' ');
+                        }
+                        text(' ');
+                        if (t.costing >= 1) {
+                          s.credit -= t.costing;
+                        }
+                        text(' ');
+                      });
+                    }
                     text(' ');
                   } else {
                     html('<br><strong>Insufficient Influence!</strong> ');

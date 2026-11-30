@@ -498,6 +498,22 @@ export default function p_MSmap() {
             html('<br><br>');
             if (s.msloc === 6) {
               text(" There's a faint humming sound coming from a distant gravity engine. ");
+            } else if (s.msloc === 21) {
+              text(
+                ' The immense corridors stretch into the distance, deserted and dimly lit. Ancient machinery rumbles behind layers of reinforced DuraSteel somewhere deeper within the ship. ',
+              );
+              if (s.mscount === undefined) {
+                text(' ');
+                if (s.mcms === undefined) {
+                  s.mcms = 0;
+                }
+                text(' ');
+                s.mcms += 1;
+                text(' ');
+                s.mscount = true;
+                text(' ');
+              }
+              text(' ');
             } else if (s.msloc === 22) {
               text(
                 ' The sound of ventilation drums mix with the atmosphere from nearby domestic and recreational facilities.  ',

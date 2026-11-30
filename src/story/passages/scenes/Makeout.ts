@@ -1,5 +1,5 @@
 // Migrated from Twine passage "Makeout" (tags: no-transition gray).
-import { el, html, include, link, random, s, show, t, text } from '../../api';
+import { el, html, include, link, random, s, setup, show, t, text } from '../../api';
 
 export const meta = { name: 'Makeout', tags: ['no-transition', 'gray'] };
 
@@ -64,15 +64,15 @@ export default function p_Makeout() {
           }
           if (s.dommake === true) {
             text(' ');
-            if (s.likesadist <= 19) {
+            if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 19) {
               s.chance -= 20;
             }
             text(' ');
-            if (s.likesadist >= 40) {
+            if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
               s.chance += 20;
             }
             text(' ');
-            if (s.likesadist >= 50) {
+            if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 50) {
               s.chance += 180;
             }
             text(' ');
@@ -96,6 +96,19 @@ export default function p_Makeout() {
             s.chance += 15;
           }
           s.chance -= s.skillroll;
+          if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+            text(' ');
+            if (s.masterwill < t.npc.willpower) {
+              text(' ');
+              s.chance -= 100;
+              text(' ');
+            } else if (s.masterwill < t.npc.willpower + 40) {
+              text(' ');
+              s.chance -= 30;
+              text(' ');
+            }
+            text(' ');
+          }
           el('div', { class: 'headsign' }, () => {
             show(s.girlname, '$girlname');
           });
@@ -286,7 +299,11 @@ export default function p_Makeout() {
                         text(
                           'Mmmh… I love you so much… You taste so good. Mmmh! I want… I want to take your cum in my mouth. ',
                         );
-                        if (s.likesadist <= 29 && s.likeoral <= 79 && s.masterlove <= 69) {
+                        if (
+                          setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29 &&
+                          s.likeoral <= 79 &&
+                          s.masterlove <= 69
+                        ) {
                           text('(Fake smile)');
                         }
                       }
@@ -490,7 +507,7 @@ export default function p_Makeout() {
                     text('Your dominant approach is more enticing than scary for ');
                     show(s.girlname, '$girlname');
                     text('. She allows you to dominate her in whatever way you want');
-                    if (s.likesadist <= 24) {
+                    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 24) {
                       text(', at least for now,');
                     }
                     text(' and you can freely ravage her body for the next ten minutes.');
@@ -577,7 +594,7 @@ export default function p_Makeout() {
                         text(' ');
                         if (t.ran === 3) {
                           text("Mmpphf! I love it when you're rough like this… Mmmh… ");
-                          if (s.likesadist <= 29) {
+                          if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29) {
                             text('But not too rough… This is perfect.');
                           }
                         }

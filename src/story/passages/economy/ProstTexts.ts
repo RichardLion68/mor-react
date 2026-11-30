@@ -244,6 +244,9 @@ export default function p_ProstTexts() {
   }
   text(' ');
   if (s.round === 2) {
+    text('  ');
+    t.raanaTeenRingGainBefore = s.totgain;
+    t.raanaTeenRingTipsBefore = s.tips;
     text(' ');
     t.ran = random(1, 31);
     text(' ');
@@ -1269,7 +1272,7 @@ export default function p_ProstTexts() {
         text(')');
       });
       html(' has increased!<br>');
-      if (t.ran === 4) {
+      if (setup.raanaTeenGrowthAttemptV1608(t.apnpc, 'analxp', t.ran === 4, true, t.apnpc.analxp, 1000000)) {
         text(' Her ');
         el('strong', {}, () => {
           text('Anal wear (+');
@@ -2768,6 +2771,13 @@ export default function p_ProstTexts() {
       });
       text(' ');
       s.totgain -= t.robbed;
+      text(' ');
+    }
+    text('  ');
+    if (setup.raanaTeenSubmissiveIncomeMultiplierV1608(t.apnpc) === 2) {
+      text(' ');
+      s.totgain += s.totgain - t.raanaTeenRingGainBefore;
+      s.tips += s.tips - t.raanaTeenRingTipsBefore;
       text(' ');
     }
     text('  ');

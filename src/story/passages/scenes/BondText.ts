@@ -1,5 +1,5 @@
 // Migrated from Twine passage "BondText" (tags: nobr).
-import { el, goto, html, include, random, s, show, t, text, timed } from '../../api';
+import { audio, el, goto, html, include, random, s, setup, show, t, text, timed } from '../../api';
 import { addmins } from '../../widgets';
 
 export const meta = { name: 'BondText', tags: ['nobr'] };
@@ -14,7 +14,7 @@ export default function p_BondText() {
     s.descroll3 = random(1, 5);
     text(' ');
   }
-  if (s.girlid === 13 && s.likesadist <= 39) {
+  if (s.girlid === 13 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
     t.catun = true;
   }
   t.rann = random(1, 10);
@@ -891,7 +891,7 @@ export default function p_BondText() {
       text(' ');
       if (s.gagged !== true) {
         text(' ');
-        if (s.likesadist >= 40) {
+        if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
           text(' ');
           if (s.descroll2 === 1) {
             text('Ouch! Again, ');
@@ -939,7 +939,7 @@ export default function p_BondText() {
           text(' ');
         }
         text(' ');
-        if (s.willpower <= 12 && s.likesadist <= 39) {
+        if (s.willpower <= 12 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
           text(' ');
           if (s.descroll2 === 1) {
             text('Ouch! Please… No…');
@@ -966,7 +966,7 @@ export default function p_BondText() {
           text(' ');
         }
         text(' ');
-        if (s.willpower >= 13 && s.willpower <= 39 && s.likesadist <= 39) {
+        if (s.willpower >= 13 && s.willpower <= 39 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
           text(' ');
           if (s.girlid !== 1) {
             text(' ');
@@ -1018,7 +1018,7 @@ export default function p_BondText() {
           text('  ');
         }
         text(' ');
-        if (s.willpower >= 40 && s.likesadist <= 39) {
+        if (s.willpower >= 40 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
           text(' ');
           if (s.girlid !== 2 && s.girlid !== 13 && s.girlid !== 11) {
             text(' ');
@@ -1160,11 +1160,11 @@ export default function p_BondText() {
       s.defcount -= 1;
     }
     text(' ');
-    if (s.likesadist <= 35 && s.descroll2 === 1) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 35 && s.descroll2 === 1) {
       s.arousal -= 1;
     }
     text(' ');
-    if (s.likesadist >= 40 && s.chance >= 1 && s.arousal <= 5) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40 && s.chance >= 1 && s.arousal <= 5) {
       s.arousal += 1;
     }
     text(' ');
@@ -1246,7 +1246,7 @@ export default function p_BondText() {
       text(' ');
       if (s.gagged !== true) {
         text(' ');
-        if (s.likesadist >= 40) {
+        if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
           text(' ');
           if (s.descroll2 === 1) {
             text('Ouch! Again, ');
@@ -1294,7 +1294,7 @@ export default function p_BondText() {
           text(' ');
         }
         text(' ');
-        if (s.willpower <= 12 && s.likesadist <= 39) {
+        if (s.willpower <= 12 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
           text(' ');
           if (t.punok === undefined) {
             text(' ');
@@ -1357,7 +1357,7 @@ export default function p_BondText() {
           text(' ');
         }
         text(' ');
-        if (s.willpower >= 13 && s.willpower <= 39 && s.likesadist <= 39) {
+        if (s.willpower >= 13 && s.willpower <= 39 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
           text(' ');
           if (t.punok === undefined) {
             text(' ');
@@ -1407,7 +1407,7 @@ export default function p_BondText() {
           text(' ');
         }
         text(' ');
-        if (s.willpower >= 40 && s.likesadist <= 39) {
+        if (s.willpower >= 40 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
           text(' ');
           if (t.punok === undefined) {
             text(' ');
@@ -1520,15 +1520,15 @@ export default function p_BondText() {
         s.humiliation += 1;
       }
       text(' ');
-      if (s.likesadist <= 35 && s.descroll2 === 1) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 35 && s.descroll2 === 1) {
         s.arousal -= 1;
       }
       text(' ');
-      if (s.likesadist >= 40 && s.chance >= 1 && s.arousal <= 5) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40 && s.chance >= 1 && s.arousal <= 5) {
         s.arousal += 1;
       }
       text(' ');
-      if (s.descroll <= 2 && s.afraid <= 20 && s.likesadist <= 19) {
+      if (s.descroll <= 2 && s.afraid <= 20 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 19) {
         s.afraid += 1;
       }
       text(' ');
@@ -1705,7 +1705,7 @@ export default function p_BondText() {
         });
         text(' ');
       }
-      if (s.likesadist <= 39) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
         text(' ');
         if (s.descroll === 2 || s.descroll === 4) {
           text(' ');
@@ -1745,7 +1745,7 @@ export default function p_BondText() {
       if (s.descroll >= 3) {
         s.pain += 1;
       }
-      if (s.likesadist >= 40) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
         text(' ');
         if (s.descroll === 2 || s.descroll === 4) {
           text(' ');
@@ -1787,7 +1787,7 @@ export default function p_BondText() {
         text('The girl’s entire breasts are red and swollen from abuse.');
       }
       text(' ');
-      if (s.likesadist >= 40) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
         html('<br><br>');
         if (s.gagged === false) {
           text(' ');
@@ -1879,7 +1879,12 @@ export default function p_BondText() {
         text(' ');
       }
       text(' ');
-      if (s.willpower >= 40 && s.descroll3 <= 9 && s.likesadist <= 39 && s.chance <= 0) {
+      if (
+        s.willpower >= 40 &&
+        s.descroll3 <= 9 &&
+        setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39 &&
+        s.chance <= 0
+      ) {
         html('<br><br>');
         if (s.gagged === false) {
           text(' ');
@@ -1977,7 +1982,7 @@ export default function p_BondText() {
         text(' ');
       }
       text(' ');
-      if (s.chance >= 1 && s.likesadist <= 39) {
+      if (s.chance >= 1 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
         html('<br><br>');
         t.bond = true;
         include('Success');
@@ -2046,7 +2051,7 @@ export default function p_BondText() {
       text(' ');
       s.nipplewear += 2;
       text(' ');
-      if (s.likesadist <= 39) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
         s.arousal -= 1;
       }
       text(' ');
@@ -2176,7 +2181,7 @@ export default function p_BondText() {
       html('<br><br>');
       if (s.gagged === false) {
         text(' ');
-        if (s.likesadist <= 49) {
+        if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 49) {
           text(' ');
           if (s.descroll === 1) {
             el('strong', {}, () => {
@@ -2429,7 +2434,10 @@ export default function p_BondText() {
       text(' ');
       if (s.gagged !== true) {
         text(' ');
-        if (t.npc.arousal >= 5 && (t.npc.arousal >= 10 || t.npc.likesadist >= 40)) {
+        if (
+          t.npc.arousal >= 5 &&
+          (t.npc.arousal >= 10 || setup.raanaEffectiveCorruptionV16109(t.npc, t.npc.likesadist) >= 40)
+        ) {
           text(' ');
           if (t.rann === 1) {
             text('(Moans) Mmh…. Yes…');
@@ -2675,7 +2683,10 @@ export default function p_BondText() {
       text(' ');
     });
     text(' ');
-    if (t.npc.arousal >= 5 && (t.npc.arousal >= 10 || t.npc.likesadist >= 40)) {
+    if (
+      t.npc.arousal >= 5 &&
+      (t.npc.arousal >= 10 || setup.raanaEffectiveCorruptionV16109(t.npc, t.npc.likesadist) >= 40)
+    ) {
       text(' ');
       if (s.arousal <= 9) {
         s.arousal += 2;
@@ -2822,7 +2833,7 @@ export default function p_BondText() {
         text(' ');
       }
       html('<br><br>');
-      if (s.willpower <= 0 && s.chance <= 0 && s.likesadist <= 39) {
+      if (s.willpower <= 0 && s.chance <= 0 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
         text(' ');
         if (s.descroll2 === 1) {
           text('The obedient girl holds still and sticks her ass out a bit to make it easier for you to hook her ass.');
@@ -2912,7 +2923,12 @@ export default function p_BondText() {
         text(' ');
       }
       text(' ');
-      if (s.willpower >= 1 && s.willpower <= 39 && s.chance <= 0 && s.likesadist <= 39) {
+      if (
+        s.willpower >= 1 &&
+        s.willpower <= 39 &&
+        s.chance <= 0 &&
+        setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39
+      ) {
         text(' ');
         if (s.descroll2 === 1) {
           text(
@@ -3000,7 +3016,12 @@ export default function p_BondText() {
         text(' ');
       }
       text(' ');
-      if (s.willpower >= 40 && s.chance <= 0 && s.likesadist <= 39 && s.continuehooking !== true) {
+      if (
+        s.willpower >= 40 &&
+        s.chance <= 0 &&
+        setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39 &&
+        s.continuehooking !== true
+      ) {
         text(' ');
         if (s.descroll2 === 1) {
           show(s.girlname, '$girlname');
@@ -3361,15 +3382,15 @@ export default function p_BondText() {
           );
         }
         text(' ');
-        if (s.likesadist <= 30 && s.chance >= 20 && s.traitpure <= 74) {
+        if (s.likesadist <= 30 && s.chance >= 20 && t.npc.traitpure <= 74) {
           s.likesadist += 1;
         }
         text(' ');
         if (s.likesadist >= 31 && s.likesadist <= 45 && s.skillroll <= 6) {
           s.likesadist += 1;
           text(' ');
-          if (s.traitpure >= 50) {
-            s.traitpure -= 1;
+          if (t.npc.traitpure >= 50) {
+            t.npc.traitpure -= 1;
           }
           text(' ');
         }
@@ -3396,7 +3417,7 @@ export default function p_BondText() {
         text('  ');
       }
       text(' ');
-      if (s.likesadist >= 40) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
         text(' ');
         if (s.descroll2 === 1) {
           text("The girl shivers from pure ecstasy as she's stretching her ass out in an almost unnatural way. ");
@@ -3522,7 +3543,7 @@ export default function p_BondText() {
         text(' ');
       }
       text(' ');
-      if (s.likesadist <= 39 && s.chance <= 0) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39 && s.chance <= 0) {
         text(' ');
         s.arousal -= 2;
         text(' ');
@@ -3634,7 +3655,7 @@ export default function p_BondText() {
       text(' ');
       if (s.descroll === 1 || s.descroll === 4) {
         text(' ');
-        if (s.likesadist <= 39) {
+        if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
           text(' ');
           s.arousal -= 1;
           text(' ');
@@ -3644,7 +3665,7 @@ export default function p_BondText() {
           text(' ');
         }
         text(' ');
-        if (s.likesadist >= 40) {
+        if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
           text(' ');
           s.arousal += 1;
           text(' ');
@@ -3942,7 +3963,7 @@ export default function p_BondText() {
     }
     if (s.activedildo === 3) {
       text(' ');
-      if (s.likepussy <= 60 || s.pussyxp <= 19 || s.likesadist <= 19) {
+      if (s.likepussy <= 60 || s.pussyxp <= 19 || setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 19) {
         text(' ');
         s.chance -= 15;
       }
@@ -3969,7 +3990,7 @@ export default function p_BondText() {
       text(' ');
       if (s.descroll === 3) {
         text('You manage to summon a primal instinct of submissiveness');
-        if (s.likesadist >= 40) {
+        if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
           text(", that you've explored so many times with ");
           show(s.girlname, '$girlname');
           text(' before,');
@@ -4018,7 +4039,7 @@ export default function p_BondText() {
       }
       text(' ');
       if (s.descroll === 2) {
-        if (s.likesadist >= 40) {
+        if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
           text(
             "You're probably too soft, causing your pain-worshipping slave to slide into a state of boredom and uneasiness.",
           );
@@ -4029,10 +4050,10 @@ export default function p_BondText() {
       }
       text(' ');
       if (s.descroll === 3) {
-        if (s.likesadist >= 40) {
-          text(
-            "You're unable to meet your slave's high demands when it comes to sadistic sex, causing her to slide into a less aroused state.",
-          );
+        if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
+          text("You're unable to meet your ");
+          show(t.callit, '_callit');
+          text("'s high demands when it comes to sadistic sex, causing her to slide into a less aroused state.");
         } else {
           text(
             'A flash of pain runs through your slave as the thing moves through her pussy lips. She arches her back and screams out in agony:',
@@ -4041,7 +4062,7 @@ export default function p_BondText() {
         text(' ');
       }
       text(' ');
-      if (s.likesadist <= 19 || s.scarefactor >= 4) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 19 || s.scarefactor >= 4) {
         text(' ');
         if (s.punok === undefined) {
           s.masterlove -= 1;
@@ -4083,7 +4104,7 @@ export default function p_BondText() {
       text(' ');
       if (s.gagged !== true) {
         text(' ');
-        if (s.likesadist >= 40) {
+        if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
           text(' ');
           if (s.descroll2 === 1) {
             text('MMmh… Yes…  ');
@@ -4127,7 +4148,7 @@ export default function p_BondText() {
           text(' ');
         }
         text(' ');
-        if (s.willpower <= 12 && s.likesadist <= 39) {
+        if (s.willpower <= 12 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
           text(' ');
           if (s.arousal >= 1) {
             text(' ');
@@ -4201,7 +4222,7 @@ export default function p_BondText() {
           text(' ');
         }
         text(' ');
-        if (s.willpower >= 13 && s.willpower <= 39 && s.likesadist <= 39) {
+        if (s.willpower >= 13 && s.willpower <= 39 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
           text(' ');
           if (s.arousal >= 1) {
             text(' ');
@@ -4268,7 +4289,7 @@ export default function p_BondText() {
           text(' ');
         }
         text(' ');
-        if (s.willpower >= 40 && s.likesadist <= 39) {
+        if (s.willpower >= 40 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
           text(' ');
           if (s.arousal >= 1) {
             text(' ');
@@ -4533,7 +4554,7 @@ export default function p_BondText() {
           html(' <strong>Anal proficiency (+1)</strong> has increased! ');
         }
         text(' ');
-        if (s.likesadist <= 19 || s.scarefactor >= 4) {
+        if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 19 || s.scarefactor >= 4) {
           text(' ');
           s.masterlove -= 1;
           text(' ');
@@ -4587,7 +4608,7 @@ export default function p_BondText() {
         text(' ');
         if (s.gagged !== true) {
           text(' ');
-          if (s.likesadist >= 40) {
+          if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
             text(' ');
             if (s.descroll2 === 1) {
               text('Ooh… Mmh…');
@@ -4611,7 +4632,7 @@ export default function p_BondText() {
             text(' ');
           }
           text(' ');
-          if (s.willpower <= 12 && s.likesadist <= 39) {
+          if (s.willpower <= 12 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
             text(' ');
             if (s.arousal >= 1) {
               text(' ');
@@ -4669,7 +4690,11 @@ export default function p_BondText() {
             text(' ');
           }
           text(' ');
-          if (s.willpower >= 13 && s.willpower <= 39 && s.likesadist <= 39) {
+          if (
+            s.willpower >= 13 &&
+            s.willpower <= 39 &&
+            setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39
+          ) {
             text(' ');
             if (s.arousal >= 1) {
               text(' ');
@@ -4735,7 +4760,7 @@ export default function p_BondText() {
             text(' ');
           }
           text(' ');
-          if (s.willpower >= 40 && s.likesadist <= 39) {
+          if (s.willpower >= 40 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
             text(' ');
             if (s.arousal >= 1) {
               text(' ');
@@ -4854,7 +4879,7 @@ export default function p_BondText() {
             "And the girl's fears are justified. The dildo is too big to penetrate her sphincter!</strong>",
         );
         t.big = true;
-        if (s.likesadist <= 19 || s.scarefactor >= 4) {
+        if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 19 || s.scarefactor >= 4) {
           text(' ');
           s.masterlove -= 1;
           text(' ');
@@ -4866,7 +4891,7 @@ export default function p_BondText() {
         if (s.analwear <= 9) {
           s.analwear += 1;
         }
-        if (s.masterlove >= 20 && s.arousal <= 0 && s.likesadist <= 19) {
+        if (s.masterlove >= 20 && s.arousal <= 0 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 19) {
           s.masterlove -= 1;
         }
         html('<br><br>');
@@ -4879,7 +4904,7 @@ export default function p_BondText() {
           text(' ');
           if (s.gagged !== true) {
             text(' ');
-            if (s.likesadist >= 40) {
+            if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
               text(' ');
               if (s.descroll2 === 1) {
                 text('Ooh… Please, ');
@@ -4909,7 +4934,7 @@ export default function p_BondText() {
               text(' ');
             }
             text(' ');
-            if (s.willpower <= 12 && s.likesadist <= 39) {
+            if (s.willpower <= 12 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
               text(' ');
               if (s.descroll2 === 1) {
                 text('Oh please… By the Moons. I… It would kill me.');
@@ -4939,7 +4964,11 @@ export default function p_BondText() {
               text(' ');
             }
             text(' ');
-            if (s.willpower >= 13 && s.willpower <= 39 && s.likesadist <= 39) {
+            if (
+              s.willpower >= 13 &&
+              s.willpower <= 39 &&
+              setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39
+            ) {
               text(' ');
               if (s.descroll2 === 1) {
                 text("Get it away from me. It's too big! ");
@@ -4983,7 +5012,7 @@ export default function p_BondText() {
               text(' ');
             }
             text(' ');
-            if (s.willpower >= 40 && s.likesadist <= 39) {
+            if (s.willpower >= 40 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
               text(' ');
               if (s.descroll2 === 1) {
                 text('No fucking way! ');
@@ -5162,7 +5191,7 @@ export default function p_BondText() {
           text(' ');
           s.analwear += 3;
           text(' ');
-          if (s.likesadist <= 19 || s.scarefactor >= 4) {
+          if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 19 || s.scarefactor >= 4) {
             text(' ');
             s.masterlove -= 1;
             text(' ');
@@ -5205,7 +5234,7 @@ export default function p_BondText() {
           text(' ');
           if (s.gagged !== true) {
             text(' ');
-            if (s.likesadist >= 40) {
+            if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
               text(' ');
               if (s.descroll2 === 1) {
                 text("Oww… It's soo big ");
@@ -5242,7 +5271,7 @@ export default function p_BondText() {
               text(' ');
             }
             text(' ');
-            if (s.willpower <= 12 && s.likesadist <= 39) {
+            if (s.willpower <= 12 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
               text(' ');
               if (s.arousal >= 1) {
                 text(' ');
@@ -5320,7 +5349,11 @@ export default function p_BondText() {
               text(' ');
             }
             text(' ');
-            if (s.willpower >= 13 && s.willpower <= 39 && s.likesadist <= 39) {
+            if (
+              s.willpower >= 13 &&
+              s.willpower <= 39 &&
+              setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39
+            ) {
               text(' ');
               if (s.arousal >= 1) {
                 text(' ');
@@ -5393,7 +5426,7 @@ export default function p_BondText() {
               text(' ');
             }
             text(' ');
-            if (s.willpower >= 40 && s.likesadist <= 39) {
+            if (s.willpower >= 40 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
               text(' ');
               if (s.arousal >= 1) {
                 text(' ');
@@ -5532,7 +5565,7 @@ export default function p_BondText() {
       s.chance -= 10;
     }
     text(' ');
-    if (s.pussywear >= 69 && s.likesadist <= 29) {
+    if (s.pussywear >= 69 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29) {
       s.chance -= 10;
     }
     text(' ');
@@ -5634,7 +5667,7 @@ export default function p_BondText() {
       s.chance -= 10;
     }
     text(' ');
-    if (s.analwear >= 69 && s.likesadist <= 29) {
+    if (s.analwear >= 69 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29) {
       s.chance -= 10;
     }
     text(' ');
@@ -5723,7 +5756,7 @@ export default function p_BondText() {
     }
     if (s.masterlove <= 19 || s.scarefactor >= 2) {
       text(' ');
-      if (s.masterlove >= 10 && s.likesadist <= 29 && s.happiness <= 60) {
+      if (s.masterlove >= 10 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29 && s.happiness <= 60) {
         s.masterlove -= 1;
         if (s.scarefactor <= 1) {
           s.scarefactor += 1;
@@ -5958,7 +5991,7 @@ export default function p_BondText() {
       text(' ');
       if (s.gagged !== true) {
         text(' ');
-        if (s.likesadist >= 40) {
+        if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
           text(' ');
           if (s.descroll2 === 1) {
             text('OOw… Mmh… Please…');
@@ -6023,7 +6056,8 @@ export default function p_BondText() {
           text(' ');
         }
         text(' ');
-        if (s.willpower <= 12 && s.likesadist <= 39) {
+        if (s.willpower <= 12 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
+          t.raanaRealCorrGuard109_1 = !setup.raanaLaraPendingV1699(t.npc) || (s.willpower <= 12 && s.likesadist <= 39);
           text(' ');
           if (s.descroll2 === 1) {
             text('Mmmh… Ooow…  Jii….');
@@ -6058,7 +6092,9 @@ export default function p_BondText() {
               text("Ouch… You're slave is hurting, ");
               show(s.callname, '$callname');
               text('… ');
-              s.likesadist -= 1;
+              if (t.raanaRealCorrGuard109_1) {
+                s.likesadist -= 1;
+              }
             } else {
               text('MMmhh… Ooh… Thank you for… treating your slave like this…');
             }
@@ -6068,7 +6104,9 @@ export default function p_BondText() {
           if (s.descroll2 === 5) {
             if (s.chance <= 0) {
               text('Ooow… ');
-              s.likesadist -= 1;
+              if (t.raanaRealCorrGuard109_1) {
+                s.likesadist -= 1;
+              }
             } else {
               text("You're really good… making your slave… almost cum… ");
               s.arousal += 1;
@@ -6078,7 +6116,9 @@ export default function p_BondText() {
           text(' ');
         }
         text(' ');
-        if (s.willpower >= 13 && s.willpower <= 39 && s.likesadist <= 39) {
+        if (s.willpower >= 13 && s.willpower <= 39 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
+          t.raanaRealCorrGuard109_2 =
+            !setup.raanaLaraPendingV1699(t.npc) || (s.willpower >= 13 && s.willpower <= 39 && s.likesadist <= 39);
           text(' ');
           if (s.descroll2 === 1) {
             text('OOw… Easy… Mmmh…');
@@ -6119,7 +6159,9 @@ export default function p_BondText() {
           if (s.descroll2 === 4) {
             if (s.chance <= 0) {
               text("Ouch! Fuck. That's too deep. ");
-              s.likesadist -= 1;
+              if (t.raanaRealCorrGuard109_2) {
+                s.likesadist -= 1;
+              }
             } else {
               text('Take it easy, pl…. Oooh… Yes… Like that…');
             }
@@ -6129,7 +6171,9 @@ export default function p_BondText() {
           if (s.descroll2 === 5) {
             if (s.chance <= 0) {
               text('Noo… Ahhh… That burns… ');
-              s.likesadist -= 1;
+              if (t.raanaRealCorrGuard109_2) {
+                s.likesadist -= 1;
+              }
             } else {
               text("Be really care… Mmmh… yes… That's it…");
             }
@@ -6138,7 +6182,7 @@ export default function p_BondText() {
           text(' ');
         }
         text(' ');
-        if (s.willpower >= 40 && s.likesadist <= 39) {
+        if (s.willpower >= 40 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
           text(' ');
           if (s.descroll2 === 1) {
             if (s.chance <= 0) {
@@ -6158,7 +6202,7 @@ export default function p_BondText() {
               text(' ');
             } else {
               text('Fuu… No… Yes… Oow… ');
-              if (s.likesadist <= 19 && s.traitpure <= 74) {
+              if (s.likesadist <= 19 && t.npc.traitpure <= 74) {
                 s.likesadist += 1;
               }
             }
@@ -6505,7 +6549,7 @@ export default function p_BondText() {
       text(' ');
       include('Success');
       html("<br><br> Your words deeply affect the girl, who's left noticeably shaken by their resonance. ");
-      if (s.likesadist >= 40) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
         text('In ');
         show(s.girlnames, '$girlnames');
         text(" case, it's mostly in a positive way, however.");
@@ -6520,7 +6564,7 @@ export default function p_BondText() {
         text(' ');
         if (s.gagged !== true) {
           text(' ');
-          if (s.likesadist >= 40) {
+          if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
             text(' ');
             if (t.say === 1) {
               text(
@@ -6591,20 +6635,24 @@ export default function p_BondText() {
             text(' ');
           }
           text(' ');
-          if (s.willpower <= 12 && s.likesadist <= 39) {
+          if (s.willpower <= 12 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
+            t.raanaRealCorrGuard109_3 =
+              !setup.raanaLaraPendingV1699(t.npc) || (s.willpower <= 12 && s.likesadist <= 39);
             text(' ');
             if (t.say === 1) {
               text("No… Please… I'll be a good girl… Don’t leave me here! ");
             }
             text(' ');
             if (t.say === 2) {
-              if (s.likesadist >= 12 || s.arousal >= 3) {
+              if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 12 || s.arousal >= 3) {
                 text('Please… I am… I am your fuck toy… (Sobbing)');
               } else {
                 text("Yes! I am your fuck-toy. Teach me how to please a man. I'm ready ");
                 show(s.callname, '$callname');
                 text('.');
-                s.likesadist += 1;
+                if (t.raanaRealCorrGuard109_3) {
+                  s.likesadist += 1;
+                }
               }
             }
             text(' ');
@@ -6676,7 +6724,13 @@ export default function p_BondText() {
             text(' ');
           }
           text(' ');
-          if (s.willpower >= 13 && s.willpower <= 39 && s.likesadist <= 39) {
+          if (
+            s.willpower >= 13 &&
+            s.willpower <= 39 &&
+            setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39
+          ) {
+            t.raanaRealCorrGuard109_4 =
+              !setup.raanaLaraPendingV1699(t.npc) || (s.willpower >= 13 && s.willpower <= 39 && s.likesadist <= 39);
             text(' ');
             if (t.say === 1) {
               text("No, please… I don’t want that. I promise I'll be a good girl. ");
@@ -6695,7 +6749,9 @@ export default function p_BondText() {
               show(s.callname, '$callname');
               text('… ');
               if (s.descroll2 <= 2) {
-                s.likesadist += 1;
+                if (t.raanaRealCorrGuard109_4) {
+                  s.likesadist += 1;
+                }
               }
             }
             text(' ');
@@ -6743,7 +6799,7 @@ export default function p_BondText() {
             text(' ');
           }
           text(' ');
-          if (s.willpower >= 40 && s.likesadist <= 39) {
+          if (s.willpower >= 40 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
             text(' ');
             if (t.say === 1) {
               text('This is… This is some seriously fucked up shit… ');
@@ -6859,19 +6915,19 @@ export default function p_BondText() {
         text(' ');
       }
       text(' ');
-      if (s.skillroll === 69 && s.traitpure <= 74) {
+      if (s.skillroll === 69 && t.npc.traitpure <= 74) {
         s.likesadist += 1;
       }
       text(' ');
-      if (s.likesadist <= 39) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
         s.masterlove -= 1;
       }
       text(' ');
-      if (s.likesadist <= 29 && s.punok === undefined) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29 && s.punok === undefined) {
         s.scarefactor -= 2;
       }
       text(' ');
-      if (s.likesadist <= 19) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 19) {
         if (s.traitjaded <= 5) {
           s.happiness -= 2;
         } else {
@@ -6887,7 +6943,7 @@ export default function p_BondText() {
       text(' ');
       include('Fail');
       html('<br><br> Your words fail to have any effect on the girl. ');
-      if (s.willpower <= 0 || s.likesadist >= 40) {
+      if (s.willpower <= 0 || setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
         text('Her deeply rooted submissiveness gives you an arousing response back, however.');
       }
       html('<br><br>');
@@ -6900,7 +6956,7 @@ export default function p_BondText() {
         text(' ');
         if (s.gagged !== true) {
           text(' ');
-          if (s.likesadist >= 40) {
+          if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
             text(' ');
             if (t.say === 1) {
               text('But… Then I couldn’t serve you upstairs, ');
@@ -6971,7 +7027,7 @@ export default function p_BondText() {
             text(' ');
           }
           text(' ');
-          if (s.willpower <= 12 && s.likesadist <= 39) {
+          if (s.willpower <= 12 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
             text(' ');
             if (t.say === 1) {
               text('Oh… Fuck… Please… ');
@@ -7048,7 +7104,11 @@ export default function p_BondText() {
             text(' ');
           }
           text(' ');
-          if (s.willpower >= 13 && s.willpower <= 39 && s.likesadist <= 39) {
+          if (
+            s.willpower >= 13 &&
+            s.willpower <= 39 &&
+            setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39
+          ) {
             text(' ');
             if (t.say === 1) {
               text('No! Fuck… Why are you so cruel? Please… I don’t wanna be down here. ');
@@ -7124,7 +7184,7 @@ export default function p_BondText() {
             text(' ');
           }
           text(' ');
-          if (s.willpower >= 40 && s.likesadist <= 39) {
+          if (s.willpower >= 40 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
             text(' ');
             if (t.say === 1) {
               text(' ');
@@ -7244,11 +7304,11 @@ export default function p_BondText() {
       text(' ');
       s.masterlove -= 1;
       text(' ');
-      if (s.likesadist <= 39 && s.punok === undefined) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39 && s.punok === undefined) {
         s.masterlove -= 1;
       }
       text(' ');
-      if (s.likesadist <= 29) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29) {
         s.scarefactor -= 2;
       }
       text(' ');
@@ -7384,7 +7444,12 @@ export default function p_BondText() {
         if (s.gagged !== true) {
           text(' ');
           if (t.say2 === 1) {
-            if (s.willpower >= 30 && s.likesadist <= 29 && s.masterlove <= 60 && s.arousal <= 1) {
+            if (
+              s.willpower >= 30 &&
+              setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29 &&
+              s.masterlove <= 60 &&
+              s.arousal <= 1
+            ) {
               text('Hey… Stop it! No! Get your filthy hands off me.');
             } else {
               text('Nooh… Ahh… Please… Stop it…');
@@ -7393,7 +7458,12 @@ export default function p_BondText() {
           }
           text(' ');
           if (t.say2 === 2) {
-            if (s.willpower >= 30 && s.likesadist <= 29 && s.masterlove <= 60 && s.arousal <= 1) {
+            if (
+              s.willpower >= 30 &&
+              setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29 &&
+              s.masterlove <= 60 &&
+              s.arousal <= 1
+            ) {
               text('What the hell are you doing? Please, get your hands off me! Now.');
             } else {
               text("Hey, hey… No… Wait… Ouch… That's better.");
@@ -7402,7 +7472,12 @@ export default function p_BondText() {
           }
           text(' ');
           if (t.say2 === 3) {
-            if (s.willpower >= 30 && s.likesadist <= 29 && s.masterlove <= 60 && s.arousal <= 1) {
+            if (
+              s.willpower >= 30 &&
+              setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29 &&
+              s.masterlove <= 60 &&
+              s.arousal <= 1
+            ) {
               text('Hey. Stop it! Now… No… What are you… Ouch!');
             } else {
               text('Alright… Eh… Fuck… This doesn’t… Mmmh…');
@@ -7411,7 +7486,12 @@ export default function p_BondText() {
           }
           text(' ');
           if (t.say2 === 4) {
-            if (s.willpower >= 30 && s.likesadist <= 29 && s.masterlove <= 60 && s.arousal <= 1) {
+            if (
+              s.willpower >= 30 &&
+              setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29 &&
+              s.masterlove <= 60 &&
+              s.arousal <= 1
+            ) {
               text('Ouch! Fuck. What are you doing? Asshole. Please… Noo… Oow…');
             } else {
               text('Mmh… I like this… MMh… Ouch! Not here!');
@@ -7496,7 +7576,12 @@ export default function p_BondText() {
         if (s.gagged !== true) {
           text(' ');
           if (t.say2 === 1) {
-            if (s.willpower >= 30 && s.likesadist <= 39 && s.masterlove <= 60 && s.arousal <= 1) {
+            if (
+              s.willpower >= 30 &&
+              setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39 &&
+              s.masterlove <= 60 &&
+              s.arousal <= 1
+            ) {
               text('Ooow… Fuck… Asshole… You know… Me… Too well…');
             } else {
               text('Mmh.. There… Perfect ');
@@ -7507,7 +7592,12 @@ export default function p_BondText() {
           }
           text(' ');
           if (t.say2 === 2) {
-            if (s.willpower >= 30 && s.likesadist <= 29 && s.masterlove <= 60 && s.arousal <= 2) {
+            if (
+              s.willpower >= 30 &&
+              setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29 &&
+              s.masterlove <= 60 &&
+              s.arousal <= 2
+            ) {
               text('Fucker… Mmmh… I wanna kill you for making me so horny…');
             } else {
               text('Mmmh…. Yes… I like this… Please don’t stop…');
@@ -7516,7 +7606,12 @@ export default function p_BondText() {
           }
           text(' ');
           if (t.say2 === 3) {
-            if (s.willpower >= 30 && s.likesadist <= 29 && s.masterlove <= 60 && s.arousal <= 2) {
+            if (
+              s.willpower >= 30 &&
+              setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29 &&
+              s.masterlove <= 60 &&
+              s.arousal <= 2
+            ) {
               text('I hate you… I hate you… Mmmh… Yess… Oow… Abuse me…');
             } else {
               text("You're so cruel. And I like it… Yes… There… Perfect…");
@@ -7525,7 +7620,12 @@ export default function p_BondText() {
           }
           text(' ');
           if (t.say2 === 4) {
-            if (s.willpower >= 30 && s.likesadist <= 29 && s.masterlove <= 60 && s.arousal <= 1) {
+            if (
+              s.willpower >= 30 &&
+              setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29 &&
+              s.masterlove <= 60 &&
+              s.arousal <= 1
+            ) {
               text("OOw… That's better… You gotta be careful…");
             } else {
               text('Wow… ');
@@ -7728,7 +7828,12 @@ export default function p_BondText() {
         if (s.gagged !== true) {
           text(' ');
           if (t.say2 === 1) {
-            if (s.willpower >= 30 && s.likesadist <= 39 && s.masterlove <= 60 && s.arousal <= 1) {
+            if (
+              s.willpower >= 30 &&
+              setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39 &&
+              s.masterlove <= 60 &&
+              s.arousal <= 1
+            ) {
               text("That's… Just… Weird. Please… No… Stop it… Fucking stop it!");
             } else {
               text('Ouch… No… Not there… Ouch!');
@@ -7737,7 +7842,12 @@ export default function p_BondText() {
           }
           text(' ');
           if (t.say2 === 2) {
-            if (s.willpower >= 30 && s.likesadist <= 39 && s.masterlove <= 60 && s.arousal <= 1) {
+            if (
+              s.willpower >= 30 &&
+              setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39 &&
+              s.masterlove <= 60 &&
+              s.arousal <= 1
+            ) {
               text('What are you doing? This doesn’t feel right… Stop it!');
             } else {
               text('Aww… Not there…');
@@ -7746,7 +7856,12 @@ export default function p_BondText() {
           }
           text(' ');
           if (t.say2 === 3) {
-            if (s.willpower >= 30 && s.likesadist <= 39 && s.masterlove <= 60 && s.arousal <= 1) {
+            if (
+              s.willpower >= 30 &&
+              setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39 &&
+              s.masterlove <= 60 &&
+              s.arousal <= 1
+            ) {
               text('Mmh… No… Ouch… Please… Wait…');
             } else {
               text('Oww… Not there, please… And certainly not down there… Ouch!');
@@ -7755,7 +7870,12 @@ export default function p_BondText() {
           }
           text(' ');
           if (t.say2 === 4) {
-            if (s.willpower >= 30 && s.likesadist <= 39 && s.masterlove <= 60 && s.arousal <= 1) {
+            if (
+              s.willpower >= 30 &&
+              setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39 &&
+              s.masterlove <= 60 &&
+              s.arousal <= 1
+            ) {
               text("Ouch… I'm not feeling… Comfortable… With this… Please… Get your hands off me.");
             } else {
               text('Hey… No… Ouch… Not there. Still sore!');
@@ -7826,7 +7946,11 @@ export default function p_BondText() {
         if (s.gagged !== true) {
           text(' ');
           if (t.say2 === 1) {
-            if (s.willpower >= 30 && s.likesadist <= 39 && s.masterlove <= 60) {
+            if (
+              s.willpower >= 30 &&
+              setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39 &&
+              s.masterlove <= 60
+            ) {
               text("Mmmh… That's better… Just like that…");
             } else {
               text("Ooh… You're turning me on… Please… stop…");
@@ -7835,7 +7959,11 @@ export default function p_BondText() {
           }
           text(' ');
           if (t.say2 === 2) {
-            if (s.willpower >= 30 && s.likesadist <= 29 && s.masterlove <= 60) {
+            if (
+              s.willpower >= 30 &&
+              setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29 &&
+              s.masterlove <= 60
+            ) {
               text('mmmh…');
             } else {
               text('Ow sweet you… Thank you ');
@@ -7846,7 +7974,11 @@ export default function p_BondText() {
           }
           text(' ');
           if (t.say2 === 3) {
-            if (s.willpower >= 30 && s.likesadist <= 29 && s.masterlove <= 60) {
+            if (
+              s.willpower >= 30 &&
+              setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29 &&
+              s.masterlove <= 60
+            ) {
               text('Mmmh… Oww… Yes…');
             } else {
               text('Thank you ');
@@ -7857,7 +7989,12 @@ export default function p_BondText() {
           }
           text(' ');
           if (t.say2 === 4) {
-            if (s.willpower >= 30 && s.likesadist <= 29 && s.masterlove <= 60 && s.arousal <= 1) {
+            if (
+              s.willpower >= 30 &&
+              setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29 &&
+              s.masterlove <= 60 &&
+              s.arousal <= 1
+            ) {
               text('Much better… Mmh… Yes… Careful… Careful…');
             } else {
               text("That's perfect ");
@@ -8042,7 +8179,7 @@ export default function p_BondText() {
         text(' ');
         if (s.gagged !== true) {
           text(' ');
-          if (s.likesadist >= 40) {
+          if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
             text(' ');
             if (t.say === 1) {
               text("Oow… I'd love that. Make this my new home… Please… (Faint sobbing) ");
@@ -8109,7 +8246,7 @@ export default function p_BondText() {
             text(' ');
           }
           text(' ');
-          if (s.willpower <= 12 && s.likesadist <= 39) {
+          if (s.willpower <= 12 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
             text(' ');
             if (t.say === 1) {
               text("No… Please… I'll be a good girl… Don’t leave me here! ");
@@ -8187,7 +8324,11 @@ export default function p_BondText() {
             text(' ');
           }
           text(' ');
-          if (s.willpower >= 13 && s.willpower <= 39 && s.likesadist <= 39) {
+          if (
+            s.willpower >= 13 &&
+            s.willpower <= 39 &&
+            setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39
+          ) {
             text(' ');
             if (t.say === 1) {
               text("No, please… I don’t want that. I promise I'll be a good girl. ");
@@ -8246,7 +8387,7 @@ export default function p_BondText() {
             text(' ');
           }
           text(' ');
-          if (s.willpower >= 40 && s.likesadist <= 39) {
+          if (s.willpower >= 40 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
             text(' ');
             if (t.say === 1) {
               text('xxx ');
@@ -8340,15 +8481,15 @@ export default function p_BondText() {
         s.willpower -= 1;
       }
       text(' ');
-      if (s.skillroll === 69 && s.traitpure <= 74) {
+      if (s.skillroll === 69 && t.npc.traitpure <= 74) {
         s.likesadist += 1;
       }
       text(' ');
-      if (s.likesadist <= 39) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
         s.masterlove -= 1;
       }
       text(' ');
-      if (s.likesadist <= 29 && s.punok === undefined) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29 && s.punok === undefined) {
         s.scarefactor -= 2;
       }
       text(' ');
@@ -8356,7 +8497,7 @@ export default function p_BondText() {
     text(' ');
     if (s.chance <= 0) {
       text(' Your words fail to have any effect on the girl. ');
-      if (s.willpower <= 0 || s.likesadist >= 40) {
+      if (s.willpower <= 0 || setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
         text('Her deeply rooted submissiveness gives you an arousing response back, however.');
       }
       html('<br><br>');
@@ -8369,7 +8510,7 @@ export default function p_BondText() {
         text(' ');
         if (s.gagged !== true) {
           text(' ');
-          if (s.likesadist >= 40) {
+          if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
             text(' ');
             if (t.say === 1) {
               text('xxx ');
@@ -8429,7 +8570,7 @@ export default function p_BondText() {
             text(' ');
           }
           text(' ');
-          if (s.willpower <= 12 && s.likesadist <= 39) {
+          if (s.willpower <= 12 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
             text(' ');
             if (t.say === 1) {
               text('xxx ');
@@ -8489,7 +8630,11 @@ export default function p_BondText() {
             text(' ');
           }
           text(' ');
-          if (s.willpower >= 13 && s.willpower <= 39 && s.likesadist <= 39) {
+          if (
+            s.willpower >= 13 &&
+            s.willpower <= 39 &&
+            setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39
+          ) {
             text(' ');
             if (t.say === 1) {
               text('xxx ');
@@ -8549,7 +8694,7 @@ export default function p_BondText() {
             text(' ');
           }
           text(' ');
-          if (s.willpower >= 40 && s.likesadist <= 39) {
+          if (s.willpower >= 40 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
             text(' ');
             if (t.say === 1) {
               text('xxx ');
@@ -8639,15 +8784,15 @@ export default function p_BondText() {
         s.willpower -= 1;
       }
       text(' ');
-      if (s.skillroll === 69 && s.traitpure <= 79) {
+      if (s.skillroll === 69 && t.npc.traitpure <= 80) {
         s.likesadist += 1;
       }
       text(' ');
-      if (s.likesadist <= 39) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
         s.masterlove -= 1;
       }
       text(' ');
-      if (s.likesadist <= 29 && s.punok === undefined) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29 && s.punok === undefined) {
         s.scarefactor -= 2;
       }
       text(' ');
@@ -8672,9 +8817,11 @@ export default function p_BondText() {
     if (s.arousal <= -7 && s.arousal >= -10) {
       text(' ');
       if (s.willpower >= 5) {
-        text(
-          ' The girl moans from discomfort, obviously not enjoying any part of her current predicament. Tears are forming in her eyes and her entire body pleads with you to let her go. ',
-        );
+        text(' The girl moans from discomfort, obviously not enjoying any part of her current predicament. ');
+        if (t.npc.willpower <= 29) {
+          text('Tears are forming in her eyes and her entire body pleads with you to let her go.');
+        }
+        text(' ');
       } else {
         text(' ');
         show(s.girlname, '$girlname');
@@ -8683,6 +8830,52 @@ export default function p_BondText() {
         );
         show(s.callname, '$callname');
         text('. ');
+      }
+      text(' ');
+    }
+    text(' ');
+    if (s.arousal <= -7) {
+      text(' ');
+      t.ran = random(1, 22);
+      text(' ');
+      if (t.ran <= 5) {
+        text(' ');
+        if (t.npc.girlid === 138 && t.npc.willpower >= 15) {
+          html('<br><br><strong>Mae:</strong> ');
+          el('em', {}, () => {
+            text(' ');
+            if (t.npc.pain <= 6 && t.npc.gagged !== true) {
+              text(' ');
+              if (t.ran === 1) {
+                text(
+                  "(Seething fury) You're such a big, bad boy! Why don't you bring Ansie in here as well so you can jerk off together!",
+                );
+              }
+              text(' ');
+              if (t.ran === 2) {
+                text('I will fucking remember this, asshole… A Red Devil can never be broken.');
+              }
+              text(' ');
+              if (t.ran === 3) {
+                text('Come on, do your fucking best!');
+              }
+              text(' ');
+              if (t.ran === 4) {
+                text("I'm gonna get you one day, Ansie-lover! Trust me!");
+              }
+              text(' ');
+              if (t.ran === 5) {
+                text('(Shivering voice) Show me what you got, big boy.');
+              }
+              text(' ');
+            } else {
+              text(' Oooww… ');
+            }
+            text(' ');
+          });
+          text(' ');
+        }
+        text(' ');
       }
       text(' ');
     }
@@ -8757,7 +8950,12 @@ export default function p_BondText() {
       text(' ');
     }
     text(' ');
-    if (s.arousal <= -3 && s.skillroll === 77 && s.chance <= 0 && s.likesadist <= 19) {
+    if (
+      s.arousal <= -3 &&
+      s.skillroll === 77 &&
+      s.chance <= 0 &&
+      setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 19
+    ) {
       text(' ');
       s.respect -= 1;
       text(' ');
@@ -8804,6 +9002,395 @@ export default function p_BondText() {
     show(t.girlnames, '_girlnames');
     html(' <strong>Jaded Trait Value (+1)</strong> has increased! ');
     t.npc.traitjaded += 1;
+    text(' ');
+  }
+  text(' ');
+  t.stimran = random(1, 5);
+  text(' ');
+  if (s.elstim === 99) {
+    text(' ');
+    if (s.effect === true) {
+      text(' ');
+      t.whiproll3 = random(1, 5);
+      text(' ');
+      if (t.whiproll3 === 1) {
+        audio('ouch1', 'play');
+      }
+      text(' ');
+      if (t.whiproll3 === 2) {
+        audio('ouch12', 'play');
+      }
+      text(' ');
+      if (t.whiproll3 === 3) {
+        audio('ouch13', 'play');
+      }
+      text(' ');
+      if (t.whiproll3 === 4) {
+        audio('ouch14', 'play');
+      }
+      text(' ');
+      if (t.whiproll3 === 5) {
+        audio('ouch5', 'play');
+      }
+      text(' ');
+    }
+    text(" You attach the device to the metal hook that's lodged inside ");
+    show(t.npc.girlnames, '_npc.girlnames');
+    html(
+      ' ass and switch it on. <br><br><strong>Stimulation Program 1</strong>' +
+        ' begins delivering mild electrical pulses at regular intervals. ',
+    );
+    if (s.quest_safranek >= 2) {
+      html(
+        '<br><br><strong>NOTE!</strong><br>' +
+          " Dr. Safranek's instructions are rather vague regarding long-term effects. You are advised to keep a close eye on ",
+      );
+      show(t.girlname, '_girlname');
+      text("'s stats overnight. ");
+    }
+    html('<br><br>');
+    el('strong', {}, () => {
+      show(t.girlname, '_girlname');
+      text(':');
+    });
+    text(' ');
+    el('em', {}, () => {
+      text(' ');
+      if (t.npc.gagged !== true) {
+        text(' ');
+        if (t.npc.arousal <= 1) {
+          text('  ');
+          if (t.npc.willpower <= 9) {
+            text('  ');
+            if (t.stimran === 1) {
+              text('Aooow… What… What is that, ');
+              show(s.callname, '$callname');
+              text('?');
+            }
+            text(' ');
+            if (t.stimran === 2) {
+              text('Ooow… MMhh….');
+            }
+            text(' ');
+            if (t.stimran === 3) {
+              text('(Uncomfortable groans)…');
+            }
+            text(' ');
+            if (t.stimran === 4) {
+              text('Oow! (Pants heavily)…');
+            }
+            text(' ');
+            if (t.stimran === 5) {
+              text('(Nervous panting)…');
+            }
+            text(' ');
+          } else {
+            text('  ');
+            if (t.stimran === 1) {
+              text('Ouch! Remove that thing at o…. Ooow…. Mmmh…');
+            }
+            text(' ');
+            if (t.stimran === 2) {
+              text('Wh… What is that? Oooow…. Wh…..');
+            }
+            text(' ');
+            if (t.stimran === 3) {
+              text('What are you doing? Please, I…. Oooow! Shiiit!');
+            }
+            text(' ');
+            if (t.stimran === 4) {
+              text('(Moans out loud and shivers from uncontrollable emotions)…');
+            }
+            text(' ');
+            if (t.stimran === 5) {
+              text('OOOOW!');
+            }
+            text(' ');
+          }
+          text(' ');
+        } else {
+          text('  ');
+          if (t.npc.willpower <= 9) {
+            text('  ');
+            if (t.stimran === 1) {
+              text('Ooow…. Yes… ');
+              show(s.callname, '$callname');
+              text('! Mmmh…');
+            }
+            text(' ');
+            if (t.stimran === 2) {
+              text('(Shivers and screams out from uncontrollable pleasure)…');
+            }
+            text(' ');
+            if (t.stimran === 3) {
+              text('Wh…. Ooow…. Yes…. Mmmh… Oooh…');
+            }
+            text(' ');
+            if (t.stimran === 4) {
+              text('(Shivers violently) Oooow… Yes….');
+            }
+            text(' ');
+            if (t.stimran === 5) {
+              text("(Shivers) Mmmh… Ooh… it's so strong, ");
+              show(s.callname, '$callname');
+              text('… Ooh… Yes…');
+            }
+            text(' ');
+          } else {
+            text('  ');
+            if (t.stimran === 1) {
+              text('OOOW! Turn… It… Off!');
+            }
+            text(' ');
+            if (t.stimran === 2) {
+              text('OUCH! Wh… Wh… What are you doing…');
+            }
+            text(' ');
+            if (t.stimran === 3) {
+              text('(Shivers violently) Nnnn…. Nooo…. Wh….');
+            }
+            text(' ');
+            if (t.stimran === 4) {
+              text('(Shivers and clenches her teeth)…');
+            }
+            text(' ');
+            if (t.stimran === 5) {
+              text('(Clenches her teeth and moans out loud)…');
+            }
+            text(' ');
+          }
+          text(' ');
+        }
+        text('  ');
+      } else {
+        text(' ');
+        if (t.stimran === 1) {
+          text('Mmphf!!');
+        }
+        text(' ');
+        if (t.stimran === 2) {
+          text('(Gagged moans)…');
+        }
+        text(' ');
+        if (t.stimran === 3) {
+          text('(Bites down on gag and moans)…');
+        }
+        text(' ');
+        if (t.stimran === 4) {
+          text('Ooommmpphf!!');
+        }
+        text(' ');
+        if (t.stimran === 5) {
+          text('Mmmmhphf!');
+        }
+        text(' ');
+      }
+      text(' ');
+    });
+    text(' ');
+    s.goodhack = true;
+    text(' ');
+    t.npc.elstimmed = 1;
+    text(' ');
+  }
+  text(' ');
+  if (s.elstim === 1) {
+    text(' ');
+    if (t.npc.elstimmed > s.elstim) {
+      text('You turn the dial back, reducing the electrical output to its lowest setting.');
+    }
+    html('<br><br><strong>Stimulation program 1 initiated.</strong> ');
+    t.npc.elstimmed = 1;
+    text(' ');
+  }
+  text(' ');
+  if (s.elstim === 2) {
+    text(' ');
+    if (t.npc.elstimmed > s.elstim) {
+      text('You lower the intensity, easing the device back to a milder setting.');
+    } else {
+      text('You adjust the controls, increasing the strength of the electrical pulses.');
+    }
+    html('<br><br><strong>Stimulation program 2 initiated.</strong> ');
+    t.npc.elstimmed = 2;
+    text(' ');
+  }
+  text(' ');
+  if (s.elstim === 3) {
+    text(' ');
+    if (t.npc.elstimmed > s.elstim) {
+      text('You dial back the current slightly, reducing the intensity of the pulses.');
+    } else {
+      text('You turn up the controls, increasing both the power and frequency of the electrical pulses.');
+    }
+    html('<br><br><strong>Stimulation program 3 initiated.</strong> ');
+    t.npc.elstimmed = 3;
+    text(' ');
+  }
+  text(' ');
+  if (s.elstim === 4) {
+    text(' ');
+    if (s.effect === true) {
+      text(' ');
+      audio('ouch7', 'play');
+      text(' ');
+    }
+    text(' ');
+    if (t.npc.elstimmed > s.elstim) {
+      text('You reduce the electrical output to its highest standard setting.');
+    } else {
+      text('You crank the controls to their maximum. The device emits a sharp beep as its electrical output surges.');
+    }
+    html('<br><br><strong>Stimulation program 4 initiated!</strong><br><br>');
+    el('strong', {}, () => {
+      show(t.girlname, '_girlname');
+      text(':');
+    });
+    text(' ');
+    el('em', {}, () => {
+      text(' ');
+      if (t.npc.gagged !== true) {
+        text(' ');
+        if (t.npc.arousal <= 1) {
+          text('  ');
+          if (t.npc.willpower <= 9) {
+            text(' ');
+            if (t.stimran === 1) {
+              text("Aah… Wh… What's that strong feeling, ");
+              show(s.callname, '$callname');
+              text('?');
+            }
+            text(' ');
+            if (t.stimran === 2) {
+              text('Oooh… Nngh… Ahh… WOOOW…');
+            }
+            text(' ');
+            if (t.stimran === 3) {
+              text('(Lets out a nervous groan and squirms)…');
+            }
+            text(' ');
+            if (t.stimran === 4) {
+              text('Oow! Wait… (Pants rapidly)…');
+            }
+            text(' ');
+            if (t.stimran === 5) {
+              text('(Whimpers softly, trembling with each pulse)…');
+            }
+            text(' ');
+          } else {
+            text('  ');
+            if (t.stimran === 1) {
+              text('Ouch! Take that damn thing off! Aaah… Shit!');
+            }
+            text(' ');
+            if (t.stimran === 2) {
+              text("Wh… What the hell is this? Oow… Stop! It's TOO STRONG!");
+            }
+            text(' ');
+            if (t.stimran === 3) {
+              text('What are you doing to me?! I… AAH! Damn it!');
+            }
+            text(' ');
+            if (t.stimran === 4) {
+              text('(Jerks suddenly and lets out an angry groan)…');
+            }
+            text(' ');
+            if (t.stimran === 5) {
+              text('AAAH! I said turn it off!');
+            }
+            text(' ');
+          }
+          text(' ');
+        } else {
+          text('  ');
+          if (t.npc.willpower <= 9) {
+            text(' ');
+            if (t.stimran === 1) {
+              text('Oooh… Ahh… Yes, ');
+              show(s.callname, '$callname');
+              text('… Mmmh…');
+            }
+            text(' ');
+            if (t.stimran === 2) {
+              text('(Shudders repeatedly, letting out a long moan)…');
+            }
+            text(' ');
+            if (t.stimran === 3) {
+              text('Ahh… Mmmh… Oh… That feels… Oooh…');
+            }
+            text(' ');
+            if (t.stimran === 4) {
+              text('(Trembles uncontrollably) Aah… Yes… More…');
+            }
+            text(' ');
+            if (t.stimran === 5) {
+              text("(Shivers) Mmmh… It's so intense, ");
+              show(s.callname, '$callname');
+              text('… Ahh…');
+            }
+            text(' ');
+          } else {
+            text('  ');
+            if (t.stimran === 1) {
+              text('AAH! YEEES…. WOW… (Jerks back and pulls the ropes)…');
+            }
+            text(' ');
+            if (t.stimran === 2) {
+              text('Ouch! Wh… Why is my body doing that?!');
+            }
+            text(' ');
+            if (t.stimran === 3) {
+              text("(Shudders violently) Nngh… No… Stop it… It's too strong… But also… too… fantas…");
+            }
+            text(' ');
+            if (t.stimran === 4) {
+              text('(Clenches her jaw, struggling to remain composed)…');
+            }
+            text(' ');
+            if (t.stimran === 5) {
+              text('(Grits her teeth, suppressing a loud moan of pleasure)…');
+            }
+            text(' ');
+          }
+          text(' ');
+        }
+        text('  ');
+      } else {
+        text(' ');
+        if (t.stimran === 1) {
+          text('Mmmph! Nnngh!!');
+        }
+        text(' ');
+        if (t.stimran === 2) {
+          text('(Lets out a series of muffled groans)…');
+        }
+        text(' ');
+        if (t.stimran === 3) {
+          text('(Bites hard into her gag, whimpering)…');
+        }
+        text(' ');
+        if (t.stimran === 4) {
+          text('Nnnghh! Mmmff!!');
+        }
+        text(' ');
+        if (t.stimran === 5) {
+          text('Mmmphh… Nnngh… Mmph!');
+        }
+        text(' ');
+      }
+      text(' ');
+    });
+    text(' ');
+    t.npc.elstimmed = 4;
+    text(' ');
+  }
+  if (s.elstim >= 1) {
+    text(' ');
+    if (s.elstim >= 2 && s.elstim <= 55) {
+      s.eat = true;
+    }
+    text(' ');
+    delete s.elstim;
     text(' ');
   }
 }

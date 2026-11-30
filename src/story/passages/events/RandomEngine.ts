@@ -303,19 +303,19 @@ export default function p_RandomEngine() {
     }
     text('  ');
     if (s.mcpower <= 99 && s.cash >= 1000000) {
-      t.atch -= 3;
+      t.atch -= 9;
     }
     text(' ');
     if (s.cash >= 50000) {
-      t.atch -= 1;
+      t.atch -= 3;
     }
     text(' ');
     if (s.cash >= 100000) {
-      t.atch -= 1;
+      t.atch -= 3;
     }
     text(' ');
     if (s.cash >= 10000000) {
-      t.atch -= 2;
+      t.atch -= 6;
     }
     text(' ');
     if (s.faction.bandit.standing >= 5) {
@@ -728,6 +728,115 @@ export default function p_RandomEngine() {
     }
     text(' ');
   }
+  text('  ');
+  if (
+    t.callplace === 0 &&
+    s.manout !== undefined &&
+    s.manout.lastraid !== null &&
+    s.manout.lastraid.day === s.days &&
+    s.manout.lastraid.attacked === true
+  ) {
+    el('div', { class: 'eventholder' }, () => {
+      el('div', { class: 'row' }, () => {
+        el('div', { class: 'eventholderpic raana-mh-domestic-raid-pic' }, () => {
+          if (s.manout.lastraid.destroyed === true) {
+            html(' <img src="Mods/HouseWars/Man.out/Critical_Raid.png"> ');
+          } else {
+            html(' <img src="Mods/HouseWars/Man.out/outpost_raid.png"> ');
+          }
+        });
+        el('div', { class: 'eventholderbody' }, () => {
+          html(
+            '<center><strong>- MANHUNTER OUTPOST RAID -</strong></center><div class="tex6px"><br></div>' +
+              ' A raiding force attacked your Manhunter Outpost in Stokke Hills during the night.<br><br><strong>' +
+              'Raid strength:</strong> ',
+          );
+          show(s.manout.lastraid.raidStrength, '$manout.lastraid.raidStrength');
+          html('.<br><strong>Outpost defence:</strong> ');
+          show(s.manout.lastraid.defence.total, '$manout.lastraid.defence.total');
+          html('.<br>');
+          if (s.manout.lastraid.won === true) {
+            html('<div class="green">The Manhunters repelled the attack.</div>');
+          } else if (s.manout.lastraid.destroyed === true) {
+            html(
+              '<div class="red">' +
+                'The defenders were overwhelmed. The Outpost was set ablaze and razed to the ground.</div>',
+            );
+          } else {
+            html('<div class="red">The raiders overran the Outpost.</div>');
+          }
+        });
+        el('div', { class: 'eventoption2 ulsmall' }, () => {
+          html('<div class="tex9px"><br></div>');
+          el('div', { class: 'padd99left' }, () => {
+            html('<center><strong>- EFFECTS -</strong></center><div class="tex4px"><br></div>');
+            el('div', { class: 'tex12px left padd20left' }, () => {
+              if (s.manout.lastraid.won === true) {
+                html('<li><strong>Result:</strong> Repelled.</li>');
+                if (s.manout.lastraid.loot !== null) {
+                  el('li', {}, () => {
+                    html('<strong>Merchandise:</strong> +');
+                    show(s.manout.lastraid.loot.merchandise, '$manout.lastraid.loot.merchandise');
+                    text('.');
+                  });
+                  if (s.manout.lastraid.loot.tendstims >= 1) {
+                    el('li', {}, () => {
+                      html('<strong>Tendstims:</strong> +');
+                      show(s.manout.lastraid.loot.tendstims, '$manout.lastraid.loot.tendstims');
+                      text('.');
+                    });
+                  }
+                  text(' ');
+                  if (s.manout.lastraid.loot.artifactCommon >= 1) {
+                    el('li', {}, () => {
+                      html('<strong>Artifact (common):</strong> +');
+                      show(s.manout.lastraid.loot.artifactCommon, '$manout.lastraid.loot.artifactCommon');
+                      text('.');
+                    });
+                  }
+                  text(' ');
+                  if (s.manout.lastraid.loot.artifactUncommon >= 1) {
+                    el('li', {}, () => {
+                      html('<strong>Artifact (uncommon):</strong> +');
+                      show(s.manout.lastraid.loot.artifactUncommon, '$manout.lastraid.loot.artifactUncommon');
+                      text('.');
+                    });
+                  }
+                  text(' ');
+                  if (s.manout.lastraid.loot.weapon !== null) {
+                    el('li', {}, () => {
+                      html('<strong>Weapon:</strong> +1 ');
+                      show(s.manout.lastraid.loot.weapon, '$manout.lastraid.loot.weapon');
+                      text('.');
+                    });
+                  }
+                  text(' ');
+                }
+                text(' ');
+              } else {
+                el('li', {}, () => {
+                  html('<strong>Captives lost:</strong> ');
+                  show(s.manout.lastraid.captivesLost, '$manout.lastraid.captivesLost');
+                  text('.');
+                });
+                el('li', {}, () => {
+                  html('<strong>Influence:</strong> -');
+                  show(s.manout.lastraid.influenceLost, '$manout.lastraid.influenceLost');
+                  text('.');
+                });
+                html('<li><strong>Outpost staff:</strong> Wounded and knocked unconscious.</li>');
+                if (s.manout.lastraid.destroyed === true) {
+                  html('<li><strong>Outpost:</strong> Destroyed.</li>');
+                }
+                text(' ');
+              }
+            });
+          });
+        });
+      });
+    });
+    html('<div class="tex10px"><br></div>');
+  }
   text(' ');
   if (t.callplace === 66) {
     text('  ');
@@ -741,11 +850,17 @@ export default function p_RandomEngine() {
             html('<br><div class="tex6px"><br></div>');
             if (s.deathevent >= 0) {
               el('div', { class: 'baw' }, () => {
+                t.raanaLaraCallPicOwner = t.domnpc;
                 include('CallPic');
+                delete t.raanaLaraCallPicOwner;
               });
             } else {
               text(' ');
+              t.raanaLaraCallPicOwner = t.domnpc;
+              text(' ');
               include('CallPic');
+              text(' ');
+              delete t.raanaLaraCallPicOwner;
               text(' ');
             }
           });

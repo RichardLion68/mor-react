@@ -969,9 +969,12 @@ export default function p_Chini() {
     s.medicine_cr += 20;
     s.credit_cr += 200;
     s.cash_cr += 500;
+    s.tech_cr += 3;
   }
   if (s.back_doc >= 2) {
     s.medicine_cr += 20;
+    s.tech_cr += 5;
+    s.aca_cr += 5;
     s.masterint_cr += 10;
     s.masterwill_cr += 5;
     s.cash_cr += 1500;
@@ -982,6 +985,7 @@ export default function p_Chini() {
     s.aca_cr += 10;
     s.bondskill_cr += 15;
     s.masterint_cr += 10;
+    s.bondage_cr += 3;
     s.manipulate_cr += 10;
     s.tech_cr += 20;
     s.credit_cr += 1000;
@@ -1117,6 +1121,11 @@ export default function p_Chini() {
     s.backslave = 1;
     s.kisskill_cr += 5;
     s.cash_cr += 1500;
+  }
+  if (s.back_slave >= 1) {
+    s.backslave2 = s.back_slave;
+  } else {
+    delete s.backslave2;
   }
   if (s.diff === 1) {
     s.cash_cr += 10000;

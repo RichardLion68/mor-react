@@ -1,5 +1,5 @@
 // Migrated from Twine passage "Chargain" (tags: nobr).
-import { html, include, s, t, text } from '../../api';
+import { html, include, random, s, t, text } from '../../api';
 
 export const meta = { name: 'Chargain', tags: ['nobr'] };
 
@@ -29,6 +29,27 @@ export default function p_Chargain() {
     s.ownslcombat += 2;
     s.owncombat = true;
     s.combatsoak = 21;
+    if (s.back_sold === 1) {
+      text('        \t \t');
+      s.mybattles = 10;
+      text('         \t');
+      s.mckilled = 5;
+      text('         ');
+    }
+    if (s.back_sold === 2) {
+      text('        \t \t');
+      s.mybattles = 40;
+      text('         \t');
+      s.mckilled = 25;
+      text('         ');
+    }
+    if (s.back_sold === 3) {
+      text('        \t \t');
+      s.mybattles = 150;
+      text('         \t');
+      s.mckilled = 50;
+      text('         ');
+    }
     delete s.backsold;
   }
   text(' ');
@@ -44,8 +65,26 @@ export default function p_Chargain() {
     text(' ');
   }
   text(' ');
-  if (s.backslave === 1) {
-    html('<br><br>');
+  if (s.sawhospital === undefined && s.back_doc >= 3) {
+    text(' ');
+    s.sawhospital = 2;
+    text(' ');
+    s.maxdoc = 6;
+    text(' ');
+    s.maxnurse = 10;
+    text(' ');
+    s.docrep = 150;
+    text(' ');
+    s.docdays = 612;
+    text(' ');
+    s.docmctitle = 1;
+    text(' ');
+    s.doccash = random(9000000, 15000000);
+    text(' ');
+  }
+  text('  ');
+  if (s.backslave2 >= 0) {
+    text(' ');
     if (s.back_slave === 1) {
       text(' ');
       s.auxp = 100;
@@ -53,6 +92,7 @@ export default function p_Chargain() {
       s.finau = 15;
       text(' ');
     }
+    text(' ');
     if (s.back_slave === 2) {
       text(' ');
       s.auxp = 250;
@@ -60,6 +100,7 @@ export default function p_Chargain() {
       s.finau = 25;
       text(' ');
     }
+    text(' ');
     if (s.back_slave === 3) {
       text(' ');
       s.auxp = 500;
@@ -67,6 +108,13 @@ export default function p_Chargain() {
       s.finau = 35;
       text(' ');
     }
+    text(' ');
+    delete s.backslave2;
+    text(' ');
+  }
+  text('   ');
+  if (s.backslave === 1) {
+    html('<br><br>');
     t.outadd = 212;
     include('IncludeSlave');
     text(' ');
@@ -77,7 +125,7 @@ export default function p_Chargain() {
     delete s.backslave;
     text(' ');
   }
-  text(' ');
+  text('  ');
   if (s.ownclea === 1) {
     html('<br><br>');
     t.outadd = 39;

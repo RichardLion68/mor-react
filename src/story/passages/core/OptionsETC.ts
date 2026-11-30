@@ -7,57 +7,68 @@ export default function p_OptionsETC() {
   el('div', { class: 'row' }, () => {
     el('div', { class: 'stateholder padd10left' }, () => {
       html('<div class="tex6px"><br></div>');
-      el('div', { class: 'row' }, () => {
+      el('div', { class: 'row padd10left' }, () => {
         el('div', { class: 'states' }, () => {
-          if (s.plimp !== undefined) {
+          if (s.plimp[7] === 1) {
             text(' ');
-            if (s.plimp[0] >= 1) {
+            hovertip('cerebrocore', () => {
               el('div', { class: 'lighthover' }, () => {
                 action(
                   () => {
-                    image(s.imgpath + 'Butt/healimp.png');
+                    image(s.imgpath + 'Butt/cogimp.png');
                   },
                   () => {
                     text(' ');
-                    s.tutorial = 174;
+                    s.tutorial = 391;
                     text('      ');
                     popup('QuestTexts');
                     text(' ');
                   },
                 );
               });
-            } else {
-              el('div', { class: 'opac' }, () => {
-                image(s.imgpath + 'Butt/buttsmall.png');
-              });
-            }
+            });
             text(' ');
           } else {
             el('div', { class: 'opac' }, () => {
-              image(s.imgpath + 'Butt/buttsmall.png');
+              image(s.imgpath + 'Butt/buttsmall2.png');
             });
           }
         });
         el('div', { class: 'states' }, () => {
-          if (s.s3 === undefined) {
+          if (s.plimp[3] <= 0) {
             el('div', { class: 'opac' }, () => {
-              image(s.imgpath + 'Butt/buttsmall.png');
+              image(s.imgpath + 'Butt/buttsmall2.png');
             });
-          } else {
+          } else if (s.plimp[3] === 1) {
             text(' ');
-            hovertip('Stryker V3 implant', () => {
+            hovertip('sureshot implant', () => {
               el('div', { class: 'lighthover' }, () => {
                 action(
                   () => {
-                    image(s.imgpath + 'Butt/s3implant.png');
+                    image(s.imgpath + 'Butt/sureimp.png');
                   },
                   () => {
                     text(' ');
-                    s.tutorial = 243;
+                    s.tutorial = 180;
+                    text('      ');
+                    popup('QuestTexts');
                     text(' ');
-                    t.trait = 33;
+                  },
+                );
+              });
+            });
+            text('  ');
+          } else if (s.plimp[3] === 2) {
+            text(' ');
+            hovertip('predator lens', () => {
+              el('div', { class: 'lighthover' }, () => {
+                action(
+                  () => {
+                    image(s.imgpath + 'Butt/sureimp.png');
+                  },
+                  () => {
                     text(' ');
-                    t.traitname = 'Stryker V3 implant';
+                    s.tutorial = 390;
                     text('      ');
                     popup('QuestTexts');
                     text(' ');
@@ -66,14 +77,58 @@ export default function p_OptionsETC() {
               });
             });
             text(' ');
+          }
+        });
+        el('div', { class: 'states' }, () => {
+          if (s.plimp[600] >= 1) {
+            el('div', { class: 'lighthover' }, () => {
+              action(
+                () => {
+                  image(s.imgpath + 'Butt/healthimp.png');
+                },
+                () => {
+                  text(' ');
+                  s.tutorial = 175;
+                  text('      ');
+                  popup('QuestTexts');
+                  text(' ');
+                },
+              );
+            });
+          } else {
+            el('div', { class: 'opac' }, () => {
+              image(s.imgpath + 'Butt/buttsmall2.png');
+            });
           }
         });
       });
-      el('div', { class: 'row' }, () => {
+      el('div', { class: 'row padd10left' }, () => {
         el('div', { class: 'states' }, () => {
-          if (s.plimp !== undefined) {
+          if (s.plimp[700] >= 1) {
+            el('div', { class: 'lighthover' }, () => {
+              action(
+                () => {
+                  image(s.imgpath + 'Butt/healthimp.png');
+                },
+                () => {
+                  text(' ');
+                  s.tutorial = 175;
+                  text('      ');
+                  popup('QuestTexts');
+                  text(' ');
+                },
+              );
+            });
+          } else {
+            el('div', { class: 'opac' }, () => {
+              image(s.imgpath + 'Butt/buttsmall2.png');
+            });
+          }
+        });
+        el('div', { class: 'states' }, () => {
+          if (s.plimp[1] >= 1) {
             text(' ');
-            if (s.plimp[1] >= 1) {
+            hovertip('health implant', () => {
               el('div', { class: 'lighthover' }, () => {
                 action(
                   () => {
@@ -88,73 +143,46 @@ export default function p_OptionsETC() {
                   },
                 );
               });
-            } else {
-              el('div', { class: 'opac' }, () => {
-                image(s.imgpath + 'Butt/buttsmall.png');
-              });
-            }
+            });
             text(' ');
           } else {
             el('div', { class: 'opac' }, () => {
-              image(s.imgpath + 'Butt/buttsmall.png');
+              image(s.imgpath + 'Butt/buttsmall2.png');
             });
           }
         });
         el('div', { class: 'states' }, () => {
-          if (s.aca_daria <= 6) {
+          if (s.s3 === undefined) {
             el('div', { class: 'opac' }, () => {
-              image(s.imgpath + 'Butt/buttsmall.png');
+              image(s.imgpath + 'Butt/buttsmall2.png');
             });
           } else {
-            el('div', { class: 'lighthover' }, () => {
-              if (s.masterint <= 69) {
-                text(' ');
-                hovertip("Daria's gift", () => {
-                  el('div', { class: 'opac' }, () => {
-                    action(
-                      () => {
-                        image(s.imgpath + 'Butt/darias.png');
-                      },
-                      () => {
-                        text(' ');
-                        s.history = 29;
-                        text('      ');
-                        popup('History');
-                        text(' ');
-                      },
-                    );
-                  });
-                });
-                text(' ');
-              } else {
-                text(' ');
-                hovertip("Daria's gift", () => {
-                  text(' ');
-                  action(
-                    () => {
-                      image(s.imgpath + 'Butt/darias.png');
-                    },
-                    () => {
-                      text(' ');
-                      s.history = 29;
-                      text('      ');
-                      popup('History');
-                      text(' ');
-                    },
-                  );
-                  text(' ');
-                });
-                text(' ');
-              }
+            text(' ');
+            hovertip('Stryker V3 implant', () => {
+              el('div', { class: 'lighthover' }, () => {
+                action(
+                  () => {
+                    image(s.imgpath + 'Butt/s3implant.png');
+                  },
+                  () => {
+                    text(' ');
+                    s.tutorial = 392;
+                    text('      ');
+                    popup('QuestTexts');
+                    text(' ');
+                  },
+                );
+              });
             });
+            text(' ');
           }
         });
       });
-      el('div', { class: 'row' }, () => {
+      el('div', { class: 'row padd10left' }, () => {
         el('div', { class: 'states' }, () => {
           if (s.plimp[2] <= 0) {
             el('div', { class: 'opac' }, () => {
-              image(s.imgpath + 'Butt/buttsmall.png');
+              image(s.imgpath + 'Butt/buttsmall2.png');
             });
           } else {
             text(' ');
@@ -178,75 +206,148 @@ export default function p_OptionsETC() {
           }
         });
         el('div', { class: 'states' }, () => {
+          if (s.plimp[0] >= 1) {
+            text(' ');
+            hovertip('healing implant', () => {
+              el('div', { class: 'lighthover' }, () => {
+                action(
+                  () => {
+                    image(s.imgpath + 'Butt/healimp.png');
+                  },
+                  () => {
+                    text(' ');
+                    s.tutorial = 174;
+                    text('      ');
+                    popup('QuestTexts');
+                    text(' ');
+                  },
+                );
+              });
+            });
+            text(' ');
+          } else {
+            el('div', { class: 'opac' }, () => {
+              image(s.imgpath + 'Butt/buttsmall2.png');
+            });
+          }
+        });
+        el('div', { class: 'states' }, () => {
           if (s.plimp[4] <= 0) {
             el('div', { class: 'opac' }, () => {
-              image(s.imgpath + 'Butt/buttsmall.png');
+              image(s.imgpath + 'Butt/buttsmall2.png');
             });
           } else {
-            el('div', { class: 'lighthover' }, () => {
-              action(
-                () => {
-                  image(s.imgpath + 'Butt/5htpimp.png');
-                },
-                () => {
-                  text(' ');
-                  s.tutorial = 218;
-                  text('      ');
-                  popup('QuestTexts');
-                  text(' ');
-                },
-              );
+            text(' ');
+            hovertip('joycum implant', () => {
+              el('div', { class: 'lighthover' }, () => {
+                action(
+                  () => {
+                    image(s.imgpath + 'Butt/5htpimp.png');
+                  },
+                  () => {
+                    text(' ');
+                    s.tutorial = 218;
+                    text('      ');
+                    popup('QuestTexts');
+                    text(' ');
+                  },
+                );
+              });
             });
+            text(' ');
           }
         });
       });
-      el('div', { class: 'row' }, () => {
+      el('div', { class: 'row padd10left' }, () => {
         el('div', { class: 'states' }, () => {
-          if (s.plimp[3] <= 0) {
-            el('div', { class: 'opac' }, () => {
-              image(s.imgpath + 'Butt/buttsmall.png');
-            });
-          } else {
+          if (s.plimp[8] >= 1) {
             el('div', { class: 'lighthover' }, () => {
               action(
                 () => {
-                  image(s.imgpath + 'Butt/sureimp.png');
+                  image(s.imgpath + 'Butt/healthimp.png');
                 },
                 () => {
                   text(' ');
-                  s.tutorial = 180;
+                  s.tutorial = 175;
                   text('      ');
                   popup('QuestTexts');
                   text(' ');
                 },
               );
+            });
+          } else {
+            el('div', { class: 'opac' }, () => {
+              image(s.imgpath + 'Butt/buttsmall2.png');
             });
           }
         });
-        if (s.plimp[5] <= 0) {
-          el('div', { class: 'states opac' }, () => {
-            image(s.imgpath + 'Butt/buttsmall.png');
-          });
-        } else {
-          text(' ');
-          hovertip('Touch of adonis', () => {
-            el('div', { class: 'states lighthover' }, () => {
+        el('div', { class: 'states' }, () => {
+          if (s.plimp[9] >= 1) {
+            el('div', { class: 'lighthover' }, () => {
               action(
                 () => {
-                  image(s.imgpath + 'Butt/adonis.png');
+                  image(s.imgpath + 'Butt/healthimp.png');
                 },
                 () => {
                   text(' ');
-                  s.tutorial = 219;
+                  s.tutorial = 175;
                   text('      ');
                   popup('QuestTexts');
                   text(' ');
                 },
               );
             });
-          });
-          text(' ');
-        }
+          } else {
+            el('div', { class: 'opac' }, () => {
+              image(s.imgpath + 'Butt/buttsmall2.png');
+            });
+          }
+        });
+        el('div', { class: 'states' }, () => {
+          if (s.plimp[6] === 1) {
+            text(' ');
+            hovertip('neurostride implant', () => {
+              el('div', { class: 'lighthover' }, () => {
+                action(
+                  () => {
+                    image(s.imgpath + 'Butt/neuroimp.png');
+                  },
+                  () => {
+                    text(' ');
+                    s.tutorial = 394;
+                    text('      ');
+                    popup('QuestTexts');
+                    text(' ');
+                  },
+                );
+              });
+            });
+            text(' ');
+          } else if (s.plimp[6] === 2) {
+            text(' ');
+            hovertip('shockframe implant', () => {
+              el('div', { class: 'lighthover' }, () => {
+                action(
+                  () => {
+                    image(s.imgpath + 'Butt/shockframeimp.png');
+                  },
+                  () => {
+                    text(' ');
+                    s.tutorial = 395;
+                    text('      ');
+                    popup('QuestTexts');
+                    text(' ');
+                  },
+                );
+              });
+            });
+            text(' ');
+          } else {
+            el('div', { class: 'opac' }, () => {
+              image(s.imgpath + 'Butt/buttsmall2.png');
+            });
+          }
+        });
       });
     });
     el('div', { class: 'stateholder' }, () => {

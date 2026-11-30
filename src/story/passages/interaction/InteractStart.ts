@@ -12,6 +12,7 @@ import {
   passage,
   popup,
   s,
+  setup,
   show,
   t,
   text,
@@ -46,7 +47,11 @@ export default function p_InteractStart() {
             t.calln = s.favbox[2];
             t.callage = s.favbox[12];
             capture(['callid _callid2'], () => {
+              t.raanaLaraCallPicOwner = setup.raanaLaraFavoriteV1691(s.npc, t.callid, t.callid2);
+              text(' ');
               include('CallPic');
+              text(' ');
+              delete t.raanaLaraCallPicOwner;
             });
           }
         });
@@ -61,7 +66,11 @@ export default function p_InteractStart() {
             t.calln = s.favbox[5];
             t.callage = s.favbox[13];
             capture(['callid _callid2'], () => {
+              t.raanaLaraCallPicOwner = setup.raanaLaraFavoriteV1691(s.npc, t.callid, t.callid2);
+              text(' ');
               include('CallPic');
+              text(' ');
+              delete t.raanaLaraCallPicOwner;
             });
           }
         });
@@ -76,7 +85,11 @@ export default function p_InteractStart() {
             t.calln = s.favbox[8];
             t.callage = s.favbox[14];
             capture(['callid _callid2'], () => {
+              t.raanaLaraCallPicOwner = setup.raanaLaraFavoriteV1691(s.npc, t.callid, t.callid2);
+              text(' ');
               include('CallPic');
+              text(' ');
+              delete t.raanaLaraCallPicOwner;
             });
           }
         });
@@ -136,7 +149,7 @@ export default function p_InteractStart() {
         }
         el('div', { class: 'row' }, () => {
           el('div', { class: 'resholdersmall' }, () => {
-            if (s.ver >= 10830 && t.npc !== undefined) {
+            if (s.ver >= 10830 && t.npc !== undefined && t.stopall !== true) {
               text(' ');
               hovertip(
                 () => {
@@ -219,7 +232,7 @@ export default function p_InteractStart() {
             }
           });
           el('div', { class: 'resholdersmall' }, () => {
-            if (t.isinevent === true || t.naked !== true) {
+            if (t.stopall === true || t.isinevent === true || t.naked !== true) {
               text(' ');
               t.noinsp = true;
               text(' ');
@@ -285,7 +298,7 @@ export default function p_InteractStart() {
             if (t.armorwear === 'none') {
               t.noarmor = true;
             }
-            if (t.noarmor !== true && t.build !== 1 && t.onlychange === true) {
+            if (t.noarmor !== true && t.build !== 1 && t.onlychange === true && t.stopall !== true) {
               el('div', { class: 'lighthover' }, () => {
                 hovertip('Show armor', () => {
                   text(' ');
@@ -312,13 +325,13 @@ export default function p_InteractStart() {
               });
             }
             text(' ');
-            if (t.noarmor === true || t.onlychange !== true) {
+            if (t.noarmor === true || t.onlychange !== true || t.stopall === true) {
               el('div', { class: 'opac' }, () => {
                 image(s.imgpath + 'Butt/armorsmall.png');
               });
             }
             text(' ');
-            if (t.build === 1 && t.noarmor !== true && t.onlychange === true) {
+            if (t.build === 1 && t.noarmor !== true && t.onlychange === true && t.stopall !== true) {
               el('div', { class: 'lighthover' }, () => {
                 hovertip('Show civilian clothes', () => {
                   text(' ');
@@ -351,7 +364,8 @@ export default function p_InteractStart() {
                 t.npc !== undefined &&
                 t.service !== true &&
                 s.wopos <= 1 &&
-                t.bofors === undefined
+                t.bofors === undefined &&
+                t.stopall !== true
               ) {
                 text(' ');
                 if (t.npc.sandman !== 1) {
@@ -445,7 +459,8 @@ export default function p_InteractStart() {
               t.blockstrip !== true &&
               t.npc.girlid !== 353 &&
               t.transformed !== 1 &&
-              t.blocksex !== true
+              t.blocksex !== true &&
+              t.stopall !== true
             ) {
               el('div', { class: 'resholdersmall lighthover' }, () => {
                 hovertip('Strip!', () => {

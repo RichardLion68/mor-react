@@ -1,5 +1,5 @@
 // Migrated from Twine passage "SpankTexts" (tags: nobr).
-import { el, html, include, random, s, show, t, text } from '../../api';
+import { el, html, include, random, s, setup, show, t, text } from '../../api';
 
 export const meta = { name: 'SpankTexts', tags: ['nobr'] };
 
@@ -166,6 +166,8 @@ export default function p_SpankTexts() {
     t.suggopen = true;
     text(' ');
     include('MainThreatEngine');
+    text('  ');
+    s.chance += setup.raanaNinaMCSlaveRollBonusV1642(t.npc, 'dominance');
     text(' ');
     if (s.girlid === 13) {
       s.chance += 20;

@@ -111,6 +111,7 @@ export default function p_ResetAllValues() {
   delete s.adpos3;
   delete s.adpos4;
   delete s.adpos5;
+  delete s.adpos6;
   delete s.slavehere;
   delete s.sellweapon;
   s.defeated = false;

@@ -265,13 +265,20 @@ export default function p_VirginEngine() {
     text(' ');
     include('DiceRolls');
     text(' ');
-    if (s.cock >= 4) {
-      s.pussywear += 4;
-    }
-    text(' ');
     s.chance = s.fuckskill;
     text(' ');
     s.chance -= s.skillroll;
+    text('  ');
+    if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+      text(' ');
+      if (s.masterwill < t.npc.willpower) {
+        s.chance -= 100;
+        text(' ');
+      } else if (s.masterwill < t.npc.willpower + 40) {
+        s.chance -= 30;
+        text(' ');
+      }
+    }
     text(' ');
     if (s.mastercharm <= 20) {
       s.chance -= 10;
@@ -367,6 +374,11 @@ export default function p_VirginEngine() {
     text(' ');
     if (s.happiness <= 19) {
       s.chance -= 6;
+    }
+    text(' ');
+    if (s.cock >= 4) {
+      s.pussywear += 1;
+      s.chance -= 15;
     }
     text(' ');
     if (s.skillroll === 1) {

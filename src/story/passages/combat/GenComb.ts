@@ -1,5 +1,5 @@
 // Migrated from Twine passage "GenComb" (tags: nobr).
-import { s, t, text, values } from '../../api';
+import { s, setup, t, text, values } from '../../api';
 
 export const meta = { name: 'GenComb', tags: ['nobr'] };
 
@@ -52,6 +52,36 @@ export default function p_GenComb() {
       text('  ');
       if (t.gencomb.traitweapon >= 0) {
         t.traitweapon = t.gencomb.traitweapon;
+      }
+      text('  ');
+      if (setup.raanaExpandedEnabledV1677('children')) {
+        text(' ');
+        t.raanaChildActiveSpec = setup.raanaChildSpecActiveForWeapon(t.gencomb, s.equipped);
+        text(' ');
+        if (t.raanaChildActiveSpec >= 1) {
+          t.traitweapon = t.raanaChildActiveSpec;
+        }
+        text(' ');
+        setup.raanaChildSpecCombatUse(t.gencomb, s.equipped);
+        text(' ');
+      }
+      text('  ');
+      delete t.raanaDualDexBonus;
+      text(' ');
+      if (setup.raanaExpandedEnabledV1677('katana') && s.equipped === 'dualpowerkatana') {
+        text(' ');
+        if (t.gencomb.dex < 100) {
+          s.chance -= 25;
+        }
+        text(' ');
+        if (t.gencomb.melee < 100) {
+          s.chance -= 25;
+        }
+        text(' ');
+        if (t.gencomb.dex >= 130) {
+          t.raanaDualDexBonus = true;
+        }
+        text(' ');
       }
       text('  ');
       if (t.gencomb.traittrad >= 75 && (s.equipped === 'plasma' || s.equipped === 'cybercannon')) {
@@ -194,7 +224,15 @@ export default function p_GenComb() {
         text(' ');
       }
       text('   ');
-      if (t.traitweapon === 1 && s.equipped !== 'revolver' && s.equipped !== 'pistol' && s.equipped !== 'r55') {
+      t.raanaWeaponDomain = setup.raanaWeaponDomain(s.equipped);
+      text('  ');
+      if (
+        t.traitweapon === 1 &&
+        t.raanaWeaponDomain === 'ranged' &&
+        s.equipped !== 'revolver' &&
+        s.equipped !== 'pistol' &&
+        s.equipped !== 'r55'
+      ) {
         text(' ');
         s.chance -= 25;
         text(' ');
@@ -202,7 +240,12 @@ export default function p_GenComb() {
         text(' ');
       }
       text('  ');
-      if (t.traitweapon === 4 && s.equipped !== 'automaticrifle' && s.equipped !== 'minigun') {
+      if (
+        t.traitweapon === 4 &&
+        t.raanaWeaponDomain === 'ranged' &&
+        s.equipped !== 'automaticrifle' &&
+        s.equipped !== 'minigun'
+      ) {
         text(' ');
         s.chance -= 25;
         text(' ');
@@ -212,6 +255,7 @@ export default function p_GenComb() {
       text('  ');
       if (
         t.traitweapon === 2 &&
+        t.raanaWeaponDomain === 'ranged' &&
         s.equipped !== 'rifle' &&
         s.equipped !== 'rifle50' &&
         s.equipped !== 'prifle' &&
@@ -226,6 +270,7 @@ export default function p_GenComb() {
       text('  ');
       if (
         t.traitweapon === 3 &&
+        t.raanaWeaponDomain === 'ranged' &&
         s.equipped !== 'coil' &&
         s.equipped !== 'plasma' &&
         s.equipped !== 'cybercannon' &&
@@ -240,9 +285,11 @@ export default function p_GenComb() {
       text('  ');
       if (
         t.traitweapon === 6 &&
+        t.raanaWeaponDomain === 'melee' &&
         s.equipped !== 'sword' &&
         s.equipped !== 'waki' &&
         s.equipped !== 'powerkatana' &&
+        s.equipped !== 'dualpowerkatana' &&
         s.equipped !== 'knife'
       ) {
         text(' ');
@@ -254,6 +301,7 @@ export default function p_GenComb() {
       text('  ');
       if (
         t.traitweapon === 8 &&
+        t.raanaWeaponDomain === 'melee' &&
         s.equipped !== 'gsword' &&
         s.equipped !== 'gaxe' &&
         s.equipped !== 'azuk' &&

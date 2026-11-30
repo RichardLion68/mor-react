@@ -12,6 +12,20 @@ export default function p_BondAnal() {
   s.chance = s.fuckskill;
   text(' ');
   s.chance -= s.skillroll;
+  text('  ');
+  if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+    text(' ');
+    if (s.masterwill < t.npc.willpower) {
+      text(' ');
+      s.chance -= 100;
+      text(' ');
+    } else if (s.masterwill < t.npc.willpower + 40) {
+      text(' ');
+      s.chance -= 30;
+      text(' ');
+    }
+    text(' ');
+  }
   text(' ');
   if (s.mastercharm <= 20) {
     s.chance -= 10;
@@ -108,7 +122,7 @@ export default function p_BondAnal() {
     s.chance -= 40;
   }
   text(' ');
-  if (s.traitpure >= 75) {
+  if (t.npc.traitpure >= 75) {
     s.chance -= 15;
   }
   text(' ');
@@ -489,7 +503,11 @@ export default function p_BondAnal() {
     text(' ');
     s.likeanal -= 4;
     text(' ');
-    s.happiness -= 2;
+    if (t.npc.traitjaded <= 49) {
+      s.happiness -= 2;
+    } else {
+      s.happiness -= 1;
+    }
     text(' ');
   }
   text(' ');
@@ -784,7 +802,11 @@ export default function p_BondAnal() {
     text(' ');
     s.likeanal -= 3;
     text(' ');
-    s.happiness -= 2;
+    if (t.npc.traitjaded <= 49) {
+      s.happiness -= 2;
+    } else {
+      s.happiness -= 1;
+    }
     text(' ');
   }
   text(' ');
@@ -830,7 +852,9 @@ export default function p_BondAnal() {
     text(' ');
     s.likeanal -= 2;
     text(' ');
-    s.happiness -= 1;
+    if (t.npc.traitjaded <= 49) {
+      s.happiness -= 1;
+    }
     text(' ');
   }
   text(' ');

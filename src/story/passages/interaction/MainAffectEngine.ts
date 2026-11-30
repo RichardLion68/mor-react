@@ -1,5 +1,5 @@
 // Migrated from Twine passage "MainAffectEngine".
-import { include, random, s, t, text } from '../../api';
+import { include, random, s, setup, t, text } from '../../api';
 
 export const meta = { name: 'MainAffectEngine', tags: [] };
 
@@ -211,6 +211,24 @@ export default function p_MainAffectEngine() {
       s.chance += 30;
       text(' ');
     }
+    text('  ');
+    if (s.plimp[3] === 2) {
+      text(' ');
+      if (t.npc.traittrad >= 75) {
+        s.chance -= 40;
+      }
+      text(' ');
+      if (t.npc.traittech <= 49) {
+        s.chance -= 20;
+      }
+      text(' ');
+    }
+    text('  ');
+    if (s.mcsynth >= 20 && t.npc.traittech <= 50) {
+      text(' ');
+      s.chance -= Math.floor(s.mcsynth / 2);
+      text(' ');
+    }
     text(' ');
   }
   text('  ');
@@ -230,7 +248,7 @@ export default function p_MainAffectEngine() {
     s.chance += 30;
   }
   text(' ');
-  if (s.likesadist >= 60 && s.pain >= 1) {
+  if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 60 && s.pain >= 1) {
     s.chance += 15;
   }
   text(' ');
@@ -368,7 +386,7 @@ export default function p_MainAffectEngine() {
     s.chance -= 20;
   }
   text(' ');
-  if (s.traitdom >= 75 && s.likesadist <= 39) {
+  if (s.traitdom >= 75 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
     s.chance -= 20;
   }
   text(' ');
@@ -386,7 +404,7 @@ export default function p_MainAffectEngine() {
   text('  ');
   if (t.inper === true) {
     text(' ');
-    if (s.girlid === 214 && t.npc.likesadist <= 39) {
+    if (s.girlid === 214 && setup.raanaEffectiveCorruptionV16109(t.npc, t.npc.likesadist) <= 39) {
       text(' ');
       if (s.npc.av1.state >= 1) {
         text(' ');
@@ -524,6 +542,20 @@ export default function p_MainAffectEngine() {
     text(' ');
     if (s.mcrel.devotion >= 100 && s.willpower <= 19) {
       s.chance += 100;
+    }
+    text(' ');
+  }
+  text('  ');
+  if (t.npc !== undefined && t.npc.raanaEvilBitch === true) {
+    text(' ');
+    if (s.masterwill < t.npc.willpower) {
+      text(' ');
+      s.chance -= 100;
+      text(' ');
+    } else if (s.masterwill < t.npc.willpower + 40) {
+      text(' ');
+      s.chance -= 30;
+      text(' ');
     }
     text(' ');
   }

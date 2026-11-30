@@ -1,5 +1,5 @@
 // Migrated from Twine passage "ThreeTexts" (tags: nobr).
-import { el, html, include, random, s, show, t, text } from '../../api';
+import { el, html, include, random, s, setup, show, t, text } from '../../api';
 import { addmins } from '../../widgets';
 
 export const meta = { name: 'ThreeTexts', tags: ['nobr'] };
@@ -182,6 +182,98 @@ export default function p_ThreeTexts() {
       show(t.other.girlname, '_other.girlname');
       text(' to undress, which they do, slowly; almost hesitantly.');
     }
+    html('<br><br>');
+    t.ran = random(1, 20);
+    html('<strong>You:</strong> ');
+    el('em', {}, () => {
+      text(' ');
+      if (t.ran === 1) {
+        text('(Smile) I think both of you know exactly what I expect tonight.');
+      }
+      text(' ');
+      if (t.ran === 2) {
+        text("Alright, girls. It's time for the three of us to have some fun.");
+      }
+      text(' ');
+      if (t.ran === 3) {
+        text("I've been looking forward to having both of you to myself tonight. This is going to be so nice…");
+      }
+      text(' ');
+      if (t.ran === 4) {
+        text("Tonight, my lovely girls, you're both the center of my attention. You should feel honored. ");
+      }
+      text(' ');
+      if (t.ran === 5) {
+        text('Two beautiful girls, both eager to please me. Life certainly has its rewards.');
+      }
+      text(' ');
+      if (t.ran === 6) {
+        text('I expect nothing less than your very best tonight, girls.');
+      }
+      text(' ');
+      if (t.ran === 7) {
+        text("I've had a long day and I intend to enjoy every moment of this session.");
+      }
+      text(' ');
+      if (t.ran === 8) {
+        text("There's something deeply satisfying about having two lovely girls devoted to my happiness. Let's begin.");
+      }
+      text(' ');
+      if (t.ran === 9) {
+        text('Both of you belong here, by my side, in my bed. Yeah. Exactly where I like you.');
+      }
+      text(' ');
+      if (t.ran === 10) {
+        text("I have rather high expectations for this session, girls. Let's not disappoint each other.");
+      }
+      text(' ');
+      if (t.ran === 11) {
+        text("I trust you both understand how fortunate you are to share this bed with me. Let's begin.");
+      }
+      text(' ');
+      if (t.ran === 12) {
+        text("I'm quite certain the two of you will find a way to make your Master happy. Let's begin.");
+      }
+      text(' ');
+      if (t.ran === 13) {
+        text("There's nothing I enjoy more than seeing my girls getting along and making me proud.");
+      }
+      text(' ');
+      if (t.ran === 14) {
+        text('This session is about pleasure, girls. And I intend to have my fair share of it.');
+      }
+      text(' ');
+      if (t.ran === 15) {
+        text(
+          "I must say, seeing the two of you together naked… is a rather tempting sight. I'm almost losing control here.",
+        );
+      }
+      text(' ');
+      if (t.ran === 16) {
+        text("I've been waiting for a suitable opportunity to enjoy the company of both my favorite girls.");
+      }
+      text(' ');
+      if (t.ran === 17) {
+        text(
+          "I have a feeling you'll both be working rather hard to earn my approval. Working those tongues and bodies… Mmh… I'm so looking forward to it.",
+        );
+      }
+      text(' ');
+      if (t.ran === 18) {
+        text(
+          'Two lovely girls and a bed all to ourselves. I intend to make the most of it. This will be a hard, sweaty session…',
+        );
+      }
+      text(' ');
+      if (t.ran === 19) {
+        text('I take great pleasure in knowing that both of you are so devoted to me.');
+      }
+      text(' ');
+      if (t.ran === 20) {
+        text("Girls, I expect to be thoroughly impressed by both of you. And I won't let you down either, trust me.");
+      }
+      text(' ');
+    });
     text(' ');
     if (t.npc.belted >= 1) {
       html('<br><br>');
@@ -218,7 +310,10 @@ export default function p_ThreeTexts() {
     }
     html('<br><br>');
     if (t.michad === true) {
-      html(' <strong>Michelle:</strong> ');
+      html(
+        ' Michelle smiles at you before glancing toward her girlfriend Adrienne. <br><br><strong>' +
+          'Michelle:</strong> ',
+      );
       el('em', {}, () => {
         text(' ');
         if (t.ran2 === 1) {
@@ -579,6 +674,404 @@ export default function p_ThreeTexts() {
         text(' ');
       });
       text(' ');
+    } else if (t.badcop === true) {
+      text(' ');
+      if (s.npc.av2.willpower >= s.npc.av50.willpower) {
+        html(' <strong>Rebecca:</strong> ');
+        el('em', {}, () => {
+          text(' ');
+          if (t.ran2 === 1) {
+            text(
+              "I've never had a cop lick my pussy before I met you, Ellen. (Laughs) But you've earned it. Now, make sure to enjoy yourself.",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 2) {
+            text(
+              "I bet you never thought you'd be licking raider pussy when you enrolled at SGPD, Ellen. (Smirks) Well… the time has finally come.",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 3) {
+            text("I'm gonna destroy that mouth of yours, cop.");
+          }
+          text(' ');
+          if (t.ran2 === 4) {
+            text("Let's put this this cute little cop to the test, ");
+            show(s.npc.av2.callname, '$npc.av2.callname');
+            text('. She deserves it. ');
+          }
+          text(' ');
+          if (t.ran2 === 5) {
+            text('You hammer her ass, ');
+            show(s.npc.av2.callname, '$npc.av2.callname');
+            text(', while I force her cute lips deep inside my pussy. ');
+          }
+          text(' ');
+        });
+        html('<br><br><strong>Ellen:</strong> ');
+        el('em', {}, () => {
+          text(' ');
+          if (t.ran2 === 1) {
+            text('(Nervous) I guess…I hope I will…');
+          }
+          text(' ');
+          if (t.ran2 === 2) {
+            text("(Pauses) I… I'm sure I'll appreciate it…");
+          }
+          text(' ');
+          if (t.ran2 === 3) {
+            text('(Nervous smile) My mouth can take more than you think… Mistress…');
+          }
+          text(' ');
+          if (t.ran2 === 4) {
+            text("(Nervous gaze) Don't forget we're two girls here, ");
+            show(s.npc.av50.callname, '$npc.av50.callname');
+            text('…');
+          }
+          text(' ');
+          if (t.ran2 === 5) {
+            text('(Short pause) My ass and mouth are ready… You know I can take it.');
+          }
+          text(' ');
+        });
+        text(' ');
+      } else {
+        html(' <strong>Ellen:</strong> ');
+        el('em', {}, () => {
+          text(' ');
+          if (t.ran2 === 1) {
+            text(
+              "You're a lucky bandit, Rebecca. Instead of a life-time at a workcamp, you're here, licking pussy and taking cock up your butt all day long. ",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 2) {
+            text("Mmh… You're not that special, Rebecca. Just a simple raider. (Smiles) But you got really cute lips…");
+          }
+          text(' ');
+          if (t.ran2 === 3) {
+            text('What do you say, ');
+            show(s.npc.av50.callname, '$npc.av50.callname');
+            text(
+              "? Let's punish this raider with a really good fuck – I know her body can take a lot so we don't have to hold back on anything.",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 4) {
+            text('Are you sure you can take this, Rebecca?');
+          }
+          text(' ');
+          if (t.ran2 === 5) {
+            text('Screwing cute raider girls has always been a wet dream of mine…');
+          }
+          text(' ');
+        });
+        html('<br><br><strong>Rebecca:</strong> ');
+        el('em', {}, () => {
+          text(' ');
+          if (t.ran2 === 1) {
+            text('(Smirks) I… I guess I am lucky, Mistress.');
+          }
+          text(' ');
+          if (t.ran2 === 2) {
+            text('Oh… Thanks for the compliment… Cop…');
+          }
+          text(' ');
+          if (t.ran2 === 3) {
+            text("(Nervous smile) I'm ready. Give me your best shot.");
+          }
+          text(' ');
+          if (t.ran2 === 4) {
+            text("(Smiles) Always… I'm hardier than you think.");
+          }
+          text(' ');
+          if (t.ran2 === 5) {
+            text("(Smiles) You're fill of surprises, Mistress.");
+          }
+          text(' ');
+        });
+        text(' ');
+      }
+      text(' ');
+    } else if (t.catmai === true) {
+      html(' Caitlin gives you a brief, obedient nod of approval before turning to her friend: <br><br>');
+      if (t.other.girlid === 12) {
+        t.will = t.other.willpower;
+        t.cor = t.other.likesadist;
+      } else {
+        t.will = t.npc.willpower;
+        t.cor = t.npc.likesadist;
+      }
+      html('<strong>Caitlin:</strong> ');
+      el('em', {}, () => {
+        text(' ');
+        if (t.ran2 === 1) {
+          text('(');
+          if (t.cor >= 50) {
+            text('Smiles');
+          } else {
+            text('Obedient smile');
+          }
+          text(
+            ") Let's service our Master, Mai-Lynn. We're both obedient women by heart who know how to make him happy.",
+          );
+        }
+        text(' ');
+        if (t.ran2 === 2) {
+          text(
+            "(Studies Mai-Lynn's expression and smiles) You're looking a little nervous, Mai-Lynn. Don't worry, I'll be right here beside you.",
+          );
+        }
+        text(' ');
+        if (t.ran2 === 3) {
+          text(
+            "(Smiles) Master deserves our very best tonight, Mai-Lynn. Let's show him what two devoted women can accomplish together.",
+          );
+        }
+        text(' ');
+        if (t.ran2 === 4) {
+          text(
+            "(Gently touches Mai-Lynn's shoulder) Let's put those cute Hakusani lips to good use. Follow my lead, Mai.  ",
+          );
+        }
+        text(' ');
+        if (t.ran2 === 5) {
+          text("Let's make this a night to remember, Mai-Lynn. I… expect you to give Master your full attention.");
+        }
+        text(' ');
+      });
+      html('<br><br><strong>Mai-Lynn:</strong> ');
+      el('em', {}, () => {
+        text(' ');
+        if (t.will <= 24 && t.cor <= 59) {
+          text('  ');
+          if (t.ran2 === 1) {
+            text("(Submissive gaze) Of… of course, Caitlin. I'll do my best to please him.");
+          }
+          text(' ');
+          if (t.ran2 === 2) {
+            text("(Shivering smile) I… I am a little nervous. Thank you, Caitlin. I'll try to relax.");
+          }
+          text(' ');
+          if (t.ran2 === 3) {
+            text("(Nervous smile) I'll… I'll certainly try. I hope Master will be pleased with us.");
+          }
+          text(' ');
+          if (t.ran2 === 4) {
+            text("(Lowers her gaze) Yes, Caitlin. I'll… I'll follow your lead. I promise.");
+          }
+          text(' ');
+          if (t.ran2 === 5) {
+            text("(Nervous sigh) I… I won't disappoint you, Caitlin. (Gazes toward you) Or you, Master.");
+          }
+          text(' ');
+        } else if (t.cor >= 60) {
+          text('  ');
+          if (t.ran2 === 1) {
+            text(
+              "(Eager smile) Oh, yes! Let's make Master proud of his two obedient girls… I hope he fucks us both really, really hard…",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 2) {
+            text('(Smiles) Nervous? Maybe a little… (Smiles) But mostly excited…');
+          }
+          text(' ');
+          if (t.ran2 === 3) {
+            text('(Submissive gaze) Of course, Caitlin. Master deserves nothing less than our absolute best.');
+          }
+          text(' ');
+          if (t.ran2 === 4) {
+            text(
+              "(Smiles warmly) You don't have to tell me twice, Caitlin. I'm perfectly happy letting you… handle things.",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 5) {
+            text(
+              "(Submissive smile) Oh, I intend to, Caitlin. Master won't have any reason to complain about either of us.",
+            );
+          }
+          text(' ');
+        } else {
+          text('  ');
+          if (t.ran2 === 1) {
+            text('(Forced smile) I… suppose we should at least try to make him happy…');
+          }
+          text(' ');
+          if (t.ran2 === 2) {
+            text("(Uneasy smile) Well, of course I'm nervous, Caitlin. This isn't exactly something I'm used to…");
+          }
+          text(' ');
+          if (t.ran2 === 3) {
+            text("(Sighs nervously) I… I just hope Master understands that I'm doing my best.");
+          }
+          text(' ');
+          if (t.ran2 === 4) {
+            text("(Hesitates) I would rather make my own decisions, but… fine. I'll follow along.");
+          }
+          text(' ');
+          if (t.ran2 === 5) {
+            text(
+              "(Glances uneasily toward you) I'll give him my attention, Caitlin. You don't have to give me an order.",
+            );
+          }
+          text(' ');
+        }
+        text(' ');
+      });
+      text(' ');
+    } else if (t.aifar === true) {
+      text(' ');
+      if (t.other.girlid === 17) {
+        t.will = t.other.willpower;
+        t.cor = t.other.likesadist;
+      } else {
+        t.will = t.npc.willpower;
+        t.cor = t.npc.likesadist;
+      }
+      text(
+        ' Farah gives you a faint smile before slowly moving up behind her friend. She leans closer and whispers something into her ear. ',
+      );
+      include('DiceRolls');
+      t.int = true;
+      s.chance = s.masterint;
+      s.chance -= s.skillroll;
+      if (s.masterage <= 29) {
+        s.chance += 15;
+      }
+      html('<br><br>');
+      if (s.chance >= 1) {
+        text(' ');
+        include('Success');
+        html(
+          "<br><br> Despite their hushed voices, you're close enough to make out what they're saying. <br><br>" +
+            '<strong>Farah:</strong> ',
+        );
+        el('em', {}, () => {
+          text(' ');
+          if (t.ran2 === 1) {
+            text(
+              "(Nervous smile) Well, Aisha… Here we are, serving the same Master. Life certainly has a strange sense of humor, doesn't it?",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 2) {
+            text('I think Master expects us to make this a pleasant evening. I… I hope we can manage that together.');
+          }
+          text(' ');
+          if (t.ran2 === 3) {
+            text(
+              '(Smiles shyly) You always taught me to be attentive, Aisha. Perhaps those lessons will come in handy for both of us tonight.',
+            );
+          }
+          text(' ');
+          if (t.ran2 === 4) {
+            text("Now let's make our Master really proud, Aisha. I know we can do it.");
+          }
+          text(' ');
+          if (t.ran2 === 5) {
+            text("(Gently touches Aisha's arm) Whatever happens tonight, we're in this together.");
+          }
+          text(' ');
+        });
+        html('<br><br><strong>Aisha:</strong> ');
+        el('em', {}, () => {
+          text(' ');
+          if (t.will <= 24 && t.cor <= 59) {
+            text('  ');
+            if (t.ran2 === 1) {
+              text(
+                '(Lowers her gaze, whispers) Yes… It is strange. I still find it difficult to believe how much our lives have changed…',
+              );
+            }
+            text(' ');
+            if (t.ran2 === 2) {
+              text("(Nervous smile) I… I hope so too. I'm glad you're here with me, Farah. Truly.");
+            }
+            text(' ');
+            if (t.ran2 === 3) {
+              text(
+                "(Blushes) Oh… yes. I suppose I did teach you a few things. I never imagined we'd be using those lessons together…",
+              );
+            }
+            text(' ');
+            if (t.ran2 === 4) {
+              text("(Shy smile) I'll stay close to you… I hope… I hope he just wants the two of us to play together…");
+            }
+            text(' ');
+            if (t.ran2 === 5) {
+              text("We… We are… We'll keep each other safe…");
+            }
+            text(' ');
+          } else if (t.cor >= 60) {
+            text('  ');
+            if (t.ran2 === 1) {
+              text('(Laughs, short pause) Well… I rather like our new life. And we get to live it together.');
+            }
+            text(' ');
+            if (t.ran2 === 2) {
+              text(
+                "(Smile) Oh, I'm sure we will! Master is fortunate to have both of us, and I intend to make him appreciate that.",
+              );
+            }
+            text(' ');
+            if (t.ran2 === 3) {
+              text(
+                "(Playful grin) Indeed! Though I don't recall teaching you quite everything you've learned since coming here, my dear Farah… You've been keeping yourself busy too.",
+              );
+            }
+            text(' ');
+            if (t.ran2 === 4) {
+              text("Oh, I'm sure we will… I am going to devote myself fully to both him and you, my dear.");
+            }
+            text(' ');
+            if (t.ran2 === 5) {
+              text('(Warm smile) And that makes me so happy…');
+            }
+            text(' ');
+          } else {
+            text('  ');
+            if (t.ran2 === 1) {
+              text(
+                "(Whispers) Yes, Farah. Strange indeed. Though I confess I don't find our change in circumstances particularly amusing.",
+              );
+            }
+            text(' ');
+            if (t.ran2 === 2) {
+              text(
+                '(Sighs) I understand what he expects, Farah. I simply wish things were a little less… complicated.',
+              );
+            }
+            text(' ');
+            if (t.ran2 === 3) {
+              text(
+                '(Sighs) I taught you proper manners, Farah. I hardly imagined those lessons would be put to use under circumstances like these. Serving… another man together… ',
+              );
+            }
+            text(' ');
+            if (t.ran2 === 4) {
+              text('(Low voice) I hope this will be over fast.');
+            }
+            text(' ');
+            if (t.ran2 === 5) {
+              text("(Looks at Farah for a moment) I know. We'll share the burden, just as we always have. ");
+            }
+            text(' ');
+          }
+          text(' ');
+        });
+        text(' ');
+      } else {
+        text(' ');
+        include('Fail');
+        html(
+          '<br><br>' +
+            " You can't quite make out what they're saying, but it sounds like ordinary girlish gossip or a few whispered words of encouragement. ",
+        );
+      }
+      text('  ');
     } else {
       text(' ');
       if (t.npc.likesadist >= 50 || t.npc.traitperv >= 70 || t.npc.traitnymfo >= 70 || t.npc.lesbian >= 75) {
@@ -2073,7 +2566,16 @@ export default function p_ThreeTexts() {
       text(' ');
       t.npc.happiness += 1;
       text(' ');
-      if (t.npc.likepussy <= 99 && t.ran <= 2) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'likepussy',
+          t.npc.likepussy <= 99 && t.ran <= 2,
+          true,
+          t.npc.likepussy,
+          100,
+        )
+      ) {
         t.npc.likepussy += 1;
       }
       text(' ');
@@ -2395,7 +2897,16 @@ export default function p_ThreeTexts() {
       text(' ');
       t.npc.happiness += 1;
       text(' ');
-      if (t.npc.likeanal <= 99 && t.ran <= 2) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'likeanal',
+          t.npc.likeanal <= 99 && t.ran <= 2,
+          true,
+          t.npc.likeanal,
+          100,
+        )
+      ) {
         t.npc.likeanal += 1;
       }
       text(' ');
@@ -2694,7 +3205,16 @@ export default function p_ThreeTexts() {
       text(' ');
       t.other.happiness += 1;
       text(' ');
-      if (t.other.likepussy <= 99 && t.ran <= 2) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.other,
+          'likepussy',
+          t.other.likepussy <= 99 && t.ran <= 2,
+          true,
+          t.other.likepussy,
+          100,
+        )
+      ) {
         t.other.likepussy += 1;
       }
       text(' ');
@@ -2973,7 +3493,16 @@ export default function p_ThreeTexts() {
       text(' ');
       t.other.happiness += 1;
       text(' ');
-      if (t.other.likeanal <= 99 && t.ran <= 2) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.other,
+          'likeanal',
+          t.other.likeanal <= 99 && t.ran <= 2,
+          true,
+          t.other.likeanal,
+          100,
+        )
+      ) {
         t.other.likeanal += 1;
       }
       text(' ');
@@ -3639,28 +4168,64 @@ export default function p_ThreeTexts() {
     text('  ');
     if (s.dblowround >= 1) {
       text(' ');
-      if (t.ran === 1 && t.npc.oralxp <= 99 && t.chance1 >= 5 && t.ran3 === 1) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'oralxp',
+          t.ran === 1 && t.npc.oralxp <= 99 && t.chance1 >= 5 && t.ran3 === 1,
+          true,
+          t.npc.oralxp,
+          100,
+        )
+      ) {
         html('<br><br>');
         show(t.npc.girlnames, '_npc.girlnames');
         html(' <strong>Oral skill (+1)</strong> has increased!');
         t.npc.oralxp += 1;
       }
       text(' ');
-      if (t.ran === 3 && t.npc.likesadist <= 49 && t.chance1 >= 5 && t.ran3 === 1) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'likesadist',
+          t.ran === 3 && t.npc.likesadist <= 49 && t.chance1 >= 5 && t.ran3 === 1,
+          true,
+          t.npc.likesadist,
+          50,
+        )
+      ) {
         html('<br><br>');
         show(t.npc.girlnames, '_npc.girlnames');
         html(' <strong>Corruption (+1)</strong> has increased!');
         t.npc.likesadist += 1;
       }
       text(' ');
-      if (t.ran === 2 && t.other.oralxp <= 99 && t.chance2 >= 5 && t.ran3 === 1) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.other,
+          'oralxp',
+          t.ran === 2 && t.other.oralxp <= 99 && t.chance2 >= 5 && t.ran3 === 1,
+          true,
+          t.other.oralxp,
+          100,
+        )
+      ) {
         html('<br><br>');
         show(t.other.girlnames, '_other.girlnames');
         html(' <strong>Oral skill (+1)</strong> has increased!');
         t.other.oralxp += 1;
       }
       text(' ');
-      if (t.ran === 4 && t.other.likesadist <= 49 && t.chance2 >= 5 && t.ran3 === 2) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.other,
+          'likesadist',
+          t.ran === 4 && t.other.likesadist <= 49 && t.chance2 >= 5 && t.ran3 === 2,
+          true,
+          t.other.likesadist,
+          50,
+        )
+      ) {
         html('<br><br>');
         show(t.other.girlnames, '_other.girlnames');
         html(' <strong>Corruption (+1)</strong> has increased!');
@@ -4930,14 +5495,28 @@ export default function p_ThreeTexts() {
         }
         text(' ');
         if (s.load === 3) {
+          text(' ');
           t.other.semenswallowed += 70;
+          text(' ');
           t.other.hunger += 10;
+          text(' ');
         } else {
+          text(' ');
           t.other.semenswallowed += 3;
+          text(' ');
           t.other.hunger += 1;
+          text(' ');
         }
         text(' ');
         t.other.cummouth += 1;
+        text('  ');
+        if (t.other.traitaddict === 66) {
+          text(' ');
+          t.other.traitaddictstr += random(2, 12);
+          text(' ');
+          t.other.traitaddictgood = 1;
+          text('  ');
+        }
         text(' ');
       }
       text(' ');
@@ -5264,6 +5843,13 @@ export default function p_ThreeTexts() {
         t.other.semenswallowed += 30;
         text(' ');
       }
+    }
+    if (t.other.traitaddict === 66 && t.sw >= 1) {
+      text(' ');
+      t.other.traitaddictstr += random(2, 12);
+      text(' ');
+      t.other.traitaddictgood = 1;
+      text('  ');
     }
     t.npc.hygiene -= 6;
     t.other.hygiene -= 6;

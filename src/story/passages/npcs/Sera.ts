@@ -11,15 +11,20 @@ import {
   random,
   replace,
   s,
+  setup,
   show,
   t,
   text,
   textbox,
+  values,
 } from '../../api';
 
 export const meta = { name: 'Sera', tags: ['gray', 'no-transition', 'nobr'] };
 
 export default function p_Sera() {
+  if (!setup.raanaExpandedEnabledV1677('mines') && s.raanaSeraMineMenu === true) {
+    s.raanaSeraMineMenu = false;
+  }
   el('div', { id: 'borderwrap' }, () => {
     el('div', { id: 'wrapper' }, () => {
       el('div', { class: 'row' }, () => {
@@ -178,7 +183,24 @@ export default function p_Sera() {
           }
           text(' ');
           if (s.event === 2) {
-            text(' ');
+            text('  ');
+            for (t.raanaSeraFollowerV1629 of values(s.npc)) {
+              text('     ');
+              if (
+                t.raanaSeraFollowerV1629.raanaVeraKestrel === true &&
+                t.raanaSeraFollowerV1629.raanaEvilBitch === true &&
+                t.raanaSeraFollowerV1629.age >= 18 &&
+                t.raanaSeraFollowerV1629.dayblock === 999
+              ) {
+                text('         ');
+                t.raanaSeraFollowerV1629.masterlove += 1;
+                text('                  ');
+                t.raanaSeraFollowerV1629.happiness += 1;
+                text('     ');
+              }
+              text(' ');
+            }
+            text('  ');
             t.other = 0;
             text(' ');
             t.name = either('Lotta', 'Lovi', 'Elin', 'Tova', 'Tuwa', 'Ester', 'Malin', 'Rinda', 'Lula', 'Astrid');
@@ -366,6 +388,70 @@ export default function p_Sera() {
               html('<span id="input-error"></span>');
             });
           }
+          text('  ');
+          if (s.raanaSeraMineMenu === true && setup.raanaExpandedEnabledV1677('mines')) {
+            el('center', {}, () => {
+              html('<strong>MINE SECURITY</strong><br><strong>Fort Sera troops:</strong> ');
+              show(s.faction.warlord1.men, '$faction.warlord1.men');
+              html(
+                '<br><em>' +
+                  'A minimum garrison of 75 troops must remain at Fort Sera. Requires Fort Sera Standing 100.</em><br>' +
+                  '<br>',
+              );
+              if (s.mch.yardslot10.type === 16) {
+                html(' <strong>Kahill Mine guards:</strong> ');
+                show(s.mch.yardslot10.other8, '$mch.yardslot10.other8');
+                html('<br>');
+                if (s.faction.warlord1.standing >= 100 && s.faction.warlord1.men >= 76) {
+                  el('div', { class: 'ulvendor' }, () => {
+                    link('Send +1 guard to Kahill', 'Sera', () => {
+                      s.faction.warlord1.men -= 1;
+                      s.mch.yardslot10.other8 += 1;
+                    });
+                  });
+                }
+                text(' ');
+                if (s.faction.warlord1.standing >= 100 && s.faction.warlord1.men >= 85) {
+                  el('div', { class: 'ulvendor' }, () => {
+                    link('Send +10 guards to Kahill', 'Sera', () => {
+                      s.faction.warlord1.men -= 10;
+                      s.mch.yardslot10.other8 += 10;
+                    });
+                  });
+                }
+                html('<br>');
+              }
+              text(' ');
+              if (s.mch.yardslot11.type === 16 && s.silfen5 === undefined) {
+                html(' <strong>Silfren Mine guards:</strong> ');
+                show(s.mch.yardslot11.other8, '$mch.yardslot11.other8');
+                html('<br>');
+                if (s.faction.warlord1.standing >= 100 && s.faction.warlord1.men >= 76) {
+                  el('div', { class: 'ulvendor' }, () => {
+                    link('Send +1 guard to Silfren', 'Sera', () => {
+                      s.faction.warlord1.men -= 1;
+                      s.mch.yardslot11.other8 += 1;
+                    });
+                  });
+                }
+                text(' ');
+                if (s.faction.warlord1.standing >= 100 && s.faction.warlord1.men >= 85) {
+                  el('div', { class: 'ulvendor' }, () => {
+                    link('Send +10 guards to Silfren', 'Sera', () => {
+                      s.faction.warlord1.men -= 10;
+                      s.mch.yardslot11.other8 += 10;
+                    });
+                  });
+                }
+                html('<br>');
+              }
+              el('div', { class: 'ulvendor' }, () => {
+                link('Close mine security', 'Sera', () => {
+                  s.raanaSeraMineMenu = false;
+                });
+              });
+            });
+          }
         });
         el('div', { class: 'pic' }, () => {
           if (s.event === 0) {
@@ -483,6 +569,19 @@ export default function p_Sera() {
                 link('Rename faction', 'Sera', () => {
                   s.action10 = true;
                 });
+              }
+              text('   ');
+              if (
+                setup.raanaExpandedEnabledV1677('mines') &&
+                s.quest_sera >= 7 &&
+                s.action10 !== true &&
+                s.raanaSeraMineMenu !== true
+              ) {
+                text(' ');
+                link('Mine security', 'Sera', () => {
+                  s.raanaSeraMineMenu = true;
+                });
+                text(' ');
               }
               text(' ');
               if (s.quest_catho11 === 10 && s.catho_sera === undefined) {

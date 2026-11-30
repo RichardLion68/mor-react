@@ -282,10 +282,11 @@ export default function p_Academy() {
           text(' ');
           if (s.action === 3 && s.action8 === false) {
             html(
-              ' You need to have an <strong>Academics or Science skill that is 75 or higher</strong>' +
-                " if you want to apply for a teacher's permit at the academy. You're able to teach in all subjects if your skill is high enough, but you need to choose a primary faculty.<br>" +
+              ' To apply for a teaching permit at The Academy, you must have an <strong>' +
+                'Academics or Science skill of at least 75</strong>' +
+                '. You may teach any subject in which you possess sufficient expertise, but you must select a primary faculty when applying.<br>' +
                 '<br>' +
-                " You'll be paid per held lecture and the money you receive will be based on your skill, Influence and how long you've been employed as a professor.  <br>" +
+                " You'll be paid for each lecture you deliver and the compensation is determined by your skill level, Influence and length of service as a professor. <br>" +
                 '<br><div class="tex10px"><br></div><center>Please choose your preferred subject below.</center>' +
                 '<div class="tex10px"><br></div>',
             );
@@ -302,6 +303,8 @@ export default function p_Academy() {
                   html('<p class="ulvendorown"> Academics </p>');
                 }
                 html('<br>');
+              });
+              el('div', { class: 'vendorright' }, () => {
                 if (s.tech >= 75) {
                   el('div', { class: 'ulvendor' }, () => {
                     link('Science', 'Academy', () => {
@@ -311,18 +314,6 @@ export default function p_Academy() {
                   });
                 } else {
                   html('<p class="ulvendorown"> Science </p>');
-                }
-              });
-              el('div', { class: 'vendorright' }, () => {
-                if (s.chem >= 7000) {
-                  el('div', { class: 'ulvendor' }, () => {
-                    link('Chemistry', 'Academy', () => {
-                      s.action = 6;
-                      s.action1 = true;
-                    });
-                  });
-                } else {
-                  html('<p class="ulvendorown"> Medicine (WIP) </p>');
                 }
               });
             });

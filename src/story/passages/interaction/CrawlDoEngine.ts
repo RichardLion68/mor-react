@@ -309,6 +309,8 @@ export default function p_CrawlDoEngine() {
             text(' ');
             t.usersex = t.meuse.sex;
             text(' ');
+            t.raanaVeraSelectedCrawlerUserV1628 = t.meuse;
+            text(' ');
             t.stopuse = true;
             text(' ');
           }
@@ -322,6 +324,19 @@ export default function p_CrawlDoEngine() {
     if (t.user !== undefined) {
       html('<br><br>');
       s.fcevent = true;
+      if (
+        t.raanaVeraSelectedCrawlerUserV1628 !== undefined &&
+        t.raanaVeraSelectedCrawlerUserV1628.raanaVeraKestrel === true &&
+        t.raanaVeraSelectedCrawlerUserV1628.raanaEvilBitch === true &&
+        t.raanaVeraSelectedCrawlerUserV1628.age >= 18 &&
+        t.npc.age >= 18
+      ) {
+        text('     ');
+        t.raanaVeraSelectedCrawlerUserV1628.masterlove += 1;
+        text('          ');
+        t.raanaVeraSelectedCrawlerUserV1628.happiness += 1;
+        text(' ');
+      }
       if (t.usersex === 1) {
         text(' ');
         if (t.npc.belted >= 1) {

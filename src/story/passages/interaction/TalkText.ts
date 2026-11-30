@@ -1,5 +1,5 @@
 // Migrated from Twine passage "TalkText".
-import { el, html, include, s, show, t, text } from '../../api';
+import { el, html, include, s, setup, show, t, text } from '../../api';
 
 export const meta = { name: 'TalkText', tags: [] };
 
@@ -8,7 +8,7 @@ export default function p_TalkText() {
     text('  ');
     s.chance = s.manipulate;
     text(' ');
-    if (s.likesadist <= 4) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 4) {
       text(' ');
       s.chance -= s.willpower;
       text(' ');
@@ -16,25 +16,25 @@ export default function p_TalkText() {
       text(' ');
     }
     text(' ');
-    if (s.likesadist <= 9 && s.willpower <= 19) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 9 && s.willpower <= 19) {
       text(' ');
       s.chance -= 25;
       text(' ');
     }
     text(' ');
-    if (s.likesadist >= 25) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 25) {
       text(' ');
       s.chance += 10;
       text(' ');
     }
     text(' ');
-    if (s.likesadist >= 35) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 35) {
       text(' ');
       s.chance += 30;
       text(' ');
     }
     text(' ');
-    if (s.likesadist >= 45) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 45) {
       text(' ');
       s.chance += 30;
       text(' ');
@@ -46,7 +46,7 @@ export default function p_TalkText() {
     text('  ');
     s.chance = s.manipulate;
     text(' ');
-    if (s.likesadist <= 4) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 4) {
       text(' ');
       s.chance -= s.willpower;
       text(' ');
@@ -54,19 +54,19 @@ export default function p_TalkText() {
       text(' ');
     }
     text(' ');
-    if (s.likesadist <= 9 && s.willpower <= 19) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 9 && s.willpower <= 19) {
       text(' ');
       s.chance -= 5;
       text(' ');
     }
     text(' ');
-    if (s.likesadist >= 15) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 15) {
       text(' ');
       s.chance += 10;
       text(' ');
     }
     text(' ');
-    if (s.likesadist >= 35) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 35) {
       text(' ');
       s.chance += 10;
       text(' ');
@@ -382,7 +382,7 @@ export default function p_TalkText() {
               text(
                 "You're still young but I'll not show any mercy when I fuck you. You'll scream from pain as I plow you open with my hardon. But you'll like it. ",
               );
-              if (s.masterlove <= 59 && s.likesadist <= 36) {
+              if (s.masterlove <= 59 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 36) {
                 text("You're gonna learn how to worship my cock!");
               }
             }
@@ -410,7 +410,7 @@ export default function p_TalkText() {
     text(' ');
     if (s.saynow === 2) {
       text(' ');
-      if (s.willpower <= 0 || s.likesadist >= 40) {
+      if (s.willpower <= 0 || setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
         text(' ');
         if (s.descroll === 1) {
           text('The girl starts to writhe her body suggestively and speaks out:');
@@ -464,7 +464,7 @@ export default function p_TalkText() {
           }
           text(' ');
           if (s.descroll2 === 4) {
-            if (s.likesadist <= 29) {
+            if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29) {
               text('(Sobbing) ');
             }
             text('I… I’m ready to please you, ');
@@ -480,7 +480,12 @@ export default function p_TalkText() {
         text(' ');
       }
       text(' ');
-      if (s.chance <= 0 && s.willpower >= 1 && s.willpower <= 39 && s.likesadist <= 39) {
+      if (
+        s.chance <= 0 &&
+        s.willpower >= 1 &&
+        s.willpower <= 39 &&
+        setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39
+      ) {
         text(' ');
         delete s.askedsex;
         text(' ');
@@ -599,7 +604,7 @@ export default function p_TalkText() {
         text(' ');
       }
       text(' ');
-      if (s.chance <= 0 && s.willpower >= 40 && s.likesadist <= 39) {
+      if (s.chance <= 0 && s.willpower >= 40 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
         text(' ');
         delete s.askedsex;
         text(' ');
@@ -711,13 +716,13 @@ export default function p_TalkText() {
         text(' ');
         s.scarefactor += 1;
         text(' ');
-        if (s.arousal <= -2 && s.likesadist <= 19 && s.masterlove <= 59) {
+        if (s.arousal <= -2 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 19 && s.masterlove <= 59) {
           s.scarefactor += 1;
         }
         text(' ');
       }
       text(' ');
-      if (s.chance >= 1 && s.willpower >= 1 && s.likesadist <= 39) {
+      if (s.chance >= 1 && s.willpower >= 1 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
         text(' ');
         delete s.askedsex;
         text(' ');
@@ -1098,7 +1103,7 @@ export default function p_TalkText() {
     text(' ');
     if (s.saynow === 2) {
       text(' ');
-      if (s.likesadist >= 40) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
         text(' ');
         if (s.descroll === 1) {
           text('The girl turns overly aroused in an instant and beckons you to do what you just said.');
@@ -1173,7 +1178,7 @@ export default function p_TalkText() {
         text(' ');
       }
       text(' ');
-      if (s.chance <= 0 && s.willpower <= 0 && s.likesadist <= 39) {
+      if (s.chance <= 0 && s.willpower <= 0 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
         text(' ');
         delete s.askedsex;
         text(' ');
@@ -1302,7 +1307,7 @@ export default function p_TalkText() {
         text(' ');
       }
       text(' ');
-      if (s.chance <= 0 && s.willpower >= 1 && s.likesadist <= 39) {
+      if (s.chance <= 0 && s.willpower >= 1 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
         text(' ');
         delete s.askedsex;
         text(' ');
@@ -1429,7 +1434,7 @@ export default function p_TalkText() {
         text(' ');
       }
       text(' ');
-      if (s.chance >= 1 && s.likesadist <= 39) {
+      if (s.chance >= 1 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
         text(' ');
         t.mani = true;
         text(' ');
@@ -1574,7 +1579,7 @@ export default function p_TalkText() {
               text(' ');
               if (s.descroll2 >= 4) {
                 text('I like it when someone fucks my pussy. That turns me on the most actually! Normal sex. ');
-                if (s.likesadist >= 30) {
+                if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 30) {
                   text('But with a kinky twist, of course… (Smiling)');
                 }
               }

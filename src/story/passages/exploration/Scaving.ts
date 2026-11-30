@@ -780,7 +780,15 @@ export default function p_Scaving() {
           text(' ');
           if (s.pic === 21) {
             text('  ');
-            if (s.weatherroll <= 5) {
+            if (t.anselhere === true && t.budhere === true) {
+              t.gang = true;
+            }
+            text(' ');
+            if (t.anselhere === true && s.npc.av30.state === 0) {
+              t.gang = true;
+            }
+            text(' ');
+            if (s.weatherroll <= 5 && t.gang === undefined) {
               text(' ');
               image(s.imgpath + 'Interiors/furry_val1.jpg');
               text(' ');

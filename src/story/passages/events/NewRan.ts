@@ -1,5 +1,5 @@
 // Migrated from Twine passage "NewRan" (tags: nobr).
-import { either, html, include, random, s, t, text } from '../../api';
+import { either, html, include, random, s, setup, t, text } from '../../api';
 
 export const meta = { name: 'NewRan', tags: ['nobr'] };
 
@@ -137,7 +137,21 @@ export default function p_NewRan() {
   text(' ');
   s.ran_traitman = 0;
   text(' ');
+  s.ran_traitber = 0;
+  text(' ');
   s.ran_himp = 0;
+  text(' ');
+  s.ran_healimp = 0;
+  text(' ');
+  s.ran_headimp = 0;
+  text(' ');
+  s.ran_seximp = 0;
+  text(' ');
+  s.ran_armimp = 0;
+  text(' ');
+  s.ran_legimp = 0;
+  text(' ');
+  s.ran_eyeimp = 0;
   text('  ');
   s.ran_willpower = 0;
   text(' ');
@@ -293,8 +307,15 @@ export default function p_NewRan() {
         328,
         329,
         330,
+        338,
+        339,
+        340,
       );
       text(' ');
+    }
+    text(' ');
+    if (s.state === 0) {
+      s.adisplay = either(338, 339, 340);
     }
     text('  ');
     if (s.asex === 0) {
@@ -361,6 +382,27 @@ export default function p_NewRan() {
       text(' ');
     }
     text('  ');
+    if (t.takenid === 371) {
+      s.adisplay = setup.raanaNeighborFirstTitanV1606().girlid;
+      text(' ');
+    } else if (t.takenid === 376) {
+      s.adisplay = setup.raanaVeraKestrelV1617().girlid;
+      text(' ');
+    } else if (t.takenid === 372) {
+      s.adisplay = setup.raanaMerchantDaughterProfileV1608().girlid;
+      text(' ');
+    } else if (t.takenid === 373 || t.takenid === 374 || t.takenid === 375) {
+      text(' ');
+      s.adisplay = setup.raanaTitanLieutenantAvV1671(t.takenid);
+      text(' ');
+    }
+    text('  ');
+    if ((t.takenid === 371 || t.takenid === 376) && s.adisplay === 106) {
+      text(' ');
+      s.adisplay = 103;
+      text(' ');
+    }
+    text('  ');
     s.ran_likesadist += random(0, 15);
     text(' ');
     if (s.asex === 1) {
@@ -373,7 +415,7 @@ export default function p_NewRan() {
     text('   ');
     if (t.takenid <= 1) {
       text(' ');
-      s.ran_ranged += random(10, 15);
+      s.ran_ranged += random(5, 15);
       text(' ');
       s.ran_melee += random(1, 5);
       text(' ');
@@ -383,13 +425,13 @@ export default function p_NewRan() {
       text(' ');
       s.ran_ranged += random(1, 5);
       text(' ');
-      s.ran_melee += random(10, 15);
+      s.ran_melee += random(5, 15);
       text(' ');
     }
     text('  ');
     if (t.takenid === 3) {
       text(' ');
-      s.ran_ranged += random(12, 15);
+      s.ran_ranged += random(10, 15);
       text(' ');
       s.ran_melee += random(5, 8);
       text(' ');
@@ -399,7 +441,7 @@ export default function p_NewRan() {
       text(' ');
       s.ran_ranged += random(5, 8);
       text(' ');
-      s.ran_melee += random(12, 15);
+      s.ran_melee += random(10, 15);
       text(' ');
       s.ran_str += random(1, 10);
       text(' ');
@@ -407,7 +449,7 @@ export default function p_NewRan() {
     text('  ');
     if (t.takenid === 5) {
       text(' ');
-      s.ran_ranged += random(20, 28);
+      s.ran_ranged += random(15, 25);
       text(' ');
       s.ran_melee += random(5, 10);
       text(' ');
@@ -417,7 +459,7 @@ export default function p_NewRan() {
       text(' ');
       s.ran_ranged += random(5, 10);
       text(' ');
-      s.ran_melee += random(12, 30);
+      s.ran_melee += random(12, 25);
       text(' ');
       s.ran_str += random(1, 15);
       text(' ');
@@ -425,7 +467,7 @@ export default function p_NewRan() {
     text('  ');
     if (t.takenid === 7) {
       text(' ');
-      s.ran_ranged += random(25, 35);
+      s.ran_ranged += random(20, 30);
       text(' ');
       s.ran_melee += random(10, 15);
       text(' ');
@@ -435,7 +477,7 @@ export default function p_NewRan() {
       text(' ');
       s.ran_ranged += random(10, 15);
       text(' ');
-      s.ran_melee += random(25, 35);
+      s.ran_melee += random(20, 30);
       text(' ');
       s.ran_dex += random(5, 25);
       text(' ');
@@ -445,9 +487,9 @@ export default function p_NewRan() {
     text('  ');
     if (t.takenid === 9) {
       text(' ');
-      s.ran_ranged += random(35, 40);
+      s.ran_ranged += random(30, 40);
       text(' ');
-      s.ran_melee += random(12, 15);
+      s.ran_melee += random(10, 15);
       text(' ');
       s.ran_str += random(5, 15);
       text(' ');
@@ -455,7 +497,7 @@ export default function p_NewRan() {
     text('  ');
     if (t.takenid === 10) {
       text(' ');
-      s.ran_ranged += random(12, 15);
+      s.ran_ranged += random(10, 15);
       text(' ');
       s.ran_melee += random(25, 40);
       text(' ');
@@ -467,7 +509,7 @@ export default function p_NewRan() {
     text('  ');
     if (t.takenid === 11) {
       text(' ');
-      s.ran_ranged += random(45, 50);
+      s.ran_ranged += random(40, 50);
       text(' ');
       s.ran_melee += random(15, 20);
       text(' ');
@@ -481,7 +523,7 @@ export default function p_NewRan() {
       text(' ');
       s.ran_ranged += random(10, 18);
       text(' ');
-      s.ran_melee += random(45, 50);
+      s.ran_melee += random(40, 50);
       text(' ');
       s.ran_str += random(5, 30);
       text(' ');
@@ -585,6 +627,10 @@ export default function p_NewRan() {
       text(' ');
       s.ran_willpower += random(5, 25);
       text(' ');
+    }
+    text('  ');
+    if (s.asex === 0 && s.ran_str > 55) {
+      s.ran_str = 55;
     }
     text('   ');
     if (
@@ -810,6 +856,7 @@ export default function p_NewRan() {
         'Vinter',
         'Holm',
         'Ask',
+        'af Klint',
         'Blomqvist',
         'Storm',
         'Frost',
@@ -959,6 +1006,8 @@ export default function p_NewRan() {
       s.ran_traitbrawler += either(0, 100);
       text(' ');
       s.ran_traitwarrior += either(0, 0, 0, 100);
+      text(' ');
+      s.ran_traitber += either(0, 0, 0, 0, 0, 100);
       text(' ');
       s.ran_traitscav += either(0, 100);
       text(' ');
@@ -1448,6 +1497,8 @@ export default function p_NewRan() {
         s.ran_traitaddictstr = 90;
         text(' ');
         s.ran_traitaddictgood = 1;
+        text(' ');
+        s.ran_traitber = 100;
         text(' ');
       }
       text(' ');
@@ -5666,11 +5717,11 @@ export default function p_NewRan() {
     text(' ');
   }
   text('  ');
-  if (s.adiplay === 171 || s.adisplay === 162) {
+  if (s.adisplay === 171 || s.adisplay === 162) {
     s.age += 5;
   }
   text(' ');
-  if (s.adiplay === 190) {
+  if (s.adisplay === 190) {
     s.age = random(38, 44);
   }
   text(' ');
@@ -6418,6 +6469,16 @@ export default function p_NewRan() {
       s.ran_height = random(196, 218);
       text(' ');
     }
+    text('  ');
+    if (s.adisplay === 340) {
+      text(' ');
+      s.ran_body = 6;
+      text(' ');
+      s.ran_we = random(65, 75);
+      text(' ');
+      s.ran_height = random(170, 176);
+      text(' ');
+    }
     text(' ');
   }
   text('   ');
@@ -6490,6 +6551,79 @@ export default function p_NewRan() {
     text(' ');
   }
   text('   ');
+  if (t.takenid === 373 || t.takenid === 374) {
+    text(' ');
+    if (t.takenid === 373) {
+      t.newaname = 'Darius';
+      t.newalast = 'Kroll';
+    }
+    text(' ');
+    if (t.takenid === 374) {
+      t.newaname = 'Magnus';
+      t.newalast = 'Voss';
+    }
+    text('  ');
+    s.ran_likesadist += 35;
+    s.ran_pussyxp += 85;
+    text(' ');
+    s.ran_str += 70;
+    s.ran_dex += 29;
+    s.ran_survival += 29;
+    text(' ');
+    s.ran_ranged += 35;
+    s.ran_melee += 55;
+    text(' ');
+    s.ran_traitwarrior += 80;
+    s.ran_traitbrawler += 80;
+    text(' ');
+    s.ran_traitcompany = 'Urban Titans';
+    s.aback5 = 'Urban Titans';
+    text(' ');
+    s.ran_traitweapon = 8;
+    s.ran_kind -= 10;
+    text(' ');
+    s.ran_himp = 1;
+    s.ran_maxstamina += 70;
+    text(' ');
+    s.aback = -70;
+    s.aback4 = -70;
+    s.ran_body = 8;
+    text(' ');
+    s.ran_traitber = 100;
+    text(' ');
+  }
+  text(' ');
+  if (t.takenid === 375) {
+    text(' ');
+    t.newaname = 'Ronan';
+    t.newalast = 'Harker';
+    text('  ');
+    s.ran_likesadist += 55;
+    s.ran_pussyxp += 85;
+    text(' ');
+    s.ran_str += 40;
+    s.ran_dex += 20;
+    text(' ');
+    s.ran_ranged += 55;
+    s.ran_melee += 25;
+    text(' ');
+    s.ran_traitwarrior += 80;
+    text(' ');
+    s.ran_traitcompany = 'Urban Titans';
+    s.aback5 = 'Urban Titans';
+    text(' ');
+    s.ran_traitweapon = 3;
+    s.ran_kind -= 9;
+    text(' ');
+    s.ran_himp = 1;
+    s.ran_maxstamina += 60;
+    text(' ');
+    s.aback = -70;
+    s.aback4 = -70;
+    s.ran_body = 7;
+    text(' ');
+  }
+  text('  ');
   if (t.takenid >= 1 && t.takenid <= 3) {
     text(' ');
     if (s.ran_ranged > 50) {
@@ -6554,20 +6688,12 @@ export default function p_NewRan() {
     s.ran_str = 120;
   }
   text(' ');
-  if (s.ran_dex >= 111) {
-    s.ran_dex = 110;
-  }
-  text(' ');
   if (s.ran_maxstamina >= 121) {
     s.ran_maxstamina = 120;
   }
   text(' ');
   if (s.ran_pussyxp >= 151) {
     s.ran_pussy = 150;
-  }
-  text(' ');
-  if (s.ran_melee >= 101) {
-    s.ran_melee = 100;
   }
   text(' ');
   if (s.ran_ranged >= 101) {

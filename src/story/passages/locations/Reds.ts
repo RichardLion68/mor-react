@@ -1,5 +1,5 @@
 // Migrated from Twine passage "Reds" (tags: gray nobr).
-import { el, hovertip, html, image, imageLink, include, s, show, t, text } from '../../api';
+import { el, hovertip, html, image, imageLink, include, s, setup, show, t, text } from '../../api';
 import { addmins } from '../../widgets';
 
 export const meta = { name: 'Reds', tags: ['gray', 'nobr'] };
@@ -93,6 +93,14 @@ export default function p_Reds() {
           }
           text(' ');
           include('FacEn');
+          text(' ');
+          if (setup.raanaLaraExpeditionStepV1697() >= 0 && setup.raanaLaraExpeditionStepV1697() <= 4) {
+            el('div', { class: 'lighthover', style: 'position:absolute;left:285px;top:145px' }, () => {
+              hovertip('Urban Titan hideout', () => {
+                imageLink(s.imgpath + 'Maps/poiicon.png', 'RaanaLaraRedhavenV1697');
+              });
+            });
+          }
           el('div', { class: 'kai' }, () => {
             if (s.daycount >= 80 && s.daycount <= 220) {
               el('div', { class: 'lighthover' }, () => {

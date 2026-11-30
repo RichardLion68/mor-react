@@ -8,9 +8,11 @@ import {
   html,
   include,
   link,
+  print,
   random,
   replace,
   s,
+  setup,
   show,
   t,
   text,
@@ -29,9 +31,7 @@ export default function p_Nursery2() {
   if (s.nursehappy === undefined) {
     s.nursehappy = 0;
   }
-  if (s.nursepage === undefined) {
-    s.nursepage = 1;
-  }
+  s.nursepage = Math.max(1, Math.min(setup.raanaNurseryPagesV16143(), Math.floor(Number(s.nursepage) || 1)));
   include('GirlCheck');
   el('div', { id: 'borderwrapeco' }, () => {
     el('div', { id: 'wrapper' }, () => {
@@ -55,7 +55,7 @@ export default function p_Nursery2() {
             html('<br>');
             el('div', { class: 'row' }, () => {
               el('div', { class: 'vendorleft' }, () => {
-                html('<div class="signvendor">Nannies</div>');
+                html('<div class="signvendor">Nannies / Mannies</div>');
                 t.nannynr = 0;
                 t.nancor = 0;
                 t.nankind = 0;
@@ -1352,17 +1352,121 @@ export default function p_Nursery2() {
                 });
               });
             }
-            el('div', { class: 'lowbottom ulsmall padd30right' }, () => {
-              if (s.nursepage === 1) {
-                link('Second room', 'Nursery2', () => {
-                  s.nursepage = 2;
-                });
-              } else {
-                link('First room', 'Nursery2', () => {
-                  s.nursepage = 1;
+            text(' ');
+            if (s.nursepage >= 3) {
+              text(' ');
+              for (t.raanaNurseryRow = 0; t.raanaNurseryRow < 3; t.raanaNurseryRow++) {
+                html('<br><br>');
+                el('div', { class: 'row padd30right' }, () => {
+                  for (t.raanaNurseryCol = 0; t.raanaNurseryCol < 3; t.raanaNurseryCol++) {
+                    text(' ');
+                    t.slotcheck = (s.nursepage - 1) * 9 + t.raanaNurseryRow * 3 + t.raanaNurseryCol + 1;
+                    text(' ');
+                    t.slotted = 'slot' + t.slotcheck;
+                    text(' ');
+                    t.raanaNurseryCard = s.nursery[t.slotted];
+                    text(' ');
+                    if (t.raanaNurseryCard) {
+                      text(' ');
+                      t.state = t.raanaNurseryCard.state;
+                      text(' ');
+                      t.beauty = t.raanaNurseryCard.beauty;
+                      text(' ');
+                      t.smart = t.raanaNurseryCard.smart;
+                      text(' ');
+                      t.phys = t.raanaNurseryCard.phys;
+                      text(' ');
+                      t.nimble = t.raanaNurseryCard.nimble;
+                      text(' ');
+                      t.name = t.raanaNurseryCard.name;
+                      text(' ');
+                      t.mother = t.raanaNurseryCard.mother;
+                      text(' ');
+                      t.age = t.raanaNurseryCard.age;
+                      text(' ');
+                      t.sex = t.raanaNurseryCard.sex;
+                      text(' ');
+                      t.dis = t.raanaNurseryCard.dis;
+                      text(' ');
+                      t.numerial = String(t.slotcheck);
+                      text(' ');
+                      capture(['slotted _slotcheck'], () => {
+                        include('BabySlot');
+                      });
+                      text(' ');
+                    }
+                    text(' ');
+                  }
                 });
               }
-            });
+              text(' ');
+            }
+            text('   ');
+            el(
+              'div',
+              {
+                id: 'raana-nursery-controls',
+                style:
+                  'position:absolute;bottom:35px;left:0;right:30px;display:flex;align-items:center;justify-content:center;gap:24px;text-align:center;',
+              },
+              () => {
+                el(
+                  'div',
+                  {
+                    class: 'ulsmall',
+                    style:
+                      'width:150px;margin:0;padding:0;border:0;box-shadow:none;background:none;opacity:1;line-height:18px;',
+                  },
+                  () => {
+                    if (s.nursepage > 1) {
+                      action('Previous room', () => {
+                        s.nursepage -= 1;
+                        goto('Nursery2');
+                      });
+                    } else {
+                      html('<p class="ulsmallused">Previous room</p>');
+                    }
+                    el(
+                      'div',
+                      { style: 'font-weight:normal;letter-spacing:normal;text-transform:none;color:black;' },
+                      () => {
+                        text('Room ');
+                        show(s.nursepage, '$nursepage');
+                        text(' / ');
+                        print(setup.raanaNurseryPagesV16143());
+                      },
+                    );
+                    if (s.nursepage < setup.raanaNurseryPagesV16143()) {
+                      action('Next room', () => {
+                        s.nursepage += 1;
+                        goto('Nursery2');
+                      });
+                    } else {
+                      html('<p class="ulsmallused">Next room</p>');
+                    }
+                  },
+                );
+                el(
+                  'div',
+                  {
+                    class: 'ulsmall',
+                    style:
+                      'width:150px;margin:0;padding:0;border:0;box-shadow:none;background:none;opacity:1;line-height:20px;',
+                  },
+                  () => {
+                    if (s.cash >= 100000) {
+                      action('Expand Nursery ($100,000)', () => {
+                        setup.raanaNurseryExpandV16143();
+                        goto('Nursery2');
+                      });
+                    } else {
+                      html('<p class="ulsmallused">Expand Nursery ($100,000)</p>');
+                    }
+                  },
+                );
+              },
+            );
+            text(' ');
             include('NewSounds');
             text('  ');
           }

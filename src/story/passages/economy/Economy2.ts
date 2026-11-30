@@ -1,11 +1,13 @@
 // Migrated from Twine passage "Economy2" (tags: nobr).
-import { include, s, t, text, values } from '../../api';
+import { include, random, s, setup, t, text, values } from '../../api';
 import { spyWagesPerDay } from '../../lib/spy';
 
 export const meta = { name: 'Economy2', tags: ['nobr'] };
 
 export default function p_Economy2() {
   include('MCPower');
+  text('  ');
+  setup.raanaEnsureLoyalty();
   text(' ');
   if (s.marsband1 >= 1 || s.marsband2 >= 1 || s.marsband3 >= 1) {
     text(' ');
@@ -86,6 +88,22 @@ export default function p_Economy2() {
   t.infexfood = 0;
   text(' ');
   t.otherincshow = 0;
+  text('  ');
+  t.raanaInfirmaryIncome = setup.raanaGarrisonInfirmaryIncomeV1648();
+  text(' ');
+  s.cashtot += t.raanaInfirmaryIncome;
+  t.otherincshow += t.raanaInfirmaryIncome;
+  text('  ');
+  if (
+    s.raanaNeighbor !== undefined &&
+    s.raanaNeighbor.ninaChoice === 'skyguard' &&
+    s.raanaNeighbor.ninaSkyguardVisitDone === true
+  ) {
+    text(' ');
+    s.cashtot += 200;
+    t.otherincshow += 200;
+    text(' ');
+  }
   text(' ');
   t.issidpay = 0;
   text(' ');
@@ -173,6 +191,14 @@ export default function p_Economy2() {
   text(' ');
   t.aesirfac = 0;
   text(' ');
+  t.raanaAesirFac = 0;
+  text(' ');
+  t.raanaCykerFac = 0;
+  text(' ');
+  t.raanaRepublicFac = 0;
+  text(' ');
+  t.raanaCatholicBase = 0;
+  text(' ');
   t.kymfac = 0;
   text(' ');
   t.prefac = 0;
@@ -238,6 +264,8 @@ export default function p_Economy2() {
   t.reptax = 0;
   text(' ');
   t.valgardinc = 0;
+  text(' ');
+  t.docshow = 0;
   text('  ');
   t.taxshow = 10;
   text(' ');
@@ -935,6 +963,33 @@ export default function p_Economy2() {
       text(' ');
     }
     text('  ');
+    if (s.manout !== undefined && s.manout.built === 1) {
+      text(' ');
+      t.mainshow += 20;
+      s.cashtot -= 20;
+      text(' ');
+      if (s.manout.dorm >= 1) {
+        t.mainshow += 20;
+        s.cashtot -= 20;
+      }
+      text(' ');
+      if (s.manout.walls >= 0) {
+        t.mainshow += 20;
+        s.cashtot -= 20;
+      }
+      text(' ');
+      if (s.manout.walls >= 1) {
+        t.mainshow += 20;
+        s.cashtot -= 20;
+      }
+      text(' ');
+      if (s.manout.walls >= 2) {
+        t.mainshow += 20;
+        s.cashtot -= 20;
+      }
+      text(' ');
+    }
+    text('  ');
     if (s.mch.yardslot7.type === 14) {
       text(' ');
       t.mainshow += 25;
@@ -987,6 +1042,13 @@ export default function p_Economy2() {
       text(' ');
     }
     text('  ');
+  }
+  text('  ');
+  if (setup.raanaGarrisonRenovatedV1643() === true) {
+    text(' ');
+    t.mainshow += 250;
+    s.cashtot -= 250;
+    text(' ');
   }
   text(' ');
   t.drainshow += t.mainshow;
@@ -1062,6 +1124,38 @@ export default function p_Economy2() {
     s.credtot += 5;
     text(' ');
     t.titleinfshow += 5;
+    text(' ');
+  }
+  text('  ');
+  if (s.docrep >= 30) {
+    text(' ');
+    s.credtot += 3;
+    text(' ');
+    t.titleinfshow += 3;
+    text(' ');
+  }
+  text(' ');
+  if (s.docrep >= 150) {
+    text(' ');
+    s.credtot += 3;
+    text(' ');
+    t.titleinfshow += 3;
+    text(' ');
+  }
+  text(' ');
+  if (s.docrep >= 300) {
+    text(' ');
+    s.credtot += 4;
+    text(' ');
+    t.titleinfshow += 4;
+    text(' ');
+  }
+  text(' ');
+  if (s.docrep >= 1000) {
+    text(' ');
+    s.credtot += 15;
+    text(' ');
+    t.titleinfshow += 15;
     text(' ');
   }
   text('  ');
@@ -1583,6 +1677,12 @@ export default function p_Economy2() {
         text(' ');
       }
       text(' ');
+      t.islamfac *= setup.raanaLoyaltyMultiplier('caliphate');
+      text(' ');
+      if (setup.raanaWarBlocksFactionBenefits('caliphate')) {
+        t.islamfac = 0;
+      }
+      text(' ');
       t.islamfac = Math.round(t.islamfac);
       text(' ');
       s.cashtot += t.islamfac;
@@ -1641,14 +1741,23 @@ export default function p_Economy2() {
         text(' ');
       }
       text(' ');
+      t.carozzabus *= setup.raanaLoyaltyMultiplier('carozza');
+      text(' ');
+      if (setup.raanaWarBlocksFactionBenefits('carozza')) {
+        t.carozzabus = 0;
+      }
+      text(' ');
+      t.carozzabus = Math.round(t.carozzabus);
+      text(' ');
       s.cashtot += t.carozzabus;
       text(' ');
       t.busshow += t.carozzabus;
       text(' ');
-      if (s.rebbus2 >= 1) {
-        s.cashtot += s.faction.mob.standing;
-        t.busshow += s.faction.mob.standing;
-        t.carozzabus += s.faction.mob.standing;
+      if (s.rebbus2 >= 1 && setup.raanaWarBlocksFactionBenefits('carozza') === false) {
+        t.raanaCarozzaExtra = Math.round(s.faction.mob.standing * setup.raanaLoyaltyMultiplier('carozza'));
+        s.cashtot += t.raanaCarozzaExtra;
+        t.busshow += t.raanaCarozzaExtra;
+        t.carozzabus += t.raanaCarozzaExtra;
       }
       text(' ');
     }
@@ -1759,7 +1868,7 @@ export default function p_Economy2() {
     }
     text(' ');
   }
-  text('  ');
+  text('   ');
   if (s.faction !== undefined) {
     text(' ');
     if (s.faction.ikaanos.control >= 20 && t.busshow >= 50 && s.mctraitpin !== 100) {
@@ -1779,6 +1888,10 @@ export default function p_Economy2() {
       }
       text('  ');
       t.standbus = Math.round(t.standbus);
+      text(' ');
+      if (setup.raanaWarBlocksFactionBenefits('republic')) {
+        t.standbus = 0;
+      }
       text(' ');
       if (t.standbus >= 1) {
         s.cashtot += t.standbus;
@@ -1876,6 +1989,12 @@ export default function p_Economy2() {
         t.cathfac *= 0.75;
       }
       text(' ');
+      t.cathfac *= setup.raanaLoyaltyMultiplier('catholic');
+      text(' ');
+      if (setup.raanaWarBlocksFactionBenefits('catholic')) {
+        t.cathfac = 0;
+      }
+      text(' ');
       t.cathfac = Math.round(t.cathfac);
       text(' ');
       if (t.cathfac < 0) {
@@ -1956,35 +2075,80 @@ export default function p_Economy2() {
         t.valgardinc *= 1.2;
       }
       text(' ');
+      t.valgardinc *= setup.raanaLoyaltyMultiplier('aesir');
+      text(' ');
+      if (setup.raanaWarBlocksFactionBenefits('aesir')) {
+        t.valgardinc = 0;
+      }
+      text(' ');
+      t.valgardinc = Math.round(t.valgardinc);
+      text(' ');
       s.cashtot += t.valgardinc;
       text(' ');
       t.busshow += t.valgardinc;
       text(' ');
     }
-    text('    ');
-    if (s.faction.muslim.standing >= 100) {
-      t.islamfac = s.faction.muslim.power * 2;
+    text('      ');
+    if (s.faction.viking.standing >= 100 && setup.raanaWarBlocksFactionBenefits('aesir') === false) {
+      text(' ');
+      t.raanaAesirFac = Math.round(s.faction.viking.power * 2 * setup.raanaLoyaltyMultiplier('aesir'));
+      text(' ');
+      s.cashtot += t.raanaAesirFac;
+      t.busshow += t.raanaAesirFac;
+      text(' ');
+    }
+    text(' ');
+    if (s.faction.cyker.standing >= 100 && setup.raanaWarBlocksFactionBenefits('cyker') === false) {
+      text(' ');
+      t.raanaCykerFac = Math.round(s.faction.cyker.power * 2 * setup.raanaLoyaltyMultiplier('cyker'));
+      text(' ');
+      s.cashtot += t.raanaCykerFac;
+      t.busshow += t.raanaCykerFac;
+      text(' ');
+    }
+    text(' ');
+    if (s.faction.ikaanos.standing >= 100 && setup.raanaWarBlocksFactionBenefits('republic') === false) {
+      text(' ');
+      t.raanaRepublicFac = Math.round(s.faction.ikaanos.power * 2);
+      text(' ');
+      s.cashtot += t.raanaRepublicFac;
+      t.busshow += t.raanaRepublicFac;
+      text(' ');
+    }
+    text(' ');
+    if (s.faction.christian.standing >= 100 && setup.raanaWarBlocksFactionBenefits('catholic') === false) {
+      text(' ');
+      t.raanaCatholicBase = Math.round(s.faction.christian.power * 2 * setup.raanaLoyaltyMultiplier('catholic'));
+      text(' ');
+      s.cashtot += t.raanaCatholicBase;
+      t.busshow += t.raanaCatholicBase;
+      t.cathfac += t.raanaCatholicBase;
+      text(' ');
+    }
+    text(' ');
+    if (s.faction.muslim.standing >= 100 && setup.raanaWarBlocksFactionBenefits('caliphate') === false) {
+      t.islamfac = Math.round(s.faction.muslim.power * 2 * setup.raanaLoyaltyMultiplier('caliphate'));
       s.cashtot += t.islamfac;
       t.busshow += t.islamfac;
       t.facinf += s.faction.muslim.power;
     }
     text(' ');
-    if (s.faction.kymanto.standing >= 100) {
-      t.kymfac = s.faction.kymanto.power * 2;
+    if (s.faction.kymanto.standing >= 100 && setup.raanaWarBlocksFactionBenefits('kymanto') === false) {
+      t.kymfac = Math.round(s.faction.kymanto.power * 2 * setup.raanaLoyaltyMultiplier('kymanto'));
       s.cashtot += t.kymfac;
       t.busshow += t.kymfac;
       t.facinf += s.faction.kymanto.power;
     }
     text(' ');
-    if (s.faction.preacher.standing >= 100) {
-      t.prefac = s.faction.preacher.power * 2;
+    if (s.faction.preacher.standing >= 100 && setup.raanaWarBlocksFactionBenefits('preacher') === false) {
+      t.prefac = Math.round(s.faction.preacher.power * 2 * setup.raanaLoyaltyMultiplier('preacher'));
       s.cashtot += t.prefac;
       t.busshow += t.prefac;
       t.facinf += s.faction.preacher.power;
     }
     text(' ');
-    if (s.faction.his.standing >= 100) {
-      t.hisfac = s.faction.his.power * 2;
+    if (s.faction.his.standing >= 100 && setup.raanaWarBlocksFactionBenefits('whitehaven') === false) {
+      t.hisfac = Math.round(s.faction.his.power * 2 * setup.raanaLoyaltyMultiplier('whitehaven'));
       s.cashtot += t.hisfac;
       t.busshow += t.hisfac;
       t.facinf += s.faction.his.power;
@@ -2027,6 +2191,14 @@ export default function p_Economy2() {
         }
         text(' ');
       }
+      text(' ');
+      t.banditfac *= setup.raanaLoyaltyMultiplier('underworld');
+      text(' ');
+      if (setup.raanaWarBlocksFactionBenefits('underworld')) {
+        t.banditfac = 0;
+      }
+      text(' ');
+      t.banditfac = Math.round(t.banditfac);
       text(' ');
       s.cashtot += t.banditfac;
       text(' ');
@@ -2244,6 +2416,17 @@ export default function p_Economy2() {
     }
     text(' ');
   }
+  text(' ');
+  t.raanaHeirIncomeV16143 = 0;
+  text(' ');
+  if (t.showpro !== true) {
+    text(' ');
+    t.raanaHeirIncomeV16143 = setup.raanaHeirIncomeV16143(s.cleanbus);
+    text(' ');
+    t.busshow += t.raanaHeirIncomeV16143;
+    s.cashtot += t.raanaHeirIncomeV16143;
+    text(' ');
+  }
   text('  ');
   if (s.npc.av27.state >= 1) {
     t.mercinfshow += 3;
@@ -2331,11 +2514,79 @@ export default function p_Economy2() {
     t.acainfshow += 2;
     s.credtot += 2;
   }
-  text('  ');
+  text(' ');
   for (t.testnpc of values(s.npc)) {
     text(' ');
     if (t.testnpc.state >= 1) {
-      text(' ');
+      text('  ');
+      if (t.testnpc.dayblock === 33) {
+        text(' ');
+        s.cashtot += 90;
+        text(' ');
+        t.docshow += 90;
+        text(' ');
+        if (t.testnpc.tech >= 80) {
+          s.cashtot += 5;
+          t.docshow += 5;
+        }
+        text(' ');
+        if (t.testnpc.discipline >= 80) {
+          s.cashtot += 15;
+          t.docshow += 15;
+        }
+        text(' ');
+        if (t.testnpc.prest >= 100) {
+          s.cashtot += 5;
+          t.docshow += 5;
+        }
+        text(' ');
+        if (t.testnpc.prest >= 300) {
+          s.cashtot += 25;
+          t.docshow += 25;
+        }
+        text(' ');
+        if (t.testnpc.docrep >= 1) {
+          s.cashtot += t.testnpc.docrep;
+          t.docshow += t.testnpc.docrep;
+        }
+        text(' ');
+        if (t.testnpc.med >= 90) {
+          s.cashtot += 15;
+          t.docshow += 15;
+        }
+        text(' ');
+        if (t.testnpc.med >= 100) {
+          s.cashtot += 25;
+          t.docshow += 25;
+        }
+        text(' ');
+        if (t.testnpc.med >= 120) {
+          s.cashtot += 100;
+          t.docshow += 100;
+        }
+        text('  ');
+        if (t.testnpc.girlid === 13 && s.quest_cat >= 24 && s.quest_cat <= 25) {
+          t.docshow += 100;
+          text(' ');
+          s.cashtot += 100;
+        }
+        text(' ');
+      }
+      text('  ');
+      if (t.testnpc.dayblock === 29) {
+        text(' ');
+        s.cashtot += 55;
+        text(' ');
+        t.docshow += 55;
+        text('  ');
+        if (t.testnpc.girlid === 13 && s.quest_cat >= 24 && s.quest_cat <= 25) {
+          t.docshow += 45;
+          text(' ');
+          s.cashtot += 45;
+        }
+        text(' ');
+      }
+      text('  ');
       if (t.testnpc.program <= 3 && t.testnpc.program >= 1) {
         s.cashtot -= 60;
         t.slothershow += 60;
@@ -2662,6 +2913,19 @@ export default function p_Economy2() {
         t.laborshow += 40;
       }
       text('  ');
+      if (t.testnpc.dayblock === 706) {
+        text(' ');
+        if (t.testnpc.raanaStreetIncome === undefined) {
+          t.testnpc.raanaStreetIncome = 0;
+        }
+        text(' ');
+        t.streetCash = Math.max(0, Math.round(Number(t.testnpc.raanaStreetIncome)));
+        text(' ');
+        s.cashtot += t.streetCash;
+        t.laborshow += t.streetCash;
+        text(' ');
+      }
+      text('  ');
       if (t.testnpc.dayblock === 10) {
         text(' ');
         s.cashtot += 150;
@@ -2683,6 +2947,8 @@ export default function p_Economy2() {
         }
         text('  ');
         t.additional = 0;
+        text('  ');
+        t.additional += setup.raanaTeenNewLifePerformanceBonusV1608(t.testnpc);
         text(' ');
         if (t.testnpc.singing >= 120) {
           text(' ');
@@ -2822,6 +3088,10 @@ export default function p_Economy2() {
           text(' ');
           t.totgold *= 2;
           text(' ');
+        }
+        text('  ');
+        if (setup.raanaTeenSubmissiveIncomeMultiplierV1608(t.testnpc) === 2) {
+          t.totgold *= 2;
         }
         text(' ');
         t.totgold = Math.round(t.totgold);
@@ -3052,170 +3322,424 @@ export default function p_Economy2() {
   text('   ');
   if (s.mch !== undefined) {
     text(' ');
-    if (s.mch.yardslot10.type === 16 && s.mch.yardslot10.setting1 === 0) {
+    if (setup.raanaExpandedEnabledV1677('mines')) {
       text(' ');
-      t.fyield = 10;
-      text('  ');
-      include('MineYield');
-      text(' ');
-      t.mainshow += t.minemain;
-      text(' ');
-      s.cashtot -= t.minemain;
-      text(' ');
-      t.drainshow += t.minemain;
-      text(' ');
-      if (t.chgard === true) {
-        text('   ');
-        if (s.mch.yardslot10.level2 >= 1) {
+      if (s.mch.yardslot10.type === 16 && s.mch.yardslot10.setting1 === 0) {
+        text(' ');
+        t.fyield = 10;
+        text('  ');
+        include('MineYield');
+        text(' ');
+        t.mainshow += t.minemain;
+        text(' ');
+        s.cashtot -= t.minemain;
+        text(' ');
+        t.drainshow += t.minemain;
+        text(' ');
+        if (t.chgard === true) {
+          text('    ');
+          t.raanaKahillGoldProd = Math.round(t.prod * 0.75);
           text(' ');
-          if (s.mch.yardslot10.silveroreav >= 1) {
-            s.mch.yardslot10.silver += t.prod;
+          t.raanaKahillGoldOreProd = Math.round(t.prod2 * 0.75);
+          text(' ');
+          if (s.mch.yardslot10.level2 >= 1) {
+            text(' ');
+            if (s.mch.yardslot10.reserved1 >= 1) {
+              text('  ');
+              if (s.mch.yardslot10.silveroreav >= 1) {
+                s.silver += t.prod;
+              }
+              text(' ');
+              if (s.mch.yardslot10.goldoreav >= 1) {
+                s.gold += t.raanaKahillGoldProd;
+              }
+              text(' ');
+            } else {
+              text('  ');
+              if (s.mch.yardslot10.silveroreav >= 1) {
+                s.mch.yardslot10.silver += t.prod;
+              }
+              text(' ');
+              if (s.mch.yardslot10.goldoreav >= 1) {
+                s.mch.yardslot10.gold += t.raanaKahillGoldProd;
+              }
+              text(' ');
+            }
+            text(' ');
+          } else {
+            text('  ');
+            if (s.mch.yardslot10.reserved1 >= 1) {
+              text('  ');
+              if (s.mch.yardslot10.silveroreav >= 1) {
+                s.silverore += t.prod2;
+              }
+              text(' ');
+              if (s.mch.yardslot10.goldoreav >= 1) {
+                s.goldore += t.raanaKahillGoldOreProd;
+              }
+              text(' ');
+            } else {
+              text('  ');
+              if (s.mch.yardslot10.silveroreav >= 1) {
+                s.mch.yardslot10.silverore += t.prod2;
+              }
+              text(' ');
+              if (s.mch.yardslot10.goldoreav >= 1) {
+                s.mch.yardslot10.goldore += t.raanaKahillGoldOreProd;
+              }
+              text(' ');
+            }
+            text(' ');
           }
-          text(' ');
-          if (s.mch.yardslot10.goldoreav >= 1) {
-            s.mch.yardslot10.gold += t.prod;
-          }
-          text(' ');
-        } else {
           text('  ');
           if (s.mch.yardslot10.silveroreav >= 1) {
-            s.mch.yardslot10.silverore += t.prod2;
+            s.mch.yardslot10.silveroreav -= t.prod2;
           }
           text(' ');
           if (s.mch.yardslot10.goldoreav >= 1) {
-            s.mch.yardslot10.goldore += t.prod2;
+            s.mch.yardslot10.goldoreav -= t.prod2;
+          }
+          text(' ');
+          if (s.mch.yardslot10.silveroreav < 0) {
+            s.mch.yardslot10.silveroreav = 0;
+          }
+          text(' ');
+          if (s.mch.yardslot10.goldoreav < 0) {
+            s.mch.yardslot10.goldoreav = 0;
+          }
+          text('  ');
+          t.raanaGemRoll = random(1, 70);
+          text(' ');
+          if (t.raanaGemRoll === 1) {
+            s.mch.yardslot10.emerald += random(1, 3);
+          }
+          text(' ');
+          t.raanaGemRoll = random(1, 180);
+          text(' ');
+          if (t.raanaGemRoll === 1) {
+            s.mch.yardslot10.diamond += random(1, 3);
+          }
+          text(' ');
+          t.raanaGemRoll = random(1, 400);
+          text(' ');
+          if (t.raanaGemRoll === 1) {
+            s.mch.yardslot10.embryl += random(1, 3);
+          }
+          text('  ');
+          if (s.mch.yardslot10.level2 >= 1) {
+            text(' ');
+            if (s.mch.yardslot10.silverore >= 1) {
+              s.mch.yardslot10.silverore *= 0.1;
+              s.mch.yardslot10.silverore = Math.round(s.mch.yardslot10.silverore);
+              s.mch.yardslot10.silver += s.mch.yardslot10.silverore;
+            }
+            text(' ');
+            if (s.mch.yardslot10.goldore >= 1) {
+              s.mch.yardslot10.goldore *= 0.1;
+              s.mch.yardslot10.goldore = Math.round(s.mch.yardslot10.goldore);
+              s.mch.yardslot10.gold += s.mch.yardslot10.goldore;
+            }
+            text(' ');
+          }
+          text(' ');
+          if (t.escaroll <= 1 && s.mch.yardslot10.other5 >= 5) {
+            s.mch.yardslot10.other5 -= 1;
           }
           text(' ');
         }
         text('  ');
-        if (s.mch.yardslot10.silveroreav >= 1) {
-          s.mch.yardslot10.silveroreav -= t.prod2;
-        }
+      }
+      text('  ');
+      if (s.mch.yardslot11.type === 16 && s.mch.yardslot11.setting1 === 0 && s.silfen5 === undefined) {
         text(' ');
-        if (s.mch.yardslot10.goldoreav >= 1) {
-          s.mch.yardslot10.goldoreav -= t.prod2;
-        }
-        text(' ');
-        if (s.mch.yardslot10.silveroreav < 0) {
-          s.mch.yardslot10.silveroreav = 0;
-        }
-        text(' ');
-        if (s.mch.yardslot10.goldoreav < 0) {
-          s.mch.yardslot10.goldoreav = 0;
-        }
-        text(' ');
-        s.mch.yardslot10.emerald += t.emyield;
-        text(' ');
-        s.mch.yardslot10.diamond += t.diyield;
-        text(' ');
-        s.mch.yardslot10.embryl += t.embyield;
+        t.fyield = 11;
         text('  ');
-        if (s.mch.yardslot10.level2 >= 1) {
-          text(' ');
-          if (s.mch.yardslot10.silverore >= 1) {
-            s.mch.yardslot10.silverore *= 0.1;
-            s.mch.yardslot10.silverore = Math.round(s.mch.yardslot10.silverore);
-            s.mch.yardslot10.silver += s.mch.yardslot10.silverore;
+        include('MineYield');
+        text(' ');
+        t.mainshow += t.minemain;
+        text(' ');
+        s.cashtot -= t.minemain;
+        text(' ');
+        t.drainshow += t.minemain;
+        text(' ');
+        if (t.chgard === true) {
+          text('   ');
+          if (s.mch.yardslot11.level2 >= 1) {
+            text(' ');
+            if (s.mch.yardslot11.reserved1 >= 1) {
+              text('  ');
+              if (s.mch.yardslot11.ironoreav >= 1) {
+                s.steel += t.prod;
+              }
+              text(' ');
+              if (s.mch.yardslot11.copperoreav >= 1) {
+                s.copper += t.prod;
+              }
+              text(' ');
+            } else {
+              text('  ');
+              if (s.mch.yardslot11.ironoreav >= 1) {
+                s.mch.yardslot11.iron += t.prod;
+              }
+              text(' ');
+              if (s.mch.yardslot11.copperoreav >= 1) {
+                s.mch.yardslot11.copper += t.prod;
+              }
+              text(' ');
+            }
+            text(' ');
+          } else {
+            text('  ');
+            if (s.mch.yardslot11.reserved1 >= 1) {
+              text('  ');
+              if (s.mch.yardslot11.ironoreav >= 1) {
+                s.ironore += t.prod2;
+              }
+              text(' ');
+              if (s.mch.yardslot11.copperoreav >= 1) {
+                s.copperore += t.prod2;
+              }
+              text(' ');
+            } else {
+              text('  ');
+              if (s.mch.yardslot11.ironoreav >= 1) {
+                s.mch.yardslot11.ironore += t.prod2;
+              }
+              text(' ');
+              if (s.mch.yardslot11.copperoreav >= 1) {
+                s.mch.yardslot11.copperore += t.prod2;
+              }
+              text(' ');
+            }
+            text(' ');
+          }
+          text('  ');
+          if (s.mch.yardslot11.ironoreav >= 1) {
+            s.mch.yardslot11.ironoreav -= t.prod2;
           }
           text(' ');
-          if (s.mch.yardslot10.goldore >= 1) {
-            s.mch.yardslot10.goldore *= 0.1;
-            s.mch.yardslot10.goldore = Math.round(s.mch.yardslot10.goldore);
-            s.mch.yardslot10.gold += s.mch.yardslot10.goldore;
+          if (s.mch.yardslot11.copperoreav >= 1) {
+            s.mch.yardslot11.copperoreav -= t.prod2;
+          }
+          text(' ');
+          if (s.mch.yardslot11.ironoreav < 0) {
+            s.mch.yardslot11.ironoreav = 0;
+          }
+          text(' ');
+          if (s.mch.yardslot11.copperoreav < 0) {
+            s.mch.yardslot11.copperoreav = 0;
+          }
+          text('  ');
+          t.raanaGemRoll = random(1, 70);
+          text(' ');
+          if (t.raanaGemRoll === 1) {
+            s.mch.yardslot11.emerald += random(1, 3);
+          }
+          text(' ');
+          t.raanaGemRoll = random(1, 180);
+          text(' ');
+          if (t.raanaGemRoll === 1) {
+            s.mch.yardslot11.diamond += random(1, 3);
+          }
+          text(' ');
+          t.raanaGemRoll = random(1, 400);
+          text(' ');
+          if (t.raanaGemRoll === 1) {
+            s.mch.yardslot11.embryl += random(1, 3);
+          }
+          text('  ');
+          if (s.mch.yardslot11.level2 >= 1) {
+            text(' ');
+            if (s.mch.yardslot11.ironore >= 1) {
+              s.mch.yardslot11.ironore *= 0.1;
+              s.mch.yardslot11.ironore = Math.round(s.mch.yardslot11.ironore);
+              s.mch.yardslot11.iron += s.mch.yardslot11.ironore;
+            }
+            text(' ');
+            if (s.mch.yardslot11.copperore >= 1) {
+              s.mch.yardslot11.copperore *= 0.1;
+              s.mch.yardslot11.copperore = Math.round(s.mch.yardslot11.copperore);
+              s.mch.yardslot11.copper += s.mch.yardslot11.copperore;
+            }
+            text(' ');
+          }
+          text(' ');
+          if (t.escaroll <= 1 && s.mch.yardslot11.other5 >= 5) {
+            s.mch.yardslot11.other5 -= 1;
           }
           text(' ');
         }
+        text('  ');
+      }
+      text('  ');
+    } else {
+      text(' ');
+      if (s.mch.yardslot10.type === 16 && s.mch.yardslot10.setting1 === 0) {
         text(' ');
-        if (t.escaroll <= 1 && s.mch.yardslot10.other5 >= 5) {
-          s.mch.yardslot10.other5 -= 1;
+        t.fyield = 10;
+        text('  ');
+        include('MineYield');
+        text(' ');
+        t.mainshow += t.minemain;
+        text(' ');
+        s.cashtot -= t.minemain;
+        text(' ');
+        t.drainshow += t.minemain;
+        text(' ');
+        if (t.chgard === true) {
+          text('   ');
+          if (s.mch.yardslot10.level2 >= 1) {
+            text(' ');
+            if (s.mch.yardslot10.silveroreav >= 1) {
+              s.mch.yardslot10.silver += t.prod;
+            }
+            text(' ');
+            if (s.mch.yardslot10.goldoreav >= 1) {
+              s.mch.yardslot10.gold += t.prod;
+            }
+            text(' ');
+          } else {
+            text('  ');
+            if (s.mch.yardslot10.silveroreav >= 1) {
+              s.mch.yardslot10.silverore += t.prod2;
+            }
+            text(' ');
+            if (s.mch.yardslot10.goldoreav >= 1) {
+              s.mch.yardslot10.goldore += t.prod2;
+            }
+            text(' ');
+          }
+          text('  ');
+          if (s.mch.yardslot10.silveroreav >= 1) {
+            s.mch.yardslot10.silveroreav -= t.prod2;
+          }
+          text(' ');
+          if (s.mch.yardslot10.goldoreav >= 1) {
+            s.mch.yardslot10.goldoreav -= t.prod2;
+          }
+          text(' ');
+          if (s.mch.yardslot10.silveroreav < 0) {
+            s.mch.yardslot10.silveroreav = 0;
+          }
+          text(' ');
+          if (s.mch.yardslot10.goldoreav < 0) {
+            s.mch.yardslot10.goldoreav = 0;
+          }
+          text(' ');
+          s.mch.yardslot10.emerald += t.emyield;
+          text(' ');
+          s.mch.yardslot10.diamond += t.diyield;
+          text(' ');
+          s.mch.yardslot10.embryl += t.embyield;
+          text('  ');
+          if (s.mch.yardslot10.level2 >= 1) {
+            text(' ');
+            if (s.mch.yardslot10.silverore >= 1) {
+              s.mch.yardslot10.silverore *= 0.1;
+              s.mch.yardslot10.silverore = Math.round(s.mch.yardslot10.silverore);
+              s.mch.yardslot10.silver += s.mch.yardslot10.silverore;
+            }
+            text(' ');
+            if (s.mch.yardslot10.goldore >= 1) {
+              s.mch.yardslot10.goldore *= 0.1;
+              s.mch.yardslot10.goldore = Math.round(s.mch.yardslot10.goldore);
+              s.mch.yardslot10.gold += s.mch.yardslot10.goldore;
+            }
+            text(' ');
+          }
+          text(' ');
+          if (t.escaroll <= 1 && s.mch.yardslot10.other5 >= 5) {
+            s.mch.yardslot10.other5 -= 1;
+          }
+          text(' ');
         }
+        text('  ');
+      }
+      text('  ');
+      if (s.mch.yardslot11.type === 16 && s.mch.yardslot11.setting1 === 0 && s.silfen5 === undefined) {
         text(' ');
+        t.fyield = 11;
+        text('  ');
+        include('MineYield');
+        text(' ');
+        t.mainshow += t.minemain;
+        text(' ');
+        s.cashtot -= t.minemain;
+        text(' ');
+        t.drainshow += t.minemain;
+        text(' ');
+        if (t.chgard === true) {
+          text('   ');
+          if (s.mch.yardslot11.level2 >= 1) {
+            text(' ');
+            if (s.mch.yardslot11.ironoreav >= 1) {
+              s.mch.yardslot11.iron += t.prod;
+            }
+            text(' ');
+            if (s.mch.yardslot11.copperoreav >= 1) {
+              s.mch.yardslot11.copper += t.prod;
+            }
+            text(' ');
+          } else {
+            text('  ');
+            if (s.mch.yardslot11.ironoreav >= 1) {
+              s.mch.yardslot11.ironore += t.prod2;
+            }
+            text(' ');
+            if (s.mch.yardslot11.copperoreav >= 1) {
+              s.mch.yardslot11.copperore += t.prod2;
+            }
+            text(' ');
+          }
+          text('  ');
+          if (s.mch.yardslot11.ironoreav >= 1) {
+            s.mch.yardslot11.ironoreav -= t.prod2;
+          }
+          text(' ');
+          if (s.mch.yardslot11.copperoreav >= 1) {
+            s.mch.yardslot11.copperoreav -= t.prod2;
+          }
+          text(' ');
+          if (s.mch.yardslot11.ironoreav < 0) {
+            s.mch.yardslot11.ironoreav = 0;
+          }
+          text(' ');
+          if (s.mch.yardslot11.copperoreav < 0) {
+            s.mch.yardslot11.copperoreav = 0;
+          }
+          text(' ');
+          s.mch.yardslot11.emerald += t.emyield;
+          text(' ');
+          s.mch.yardslot11.diamond += t.diyield;
+          text(' ');
+          s.mch.yardslot11.embryl += t.embyield;
+          text('  ');
+          if (s.mch.yardslot11.level2 >= 1) {
+            text(' ');
+            if (s.mch.yardslot11.ironore >= 1) {
+              s.mch.yardslot11.ironore *= 0.1;
+              s.mch.yardslot11.ironore = Math.round(s.mch.yardslot11.ironore);
+              s.mch.yardslot11.iron += s.mch.yardslot11.ironore;
+            }
+            text(' ');
+            if (s.mch.yardslot11.copperore >= 1) {
+              s.mch.yardslot11.copperore *= 0.1;
+              s.mch.yardslot11.copperore = Math.round(s.mch.yardslot11.copperore);
+              s.mch.yardslot11.copper += s.mch.yardslot11.copperore;
+            }
+            text(' ');
+          }
+          text(' ');
+          if (t.escaroll <= 1 && s.mch.yardslot11.other5 >= 5) {
+            s.mch.yardslot11.other5 -= 1;
+          }
+          text(' ');
+        }
+        text('  ');
       }
       text('  ');
     }
     text('  ');
-    if (s.mch.yardslot11.type === 16 && s.mch.yardslot11.setting1 === 0 && s.silfen5 === undefined) {
-      text(' ');
-      t.fyield = 11;
-      text('  ');
-      include('MineYield');
-      text(' ');
-      t.mainshow += t.minemain;
-      text(' ');
-      s.cashtot -= t.minemain;
-      text(' ');
-      t.drainshow += t.minemain;
-      text(' ');
-      if (t.chgard === true) {
-        text('   ');
-        if (s.mch.yardslot11.level2 >= 1) {
-          text(' ');
-          if (s.mch.yardslot11.ironoreav >= 1) {
-            s.mch.yardslot11.iron += t.prod;
-          }
-          text(' ');
-          if (s.mch.yardslot11.copperoreav >= 1) {
-            s.mch.yardslot11.copper += t.prod;
-          }
-          text(' ');
-        } else {
-          text('  ');
-          if (s.mch.yardslot11.ironoreav >= 1) {
-            s.mch.yardslot11.ironore += t.prod2;
-          }
-          text(' ');
-          if (s.mch.yardslot11.copperoreav >= 1) {
-            s.mch.yardslot11.copperore += t.prod2;
-          }
-          text(' ');
-        }
-        text('  ');
-        if (s.mch.yardslot11.ironoreav >= 1) {
-          s.mch.yardslot11.ironoreav -= t.prod2;
-        }
-        text(' ');
-        if (s.mch.yardslot11.copperoreav >= 1) {
-          s.mch.yardslot11.copperoreav -= t.prod2;
-        }
-        text(' ');
-        if (s.mch.yardslot11.ironoreav < 0) {
-          s.mch.yardslot11.ironoreav = 0;
-        }
-        text(' ');
-        if (s.mch.yardslot11.copperoreav < 0) {
-          s.mch.yardslot11.copperoreav = 0;
-        }
-        text(' ');
-        s.mch.yardslot11.emerald += t.emyield;
-        text(' ');
-        s.mch.yardslot11.diamond += t.diyield;
-        text(' ');
-        s.mch.yardslot11.embryl += t.embyield;
-        text('  ');
-        if (s.mch.yardslot11.level2 >= 1) {
-          text(' ');
-          if (s.mch.yardslot11.ironore >= 1) {
-            s.mch.yardslot11.ironore *= 0.1;
-            s.mch.yardslot11.ironore = Math.round(s.mch.yardslot11.ironore);
-            s.mch.yardslot11.iron += s.mch.yardslot11.ironore;
-          }
-          text(' ');
-          if (s.mch.yardslot11.copperore >= 1) {
-            s.mch.yardslot11.copperore *= 0.1;
-            s.mch.yardslot11.copperore = Math.round(s.mch.yardslot11.copperore);
-            s.mch.yardslot11.copper += s.mch.yardslot11.copperore;
-          }
-          text(' ');
-        }
-        text(' ');
-        if (t.escaroll <= 1 && s.mch.yardslot11.other5 >= 5) {
-          s.mch.yardslot11.other5 -= 1;
-        }
-        text(' ');
-      }
-      text('  ');
-    }
-    text('   ');
     if (s.mch !== undefined) {
       text(' ');
       if (s.mch.yardslot20.type === 17 && s.mch.yardslot20.setting1 === 0) {
@@ -3895,8 +4419,6 @@ export default function p_Economy2() {
     t.pettyshow = s.osbal;
     text(' ');
     if (s.osinf !== undefined) {
-      text(' ');
-      s.credtot += s.osinf;
       text(' ');
       t.offinf += s.osinf;
       text(' ');

@@ -574,6 +574,27 @@ export default function p_SlaveHall() {
                   text(' ');
                   if (s.takeslot === undefined && s.addingchild !== true && s.captivee !== true) {
                     html('<center> <strong>END OF AUCTION!</strong> </center><br><br>');
+                    if (s.sats !== undefined && s.raanaAuctionSupplyAppliedV1689 !== true) {
+                      text(' ');
+                      if (s.asex === 0) {
+                        s.sats.fem = Math.max(0, s.sats.fem - 1);
+                      }
+                      text(' ');
+                      if (s.asex === 1) {
+                        s.sats.male = Math.max(0, s.sats.male - 1);
+                      }
+                      text(' ');
+                      if (s.wopos === 63) {
+                        s.sats.watery = Math.max(0, s.sats.watery - 1);
+                      }
+                      text(' ');
+                      if (s.wopos === 93) {
+                        s.sats.crystal = Math.max(0, s.sats.crystal - 1);
+                      }
+                      text(' ');
+                      s.raanaAuctionSupplyAppliedV1689 = true;
+                      text(' ');
+                    }
                     if (s.myprice >= s.curprice) {
                       el('center', {}, () => {
                         html('<strong>CONGRATULATIONS!</strong><br>');
@@ -584,6 +605,7 @@ export default function p_SlaveHall() {
                           text(' dollars!');
                         });
                       });
+                      s.complete = true;
                     } else {
                       el('center', {}, () => {
                         include('RanMale');
@@ -673,6 +695,12 @@ export default function p_SlaveHall() {
                   t.inspectdesc = true;
                   text(' ');
                   include('TakenSl');
+                  text('  ');
+                  if (s.raanaMhBridgeActive === true) {
+                    text(' ');
+                    setup.raanaManhunterCommitBridge();
+                    text(' ');
+                  }
                   text(' ');
                   t.girlid = s.adisplay;
                   text(' ');
@@ -684,77 +712,7 @@ export default function p_SlaveHall() {
                   text(' ');
                   show(t.name, '_name');
                   text(' is ready to enter your household! ');
-                  if (s.addch === 1) {
-                    s.nursery.slot1.state = 0;
-                  }
-                  text(' ');
-                  if (s.addch === 2) {
-                    s.nursery.slot2.state = 0;
-                  }
-                  text(' ');
-                  if (s.addch === 3) {
-                    s.nursery.slot3.state = 0;
-                  }
-                  text(' ');
-                  if (s.addch === 4) {
-                    s.nursery.slot4.state = 0;
-                  }
-                  text(' ');
-                  if (s.addch === 5) {
-                    s.nursery.slot5.state = 0;
-                  }
-                  text(' ');
-                  if (s.addch === 6) {
-                    s.nursery.slot6.state = 0;
-                  }
-                  text(' ');
-                  if (s.addch === 7) {
-                    s.nursery.slot7.state = 0;
-                  }
-                  text(' ');
-                  if (s.addch === 8) {
-                    s.nursery.slot8.state = 0;
-                  }
-                  text(' ');
-                  if (s.addch === 9) {
-                    s.nursery.slot9.state = 0;
-                  }
-                  text(' ');
-                  if (s.addch === 10) {
-                    s.nursery.slot10.state = 0;
-                  }
-                  text(' ');
-                  if (s.addch === 11) {
-                    s.nursery.slot11.state = 0;
-                  }
-                  text(' ');
-                  if (s.addch === 12) {
-                    s.nursery.slot12.state = 0;
-                  }
-                  text(' ');
-                  if (s.addch === 13) {
-                    s.nursery.slot13.state = 0;
-                  }
-                  text(' ');
-                  if (s.addch === 14) {
-                    s.nursery.slot14.state = 0;
-                  }
-                  text(' ');
-                  if (s.addch === 15) {
-                    s.nursery.slot15.state = 0;
-                  }
-                  text(' ');
-                  if (s.addch === 16) {
-                    s.nursery.slot16.state = 0;
-                  }
-                  text(' ');
-                  if (s.addch === 17) {
-                    s.nursery.slot17.state = 0;
-                  }
-                  text(' ');
-                  if (s.addch === 18) {
-                    s.nursery.slot18.state = 0;
-                  }
+                  setup.raanaNurseryClearV16143(s.addch);
                   text(' ');
                   delete s.addch;
                   text(' ');
@@ -807,6 +765,19 @@ export default function p_SlaveHall() {
                   s.action1 = false;
                   text(' ');
                   s.event = 0;
+                  text(' ');
+                  if (s.raanaMhBridgeActive === true) {
+                    text(' ');
+                    delete s.takeslot;
+                    delete s.tookbody;
+                    delete s.newrandie;
+                    delete s.justadded;
+                    text(' ');
+                    s.scaving = 57;
+                    s.pic = 87;
+                    goto('BusinessEngine');
+                    text(' ');
+                  }
                   text(' ');
                 }
                 text(' ');
@@ -921,6 +892,12 @@ export default function p_SlaveHall() {
                               t.path = 'Pics/AvRan/Av' + s.adisplay + '/inter_casual_kid.png';
                               text(' ');
                             }
+                            text(' ');
+                          }
+                          text('   ');
+                          if (s.takeslot >= 1 && t.takenid === 371 && s.adisplay >= 100) {
+                            text(' ');
+                            t.path = 'Mods/HouseWars/AvA/inter_naked.png';
                             text(' ');
                           }
                           text(' ');
@@ -1424,6 +1401,7 @@ export default function p_SlaveHall() {
                   s.action1 = true;
                   s.event = 0;
                   s.augirls -= 1;
+                  s.raanaAuctionSupplyAppliedV1689 = false;
                 });
                 text(' ');
               }
@@ -1477,6 +1455,11 @@ export default function p_SlaveHall() {
                         s.sats.fem += 1;
                       }
                       text(' ');
+                      if (s.raanaMhBridgeActive === true) {
+                        delete s.takeslot;
+                        delete s.tookbody;
+                      }
+                      text(' ');
                     });
                     text('  ');
                   }
@@ -1487,6 +1470,68 @@ export default function p_SlaveHall() {
                       s.takensl -= 1;
                       s.justadded = true;
                     });
+                  }
+                  text('  ');
+                  if (s.takeslot >= 1) {
+                    text(' ');
+                    if (s.quest_sera >= 3) {
+                      text(' ');
+                      if (s.cash >= 100) {
+                        link('Send to Fort Sera', 'RaanaCapturedSend', () => {
+                          s.raanaCaptDest = 'sera';
+                          s.raanaCaptReturn = s.return;
+                        });
+                      } else {
+                        html('<p class="usedpass">Send to Fort Sera</p>');
+                      }
+                      text(' ');
+                    }
+                    text(' ');
+                    if (s.mch.yardslot10.type === 16) {
+                      text(' ');
+                      if (s.mch.yardslot10.other5 >= 75) {
+                        html('<p class="usedpass">Kahill Mine (full!)</p>');
+                      } else if (s.cash >= 100) {
+                        link('Send to Kahill Mine', 'RaanaCapturedSend', () => {
+                          s.raanaCaptDest = 'kahill';
+                          s.raanaCaptReturn = s.return;
+                        });
+                      } else {
+                        html('<p class="usedpass">Send to Kahill Mine</p>');
+                      }
+                      text(' ');
+                    }
+                    text(' ');
+                    if (s.mch.yardslot11.type === 16 && s.silfen5 === undefined) {
+                      text(' ');
+                      if (s.mch.yardslot11.other5 >= 75) {
+                        html('<p class="usedpass">Silfren Mine (full!)</p>');
+                      } else if (s.cash >= 100) {
+                        link('Send to Silfren Mine', 'RaanaCapturedSend', () => {
+                          s.raanaCaptDest = 'silfren';
+                          s.raanaCaptReturn = s.return;
+                        });
+                      } else {
+                        html('<p class="usedpass">Send to Silfren Mine</p>');
+                      }
+                      text(' ');
+                    }
+                    text(' ');
+                    if (s.mch.yardslot20.type === 17 || s.mch.yardslot20.type === 15) {
+                      text(' ');
+                      if (s.mch.yardslot20.other5 >= 75) {
+                        html('<p class="usedpass">Darkmere (full!)</p>');
+                      } else if (s.cash >= 100) {
+                        link('Send to Darkmere', 'RaanaCapturedSend', () => {
+                          s.raanaCaptDest = 'darkmere';
+                          s.raanaCaptReturn = s.return;
+                        });
+                      } else {
+                        html('<p class="usedpass">Send to Darkmere</p>');
+                      }
+                      text(' ');
+                    }
+                    text(' ');
                   }
                   text(' ');
                   if (t.okadd === true && s.addingchild === true) {
@@ -1539,6 +1584,11 @@ export default function p_SlaveHall() {
                     text(' ');
                     if (s.adisplay === 353) {
                       s.faction.ikaanos.control -= 1;
+                    }
+                    text(' ');
+                    if (s.raanaMhBridgeActive === true) {
+                      delete s.takeslot;
+                      delete s.tookbody;
                     }
                     text(' ');
                   });

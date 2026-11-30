@@ -521,8 +521,9 @@ export default function p_MS() {
             text(' ');
             if (s.action === 0) {
               html(
-                ' You enter the legendary Medical facility aboard U.S.S. Seneca. <br><br>' +
-                  ' This facility offers various forms of legendary tech, treatments and implants to whomever can afford them. ',
+                " You enter the legendary medical facility aboard the U.S.S. Seneca, a marvel of advanced medicine and technological innovation. Much of the sophisticated medical equipment used at Crystal Heights' hospital originates from this facility, where it is manufactured, maintained and serviced by highly specialized technicians. <br>" +
+                  '<br>' +
+                  ' This facility also offers advanced medical technology found nowhere else in the system, available to anyone who can afford it. ',
               );
               s.action = 1;
               text(' ');
@@ -531,53 +532,11 @@ export default function p_MS() {
             if (s.action >= 2) {
               el('div', { class: 'storybox' }, () => {
                 el('div', { class: 'row' }, () => {
-                  el('div', { class: 'resholder lighthover' }, () => {
-                    if (s.plimp[1] === 2) {
-                      text(' ');
-                      action(
-                        () => {
-                          image(s.imgpath + '/Stuff/health3butt.png');
-                        },
-                        () => {
-                          text(' \t');
-                          goto('MS');
-                          text(' \t');
-                          s.event = 100;
-                          text(' \t');
-                          s.action = 22;
-                          text(' ');
-                        },
-                      );
-                      text(' ');
-                    } else {
-                      el('div', { class: 'opac' }, () => {
-                        image(s.imgpath + '/Stuff/health3butt.png');
-                      });
-                    }
+                  el('div', { class: 'resholder opac' }, () => {
+                    image(s.imgpath + '/Stuff/buttempty.png');
                   });
-                  el('div', { class: 'resholder lighthover' }, () => {
-                    if (s.s3 === undefined) {
-                      text(' ');
-                      action(
-                        () => {
-                          image(s.imgpath + '/Stuff/strykerbutt.png');
-                        },
-                        () => {
-                          text(' \t');
-                          goto('MS');
-                          text(' \t');
-                          s.event = 101;
-                          text(' \t');
-                          s.action = 22;
-                          text(' ');
-                        },
-                      );
-                      text(' ');
-                    } else {
-                      el('div', { class: 'opac' }, () => {
-                        image(s.imgpath + '/Stuff/strykerbutt.png');
-                      });
-                    }
+                  el('div', { class: 'resholder opac' }, () => {
+                    image(s.imgpath + '/Stuff/buttempty.png');
                   });
                   el('div', { class: 'resholder lighthover' }, () => {
                     action(
@@ -663,6 +622,8 @@ export default function p_MS() {
             }
             text(' ');
             if (s.mssleep2 === 2) {
+              text(' ');
+              s.masterfilth = 80;
               html(
                 " You wake up after a deep, dreamless slumber, caused by the monotonous sound of U.S.S. Seneca's engines.  <br>" +
                   '<br> Your back is aching from the incommodious bunk but you feel relatively refreshed despite this. ',
@@ -677,6 +638,8 @@ export default function p_MS() {
             }
             text(' ');
             if (s.mssleep2 === 3) {
+              text(' ');
+              s.masterfilth = 80;
               html(
                 " You wake up feeling immensely refreshed and spend a good 30 minutes just staring down on the densly forested planet that is supposedly humanity's last home. <br>" +
                   '<br>' +
@@ -942,8 +905,8 @@ export default function p_MS() {
           if (s.msloc >= 2 && s.msloc <= 4) {
             el('div', { class: 'vendorpicwalton' }, () => {
               html(
-                '<center><div class="vsmalltex"><br></div><strong><div class="bigtex">DESTINATION: RAANA-2</div>' +
-                  '</strong></center><br>',
+                '<center><div class="vsmalltex"><br></div><strong><div class="bigtex">' +
+                  'DESTINATION: U.S.S. SENECA</div></strong></center><br>',
               );
               image(s.imgpath + 'Stuff/shuttle1.png');
             });

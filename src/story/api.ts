@@ -461,6 +461,29 @@ export function textbox(variable: string, initial = '', then?: string) {
   });
   cur.appendChild(input);
 }
+/** Number input bound to a variable: `numberbox('_qty', 1)` binds `t.qty` (prefix `_` for a temp variable); like SugarCube's <<numberbox>>. */
+export function numberbox(variable: string, initial: number | string = 0, then?: string) {
+  const isTemp = variable.startsWith('_');
+  const name = variable.replace(/^[$_]/, '');
+  const store = isTemp ? t : s;
+  const input = document.createElement('input');
+  input.type = 'number';
+  input.className = 'macro-numberbox';
+  input.id = input.name = 'numberbox-' + slugify(name);
+  input.setAttribute('inputmode', 'decimal');
+  input.tabIndex = 0;
+  input.value = String(initial);
+  (store as any)[name] = Number(initial);
+  const sync = () => {
+    (store as any)[name] = Number(input.value);
+  };
+  input.addEventListener('input', sync);
+  input.addEventListener('change', sync);
+  input.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter' && then) runDeferred(() => nav.play(then), 'numberbox');
+  });
+  cur.appendChild(input);
+}
 export function radiobutton(variable: string, value: unknown, checked = false) {
   const isTemp = variable.startsWith('_');
   const name = variable.replace(/^[$_]/, '');

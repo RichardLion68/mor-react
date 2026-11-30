@@ -2914,11 +2914,9 @@ export default function p_NewRanBack() {
         text(' ');
         s.ran_traitacti += either(0, 0, 0, 0, 100);
         text(' ');
-        // @ts-ignore -- original content bug: Left side of comma operator is unused and has no side effects.
-        s.ran_aca += (5, 10);
+        s.ran_aca += random(5, 10);
         text(' ');
-        // @ts-ignore -- original content bug: Left side of comma operator is unused and has no side effects.
-        s.ran_tech += (5, 10);
+        s.ran_tech += random(5, 10);
         text(' ');
       }
       text(' ');
@@ -4490,7 +4488,7 @@ export default function p_NewRanBack() {
       'Nyvaris',
       'Caelthor',
       'Virexian',
-      'Haldrith',
+      'Heisenberg',
       'Montreval',
       'Decrion',
       'Silvaron',
@@ -4580,7 +4578,7 @@ export default function p_NewRanBack() {
       text(' ');
       s.ran_charisma += random(1, 25);
       text(' ');
-      s.ran_traitextro += random(0, 0, 80);
+      s.ran_traitextro += either(0, 0, 80);
       text(' ');
       s.ran_traitperf += random(0, 80);
       text(' ');
@@ -4588,7 +4586,7 @@ export default function p_NewRanBack() {
     text('  ');
     if (s.aback3 >= 10) {
       text(' ');
-      s.ran_traitextro += random(0, 0, 100);
+      s.ran_traitextro += either(0, 0, 100);
       text(' ');
       s.ran_charisma += random(1, 35);
       text(' ');
@@ -5088,7 +5086,7 @@ export default function p_NewRanBack() {
       'Caerwyn',
       'Stormeaux',
       'Velstrade',
-      'Morcant',
+      'Borgov',
       'Ashbourne',
       'Ravencroft',
       'Elmsworth',

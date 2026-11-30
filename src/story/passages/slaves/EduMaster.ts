@@ -310,6 +310,13 @@ export default function p_EduMaster() {
                       html('<p class="ulvendorown">Occult</p>');
                     }
                     text(' ');
+                    if (s.raanaLaraBooksV1698 !== undefined) {
+                      html('<br>');
+                      el('div', { class: 'ulvendor' }, () => {
+                        link('Rare books', 'RaanaLaraBooksV1698');
+                      });
+                    }
+                    text(' ');
                   }
                   text(' ');
                 }

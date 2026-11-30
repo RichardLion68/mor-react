@@ -1,5 +1,5 @@
 // Migrated from Twine passage "Makeoutsimulator" (tags: gray no-transition).
-import { el, goto, html, include, link, random, s, show, t, text, values } from '../../api';
+import { el, goto, html, include, link, random, s, setup, show, t, text, values } from '../../api';
 import { addmins } from '../../widgets';
 
 export const meta = { name: 'Makeoutsimulator', tags: ['gray', 'no-transition'] };
@@ -13,7 +13,7 @@ export default function p_Makeoutsimulator() {
           text(' ');
           t.sedarousalcap = 10;
           text(' ');
-          if (t.npc.likesadist >= 60) {
+          if (setup.raanaEffectiveCorruptionV16109(t.npc, t.npc.likesadist) >= 60) {
             t.sedarousalcap += 2;
           }
           text(' ');
@@ -25,11 +25,22 @@ export default function p_Makeoutsimulator() {
           text(' ');
           s.boobparts = 'boobs';
           text(' ');
-          if (s.girlid === 13 && s.masterlove <= 59 && s.willpower >= 10 && s.likesadist <= 39) {
+          if (
+            s.girlid === 13 &&
+            s.masterlove <= 59 &&
+            s.willpower >= 10 &&
+            setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39
+          ) {
             t.cat = true;
           }
           text(' ');
-          if (s.girlid === 13 && s.masterlove >= 65 && s.willpower >= 10 && s.likesadist <= 39 && s.quest_cat >= 23) {
+          if (
+            s.girlid === 13 &&
+            s.masterlove >= 65 &&
+            s.willpower >= 10 &&
+            setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39 &&
+            s.quest_cat >= 23
+          ) {
             t.cat2 = true;
           }
           text(' ');
@@ -231,6 +242,20 @@ export default function p_Makeoutsimulator() {
               s.chance += 40;
               text(' ');
               s.chance -= s.skillroll;
+              text('  ');
+              if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+                text(' ');
+                if (s.masterwill < t.npc.willpower) {
+                  text(' ');
+                  s.chance -= 100;
+                  text(' ');
+                } else if (s.masterwill < t.npc.willpower + 40) {
+                  text(' ');
+                  s.chance -= 30;
+                  text(' ');
+                }
+                text(' ');
+              }
               text(' ');
               s.chance -= s.npc.av23.int;
               text(' ');

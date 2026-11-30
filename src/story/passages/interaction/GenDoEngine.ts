@@ -1,5 +1,5 @@
 // Migrated from Twine passage "GenDoEngine" (tags: nobr).
-import { action, either, el, html, include, popup, random, s, show, t, text } from '../../api';
+import { action, either, el, html, include, popup, random, s, setup, show, t, text } from '../../api';
 import { addmins } from '../../widgets';
 
 export const meta = { name: 'GenDoEngine', tags: ['nobr'] };
@@ -1139,6 +1139,19 @@ export default function p_GenDoEngine() {
       t.charm = true;
       s.chance = s.mastercharm;
       s.chance -= s.skillroll;
+      if (t.npc !== undefined) {
+        s.chance += setup.raanaNinaMoodBonusV1641(t.npc);
+      }
+      if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+        text(' ');
+        if (s.masterwill < t.npc.willpower) {
+          s.chance -= 100;
+          text(' ');
+        } else if (s.masterwill < t.npc.willpower + 40) {
+          s.chance -= 30;
+          text(' ');
+        }
+      }
       s.chance += t.npc.respect;
       s.chance -= 15;
       if (s.dengi_men >= 5000) {
@@ -2011,6 +2024,476 @@ export default function p_GenDoEngine() {
         text("I know it's still early, but… we're gonna need it.");
       }
     });
+    text(' ');
+  }
+  text('   ');
+  if (t.genevent === 20) {
+    text(' ');
+    if (s.junosay1 === 1) {
+      html(
+        ' You find Juno Rowena standing near one of the windows in the main hallway, looking out over the surrounding streets. The young tribalist seems a little out of place in her new home. <br>' +
+          '<br> She turns as you approach, offering a cautious but friendly smile. <br><br><strong>' +
+          'Juno:</strong> <em>' +
+          "Oh, hey! I was just looking around. This house is... well, it's a lot bigger than anything we had back home. You could fit an entire New Eden-village in here.</em>" +
+          '<br><br><em>' +
+          "Anyway… I've been meaning to ask you something. What exactly am I supposed to do around here? I mean, chores and stuff? Back in New Eden, everyone had their part. Gathering wood, cooking, tending the animals, fixing things... You didn't just sit around waiting for someone to tell you what to do. And my uncle kept me at work too with his business. I can do basically anything you ask of me.</em>" +
+          ' ',
+      );
+    }
+    text(' ');
+    if (s.junosay1 === 2) {
+      html(
+        ' <strong>You:</strong> <em>' +
+          "(Smile) First of all, Juno, I want you to understand something. We're friends, alright? I didn't rescue you from those raiders just to make your life miserable somewhere else.</em>" +
+          '<br><br> Juno looks up at you, her expression shifting from curiosity to surprise. <br><br><strong>' +
+          'You:</strong> <em>' +
+          "You'll be treated well here. You'll have food, a proper place to sleep and people you can rely on. I'll probably ask you to help out with things from time to time, but I don't expect you to spend every waking hour working. I want you to feel at home.</em>" +
+          '<br><br><strong>Juno:</strong> <em>' +
+          "(Smiles) By the spirits, that's good to hear! I was getting worried I'd have to spend the rest of my life polishing floors or carrying water for some rich city folk.</em>" +
+          '<br><br> She steps closer and gives your arm an enthusiastic squeeze. <br><br><strong>Juno:</strong>' +
+          ' <em>' +
+          "Thanks. For everything, I mean. First you saved my skin, and now you're giving me a place where I don't have to watch my back every five minutes. That's... that's a lot.</em>" +
+          '<br><br>',
+      );
+      show(s.girlnames, '$girlnames');
+      html(
+        ' <strong>Respect (+4)</strong>, <strong>WILLPOWER (+2)</strong> and <strong>Affection (+6)</strong>' +
+          ' toward you have increased! ',
+      );
+      s.respect += 4;
+      text(' ');
+      s.willpower += 2;
+      text(' ');
+      s.masterlove += 6;
+      text(' ');
+    }
+    text(' ');
+    if (s.junosay1 === 3) {
+      html(
+        ' <strong>You:</strong> <em>' +
+          "What I expect, Juno, is an obedient servant. Someone who follows instructions, does her chores and understands that this household has rules. You'll be given work, and I expect you to do it properly and without arguing. Not complying will be punished.</em>" +
+          '<br><br>' +
+          " Juno's smile slowly disappears. She straightens her back, suddenly looking much less comfortable. <br>" +
+          '<br><strong>Juno:</strong> <em>' +
+          "Oh. Right. So... that's how it's gonna be. (Long pause, sighs) Back in New Eden, we all worked together. Even the elders got their hands dirty when there was something that needed doing. Nobody really had servants. Not like you city people do, anyway.</em>" +
+          '<br><br><strong>You:</strong> <em>' +
+          "Things work differently here. I saved you from those raiders, and I'm offering you safety, food and a place to live. In return, I expect you to follow my orders and contribute to the household.</em>" +
+          '<br><br> Juno presses her lips together, considering your words. <br><br><strong>Juno:</strong> <em>' +
+          "(Quietly) Yeah... I remember what you did. Those bastards would've dragged me off to who-knows-where if you hadn't shown up. I'm not forgetting that. <br>" +
+          '<br>' +
+          " Alright. I'll do what you ask. I'm not afraid of hard work and I know I owe you more than a simple thank-you. Just... don't expect me to know all your fancy household rules straight away, okay? I'm a tribal girl, not some trained city servant.</em>" +
+          '<br><br><strong>You:</strong> <em>' +
+          "You'll learn. For now, get yourself settled. I'll find some suitable duties for you.</em><br><br>",
+      );
+      show(s.girlnames, '$girlnames');
+      html(' <strong>WILLPOWER (-2)</strong> and <strong>Affection (-1)</strong> toward you have decreased! ');
+      s.willpower -= 2;
+      text(' ');
+      s.masterlove -= 1;
+      text(' ');
+    }
+    text(' ');
+    if (s.junosay1 === 4) {
+      html(
+        ' <strong>You:</strong> <em>' +
+          "I've decided what your role in this household will be, Juno. You'll serve me, help with whatever work needs doing, and share my bed when I want or demand company. I want you as both my servant and my concubine.</em>" +
+          "<br><br> Juno stares at you. For a moment, she seems unsure whether she's heard you correctly. <br>" +
+          '<br><strong>Juno:</strong> <em>Your... what?</em><br><br><strong>You:</strong> <em>' +
+          "My concubine. You'll have a comfortable life here, and I'll make sure you're provided for. But I expect you to understand what that arrangement means. Comply, offer me your body, and you might even learn to enjoy it one day. </em>" +
+          '<br><br>' +
+          ' Her face hardens. The friendly, slightly awkward young woman from a moment ago is gone, replaced by someone who looks almost ready to flee. <br>' +
+          '<br><strong>Juno:</strong> <em>' +
+          'Hold on. You mean... you want me to sleep with you? Because you saved me?</em><br><br>' +
+          ' She takes a step backward, shaking her head. <br><br><strong>Juno:</strong> <em>' +
+          "No. No, that's not what I thought this was! You pulled me out of those raiders' hands! I thought you were helping me because you were a decent man, not because you wanted to... Do the same things they wanted…</em>" +
+          '<br><br><strong>You:</strong> <em>' +
+          "(Smile) You're misunderstanding me, Juno. I'm offering you a secure future. You won't have to worry about raiders, hunger or sleeping in the wilderness. You'll be well looked after. As long as you spread your legs, open your mouth on command and walk around in whatever I feel suits you for the day.</em>" +
+          '<br><br><strong>Juno:</strong> <em>' +
+          "(Bitter laugh) Well looked after? Is that what you call it? Alright… I've heard you. We'll see how things… develop around here. Bye, for now.</em>" +
+          '<br><br>',
+      );
+      show(s.girlnames, '$girlnames');
+      html(
+        ' <strong>WILLPOWER (-5)</strong> and <strong>Affection (-10)</strong>' +
+          ' toward you have decreased! <br><br> Her <strong>Anger (+5)</strong> has also increased! ',
+      );
+      s.scarefactor += 5;
+      text(' ');
+      s.willpower -= 5;
+      text(' ');
+      s.masterlove -= 10;
+      text(' ');
+    }
+    text(' ');
+  }
+  text('   ');
+  if (t.genevent === 21) {
+    text(' ');
+    if (s.rosenasay === 1) {
+      text(' You find ');
+      show(t.girlname, '_girlname');
+      html(
+        ' sitting alone in a quiet corner of the household. She looks exhausted, with dark circles beneath her eyes and a distant, miserable expression. <br>' +
+          '<br> She glances up as you approach, visibly uneasy. <br><br>',
+      );
+      el('strong', {}, () => {
+        show(t.girlname, '_girlname');
+        text(':');
+      });
+      text(' ');
+      el('em', {}, () => {
+        text('Oh... Hello, ');
+        show(s.callname, '$callname');
+        text('.');
+      });
+      html(
+        '<br><br>' +
+          " She rises to her feet, straightens her back and spreads her legs slightly apart. The movement seems almost automatic, making it obvious that she's been trained to assume this position. <br>" +
+          '<br> She looks at you cautiously: <br><br><em>' +
+          'Sorry for addressing you directly… Master. But… What... What do you expect me to do here? I can work. I just need some rest first. Please. I can barely stand.</em>' +
+          ' ',
+      );
+    }
+    text(' ');
+    if (s.rosenasay === 2) {
+      html(' <strong>You:</strong> ');
+      el('em', {}, () => {
+        text("You'll be treated well here, ");
+        show(t.girlname, '_girlname');
+        text(
+          ". As a friend and a respected member of this household. I'll give you all the time you need to recover. I understand that living under Mr. Bohrmann's cruelty must have been terrible.",
+        );
+      });
+      html('<br><br>');
+      show(t.girlname, '_girlname');
+      html(' looks up, studying your face as though searching for some hidden meaning. <br><br>');
+      el('strong', {}, () => {
+        show(t.girlname, '_girlname');
+        text(':');
+      });
+      html(
+        ' <em>You... mean that?</em><br><br><strong>You:</strong> <em>' +
+          "Of course. You'll have food, a comfortable bed and time to recover. I might ask you to help around the house, but nothing unreasonable.</em>" +
+          '<br><br>' +
+          ' She lowers her head, shoulders relaxing slightly, while still maintaining her submissive pose. <br>' +
+          '<br>',
+      );
+      el('strong', {}, () => {
+        show(t.girlname, '_girlname');
+        text(':');
+      });
+      text(' ');
+      el('em', {}, () => {
+        text('Thank you, ');
+        show(s.callname, '$callname');
+        text(". I... I hope you're telling the truth. I'm sorry. It's just hard to trust anyone right now.");
+      });
+      html('<br><br><strong>You:</strong> ');
+      el('em', {}, () => {
+        text('(Smile) Now go get some rest,');
+        if (s.masterage >= 45) {
+          text(' young lady');
+        } else {
+          text('Rosena… was it?');
+        }
+        text(" We'll talk tomorrow.");
+      });
+      html('<br><br>');
+      show(s.girlnames, '$girlnames');
+      html(
+        ' <strong>Respect (+3)</strong>, <strong>WILLPOWER (+2)</strong> and <strong>Affection (+10)</strong>' +
+          ' toward you have increased! ',
+      );
+      s.respect += 3;
+      text(' ');
+      s.willpower += 2;
+      text(' ');
+      s.masterlove += 10;
+      text(' ');
+    }
+    text(' ');
+    if (s.rosenasay === 3) {
+      html(' <strong>You:</strong> ');
+      el('em', {}, () => {
+        text('I expect an obedient servant, ');
+        show(t.girlname, '_girlname');
+        text(
+          ". You'll perform your chores, follow my instructions and respect the household rules. Disobedience will be punished. But I understand you know how to follow such rules. Mr. Bohrmann was a menace, but at least he gave me a formidable slave. I will not treat you as badly as he did, but it would be foolish of you not to expect to be put to work.",
+        );
+      });
+      html('<br><br> She nods slowly, avoiding your eyes. <br><br>');
+      el('strong', {}, () => {
+        show(t.girlname, '_girlname');
+        text(':');
+      });
+      html(" <em>That's... That's perfectly fine…</em><br><br> An uncomfortable silence follows. <br><br>");
+      el('strong', {}, () => {
+        show(t.girlname, '_girlname');
+        text(':');
+      });
+      text(' ');
+      el('em', {}, () => {
+        text("I'll do my best, ");
+        show(s.callname, '$callname');
+        text('. Please... Just give me a little time to recover.');
+      });
+      html(
+        '<br><br><strong>You:</strong> <em>' +
+          "I'll give you one day. That's enough. You got a young body and will recover quickly. I'll arrange your sleeping quarters immediately. </em>" +
+          '<br><br>',
+      );
+      show(s.girlnames, '$girlnames');
+      html(' <strong>WILLPOWER (-3)</strong> and <strong>Affection (-2)</strong> toward you have decreased! ');
+      s.willpower -= 3;
+      text(' ');
+      s.masterlove -= 2;
+      text(' ');
+    }
+    text(' ');
+    if (s.rosenasay === 4) {
+      html(' <strong>You:</strong> ');
+      el('em', {}, () => {
+        text("If you're hoping to return to some ordinary, carefree life, you'd better forget about that right now, ");
+        show(t.girlname, '_girlname');
+        text(
+          ". You'll be serving me here, just as you served Mr. Bohrmann. I expect obedience, hard work and complete respect for my authority. You will also offer yourself sexually whenever I ask for you. (Short pause) As long as you follow my rules and do what's expected of you, we won't have any problems other than the cost of anal and vaginal ointments.",
+        );
+      });
+      html('<br><br>');
+      show(t.girlname, '_girlname');
+      html(" goes completely still. For several seconds, she doesn't respond. <br><br>");
+      el('strong', {}, () => {
+        show(t.girlname, '_girlname');
+        text(':');
+      });
+      html(
+        ' <em>Oh...</em><br><br> She lowers her eyes, her hands trembling slightly. <br><br><strong>' +
+          'You:</strong> <em>' +
+          "I hope you understand? Do I have to repeat myself? Where's your tongue? It's not wrapped around Mr. Bohrmann's cock anymore. You'll be provided with food, shelter and protection from raiders. In return, I expect obedience in all matters, including the bedroom.</em>" +
+          '<br><br>',
+      );
+      show(t.girlname, '_girlname');
+      html(' gives a faint, defeated nod. <br><br>');
+      el('strong', {}, () => {
+        show(t.girlname, '_girlname');
+        text(':');
+      });
+      text(' ');
+      el('em', {}, () => {
+        text('Yes, ');
+        show(s.callname, '$callname');
+        text('... I understand. May I please go and rest now?');
+      });
+      html('<br><br> She looks away, apparently too exhausted to say anything more. <br><br>');
+      show(s.girlnames, '$girlnames');
+      html(
+        ' <strong>Happiness (-5)</strong>, <strong>WILLPOWER (-5)</strong> and <strong>' +
+          'Affection (-10)</strong> toward you have decreased! ',
+      );
+      s.happiness -= 5;
+      text(' ');
+      s.willpower -= 5;
+      text(' ');
+      s.masterlove -= 10;
+      text(' ');
+    }
+    text(' ');
+  }
+  text('   ');
+  if (t.genevent === 22) {
+    text(' ');
+    t.intimg = 1;
+    text(' ');
+    if (s.maesay1 === 1) {
+      html(
+        ' You find Mae outside in the yard, leaning against a wall with her arms crossed. Despite having lost her crew, her freedom, and nearly everything she owns, the girl seems remarkably unconcerned about her situation. <br>' +
+          '<br> She notices you approaching and straightens up, flashing you a cocky smile. <br><br><strong>' +
+          'Mae:</strong> <em>' +
+          'Well, well. Here comes the big hero himself. Come to gloat some more? Or are you finally going to tell me what the fuck you intend to do with me?</em>' +
+          '<br><br><strong>You:</strong> <em>' +
+          "Haven't decided yet. You've caused quite a bit of trouble, Mae.</em><br><br><strong>Mae:</strong>" +
+          ' <em>' +
+          "(Smirks) Oh, come on. Don't tell me you're still upset about that little misunderstanding. No hard feelings, right?</em>" +
+          ' ',
+      );
+      if ((s.npc.av26.state >= 1 && s.npc.av26.busy === 0) || s.npc.av26.dayblock === 999) {
+        t.intimg = 2;
+        html(
+          '<br><br>' +
+            " Ansel is also present, and his expression immediately darkens when he hears Mae's comment. <br><br>" +
+            '<strong>Ansel:</strong> <em>You lying little bitch. Comfortable, are we?</em><br><br><strong>' +
+            'Mae:</strong> <em>' +
+            "(Grins) Ansel! Sweetheart! No offence, but I'm not interested anymore, okay? No hard feelings?</em>" +
+            '<br><br><strong>Ansel:</strong> <em>' +
+            "Interested? Oh, we're far from finished. You left me looking like the biggest fucking idiot in Ikaanos!</em>" +
+            "<br><br><strong>Mae:</strong> <em>Aww, don't be like that. We had some good times, didn't we?</em>" +
+            '<br><br><strong>Ansel:</strong> <em>Good times?! You told me you loved me!</em><br><br><strong>' +
+            "Mae:</strong> <em>(Laughs) And you believed me! That's the funny part!</em><br><br>" +
+            ' Ansel takes an angry step toward her, but stops himself. <br><br><strong>Ansel:</strong> <em>' +
+            "(Turns toward you) Brother, listen. You took out her entire fucking crew. You brought her here. Now don't go soft on me! Make her a Floor crawler. That's what she deserves! Working out the rest of her life on all fours, taking our cocks deep down her sorry, little throat.</em>" +
+            '<br><br><strong>Mae:</strong> <em>' +
+            "A Floor crawler? (Snorts) Oh, Ansel. Still letting that shiny, little head of yours do all the thinking? (Smiles and points toward her pussy and belly) You'll never have the privilege of touching this body again, baldie.</em>" +
+            '<br><br><strong>Ansel:</strong> <em>' +
+            "(Blushes and rubs the top of his head) Keep laughing, Mae. We'll see how fucking funny you think it is when you're getting stuffed by cocks all day.</em>" +
+            '<br><br> Mae rolls her eyes and turns her attention back to you. <br><br><strong>Mae:</strong> <em>' +
+            "So, boss. What's the verdict? You gonna hang me, sell me, or put me to work? Because standing around listening to this bullshit is getting pretty boring.</em>" +
+            ' ',
+        );
+      } else {
+        html(
+          '<br><br> Mae gives you a cocky smile before continuing:  <br><br><em>' +
+            "You're holding me on a string here, boss. What's the verdict? You gonna hang me, sell me, or put me to work? I'm getting a bit bored.</em>" +
+            ' ',
+        );
+      }
+      text(' ');
+    }
+    text(' ');
+    if (s.maesay1 === 2) {
+      html(
+        ' <strong>You:</strong> <em>' +
+          "I'm willing to give you a clean slate, Mae. Your past stays in the past. You can start over here, provided you behave yourself. You'll still be considered a slave, but I won't hold your previous actions against you.</em>" +
+          '<br><br> Mae raises an eyebrow, apparently surprised by your generosity. <br><br><strong>' +
+          'Mae:</strong> <em>' +
+          "Wait. Seriously? After all that trouble I caused you? (Laughs) Damn, you're either the nicest bastard I've ever met or the stupidest.</em>" +
+          '<br><br> She pushes herself away from the wall and gives you a playful salute. <br><br><strong>' +
+          'Mae:</strong> <em>' +
+          "All right, boss. Clean slate it is. Can't promise I'll turn into some sweet little housewife overnight, though. But treat me right, and I might just return the favor.</em>" +
+          ' ',
+      );
+      if ((s.npc.av26.state >= 1 && s.npc.av26.busy === 0) || s.npc.av26.dayblock === 999) {
+        t.intimg = 2;
+        html(
+          '<br><br><strong>Ansel:</strong> <em>What?! Brother, are you out of your fucking mind?!</em><br><br>' +
+            ' He stares at you in disbelief and continues with an almost pleading voice: <br><br><em>' +
+            "She played me like a damn fiddle! Stole everything I had! And you're just gonna forgive her? What the fuck, man?!</em>" +
+            '<br><br><strong>Mae:</strong> <em>' +
+            "(Smirks) Aww. Don't be jealous, sweetheart. That's what a cute face does to men.</em><br><br>" +
+            '<strong>Ansel:</strong> <em>Shut the fuck up, Mae!</em><br><br>' +
+            ' Ansel shakes his head and storms toward the house, muttering angrily to himself. <br><br>' +
+            " Ansel's <strong>Affection (-5)</strong> and <strong>Respect (-5)</strong>" +
+            ' toward you have decreased! ',
+        );
+        s.npc.av26.masterlove -= 5;
+        text(' ');
+        s.npc.av26.respect -= 5;
+        text(' ');
+      }
+      html(
+        "<br><br> Mae's <strong>Affection (+4)</strong> and <strong>Respect (+2)</strong>" +
+          ' toward you have increased! ',
+      );
+      s.masterlove += 4;
+      text(' ');
+      s.respect += 2;
+      text(' ');
+      s.scarefactor = 0;
+      text(' ');
+    }
+    text(' ');
+    if (s.maesay1 === 3) {
+      html(
+        ' <strong>You:</strong> <em>' +
+          "You're going to be an obedient slave-servant in this household, Mae. I don't expect it to be easy, considering your attitude, but we'll see how things turn out. I promise you that you will feel sorry for all the trouble you caused me and my friend.</em>" +
+          '<br><br> Mae gives you a long, amused look before breaking into a grin. <br><br><strong>' +
+          'Mae:</strong> <em>' +
+          "Obedient? Me? (Laughs) Oh, you're in for a treat, boss. I've escaped from locked cells, guarded camps and some very pissed-off men who thought they owned me.</em>" +
+          '<br><br> She leans forward slightly, lowering her voice. <br><br><strong>Mae:</strong> <em>' +
+          "I'm a damn good escape artist. Just so you know what you're dealing with.</em><br><br><strong>" +
+          "You:</strong> <em>(Grins) Then I suppose I'll have to make sure you don't get the opportunity.</em>" +
+          '<br><br><strong>Mae:</strong> <em>(Winks) You can certainly try.</em> ',
+      );
+      if ((s.npc.av26.state >= 1 && s.npc.av26.busy === 0) || s.npc.av26.dayblock === 999) {
+        t.intimg = 2;
+        html(
+          '<br><br><strong>Ansel:</strong> <em>' +
+            'Hmph. Servant, huh? Well, better than letting her walk away, I guess.</em><br><br><strong>' +
+            'Mae:</strong> <em>Aw, come on, Ansel. You know you still love me.</em><br><br><strong>' +
+            'Ansel:</strong> <em>' +
+            "Yeah, yeah. Go love a fucking broom, Mae. You've got floors to clean, and a floor to crawl, eventually.</em>" +
+            '<br><br> Mae laughs, apparently enjoying every second of his frustration. ',
+        );
+      }
+      text(' ');
+    }
+    text(' ');
+    if (s.maesay1 === 4) {
+      text(" You step closer to Mae, bending down slightly to meet her gaze. She can't be taller than ");
+      if (s.measure === 1) {
+        text('152 centimeters');
+      } else {
+        text('5 feet');
+      }
+      html(', which might explain why she makes up for her lack of height with so much cockiness. <br><br>');
+      t.intimg = 3;
+      html('<strong>You:</strong> ');
+      el('em', {}, () => {
+        text(
+          "(Laughs) You little brat. You will serve as a Floor crawler until the end of your days, Mae. The lowest rank of slave in my household. You'll offer your mind and body to House ",
+        );
+        show(s.pcLastName, '$pcLastName');
+        text(', and obey every command spoken to you.');
+      });
+      html(
+        "<br><br> For the first time since your arrival, Mae's confident smile falters. <br><br><strong>" +
+          'Mae:</strong> ',
+      );
+      el('em', {}, () => {
+        text("A... Floor crawler? You're fucking kidding me, right? ");
+        if (s.maecum === true) {
+          text(
+            "Don't think I'm an obedient slut just because I gave you a blowjob in that Marston shack. It was a one-time thing.",
+          );
+        } else {
+          text("I'm not gonna walk around here offering blowjobs.");
+        }
+        text(' Fuck off, okay?');
+      });
+      html(
+        '<br><br><strong>You:</strong> <em>' +
+          'Oh… You will start at the very bottom, and most likely remain there, forgetting the feeling of having clothes on your young body, while stretching your scrawny ass out, offering your holes to anyone who wants you.</em>' +
+          '<br><br>' +
+          ' Mae looks away, swallowing nervously. She quickly recovers, however, and manages another crooked smile. <br>' +
+          '<br><strong>Mae:</strong> <em>' +
+          "Well, shit. Guess I should've robbed guys with a better sense of humor.</em><br><br>" +
+          ' She folds her arms, trying to conceal her growing unease. <br><br><strong>Mae:</strong> <em>' +
+          "We'll see how things go, alright? Your ugly mouth might say one thing – if that actually happens is an entirely different story, though.</em>" +
+          ' ',
+      );
+      if ((s.npc.av26.state >= 1 && s.npc.av26.busy === 0) || s.npc.av26.dayblock === 999) {
+        html('<br><br>');
+        t.intimg = 4;
+        html(
+          ' Ansel bursts into laughter, clapping his hands together. <br><br><strong>Ansel:</strong> <em>' +
+            "HA! Now THAT'S what I'm talking about, brother! Fucking beautiful! I'm gonna enjoy fucking this girl every fucking night from now on.</em>" +
+            '<br><br><strong>Mae:</strong> <em>(Shivering voice) Oh, piss off, Ansel. Try me.</em><br><br>' +
+            '<strong>Ansel:</strong> <em>' +
+            "What's that, sweetheart? Can't hear you from all the way down there!</em><br><br><strong>" +
+            'Mae:</strong> <em>' +
+            "Keep talking, big boy. (Shivering smile) O… O… One day you're gonna wake up without a dick. I promise.</em>" +
+            '<br><br><strong>Ansel:</strong> <em>' +
+            "(Laughs) There's my girl! Still a nasty little piece of work! But I can hear the fear in your voice. Don't worry, you'll get used to it. And eventually start to like it. </em>" +
+            '<br><br> Ansel turns toward you, grinning broadly: <br><br><em>' +
+            'Brother, I owe you one. Seriously. After all that shit she put me through... This feels fucking good.</em>' +
+            "<br><br> Ansel's <strong>Affection (+8)</strong> and <strong>Respect (+6)</strong>" +
+            ' toward you have increased! ',
+        );
+        s.npc.av26.masterlove += 8;
+        text(' ');
+        s.npc.av26.respect += 6;
+        text(' ');
+      }
+      html(
+        "<br><br> Mae's <strong>Anger (+2)</strong> and <strong>Affection (-4)</strong>" +
+          ' toward you have been modified! <br><br> Her <strong>WILLPOWER (-4)</strong> has also decreased! ',
+      );
+      s.masterlove -= 4;
+      text(' ');
+      s.willpower -= 4;
+      text(' ');
+      s.scarefactor += 2;
+      text(' ');
+    }
     text(' ');
   }
 }

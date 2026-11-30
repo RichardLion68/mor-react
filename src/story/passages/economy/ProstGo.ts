@@ -46,8 +46,20 @@ export default function p_ProstGo() {
           }
           text(' ');
           if (s.round === 2 && s.nsfw === undefined) {
-            text(' ');
-            if (t.apnpc.girlid <= 18 || t.apnpc.girlid === 139) {
+            text('  ');
+            if (t.apnpc !== undefined && t.apnpc.raanaFirstTitan === true) {
+              text(' ');
+              if (t.apnpc.likesadist >= 60) {
+                text(' ');
+                image('Mods/HouseWars/AvA/prost2.jpg');
+                text(' ');
+              } else {
+                text(' ');
+                image('Mods/HouseWars/AvA/prost.jpg');
+                text(' ');
+              }
+              text(' ');
+            } else if (t.apnpc.girlid <= 18 || t.apnpc.girlid === 139) {
               text(' ');
               t.img = s.imgpath;
               text(' ');

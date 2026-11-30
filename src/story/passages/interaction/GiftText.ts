@@ -1,5 +1,5 @@
 // Migrated from Twine passage "GiftText".
-import { el, html, include, random, s, show, text } from '../../api';
+import { el, html, include, random, s, setup, show, t, text } from '../../api';
 
 export const meta = { name: 'GiftText', tags: [] };
 
@@ -16,7 +16,12 @@ export default function p_GiftText() {
     s.chance += 5;
   }
   text(' ');
-  if (s.girlid === 13 && s.likesadist <= 9 && s.scarefactor <= 1 && s.masterlove >= 20) {
+  if (
+    s.girlid === 13 &&
+    setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 9 &&
+    s.scarefactor <= 1 &&
+    s.masterlove >= 20
+  ) {
     s.chance = random(5, 65);
   }
   text(' ');
@@ -95,7 +100,7 @@ export default function p_GiftText() {
             );
           } else {
             text('Alright, thanks. ');
-            if (s.likesadist <= 20) {
+            if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 20) {
               text('Just be careful now, okay? Not too rough!');
             } else {
               text("I'm ready. Use my body as you wish. I know I'll get my reward after we're done.");
@@ -155,7 +160,7 @@ export default function p_GiftText() {
         text(' ');
         if (s.descroll3 === 5) {
           text("Alright. Well, let's get this done with. ");
-          if (s.likesadist <= 30) {
+          if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 30) {
             text(
               "Also, if you fuck up and do this too hard or too unpleasant, I'll stop right away. And you'll still owe me for it!",
             );

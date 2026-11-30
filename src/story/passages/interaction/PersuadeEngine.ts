@@ -1,5 +1,5 @@
 // Migrated from Twine passage "PersuadeEngine".
-import { include, random, s, t, text } from '../../api';
+import { include, random, s, setup, t, text } from '../../api';
 
 export const meta = { name: 'PersuadeEngine', tags: [] };
 
@@ -19,6 +19,10 @@ export default function p_PersuadeEngine() {
   s.chance -= s.skillroll;
   text(' ');
   s.chance += s.suggest_factor;
+  text('  ');
+  if (s.normsuggest === false) {
+    s.chance += setup.raanaNinaMCSlaveRollBonusV1642(t.npc, 'submission');
+  }
   text(' ');
   if (s.girlid === 15 && s.daysa <= 10) {
     s.chance += 30;
@@ -252,6 +256,10 @@ export default function p_PersuadeEngine() {
     text(' ');
   }
   text(' ');
+  if (t.npc.seximp === 2) {
+    s.chance += 30;
+  }
+  text(' ');
   if (s.girlid === 11 && s.quest_aria <= 3) {
     s.chance -= 50;
   }
@@ -260,7 +268,7 @@ export default function p_PersuadeEngine() {
     s.chance += 25;
   }
   text(' ');
-  if (s.drunk >= 6 && (t.npc.traitpure >= 75 || t.npc.likesadist <= 14)) {
+  if (s.drunk >= 6 && (t.npc.traitpure >= 75 || setup.raanaEffectiveCorruptionV16109(t.npc, t.npc.likesadist) <= 14)) {
     text(' ');
     s.chance -= 15;
     text(' ');
@@ -292,15 +300,15 @@ export default function p_PersuadeEngine() {
     text(' ');
   }
   text(' ');
-  if (s.likesadist >= 10) {
+  if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 10) {
     s.chance += 10;
   }
   text(' ');
-  if (s.likesadist >= 50) {
+  if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 50) {
     s.chance += 70;
   }
   text(' ');
-  if (s.likesadist >= 75) {
+  if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 75) {
     s.chance += 100;
   }
   text(' ');
@@ -342,7 +350,13 @@ export default function p_PersuadeEngine() {
     s.chance += 60;
   }
   text(' ');
-  if (s.girlid === 13 && s.likesadist <= 9 && s.happiness >= 10 && s.scarefactor <= 2 && s.gotoanal !== true) {
+  if (
+    s.girlid === 13 &&
+    setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 9 &&
+    s.happiness >= 10 &&
+    s.scarefactor <= 2 &&
+    s.gotoanal !== true
+  ) {
     if (s.sadisuggest !== true) {
       s.chance = random(55, 89);
     } else {

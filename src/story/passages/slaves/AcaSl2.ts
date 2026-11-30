@@ -211,45 +211,53 @@ export default function p_AcaSl2() {
             text(' ');
             if (s.action10b === true) {
               text(' ');
-              link('Apply', 'SMenu2', () => {
-                t.npc.teacher = 1;
-                s.event2 = false;
-                t.npc.dayblock = 7;
-                s.maxpro -= 1;
-              });
+              if (t.npc.title !== 901) {
+                link('Apply', 'SMenu2', () => {
+                  t.npc.teacher = 1;
+                  s.event2 = false;
+                  t.npc.dayblock = 7;
+                  s.maxpro -= 1;
+                });
+              }
               text(' ');
             }
             text(' ');
             if (s.action11b === true) {
               text(' ');
-              link('Apply', 'SMenu2', () => {
-                t.npc.teacher = 2;
-                s.event2 = false;
-                t.npc.dayblock = 7;
-                s.maxpro -= 1;
-              });
+              if (t.npc.title !== 901) {
+                link('Apply', 'SMenu2', () => {
+                  t.npc.teacher = 2;
+                  s.event2 = false;
+                  t.npc.dayblock = 7;
+                  s.maxpro -= 1;
+                });
+              }
               text(' ');
             }
             text(' ');
             if (s.action12b === true) {
               text(' ');
-              link('Apply', 'SMenu2', () => {
-                t.npc.teacher = 3;
-                s.event2 = false;
-                t.npc.dayblock = 7;
-                s.maxpro -= 1;
-              });
+              if (t.npc.title !== 901) {
+                link('Apply', 'SMenu2', () => {
+                  t.npc.teacher = 3;
+                  s.event2 = false;
+                  t.npc.dayblock = 7;
+                  s.maxpro -= 1;
+                });
+              }
               text(' ');
             }
             text(' ');
             if (s.action13b === true) {
               text(' ');
-              link('Apply', 'SMenu2', () => {
-                t.npc.teacher = 4;
-                s.event2 = false;
-                t.npc.dayblock = 7;
-                s.maxpro -= 1;
-              });
+              if (t.npc.title !== 901) {
+                link('Apply', 'SMenu2', () => {
+                  t.npc.teacher = 4;
+                  s.event2 = false;
+                  t.npc.dayblock = 7;
+                  s.maxpro -= 1;
+                });
+              }
               text(' ');
             }
             text(' ');

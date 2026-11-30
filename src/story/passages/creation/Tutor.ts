@@ -1,5 +1,5 @@
 // Migrated from Twine passage "Tutor" (tags: gray no-transition).
-import { el, hovertip, html, image, include, link, s, show, t, text } from '../../api';
+import { el, hovertip, html, image, include, link, s, setup, show, t, text } from '../../api';
 import { addhours, addmins } from '../../widgets';
 
 export const meta = { name: 'Tutor', tags: ['gray', 'no-transition'] };
@@ -28,15 +28,7 @@ export default function p_Tutor() {
         delete t.onetrain;
       }
       if (
-        t.npc.girlid <= 6 ||
-        t.npc.girlid === 8 ||
-        t.npc.girlid === 9 ||
-        t.npc.girlid === 11 ||
-        t.npc.girlid === 12 ||
-        t.npc.girlid === 13 ||
-        t.npc.girlid === 14 ||
-        t.npc.girlid === 16 ||
-        t.npc.girlid === 17 ||
+        t.npc.girlid <= 17 ||
         t.npc.girlid === 45 ||
         t.npc.girlid === 56 ||
         t.npc.girlid === 212 ||
@@ -49,9 +41,11 @@ export default function p_Tutor() {
           t.npc.girlid === 2 ||
           t.npc.girlid === 3 ||
           t.npc.girlid === 4 ||
+          t.npc.girlid === 7 ||
           t.npc.girlid === 8 ||
           t.npc.girlid === 9 ||
           t.npc.girlid === 12 ||
+          t.npc.girlid === 15 ||
           t.npc.girlid === 17 ||
           t.npc.girlid === 45 ||
           t.npc.girlid === 56 ||
@@ -709,11 +703,11 @@ export default function p_Tutor() {
                   text(' ');
                   if (s.masterlove >= 15 && s.scarefactor <= 1 && s.happiness >= 10) {
                     text(' ');
-                    image(t.img + 'edu_good.png');
+                    image(setup.raanaLaraPortraitV1691(t.img + 'edu_good.png', t.npc));
                     text(' ');
                   } else {
                     text(' ');
-                    image(t.img + 'edu_bad.png');
+                    image(setup.raanaLaraAvAPicV1690(t.img, 'edu_bad.png', t.npc));
                     text(' ');
                   }
                   text(' ');
@@ -721,11 +715,11 @@ export default function p_Tutor() {
                   text(' ');
                   if (t.age <= 14) {
                     text(' ');
-                    image(t.img + 'edu_good_kid.png');
+                    image(setup.raanaLaraAvAPicV1690(t.img, 'edu_good_kid.png', t.npc));
                     text(' ');
                   } else {
                     text(' ');
-                    image(t.img + 'edu_good.png');
+                    image(setup.raanaLaraPortraitV1691(t.img + 'edu_good.png', t.npc));
                     text(' ');
                   }
                   text(' ');
@@ -1081,11 +1075,11 @@ export default function p_Tutor() {
                     text(' ');
                     if (s.edunaked === true && s.nsfw === undefined) {
                       text(' ');
-                      image(t.img + 'nakedstudy.jpg');
+                      image(setup.raanaLaraAvAPicV1690(t.img, 'nakedstudy.jpg', t.npc));
                       text(' ');
                     } else {
                       text(' ');
-                      image(t.img + 'normalstudy.jpg');
+                      image(setup.raanaLaraAvAPicV1690(t.img, 'normalstudy.jpg', t.npc));
                       text(' ');
                     }
                     text(' ');
@@ -1097,11 +1091,11 @@ export default function p_Tutor() {
                   text(' ');
                   if (s.edunaked === true && s.nsfw === undefined) {
                     text(' ');
-                    image(t.img + 'nakedacro.jpg');
+                    image(setup.raanaLaraAvAPicV1690(t.img, 'nakedacro.jpg', t.npc));
                     text(' ');
                   } else {
                     text(' ');
-                    image(t.img + 'normalacro.jpg');
+                    image(setup.raanaLaraAvAPicV1690(t.img, 'normalacro.jpg', t.npc));
                     text(' ');
                   }
                   text(' ');
@@ -1113,11 +1107,11 @@ export default function p_Tutor() {
                     text(' ');
                     if (s.edunaked === true && s.nsfw === undefined) {
                       text(' ');
-                      image(t.img + 'nakedacro.jpg');
+                      image(setup.raanaLaraAvAPicV1690(t.img, 'nakedacro.jpg', t.npc));
                       text(' ');
                     } else {
                       text(' ');
-                      image(t.img + 'normalacro.jpg');
+                      image(setup.raanaLaraAvAPicV1690(t.img, 'normalacro.jpg', t.npc));
                       text(' ');
                     }
                     text(' ');
@@ -1125,11 +1119,11 @@ export default function p_Tutor() {
                     text(' ');
                     if (s.edunaked === true && s.nsfw === undefined) {
                       text(' ');
-                      image(t.img + 'nakeddancing.jpg');
+                      image(setup.raanaLaraAvAPicV1690(t.img, 'nakeddancing.jpg', t.npc));
                       text(' ');
                     } else {
                       text(' ');
-                      image(t.img + 'normaldancing.jpg');
+                      image(setup.raanaLaraAvAPicV1690(t.img, 'normaldancing.jpg', t.npc));
                       text(' ');
                     }
                     text(' ');
@@ -1146,19 +1140,19 @@ export default function p_Tutor() {
                   text(' ');
                   if (s.girlid >= 100 || t.onetrain === true) {
                     text(' ');
-                    image(t.img + 'inter_naked.png');
+                    image(setup.raanaLaraAvAPicV1690(t.img, 'inter_naked.png', t.npc));
                     text(' ');
                   } else {
                     text(' ');
                     if (s.event <= 4 || s.event === 7) {
                       text(' ');
-                      image(t.img + 'nakedstudy.png');
+                      image(setup.raanaLaraAvAPicV1690(t.img, 'nakedstudy.png', t.npc));
                       text(' ');
                     }
                     text(' ');
                     if (s.event === 5) {
                       text(' ');
-                      image(t.img + 'nakedacro.png');
+                      image(setup.raanaLaraAvAPicV1690(t.img, 'nakedacro.png', t.npc));
                       text(' ');
                     }
                     text(' ');
@@ -1172,11 +1166,11 @@ export default function p_Tutor() {
                       text(' ');
                       if (t.collardance !== true) {
                         text(' ');
-                        image(t.img + 'nakeddancing.png');
+                        image(setup.raanaLaraAvAPicV1690(t.img, 'nakeddancing.png', t.npc));
                         text(' ');
                       } else {
                         text(' ');
-                        image(t.img + 'nakeddancingcollar.png');
+                        image(setup.raanaLaraAvAPicV1690(t.img, 'nakeddancingcollar.png', t.npc));
                         text(' ');
                       }
                       text(' ');
@@ -1192,17 +1186,17 @@ export default function p_Tutor() {
                     text(' ');
                     if (t.age <= 14) {
                       text(' ');
-                      image(t.img + 'inter_undies_kid.png');
+                      image(setup.raanaLaraAvAPicV1690(t.img, 'inter_undies_kid.png', t.npc));
                       text(' ');
                     } else {
                       text(' ');
                       if (t.npc.sex === 0) {
                         text(' ');
-                        image(t.img + 'inter_riding.png');
+                        image(setup.raanaLaraAvAPicV1690(t.img, 'inter_riding.png', t.npc));
                         text(' ');
                       } else {
                         text(' ');
-                        image(t.img + 'inter_undies.png');
+                        image(setup.raanaLaraAvAPicV1690(t.img, 'inter_undies.png', t.npc));
                         text(' ');
                       }
                       text(' ');
@@ -1212,19 +1206,19 @@ export default function p_Tutor() {
                     text(' ');
                     if (s.event <= 4 || s.event === 7) {
                       text(' ');
-                      image(t.img + 'normalstudy.png');
+                      image(setup.raanaLaraAvAPicV1690(t.img, 'normalstudy.png', t.npc));
                       text(' ');
                     }
                     text(' ');
                     if (s.event === 5) {
                       text(' ');
-                      image(t.img + 'normalacro.png');
+                      image(setup.raanaLaraAvAPicV1690(t.img, 'normalacro.png', t.npc));
                       text(' ');
                     }
                     text(' ');
                     if (s.event === 6) {
                       text(' ');
-                      image(t.img + 'normaldancing.png');
+                      image(setup.raanaLaraAvAPicV1690(t.img, 'normaldancing.png', t.npc));
                       text(' ');
                     }
                     text(' ');

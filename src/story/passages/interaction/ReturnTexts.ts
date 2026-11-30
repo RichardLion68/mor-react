@@ -1,5 +1,5 @@
 // Migrated from Twine passage "ReturnTexts" (tags: nobr).
-import { el, html, include, random, s, show, t, text } from '../../api';
+import { el, html, include, random, s, setup, show, t, text } from '../../api';
 
 export const meta = { name: 'ReturnTexts', tags: ['nobr'] };
 
@@ -152,7 +152,7 @@ export default function p_ReturnTexts() {
           text(' ');
           if (t.ran === 1) {
             text('That was fun. Although our Celior expedition is hard to match (laughs). Alright. See you around. ');
-            if (t.npc.likesadist >= 75) {
+            if (setup.raanaEffectiveCorruptionV16109(t.npc, t.npc.likesadist) >= 75) {
               text('(Winks) Let me know if you want to do something… exciting later.');
             }
           }
@@ -165,7 +165,7 @@ export default function p_ReturnTexts() {
           text(' ');
           if (t.ran === 3) {
             text("That was a good walk. Soo… Anything else planned for today? I'll be in my room if you need me. ");
-            if (t.npc.likesadist >= 75) {
+            if (setup.raanaEffectiveCorruptionV16109(t.npc, t.npc.likesadist) >= 75) {
               text('(Winks) If you need me… for anything… And I mean it, ');
               show(s.callname, '$callname');
               text('. ');
@@ -173,7 +173,7 @@ export default function p_ReturnTexts() {
           }
           text(' ');
           if (t.ran === 4) {
-            if (t.npc.likesadist >= 75) {
+            if (setup.raanaEffectiveCorruptionV16109(t.npc, t.npc.likesadist) >= 75) {
               text('So… What happens now? Shall we continue our journey down to the… basement? (winks)');
             } else {
               text("Phew. I'm exhausted. (Smiles) I'll be in the kitchen, drinking a gazillion glasses of water.");
@@ -761,7 +761,7 @@ export default function p_ReturnTexts() {
       text(' says, looking dazed and confused: ');
       el('em', {}, () => {
         html('<br><br>');
-        if (s.willpower <= 0 || s.likesadist >= 60) {
+        if (s.willpower <= 0 || setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 60) {
           text(' ');
           if (s.descroll === 1) {
             text("I… I'm sorry I wasn’t strong enough, ");
@@ -865,7 +865,7 @@ export default function p_ReturnTexts() {
       t.npc.masterlove >= 75 &&
       t.npc.scarefactor <= 1 &&
       t.npc.arousal >= 2 &&
-      t.npc.likesadist >= 20 &&
+      setup.raanaEffectiveCorruptionV16109(t.npc, t.npc.likesadist) >= 20 &&
       t.npc.willpower >= 20
     ) {
       t.ran = random(1, 6);
@@ -1360,7 +1360,12 @@ export default function p_ReturnTexts() {
     text(' ');
   }
   text(' ');
-  if (s.returned === 16 && s.likesadist <= 30 && s.bondage <= 0 && s.willpower >= 5) {
+  if (
+    s.returned === 16 &&
+    setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 30 &&
+    s.bondage <= 0 &&
+    s.willpower >= 5
+  ) {
     text(' ');
     show(s.girlname, '$girlname');
     html(
@@ -1547,7 +1552,7 @@ export default function p_ReturnTexts() {
             }
             text(' ');
             if (s.descroll === 2) {
-              if (s.body >= 2) {
+              if (s.age >= 20) {
                 text("I promise I'll… I'll do nothing more that'll upset you…");
               } else {
                 text("This little girl knows now… that you're her master. Her daddy. Her guardian. You own me…");
@@ -1651,7 +1656,7 @@ export default function p_ReturnTexts() {
         text(' ');
         el('em', {}, () => {
           text(' ');
-          if (s.willpower <= 2) {
+          if (s.willpower <= 4) {
             text(' ');
             if (s.descroll === 1) {
               text("I… I hope I've… proven myself… Please, ");
@@ -1673,7 +1678,7 @@ export default function p_ReturnTexts() {
             text(' ');
           }
           text(' ');
-          if (s.willpower >= 3 && s.willpower <= 39) {
+          if (s.willpower >= 5 && s.willpower <= 39) {
             text(' ');
             if (s.descroll === 1) {
               text("That was… (Sobbing)… You're… Insane.");
@@ -1724,7 +1729,7 @@ export default function p_ReturnTexts() {
         text('  ');
         el('em', {}, () => {
           text(' ');
-          if (s.willpower <= 0 || s.likesadist >= 40) {
+          if (s.willpower <= 4 || setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
             text(' ');
             if (t.ran === 1) {
               text('Thank you… for releasing me, ');
@@ -1774,7 +1779,11 @@ export default function p_ReturnTexts() {
             text(' ');
           }
           text(' ');
-          if (s.willpower >= 1 && s.willpower <= 39 && s.likesadist <= 39) {
+          if (
+            s.willpower >= 5 &&
+            s.willpower <= 39 &&
+            setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39
+          ) {
             text(' ');
             if (s.descroll === 1) {
               text('That was terrible! Please, never do that again.');
@@ -1793,7 +1802,7 @@ export default function p_ReturnTexts() {
             text(' ');
           }
           text(' ');
-          if (s.willpower >= 40 && s.likesadist <= 39) {
+          if (s.willpower >= 40 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
             text(' ');
             if (s.descroll === 1) {
               text("That was fucking awful! Who do you think you are? I'll never allow you to do that again!");
@@ -1805,7 +1814,7 @@ export default function p_ReturnTexts() {
             text(' ');
             if (s.descroll === 3) {
               text("You're a dick! Why did you tie me up and abuse me like that? ");
-              if (s.likesadist <= 9) {
+              if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 9) {
                 text('I fucking hate you!');
               }
             }
@@ -1828,7 +1837,7 @@ export default function p_ReturnTexts() {
         text('  ');
         el('em', {}, () => {
           text(' ');
-          if (s.willpower <= 0 || s.likesadist >= 60) {
+          if (s.willpower <= 0 || setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 60) {
             text(' ');
             if (s.descroll === 1) {
               text("I… I'm ready again anytime, ");
@@ -1854,7 +1863,11 @@ export default function p_ReturnTexts() {
             text(' ');
           }
           text(' ');
-          if (s.willpower >= 1 && s.willpower <= 39 && s.likesadist <= 59) {
+          if (
+            s.willpower >= 1 &&
+            s.willpower <= 39 &&
+            setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 59
+          ) {
             text(' ');
             if (s.descroll === 1) {
               text('Wow… That was really something… I don’t know what to say.');
@@ -1874,7 +1887,7 @@ export default function p_ReturnTexts() {
             text(' ');
           }
           text(' ');
-          if (s.willpower >= 40 && s.likesadist <= 59) {
+          if (s.willpower >= 40 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 59) {
             text(' ');
             if (s.descroll === 1) {
               text(
@@ -2058,7 +2071,7 @@ export default function p_ReturnTexts() {
         text('  ');
         el('em', {}, () => {
           text(' ');
-          if (s.willpower <= 0 || s.likesadist >= 40) {
+          if (s.willpower <= 0 || setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
             text(' ');
             if (s.descroll === 1) {
               text("Thank you… thank you for letting me go. My… Your slave's body needs to rest now, ");
@@ -2080,7 +2093,11 @@ export default function p_ReturnTexts() {
             text(' ');
           }
           text(' ');
-          if (s.willpower >= 1 && s.willpower <= 39 && s.likesadist <= 39) {
+          if (
+            s.willpower >= 1 &&
+            s.willpower <= 39 &&
+            setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39
+          ) {
             text(' ');
             if (s.descroll === 1) {
               text('Don’t ever… fucking do that again, okay?');
@@ -2102,7 +2119,7 @@ export default function p_ReturnTexts() {
             text(' ');
           }
           text(' ');
-          if (s.willpower >= 40 && s.likesadist <= 39) {
+          if (s.willpower >= 40 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
             text(' ');
             if (s.descroll === 1) {
               text("Fucking asshole! You're dead to me! Don’t ever force me like that again!");
@@ -2138,7 +2155,7 @@ export default function p_ReturnTexts() {
         text('  ');
         el('em', {}, () => {
           text(' ');
-          if (s.willpower <= 0 || s.likesadist >= 40) {
+          if (s.willpower <= 0 || setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
             text(' ');
             if (s.descroll === 1) {
               text(
@@ -2162,7 +2179,11 @@ export default function p_ReturnTexts() {
             text(' ');
           }
           text(' ');
-          if (s.willpower >= 1 && s.willpower <= 39 && s.likesadist <= 39) {
+          if (
+            s.willpower >= 1 &&
+            s.willpower <= 39 &&
+            setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39
+          ) {
             text(' ');
             if (s.descroll === 1) {
               text("I'm hurting really bad right now… Those rods, man… They're so big!");
@@ -2180,7 +2201,7 @@ export default function p_ReturnTexts() {
             text(' ');
           }
           text(' ');
-          if (s.willpower >= 40 && s.likesadist <= 39) {
+          if (s.willpower >= 40 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
             text(' ');
             if (s.descroll === 1) {
               text('Shit that was… That was scary! But not all too bad. Wow… Yikes…');
@@ -2238,7 +2259,7 @@ export default function p_ReturnTexts() {
       text(': ');
     });
     text(' ');
-    if (s.willpower <= 2 || s.likesadist >= 40) {
+    if (s.willpower <= 2 || setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
       text(' ');
       el('em', {}, () => {
         text(' ');
@@ -2267,7 +2288,7 @@ export default function p_ReturnTexts() {
       );
     }
     text(' ');
-    if (s.willpower >= 3 && s.willpower <= 39 && s.likesadist <= 39) {
+    if (s.willpower >= 3 && s.willpower <= 39 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
       text(' ');
       el('em', {}, () => {
         text(' ');
@@ -2291,7 +2312,7 @@ export default function p_ReturnTexts() {
       html('<br><br> The girl walks away and returns to whatever she was doing before. ');
     }
     text(' ');
-    if (s.willpower >= 40 && s.likesadist <= 39) {
+    if (s.willpower >= 40 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
       text(' ');
       el('em', {}, () => {
         text(' ');
@@ -2301,7 +2322,7 @@ export default function p_ReturnTexts() {
         text(' ');
         if (s.descroll === 2) {
           text("You're not right in the head. ");
-          if (s.likesadist <= 19) {
+          if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 19) {
             text("I'm not into that shit, okay?");
           }
         }
@@ -2358,7 +2379,11 @@ export default function p_ReturnTexts() {
         text(' ');
         if (s.willpower >= 5) {
           text(' ');
-          if (s.willpower >= 15 && s.scarefactor >= 3 && s.likesadist <= 14) {
+          if (
+            s.willpower >= 15 &&
+            s.scarefactor >= 3 &&
+            setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 14
+          ) {
             text(' ');
             if (t.ran === 1) {
               text('Damn you (angry stare). Never do that again.');
@@ -2428,7 +2453,11 @@ export default function p_ReturnTexts() {
         text(' ');
         if (s.willpower >= 5) {
           text(' ');
-          if (s.willpower >= 15 && s.scarefactor >= 3 && s.likesadist <= 14) {
+          if (
+            s.willpower >= 15 &&
+            s.scarefactor >= 3 &&
+            setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 14
+          ) {
             text(' ');
             if (t.ran === 1) {
               text('Fuck you, okay. Don’t do that again.');
@@ -2762,7 +2791,7 @@ export default function p_ReturnTexts() {
   text(' ');
   if (s.returned === 22) {
     text(' You emerge from the cellar together with Celeste, who looks both embarrassed and ');
-    if (t.npc.likesadist >= 60) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, t.npc.likesadist) >= 60) {
       text('disappointed');
     } else {
       text('relieved');

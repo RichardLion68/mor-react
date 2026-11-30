@@ -102,6 +102,20 @@ export default function p_SellSystem() {
       t.analvirgin = true;
       text(' ');
     }
+    text(' ');
+    t.himp = s.ran_himp;
+    text(' ');
+    t.healimp = s.ran_healimp;
+    text(' ');
+    t.headimp = s.ran_headimp;
+    text(' ');
+    t.seximp = s.ran_seximp;
+    text(' ');
+    t.legimp = s.ran_legimp;
+    text(' ');
+    t.armimp = s.ran_armimp;
+    text(' ');
+    t.eyeimp = s.ran_eyeimp;
     text('  ');
   } else {
     text(' ');
@@ -270,6 +284,20 @@ export default function p_SellSystem() {
     t.nightblock = t.npc.nightblock;
     text('  ');
     t.necklace = t.npc.necklace;
+    text(' ');
+    t.himp = t.npc.himp;
+    text(' ');
+    t.healimp = t.npc.healimp;
+    text(' ');
+    t.headimp = t.npc.headimp;
+    text(' ');
+    t.seximp = t.npc.seximp;
+    text(' ');
+    t.legimp = t.npc.legimp;
+    text(' ');
+    t.armimp = t.npc.armimp;
+    text(' ');
+    t.eyeimp = t.npc.eyeimp;
     text(' ');
     t.traitnymfo = t.npc.traitnymfo;
     text(' ');
@@ -1217,6 +1245,25 @@ export default function p_SellSystem() {
   text(' ');
   if (t.taint >= 75) {
     t.money -= 1000;
+  }
+  text('   ');
+  if (t.headimp === 1) {
+    t.money += 750000;
+  }
+  text('  ');
+  if (t.legimp === 1) {
+    t.money += 90000;
+  }
+  text('  ');
+  if (t.legimp === 1) {
+    if (t.sex === 1) {
+      t.money += 85000;
+    } else {
+      t.money += 30000;
+    }
+  }
+  text('  ');
+  if (t.healimp >= 1) {
   }
   text(' ');
   t.testmoney6 = t.money;

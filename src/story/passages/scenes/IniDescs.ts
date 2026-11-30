@@ -697,6 +697,379 @@ export default function p_IniDescs() {
   text(' ');
   if (s.action6 === true && s.undressed !== true) {
     text(' ');
+    t.ran = random(1, 10);
+    text(' ');
+    t.ran2 = random(1, 7);
+    text(' ');
+    if (t.fearcock === true) {
+      text(' ');
+      if (t.npc.arousal >= 1) {
+        text(' ');
+        if (t.ran === 1) {
+          text('The sheer girth of your manhood catches ');
+          show(s.girlname, '$girlname');
+          text(
+            ' off guard. Her eyes widen, and she instinctively draws back, looking visibly nervous when eying the monster hanging between your legs.',
+          );
+        }
+        text(' ');
+        if (t.ran === 2) {
+          show(s.girlname, '$girlname');
+          text(
+            ' suddenly stops and stares at your massive cock for several seconds, apparently struggling to find the right words. Her expression shifts from fear and primal excitement.',
+          );
+        }
+        text(' ');
+        if (t.ran === 3) {
+          text('A startled gasp escapes ');
+          show(s.girlname, '$girlname');
+          text(
+            ' as she takes in the proportions of your massive manhood. She looks up at you with a mixture of disbelief and concern.',
+          );
+        }
+        text(' ');
+        if (t.ran === 4) {
+          show(s.girlname, '$girlname');
+          text(
+            "'s aroused confidence seems to almost vanish as you slip your gigantic manhood out from your pants. She swallows nervously, clearly intimidated by what she sees.",
+          );
+        }
+        text(' ');
+        if (t.ran === 5) {
+          text('The sight of your manhood as you slip the monster out of your pants leaves ');
+          show(s.girlname, '$girlname');
+          text(
+            ' momentarily speechless. She glances between you and the log hanging between your legs, her expression betraying a growing sense of unease.',
+          );
+        }
+        text(' ');
+        if (t.ran === 6) {
+          show(s.girlname, '$girlname');
+          text(
+            ' takes one look at your massive manhood and instinctively retreats a few inches. Whatever confidence she had a moment ago appears to have deserted her.',
+          );
+        }
+        text(' ');
+        if (t.ran === 7) {
+          text('A nervous little laugh escapes ');
+          show(s.girlname, '$girlname');
+          text(' as she realizes just how well-equipped you are');
+          if (t.npc.cumass >= 1 || t.npc.cumpuss >= 1) {
+            text(", despite the fact that you've taken her before");
+          }
+          text('. The laughter quickly fades, replaced by an uncertain expression.');
+        }
+        text(' ');
+        if (t.ran === 8) {
+          show(s.girlname, '$girlname');
+          text(
+            ' freezes for a moment, staring in obvious disbelief at the monster hanging between your legs. She eventually looks away, her cheeks flushed and her nervousness becoming increasingly apparent.',
+          );
+        }
+        text(' ');
+        if (t.ran === 9) {
+          text('The unexpected proportions of your cock seem to overwhelm ');
+          show(s.girlname, '$girlname');
+          if (t.npc.cumass >= 1 || t.npc.cumpuss >= 1) {
+            text(" - despite the fact that you've fucked her before");
+          }
+          text(". She draws a sharp breath and looks up at you, clearly wondering what she's gotten herself into.");
+        }
+        text(' ');
+        if (t.ran === 10) {
+          show(s.girlname, '$girlname');
+          text(
+            "'s eyes widen considerably as she studies your imposing manhood as it slips out of your pants. Her initial curiosity gives way to nervous hesitation, and she shifts uneasily in place.",
+          );
+        }
+        text(' ');
+      } else {
+        text(' ');
+        if (t.ran === 1) {
+          text('Already lacking any desire for intimacy, ');
+          show(s.girlname, '$girlname');
+          text(
+            ' looks visibly uncomfortable at the sight of your massive manhood as you take it out of your bulging pants.',
+          );
+        }
+        text(' ');
+        if (t.ran === 2) {
+          show(s.girlname, '$girlname');
+          text(
+            ", who's already a bit uneasy, stops and places herself on the bed, shivering. She glances at your impressive proportions with obvious reluctance, showing no signs of excitement or curiosity – just fear and uncertainty.",
+          );
+        }
+        text(' ');
+        if (t.ran === 3) {
+          text('A nervous sigh escapes ');
+          show(s.girlname, '$girlname');
+          text(
+            ' as she takes in the size of your manhood. She was hardly in the mood to begin with, and the sight does nothing to improve her enthusiasm.',
+          );
+        }
+        text(' ');
+        if (t.ran === 4) {
+          show(s.girlname, '$girlname');
+          text(
+            ' stares at your massive cock as it escapes your pants, her expression revealing a mixture of discomfort and fear. Your considerable girth seems to intimidate rather than impress her.',
+          );
+        }
+        text(' ');
+        if (t.ran === 5) {
+          text('The sight of your manhood earns little more than a worried frown from ');
+          show(s.girlname, '$girlname');
+          text('. She shifts uneasily, clearly wishing she were somewhere else right now.');
+        }
+        text(' ');
+        if (t.ran === 6) {
+          show(s.girlname, '$girlname');
+          text(
+            ' suddenly freezes and studies your proportions with a troubled expression. Without the slightest hint of arousal, she seems more concerned about what might happen next than anything else.',
+          );
+        }
+        text(' ');
+        if (t.ran === 7) {
+          text('A brief look of surprise crosses ');
+          show(s.girlname, '$girlname');
+          text(
+            "'s face as you unsheathe your cock, before giving way to obvious reluctance. She presses her lips together, looking distinctly worried about the situation.",
+          );
+        }
+        text(' ');
+        if (t.ran === 8) {
+          show(s.girlname, '$girlname');
+          text(' instinctively draws back, her shoulders stiffening as she notices your size');
+          if (t.npc.cumass >= 1 || t.npc.cumpuss >= 1) {
+            text(" - despite the fact that she's felt you inside her before");
+          }
+          text(". There's no excitement in her expression, only growing unease and uncertainty.");
+        }
+        text(' ');
+        if (t.ran === 9) {
+          text('Your considerable proportions do little to change ');
+          show(s.girlname, '$girlname');
+          text(
+            "'s lack of interest. She avoids your gaze and folds her arms, looking increasingly uncomfortable and scared.",
+          );
+        }
+        text(' ');
+        if (t.ran === 10) {
+          show(s.girlname, '$girlname');
+          text(
+            " lets out a quiet, frustrated sigh. She wasn't feeling particularly aroused in the first place, and your intimidating size only makes the prospect seem less appealing.",
+          );
+        }
+        text(' ');
+      }
+      html('<br><br>');
+      el('strong', {}, () => {
+        show(t.girlname, '_girlname');
+        text(':');
+      });
+      text(' ');
+      el('em', {}, () => {
+        text(' ');
+        if (t.npc.willpower >= 10) {
+          text(' ');
+          if (t.ran2 === 1) {
+            text("(Looks at you nervously) That's... quite something, ");
+            show(s.callname, '$callname');
+            text('. ');
+            if (t.npc.cumass >= 1 || t.npc.cumpuss >= 1) {
+              text("I must've forgotten how big you were since our last session together.");
+            }
+            text(' ');
+          }
+          text(' ');
+          if (t.ran2 === 2) {
+            text("(Nervous smile) Well, you're certainly not lacking in that department… ");
+            if (t.npc.cumass >= 1 || t.npc.cumpuss >= 1) {
+              text('I will never get used to your size…');
+            }
+            text(' ');
+          }
+          text(' ');
+          if (t.ran2 === 3) {
+            text('(Swallows nervously)…');
+          }
+          text(' ');
+          if (t.ran2 === 4) {
+            text('(Frowns slightly and takes a deep breath)…');
+          }
+          text(' ');
+          if (t.ran2 === 5) {
+            text('(Shifts uncomfortably) Oh, come on...');
+          }
+          text(' ');
+          if (t.ran2 === 6) {
+            text('(Glances away) Right... (Clears her throat)…');
+          }
+          text(' ');
+          if (t.ran2 === 7) {
+            text('(Lets out a nervous sigh) Goodness…');
+          }
+          text(' ');
+        } else {
+          text('  ');
+          if (t.ran2 === 1) {
+            text('(Forces a nervous smile) Oh... ');
+            show(s.callname, '$callname');
+            text(". You're... You're so impressive. Really impressive... ");
+            if (t.npc.cumass >= 1 || t.npc.cumpuss >= 1) {
+              text('I still feel you from… from our last session…');
+            }
+            text(' ');
+          }
+          text(' ');
+          if (t.ran2 === 2) {
+            text('(Smiles awkwardly) W… wow, ');
+            show(s.callname, '$callname');
+            text('. You must be very proud... And I… Am very proud to be the receiver. ');
+            if (t.npc.cumass >= 1 || t.npc.cumpuss >= 1) {
+              text('I am always shocked when I see you… in your full glory.');
+            }
+            text(' ');
+          }
+          text(' ');
+          if (t.ran2 === 3) {
+            text("(Attempts an enthusiastic smile) Oh, my... You're so... I'm very lucky, aren't I? ");
+            if (t.npc.cumass >= 1 || t.npc.cumpuss >= 1) {
+              text('I still feel you inside me since last time…');
+            }
+            text(' ');
+          }
+          text(' ');
+          if (t.ran2 === 4) {
+            text('(Forced smile) Oh, goodness!');
+            if (t.npc.cumass >= 1 || t.npc.cumpuss >= 1) {
+              text("I'm always so… shocked by your size, my Lord.");
+            }
+            text(" You're certainly a... a very impressive man, ");
+            show(s.callname, '$callname');
+            text('... I… I like it.');
+          }
+          text(' ');
+          if (t.ran2 === 5) {
+            text("(Smiles nervously, avoiding your gaze) That's... wonderful, ");
+            show(s.callname, '$callname');
+            text(". Really wonderful. I... I don't know what to say...");
+          }
+          text(' ');
+          if (t.ran2 === 6) {
+            text('(Struggles to maintain a cheerful expression)…');
+          }
+          text(' ');
+          if (t.ran2 === 7) {
+            text(
+              "(Forced, shivering smile) I'm sure any woman would be delighted to... to take that… that thing… inside her. ",
+            );
+            if (t.npc.cumass >= 2 || t.npc.cumpuss >= 1) {
+              text('I have come to… appreciate it myself.');
+            }
+            text(' ');
+          }
+          text(' ');
+        }
+        text(' ');
+      });
+      text(' ');
+      if (s.afraid <= 3 && s.willpower <= 29) {
+        html('<br><br>');
+        show(s.girlnames, '$girlnames');
+        html(' <strong>Fear (+1)</strong> has increased! ');
+        s.afraid += 1;
+        text(' ');
+      }
+      html('<br><br>');
+      s.descroll2 = 0;
+      t.ran3 = random(1, 10);
+      if (t.ran3 === 1) {
+        show(s.girlname, '$girlname');
+        html(
+          " begins removing her clothes, although there's a noticeable hesitation in her movements.<br><br>" +
+            "Almost a minute passes before she's standing naked in front of you.",
+        );
+      }
+      text(' ');
+      if (t.ran3 === 2) {
+        text('After a brief pause, ');
+        show(s.girlname, '$girlname');
+        html(
+          " starts undressing. Her movements are slow and deliberate, as though she's giving herself time to prepare.<br>" +
+            '<br>' +
+            'Eventually, she removes the last of her clothing and stands before you, shifting her weight nervously.',
+        );
+      }
+      text(' ');
+      if (t.ran3 === 3) {
+        show(s.girlname, '$girlname');
+        html(
+          ' begins slipping out of her clothes, stopping once or twice to glance at your manhood again.<br><br>' +
+            "She seems a little hesitant but continues until she's completely naked and ready in front of you.",
+        );
+      }
+      text(' ');
+      if (t.ran3 === 4) {
+        text('With a quiet sigh, ');
+        show(s.girlname, '$girlname');
+        text(
+          " starts removing her garments one by one. She doesn't appear particularly eager to hurry things along but once she's finished, she straightens her posture and gives you a somewhat uncertain look.",
+        );
+      }
+      text(' ');
+      if (t.ran3 === 5) {
+        show(s.girlname, '$girlname');
+        html(
+          ' hesitates for several seconds before reaching for her clothes. She begins undressing at a measured pace, occasionally pausing to adjust her garments.<br>' +
+            "<br>By the time she's standing naked before you, nearly a minute has passed.",
+        );
+      }
+      text(' ');
+      if (t.ran3 === 6) {
+        text("There's a moment of hesitation before ");
+        show(s.girlname, '$girlname');
+        html(
+          ' starts undressing. She casts another glance at your considerable girth, then returns her attention to the task.<br>' +
+            '<br>She eventually finishes and stands quietly in front of you, waiting for your next move.',
+        );
+      }
+      text(' ');
+      if (t.ran3 === 7) {
+        show(s.girlname, '$girlname');
+        html(
+          ' slowly removes her clothes, taking considerably longer than necessary. Her occasional glances toward your manhood suggest that its size is still weighing on her mind.<br>' +
+            '<br>Finally, she sets her remaining garments aside and stands naked before you.',
+        );
+      }
+      text(' ');
+      if (t.ran3 === 8) {
+        text('After shifting uneasily on her feet, ');
+        show(s.girlname, '$girlname');
+        html(
+          ' begins to undress. She pauses halfway through, takes a quiet breath, and continues.<br><br>' +
+            'Once the last garment has been removed, she folds her hands in front of herself and looks toward you.',
+        );
+      }
+      text(' ');
+      if (t.ran3 === 9) {
+        show(s.girlname, '$girlname');
+        html(
+          ' spends a few moments gathering herself before she starts removing her clothes. Her movements are careful, with a certain reluctance that slows the whole process.<br>' +
+            "<br>Eventually, she's completely undressed, standing before you with a slightly tense posture.",
+        );
+      }
+      text(' ');
+      if (t.ran3 === 10) {
+        show(s.girlname, '$girlname');
+        html(
+          ' glances briefly at your proportions before beginning to undress. She takes her time, stopping occasionally as though reconsidering how to proceed.<br>' +
+            '<br>' +
+            'After a lengthy minute, she finally finishes and stands naked in front of you, awaiting further instructions.',
+        );
+      }
+      html('<br><br>');
+    }
+    text(' ');
     s.undressed = true;
     text(' ');
     s.pic = 9;
@@ -720,15 +1093,15 @@ export default function p_IniDescs() {
           );
           show(s.girlnames, '$girlnames');
           text(' body finally stands naked in front of you - ');
-          if (s.body === 1) {
+          if (s.age <= 18) {
             text('a sweet, teenage girl, ready to be taken by her master.');
           }
           text(' ');
-          if (s.body === 2) {
+          if (s.age >= 19 && s.age <= 21) {
             text('a delicate youngster, ready to involve herself sexually with her master.');
           }
           text(' ');
-          if (s.body >= 3) {
+          if (s.age >= 22) {
             text('a young woman, ready to satisfy her master.');
           }
         }
@@ -888,7 +1261,7 @@ export default function p_IniDescs() {
               " The warm feeling of her naked body, pressing itself against you, brings on an excitement that's hard to control. It's even further fueled into insurmountable lust as she looks up at you submissively and whispers: <br>" +
               '<br>',
           );
-          if (s.like === true) {
+          if (s.like === true && t.fearcock !== true) {
             text(' ');
             if (s.analnow) {
               text(' ');
@@ -1321,7 +1694,7 @@ export default function p_IniDescs() {
     }
     text(' ');
   }
-  text(' ');
+  text('  ');
   if (s.analnow === true && s.penetrateanal === false && s.action12 === false) {
     text(' ');
     s.pic = 74;

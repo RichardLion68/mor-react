@@ -1578,7 +1578,7 @@ export default function p_SlaveSay() {
             text(' ');
             if (t.ran === 3) {
               text(
-                "Haha, no… They keep us separated. And just so you know, I love it here. I've already gotten several friends and the routine fits me perfectly.",
+                "(Laughs) No… They keep us separated. And just so you know, I love it here. I've already gotten several friends and the routine fits me perfectly.",
               );
             }
             text(' ');
@@ -1709,6 +1709,17 @@ export default function p_SlaveSay() {
     s.chance = s.mastercharm;
     text(' ');
     s.chance -= s.skillroll;
+    text('  ');
+    if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+      text(' ');
+      if (s.masterwill < t.npc.willpower) {
+        s.chance -= 100;
+        text(' ');
+      } else if (s.masterwill < t.npc.willpower + 40) {
+        s.chance -= 30;
+        text(' ');
+      }
+    }
     text(' ');
     t.charm = true;
     text(' ');
@@ -2257,7 +2268,7 @@ export default function p_SlaveSay() {
       if (s.descroll === 2) {
         if (s.willpower >= 10) {
           text(
-            "Haha, look at that old man over there. He's wearing one of those incredibly stupid hats. One of my raider buddies used to wear one of those on raids just to make fun out of those we attacked. Haha… Old memories.",
+            "(Laughs) Hey, look at that old man over there. He's wearing one of those incredibly stupid hats. One of my raider buddies used to wear one of those on raids just to make fun out of those we attacked. Mmh… Old memories.",
           );
         } else {
           text('Thank you for taking me here, ');
@@ -2285,7 +2296,7 @@ export default function p_SlaveSay() {
       if (s.descroll === 4) {
         if (s.willpower >= 10) {
           text(
-            "Fuck. This place is so full of degenerates. Look at them. Thinking everything is just fine. There's a world out there that wants to eat them alive. And ferocious cults lookin' for sacrifices to their old Gods. Haha… Losers…",
+            "Fuck. This place is so full of degenerates. Look at them. Thinking everything is just fine. There's a world out there that wants to eat them alive. And ferocious cults lookin' for sacrifices to their old Gods. (Laughs) Losers…",
           );
         } else {
           text('What a fine place this is. Thank you for taking me here, Sir. (Fake smile)');
@@ -2486,7 +2497,7 @@ export default function p_SlaveSay() {
           );
         } else {
           text(
-            "It feels so strange sitting here when I'm usually up on the main stage. Haha. Diversity is healthy, or what do the wise guys say?",
+            "It feels so strange sitting here when I'm usually up on the main stage. (Laughs) Diversity is healthy, or what do the wise guys say?",
           );
         }
       }
@@ -5278,7 +5289,7 @@ export default function p_SlaveSay() {
               '<br>' +
               ' By the time we returned, I was crying. Iryna asked why I had disobeyed her, and I told her, "I only wanted to see our legacy, Grandmother. The things you always talk about." <br>' +
               '<br> When she realized I had gone looking for old SWG ruins, she just... smirked. <br><br>' +
-              ' I expected punishment but instead, the next day, she took me to see another site herself, one with intact consoles, sealed rooms abnd things I had only ever read about. After that, she occasionally ordered Yuriy to take me to old SWG facilities or other preserved ruins so I could learn to recognize pre-Severance technology and understand the history of our House firsthand. <br>' +
+              ' I expected punishment but instead, the next day, she took me to see another site herself, one with intact consoles, sealed rooms and things I had only ever read about. After that, she occasionally ordered Yuriy to take me to old SWG facilities or other preserved ruins so I could learn to recognize pre-Severance technology and understand the history of our House firsthand. <br>' +
               '<br>' +
               ' She gave him one very clear instruction, though; my safety came before everything else. If he sensed danger, he was to drag me home whether I liked it or not. <br>' +
               '<br>' +
@@ -11755,7 +11766,7 @@ export default function p_SlaveSay() {
           }
           text(' ');
           if (t.rand === 10) {
-            text('They remembered it was my birthday...That’s so sweet.');
+            text('You remembered it was my birthday...That’s so sweet.');
           }
           text(' ');
           if (t.rand === 11) {
@@ -11937,7 +11948,7 @@ export default function p_SlaveSay() {
       }
       text(' ');
       if (t.girlid === 6) {
-        text(' Wow… Seriously? This looks like a mini-Academy or something. Haha. Out here? ');
+        text(' Wow… Seriously? This looks like a mini-Academy or something. (Laughs) Out here? ');
       }
       text(' ');
       if (t.girlid === 7) {

@@ -12,10 +12,19 @@ export default function p_FactionNew() {
           t.nogo = true;
           if (s.activefac === 12) {
             text('  ');
-            if (s.faction.christian.standing > 100) {
+            if (setup.raanaHeirStandingCeilingV16143(s.faction.christian, 150) > 150) {
               text(' ');
-              s.faction.christian.standing = 100;
+              s.faction.christian.standing = Math.min(
+                s.faction.christian.standing,
+                setup.raanaHeirStandingCeilingV16143(s.faction.christian, 150),
+              );
               text(' ');
+            } else {
+              if (s.faction.christian.standing > 150) {
+                text(' ');
+                s.faction.christian.standing = 150;
+                text(' ');
+              }
             }
             text(' ');
             t.standing = s.faction.christian.standing;

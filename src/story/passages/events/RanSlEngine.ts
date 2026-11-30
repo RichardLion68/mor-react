@@ -1,5 +1,5 @@
 // Migrated from Twine passage "RanSlEngine".
-import { either, html, include, random, s, t, text } from '../../api';
+import { either, html, include, random, s, setup, t, text } from '../../api';
 
 export const meta = { name: 'RanSlEngine', tags: [] };
 
@@ -100,6 +100,10 @@ export default function p_RanSlEngine() {
   text('   ');
   s.aage = random(18, 35);
   text('  ');
+  delete t.raanaTakenCompany;
+  text('  ');
+  t.raanaTakenAddictionV1658 = null;
+  text(' ');
   if (s.takeslot === 1) {
     text(' ');
     t.name = s.taken.slot1.name;
@@ -119,6 +123,10 @@ export default function p_RanSlEngine() {
     t.takenid = s.taken.slot1.id;
     text(' ');
     t.body2 = s.taken.slot1.body;
+    text(' ');
+    t.raanaTakenCompany = s.taken.slot1.raanaCompany;
+    text(' ');
+    t.raanaTakenAddictionV1658 = s.taken.slot1.raanaTitanAddictionV1658;
     text(' ');
   }
   text(' ');
@@ -142,6 +150,10 @@ export default function p_RanSlEngine() {
     text(' ');
     t.body2 = s.taken.slot2.body;
     text(' ');
+    t.raanaTakenCompany = s.taken.slot2.raanaCompany;
+    text(' ');
+    t.raanaTakenAddictionV1658 = s.taken.slot2.raanaTitanAddictionV1658;
+    text(' ');
   }
   text(' ');
   if (s.takeslot === 3) {
@@ -163,6 +175,10 @@ export default function p_RanSlEngine() {
     t.takenid = s.taken.slot3.id;
     text(' ');
     t.body2 = s.taken.slot3.body;
+    text(' ');
+    t.raanaTakenCompany = s.taken.slot3.raanaCompany;
+    text(' ');
+    t.raanaTakenAddictionV1658 = s.taken.slot3.raanaTitanAddictionV1658;
     text(' ');
   }
   text(' ');
@@ -186,6 +202,10 @@ export default function p_RanSlEngine() {
     text(' ');
     t.body2 = s.taken.slot4.body;
     text(' ');
+    t.raanaTakenCompany = s.taken.slot4.raanaCompany;
+    text(' ');
+    t.raanaTakenAddictionV1658 = s.taken.slot4.raanaTitanAddictionV1658;
+    text(' ');
   }
   text(' ');
   if (s.takeslot === 5) {
@@ -207,6 +227,10 @@ export default function p_RanSlEngine() {
     t.takenid = s.taken.slot5.id;
     text(' ');
     t.body2 = s.taken.slot5.body;
+    text(' ');
+    t.raanaTakenCompany = s.taken.slot5.raanaCompany;
+    text(' ');
+    t.raanaTakenAddictionV1658 = s.taken.slot5.raanaTitanAddictionV1658;
     text(' ');
   }
   text(' ');
@@ -230,8 +254,51 @@ export default function p_RanSlEngine() {
     text(' ');
     t.body2 = s.taken.slot6.body;
     text(' ');
+    t.raanaTakenCompany = s.taken.slot6.raanaCompany;
+    text(' ');
+    t.raanaTakenAddictionV1658 = s.taken.slot6.raanaTitanAddictionV1658;
+    text(' ');
   }
   text('   ');
+  if (t.takenid === 376) {
+    text(' ');
+    t.vera = setup.raanaVeraKestrelV1617();
+    include('RanGirl');
+    text(' ');
+    s.aage = t.vera.age;
+    s.adisplay = t.vera.girlid;
+    t.body2 = t.vera.body;
+    text(' ');
+  }
+  text('  ');
+  if (t.takenid === 371) {
+    text(' ');
+    t.ft = setup.raanaNeighborFirstTitanV1606();
+    text(' ');
+    include('RanGirl');
+    text(' ');
+    s.aage = t.ft.age;
+    text(' ');
+    s.adisplay = t.ft.girlid;
+    text(' ');
+    t.body2 = 2;
+    text(' ');
+  }
+  text('  ');
+  if (t.takenid === 372) {
+    text(' ');
+    t.md = setup.raanaMerchantDaughterProfileV1608();
+    text(' ');
+    include('RanGirl');
+    text(' ');
+    s.aage = 14;
+    text(' ');
+    s.adisplay = t.md.girlid;
+    text(' ');
+    t.body2 = t.md.body;
+    text(' ');
+  }
+  text('  ');
   if (s.takeslot >= 1) {
     text(' ');
     if (t.takenid >= 1 && t.takenid <= 16) {
@@ -1184,5 +1251,30 @@ export default function p_RanSlEngine() {
     text(' ');
     s.alast = t.lastname;
     text(' ');
+  }
+  text('  ');
+  if (t.takenid === 371) {
+    s.aname = 'Lara';
+    s.alast = 'Veyr';
+  }
+  text(' ');
+  if (t.takenid === 373) {
+    s.aname = 'Darius';
+    s.alast = 'Kroll';
+  }
+  text(' ');
+  if (t.takenid === 374) {
+    s.aname = 'Magnus';
+    s.alast = 'Voss';
+  }
+  text(' ');
+  if (t.takenid === 375) {
+    s.aname = 'Ronan';
+    s.alast = 'Harker';
+  }
+  text(' ');
+  if (t.takenid === 376) {
+    s.aname = 'Vera';
+    s.alast = 'Kestrel';
   }
 }

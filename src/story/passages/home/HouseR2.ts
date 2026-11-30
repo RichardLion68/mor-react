@@ -868,7 +868,12 @@ export default function p_HouseR2() {
           });
         }
         html('<br>');
-        if (t.blocksex !== true && t.blockhsex !== true && t.blocksex2 !== true) {
+        if (
+          t.npc.age >= 18 &&
+          t.npc.sex === 0 &&
+          t.blocksex !== true &&
+          (t.npc.mychild === true || (t.blockhsex !== true && t.blocksex2 !== true))
+        ) {
           html('<div class="signvendor">SHAVE</div>');
           el('div', { class: 'ulsmall' }, () => {
             if (t.npc.shave !== 1) {
@@ -1242,6 +1247,46 @@ export default function p_HouseR2() {
                 html('<div class="red">Morning blowjob</div>');
               },
             );
+            html('<br><div class="tex5px"><br></div>');
+            el('div', { class: 'row padd5right' }, () => {
+              html('<div class="resholdersmall"></div>');
+              el('div', { class: 'resholdersmall opac' }, () => {
+                image(s.imgpath + 'Butt/job_empty.png');
+              });
+              el('div', { class: 'resholdersmall' }, () => {
+                if (s.quickmbj !== true) {
+                  hovertip(
+                    () => {
+                      html('<center>quick morning blowjobs<br>status: off</center>');
+                    },
+                    () => {
+                      el('div', { class: 'opac' }, () => {
+                        imageLink(s.imgpath + 'Butt/changer_time.png', 'SMenu2', () => {
+                          s.quickmbj = true;
+                        });
+                      });
+                    },
+                  );
+                } else {
+                  text(' ');
+                  hovertip(
+                    () => {
+                      html('<center>quick morning blowjobs<br>status: on</center>');
+                    },
+                    () => {
+                      imageLink(s.imgpath + 'Butt/changer_time.png', 'SMenu2', () => {
+                        s.quickmbj = false;
+                      });
+                    },
+                  );
+                  text(' ');
+                }
+              });
+              el('div', { class: 'resholdersmall opac' }, () => {
+                image(s.imgpath + 'Butt/job_empty.png');
+              });
+              html('<div class="resholdersmall"></div>');
+            });
           });
           t.okblow = false;
           if (s.willpower <= 19 || s.likesadist >= 50 || s.likeoral >= 75 || t.catspec1 === true || s.afraid >= 20) {
@@ -1267,7 +1312,7 @@ export default function p_HouseR2() {
           }
           el('center', {}, () => {
             el('em', {}, () => {
-              text(' ');
+              html('<div class="tex8px"><br></div>');
               if (t.okblow === true) {
                 html('<div class="green">ACCEPTING</div>');
               }
@@ -1278,7 +1323,7 @@ export default function p_HouseR2() {
               text(' ');
             });
           });
-          html('<div class="tex3px"><br></div>');
+          html('<div class="tex5px"><br></div>');
           if (s.cancombj === true) {
             text(' ');
             if (s.mbjidtemp === undefined) {

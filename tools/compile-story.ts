@@ -36,7 +36,7 @@ const API = [
   'el', 'html', 'text', 'br', 'show', 'print', 'printEscaped', 'image', 'goto', 'include', 'link', 'imageLink', 'action', 'button', 'linkReplace',
   'timed', 'fadeIn', 'first', 'replace', 'append', 'prepend', 'capture', 'values', 'entries', 'breakLoop', 'continueLoop', 'loop', 'loopWhile',
   'hovertip', 'dialog', 'popup', 'closeDialog', 'audio', 'cacheAudio', 'masterAudio', 'createPlaylist', 'playlist', 'video', 'newMeter', 'showMeter',
-  'updateMeter', 'textbox', 'radiobutton', 'onEvent', 'offEvent', 'triggerEvent', 'legacy', 'broken', 'g', 's', 't', 'setup', 'random', 'either', 'randomFloat',
+  'updateMeter', 'textbox', 'numberbox', 'radiobutton', 'onEvent', 'offEvent', 'triggerEvent', 'legacy', 'broken', 'g', 's', 't', 'setup', 'random', 'either', 'randomFloat',
   'passage', 'previous', 'turns', 'tags', 'visited', 'hasVisited', 'clone', 'Dialog', 'Story', 'StateApi', 'Save', 'UI', 'Engine', '$',
 ] as const;
 const EXPR_API = new Set(['s', 't', 'setup', 'random', 'either', 'randomFloat', 'passage', 'previous', 'turns', 'tags', 'visited', 'hasVisited', 'clone', 'Dialog', 'Story', 'StateApi', 'Save', 'UI', 'Engine', '$']);
@@ -531,6 +531,7 @@ class Gen {
       case 'track': return;
       case 'video': em.need('video'); L(`video(${this.argList(a).join(', ')});`); return;
       case 'textbox': em.need('textbox'); L(`textbox(${this.argList(a).join(', ')});`); return;
+      case 'numberbox': em.need('numberbox'); L(`numberbox(${this.argList(a).join(', ')});`); return;
       case 'radiobutton': {
         em.need('radiobutton');
         const toks = this.argList(a);

@@ -1,5 +1,5 @@
 // Migrated from Twine passage "RoamTexts" (tags: nobr).
-import { el, html, random, s, show, t, text } from '../../api';
+import { el, html, include, random, s, show, t, text } from '../../api';
 
 export const meta = { name: 'RoamTexts', tags: ['nobr'] };
 
@@ -2158,81 +2158,164 @@ export default function p_RoamTexts() {
     }
     text(' ');
     if (t.npc.girlid === 30) {
-      html(
-        '  Mr. Walton takes you to a stairway entrance hidden behind a curtain. <br><br><strong>' +
-          'Walton: </strong> ',
-      );
-      el('em', {}, () => {
-        if (t.npc.daysa <= 4) {
-          text(
-            'Here he is, down in the basement, "tuning his pistol" as he calls it. Haha, stupid. He\'s cheap. And he\'s all yours.',
-          );
+      text('  ');
+      if (s.daycount <= 99 || s.daycount >= 151) {
+        html(
+          ' Mr. Walton leads you to a narrow stairway concealed behind a curtain. <br><br><strong>' +
+            'Walton:</strong> ',
+        );
+        el('em', {}, () => {
+          if (t.npc.daysa <= 4) {
+            text(
+              "He's down there, supposedly \"tuning his pistol\" again. Moons know what that actually means. (Laughs). Anyway, he's cheap, he's available, and you're more than welcome to take him off my hands.",
+            );
+          } else {
+            text("Back for another round with my nephew, are you? Well, don't say I didn't warn you.");
+          }
+        });
+        html(
+          '<br><br>' +
+            " You find Mr. Walton's nephew in a small room at the end of a vaulted corridor. His little abode, furnished with two worn sofas and a makeshift bar, would actually be quite cozy if it weren't for the dirty plates and empty beer bottles scattered across the floor. <br>" +
+            '<br><strong>Bud:</strong> ',
+        );
+        el('em', {}, () => {
+          text(' ');
+          if (t.ran4 === 1) {
+            if (t.npc.daysa >= 1) {
+              text('Yo, my man! Welcome back! What can the Budmeister do for you today?');
+            } else {
+              text(
+                "Oh, hey, brother! Welcome to my man cave. Aren't you the guy living up at Joe's old place? His little brother, right? Heard he went AWOL. Gotta admire a man who just packs up and disappears.",
+              );
+            }
+          }
+          text(' ');
+          if (t.ran4 === 2) {
+            text('Come on in! No need to knock at Club Bud. ');
+            if (t.npc.masterlove >= 60) {
+              text("You're practically a VIP here, ");
+              show(s.pcFirstName, '$pcFirstName');
+              text(
+                ". Take a seat. Wanna try some of my homemade wine? It's not quite ready, but if you add enough sugar, you can barely taste what's wrong with it.",
+              );
+            } else {
+              text(
+                "I'm a bartender, philosopher, gunslinger and a professional ladies' man. All wrapped up in one handsome bastard. What can I do for you?",
+              );
+            }
+          }
+          text(' ');
+          if (t.ran4 === 3) {
+            text('Hey there! Always nice having a fellow Redhavenite around for a beer.');
+            if (t.lovehere === true || t.michhere === true || t.averilhere === true) {
+              text('(Looks at one of your girls) Especially when he brings such lovely company.');
+            }
+          }
+          text(' ');
+          if (t.ran4 === 4) {
+            if (t.npc.masterlove <= 49) {
+              text(
+                "Yo! What's up? Welcome to Club Bud. Better than most taverns down in Dockgrave, wouldn't you say? Same smell, but the beer's cheaper. (Laughs).",
+              );
+            } else {
+              text('My man! There he is! Good seeing you again, brother. Got some trouble for us to get into?');
+            }
+          }
+          text(' ');
+          if (t.ran4 >= 5) {
+            text('Ah, a fellow Redhavenite! Come on in, buddy. Make yourself comfortable.');
+            if (t.lovehere === true && s.masterage >= 45) {
+              html(
+                '<br><br>' +
+                  "(Looks at Lovisa) And who's this lovely lady? Your daughter, perhaps? A pleasure to have someone of such beauty visiting my humble establishment. (Bows).",
+              );
+            }
+          }
+          text(' ');
+        });
+        text(' ');
+      } else {
+        html(
+          ' You walk over to Mr. Walton and inquire about hiring his nephew as a mercenary. The old man puts down his paperwork and give you an almost relieved smile. <br>' +
+            '<br><strong>Walton:</strong> ',
+        );
+        el('em', {}, () => {
+          if (t.npc.daysa <= 4) {
+            text(
+              "He's inside the workshop doing some repair work. Or at least that's what I'm paying him to do. Feel free to interrupt him. (Chuckles) You probably won't cause any major disruptions in my business by doing so.",
+            );
+          } else {
+            text(
+              "You'll find him in the main workshop. Although you probably already knew that, considering he's… a pretty loud guy. Give him something useful to do, will you? I'm running out of things he hasn't already broken.",
+            );
+          }
+        });
+        html(
+          '<br><br>' +
+            " You follow Mr. Walton's directions and find Bud sitting at a cluttered workbench surrounded by tools, spare parts and several unfinished repair jobs. An open bottle of ",
+        );
+        if (t.npc.happiness <= 39 || t.npc.traitatt >= 97) {
+          text('whiskey');
         } else {
-          text("Are you sure you want to hire his services again? It's your funeral.");
+          text('beer');
         }
-      });
-      html(
-        '<br><br>' +
-          " You find Mr. Walton's nephew in a small room at the end of a vaulted corridor. His abode, centered around two worn sofas, would be pretty cozy if it wasn't for all the dirty plates and empty beer bottles that lie strewn across the floor. <br>" +
-          '<br><strong>Bud: </strong>',
-      );
-      el('em', {}, () => {
-        text(' ');
-        if (t.ran4 === 1) {
-          if (t.npc.masterlove >= 50) {
-            text('Yo, bro! Welcome, man. How can the Budmeister assist you?');
-          } else {
-            text(
-              "Oh, hello, brother. Welcome to my Man Cave. Hey, you're that dude up at Joe's old place? His kiddie brother? Aww. I heard he went AWOL. That's a very manly way to go.",
-            );
+        html(' stands suspiciously close to his toolbox. <br><br><strong>Bud:</strong> ');
+        el('em', {}, () => {
+          text(' ');
+          if (t.ran4 === 1) {
+            if (t.npc.daysa >= 2) {
+              show(s.pcFirstName, '$pcFirstName');
+              text(
+                ", my man! Thank God you're here. Another hour of this shit and I'd have started drinking professionally.",
+              );
+            } else {
+              text("Hey, buddy! Don't mind the mess. There's a system to all this. I just haven't figured it out yet.");
+            }
           }
           text(' ');
-        }
-        text(' ');
-        if (t.ran4 === 2) {
-          text("You don't have to knock. Come inside. Welcome to Club Bud! How can I help you? ");
-          if (t.npc.masterlove >= 60) {
-            text("You're VIP, ");
-            show(s.pcFirstName, '$pcFirstName');
+          if (t.ran4 === 2) {
             text(
-              ". Sit. Let me get you some of my homemade wine. It's not finished yet but the added sugar completely kills that rancid taste. ",
+              "Welcome to the Budmeister's daytime prison! My uncle calls it honest employment. I call it a terrible waste of good talent.",
             );
-          } else {
-            text(
-              " I'm a barista, lecturer, bartender, and expert warrior all combined in this handsome package. Are you in need of the Budmeister's services?",
-            );
+            if (t.npc.masterlove >= 60) {
+              text(" Tell me you've got something more exciting lined up, brother.");
+            }
           }
           text(' ');
-        }
-        text(' ');
-        if (t.ran4 === 3) {
-          text("Hello there. Welcome. Always nice havin' a fellow Redhavenite joining me for a beer. ");
-          if (t.lovehere === true || t.michhere === true || t.averilhere === true) {
-            text('And that goes for you too, my sweet, young lady.');
-          }
-        }
-        text(' ');
-        if (t.ran4 === 4) {
-          if (t.npc.masterlove <= 49) {
+          if (t.ran4 === 3) {
             text(
-              "Yo! What's up. Step inside Club Bud. Sure beats that Dockgrave place, hey? Or maybe it's a close call. Haha!",
+              "Hey there! Looking for a repairman or a highly experienced mercenary? I'm much better at the second one.",
             );
-          } else {
-            text("Hey my man! My MAN! Nice seein' you again, bro. Are we headin' out?");
+            if (t.lovehere === true || t.michhere === true || t.averilhere === true) {
+              text('(Looks at one of your girls) Although I do offer special rates for beautiful ladies.');
+            }
           }
-        }
+          text(' ');
+          if (t.ran4 === 4) {
+            if (t.npc.masterlove <= 49) {
+              text(
+                "What's up, man? If my uncle sent you to check on me, tell him everything's going according to plan. Whatever that plan was. (Laughs).",
+              );
+            } else {
+              text("Brother! Perfect timing, yo. I was just about to take my fourth lunch break. What's happening?");
+            }
+          }
+          text(' ');
+          if (t.ran4 >= 5) {
+            text(
+              "Hey, bro! Come to admire the working man? Take a good look, because I don't intend to make a career out of this.",
+            );
+            if (t.npc.masterlove >= 50) {
+              text(
+                " Got any mercenary work for old Bud? Hell, I'd even settle for a walk around the block at this point.",
+              );
+            }
+          }
+          text(' ');
+        });
         text(' ');
-        if (t.ran4 >= 5) {
-          text('Oh! A fellow Redhavenite. Come. Sit, yo. ');
-          if (t.lovhere === true && s.masterage >= 45) {
-            html(
-              '<br><br>' +
-                "And I see you've brought your lovely daughter. Always nice havin' a flower decorating my humble dwelling. (Bow).",
-            );
-          }
-        }
-        text('  ');
-      });
+      }
+      text('  ');
     }
     text(' ');
     if (t.npc.girlid === 31) {
@@ -2706,18 +2789,22 @@ export default function p_RoamTexts() {
       text(' ');
       t.speblock = true;
       html(
-        ' Next to a large carnival tent, standing inside a thicket of haal-trees in south Redhaven Market, you find Ansel Motte, your old friend from back in the days when troubles never lasted longer than a few hours. <br>' +
+        " Beside a large carnival tent, nestled among a thicket of haal-trees in southern Redhaven Market, you find Ansel Motte, an old friend from the days when life's troubles rarely lasted more than a few hours. <br>" +
           '<br><strong>Ansel: </strong>',
       );
       el('em', {}, () => {
         text('Hey, ');
         show(s.pcFirstName, '$pcFirstName');
         html(
-          "! Fuck! It's so good to see you. What have you been up to, man? Oh, by the way… I heard about your brother. I'm sorry, dude. He probably had one fuck too many. (Laughter) You can never trust a woman. Believe me, brother, that's why I currently live here in this shit-hole. But things are looking better and better for Ansel. That's the Moon-honest truth! <br>" +
-            '<br> So, how can I help you? ',
+          "! Fuck, it's good to see you, man! What've you been up to? Oh, and by the way... I heard about your brother. Sorry, dude. Probably got himself tangled up with one girl too many. (Laughter) You can never trust a woman, believe me! Hell, that's how I ended up living in this shit-hole myself. But things are finally looking up for old Ansel. That's the Moon-honest truth! <br>" +
+            '<br> Anyway, enough about me. What can I do for you?',
         );
       });
-      text(' ');
+      el('em', {}, () => {
+        text(' ');
+        s.missiontake = true;
+        text(' ');
+      });
     }
     text(' ');
     if (s.quest_tut === 2) {
@@ -2727,27 +2814,30 @@ export default function p_RoamTexts() {
       s.pic = 0;
       html(
         ' <strong>You:</strong> <em>' +
-          'I feel a bit lost to be honest. Everything is so new around here and I don’t know much about this part of Redhaven.</em>' +
+          "To be honest, I feel a little lost. Everything's so new around here, and I barely know anything about this part of Redhaven.</em>" +
           '<br><br><strong>Ansel:</strong> ',
       );
       el('em', {}, () => {
         text(
-          "Hey, brother. You've come to the right man. Always friends, right? Remember how we said that when we were younger? ",
+          "Hey, brother, you've come to the right man! Friends forever, right? Remember how we used to say that back in the day? ",
         );
         if (s.masterage <= 24) {
           text(
-            "Well, at least you, haha. I'm a decade older than you. But I like hangin' around younger people. That's just me.",
+            "Well, you did, anyway! (Laughter) I'm a decade older than you, remember? But I've always liked hangin' around younger folks. Just how I am, I guess.",
           );
         }
         html(
-          '<br><br> Alright. First thing. And this is your most important lesson, so listen. <strong>' +
+          '<br><br>' +
+            " Alright, first things first. And this is the most important lesson you'll ever learn out here, so listen carefully. <strong>" +
             'Never do anything alone.</strong>' +
-            " Unless you're a Black Guard or so geared up that a raider can't even scratch you with his assault rifle. Surviving is all about havin' friends, just like you and I have each other. Always have at least a couple of wing-mans by your side in combat. When they're not helping you fight, they can work as janitors, guards or just as friendly companions in that big mansion of yours. <br>" +
+            " Unless you're a Black Guard or so damn well-equipped that a raider couldn't scratch you with an assault rifle. Surviving in this city is all about having friends. People you can trust to watch your back. Always keep a couple of wingmen close when you're heading into a fight. And when you're not out cracking skulls, they can serve as guards, janitors or just good company in that fancy mansion of yours. <br>" +
             '<br>' +
-            " For starters, you have me, of course (wide smile). I'm of good old-Ikaanian stock. You know you can always trust your buddy Ansel. Appoint me to your household and let's get this show on the road. We're gonna rule Redhaven together. ",
+            " And lucky for you, you've already got me! (Wide smile) Good old-Ikaanian stock, through and through. You know you can always count on your buddy Ansel. Just give me a place in your household, and let's get this show on the road. You and me, brother. We're gonna rule Redhaven together!",
         );
       });
-      html('<br><br><div class="blink_me"> <center> <strong>Journal updated!</strong> </center> </div>');
+      html('<br><br>');
+      include('Journal');
+      text(' ');
     }
     text(' ');
     if (s.quest_tut >= 6) {

@@ -1,5 +1,5 @@
 // Migrated from Twine passage "Jobs" (tags: nobr).
-import { StateApi, breakLoop, clone, either, include, loop, random, s, t, text, values } from '../../api';
+import { StateApi, breakLoop, clone, either, include, loop, random, s, setup, t, text, values } from '../../api';
 
 export const meta = { name: 'Jobs', tags: ['nobr'] };
 
@@ -9,6 +9,172 @@ export default function p_Jobs() {
     s.gathererloot = {};
     text(' ');
   }
+  if (t.npc.dayblock === 706) {
+    text(' ');
+    if (s.raanaStreetWorkDay !== s.days) {
+      text(' ');
+      s.raanaStreetWorkDay = s.days;
+      text(' ');
+      s.raanaStreetReportDay = s.days + 1;
+      text(' ');
+      s.raanaStreetCaught = [];
+      text(' ');
+      s.raanaStreetControlPending = 0;
+      text(' ');
+    }
+    text('  ');
+    t.streetSurvivalBase = Math.min(130, Math.max(0, Math.round(Number(t.npc.survival))));
+    text(' ');
+    t.streetIncomeRoll = random(50, 150);
+    text(' ');
+    t.streetProsperity = Math.min(100, Math.max(0, Number(s.faction.ikaanos.prosp)));
+    text(' ');
+    t.streetProsperityMultiplier = 0.75 + t.streetProsperity / 200;
+    text(' ');
+    t.streetIncome = Math.max(
+      0,
+      Math.round(t.streetSurvivalBase * (t.streetIncomeRoll / 100) * t.streetProsperityMultiplier),
+    );
+    text(' ');
+    t.npc.raanaStreetIncome = t.streetIncome;
+    text(' ');
+    t.streetControl = Math.min(100, Math.max(0, Number(s.faction.ikaanos.control)));
+    text(' ');
+    t.streetEscapeChance = Math.min(99, Math.max(0, (Number(t.npc.dex) * 99) / 130 + (50 - t.streetControl) / 5));
+    text(' ');
+    t.streetEscapeTarget = Math.floor(t.streetEscapeChance * 100);
+    text(' ');
+    t.streetEscapeRoll = random(1, 10000);
+    text(' ');
+    if (t.streetEscapeRoll > t.streetEscapeTarget) {
+      text(' ');
+      t.npc.dex = Math.max(0, Number(t.npc.dex) - 1);
+      text(' ');
+      t.npc.maxstamina = Math.max(0, Number(t.npc.maxstamina) - 1);
+      text(' ');
+      t.npc.str = Math.max(0, Number(t.npc.str) - 1);
+      text(' ');
+      t.npc.status = 1;
+      text(' ');
+      s.credit -= 500;
+      text(' ');
+      s.cash -= 2500;
+      text(' ');
+      s.raanaStreetCaught.push({ actnpc: t.npc.actnpc, name: t.npc.girlname, income: t.streetIncome });
+      text(' ');
+    }
+    text(' ');
+    t.streetTrainingRoll = random(1, 100);
+    text(' ');
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'survival',
+        t.streetTrainingRoll <= 5 && t.npc.survival < 130,
+        true,
+        t.npc.survival,
+        130,
+      )
+    ) {
+      t.npc.survival += 1;
+    }
+    text('  ');
+    t.streetDamage = 0;
+    text(' ');
+    if (t.streetControl <= 29) {
+      text(' ');
+      t.streetDamage = 5;
+      text(' ');
+      if (t.streetControl <= 19) {
+        t.streetDamage += 5;
+      }
+      text(' ');
+      if (t.streetControl <= 9) {
+        t.streetDamage += random(1, 5);
+      }
+      text(' ');
+      if (t.streetControl <= 0) {
+        t.streetDamage += random(1, 20);
+      }
+      text(' ');
+      if (t.npc.survival >= 60) {
+        t.streetDamage -= 5;
+      }
+      text(' ');
+      if (s.diff >= 3) {
+        t.streetDamage += random(1, 12);
+      }
+      text(' ');
+      if (s.diff <= 2) {
+        t.streetDamage -= 15;
+      }
+      text(' ');
+      if (s.diff <= 1) {
+        t.streetDamage = 0;
+      }
+      text(' ');
+      t.streetDamage = Math.max(0, t.streetDamage);
+      text(' ');
+      if (t.streetDamage >= 1) {
+        t.npc.health -= t.streetDamage;
+      }
+      text(' ');
+      if (s.ironman !== 1 && t.npc.health <= -15 && t.streetDamage >= 1) {
+        t.npc.health = -15;
+      }
+      text(' ');
+    }
+    text('  ');
+    if (s.raanaStreetControlRolledDay !== s.days) {
+      text(' ');
+      s.raanaStreetControlRolledDay = s.days;
+      text(' ');
+      t.streetWorkerCount = 0;
+      text(' ');
+      for (t.streetWorker of values(s.npc)) {
+        if (t.streetWorker.dayblock === 706) {
+          t.streetWorkerCount += 1;
+        }
+      }
+      text(' ');
+      t.streetControlTwoChance = Math.min(5, t.streetWorkerCount * 2);
+      text(' ');
+      t.streetControlOneChance = Math.min(50, t.streetWorkerCount * 15);
+      text(' ');
+      t.streetControlRoll = random(1, 100);
+      text(' ');
+      if (t.streetControlRoll <= t.streetControlTwoChance) {
+        text(' ');
+        s.raanaStreetControlPending -= 2;
+        text(' ');
+        for (t.streetWorker of values(s.npc)) {
+          if (t.streetWorker.dayblock === 706) {
+            if (t.streetWorker.warfame === undefined) {
+              t.streetWorker.warfame = 0;
+            }
+            t.streetWorker.warfame += 1;
+          }
+        }
+        text(' ');
+      } else if (t.streetControlRoll <= t.streetControlTwoChance + t.streetControlOneChance) {
+        text(' ');
+        s.raanaStreetControlPending -= 1;
+        text(' ');
+        for (t.streetWorker of values(s.npc)) {
+          if (t.streetWorker.dayblock === 706) {
+            if (t.streetWorker.warfame === undefined) {
+              t.streetWorker.warfame = 0;
+            }
+            t.streetWorker.warfame += 1;
+          }
+        }
+        text(' ');
+      }
+      text(' ');
+    }
+    text(' ');
+  }
+  text('   ');
   if (t.npc.dayblock === 1) {
     text(' ');
     t.rooll = random(1, 20);
@@ -35,6 +201,7 @@ export default function p_Jobs() {
     }
     text(' ');
   }
+  text('  ');
   if (t.npc.dayblock === 3 && t.npc.busy !== 5) {
     text(' ');
     if (s.daysat_book === undefined) {
@@ -43,7 +210,7 @@ export default function p_Jobs() {
     text(' ');
     s.daysat_book += 1;
     text(' ');
-    if (t.lossroll === 1) {
+    if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'willpower', t.lossroll === 1, true, t.npc.willpower, 1000000)) {
       t.npc.willpower += 1;
     }
     text(' ');
@@ -55,7 +222,16 @@ export default function p_Jobs() {
       t.npc.traitfem += 1;
     }
     text(' ');
-    if (t.lossroll === 4 && t.npc.likesadist <= 59) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'likesadist',
+        t.lossroll === 4 && t.npc.likesadist <= 59,
+        true,
+        t.npc.likesadist,
+        60,
+      )
+    ) {
       t.npc.likesadist += 1;
     }
     text('  ');
@@ -117,6 +293,7 @@ export default function p_Jobs() {
     }
     text(' ');
   }
+  text('  ');
   if (t.npc.dayblock === 5 && t.npc.busy !== 5 && t.npc.maid === true) {
     text('  ');
     t.maidroll = random(1, 100);
@@ -127,11 +304,29 @@ export default function p_Jobs() {
     text(' ');
     t.npc.stress += 1;
     text(' ');
-    if (t.maidroll <= 15 && t.npc.domestic <= 59 && t.npc.traitperf >= 25) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'domestic',
+        setup.raanaNinaRollLTEV1641(t.npc, 'domestic', t.maidroll, 15) && t.npc.domestic < 60 && t.npc.traitperf >= 25,
+        t.npc.traitperf >= 25,
+        t.npc.domestic,
+        60,
+      )
+    ) {
       t.npc.domestic += 1;
     }
     text(' ');
-    if (t.maidroll <= 15 && t.npc.discipline <= 59 && t.npc.traitperf >= 25) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'discipline',
+        t.maidroll <= 15 && t.npc.discipline <= 59 && t.npc.traitperf >= 25,
+        t.npc.traitperf >= 25,
+        t.npc.discipline,
+        60,
+      )
+    ) {
       t.npc.discipline += 1;
     }
     text('  ');
@@ -180,6 +375,7 @@ export default function p_Jobs() {
     }
     text(' ');
   }
+  text('   ');
   if (t.npc.dayblock === 2 && t.npc.busy !== 5) {
     text(' ');
     if (s.lossroll === 2) {
@@ -196,7 +392,16 @@ export default function p_Jobs() {
     text(' ');
     t.npc.oralwear += random(1, 10);
     text(' ');
-    if (s.lossroll === 1 && t.npc.discipline <= 69) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'discipline',
+        s.lossroll === 1 && t.npc.discipline <= 69,
+        true,
+        t.npc.discipline,
+        70,
+      )
+    ) {
       t.npc.discipline += 1;
     }
     text('  ');
@@ -206,66 +411,162 @@ export default function p_Jobs() {
     }
     text(' ');
   }
+  text('  ');
   if (t.npc.dayblock === 9) {
     text(' ');
-    if (t.npc.charisma <= 59 && t.lossroll === 4) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'charisma',
+        t.npc.charisma <= 59 && t.lossroll === 4,
+        true,
+        t.npc.charisma,
+        60,
+      )
+    ) {
       t.npc.charisma += 1;
     }
     text(' ');
   }
-  if (t.npc.dayblock === 12 && t.npc.garden <= 79 && t.lossroll === 1) {
+  text('  ');
+  if (
+    setup.raanaTeenGrowthAttemptV1608(
+      t.npc,
+      'garden',
+      t.npc.dayblock === 12 && t.npc.garden < 80 && t.lossroll === 1,
+      t.npc.dayblock === 12,
+      t.npc.garden,
+      80,
+    )
+  ) {
     t.npc.garden += 1;
   }
+  text('  ');
   if (t.npc.dayblock === 10) {
     text(' ');
-    if (t.npc.per <= 89 && t.lossroll === 1) {
+    if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'per', t.npc.per < 90 && t.lossroll === 1, true, t.npc.per, 90)) {
       t.npc.per += 1;
     }
     text(' ');
-    if (t.npc.singing <= 79 && t.lossroll === 2) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'singing',
+        t.npc.singing < 80 && t.lossroll === 2,
+        true,
+        t.npc.singing,
+        80,
+      )
+    ) {
       t.npc.singing += 1;
     }
     text(' ');
-    if (t.npc.dancing <= 89 && t.lossroll === 3) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'dancing',
+        t.npc.dancing < 90 && t.lossroll === 3,
+        true,
+        t.npc.dancing,
+        90,
+      )
+    ) {
       t.npc.dancing += 1;
     }
     text(' ');
-    if (t.npc.singing >= 80 && t.npc.singing <= 129 && t.npc.traitgstar >= 51 && t.lossroll >= 5) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'singing',
+        t.npc.singing >= 80 && t.npc.singing < 130 && t.npc.traitgstar >= 51 && t.lossroll >= 5,
+        t.npc.singing >= 80 && t.npc.traitgstar >= 51,
+        t.npc.singing,
+        130,
+      )
+    ) {
       t.npc.singing += 1;
     }
     text(' ');
-    if (t.npc.per >= 90 && t.npc.per <= 129 && t.npc.traitgstar >= 51 && t.lossroll >= 5) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'per',
+        t.npc.per >= 90 && t.npc.per < 130 && t.npc.traitgstar >= 51 && t.lossroll >= 5,
+        t.npc.per >= 90 && t.npc.traitgstar >= 51,
+        t.npc.per,
+        130,
+      )
+    ) {
       t.npc.per += 1;
     }
     text(' ');
-    if (t.npc.charisma <= 79 && t.lossroll === 1 && t.npc.happiness >= 60) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'charisma',
+        t.npc.charisma <= 79 && t.lossroll === 1 && t.npc.happiness >= 60,
+        t.npc.happiness >= 60,
+        t.npc.charisma,
+        80,
+      )
+    ) {
       t.npc.charisma += 1;
     }
     text(' ');
-    if (t.npc.willpower <= 29 && t.lossroll === 2 && t.npc.happiness >= 30) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'willpower',
+        t.npc.willpower <= 29 && t.lossroll === 2 && t.npc.happiness >= 30,
+        t.npc.happiness >= 30,
+        t.npc.willpower,
+        30,
+      )
+    ) {
       t.npc.willpower += 1;
     }
     text(' ');
-    if (t.npc.per >= 80 && (t.npc.charisma >= 80 || t.npc.beauty >= 80) && t.lossroll === 1) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'prest',
+        t.npc.per >= 80 && (t.npc.charisma >= 80 || t.npc.beauty >= 80) && t.lossroll === 1,
+        t.npc.per >= 80 && (t.npc.charisma >= 80 || t.npc.beauty >= 80),
+        t.npc.prest,
+        1000000,
+      )
+    ) {
       t.npc.prest += 1;
     }
     text(' ');
-    if (t.npc.singing >= 90 && (t.npc.charisma >= 80 || t.npc.beauty >= 80) && t.lossroll >= 5) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'prest',
+        t.npc.singing >= 90 && (t.npc.charisma >= 80 || t.npc.beauty >= 80) && t.lossroll >= 5,
+        t.npc.singing >= 90 && (t.npc.charisma >= 80 || t.npc.beauty >= 80),
+        t.npc.prest,
+        1000000,
+      )
+    ) {
       t.npc.prest += 1;
     }
     text(' ');
   }
+  text('   ');
   if (s.totswagin === undefined) {
     s.totswagin = 0;
     s.tendswag = 0;
     s.energyswag = 0;
     s.duraswag = 0;
   }
+  text(' ');
   if (s.art1swag === undefined) {
     s.art1swag = 0;
     s.art2swag = 0;
     s.art3swag = 0;
   }
+  text(' ');
   if (t.npc.dayblock === 13 && t.npc.health >= 1) {
     text(' ');
     if (t.npc.traitscav >= 90) {
@@ -396,13 +697,30 @@ export default function p_Jobs() {
       }
       text(' ');
     }
+    text('  ');
+    if (t.totswag >= 1) {
+      text(' ');
+      t.raanaScavDexMultiplier = Math.max(1, Math.floor((t.npc.dex || 0) / 13));
+      text(' ');
+      t.totswag *= t.raanaScavDexMultiplier;
+      text(' ');
+    }
     text(' ');
     if (t.totswag >= 1) {
       s.swag += t.totswag;
       s.totswagin += t.totswag;
     }
     text('  ');
-    if (t.npc.survival <= 59 && t.swagroll <= 1) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'survival',
+        t.npc.survival < 60 && t.swagroll <= 1,
+        true,
+        t.npc.survival,
+        60,
+      )
+    ) {
       t.npc.survival += 1;
     }
     text('  ');
@@ -538,6 +856,7 @@ export default function p_Jobs() {
     delete s.art1swag;
     text(' ');
   }
+  text('   ');
   if (s.totmeat === undefined) {
     s.totmeat = 0;
     s.totpelt = 0;
@@ -545,6 +864,7 @@ export default function p_Jobs() {
     s.totfood = 0;
     s.totleather = 0;
   }
+  text(' ');
   if (s.nathen === true) {
     text('     ');
     if ((s.huntday === undefined || s.huntday !== s.days) && s.hunterweapon && s.huntinggrounds) {
@@ -556,6 +876,7 @@ export default function p_Jobs() {
     }
     text('      ');
   }
+  text('  ');
   if (t.npc.dayblock === 31 && t.npc.health >= 1) {
     text(' ');
     t.huntroll = random(1, 10);
@@ -995,7 +1316,16 @@ export default function p_Jobs() {
       text('  ');
     }
     text('   ');
-    if (t.npc.survival <= 99 && t.huntroll <= 1) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'survival',
+        t.npc.survival < 100 && t.huntroll <= 1,
+        true,
+        t.npc.survival,
+        100,
+      )
+    ) {
       t.npc.survival += 1;
     }
     text('  ');
@@ -1208,7 +1538,16 @@ export default function p_Jobs() {
   text('    ');
   t.accoroll = random(1, 200);
   text(' ');
-  if (t.npc.dayblock === 15 && t.npc.int >= 60 && t.accoroll === 1 && t.npc.admin <= 129) {
+  if (
+    setup.raanaTeenGrowthAttemptV1608(
+      t.npc,
+      'admin',
+      t.npc.dayblock === 15 && t.npc.int >= 60 && t.accoroll === 1 && t.npc.admin < 130,
+      t.npc.dayblock === 15 && t.npc.int >= 60,
+      t.npc.admin,
+      130,
+    )
+  ) {
     t.npc.admin += 1;
   }
   text('  ');
@@ -1268,7 +1607,7 @@ export default function p_Jobs() {
   if (t.npc.dayblock === 11 && t.npc.prostloc >= 1) {
     text('  ');
     if (t.npc.prostloc === 1) {
-      t.npc.oralwear += random(2, 18);
+      t.npc.oralwear += random(5, 18);
     }
     text('   ');
     if (t.npc.prostloc >= 2) {
@@ -1316,18 +1655,32 @@ export default function p_Jobs() {
         if (t.npc.analxp >= 60) {
           t.npc.analwear -= 6;
         }
+        if (t.npc.analxp <= 59) {
+          t.npc.analxp += 1;
+        }
       }
       text(' ');
       t.npc.health -= 2;
       text(' ');
-      if (t.npc.oralxp >= 60) {
-        t.npc.oralwear -= 6;
-      }
-      text(' ');
     }
     text('   ');
-    if (t.npc.prostscore <= 299 && t.lossroll <= 3) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'prostscore',
+        t.npc.prostscore <= 299 && t.lossroll <= 3,
+        true,
+        t.npc.prostscore,
+        300,
+      )
+    ) {
       t.npc.prostscore += 1;
+    }
+    text(' ');
+    if (t.npc.oralxp >= 60 && t.npc.oralwear >= 10) {
+      text(' ');
+      t.npc.oralwear -= 5;
+      text(' ');
     }
     text(' ');
     if (t.npc.oralxp <= 99) {
@@ -1339,10 +1692,19 @@ export default function p_Jobs() {
   if (t.npc.dayblock === 20 && t.npc.prostloc >= 1) {
     text(' ');
     if (t.npc.prostloc === 1) {
-      t.npc.oralwear += random(2, 16);
+      t.npc.oralwear += random(5, 16);
     }
     text(' ');
-    if (t.npc.prostscore <= 599 && s.lossroll <= 3) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'prostscore',
+        t.npc.prostscore <= 599 && s.lossroll <= 3,
+        true,
+        t.npc.prostscore,
+        600,
+      )
+    ) {
       t.npc.prostscore += 1;
     }
     text(' ');
@@ -1355,22 +1717,39 @@ export default function p_Jobs() {
       t.npc.oralwear += random(5, 12);
       text(' ');
       if (t.npc.sex === 0) {
+        text(' ');
         t.npc.pussywear += random(5, 15);
+        text(' ');
         t.npc.virgin = false;
+        text(' ');
         if (t.npc.pussyxp <= 99) {
           t.npc.pussyxp += 1;
         }
-      }
-      text(' ');
-      if (t.npc.sex === 1) {
-        t.npc.analwear += random(2, 12);
-        if (t.npc.analvirgin === true) {
-          t.npc.analvirgin = false;
-          t.npc.analwear += random(2, 18);
+        text(' ');
+        if (t.npc.pussyxp >= 60) {
+          t.npc.pussywear -= 5;
         }
         text(' ');
       }
       text(' ');
+      if (t.npc.sex === 1) {
+        text(' ');
+        t.npc.analwear += random(0, 12);
+        text(' ');
+        if (t.npc.analvirgin === true) {
+          text(' ');
+          t.npc.analvirgin = false;
+          text(' ');
+          t.npc.analwear += random(2, 18);
+          text(' ');
+        }
+        text(' ');
+      }
+      text('  ');
+    }
+    text(' ');
+    if (t.npc.oralxp >= 60) {
+      t.npc.oralwear -= 5;
     }
     text(' ');
   }
@@ -1439,27 +1818,45 @@ export default function p_Jobs() {
       text(' ');
     }
     text(' ');
-    if (t.ran <= 3 && t.npc.melee <= 79) {
+    if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'melee', t.ran <= 3 && t.npc.melee < 80, true, t.npc.melee, 80)) {
       t.npc.melee += 1;
     }
     text(' ');
-    if (t.ran <= 2 && t.npc.ranged <= 59) {
+    if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'ranged', t.ran <= 2 && t.npc.ranged < 60, true, t.npc.ranged, 60)) {
       t.npc.ranged += 1;
     }
     text(' ');
-    if (t.ran <= 2 && t.npc.discipline <= 99) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'discipline',
+        t.ran <= 2 && t.npc.discipline <= 99,
+        true,
+        t.npc.discipline,
+        100,
+      )
+    ) {
       t.npc.discipline += 1;
     }
     text(' ');
-    if (t.ran <= 3 && t.npc.str <= 64) {
+    if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'str', t.ran <= 3 && t.npc.str <= 64, true, t.npc.str, 65)) {
       t.npc.str += 1;
     }
     text(' ');
-    if (t.ran <= 3 && t.npc.dex <= 79) {
+    if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'dex', t.ran <= 3 && t.npc.dex <= 79, true, t.npc.dex, 80)) {
       t.npc.dex += 1;
     }
     text(' ');
-    if (t.ran <= 3 && t.npc.maxstamina <= 89) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'maxstamina',
+        t.ran <= 3 && t.npc.maxstamina <= 89,
+        true,
+        t.npc.maxstamina,
+        90,
+      )
+    ) {
       t.npc.maxstamina += 1;
     }
     text(' ');
@@ -1533,11 +1930,20 @@ export default function p_Jobs() {
       t.monaroll3 *= 0.5;
     }
     text('  ');
-    if (t.npc.discipline <= 99 && t.monaroll1 <= 10) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'discipline',
+        t.npc.discipline <= 99 && t.monaroll1 <= 10,
+        true,
+        t.npc.discipline,
+        100,
+      )
+    ) {
       t.npc.discipline += 1;
     }
     text(' ');
-    if (t.npc.int <= 59 && t.monaroll1 <= 10) {
+    if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'int', t.npc.int <= 59 && t.monaroll1 <= 10, true, t.npc.int, 60)) {
       t.npc.int += 1;
     }
     text(' ');
@@ -1549,23 +1955,59 @@ export default function p_Jobs() {
       t.npc.likesadist -= 1;
     }
     text('  ');
-    if (t.npc.aca <= 59 && t.monaroll3 <= 10) {
+    if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'aca', t.npc.aca < 60 && t.monaroll3 <= 10, true, t.npc.aca, 60)) {
       t.npc.aca += 1;
     }
     text(' ');
-    if (t.npc.garden <= 99 && t.monaroll3 <= 10) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'garden',
+        t.npc.garden < 100 && t.monaroll3 <= 10,
+        true,
+        t.npc.garden,
+        100,
+      )
+    ) {
       t.npc.garden += 1;
     }
     text(' ');
-    if (t.npc.domestic <= 89 && t.monaroll3 <= 10) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'domestic',
+        t.npc.domestic < 90 && setup.raanaNinaRollLTEV1641(t.npc, 'domestic', t.monaroll3, 10),
+        true,
+        t.npc.domestic,
+        90,
+      )
+    ) {
       t.npc.domestic += 1;
     }
     text(' ');
-    if (s.mona_herald >= 1 && t.npc.admin <= 99 && t.monaroll3 <= 10) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'admin',
+        s.mona_herald >= 1 && t.npc.admin < 100 && setup.raanaNinaRollLTEV1641(t.npc, 'admin', t.monaroll3, 10),
+        s.mona_herald >= 1,
+        t.npc.admin,
+        100,
+      )
+    ) {
       t.npc.admin += 1;
     }
     text('  ');
-    if (t.npc.traitrel === 5 && t.monaroll4 >= 75 && t.npc.devotion <= 74) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'devotion',
+        t.npc.traitrel === 5 && t.monaroll4 >= 75 && t.npc.devotion <= 74,
+        t.npc.traitrel === 5,
+        t.npc.devotion,
+        75,
+      )
+    ) {
       t.npc.devotion += 1;
     }
     text(' ');
@@ -1830,7 +2272,7 @@ export default function p_Jobs() {
       text('  ');
     }
     text('   ');
-    if (t.lossroll100 <= 10 && t.npc.per <= 79) {
+    if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'per', t.lossroll100 <= 10 && t.npc.per < 80, true, t.npc.per, 80)) {
       t.npc.per += 1;
     }
     text(' ');
@@ -1838,7 +2280,16 @@ export default function p_Jobs() {
       t.npc.traitextro += 1;
     }
     text(' ');
-    if (t.lossroll100 <= 1 && t.npc.charisma <= 79) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'charisma',
+        t.lossroll100 <= 1 && t.npc.charisma <= 79,
+        true,
+        t.npc.charisma,
+        80,
+      )
+    ) {
       t.npc.charisma += 1;
     }
     text('  ');
@@ -1943,7 +2394,7 @@ export default function p_Jobs() {
   text('   ');
   if (t.npc.dayblock === 30) {
     text(' ');
-    if (t.npc.str <= 59 && t.lossroll === 2) {
+    if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'str', t.npc.str <= 59 && t.lossroll === 2, true, t.npc.str, 60)) {
       t.npc.str += 1;
     }
     text(' ');
@@ -1955,15 +2406,28 @@ export default function p_Jobs() {
   text('   ');
   if (t.npc.dayblock === 409 && t.npc.dayblock <= 412) {
     text(' ');
-    if (t.npc.garden <= 89 && t.lossroll === 2) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(t.npc, 'garden', t.npc.garden < 90 && t.lossroll === 2, true, t.npc.garden, 90)
+    ) {
       t.npc.garden += 1;
     }
     text(' ');
-    if (t.npc.survival <= 59 && t.lossroll === 1) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'survival',
+        t.npc.survival < 60 && t.lossroll === 1,
+        true,
+        t.npc.survival,
+        60,
+      )
+    ) {
       t.npc.survival += 1;
     }
     text(' ');
-    if (t.npc.admin <= 69 && t.lossroll === 4) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(t.npc, 'admin', t.npc.admin < 70 && t.lossroll === 4, true, t.npc.admin, 70)
+    ) {
       t.npc.admin += 1;
     }
     text(' ');
@@ -1971,15 +2435,28 @@ export default function p_Jobs() {
   text('  ');
   if (t.npc.dayblock === 610) {
     text(' ');
-    if (t.npc.garden <= 89 && t.lossroll === 2) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(t.npc, 'garden', t.npc.garden < 90 && t.lossroll === 2, true, t.npc.garden, 90)
+    ) {
       t.npc.garden += 1;
     }
     text(' ');
-    if (t.npc.survival <= 59 && t.lossroll === 1) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'survival',
+        t.npc.survival < 60 && t.lossroll === 1,
+        true,
+        t.npc.survival,
+        60,
+      )
+    ) {
       t.npc.survival += 1;
     }
     text(' ');
-    if (t.npc.admin <= 69 && t.lossroll === 4) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(t.npc, 'admin', t.npc.admin < 70 && t.lossroll === 4, true, t.npc.admin, 70)
+    ) {
       t.npc.admin += 1;
     }
     text(' ');
@@ -2120,15 +2597,42 @@ export default function p_Jobs() {
               t.chance3b -= t.guards;
             }
             text(' ');
-            if (t.chanceb >= 1 && t.guard.melee <= 79) {
+            if (
+              setup.raanaTeenGrowthAttemptV1608(
+                t.guard,
+                'melee',
+                t.chanceb >= 1 && t.guard.melee < 80,
+                true,
+                t.guard.melee,
+                80,
+              )
+            ) {
               t.guard.melee += 1;
             }
             text(' ');
-            if (t.chance2b >= 1 && t.guard.ranged <= 79) {
+            if (
+              setup.raanaTeenGrowthAttemptV1608(
+                t.guard,
+                'ranged',
+                t.chance2b >= 1 && t.guard.ranged < 80,
+                true,
+                t.guard.ranged,
+                80,
+              )
+            ) {
               t.guard.ranged += 1;
             }
             text(' ');
-            if (t.chance3b >= 1 && t.guard.discipline <= 79) {
+            if (
+              setup.raanaTeenGrowthAttemptV1608(
+                t.guard,
+                'discipline',
+                t.chance3b >= 1 && t.guard.discipline <= 79,
+                true,
+                t.guard.discipline,
+                80,
+              )
+            ) {
               t.guard.discipline += 1;
             }
             text(' ');
@@ -2260,7 +2764,16 @@ export default function p_Jobs() {
       t.cor = 0;
     }
     text(' ');
-    if (t.lossroll100 <= 25 && t.npc.willpower <= 89) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'willpower',
+        setup.raanaNinaRollLTEV1641(t.npc, 'willpower', t.lossroll100, 25) && t.npc.willpower <= 89,
+        true,
+        t.npc.willpower,
+        90,
+      )
+    ) {
       t.npc.willpower += 1;
     }
     text(' ');
@@ -2342,7 +2855,7 @@ export default function p_Jobs() {
         t.roll += 99;
       }
       text(' ');
-      if (t.roll <= 20) {
+      if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'tech', t.roll <= 20, true, t.npc.tech, 1000000)) {
         t.npc.tech += 1;
       }
       text('  ');
@@ -2360,7 +2873,7 @@ export default function p_Jobs() {
         t.roll2 += 99;
       }
       text(' ');
-      if (t.roll2 <= 12) {
+      if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'aca', t.roll2 <= 12, true, t.npc.aca, 1000000)) {
         t.npc.aca += 1;
       }
       text(' ');
@@ -2368,7 +2881,16 @@ export default function p_Jobs() {
         t.roll3 += 4;
       }
       text(' ');
-      if (t.roll3 <= 9 && t.npc.discipline <= 89) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'discipline',
+          t.roll3 <= 9 && t.npc.discipline <= 89,
+          true,
+          t.npc.discipline,
+          90,
+        )
+      ) {
         t.npc.discipline += 1;
       }
       text(' ');
@@ -2384,11 +2906,20 @@ export default function p_Jobs() {
         t.roll4 += 99;
       }
       text(' ');
-      if (t.roll4 <= 10) {
+      if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'int', t.roll4 <= 10, true, t.npc.int, 1000000)) {
         t.npc.int += 1;
       }
       text(' ');
-      if (t.roll5 <= 3 && t.npc.willpower <= 79) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'willpower',
+          setup.raanaNinaRollLTEV1641(t.npc, 'willpower', t.roll5, 3) && t.npc.willpower <= 79,
+          true,
+          t.npc.willpower,
+          80,
+        )
+      ) {
         t.npc.willpower += 1;
       }
       text(' ');
@@ -2408,7 +2939,7 @@ export default function p_Jobs() {
         t.roll2 += 99;
       }
       text(' ');
-      if (t.roll2 <= 25) {
+      if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'aca', t.roll2 <= 25, true, t.npc.aca, 1000000)) {
         t.npc.aca += 1;
       }
       text(' ');
@@ -2424,7 +2955,7 @@ export default function p_Jobs() {
         t.roll += 99;
       }
       text(' ');
-      if (t.roll <= 12) {
+      if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'tech', t.roll <= 12, true, t.npc.tech, 1000000)) {
         t.npc.tech += 1;
       }
       text(' ');
@@ -2432,7 +2963,16 @@ export default function p_Jobs() {
         t.roll3 += 1;
       }
       text(' ');
-      if (t.roll3 <= 8 && t.npc.discipline <= 89) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'discipline',
+          t.roll3 <= 8 && t.npc.discipline <= 89,
+          true,
+          t.npc.discipline,
+          90,
+        )
+      ) {
         t.npc.discipline += 1;
       }
       text(' ');
@@ -2452,11 +2992,20 @@ export default function p_Jobs() {
         t.roll4 += 99;
       }
       text(' ');
-      if (t.roll4 <= 9) {
+      if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'int', t.roll4 <= 9, true, t.npc.int, 1000000)) {
         t.npc.int += 1;
       }
       text(' ');
-      if (t.roll5 <= 3 && t.npc.willpower <= 79) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'willpower',
+          setup.raanaNinaRollLTEV1641(t.npc, 'willpower', t.roll5, 3) && t.npc.willpower <= 79,
+          true,
+          t.npc.willpower,
+          80,
+        )
+      ) {
         t.npc.willpower += 1;
       }
       text(' ');
@@ -2476,7 +3025,7 @@ export default function p_Jobs() {
         t.roll += 11;
       }
       text(' ');
-      if (t.roll <= 16) {
+      if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'garden', t.roll <= 16, true, t.npc.garden, 1000000)) {
         t.npc.garden += 1;
       }
       text(' ');
@@ -2488,15 +3037,45 @@ export default function p_Jobs() {
         t.roll2 += 17;
       }
       text(' ');
-      if (t.roll2 <= 19) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'domestic',
+          setup.raanaNinaRollLTEV1641(t.npc, 'domestic', t.roll2, 19),
+          true,
+          t.npc.domestic,
+          1000000,
+        )
+      ) {
         t.npc.domestic += 1;
       }
       text(' ');
-      if (t.roll3 <= 9 && t.npc.admin <= 99 && t.npc.admin >= 70 && t.npc.int >= 50) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'admin',
+          setup.raanaNinaRollLTEV1641(t.npc, 'admin', t.roll3, 9) &&
+            t.npc.admin < 100 &&
+            t.npc.admin >= 70 &&
+            t.npc.int >= 50,
+          t.npc.admin >= 70 && t.npc.int >= 50,
+          t.npc.admin,
+          100,
+        )
+      ) {
         t.npc.admin += 1;
       }
       text(' ');
-      if (t.roll3 <= 19 && t.npc.admin <= 69) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'admin',
+          setup.raanaNinaRollLTEV1641(t.npc, 'admin', t.roll3, 19) && t.npc.admin < 70,
+          true,
+          t.npc.admin,
+          70,
+        )
+      ) {
         t.npc.admin += 1;
       }
       text(' ');
@@ -2504,15 +3083,20 @@ export default function p_Jobs() {
         t.roll3 += 1;
       }
       text(' ');
-      if (t.roll3 <= 12 && t.npc.discipline <= 89) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'discipline',
+          t.roll3 <= 12 && t.npc.discipline <= 89,
+          true,
+          t.npc.discipline,
+          90,
+        )
+      ) {
         t.npc.discipline += 1;
       }
-      text('  ');
-      if (t.npc.med >= 60) {
-        t.roll6 += 5;
-      }
       text(' ');
-      if (t.roll6 <= 10 && t.npc.med <= 74) {
+      if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'med', t.roll6 <= 10 && t.npc.med < 40, true, t.npc.med, 40)) {
         t.npc.med += 1;
       }
       text(' ');
@@ -2552,7 +3136,7 @@ export default function p_Jobs() {
         t.roll += 17;
       }
       text(' ');
-      if (t.roll <= 20) {
+      if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'acro', t.roll <= 20, true, t.npc.acro, 1000000)) {
         t.npc.acro += 1;
       }
       text(' ');
@@ -2568,7 +3152,7 @@ export default function p_Jobs() {
         t.roll2 += 12;
       }
       text(' ');
-      if (t.roll2 <= 15) {
+      if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'dancing', t.roll2 <= 15, true, t.npc.dancing, 1000000)) {
         t.npc.dancing += 1;
       }
       text(' ');
@@ -2576,7 +3160,16 @@ export default function p_Jobs() {
         t.roll3 += 4;
       }
       text(' ');
-      if (t.roll3 <= 18 && t.npc.discipline <= 89) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'discipline',
+          t.roll3 <= 18 && t.npc.discipline <= 89,
+          true,
+          t.npc.discipline,
+          90,
+        )
+      ) {
         t.npc.discipline += 1;
       }
       text('  ');
@@ -2592,7 +3185,7 @@ export default function p_Jobs() {
         t.roll4 += 7;
       }
       text(' ');
-      if (t.roll4 <= 7) {
+      if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'str', t.roll4 <= 7, true, t.npc.str, 1000000)) {
         t.npc.str += 1;
       }
       text(' ');
@@ -2608,7 +3201,7 @@ export default function p_Jobs() {
         t.roll5 += 10;
       }
       text(' ');
-      if (t.roll5 <= 14) {
+      if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'dex', t.roll5 <= 14, true, t.npc.dex, 1000000)) {
         t.npc.dex += 1;
       }
       text(' ');
@@ -2628,7 +3221,7 @@ export default function p_Jobs() {
         t.roll7 += 15;
       }
       text(' ');
-      if (t.roll7 <= 15) {
+      if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'maxstamina', t.roll7 <= 15, true, t.npc.maxstamina, 1000000)) {
         t.npc.maxstamina += 1;
       }
       text(' ');
@@ -2656,7 +3249,7 @@ export default function p_Jobs() {
         t.roll6 += 7;
       }
       text(' ');
-      if (t.roll6 <= 10) {
+      if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'per', t.roll6 <= 10, true, t.npc.per, 1000000)) {
         t.npc.per += 1;
       }
       text(' ');
@@ -2664,19 +3257,37 @@ export default function p_Jobs() {
     text('   ');
     if (t.npc.teacher === 1) {
       text(' ');
-      if (t.roll <= 5 && t.npc.aca <= 89) {
+      if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'aca', t.roll <= 5 && t.npc.aca < 90, true, t.npc.aca, 90)) {
         t.npc.aca += 1;
       }
       text(' ');
-      if (t.roll <= 2 && t.npc.discipline <= 89) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'discipline',
+          t.roll <= 2 && t.npc.discipline <= 89,
+          true,
+          t.npc.discipline,
+          90,
+        )
+      ) {
         t.npc.discipline += 1;
       }
       text(' ');
-      if (t.roll2 <= 8 && t.npc.int <= 89) {
+      if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'int', t.roll2 <= 8 && t.npc.int <= 89, true, t.npc.int, 90)) {
         t.npc.int += 1;
       }
       text(' ');
-      if (t.roll3 <= 5 && t.npc.willpower <= 79) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'willpower',
+          setup.raanaNinaRollLTEV1641(t.npc, 'willpower', t.roll3, 5) && t.npc.willpower <= 79,
+          true,
+          t.npc.willpower,
+          80,
+        )
+      ) {
         t.npc.willpower += 1;
       }
       text(' ');
@@ -2684,19 +3295,37 @@ export default function p_Jobs() {
     text('  ');
     if (t.npc.teacher === 2) {
       text(' ');
-      if (t.roll <= 5 && t.npc.tech <= 99) {
+      if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'tech', t.roll <= 5 && t.npc.tech < 100, true, t.npc.tech, 100)) {
         t.npc.tech += 1;
       }
       text(' ');
-      if (t.roll <= 2 && t.npc.discipline <= 89) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'discipline',
+          t.roll <= 2 && t.npc.discipline <= 89,
+          true,
+          t.npc.discipline,
+          90,
+        )
+      ) {
         t.npc.discipline += 1;
       }
       text(' ');
-      if (t.roll2 <= 8 && t.npc.int <= 99) {
+      if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'int', t.roll2 <= 8 && t.npc.int <= 99, true, t.npc.int, 100)) {
         t.npc.int += 1;
       }
       text(' ');
-      if (t.roll3 <= 5 && t.npc.willpower <= 89) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'willpower',
+          setup.raanaNinaRollLTEV1641(t.npc, 'willpower', t.roll3, 5) && t.npc.willpower <= 89,
+          true,
+          t.npc.willpower,
+          90,
+        )
+      ) {
         t.npc.willpower += 1;
       }
       text('  ');
@@ -2710,23 +3339,50 @@ export default function p_Jobs() {
     text('  ');
     if (t.npc.teacher === 3) {
       text(' ');
-      if (t.roll <= 2 && t.npc.discipline <= 89) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'discipline',
+          t.roll <= 2 && t.npc.discipline <= 89,
+          true,
+          t.npc.discipline,
+          90,
+        )
+      ) {
         t.npc.discipline += 1;
       }
       text(' ');
-      if (t.roll2 <= 6 && t.npc.int <= 99) {
+      if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'int', t.roll2 <= 6 && t.npc.int <= 99, true, t.npc.int, 100)) {
         t.npc.int += 1;
       }
       text(' ');
-      if (t.roll2 === 5 && t.npc.aca <= 99) {
+      if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'aca', t.roll2 === 5 && t.npc.aca < 100, true, t.npc.aca, 100)) {
         t.npc.aca += 1;
       }
       text(' ');
-      if (t.roll3 <= 10 && t.npc.willpower <= 79) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'willpower',
+          setup.raanaNinaRollLTEV1641(t.npc, 'willpower', t.roll3, 10) && t.npc.willpower <= 79,
+          true,
+          t.npc.willpower,
+          80,
+        )
+      ) {
         t.npc.willpower += 1;
       }
       text(' ');
-      if (t.npc.aca >= 90 && t.lossroll === 1) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'prest',
+          t.npc.aca >= 90 && t.lossroll === 1,
+          t.npc.aca >= 90,
+          t.npc.prest,
+          1000000,
+        )
+      ) {
         t.npc.prest += 1;
         if (t.npc.traittrad >= 75) {
           t.npc.prest += 1;
@@ -2737,23 +3393,50 @@ export default function p_Jobs() {
     text('  ');
     if (t.npc.teacher === 4) {
       text(' ');
-      if (t.roll <= 3 && t.npc.discipline <= 99) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'discipline',
+          t.roll <= 3 && t.npc.discipline <= 99,
+          true,
+          t.npc.discipline,
+          100,
+        )
+      ) {
         t.npc.discipline += 1;
       }
       text(' ');
-      if (t.roll2 <= 6 && t.npc.int <= 109) {
+      if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'int', t.roll2 <= 6 && t.npc.int <= 109, true, t.npc.int, 110)) {
         t.npc.int += 1;
       }
       text(' ');
-      if (t.roll2 === 5 && t.npc.tech <= 99) {
+      if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'tech', t.roll2 === 5 && t.npc.tech < 100, true, t.npc.tech, 100)) {
         t.npc.tech += 1;
       }
       text(' ');
-      if (t.roll3 <= 12 && t.npc.willpower <= 79) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'willpower',
+          setup.raanaNinaRollLTEV1641(t.npc, 'willpower', t.roll3, 12) && t.npc.willpower <= 79,
+          true,
+          t.npc.willpower,
+          80,
+        )
+      ) {
         t.npc.willpower += 1;
       }
       text(' ');
-      if (t.npc.tech >= 90 && t.lossroll === 1) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'prest',
+          t.npc.tech >= 90 && t.lossroll === 1,
+          t.npc.tech >= 90,
+          t.npc.prest,
+          1000000,
+        )
+      ) {
         t.npc.prest += 1;
       }
       text('  ');
@@ -2944,28 +3627,118 @@ export default function p_Jobs() {
     }
     text('  ');
     if (t.npc.dayblock === 210 && s.mch.yardslot1.type === 3) {
-      s.mch.yardslot1.other4 = t.npc.int;
+      s.mch.yardslot1.other4 = setup.raanaTeenForemanSkillV1608(t.npc);
     }
     text(' ');
     if (t.npc.dayblock === 220 && s.mch.yardslot2.type === 3) {
-      s.mch.yardslot2.other4 = t.npc.int;
+      s.mch.yardslot2.other4 = setup.raanaTeenForemanSkillV1608(t.npc);
     }
     text(' ');
     if (t.npc.dayblock === 230 && s.mch.yardslot3.type === 3) {
-      s.mch.yardslot3.other4 = t.npc.int;
+      s.mch.yardslot3.other4 = setup.raanaTeenForemanSkillV1608(t.npc);
     }
     text(' ');
     if (t.npc.dayblock === 240 && s.mch.yardslot4.type === 3) {
-      s.mch.yardslot4.other4 = t.npc.int;
+      s.mch.yardslot4.other4 = setup.raanaTeenForemanSkillV1608(t.npc);
     }
     text(' ');
     if (t.npc.dayblock === 270 && s.mch.yardslot7.type === 3) {
-      s.mch.yardslot7.other4 = t.npc.int;
+      s.mch.yardslot7.other4 = setup.raanaTeenForemanSkillV1608(t.npc);
     }
     text(' ');
     if (t.npc.dayblock === 280 && s.mch.yardslot8.type === 3) {
-      s.mch.yardslot8.other4 = t.npc.int;
+      s.mch.yardslot8.other4 = setup.raanaTeenForemanSkillV1608(t.npc);
     }
     text('  ');
+  }
+  if (t.npc.dayblock === 29) {
+    text(' ');
+    t.npc.tempstamina -= 15;
+    text(' ');
+    if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'med', t.npc.med < 80 && t.lossroll100 <= 10, true, t.npc.med, 80)) {
+      t.npc.med += 1;
+    }
+    text(' ');
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'discipline',
+        t.npc.discipline <= 89 && t.lossroll100 >= 90,
+        true,
+        t.npc.discipline,
+        90,
+      )
+    ) {
+      t.npc.discipline += 1;
+    }
+    text(' ');
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'int',
+        t.npc.int <= 89 && (t.lossroll100 === 55 || t.lossroll100 === 69),
+        true,
+        t.npc.int,
+        90,
+      )
+    ) {
+      t.npc.int += 1;
+    }
+    text(' ');
+  }
+  if (t.npc.dayblock === 33) {
+    text(' ');
+    t.npc.tempstamina -= 10;
+    text(' ');
+    if (
+      setup.raanaTeenGrowthAttemptV1608(t.npc, 'tech', t.npc.tech < 100 && t.lossroll100 <= 5, true, t.npc.tech, 100)
+    ) {
+      t.npc.tech += 1;
+    }
+    text(' ');
+    if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'med', t.npc.med < 130 && t.lossroll100 <= 10, true, t.npc.med, 130)) {
+      t.npc.med += 1;
+    }
+    text(' ');
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'discipline',
+        t.npc.discipline <= 89 && t.lossroll100 >= 95,
+        true,
+        t.npc.discipline,
+        90,
+      )
+    ) {
+      t.npc.discipline += 1;
+    }
+    text(' ');
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'int',
+        t.npc.int <= 109 &&
+          (t.lossroll100 === 55 || t.lossroll100 === 69 || t.lossroll100 === 66 || t.lossroll100 >= 97),
+        true,
+        t.npc.int,
+        110,
+      )
+    ) {
+      t.npc.int += 1;
+    }
+    text(' ');
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'prest',
+        t.npc.prest <= 999 && t.lossroll100 <= 6,
+        true,
+        t.npc.prest,
+        1000,
+      )
+    ) {
+      t.npc.prest += 1;
+    }
+    text(' ');
   }
 }

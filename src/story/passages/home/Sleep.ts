@@ -1,5 +1,5 @@
 // Migrated from Twine passage "Sleep" (tags: gray no-transition).
-import { el, html, image, include, link, random, s, show, t, text } from '../../api';
+import { el, html, image, include, link, random, s, setup, show, t, text } from '../../api';
 
 export const meta = { name: 'Sleep', tags: ['gray', 'no-transition'] };
 
@@ -189,7 +189,9 @@ export default function p_Sleep() {
             }
             text(' ');
           }
-          if (t.tempgirlid === 1 || t.tempgirlid === 6) {
+          if (setup.raanaLaraOwnerV1691(s.npc, s.girlid, s.girlname)) {
+            html(' <img src="setup.raanaLaraScenePicV16119(&quot;sleep1.jpg&quot;, &quot;AvGen/sleep1.jpg&quot;)"> ');
+          } else if (t.tempgirlid === 1 || t.tempgirlid === 6) {
             text(' ');
             image(t.img + 'sleep1.jpg');
             text(' ');

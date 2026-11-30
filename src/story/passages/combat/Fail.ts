@@ -16,7 +16,7 @@ export default function p_Fail() {
   if (t.charm === true) {
     t.texto = 'CHARISMA';
   }
-  if (t.mani === true) {
+  if (t.mani === true || t.manipulate === true) {
     t.texto = 'Manipulate';
   }
   if (t.stealth === true) {
@@ -27,6 +27,9 @@ export default function p_Fail() {
   }
   if (t.tech === true) {
     t.texto = 'Science';
+  }
+  if (t.med === true) {
+    t.texto = 'Medicine';
   }
   if (t.chem === true) {
     t.texto = 'Chemistry';

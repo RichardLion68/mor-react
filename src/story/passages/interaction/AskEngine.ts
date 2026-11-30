@@ -1,6 +1,6 @@
 // Migrated from Twine passage "AskEngine" (tags: nobr).
 // @ts-nocheck -- passage is too large for TypeScript control-flow analysis (TS2563); consider splitting it into smaller passages
-import { action, el, g, html, include, link, popup, random, s, show, t, text } from '../../api';
+import { action, el, html, include, link, popup, random, s, setup, show, t, text } from '../../api';
 import { addmins } from '../../widgets';
 
 export const meta = { name: 'AskEngine', tags: ['nobr'] };
@@ -9,8 +9,13 @@ export default function p_AskEngine() {
   s.descroll = random(1, 4);
   s.descroll2 = random(1, 5);
   s.descroll3 = random(1, 5);
-  if (s.afraid >= 10 && s.likesadist <= 39 && s.willpower >= 10) {
+  if (s.afraid >= 10 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39 && s.willpower >= 10) {
     t.fear = true;
+  }
+  if (t.npc.daysa <= 2 && t.npc.status <= 7) {
+    text(' ');
+    t.firstdays = true;
+    text(' ');
   }
   include('DiceRolls');
   text(' ');
@@ -19,6 +24,20 @@ export default function p_AskEngine() {
   s.chance = s.mastercharm;
   text(' ');
   s.chance -= s.skillroll;
+  text('  ');
+  if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+    text(' ');
+    if (s.masterwill < t.npc.willpower) {
+      text(' ');
+      s.chance -= 100;
+      text(' ');
+    } else if (s.masterwill < t.npc.willpower + 40) {
+      text(' ');
+      s.chance -= 30;
+      text(' ');
+    }
+    text(' ');
+  }
   text(' ');
   if (s.manipulate >= 50) {
     s.chance += 15;
@@ -42,6 +61,10 @@ export default function p_AskEngine() {
   text(' ');
   if (s.traitdaddy >= 5 && s.masterage <= 24) {
     s.chance -= 20;
+  }
+  text('  ');
+  if (s.action === 1 && t.npc !== undefined) {
+    s.chance += setup.raanaNinaMoodBonusV1641(t.npc);
   }
   text(' ');
   if (s.action === 1) {
@@ -1387,7 +1410,7 @@ export default function p_AskEngine() {
             s.av_wear === 'hakusan'
           ) {
             text(' ');
-            if (s.likesadist <= 19) {
+            if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 19) {
               text('  ');
               el('em', {}, () => {
                 text(' ');
@@ -1429,7 +1452,7 @@ export default function p_AskEngine() {
           text(' ');
           if (s.av_wear === 'naked') {
             text(' ');
-            if (s.likesadist <= 19) {
+            if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 19) {
               text('  ');
               el('em', {}, () => {
                 text(' ');
@@ -2167,7 +2190,7 @@ export default function p_AskEngine() {
             s.av_wear === 'hakusan'
           ) {
             text(' ');
-            if (s.likesadist <= 19) {
+            if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 19) {
               text('  ');
               el('em', {}, () => {
                 text(' ');
@@ -2205,7 +2228,7 @@ export default function p_AskEngine() {
           text(' ');
           if (s.av_wear === 'naked') {
             text(' ');
-            if (s.likesadist <= 19) {
+            if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 19) {
               text('  ');
               el('em', {}, () => {
                 text(' ');
@@ -2260,7 +2283,7 @@ export default function p_AskEngine() {
             text(' ');
           }
           text(' ');
-          if (s.nightblock >= 1 && s.likesadist <= 19) {
+          if (s.nightblock >= 1 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 19) {
             text(' ');
             el('em', {}, () => {
               text(' ');
@@ -2958,7 +2981,7 @@ export default function p_AskEngine() {
             s.av_wear === 'hakusan'
           ) {
             text(' ');
-            if (s.likesadist <= 19 && s.masterlove <= 74) {
+            if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 19 && s.masterlove <= 74) {
               text('  ');
               el('em', {}, () => {
                 text(' ');
@@ -3002,7 +3025,7 @@ export default function p_AskEngine() {
           text(' ');
           if (s.av_wear === 'naked') {
             text(' ');
-            if (s.likesadist <= 19 && s.masterlove <= 69) {
+            if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 19 && s.masterlove <= 69) {
               text('  ');
               el('em', {}, () => {
                 text(' ');
@@ -3067,7 +3090,7 @@ export default function p_AskEngine() {
             text(' ');
           }
           text(' ');
-          if (s.nightblock >= 1 && s.likesadist <= 19) {
+          if (s.nightblock >= 1 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 19) {
             text(' ');
             el('em', {}, () => {
               text(' ');
@@ -3437,7 +3460,7 @@ export default function p_AskEngine() {
               s.av_wear === 'hakusan'
             ) {
               text(' ');
-              if (s.likesadist <= 19) {
+              if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 19) {
                 text('  ');
                 el('em', {}, () => {
                   text(' ');
@@ -3472,7 +3495,7 @@ export default function p_AskEngine() {
             text(' ');
             if (s.av_wear === 'naked') {
               text(' ');
-              if (s.likesadist <= 19) {
+              if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 19) {
                 text('  ');
                 el('em', {}, () => {
                   text(' ');
@@ -4253,7 +4276,7 @@ export default function p_AskEngine() {
             s.av_wear === 'hakusan'
           ) {
             text(' ');
-            if (s.likesadist <= 19 && s.girlid !== 16) {
+            if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 19 && s.girlid !== 16) {
               text('  ');
               el('em', {}, () => {
                 text(' ');
@@ -4297,7 +4320,7 @@ export default function p_AskEngine() {
           text(' ');
           if (s.av_wear === 'naked') {
             text(' ');
-            if (s.likesadist <= 19 && s.girlid !== 16) {
+            if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 19 && s.girlid !== 16) {
               text('  ');
               el('em', {}, () => {
                 text(' ');
@@ -4343,7 +4366,7 @@ export default function p_AskEngine() {
             text(' ');
           }
           text(' ');
-          if (s.nightblock >= 1 && s.likesadist <= 19) {
+          if (s.nightblock >= 1 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 19) {
             text(' ');
             el('em', {}, () => {
               text(' ');
@@ -4496,7 +4519,7 @@ export default function p_AskEngine() {
             );
           }
           text(' ');
-          if (s.nightblock >= 1 && s.likesadist <= 19) {
+          if (s.nightblock >= 1 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 19) {
             text(' ');
             el('em', {}, () => {
               text(' ');
@@ -4637,7 +4660,7 @@ export default function p_AskEngine() {
               text(
                 "I like it here. I guess. It's better than standing with a butt-plug lodged inside my ass all day. ",
               );
-              if (s.likesadist >= 45) {
+              if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 45) {
                 text(
                   "That's not a very bad feeling, though, but it must be a real man that forces it inside me. Not some selfish bastard from Whitehaven.",
                 );
@@ -4656,13 +4679,13 @@ export default function p_AskEngine() {
             text(' ');
             if (s.descroll2 === 4) {
               text('I have nothing to say really. Things are good here. ');
-              if (s.likesadist <= 29) {
+              if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29) {
                 text('Compared to what Miss Devious did to me when I wasn’t behaving properly.');
               }
             }
             text(' ');
             if (s.descroll2 === 5) {
-              if (s.likesadist >= 50) {
+              if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 50) {
                 text("I like it here. Serving you, with my body. In every possible way. You've taught me so much, ");
                 show(s.callname, '$callname');
                 text('.');
@@ -4685,7 +4708,12 @@ export default function p_AskEngine() {
           s.av_wear === 'hakusan'
         ) {
           text(' ');
-          if (s.likesadist <= 19 && s.girlid !== 5 && s.masterlove <= 69 && s.willpower >= 10) {
+          if (
+            setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 19 &&
+            s.girlid !== 5 &&
+            s.masterlove <= 69 &&
+            s.willpower >= 10
+          ) {
             text('  ');
             el('em', {}, () => {
               text(' ');
@@ -4738,7 +4766,7 @@ export default function p_AskEngine() {
         text(' ');
         if (s.av_wear === 'naked') {
           text(' ');
-          if (s.likesadist <= 19 && s.girlid !== 5) {
+          if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 19 && s.girlid !== 5) {
             text('  ');
             el('em', {}, () => {
               text(' ');
@@ -5216,7 +5244,7 @@ export default function p_AskEngine() {
             text(' ');
             if (s.descroll2 >= 5) {
               text("What can I say? I'm happy. You saved me from a world of painful dildos and zinging canes. ");
-              if (s.likesadist >= 40) {
+              if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
                 text(
                   'Of course, I enjoy it when a man treats me like a fuck-toy, but Miss Devious never had it in her to think about us girls.',
                 );
@@ -6047,7 +6075,7 @@ export default function p_AskEngine() {
       html("<b>You:</b> <em>Just let me know if there's anything I can do for you. </em>");
     }
     html('<br><br>');
-    if (s.masterlove >= 20 && s.masterlove <= 49 && s.likesadist <= 49) {
+    if (s.masterlove >= 20 && s.masterlove <= 49 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 49) {
       text(' ');
       if (s.girlid !== 1) {
         text(' ');
@@ -6161,7 +6189,7 @@ export default function p_AskEngine() {
       html('<br><br>');
     }
     text(' ');
-    if (s.masterlove >= 50 && s.happiness <= 0 && s.likesadist <= 49) {
+    if (s.masterlove >= 50 && s.happiness <= 0 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 49) {
       text(' ');
       if (s.descroll2 === 1) {
         el('b', {}, () => {
@@ -6219,7 +6247,7 @@ export default function p_AskEngine() {
       text(' ');
     }
     text(' ');
-    if (s.masterlove >= 50 && s.happiness >= 1 && s.likesadist <= 49) {
+    if (s.masterlove >= 50 && s.happiness >= 1 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 49) {
       text(' ');
       if (s.descroll2 === 1) {
         el('b', {}, () => {
@@ -6261,7 +6289,7 @@ export default function p_AskEngine() {
       html('<br><br>');
     }
     text(' ');
-    if (s.likesadist >= 50) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 50) {
       text(' ');
       if (s.descroll2 === 1) {
         el('b', {}, () => {
@@ -6366,6 +6394,20 @@ export default function p_AskEngine() {
     s.chance = s.manipulate;
     text(' ');
     s.chance -= s.skillroll;
+    text('  ');
+    if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+      text(' ');
+      if (s.masterwill < t.npc.willpower) {
+        text(' ');
+        s.chance -= 100;
+        text(' ');
+      } else if (s.masterwill < t.npc.willpower + 40) {
+        text(' ');
+        s.chance -= 30;
+        text(' ');
+      }
+      text(' ');
+    }
     text(' ');
     if (s.willpower >= 29) {
       s.chance -= 15;
@@ -6382,7 +6424,7 @@ export default function p_AskEngine() {
       ' You decide to chastise the girl, believing that her guilt will wear down her <b>WILLPOWER</b>' +
         ' and lead to a higher level of obedience.  <br><div class="tex10px"><br></div>',
     );
-    if (s.likesadist <= 39) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
       text(' ');
       if (s.descroll === 1) {
         html(
@@ -6971,7 +7013,7 @@ export default function p_AskEngine() {
       text(' ');
     }
     text(' ');
-    if (s.likesadist >= 40) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
       text(' ');
       if (s.descroll === 1) {
         html(
@@ -7080,7 +7122,7 @@ export default function p_AskEngine() {
     text(' You inquire about ');
     show(s.girlnames, '$girlnames');
     html(' aspirations and plans for the future.  <br><div class="tex9px"><br></div>');
-    if (s.likesadist >= 90) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 90) {
       text(' ');
       if (t.sex === 1) {
         text(' ');
@@ -7267,7 +7309,7 @@ export default function p_AskEngine() {
       text(' ');
     }
     text(' ');
-    if (s.willpower <= 0 && s.likesadist <= 89) {
+    if (s.willpower <= 0 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 89) {
       text(' ');
       t.rano = random(1, 10);
       text(' ');
@@ -7398,12 +7440,11 @@ export default function p_AskEngine() {
           text(' ');
           if (t.rano === 10) {
             if (t.sex === 0) {
-              text(
-                "I… I want to continue serving you with my mouth, my pussy and my ass. That's my destiny here on Raana ",
-              );
+              text("I… I want to continue serving you with my mouth, my pussy and my ass. That's my destiny");
               if (t.masterlove <= 19) {
-                text(' (faint shiver of disgust).');
+                text(' (faint shiver of disgust)');
               }
+              text('.');
             } else {
               text('Serving you and your family is my sole purpose in life, Lord Commander!');
             }
@@ -7422,7 +7463,7 @@ export default function p_AskEngine() {
       text(' ');
     }
     text(' ');
-    if (s.scarefactor >= 2 && s.willpower >= 1 && s.likesadist <= 89) {
+    if (s.scarefactor >= 2 && s.willpower >= 1 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 89) {
       text(' ');
       el('b', {}, () => {
         el('em', {}, () => {
@@ -7440,7 +7481,12 @@ export default function p_AskEngine() {
       text(' ');
     }
     text(' ');
-    if (s.scarefactor <= 1 && s.willpower >= 1 && s.likesadist <= 89 && s.hopessaidno <= 0) {
+    if (
+      s.scarefactor <= 1 &&
+      s.willpower >= 1 &&
+      setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 89 &&
+      s.hopessaidno <= 0
+    ) {
       text(' ');
       if (s.masterlove <= 9) {
         text(' ');
@@ -7621,7 +7667,12 @@ export default function p_AskEngine() {
       text(' ');
     }
     text(' ');
-    if (s.hopessaidno >= 1 && s.scarefactor <= 1 && s.willpower >= 1 && s.likesadist <= 89) {
+    if (
+      s.hopessaidno >= 1 &&
+      s.scarefactor <= 1 &&
+      s.willpower >= 1 &&
+      setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 89
+    ) {
       text(' ');
       if (s.masterlove <= 9) {
         text(' ');
@@ -7757,6 +7808,20 @@ export default function p_AskEngine() {
     s.chance = s.manipulate;
     text(' ');
     s.chance -= s.skillroll;
+    text('  ');
+    if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+      text(' ');
+      if (s.masterwill < t.npc.willpower) {
+        text(' ');
+        s.chance -= 100;
+        text(' ');
+      } else if (s.masterwill < t.npc.willpower + 40) {
+        text(' ');
+        s.chance -= 30;
+        text(' ');
+      }
+      text(' ');
+    }
     text(' ');
     if (s.willpower >= 40) {
       s.chance -= 10;
@@ -9401,7 +9466,7 @@ export default function p_AskEngine() {
         if (s.descroll2 === 1) {
           if (s.daysa <= 9) {
             text(
-              "Haha, you're wonderful. Barely 18 years old but still speaking like a grown woman. It's too bad you're so cute. Some people will surely fall for all that nonsense. But not me. In this household, we follow my rules. Here, every little girl needs to learn her place.",
+              "(Laugh) you're wonderful. Barely 18 but still speaking like a grown woman. It's too bad you're so cute. Some people will surely fall for all that nonsense. But not me. In this household, we follow my rules. Here, every little girl needs to learn her place.",
             );
           } else {
             text(
@@ -9412,10 +9477,10 @@ export default function p_AskEngine() {
         text(' ');
         if (s.descroll2 === 2) {
           text(
-            "Haha, that's nonsense. All good you ever did was to kill a bunch of your friends on a foolish mission. No. You're gonna stay here with me until that cute little mouth of yours learns how to say \"yes ",
+            "(Laugh) that's nonsense. All good you ever did was to kill a bunch of your friends on a foolish mission. No. You're gonna stay here with me until that cute little mouth of yours learns how to say \"yes ",
           );
           show(s.callname, '$callname');
-          text(', do you want to fuck my pussy again?". Haha!');
+          text(', do you want to fuck my pussy again?"');
         }
         text(' ');
         if (s.descroll2 === 3) {
@@ -9466,7 +9531,7 @@ export default function p_AskEngine() {
             if (s.descroll2 === 1) {
               if (s.daysa <= 9) {
                 text(
-                  "Haha… You're pathetic. Yeah, I might be young, but I've experienced more than what most Ikaanians ever have. I've seen the truth. … Too bad some are too busy dealing with themselves to wake up.",
+                  "(Laughs) You're pathetic. Yeah, I might be young, but I've experienced more than what most Ikaanians ever have. I've seen the truth. … Too bad some are too busy dealing with themselves to wake up.",
                 );
               } else {
                 text("(Shivering voice) You're pathetic. A Spheremaster's dog. Get lost, will you?");
@@ -9478,7 +9543,7 @@ export default function p_AskEngine() {
                 "If I hear that fucking attitude from you again, I'll… I'll cut your fucking dick off and make you eat it! ",
               );
               s.defcount += 1;
-              g.def = true;
+              t.def = true;
             }
             text(' ');
             if (s.descroll2 === 2) {
@@ -9584,7 +9649,7 @@ export default function p_AskEngine() {
             }
             text(' ');
             if (s.descroll2 === 4) {
-              text('Haha, you… You don’t understand shit, okay? Leave me alone, please.');
+              text('(Laughs) you… You don’t understand shit, okay? Leave me alone, please.');
             }
             text(' ');
             if (s.descroll2 === 5) {
@@ -9651,7 +9716,7 @@ export default function p_AskEngine() {
         text(' ');
         if (s.descroll2 === 1) {
           text(
-            "Haha, start up a business? The only business you'll be involved in is my prostitution ring, offering your cunt, ass and mouth to paying customers. Is that understood?",
+            "(Laugh) start up a business? The only business you'll be involved in is my prostitution ring, offering your cunt, ass and mouth to paying customers. Is that understood?",
           );
         }
         text(' ');
@@ -11256,6 +11321,20 @@ export default function p_AskEngine() {
     s.chance = s.manipulate;
     text(' ');
     s.chance -= s.skillroll;
+    text('  ');
+    if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+      text(' ');
+      if (s.masterwill < t.npc.willpower) {
+        text(' ');
+        s.chance -= 100;
+        text(' ');
+      } else if (s.masterwill < t.npc.willpower + 40) {
+        text(' ');
+        s.chance -= 30;
+        text(' ');
+      }
+      text(' ');
+    }
     text(' ');
     if (s.masterlove <= 9) {
       s.chance -= 10;
@@ -11418,7 +11497,7 @@ export default function p_AskEngine() {
       text(' ');
     });
     html('<br><br>');
-    if (s.chance <= 0 && s.willpower >= 1 && s.likesadist <= 59) {
+    if (s.chance <= 0 && s.willpower >= 1 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 59) {
       text(' ');
       t.mani = true;
       text(' ');
@@ -11440,7 +11519,7 @@ export default function p_AskEngine() {
       text(' Affection toward has not changed.  ');
     }
     text(' ');
-    if (s.chance >= 1 && s.willpower >= 1 && s.likesadist <= 59) {
+    if (s.chance >= 1 && s.willpower >= 1 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 59) {
       text(' ');
       t.mani = true;
       text(' ');
@@ -11552,7 +11631,7 @@ export default function p_AskEngine() {
       text(' ');
     }
     text(' ');
-    if (s.willpower <= 0 || s.likesadist >= 60) {
+    if (s.willpower <= 0 || setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 60) {
       text(' ');
       if (t.sex === 0) {
         text(' Your faithful ');
@@ -12154,7 +12233,7 @@ export default function p_AskEngine() {
             text('? Sorry but… No. ');
             if (t.npc.sex === 0 && t.npc.status <= 2) {
               text(' ');
-              if (s.likesadist >= 25) {
+              if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 25) {
                 text(
                   'I like it when a man dominates me, but this "household shit" everyone talks about? Nah. Not for me.',
                 );
@@ -12273,244 +12352,391 @@ export default function p_AskEngine() {
       text(' ');
       if (s.masterlove >= 25 && s.masterlove <= 49) {
         text(' ');
-        show(s.girlname, '$girlname');
-        text(' is undecided on whether ');
-        if (t.sex === 0) {
-          text('she');
+        if (t.firstdays === true) {
+          text(' ');
+          show(s.girlname, '$girlname');
+          text(" hasn't known you for very long and still isn't sure whether ");
+          if (t.sex === 0) {
+            text('she');
+          } else {
+            text('he');
+          }
+          text(' likes you or not. ');
         } else {
-          text('he');
-        }
-        text(" likes or dislikes you. You're ");
-        if (t.sex === 0) {
-          text('her');
-        } else {
-          text('his');
-        }
-        text(' ');
-        show(t.callyou, '_callyou');
-        text(', and ');
-        if (t.sex === 0) {
-          text("she's");
-        } else {
-          text("he's");
-        }
-        text(' just doing ');
-        if (t.sex === 0) {
-          text('her');
-        } else {
-          text('his');
-        }
-        text(' job as a ');
-        show(t.callit, '_callit');
-        html(', showing no personal feelings for you at the moment.  <br><br>');
-        if (t.sex === 0) {
-          text('She');
-        } else {
-          text('He');
-        }
-        text(
-          " isn't displaying any ferocious aggression or resentment, however, implying that you aren't quite as horrible after all",
-        );
-        if (t.fear === true) {
-          text(', despite your recent attempts at frightening ');
+          text(' ');
+          show(s.girlname, '$girlname');
+          text(' is undecided on whether ');
+          if (t.sex === 0) {
+            text('she');
+          } else {
+            text('he');
+          }
+          text(" likes or dislikes you. You're ");
           if (t.sex === 0) {
             text('her');
           } else {
-            text('him');
+            text('his');
           }
-        }
-        html('.  <br><br>');
-        s.descroll2 = random(1, 9);
-        if (t.fear !== true) {
           text(' ');
-          if (t.sex === 0 && t.status !== 10) {
+          show(t.callyou, '_callyou');
+          text(', and ');
+          if (t.sex === 0) {
+            text("she's");
+          } else {
+            text("he's");
+          }
+          text(' just doing ');
+          if (t.sex === 0) {
+            text('her');
+          } else {
+            text('his');
+          }
+          text(' job as a ');
+          show(t.callit, '_callit');
+          html(', showing no personal feelings for you at the moment.  <br><br>');
+          if (t.sex === 0) {
+            text('She');
+          } else {
+            text('He');
+          }
+          text(
+            " isn't displaying any ferocious aggression or resentment, however, implying that you aren't quite as horrible after all",
+          );
+          if (t.fear === true) {
+            text(', despite your recent attempts at frightening ');
+            if (t.sex === 0) {
+              text('her');
+            } else {
+              text('him');
+            }
+          }
+          text('.   ');
+        }
+        html('<br><br>');
+        s.descroll2 = random(1, 9);
+        if (t.firstdays === true) {
+          text(' ');
+          el('strong', {}, () => {
+            show(t.girlname, '_girlname');
+            text(':');
+          });
+          text(' ');
+          el('em', {}, () => {
             text(' ');
-            if (s.descroll2 === 1) {
-              el('b', {}, () => {
-                show(s.girlname, '$girlname');
-                text(':');
-              });
-              html(
-                ' <em>I guess things are okay around here. They could be much worse. You could be much worse. </em>',
-              );
+            if (t.npc.willpower <= 14) {
+              text(' ');
+              if (s.descroll2 === 1) {
+                text("I don't know if I can answer that question. I... I just got here, ");
+                show(s.callname, '$callname');
+                text('. I really hope I can make you happy. Please forgive me if I do something wrong.');
+              }
+              text(' ');
+              if (s.descroll2 === 2) {
+                text("I don't know you very well yet, ");
+                show(s.callname, '$callname');
+                text(", but I'll do my very best to be obedient and useful to you.");
+              }
+              text(' ');
+              if (s.descroll2 === 3) {
+                text("I believe you to be a benevolent Houselord, Sir. I hope you don't find me troublesome, ");
+                show(s.callname, '$callname');
+                text(". I'll try to stay out of your way unless you need me.");
+              }
+              text(' ');
+              if (s.descroll2 === 4) {
+                text("I… I'm sorry I can't truthfully answer that question yet. Please be patient with me, ");
+                show(s.callname, '$callname');
+                text(". I'm still learning how things work here, but I promise I'll do whatever you ask.");
+              }
+              text(' ');
+              if (s.descroll2 === 5) {
+                text(
+                  "So far, you have been… a most pleasant Lord to be around. I... I also hope you think I'm a good girl, ",
+                );
+                show(s.callname, '$callname');
+                text('. Your opinion means a lot to me, even though we barely know each other.');
+              }
+              text(' ');
+              if (s.descroll2 === 6) {
+                text("I'm a little nervous around you, ");
+                show(s.callname, '$callname');
+                text(
+                  ". Not because you've done anything wrong! I just... I really don't want to disappoint you. I think, so far, you've been a good Lord.",
+                );
+              }
+              text(' ');
+              if (s.descroll2 === 7) {
+                text('You seem like a good Master, ');
+                show(s.callname, '$callname');
+                text(". I... I hope you'll think I'm worthy of serving you someday. I really do.");
+              }
+              text(' ');
+              if (s.descroll2 === 8) {
+                text("I don't know you very well yet, ");
+                show(s.callname, '$callname');
+                text(', but you seem like someone who deserves my respect. I hope we can get along.');
+              }
+              text(' ');
+              if (s.descroll2 === 9) {
+                text("I'm still a little nervous around you, ");
+                show(s.callname, '$callname');
+                text(
+                  ". But I think you're a good man, and I hope you'll be pleased with me as you get to know me better.",
+                );
+              }
+              text(' ');
+            } else {
+              text(' ');
+              if (s.descroll2 === 1) {
+                text(
+                  "I... I just got here. I… hope we can work things out. There's so much I regret about my past life...",
+                );
+              }
+              text(' ');
+              if (s.descroll2 === 2) {
+                text("I don't really know what to think of you yet. I guess we'll just have to see how things go.");
+              }
+              text(' ');
+              if (s.descroll2 === 3) {
+                text(
+                  "You've been decent to me so far, but... I don't know. It's a little too early to trust you completely.",
+                );
+              }
+              text(' ');
+              if (s.descroll2 === 4) {
+                text(
+                  "I hope we can get along. I'm not asking for much, just a little respect and some time to settle in.",
+                );
+              }
+              text(' ');
+              if (s.descroll2 === 5) {
+                text(
+                  "I… I don't think I can answer that question just yet, Sir. We'll see how things evolve from here.",
+                );
+              }
+              text(' ');
+              if (s.descroll2 === 6) {
+                text(
+                  "I'm still getting used to this place. And to you, I suppose. Everything feels a little strange right now.",
+                );
+              }
+              text(' ');
+              if (s.descroll2 === 7) {
+                text(
+                  "Do you actually care about the people living here? Sorry, I shouldn't ask that. I barely know you.",
+                );
+              }
+              text(' ');
+              if (s.descroll2 === 8) {
+                text(
+                  "I don't have anything against you. Not really. I just prefer getting to know someone before deciding what I think of them.",
+                );
+              }
+              text(' ');
+              if (s.descroll2 === 9) {
+                text(
+                  "Maybe we'll become friends someday. Or maybe we won't. I suppose that depends on how you treat me… Sir.",
+                );
+              }
+              text(' ');
             }
             text(' ');
-            if (s.descroll2 === 2) {
-              el('b', {}, () => {
+          });
+          text(' ');
+        } else {
+          text(' ');
+          if (t.fear !== true) {
+            text(' ');
+            if (t.sex === 0 && t.status !== 10) {
+              text(' ');
+              if (s.descroll2 === 1) {
+                el('b', {}, () => {
+                  show(s.girlname, '$girlname');
+                  text(':');
+                });
+                html(
+                  ' <em>I guess things are okay around here. They could be much worse. You could be much worse. </em>',
+                );
+              }
+              text(' ');
+              if (s.descroll2 === 2) {
+                el('b', {}, () => {
+                  show(s.girlname, '$girlname');
+                  text(':');
+                });
+                text(' ');
+                el('em', {}, () => {
+                  text('There’s nothing really awkward to complain about. ');
+                  if (s.happiness >= 20) {
+                    text('I enjoy working here.');
+                  }
+                  text(' ');
+                });
+              }
+              text(' ');
+              if (s.descroll2 === 3) {
+                el('b', {}, () => {
+                  show(s.girlname, '$girlname');
+                  text(':');
+                });
+                html(
+                  ' <em>' +
+                    "Ehm, I guess I should be happy about how you’re treating me. There's nothing really to complain about.</em>",
+                );
+              }
+              text(' ');
+              if (s.descroll2 === 4) {
+                el('b', {}, () => {
+                  show(s.girlname, '$girlname');
+                  text(':');
+                });
+                html(' <em>There’s nothing to complain about right now, I guess.</em>');
+              }
+              text(' ');
+              if (s.descroll2 === 5) {
+                el('b', {}, () => {
+                  show(s.girlname, '$girlname');
+                  text(':');
+                });
+                html(' <em>Well, things are okay. I guess I’m fine with how you’re treating me.</em>');
+              }
+              text(' ');
+              if (s.descroll2 === 6) {
+                el('b', {}, () => {
+                  show(s.girlname, '$girlname');
+                  text(':');
+                });
+                html(
+                  ' <em>I have no serious complaints. There are girls out there that are much worse off than me.</em>',
+                );
+              }
+              text(' ');
+              if (s.descroll2 === 7) {
+                el('b', {}, () => {
+                  show(s.girlname, '$girlname');
+                  text(':');
+                });
+                html(" <em>I dunno, I guess it's fine…</em>");
+              }
+              text(' ');
+              if (s.descroll2 === 8) {
+                el('b', {}, () => {
+                  show(s.girlname, '$girlname');
+                  text(':');
+                });
+                html(
+                  ' <em>I have nothing to say really, things are what they are… And I guess I’m fairly content. </em>',
+                );
+              }
+              text(' ');
+              if (s.descroll2 === 9) {
+                el('b', {}, () => {
+                  show(s.girlname, '$girlname');
+                  text(':');
+                });
+                html(
+                  ' <em>' +
+                    "I… I don’t know how to respond to that question. I guess there’s nothing seriously wrong with you or how you're treating me right now.</em>",
+                );
+              }
+              text(' ');
+            } else {
+              text(' ');
+              if (t.status === 9) {
+                t.callyou = 'dad';
+              } else {
+                t.callyou = 'boss';
+              }
+              text(' ');
+              if (t.status === 10) {
+                t.callyou = 'husband';
+              }
+              text(' ');
+              el('strong', {}, () => {
                 show(s.girlname, '$girlname');
                 text(':');
               });
               text(' ');
               el('em', {}, () => {
-                text('There’s nothing really awkward to complain about. ');
-                if (s.happiness >= 20) {
-                  text('I enjoy working here.');
+                text(' ');
+                if (s.descroll2 <= 1) {
+                  text("It's all fine, ");
+                  show(t.callyou, '_callyou');
+                  text('.');
+                }
+                text(' ');
+                if (s.descroll2 === 2) {
+                  text('Well, ');
+                  show(t.callyou, '_callyou');
+                  text(", I guess I'm good. Why?");
+                }
+                text(' ');
+                if (s.descroll2 === 3) {
+                  text("Everything's cool between us, ");
+                  show(t.callyou, '_callyou');
+                  text('.');
+                }
+                text(' ');
+                if (s.descroll2 === 4) {
+                  text('Nothing to complain about, ');
+                  show(t.callyou, '_callyou');
+                  text('.');
+                }
+                text(' ');
+                if (s.descroll2 === 5) {
+                  text("I guess everything's okay.");
+                }
+                text(' ');
+                if (s.descroll2 === 6) {
+                  text('Nothing to complain about, ');
+                  show(t.callyou, '_callyou');
+                  text('.');
+                }
+                text(' ');
+                if (s.descroll2 === 7) {
+                  text("Everything's fine, I guess. Why you wondering?");
+                }
+                text(' ');
+                if (s.descroll2 >= 8) {
+                  text('I don’t have any serious issues to complain about. At the moment. ');
                 }
                 text(' ');
               });
-            }
-            text(' ');
-            if (s.descroll2 === 3) {
-              el('b', {}, () => {
-                show(s.girlname, '$girlname');
-                text(':');
-              });
-              html(
-                ' <em>' +
-                  "Ehm, I guess I should be happy about how you’re treating me. There's nothing really to complain about.</em>",
-              );
-            }
-            text(' ');
-            if (s.descroll2 === 4) {
-              el('b', {}, () => {
-                show(s.girlname, '$girlname');
-                text(':');
-              });
-              html(' <em>There’s nothing to complain about right now, I guess.</em>');
-            }
-            text(' ');
-            if (s.descroll2 === 5) {
-              el('b', {}, () => {
-                show(s.girlname, '$girlname');
-                text(':');
-              });
-              html(' <em>Well, things are okay. I guess I’m fine with how you’re treating me.</em>');
-            }
-            text(' ');
-            if (s.descroll2 === 6) {
-              el('b', {}, () => {
-                show(s.girlname, '$girlname');
-                text(':');
-              });
-              html(
-                ' <em>I have no serious complaints. There are girls out there that are much worse off than me.</em>',
-              );
-            }
-            text(' ');
-            if (s.descroll2 === 7) {
-              el('b', {}, () => {
-                show(s.girlname, '$girlname');
-                text(':');
-              });
-              html(" <em>I dunno, I guess it's fine…</em>");
-            }
-            text(' ');
-            if (s.descroll2 === 8) {
-              el('b', {}, () => {
-                show(s.girlname, '$girlname');
-                text(':');
-              });
-              html(
-                ' <em>I have nothing to say really, things are what they are… And I guess I’m fairly content. </em>',
-              );
-            }
-            text(' ');
-            if (s.descroll2 === 9) {
-              el('b', {}, () => {
-                show(s.girlname, '$girlname');
-                text(':');
-              });
-              html(
-                ' <em>' +
-                  "I… I don’t know how to respond to that question. I guess there’s nothing seriously wrong with you or how you're treating me right now.</em>",
-              );
+              text(' ');
             }
             text(' ');
           } else {
             text(' ');
-            if (t.status === 9) {
-              t.callyou = 'dad';
-            } else {
-              t.callyou = 'boss';
-            }
-            text(' ');
-            if (t.status === 10) {
-              t.callyou = 'husband';
-            }
+            t.ran = random(1, 3);
             text(' ');
             el('strong', {}, () => {
               show(s.girlname, '$girlname');
               text(':');
             });
-            text(' ');
             el('em', {}, () => {
-              text(' ');
-              if (s.descroll2 <= 1) {
-                text("It's all fine, ");
-                show(t.callyou, '_callyou');
-                text('.');
+              text('  ');
+              if (t.ran === 1) {
+                text(
+                  "I… I don’t know. I guess everything's okay… Please, just… don’t scare me again. I'm trying to improve!",
+                );
               }
               text(' ');
-              if (s.descroll2 === 2) {
-                text('Well, ');
-                show(t.callyou, '_callyou');
-                text(", I guess I'm good. Why?");
+              if (t.ran === 2) {
+                text("Hey… I'm trying to improve, okay? Please, just… don’t try to scare me again…");
               }
               text(' ');
-              if (s.descroll2 === 3) {
-                text("Everything's cool between us, ");
-                show(t.callyou, '_callyou');
-                text('.');
-              }
-              text(' ');
-              if (s.descroll2 === 4) {
-                text('Nothing to complain about, ');
-                show(t.callyou, '_callyou');
-                text('.');
-              }
-              text(' ');
-              if (s.descroll2 === 5) {
-                text("I guess everything's okay.");
-              }
-              text(' ');
-              if (s.descroll2 === 6) {
-                text('Nothing to complain about, ');
-                show(t.callyou, '_callyou');
-                text('.');
-              }
-              text(' ');
-              if (s.descroll2 === 7) {
-                text("Everything's fine, I guess. Why you wondering?");
-              }
-              text(' ');
-              if (s.descroll2 >= 8) {
-                text('I don’t have any serious issues to complain about. At the moment. ');
+              if (t.ran === 3) {
+                text(
+                  '(Startled voice) Oh… I… I don’t know, but I guess things are okay right now. Between us (fake smile).',
+                );
               }
               text(' ');
             });
             text(' ');
           }
           text(' ');
-        } else {
-          text(' ');
-          t.ran = random(1, 3);
-          text(' ');
-          el('strong', {}, () => {
-            show(s.girlname, '$girlname');
-            text(':');
-          });
-          el('em', {}, () => {
-            text('  ');
-            if (t.ran === 1) {
-              text(
-                "I… I don’t know. I guess everything's okay… Please, just… don’t scare me again. I'm trying to improve!",
-              );
-            }
-            text(' ');
-            if (t.ran === 2) {
-              text("Hey… I'm trying to improve, okay? Please, just… don’t try to scare me again…");
-            }
-            text(' ');
-            if (t.ran === 3) {
-              text(
-                '(Startled voice) Oh… I… I don’t know, but I guess things are okay right now. Between us (fake smile).',
-              );
-            }
-            text(' ');
-          });
-          text(' ');
         }
-        text(' ');
+        text('  ');
         if (s.scarefactor >= 1 || (s.hopessaidno >= 1 && t.fear !== true)) {
           html(
             ' <em>' +
@@ -12751,66 +12977,114 @@ export default function p_AskEngine() {
         text(' ');
         if (s.happiness >= 20) {
           text(' ');
+          t.ran = random(1, 6);
+          text(' ');
           if (t.fear !== true) {
             text(' ');
-            if (s.descroll2 === 1) {
-              el('b', {}, () => {
-                show(s.girlname, '$girlname');
-                text(':');
-              });
-              html(' <em>I really like you! Promise me we’ll always be friends like this!</em>');
-            }
-            text(' ');
-            if (s.descroll2 === 2) {
-              el('b', {}, () => {
-                show(s.girlname, '$girlname');
-                text(':');
-              });
-              text(' ');
+            if (t.npc.girlid === 26) {
+              html('  <strong>Ansel:</strong> ');
               el('em', {}, () => {
-                text('(Smiling) I’m really happy with how things are right now. ');
-                if (t.sex === 1) {
-                  text('You feel like a brother to me, man.');
+                text(' ');
+                if (t.ran === 1) {
+                  text(
+                    "What do I think? I'll tell you what I think! (Holds up a cheap bottle of beer) Got a few more of these stashed away if you wanna hang out sometime, brother. That's what I think!",
+                  );
                 }
-              });
-            }
-            text(' ');
-            if (s.descroll2 === 3) {
-              el('b', {}, () => {
-                show(s.girlname, '$girlname');
-                text(':');
-              });
-              text(' ');
-              el('em', {}, () => {
-                text('I couldn’t be happier! I really, really like you. ');
-                if (t.sex === 1) {
-                  text('As a brother!');
+                text(' ');
+                if (t.ran === 2) {
+                  text(
+                    "We're brothers, man. Brothers for life! I love being here, and I love hanging out with you. What more is there to say?",
+                  );
+                }
+                text(' ');
+                if (t.ran === 3) {
+                  text(
+                    "You don't even have to ask, brother. I got your back through mud, rain and every fucking fancy bar we're gonna stumble into. You can count on that!",
+                  );
+                }
+                text(' ');
+                if (t.ran === 4) {
+                  text(
+                    "Hell, I'm glad to be here, brother! Beats freezing my balls off in that miserable old tent, that's for damn sure.",
+                  );
+                }
+                text(' ');
+                if (t.ran === 5) {
+                  text(
+                    'You dragged my sorry ass out of a cold, leaky tent and gave me a proper home. Of course I like you, brother! What kind of question is that?',
+                  );
+                }
+                text(' ');
+                if (t.ran === 6) {
+                  text(
+                    "You know what your problem is, brother? You think too damn much! (Laughs) Grab a beer, find yourself a pretty, young girl and enjoy life a little. You've got old Ansel watching your back, remember?",
+                  );
                 }
                 text(' ');
               });
-            }
-            text(' ');
-            if (s.descroll2 === 4) {
-              el('b', {}, () => {
-                show(s.girlname, '$girlname');
-                text(':');
-              });
-              html(' <em>I’m very happy with how things are. Thanks for showing me so much respect.</em>');
-            }
-            text(' ');
-            if (s.descroll2 === 5) {
-              el('b', {}, () => {
-                show(s.girlname, '$girlname');
-                text(':');
-              });
               text(' ');
-              el('em', {}, () => {
-                text('I’m very content with my life. And it’s all thanks to you! ');
-                if (t.sex === 1) {
-                  text('Brothers for life, man.');
-                }
+            } else {
+              text(' ');
+              if (s.descroll2 === 1) {
+                el('b', {}, () => {
+                  show(s.girlname, '$girlname');
+                  text(':');
+                });
+                html(' <em>I really like you! Promise me we’ll always be friends like this!</em>');
+              }
+              text(' ');
+              if (s.descroll2 === 2) {
+                el('b', {}, () => {
+                  show(s.girlname, '$girlname');
+                  text(':');
+                });
                 text(' ');
-              });
+                el('em', {}, () => {
+                  text('(Smiling) I’m really happy with how things are right now. ');
+                  if (t.sex === 1) {
+                    text('You feel like a brother to me, man.');
+                  }
+                });
+              }
+              text(' ');
+              if (s.descroll2 === 3) {
+                el('b', {}, () => {
+                  show(s.girlname, '$girlname');
+                  text(':');
+                });
+                text(' ');
+                el('em', {}, () => {
+                  text('I couldn’t be happier! I really, really like you. ');
+                  if (t.sex === 1) {
+                    text('As a brother!');
+                  }
+                  text(' ');
+                });
+              }
+              text(' ');
+              if (s.descroll2 === 4) {
+                el('b', {}, () => {
+                  show(s.girlname, '$girlname');
+                  text(':');
+                });
+                html(' <em>I’m very happy with how things are. Thanks for showing me so much respect.</em>');
+              }
+              text(' ');
+              if (s.descroll2 === 5) {
+                el('b', {}, () => {
+                  show(s.girlname, '$girlname');
+                  text(':');
+                });
+                text(' ');
+                el('em', {}, () => {
+                  text('I’m very content with my life. And it’s all thanks to you! ');
+                  if (t.sex === 1) {
+                    text('Brothers for life, man.');
+                  }
+                  text(' ');
+                });
+              }
+              text(' ');
             }
             text(' ');
           } else {
@@ -13037,12 +13311,28 @@ export default function p_AskEngine() {
     }
     text(' ');
   }
-  text(' ');
+  text('  ');
   if (s.action === 11) {
+    text(' ');
+    include('DiceRolls');
     text(' ');
     s.chance = s.mastercharm;
     text(' ');
     s.chance -= s.skillroll;
+    text('  ');
+    if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+      text(' ');
+      if (s.masterwill < t.npc.willpower) {
+        text(' ');
+        s.chance -= 100;
+        text(' ');
+      } else if (s.masterwill < t.npc.willpower + 40) {
+        text(' ');
+        s.chance -= 30;
+        text(' ');
+      }
+      text(' ');
+    }
     text(' ');
     if (s.masterlove <= 19) {
       s.chance -= 15;
@@ -13059,38 +13349,50 @@ export default function p_AskEngine() {
     if (s.manipulate >= 60) {
       s.chance += 15;
     }
+    text('  ');
+    if (t.npc !== undefined) {
+      s.chance += setup.raanaNinaMoodBonusV1641(t.npc);
+    }
     text(' ');
     s.daycount += 2;
     text(' ');
     addmins(12);
+    text(' ');
+    t.charm = true;
     text(' You strive to give the appearance that you genuinely want to develop yourself by paying attention to ');
     show(s.girlnames, '$girlnames');
-    html(' wants and desires.  <br><br>');
+    html(' wants and desires.   <br><br>');
     if (s.chance <= 0) {
+      text(' ');
+      include('Fail');
       html(
-        ' Unfortunately, you get no reaction from the girl, who gives you short answers that lack empathy and interest. <br>' +
-          '<br>',
+        '<br><br>' +
+          ' Unfortunately, you get no reaction from the girl, who gives you short answers that lack empathy and interest.  ',
       );
-      if (s.skillroll >= 70) {
-        html('<b><em>Her Affection for you has dwindled slightly. </em></b>');
+      if (s.skillroll >= 95) {
+        html('<br><br> Her <strong>Affection (-1)</strong> toward you has decreased! ');
         s.masterlove -= 1;
+        text(' ');
       }
       text(' ');
     }
     text(' ');
     if (s.chance >= 1) {
       text(' ');
-      t.mani = true;
-      text(' ');
       include('Success');
-      html(
-        '<br><br>' +
-          ' You manage to elicit a few recommendations from the girl, and the two of you engage in a serious conversation in which you sound convincing enough to persuade ',
-      );
+      html('<br><br> You manage to get a few suggestions out of ');
       show(s.girlname, '$girlname');
       html(
-        ' that she is getting her way. <br><br>' +
-          "  You also succeed in persuading the girl that your treatment of her would improve. It's entirely up to you whether it happens or not. <br>" +
+        ', and the two of you engage in a serious discussion. You make a convincing enough argument to leave her believing that her opinions are being heard and that she has some say in her situation. <br>' +
+          '<br> You also manage to convince the ',
+      );
+      if (s.age <= 27) {
+        text('girl');
+      } else {
+        text('woman');
+      }
+      html(
+        " that things between you could improve considerably if she's willing to give you a chance and place a little more trust in you. <br>" +
           '<br>',
       );
       show(s.girlnames, '$girlnames');
@@ -13098,6 +13400,80 @@ export default function p_AskEngine() {
       s.happiness += 2;
       text(' ');
       s.masterlove += 1;
+      text(' ');
+      if (t.firstdays === true) {
+        t.ran = random(1, 10);
+        html('<br><br>');
+        el('strong', {}, () => {
+          show(t.girlname, '_girlname');
+          text(':');
+        });
+        text(' ');
+        el('em', {}, () => {
+          text(' ');
+          if (t.ran === 1) {
+            text("I... I suppose you're right, ");
+            show(s.callname, '$callname');
+            text(". I'll try to give you a chance.");
+          }
+          text(' ');
+          if (t.ran === 2) {
+            text('Well, that does sound reasonable. Thank you for taking your time.');
+          }
+          text(' ');
+          if (t.ran === 3) {
+            text('I guess we could try that, ');
+            show(s.callname, '$callname');
+            text('. It would certainly make things easier for me around here.');
+          }
+          text(' ');
+          if (t.ran === 4) {
+            text("Thank you for listening to me. I wasn't really expecting you to care about my opinions.");
+          }
+          text(' ');
+          if (t.ran === 5) {
+            text('You make some good points, ');
+            show(s.callname, '$callname');
+            text(". Maybe things won't be so bad here after all…");
+          }
+          text(' ');
+          if (t.ran === 6) {
+            text("I... I hadn't thought about it that way. I suppose I could try trusting you a little more.");
+          }
+          text(' ');
+          if (t.ran === 7) {
+            text("I'm willing to give this a chance. I hope I won't regret it.");
+          }
+          text(' ');
+          if (t.ran === 8) {
+            text('That actually sounds fair to me. I feel a little better about everything now.');
+          }
+          text(' ');
+          if (t.ran === 9) {
+            text('I appreciate you taking the time to talk to me, ');
+            show(s.callname, '$callname');
+            text('. Maybe we just need to get to know each other better.');
+          }
+          text(' ');
+          if (t.ran === 10) {
+            text('All right, ');
+            show(s.callname, '$callname');
+            text(". I'll do my best to cooperate with you. ");
+            if (t.npc.willpower >= 15) {
+              text('I suppose we both have something to gain from getting along.');
+            } else {
+              text('I will also try to show you my uttermost obedience.');
+            }
+          }
+          text(' ');
+        });
+        html(
+          '<br><br><div class="green">NEW ARRIVAL EFFECT!</div><br> Her <strong>Affection (+2)</strong>' +
+            ' toward you has increased! ',
+        );
+        s.masterlove += 2;
+        text(' ');
+      }
       text(' ');
     }
     text(' ');
@@ -13163,6 +13539,20 @@ export default function p_AskEngine() {
       s.chance = s.manipulate;
       text(' ');
       s.chance -= s.skillroll;
+      text('  ');
+      if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+        text(' ');
+        if (s.masterwill < t.npc.willpower) {
+          text(' ');
+          s.chance -= 100;
+          text(' ');
+        } else if (s.masterwill < t.npc.willpower + 40) {
+          text(' ');
+          s.chance -= 30;
+          text(' ');
+        }
+        text(' ');
+      }
       text(' ');
       if (s.willpower <= 19) {
         s.chance += 20;
@@ -13176,11 +13566,11 @@ export default function p_AskEngine() {
         s.chance -= 10;
       }
       text(' ');
-      if (s.likesadist >= 10) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 10) {
         s.chance += 10;
       }
       text(' ');
-      if (s.likesadist >= 30) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 30) {
         s.chance += 15;
       }
       text(' ');
@@ -13242,7 +13632,7 @@ export default function p_AskEngine() {
       );
     }
     html('<br><br>');
-    if (s.willpower <= 0 && s.likesadist <= 39) {
+    if (s.willpower <= 0 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
       text(' ');
       if (s.action3 === true) {
         html('The girl responds obediently, showing no evidence of being offended by your comments. <br><br>');
@@ -13340,7 +13730,7 @@ export default function p_AskEngine() {
       text(' ');
     }
     text(' ');
-    if (s.likesadist >= 40) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
       text(' ');
       show(s.girlname, '$girlname');
       text(' responds with genuine delight');
@@ -13405,7 +13795,12 @@ export default function p_AskEngine() {
       text(' ');
     }
     text(' ');
-    if (s.likepussy >= 80 && s.likesadist <= 39 && s.happiness <= 9 && s.willpower >= 1) {
+    if (
+      s.likepussy >= 80 &&
+      setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39 &&
+      s.happiness <= 9 &&
+      s.willpower >= 1
+    ) {
       text(' ');
       el('b', {}, () => {
         show(s.girlname, '$girlname');
@@ -13414,7 +13809,7 @@ export default function p_AskEngine() {
       text(' ');
     }
     text(' ');
-    if (s.likepussy >= 80 && s.likesadist <= 39 && s.happiness >= 10) {
+    if (s.likepussy >= 80 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39 && s.happiness >= 10) {
       text(' ');
       if (s.action3 === true) {
         text('Because she is completely overcome by nymphomaniac shivers as your words mention her vagina, ');
@@ -13526,7 +13921,12 @@ export default function p_AskEngine() {
       text(' ');
     }
     text(' ');
-    if (s.happiness <= 19 && s.likesadist <= 39 && s.willpower >= 1 && s.likepussy <= 79) {
+    if (
+      s.happiness <= 19 &&
+      setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39 &&
+      s.willpower >= 1 &&
+      s.likepussy <= 79
+    ) {
       text(' ');
       el('b', {}, () => {
         show(s.girlname, '$girlname');
@@ -13538,7 +13938,12 @@ export default function p_AskEngine() {
       text(' ');
     }
     text(' ');
-    if (s.likesadist <= 39 && s.likepussy <= 79 && s.willpower >= 1 && s.happiness >= 20) {
+    if (
+      setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39 &&
+      s.likepussy <= 79 &&
+      s.willpower >= 1 &&
+      s.happiness >= 20
+    ) {
       text(' ');
       if (s.action3 === false || s.chance >= 1) {
         text(' ');
@@ -14169,6 +14574,20 @@ export default function p_AskEngine() {
       s.chance = s.manipulate;
       text(' ');
       s.chance -= s.skillroll;
+      text('  ');
+      if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+        text(' ');
+        if (s.masterwill < t.npc.willpower) {
+          text(' ');
+          s.chance -= 100;
+          text(' ');
+        } else if (s.masterwill < t.npc.willpower + 40) {
+          text(' ');
+          s.chance -= 30;
+          text(' ');
+        }
+        text(' ');
+      }
       text(' ');
       if (s.willpower <= 19) {
         s.chance += 20;
@@ -14182,11 +14601,11 @@ export default function p_AskEngine() {
         s.chance -= 10;
       }
       text(' ');
-      if (s.likesadist >= 10) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 10) {
         s.chance += 10;
       }
       text(' ');
-      if (s.likesadist >= 30) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 30) {
         s.chance += 15;
       }
       text(' ');
@@ -14246,7 +14665,7 @@ export default function p_AskEngine() {
       );
     }
     html('<br><br>');
-    if (s.willpower <= 0 && s.likesadist <= 39) {
+    if (s.willpower <= 0 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
       text(' ');
       if (s.action3 === true) {
         html(
@@ -14336,7 +14755,7 @@ export default function p_AskEngine() {
       text(' ');
     }
     text(' ');
-    if (s.likesadist >= 40) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
       text(' ');
       show(s.girlname, '$girlname');
       text(' responds with genuine excitement');
@@ -14368,7 +14787,7 @@ export default function p_AskEngine() {
         text(' ');
         el('em', {}, () => {
           text('I absolutely love those long, hot and juicy anal assaults that you make me suffer through sometimes. ');
-          if (s.likesadist >= 50) {
+          if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 50) {
             text('Especially when you tie me up.');
           }
         });
@@ -14400,7 +14819,12 @@ export default function p_AskEngine() {
       text(' ');
     }
     text(' ');
-    if (s.likeanal >= 80 && s.likesadist <= 39 && s.happiness <= 9 && s.willpower >= 1) {
+    if (
+      s.likeanal >= 80 &&
+      setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39 &&
+      s.happiness <= 9 &&
+      s.willpower >= 1
+    ) {
       text(' ');
       el('b', {}, () => {
         show(s.girlname, '$girlname');
@@ -14409,7 +14833,7 @@ export default function p_AskEngine() {
       text(' ');
     }
     text(' ');
-    if (s.likeanal >= 80 && s.likesadist <= 39 && s.happiness >= 10) {
+    if (s.likeanal >= 80 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39 && s.happiness >= 10) {
       text(' ');
       if (s.action3 === true) {
         text('Your degrading manner has no effect on ');
@@ -14528,7 +14952,12 @@ export default function p_AskEngine() {
       text(' ');
     }
     text(' ');
-    if (s.happiness <= 19 && s.likeanal <= 79 && s.likesadist <= 39 && s.willpower >= 1) {
+    if (
+      s.happiness <= 19 &&
+      s.likeanal <= 79 &&
+      setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39 &&
+      s.willpower >= 1
+    ) {
       text(' ');
       el('b', {}, () => {
         el('em', {}, () => {
@@ -14540,7 +14969,12 @@ export default function p_AskEngine() {
       text(' ');
     }
     text(' ');
-    if (s.likesadist <= 39 && s.likeanal <= 79 && s.willpower >= 1 && s.happiness >= 20) {
+    if (
+      setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39 &&
+      s.likeanal <= 79 &&
+      s.willpower >= 1 &&
+      s.happiness >= 20
+    ) {
       text(' ');
       if (s.action3 === false || s.chance >= 1) {
         text(' ');
@@ -15186,6 +15620,20 @@ export default function p_AskEngine() {
       s.chance = s.manipulate;
       text(' ');
       s.chance -= s.skillroll;
+      text('  ');
+      if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+        text(' ');
+        if (s.masterwill < t.npc.willpower) {
+          text(' ');
+          s.chance -= 100;
+          text(' ');
+        } else if (s.masterwill < t.npc.willpower + 40) {
+          text(' ');
+          s.chance -= 30;
+          text(' ');
+        }
+        text(' ');
+      }
       text(' ');
       if (s.willpower <= 19) {
         s.chance += 20;
@@ -15199,11 +15647,11 @@ export default function p_AskEngine() {
         s.chance -= 10;
       }
       text(' ');
-      if (s.likesadist >= 10) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 10) {
         s.chance += 10;
       }
       text(' ');
-      if (s.likesadist >= 30) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 30) {
         s.chance += 15;
       }
       text(' ');
@@ -15263,7 +15711,7 @@ export default function p_AskEngine() {
       );
     }
     html('<br><br>');
-    if (s.willpower <= 0 && s.likesadist <= 39) {
+    if (s.willpower <= 0 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
       text(' ');
       if (s.action3 === true) {
         html(
@@ -15361,7 +15809,7 @@ export default function p_AskEngine() {
       text(' ');
     }
     text(' ');
-    if (s.likesadist >= 40) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
       text(' ');
       show(s.girlname, '$girlname');
       text(' responds with real joy');
@@ -15425,7 +15873,12 @@ export default function p_AskEngine() {
       text(' ');
     }
     text(' ');
-    if (s.likeoral >= 80 && s.likesadist <= 39 && s.happiness <= 9 && s.willpower >= 1) {
+    if (
+      s.likeoral >= 80 &&
+      setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39 &&
+      s.happiness <= 9 &&
+      s.willpower >= 1
+    ) {
       text(' ');
       el('b', {}, () => {
         el('em', {}, () => {
@@ -15436,7 +15889,7 @@ export default function p_AskEngine() {
       text(' ');
     }
     text(' ');
-    if (s.likeoral >= 80 && s.likesadist <= 39 && s.happiness >= 10) {
+    if (s.likeoral >= 80 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39 && s.happiness >= 10) {
       text(' ');
       if (s.action3 === true) {
         show(s.girlname, '$girlname');
@@ -15567,7 +16020,12 @@ export default function p_AskEngine() {
       text(' ');
     }
     text(' ');
-    if (s.happiness <= 19 && s.likesadist <= 39 && s.likeoral <= 79 && s.willpower >= 1) {
+    if (
+      s.happiness <= 19 &&
+      setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39 &&
+      s.likeoral <= 79 &&
+      s.willpower >= 1
+    ) {
       text(' ');
       el('b', {}, () => {
         el('em', {}, () => {
@@ -15578,7 +16036,12 @@ export default function p_AskEngine() {
       text(' ');
     }
     text(' ');
-    if (s.likesadist <= 39 && s.likeoral <= 79 && s.willpower >= 1 && s.happiness >= 20) {
+    if (
+      setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39 &&
+      s.likeoral <= 79 &&
+      s.willpower >= 1 &&
+      s.happiness >= 20
+    ) {
       text(' ');
       if (s.action3 === false || s.chance >= 1) {
         text(' ');
@@ -16191,6 +16654,20 @@ export default function p_AskEngine() {
       s.chance = s.manipulate;
       text(' ');
       s.chance -= s.skillroll;
+      text('  ');
+      if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+        text(' ');
+        if (s.masterwill < t.npc.willpower) {
+          text(' ');
+          s.chance -= 100;
+          text(' ');
+        } else if (s.masterwill < t.npc.willpower + 40) {
+          text(' ');
+          s.chance -= 30;
+          text(' ');
+        }
+        text(' ');
+      }
       text(' ');
       if (s.willpower <= 19) {
         s.chance += 20;
@@ -16204,11 +16681,11 @@ export default function p_AskEngine() {
         s.chance -= 10;
       }
       text(' ');
-      if (s.likesadist >= 10) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 10) {
         s.chance += 10;
       }
       text(' ');
-      if (s.likesadist >= 30) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 30) {
         s.chance += 15;
       }
       text(' ');
@@ -16283,7 +16760,7 @@ export default function p_AskEngine() {
       );
     }
     html('<br><br>');
-    if (s.willpower <= 0 && s.likesadist <= 69) {
+    if (s.willpower <= 0 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 69) {
       text(' ');
       if (s.action3 === true) {
         html(
@@ -16345,7 +16822,7 @@ export default function p_AskEngine() {
         });
       }
       html('<br><br>');
-      if (s.likesadist <= 0) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 0) {
         text(' ');
         show(s.girlname, '$girlname');
         text(
@@ -16353,7 +16830,10 @@ export default function p_AskEngine() {
         );
       }
       text(' ');
-      if (s.likesadist >= 1 && s.likesadist <= 12) {
+      if (
+        setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 1 &&
+        setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 12
+      ) {
         text(" When she responds to your query, she sounds a little weird. It's easy to deduce that ");
         show(s.girlname, '$girlname');
         text(
@@ -16361,13 +16841,19 @@ export default function p_AskEngine() {
         );
       }
       text(' ');
-      if (s.likesadist >= 13 && s.likesadist <= 29) {
+      if (
+        setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 13 &&
+        setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29
+      ) {
         text(
           ' Although the girl is clearly attempting to seem as pleasant as possible, you can detect some genuine curiosity in her tone.  ',
         );
       }
       text(' ');
-      if (s.likesadist >= 30 && s.likesadist <= 69) {
+      if (
+        setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 30 &&
+        setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 69
+      ) {
         text(' You notice a shudder of arousal travelling through ');
         show(s.girlnames, '$girlnames');
         text(' body as she responds to your question.  ');
@@ -16375,7 +16861,7 @@ export default function p_AskEngine() {
       text(' ');
     }
     text(' ');
-    if (s.likesadist >= 70) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 70) {
       text(' ');
       if (s.action3 === true) {
         text('Because she is completely overtaken with blissful tremors as soon as you mention the word bondage, ');
@@ -16445,7 +16931,7 @@ export default function p_AskEngine() {
       text(' ');
     }
     text(' ');
-    if (s.happiness <= 14 && s.likesadist <= 69 && s.willpower >= 1) {
+    if (s.happiness <= 14 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 69 && s.willpower >= 1) {
       text(' ');
       el('b', {}, () => {
         el('em', {}, () => {
@@ -16457,7 +16943,7 @@ export default function p_AskEngine() {
       text(' ');
     }
     text(' ');
-    if (s.likesadist <= 69 && s.willpower >= 1 && s.happiness >= 15) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 69 && s.willpower >= 1 && s.happiness >= 15) {
       text(' ');
       if (s.action3 === false || s.chance >= 1) {
         text(' ');
@@ -16699,7 +17185,7 @@ export default function p_AskEngine() {
             s.willpower -= 1;
           }
           html('<br><br>');
-          if (s.likesadist <= 2) {
+          if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 2) {
             text(' ');
             show(s.girlname, '$girlname');
             html(
@@ -16769,7 +17255,10 @@ export default function p_AskEngine() {
             text(' ');
           }
           text(' ');
-          if (s.likesadist >= 3 && s.likesadist <= 12) {
+          if (
+            setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 3 &&
+            setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 12
+          ) {
             text(' Degrading sex may have turned on ');
             show(s.girlname, '$girlname');
             html(
@@ -16851,7 +17340,10 @@ export default function p_AskEngine() {
             text(' ');
           }
           text(' ');
-          if (s.likesadist >= 13 && s.likesadist <= 29) {
+          if (
+            setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 13 &&
+            setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29
+          ) {
             html(
               " The girl is undecided about whether she like bondage sex or not. There's a glimmer of interest, but she's a long way from comprehending the actual depths of depravity.  <br>" +
                 '<br>',
@@ -16927,7 +17419,10 @@ export default function p_AskEngine() {
             text(' ');
           }
           text(' ');
-          if (s.likesadist >= 30 && s.likesadist <= 34) {
+          if (
+            setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 30 &&
+            setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 34
+          ) {
             html(
               " Depravity and abuse have piqued the girl's interest, and she's starting to believe that bondage is a pleasurable experience.  <br>" +
                 '<br>',
@@ -16998,7 +17493,10 @@ export default function p_AskEngine() {
             text(' ');
           }
           text(' ');
-          if (s.likesadist >= 35 && s.likesadist <= 39) {
+          if (
+            setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 35 &&
+            setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39
+          ) {
             text(' ');
             if (s.descroll2 <= 1) {
               el('b', {}, () => {
@@ -17063,7 +17561,10 @@ export default function p_AskEngine() {
             text(' ');
           }
           text(' ');
-          if (s.likesadist >= 40 && s.likesadist <= 69) {
+          if (
+            setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40 &&
+            setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 69
+          ) {
             text(' ');
             s.arousal += 1;
             text(' Bondage and demeaning sex are ');

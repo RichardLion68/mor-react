@@ -1213,6 +1213,17 @@ export default function p_CumEngine() {
       s.chance = s.likeoral;
       text(' ');
       s.chance -= s.skillroll;
+      text('  ');
+      if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+        text(' ');
+        if (s.masterwill < t.npc.willpower) {
+          s.chance -= 100;
+          text(' ');
+        } else if (s.masterwill < t.npc.willpower + 40) {
+          s.chance -= 30;
+          text(' ');
+        }
+      }
       text(' ');
       if (s.mastercharm >= 50) {
         s.chance += 10;
@@ -2112,7 +2123,7 @@ export default function p_CumEngine() {
       }
       text(' ');
     }
-    text(' ');
+    text('  ');
     if (s.action2 === true) {
       text(' ');
       if (s.holdrounds === 1) {
@@ -2147,12 +2158,29 @@ export default function p_CumEngine() {
         }
         html('<br><br>');
         s.skillroll = random(1, 60);
+        t.event = true;
         s.chance = s.manipulate;
         s.chance += s.likeoral;
         s.chance -= s.willpower;
         s.chance -= s.skillroll;
-        if (s.willpower <= 0 || s.likesadist >= 40) {
+        if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+          text(' ');
+          if (s.masterwill < t.npc.willpower) {
+            s.chance -= 100;
+            text(' ');
+          } else if (s.masterwill < t.npc.willpower + 40) {
+            s.chance -= 30;
+            text(' ');
+          }
+        }
+        if (s.likesadist >= 40) {
           s.chance += 30;
+        }
+        if (s.willpower <= 0) {
+          s.chance += 60;
+        }
+        if (s.willpower <= 0 && s.afraid >= 10) {
+          s.chance += 80;
         }
         if (s.traitnymfo >= 51) {
           s.chance += 30;
@@ -2177,64 +2205,128 @@ export default function p_CumEngine() {
         }
         if (s.chance <= 0) {
           text(' ');
+          include('Fail');
+          html('<br><br>');
           s.action12 = false;
-          html(' The girl refuses and spits it out immediately. <br><br>');
+          if (s.willpower >= 20) {
+            text('The girl refuses and spits it out immediately.');
+          } else {
+            text(' The girl tries her best but ultimately fails and has no choice but to spit it out.');
+          }
+          html('<br><br>');
           s.descroll4 = random(1, 4);
           if (s.willpower >= 40) {
             s.descroll4 += 2;
           }
-          if (s.descroll4 === 1) {
+          if (t.npc.willpower <= 19) {
+            text(' ');
+            t.ran = random(1, 8);
+            text(' ');
             el('strong', {}, () => {
-              show(s.girlname, '$girlname');
-              text(':');
-            });
-            html(' <em>No, that’s just gross!</em>');
-          }
-          text(' ');
-          if (s.descroll4 === 2) {
-            el('strong', {}, () => {
-              show(s.girlname, '$girlname');
-              text(':');
-            });
-            html(" <em>(Cough) You can't be serious?</em>");
-          }
-          text(' ');
-          if (s.descroll4 === 3) {
-            el('strong', {}, () => {
-              show(s.girlname, '$girlname');
+              show(t.girlname, '_girlname');
               text(':');
             });
             text(' ');
             el('em', {}, () => {
-              text('No, I just couldn’t hold it. The taste… it was too awful! ');
-              if (s.body === 1) {
-                text("I'm too young for doing gross stuff like this. Please!");
+              text(' ');
+              if (t.ran === 1) {
+                text('(Coughs)…. Sorry… For making such a mess…');
               }
+              text(' ');
+              if (t.ran === 2) {
+                text("(Coughs and wipes her mouth clean)… I… I just couldn't… Sorry, ");
+                show(s.callname, '$callname');
+                text('.');
+              }
+              text(' ');
+              if (t.ran === 3) {
+                text("(Catches her breath)… Oh… I'm sorry, ");
+                show(s.callname, '$callname');
+                text('… Just give me a moment…');
+              }
+              text(' ');
+              if (t.ran === 4) {
+                text('(Wipes her chin)… Mmh… Sorry about that… I tried, I really did…');
+              }
+              text(' ');
+              if (t.ran === 5) {
+                text("(Coughs repeatedly)… Ugh… Excuse me… I didn't mean to make such a mess…");
+              }
+              text(' ');
+              if (t.ran === 6) {
+                text('(Forced smile)… Sorry, ');
+                show(s.callname, '$callname');
+                text("… That didn't go very well…");
+              }
+              text(' ');
+              if (t.ran === 7) {
+                text("(Breathes shakily)… I… I need a second… Sorry… I'll clean everything up…");
+              }
+              text(' ');
+              if (t.ran === 8) {
+                text("(Wipes her mouth with trembling fingers)… Oh, goodness… I'm terribly sorry, ");
+                show(s.callname, '$callname');
+                text('…');
+              }
+              text(' ');
             });
-          }
-          text(' ');
-          if (s.descroll4 === 4) {
-            el('strong', {}, () => {
-              show(s.girlname, '$girlname');
-              text(':');
-            });
-            html(' <em>No! I don’t wanna taste that goo any more than necessary.</em>');
-          }
-          text(' ');
-          if (s.descroll4 === 5) {
-            el('strong', {}, () => {
-              show(s.girlname, '$girlname');
-              text(':');
-            });
-            html(' <em>Are you fucking serious? That was so gross!</em>');
-          }
-          text(' ');
-          if (s.descroll4 === 6) {
-            el('strong', {}, () => {
-              show(s.girlname, '$girlname');
-              text(':');
-            });
-            html(' <em>No fucking way! Don’t try and tell me what to do!</em>');
+            text(' ');
+          } else {
+            text(' ');
+            if (s.descroll4 === 1) {
+              el('strong', {}, () => {
+                show(s.girlname, '$girlname');
+                text(':');
+              });
+              html(' <em>No, that’s just gross!</em>');
+            }
+            text(' ');
+            if (s.descroll4 === 2) {
+              el('strong', {}, () => {
+                show(s.girlname, '$girlname');
+                text(':');
+              });
+              html(" <em>(Cough) You can't be serious?</em>");
+            }
+            text(' ');
+            if (s.descroll4 === 3) {
+              el('strong', {}, () => {
+                show(s.girlname, '$girlname');
+                text(':');
+              });
+              text(' ');
+              el('em', {}, () => {
+                text('No, I just couldn’t hold it. The taste… it was too awful! ');
+                if (s.body === 1) {
+                  text("I'm too young for doing gross stuff like this. Please!");
+                }
+              });
+            }
+            text(' ');
+            if (s.descroll4 === 4) {
+              el('strong', {}, () => {
+                show(s.girlname, '$girlname');
+                text(':');
+              });
+              html(' <em>No! I don’t wanna taste that goo any more than necessary.</em>');
+            }
+            text(' ');
+            if (s.descroll4 === 5) {
+              el('strong', {}, () => {
+                show(s.girlname, '$girlname');
+                text(':');
+              });
+              html(' <em>Are you fucking serious? That was so gross!</em>');
+            }
+            text(' ');
+            if (s.descroll4 === 6) {
+              el('strong', {}, () => {
+                show(s.girlname, '$girlname');
+                text(':');
+              });
+              html(' <em>No fucking way! Don’t try and tell me what to do!</em>');
+            }
+            text(' ');
           }
           text(' ');
           s.masterlove -= 2;
@@ -2244,8 +2336,10 @@ export default function p_CumEngine() {
         }
         text(' ');
         if (s.chance >= 1) {
-          text(' The girl listens to your command and tries to hold your load ');
-          if (s.willpower <= 0) {
+          text(' ');
+          include('Success');
+          html('<br><br> The girl listens to your command and tries to hold your load ');
+          if (s.willpower <= 4) {
             text('obediently');
           }
           text(' in her mouth. ');
@@ -2255,6 +2349,7 @@ export default function p_CumEngine() {
           text(' ');
           if (s.willpower >= 20 && s.likesadist <= 29) {
             s.willpower -= 1;
+            html('<br><br> Her <strong>WILLPOWER (-1)</strong> has decreased! ');
           }
           text(' ');
         }
@@ -2887,6 +2982,17 @@ export default function p_CumEngine() {
       s.chance += s.likeoral;
       text(' ');
       s.chance -= s.skillroll;
+      text('  ');
+      if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+        text(' ');
+        if (s.masterwill < t.npc.willpower) {
+          s.chance -= 100;
+          text(' ');
+        } else if (s.masterwill < t.npc.willpower + 40) {
+          s.chance -= 30;
+          text(' ');
+        }
+      }
       text(' ');
       if (s.arousal <= -2) {
         s.chance -= 15;
@@ -3263,6 +3369,17 @@ export default function p_CumEngine() {
     s.chance = s.likeoral;
     text(' ');
     s.chance -= s.skillroll;
+    text('  ');
+    if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+      text(' ');
+      if (s.masterwill < t.npc.willpower) {
+        s.chance -= 100;
+        text(' ');
+      } else if (s.masterwill < t.npc.willpower + 40) {
+        s.chance -= 30;
+        text(' ');
+      }
+    }
     text(' ');
     s.chance += s.likesadist;
     text(' ');
@@ -3871,6 +3988,17 @@ export default function p_CumEngine() {
     s.chance = s.likeanal;
     text(' ');
     s.chance -= s.skillroll;
+    text('  ');
+    if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+      text(' ');
+      if (s.masterwill < t.npc.willpower) {
+        s.chance -= 100;
+        text(' ');
+      } else if (s.masterwill < t.npc.willpower + 40) {
+        s.chance -= 30;
+        text(' ');
+      }
+    }
     text(' ');
     s.chance += s.likesadist;
     text(' ');

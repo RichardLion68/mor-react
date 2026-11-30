@@ -33,7 +33,9 @@ const $: any = (target: unknown) => ({
   off: (ev: string) => bus.off(ev),
   trigger: (ev: string) => bus.trigger(ev),
 });
-Object.assign(env, { Dialog, Story, State, Save, UI, Engine, $, Config: {}, setup });
+// Config.navigation.override(title) may return another passage title; engine.play() consults it (as SugarCube's Engine.play does).
+const Config: { navigation: { override?: (title: string) => string | void | null | undefined } } = { navigation: {} };
+Object.assign(env, { Dialog, Story, State, Save, UI, Engine, $, Config, setup });
 (window as any).Dialog = Dialog;
 (window as any).setup = setup;
 
@@ -41,5 +43,5 @@ Object.assign(env, { Dialog, Story, State, Save, UI, Engine, $, Config: {}, setu
 (window as any).Dialog = Dialog;
 (window as any).setup = setup;
 
-export { Story, State, Save, UI, Engine, $ };
+export { Story, State, Save, UI, Engine, $, Config };
 export const StateApi = State;

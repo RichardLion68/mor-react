@@ -1,5 +1,5 @@
 // Migrated from Twine passage "HouseIni" (tags: nobr).
-import { random, s, text } from '../../api';
+import { random, s, t, text, values } from '../../api';
 
 export const meta = { name: 'HouseIni', tags: ['nobr'] };
 
@@ -357,6 +357,81 @@ export default function p_HouseIni() {
   if (s.mch.shrine === undefined) {
     text(' ');
     s.mch.shrine = { name: 'Shrine', type: 13, level: 0, level2: 0, task: 0, focus: 0, other1: 0, setting1: 0 };
+    text(' ');
+  }
+  if (s.mch.classroom === undefined) {
+    text(' ');
+    s.mch.classroom = {
+      name: 'Classroom',
+      type: 46,
+      level: 0,
+      level2: 0,
+      furn1: 0,
+      furn2: 0,
+      furn3: 0,
+      furn4: 0,
+      furn5: 0,
+      furn6: 0,
+      furn7: 0,
+      furn8: 0,
+      furn9: 0,
+      furn10: 0,
+      furn11: 0,
+      furn12: 0,
+      furn13: 0,
+      furn14: 0,
+      setting1: 0,
+      setting2: 0,
+      setting3: 0,
+      occ: 0,
+      teacher: -1,
+      course: 0,
+      mode: 0,
+      students: [],
+      assistday: -1,
+      lessonday: -1,
+      lastreport: null,
+    };
+    text(' ');
+  }
+  if (s.mch.classroom.students === undefined) {
+    s.mch.classroom.students = [];
+  }
+  if (s.mch.classroom.teacher === undefined) {
+    s.mch.classroom.teacher = -1;
+  }
+  if (s.mch.classroom.course === undefined) {
+    s.mch.classroom.course = 0;
+  }
+  if (s.mch.classroom.mode === undefined) {
+    s.mch.classroom.mode = 0;
+  }
+  if (s.mch.classroom.assistday === undefined) {
+    s.mch.classroom.assistday = -1;
+  }
+  if (s.mch.classroom.lessonday === undefined) {
+    s.mch.classroom.lessonday = -1;
+  }
+  if (s.mch.classroom.lastreport === undefined) {
+    s.mch.classroom.lastreport = null;
+  }
+  for (t.rcm of values(s.npc)) {
+    text(' ');
+    if (t.rcm.dayblock === 701) {
+      t.rcm.dayblock = 200;
+    }
+    text(' ');
+    if (t.rcm.dayblock === 702) {
+      t.rcm.dayblock = 201;
+    }
+    text(' ');
+    if (t.rcm.daybef === 701) {
+      t.rcm.daybef = 200;
+    }
+    text(' ');
+    if (t.rcm.daybef === 702) {
+      t.rcm.daybef = 201;
+    }
     text(' ');
   }
   if (s.state >= 0) {

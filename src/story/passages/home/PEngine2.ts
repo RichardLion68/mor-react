@@ -186,6 +186,10 @@ export default function p_PEngine2() {
           t.fems = 0;
           t.guys = 0;
           for (t.che of values(s.npc)) {
+            text('  ');
+            if (t.che.raanaFirstTitan === true && t.che.atparty >= 1) {
+              t.laraParty129 = true;
+            }
             text(' ');
             if (t.che.atparty === 1) {
               t.guests += 1;
@@ -465,15 +469,31 @@ export default function p_PEngine2() {
         el('div', { class: 'pic' }, () => {
           if (s.fcevent === 1) {
             text('  ');
-            if (t.mainatt === 1 || t.mainatt === 32) {
+            if (t.mainatt === 1 || t.mainatt === 16 || t.mainatt === 32) {
               t.orgchillcomp = true;
             }
             text('   ');
-            if (t.mainatt === 1 || t.mainatt === 2 || t.mainatt === 32) {
+            if (
+              t.mainatt <= 2 ||
+              t.mainatt === 5 ||
+              t.mainatt === 13 ||
+              t.mainatt === 14 ||
+              t.mainatt === 15 ||
+              t.mainatt === 32
+            ) {
               t.orgdinecomp = true;
             }
             text('  ');
-            if (t.mainatt === 1 || t.mainatt === 2 || t.mainatt === 16 || t.mainatt === 32) {
+            if (
+              t.mainatt <= 5 ||
+              t.mainatt === 7 ||
+              t.mainatt === 10 ||
+              t.mainatt === 11 ||
+              t.mainatt === 13 ||
+              t.mainatt === 14 ||
+              t.mainatt === 16 ||
+              t.mainatt === 32
+            ) {
               t.orgpartycomp = true;
             }
             text('  ');
@@ -548,8 +568,12 @@ export default function p_PEngine2() {
                     t.img = 'C:/Telsior/Pics/';
                     text(' ');
                   }
-                  text(' ');
-                  if (t.girlid <= 99) {
+                  text('  ');
+                  if (t.np !== undefined && t.np.raanaFirstTitan === true) {
+                    text(' ');
+                    image('Mods/HouseWars/AvA/dine.jpg');
+                    text(' ');
+                  } else if (t.girlid <= 99) {
                     text(' ');
                     if (s.sandman >= 1) {
                       text(' ');
@@ -631,7 +655,11 @@ export default function p_PEngine2() {
               text('  ');
               if (s.event === 3) {
                 text(' ');
-                if (s.pfocus >= 1) {
+                if (t.laraParty129 === true && (s.pfocus === 2 || s.pfocus === 5)) {
+                  text(' ');
+                  image('Mods/HouseWars/AvA/larahouseparty.jpg');
+                  text(' ');
+                } else if (s.pfocus >= 1) {
                   text(' ');
                   if (t.partsoc === undefined) {
                     text(' ');

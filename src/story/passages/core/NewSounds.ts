@@ -493,6 +493,12 @@ export default function p_NewSounds() {
       text(' ');
     }
     text(' ');
+    if (s.equip === true) {
+      text(' ');
+      audio('equip', 'play');
+      text(' ');
+    }
+    text(' ');
     if (s.manhole === true) {
       text(' ');
       audio('manhole', 'play');
@@ -813,7 +819,7 @@ export default function p_NewSounds() {
       text(' ');
     }
     text(' ');
-    if (s.resmanage === 2 || s.resmanage === 3) {
+    if (s.resmanage === 2 || s.resmanage === 3 || s.cut === true) {
       text(' ');
       audio('cloth', 'play');
       text(' ');
@@ -1376,4 +1382,8 @@ export default function p_NewSounds() {
   delete s.monstergrowl2;
   text(' ');
   delete s.boat;
+  text(' ');
+  delete s.equip;
+  text(' ');
+  delete s.cut;
 }

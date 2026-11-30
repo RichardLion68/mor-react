@@ -5700,7 +5700,7 @@ export default function p_M3ScavingTexts() {
     html(
       ' You and Kansas spend some time going through the material found at House Teresto\'s Watery Eyes laboratory. The gathered documents and notes offer a troubling read about three researched projects called "Project Overlord", "Project Gilgamesh" and "Project Nexus" – supervised by a team of elite scientists using data collected from pre-Severance SWG radionic laboratories.  <br>' +
         '<br>' +
-        ' SWG, or the "Sangrin Wemara Group" came to Raana in 2251 through their proxies on Atlantica, where they quickly became one of the leading tech companies in the security and wireless transmission departments. The group was dissolved a couple of decades after The Severance in 2290, most of its research either destroyed or abandoned.  <br>' +
+        ' SWG, or the "Sanguin Wernadskiy Group" came to Raana in 2251 through their proxies on Atlantica, where they quickly became one of the leading tech companies in the security and wireless transmission departments. The group was dissolved a couple of decades after The Severance in 2290, most of its research either destroyed or abandoned.  <br>' +
         '<br>' +
         ' The Teresto research projects have apparently rebooted and enhanced the SWG studies using <strong>' +
         'Stargate Cylinders</strong>' +
@@ -8496,7 +8496,16 @@ export default function p_M3ScavingTexts() {
         s.faction.ikaanos.power -= 100;
       }
       text(' ');
-      if (s.npc.av52.pussyxp <= 99 && (t.ran === 1 || t.ran === 6)) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          s.npc.av52,
+          'pussyxp',
+          s.npc.av52.pussyxp <= 99 && (t.ran === 1 || t.ran === 6),
+          true,
+          s.npc.av52.pussyxp,
+          100,
+        )
+      ) {
         html("Arizona's <strong>Vaginal skill (+1)</strong> has increased! ");
         s.npc.av52.pussyxp += 1;
         text(' ');
@@ -11807,12 +11816,22 @@ export default function p_M3ScavingTexts() {
           " There's a party of two at the far end of the hall. One of them, a typical emkid dressed in the latest fashion, wearing shades, is obviously Ken Brayden. <br>" +
           "<br><strong>Guard:</strong> <em>Don't try anything funny. Okay? Mr. Brayden. Got one for ya.</em>" +
           '<br><br><em><strong>NOTE!</strong>' +
-          " While The Skyguard seldom cares if someone attacks a crime lord's establishment, the mess you'll leave after a fight might negatively affect your Influence. Brayden is also a vassal of House Carozza. Killing him might affect your standing with the Carozza Faction.</em>" +
+          " While The Skyguard seldom cares if someone attacks a crime lord's establishment, the mess you'll leave after a fight might negatively affect your <strong>" +
+          'Influence</strong>' +
+          '. Brayden is also a vassal of House Carozza. Killing him might decrease your standing with the Carozza Faction.</em>' +
           '  ',
       );
+      if (s.quest_catho4 === 3) {
+        text(' ');
+        s.adpos = 1;
+        text(' ');
+        t.blockad = true;
+        text(' ');
+      }
+      text(' ');
     }
     text(' ');
-    if (s.adpos === 1) {
+    if (s.adpos === 1 && t.blockad !== true) {
       html(' <strong>Ken:</strong> ');
       el('em', {}, () => {
         text('Yeah? ');

@@ -616,6 +616,7 @@ export default function p_HouseControl() {
               t.bussforeshow = t.busshow;
               t.bussforeshow += t.dockshow;
               t.bussforeshow -= t.acceff;
+              t.bussforeshow -= Number(t.raanaHeirIncomeV16143) || 0;
               if (t.worldpen >= 1 && s.faction.ikaanos.prosp <= 14) {
                 t.bussforeshow += t.worldpen;
               }
@@ -639,6 +640,15 @@ export default function p_HouseControl() {
               }
               text('$');
               print(setup.formatNumber(t.acceff));
+              text(' ');
+              if (setup.raanaHeirGetV16143()) {
+                html('<br><strong>Heir:</strong> ');
+                if (t.raanaHeirIncomeV16143 >= 0) {
+                  text('+');
+                }
+                text('$');
+                print(setup.formatNumber(t.raanaHeirIncomeV16143));
+              }
               html('<br>');
               if (s.back_bus >= 3) {
                 html('<strong>Entrepreneur:</strong> +$');
@@ -742,8 +752,8 @@ export default function p_HouseControl() {
             el('div', { class: 'row' }, () => {
               el('div', { class: 'econame bold' }, () => {
                 html(
-                  " Extortion:<br> Retainers:<br> Licenses:<br> Caitlin's clinic:<br> Valgard Operations:<br>" +
-                    ' Al-dāhiya network:<br> From ',
+                  " Extortion:<br> Retainers:<br> Licenses:<br> Caitlin's clinic:<br> News office:<br>" +
+                    ' Valgard Operations:<br> Al-dāhiya network:<br> From ',
                 );
                 if (s.faction.ikaanos.control <= 19) {
                   hovertip(
@@ -771,6 +781,13 @@ export default function p_HouseControl() {
                 show(t.catbus, '_catbus');
                 html('<br> +$');
                 show(t.caitlinbus, '_caitlinbus');
+                html('<br>');
+                if (s.nicpower >= -200) {
+                  text('+$');
+                  print(setup.formatNumber(t.newsincome));
+                } else {
+                  text('+$0');
+                }
                 html('<br>');
                 if (s.quest_aes10 !== 99) {
                   text('+$');
@@ -804,7 +821,7 @@ export default function p_HouseControl() {
             });
           });
         });
-        html('<br><br><br><br><br><br><br><br>');
+        html('<br><br><br><br><br><br>');
         el('div', { class: 'ecobox' }, () => {
           html('<div class="signvendor">farms</div>');
           el('div', { class: 'padd30left tex14px left' }, () => {
@@ -854,6 +871,24 @@ export default function p_HouseControl() {
           el('div', { class: 'padd30left tex14px left' }, () => {
             el('div', { class: 'row' }, () => {
               el('div', { class: 'econame bold tex14px' }, () => {
+                if (s.faction.viking.state >= 1) {
+                  html('Aesir Tribe:<br>');
+                } else {
+                  html('<div class="opac">Aesir Tribe:<br></div>');
+                }
+                text(' ');
+                if (s.faction.cyker.state >= 1) {
+                  html('House Cyker:<br>');
+                } else {
+                  html('<div class="opac">House Cyker:<br></div>');
+                }
+                text(' ');
+                if (s.faction.ikaanos.state >= 1) {
+                  html('The Republic:<br>');
+                } else {
+                  html('<div class="opac">The Republic:<br></div>');
+                }
+                text(' ');
                 if (s.faction.christian.state >= 1) {
                   html('Catholic church:<br>');
                 } else {
@@ -900,6 +935,27 @@ export default function p_HouseControl() {
                 }
               });
               el('div', { class: 'econr' }, () => {
+                if (s.faction.viking.state >= 1) {
+                  text('+$');
+                  print(setup.formatNumber(t.raanaAesirFac));
+                } else {
+                  html('<div class="red">Fallen</div>');
+                }
+                html('<br>');
+                if (s.faction.cyker.state >= 1) {
+                  text('+$');
+                  print(setup.formatNumber(t.raanaCykerFac));
+                } else {
+                  html('<div class="red">Fallen</div>');
+                }
+                html('<br>');
+                if (s.faction.ikaanos.state >= 1) {
+                  text('+$');
+                  print(setup.formatNumber(t.raanaRepublicFac));
+                } else {
+                  html('<div class="red">Fallen</div>');
+                }
+                html('<br>');
                 if (t.virginloss === true) {
                   hovertip('Church under siege!', () => {
                     html('<div class="red">+$0</div>');
@@ -1153,7 +1209,10 @@ export default function p_HouseControl() {
           html('<div class="signvendor">accomplishments</div>');
           el('div', { class: 'padd30left tex14px left' }, () => {
             el('div', { class: 'row' }, () => {
-              html('<div class="econame bold tex14px"> Republic titles:<br> Regiments built:<br> Quests:<br> </div>');
+              html(
+                '<div class="econame bold tex14px"> Republic titles:<br> Regiments built:<br> Quests:<br>' +
+                  ' USS Seneca tours:<br> </div>',
+              );
               el('div', { class: 'econr' }, () => {
                 text(' +');
                 show(t.fromtitles, '_fromtitles');
@@ -1161,6 +1220,22 @@ export default function p_HouseControl() {
                 show(t.fromreg, '_fromreg');
                 html('<br> +');
                 show(t.fromquest, '_fromquest');
+                html('<br>');
+                hovertip(
+                  () => {
+                    text('Total tours: ');
+                    if (s.mcms === undefined) {
+                      text('0');
+                    } else {
+                      text('.');
+                    }
+                    text('.');
+                  },
+                  () => {
+                    text('+');
+                    show(t.fromms, '_fromms');
+                  },
+                );
                 html('<br>');
               });
             });

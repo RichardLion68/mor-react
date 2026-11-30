@@ -1,7 +1,7 @@
-// Migrated from Twine passage "KymText".
+// Migrated from Twine passage "KymText" (tags: nobr).
 import { el, html, include, s, t, text } from '../../api';
 
-export const meta = { name: 'KymText', tags: [] };
+export const meta = { name: 'KymText', tags: ['nobr'] };
 
 export default function p_KymText() {
   if (s.disp_kym <= 5) {
@@ -23,14 +23,17 @@ export default function p_KymText() {
       text(' ');
       if (s.br1talk === 1) {
         html(
-          ' <b>You:</b> <em>' +
-            "Yes, that's correct. He left me his house after passing into the beyond, and a letter sayin' I should join you. So here I am, just checking this place out.</em>" +
-            '<br><br> You let your eyes wander confidently between the man and the two guards. <br><br><b>' +
-            'Unknown:</b> <em>' +
-            "Joseph was a valuable member, and that goes for the rest of his family too, of course! You're most welcome, and if you want to start right away, we're swamped with issues, problems, and other things that need attention.</em>" +
+          ' <strong>You:</strong> <em>' +
+            "That's right. He left me his house after passing into the beyond, along with a letter suggesting I seek you out and join your organization. So here I am, figuring I'd come take a look around.</em>" +
             '<br><br>' +
-            ' The man leads you over to a pair of comfortable leather armchairs in a secluded corner of the great hall.  <br>' +
-            "<br><em>I'm Ralph Derwin, by the way. Kymanto's personnel manager and HR rep.</em> ",
+            ' You confidently shift your gaze between the man and his two guards, studying their reactions. <br>' +
+            '<br><strong>Unknown:</strong> <em>' +
+            "Joseph was a valued member of our organization, and naturally, that goodwill extends to his family. You're most welcome here! In fact, if you're interested in getting started right away, we've got no shortage of matters requiring attention. Problems to solve, people to deal with... There's always something that needs doing around here.</em>" +
+            '<br><br>' +
+            ' The man gestures for you to follow him, leading you toward a pair of comfortable leather armchairs tucked away in a quieter corner of the great hall. <br>' +
+            '<br><strong>Unknown:</strong> <em>' +
+            "Ralph Derwin, by the way. Kymanto's personnel manager and HR representative. A pleasure to make your acquaintance.</em>" +
+            ' ',
         );
       }
       text(' ');
@@ -130,15 +133,14 @@ export default function p_KymText() {
       text(' ');
       if (s.br2talk === 1) {
         html(
-          ' <b>You:</b> <em>Alright, I\'ll deliver it, no worries.</em><br><div class="tex7px"><br></div><b>' +
-            'Derwin:</b> <em>Wonderful. Wait just a sec and I\'ll fetch it for you! </em><br><div class="tex7px">' +
-            '<br></div>' +
-            ' Derwin heads back into the hidden entrance from where he came and leaves you alone with the two guards. One of them, a female warrior with tribal tattoos, looks at you with a predatory smile that begs you to do something unexpected, so the duo of leather-clad grunts can jump in and save the day. <br>' +
-            '<div class="tex5px"><br></div>' +
-            " The HR rep returns, however, and hands over a leather satchel that's surprisingly heavy. It's adorned with an ancient rune that looks a lot like the knick-knacks you'd find at Redhaven market. <br>" +
-            '<div class="tex5px"><br></div><b>Derwin:</b> <em>' +
-            "Here you go! It's bound for Grandwell House between north and south Whitehaven. Just tell the guys it's the expected delivery from Mr. Kiduro. That's our head chief. The boss. If you didn’t know that. Oh, and hand the bag over to a Jeff Grandwell – that's our main contact regarding this investment. </em>" +
-            '    ',
+          " <strong>You:</strong> <em>Alright, I'll deliver it. No worries.</em><br><br><strong>" +
+            "Derwin:</strong> <em>Wonderful! Just give me a moment and I'll fetch it for you.</em><br><br>" +
+            ' Derwin disappears through the concealed entrance he emerged from earlier, leaving you alone with the two guards. One of them, a female warrior adorned in tribal tattoos, watches you with a predatory smile. She almost seems to be daring you to try something foolish, just so the pair of leather-clad enforcers can leap into action and demonstrate their worth. <br>' +
+            '<br>' +
+            ' Fortunately, Derwin returns before the silence grows too uncomfortable, carrying a surprisingly heavy leather satchel. An ancient-looking rune is embossed on its surface, resembling the sort of mysterious trinkets commonly sold at Redhaven Market. <br>' +
+            '<br><strong>Derwin:</strong> <em>' +
+            "Here you go. It's headed for Grandwell House, between North and South Whitehaven. Just tell the men there that it's the expected delivery from Mr. Kiduro. He's our chief, by the way. The big boss, in case you weren't aware. Oh, and make sure you hand the satchel over to Jeff Grandwell personally. He's our primary contact for this particular investment.</em>" +
+            '   ',
         );
       }
       text(' ');
@@ -160,7 +162,6 @@ export default function p_KymText() {
     }
     text('  ');
   }
-  text(' ');
   if (s.comesfromchange === true) {
     text(' ');
     s.br1talk = 0;
@@ -170,5 +171,4 @@ export default function p_KymText() {
     s.comesfromchange = false;
     text(' ');
   }
-  html('<br>');
 }

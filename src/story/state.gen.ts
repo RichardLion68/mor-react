@@ -6,19 +6,19 @@ export interface State {
   spymsg?: any; // one-shot message shown on the spy network screen
   GIRLNAME?: any;
   GIRLNAMES?: any;
-  HEAD?: any; // string
+  HEAD?: any;
   _prostgirls?: any;
-  a12g?: any; // number
-  a306?: any; // number
-  a306_cr?: any; // number
-  a45?: any; // number
-  a50?: any; // number
-  a50srr?: any; // number
-  a556?: any; // number
-  a556_cr?: any; // number
+  a12g?: any;
+  a306?: any;
+  a306_cr?: any;
+  a45?: any;
+  a50?: any;
+  a50srr?: any;
+  a556?: any;
+  a556_cr?: any;
   a556fire?: any;
   a5srr?: any;
-  a9mm?: any; // number
+  a9mm?: any;
   aAp2_program?: any;
   aAp2_teacher?: any;
   aAp3_program?: any;
@@ -31,13 +31,13 @@ export interface State {
   aasdadasdas?: any;
   aba?: any;
   aback?: any;
-  aback1?: any; // number
+  aback1?: any;
   aback10?: any;
   aback11?: any;
   aback2?: any;
-  aback3?: any; // number
-  aback4?: any; // number
-  aback5?: any; // number
+  aback3?: any;
+  aback4?: any;
+  aback5?: any;
   aback6?: any;
   aback7?: any;
   aback8?: any;
@@ -46,122 +46,124 @@ export interface State {
   aborted?: any;
   abortedspank?: any;
   abwon?: any;
-  aca?: any; // number
-  aca_at?: any; // number
-  aca_caltor?: any; // number
+  aca?: any;
+  aca_XXX?: any;
+  aca_at?: any;
+  aca_caltor?: any;
   aca_count?: any;
-  aca_cr?: any; // number
-  aca_daria?: any; // number
+  aca_cr?: any;
+  aca_daria?: any;
   aca_days?: any;
-  aca_devi?: any; // number
-  aca_disp?: any; // number
-  aca_hem?: any; // number
+  aca_devi?: any;
+  aca_disp?: any;
+  aca_hem?: any;
   aca_hem2?: any;
   aca_lost?: any;
-  aca_wolf?: any; // number
-  aca_wolf2?: any; // number
-  aca_work?: any; // number
-  acabook1?: any; // number
-  acabook2?: any; // number
-  acabook3?: any; // number
-  acabook4?: any; // number
-  acabook5?: any; // number
+  aca_med1?: any;
+  aca_wolf?: any;
+  aca_wolf2?: any;
+  aca_work?: any;
+  acabook1?: any;
+  acabook2?: any;
+  acabook3?: any;
+  acabook4?: any;
+  acabook5?: any;
   acabook6?: any;
   accountid?: any;
   accountskill?: any;
-  ach1?: any; // boolean
+  ach1?: any;
   ach10?: any;
   ach11?: any;
   ach12?: any;
   ach13?: any;
   ach14?: any;
   ach15?: any;
-  ach16?: any; // boolean
-  ach2?: any; // boolean
+  ach16?: any;
+  ach2?: any;
   ach20?: any;
   ach21?: any;
-  ach3?: any; // boolean
+  ach3?: any;
   ach30?: any;
   ach31?: any;
-  ach32?: any; // boolean
+  ach32?: any;
   ach33?: any;
   ach34?: any;
   ach35?: any;
-  ach36?: any; // boolean
+  ach36?: any;
   ach37?: any;
   ach38?: any;
   ach39?: any;
-  ach4?: any; // boolean
+  ach4?: any;
   ach40?: any;
   ach41?: any;
-  ach5?: any; // boolean
+  ach5?: any;
   ach6?: any;
   ach7?: any;
   ach8?: any;
   ach9?: any;
-  ache?: any; // boolean
-  acoil?: any; // number
-  acronpc?: any; // number
-  actinv?: any; // number
-  action?: any; // number
+  ache?: any;
+  acoil?: any;
+  acronpc?: any;
+  actinv?: any;
+  action?: any;
   action0?: any;
-  action1?: any; // boolean
-  action10?: any; // boolean
-  action10b?: any; // boolean
-  action11?: any; // boolean
-  action11b?: any; // boolean
+  action1?: any;
+  action10?: any;
+  action10b?: any;
+  action11?: any;
+  action11b?: any;
   action11c?: any;
-  action12?: any; // boolean
-  action12b?: any; // boolean
-  action13?: any; // boolean
+  action12?: any;
+  action12b?: any;
+  action13?: any;
   action13b?: any;
-  action14?: any; // boolean
-  action14b?: any; // boolean
-  action15?: any; // boolean
-  action16?: any; // boolean
-  action1b?: any; // boolean
+  action14?: any;
+  action14b?: any;
+  action15?: any;
+  action16?: any;
+  action1b?: any;
   action1c?: any;
-  action2?: any; // boolean
-  action2b?: any; // boolean
+  action2?: any;
+  action2b?: any;
   action2c?: any;
-  action3?: any; // boolean
-  action3b?: any; // boolean
+  action3?: any;
+  action3b?: any;
   action3c?: any;
-  action4?: any; // boolean
-  action4b?: any; // boolean
+  action4?: any;
+  action4b?: any;
   action4c?: any;
-  action5?: any; // boolean
+  action5?: any;
   action55?: any;
   action555?: any;
   action56?: any;
-  action5b?: any; // boolean
+  action5b?: any;
   action5c?: any;
-  action6?: any; // boolean
-  action6b?: any; // boolean
-  action7?: any; // boolean
-  action7b?: any; // boolean
-  action7c?: any; // boolean
-  action7d?: any; // boolean
-  action8?: any; // boolean
-  action8a?: any; // boolean
-  action8b?: any; // boolean
-  action9?: any; // boolean
+  action6?: any;
+  action6b?: any;
+  action7?: any;
+  action7b?: any;
+  action7c?: any;
+  action7d?: any;
+  action8?: any;
+  action8a?: any;
+  action8b?: any;
+  action9?: any;
   action99?: any;
   action999?: any;
-  action9b?: any; // boolean
+  action9b?: any;
   actions2?: any;
   activedildo?: any;
-  activefac?: any; // number
-  activehouse?: any; // number
-  activehslot?: any; // number
-  activeissid?: any; // number
-  activenpc?: any; // number
-  activeroom?: any; // number
-  activeslave?: any; // number
+  activefac?: any;
+  activehouse?: any;
+  activehslot?: any;
+  activeissid?: any;
+  activenpc?: any;
+  activeroom?: any;
+  activeslave?: any;
   activeslot?: any;
-  activeweapon?: any; // string
-  activityblock?: any; // number
-  actsugg?: any; // boolean
+  activeweapon?: any;
+  activityblock?: any;
+  actsugg?: any;
   actway?: any;
   addblow?: any;
   addch?: any;
@@ -175,62 +177,60 @@ export interface State {
   addingnewfollower?: any;
   addingnpc?: any;
   addingslave?: any;
-  addingwp?: any; // number
+  addingwp?: any;
   addissid?: any;
   additem?: any;
-  addkids?: any; // number
+  addkids?: any;
   addmain?: any;
   addnpc?: any;
   addtime?: any;
   addwife?: any;
-  adildoin?: any; // number
+  adildoin?: any;
   adildoing?: any;
-  adiplay?: any;
   adisplay?: any;
   adlers?: any;
   adloot?: any;
-  admin?: any; // number
+  admin?: any;
   adoraspec?: any;
-  adpos?: any; // number
+  adpos?: any;
   adpos2?: any;
-  adpos3?: any; // number
-  adpos4?: any; // number
-  adpos5?: any; // number
+  adpos3?: any;
+  adpos4?: any;
+  adpos5?: any;
   adpos6?: any;
   adpos7?: any;
   adriage?: any;
   adssa?: any;
   advocchance?: any;
-  aenergy?: any; // number
-  aengery?: any;
-  aes11_task1?: any; // number
-  aes11_task2?: any; // number
-  aes11_task3?: any; // number
-  aes11_task4?: any; // number
-  aes_ff1?: any; // number
-  aes_ff2?: any; // number
-  aes_ff3?: any; // number
-  aes_ff4?: any; // number
+  aenergy?: any;
+  aes11_task1?: any;
+  aes11_task2?: any;
+  aes11_task3?: any;
+  aes11_task4?: any;
+  aes_ff1?: any;
+  aes_ff2?: any;
+  aes_ff3?: any;
+  aes_ff4?: any;
   aes_ff5?: any;
   aeschall?: any;
-  aesdonate?: any; // number
-  aesfeast?: any; // number
-  aesfeastdone?: any; // number
-  aesfeaststanding?: any; // number
-  aesship?: any; // string
+  aesdonate?: any;
+  aesfeast?: any;
+  aesfeastdone?: any;
+  aesfeaststanding?: any;
+  aesship?: any;
   aesss?: any;
   aesss1?: any;
-  aessteel?: any; // number
-  aestrouble?: any; // number
-  aeswood?: any; // number
-  afraid?: any; // number
+  aessteel?: any;
+  aestrouble?: any;
+  aeswood?: any;
+  afraid?: any;
   agam?: any;
-  age?: any; // number
-  agedays?: any; // number
-  aggromake?: any; // boolean
+  age?: any;
+  agedays?: any;
+  aggromake?: any;
   aggroround?: any;
-  agl?: any; // number
-  ah?: any; // number
+  agl?: any;
+  ah?: any;
   aimdemand?: any;
   aimloot?: any;
   aimloot2?: any;
@@ -240,13 +240,13 @@ export interface State {
   aisex?: any;
   aishago?: any;
   alarmsound?: any;
-  alast?: any; // string
-  aleboardwins?: any; // number
+  alast?: any;
+  aleboardwins?: any;
   alefeast?: any;
-  alerep?: any; // number
-  alewins?: any; // number
+  alerep?: any;
+  alewins?: any;
   allde?: any;
-  allow?: any; // number
+  allow?: any;
   alphadamage?: any;
   amb?: any;
   ambcity?: any;
@@ -285,31 +285,31 @@ export interface State {
   amsay4?: any;
   amsay5?: any;
   analfinger?: any;
-  analhook?: any; // boolean
+  analhook?: any;
   analnow?: any;
-  analrounds?: any; // number
-  analsp1?: any; // boolean
+  analrounds?: any;
+  analsp1?: any;
   analspecialmb?: any;
-  analtime?: any; // number
-  analtimetotal?: any; // number
-  analvirgin?: any; // boolean
-  analvirgincancel?: any; // boolean
-  analwear?: any; // number
-  analxp?: any; // number
+  analtime?: any;
+  analtimetotal?: any;
+  analvirgin?: any;
+  analvirgincancel?: any;
+  analwear?: any;
+  analxp?: any;
   aname?: any;
-  anders?: any; // number
+  anders?: any;
   annex1?: any;
   annex2?: any;
   annexadd?: any;
   anselparty?: any;
   anselpl?: any;
   anselround?: any;
-  anta1?: any; // object
+  anta1?: any;
   anticheat?: any;
   apavatars?: any;
   apcheck?: any;
   aphold?: any;
-  apodays?: any; // number
+  apodays?: any;
   apparty?: any;
   applaud?: any;
   applied?: any;
@@ -321,26 +321,26 @@ export interface State {
   ar_masterlove?: any;
   ar_melee?: any;
   ar_meleeweapon?: any;
-  ar_reward?: any; // number
+  ar_reward?: any;
   ar_str?: any;
   ar_tempstamina?: any;
-  ar_tier1?: any; // number
-  ar_tier2?: any; // number
+  ar_tier1?: any;
+  ar_tier2?: any;
   ar_traitwarrior?: any;
   ar_virgin?: any;
   ar_willpower?: any;
   arenacrowd?: any;
-  arenafights?: any; // number
-  arenanpcs?: any; // number
+  arenafights?: any;
+  arenanpcs?: any;
   arenaplace?: any;
-  arenascore?: any; // number
+  arenascore?: any;
   arenaswap?: any;
   arenatravel?: any;
-  arencour?: any; // boolean
+  arencour?: any;
   arend?: any;
   ariaass?: any;
   ariabook?: any;
-  ariadays?: any; // number
+  ariadays?: any;
   ariadeath?: any;
   ariadesc?: any;
   ariafixer?: any;
@@ -367,34 +367,34 @@ export interface State {
   arizonatalk1?: any;
   arizonatalk2?: any;
   armchange?: any;
-  armor_before?: any; // string
+  armor_before?: any;
   armorchange?: any;
   armorshow?: any;
   armorshowing?: any;
-  armorsoak?: any; // number
-  armorwear?: any; // string
-  arms?: any; // boolean
+  armorsoak?: any;
+  armorwear?: any;
+  arms?: any;
   arop?: any;
-  arousal?: any; // number
+  arousal?: any;
   arousal_l?: any;
   arousal_r?: any;
   arouser?: any;
-  arranged?: any; // boolean
+  arranged?: any;
   arrangedlec?: any;
   arriletter?: any;
   arsexround?: any;
-  art1swag?: any; // number
-  art2swag?: any; // number
-  art3swag?: any; // number
+  art1swag?: any;
+  art2swag?: any;
+  art3swag?: any;
   artcombat?: any;
   artcorrupt?: any;
-  articol?: any; // array
-  artisan?: any; // number
-  artisan_at?: any; // number
-  artisan_cr?: any; // number
+  articol?: any;
+  artisan?: any;
+  artisan_at?: any;
+  artisan_cr?: any;
   artnumber?: any;
   artpower?: any;
-  asex?: any; // number
+  asex?: any;
   ashfix?: any;
   ashraid1?: any;
   ashraid2?: any;
@@ -408,22 +408,22 @@ export interface State {
   asscum?: any;
   assigngirl?: any;
   assigngirl2?: any;
-  assthief?: any; // number
+  assthief?: any;
   atlow?: any;
   attempted?: any;
-  attribo?: any; // number
-  augirls?: any; // number
+  attribo?: any;
+  augirls?: any;
   aunob?: any;
   autoprost?: any;
-  autoriflecap?: any; // number
-  autosave?: any; // number
-  autosaveperiod?: any; // number
-  autoshower?: any; // boolean
-  auxp?: any; // number
+  autoriflecap?: any;
+  autosave?: any;
+  autosaveperiod?: any;
+  autoshower?: any;
+  auxp?: any;
   av1?: any;
   av2?: any;
   avAp2_allow?: any;
-  avAp2_arena?: any; // number
+  avAp2_arena?: any;
   avAp2_busy?: any;
   avAp2_defcount?: any;
   avAp2_girlid?: any;
@@ -486,7 +486,7 @@ export interface State {
   avAp6_prostloc?: any;
   avAp6_prostscore?: any;
   avAp_allow?: any;
-  avAp_arena?: any; // number
+  avAp_arena?: any;
   avAp_busy?: any;
   avAp_defcount?: any;
   avAp_girlid?: any;
@@ -512,7 +512,7 @@ export interface State {
   avIn_agedays?: any;
   avIn_allow?: any;
   avIn_analwear?: any;
-  avIn_arena?: any; // number
+  avIn_arena?: any;
   avIn_arousal?: any;
   avIn_avatarunc?: any;
   avIn_aw?: any;
@@ -593,39 +593,39 @@ export interface State {
   avLoad_girlname?: any;
   avLoad_happiness?: any;
   avLoad_traitpure?: any;
-  av_aca?: any; // number
-  av_acro?: any; // number
-  av_arena?: any; // number
-  av_armorwear?: any; // string
+  av_aca?: any;
+  av_acro?: any;
+  av_arena?: any;
+  av_armorwear?: any;
   av_before?: any;
   av_chem?: any;
-  av_cloth?: any; // array
-  av_dancing?: any; // number
-  av_dex?: any; // number
-  av_domestic?: any; // number
-  av_garden?: any; // number
-  av_int?: any; // number
+  av_cloth?: any;
+  av_dancing?: any;
+  av_dex?: any;
+  av_domestic?: any;
+  av_garden?: any;
+  av_int?: any;
   av_kind?: any;
-  av_med?: any; // number
-  av_melee?: any; // number
-  av_meleeweapon?: any; // string
-  av_per?: any; // number
-  av_per1?: any; // number
-  av_per2?: any; // number
+  av_med?: any;
+  av_melee?: any;
+  av_meleeweapon?: any;
+  av_per?: any;
+  av_per1?: any;
+  av_per2?: any;
   av_pers?: any;
-  av_ranged?: any; // number
-  av_soak?: any; // number
-  av_str?: any; // number
-  av_survival?: any; // number
-  av_tech?: any; // number
-  av_traittough?: any; // number
-  av_weapon?: any; // string
-  av_wear?: any; // string
+  av_ranged?: any;
+  av_soak?: any;
+  av_str?: any;
+  av_survival?: any;
+  av_tech?: any;
+  av_traittough?: any;
+  av_weapon?: any;
+  av_wear?: any;
   av_wpbefore?: any;
-  avalue?: any; // number
+  avalue?: any;
   avarunc?: any;
-  avatars?: any; // number
-  avatarunc?: any; // boolean
+  avatars?: any;
+  avatarunc?: any;
   avataruncpass?: any;
   avatraits?: any;
   aveen1?: any;
@@ -634,8 +634,8 @@ export interface State {
   avefight?: any;
   averytwin?: any;
   avirgin?: any;
-  aw?: any; // number
-  awega?: any; // number
+  aw?: any;
+  awega?: any;
   ayrpg?: any;
   ayshot?: any;
   b1pro?: any;
@@ -644,60 +644,62 @@ export interface State {
   b4pro?: any;
   b5pro?: any;
   babbbba?: any;
-  back?: any; // number
-  back1?: any; // number
-  back2?: any; // number
-  back3?: any; // number
-  back4?: any; // number
-  back5?: any; // number
-  back6?: any; // array
-  back_aca?: any; // number
-  back_bus?: any; // number
-  back_doc?: any; // number
-  back_hunt?: any; // number
-  back_jack?: any; // number
-  back_slave?: any; // number
-  back_sold?: any; // number
+  back?: any;
+  back1?: any;
+  back2?: any;
+  back3?: any;
+  back4?: any;
+  back5?: any;
+  back6?: any;
+  back_aca?: any;
+  back_bus?: any;
+  back_doc?: any;
+  back_hunt?: any;
+  back_jack?: any;
+  back_slave?: any;
+  back_sold?: any;
   back_war?: any;
   backdoc?: any;
   backfromgc?: any;
   background?: any;
   backslave?: any;
+  backslave2?: any;
   backsold?: any;
   badaccept?: any;
   badblow?: any;
-  badfester?: any; // number
+  badfester?: any;
   badfesterlesson?: any;
   badnight?: any;
   badrepstart?: any;
   badslave?: any;
-  ballgag?: any; // boolean
+  ballgag?: any;
   banditfight?: any;
-  banditgirl?: any; // number
-  bandits?: any; // number
-  barrow1?: any; // number
-  barrow2?: any; // number
-  barrow3?: any; // number
-  barrow4?: any; // number
-  barrowspec1?: any; // number
+  banditgirl?: any;
+  bandits?: any;
+  barrow1?: any;
+  barrow2?: any;
+  barrow3?: any;
+  barrow4?: any;
+  barrowspec1?: any;
   bath?: any;
-  bathroom?: any; // number
+  bathroom?: any;
   bathtalk?: any;
   battleship?: any;
-  bdone?: any; // number
+  bdone?: any;
   bdsmfree?: any;
-  beauty?: any; // number
-  bedgirls?: any; // number
-  bedroom?: any; // number
-  bedslave?: any; // number
-  bedslavef1?: any; // number
-  bedslavef2?: any; // number
-  bedslavef3?: any; // number
+  beauty?: any;
+  bedgirlav?: any;
+  bedgirls?: any;
+  bedroom?: any;
+  bedslave?: any;
+  bedslavef1?: any;
+  bedslavef2?: any;
+  bedslavef3?: any;
   bedslavesex?: any;
-  bedslavetype?: any; // number
+  bedslavetype?: any;
   begin?: any;
   bell?: any;
-  bellpir?: any; // number
+  bellpir?: any;
   beltask1?: any;
   beltask2?: any;
   beltask3?: any;
@@ -709,16 +711,16 @@ export interface State {
   beltspec?: any;
   bet?: any;
   betterblow?: any;
-  bfactories?: any; // number
-  bh1?: any; // array
+  bfactories?: any;
+  bh1?: any;
   bh1crew?: any;
   bh2?: any;
-  bh_loc?: any; // number
-  bh_target?: any; // boolean
-  bhcrew?: any; // number
+  bh_loc?: any;
+  bh_target?: any;
+  bhcrew?: any;
   bhidol?: any;
   bhloc?: any;
-  bhpoints?: any; // number
+  bhpoints?: any;
   bhrand?: any;
   bhtarget?: any;
   bhvalue?: any;
@@ -729,60 +731,61 @@ export interface State {
   bidder4?: any;
   bidder5?: any;
   bigcrew?: any;
-  bigdorms?: any; // boolean
+  bigdorms?: any;
   bigdormscoming?: any;
   bigdormscoming2?: any;
-  birthsex?: any; // number
+  birthsex?: any;
   blackamir?: any;
   blackchar?: any;
   blackchar2?: any;
   blackfight?: any;
-  blackg1?: any; // number
-  blacksmith?: any; // number
-  blacksmith_at?: any; // number
-  blacksmith_cr?: any; // number
+  blackg1?: any;
+  blacksmith?: any;
+  blacksmith_at?: any;
+  blacksmith_cr?: any;
   blindfold?: any;
   blinkonce?: any;
   blockslres?: any;
   blowgirl?: any;
   blowjobfail?: any;
-  blowname?: any; // string
-  blowngirl?: any; // number
+  blowname?: any;
+  blowngirl?: any;
   boat?: any;
-  body?: any; // number
+  body?: any;
   bodykissround?: any;
   bodysemen?: any;
   boffer?: any;
   bolook?: any;
-  bolts?: any; // number
-  bondage?: any; // number
-  bondbook1?: any; // number
-  bondbook2?: any; // number
-  bondbook3?: any; // number
-  bondbook4?: any; // number
-  bondbook5?: any; // number
+  bolts?: any;
+  bondage?: any;
+  bondage_cr?: any;
+  bondbook1?: any;
+  bondbook2?: any;
+  bondbook3?: any;
+  bondbook4?: any;
+  bondbook5?: any;
   bondbook6?: any;
   bondboost?: any;
-  bondcat?: any; // number
-  bonded?: any; // boolean
+  bondcat?: any;
+  bonded?: any;
   bondfollower?: any;
   bondpaint?: any;
   bondready?: any;
-  bondrounds?: any; // number
+  bondrounds?: any;
   bondrounds2?: any;
   bondsexrounds?: any;
-  bondskill?: any; // number
-  bondskill_at?: any; // number
-  bondskill_cr?: any; // number
+  bondskill?: any;
+  bondskill_at?: any;
+  bondskill_cr?: any;
   bondspecial1?: any;
   boo?: any;
   boobfondleround?: any;
-  boobparts?: any; // string
-  bookclue1?: any; // object
-  bookclue2?: any; // object
+  boobparts?: any;
+  bookclue1?: any;
+  bookclue2?: any;
   bookclue3?: any;
-  bookinvest?: any; // number
-  bookname?: any; // string
+  bookinvest?: any;
+  bookname?: any;
   booktrain?: any;
   booster?: any;
   boosterdays?: any;
@@ -793,30 +796,32 @@ export interface State {
   borsowprowler?: any;
   boueat?: any;
   boughtyouth?: any;
-  br1talk?: any; // number
-  br2talk?: any; // number
-  bra?: any; // number
+  br1talk?: any;
+  br2talk?: any;
+  bra?: any;
   bratevent?: any;
   break?: any;
   breaker?: any;
-  brian?: any; // number
-  brolearn?: any; // number
-  broloot?: any; // number
+  brian?: any;
+  bribe?: any;
+  bribepay?: any;
+  brolearn?: any;
+  broloot?: any;
   bromoney?: any;
-  broname?: any; // string
+  broname?: any;
   bropirate?: any;
-  broway?: any; // number
+  broway?: any;
   btgoods?: any;
-  budcall?: any; // number
-  budman?: any; // number
+  budcall?: any;
+  budman?: any;
   budok?: any;
   budparty?: any;
-  bugfix2?: any; // boolean
+  bugfix2?: any;
   build?: any;
   buraattack?: any;
-  busy?: any; // number
-  busytime?: any; // number
-  butler?: any; // number
+  busy?: any;
+  busytime?: any;
+  butler?: any;
   butlerdis?: any;
   butlerkind?: any;
   butlerpure?: any;
@@ -825,27 +830,29 @@ export interface State {
   buttsemen?: any;
   buyeq?: any;
   buyeth?: any;
-  bwalk?: any; // number
-  byards?: any; // number
-  c2_npc?: any; // string
-  c_npc?: any; // string
+  bwalk?: any;
+  byards?: any;
+  c2_npc?: any;
+  c79focus?: any;
+  c79name?: any;
+  c_npc?: any;
   cadd?: any;
-  calc?: any; // number
-  call2?: any; // array
-  callname?: any; // string
+  calc?: any;
+  call2?: any;
+  callname?: any;
   callorgasm?: any;
   camefrommenu?: any;
-  camp?: any; // number
-  cancelact?: any; // boolean
+  camp?: any;
+  cancelact?: any;
   cancelcommand?: any;
-  cancelmakeout?: any; // boolean
-  cancombj?: any; // boolean
-  capfemaleid?: any; // array
-  capind1?: any; // number
-  capind2?: any; // number
-  capmaleid?: any; // array
-  capnamefemale?: any; // array
-  capnamemale?: any; // array
+  cancelmakeout?: any;
+  cancombj?: any;
+  capfemaleid?: any;
+  capind1?: any;
+  capind2?: any;
+  capmaleid?: any;
+  capnamefemale?: any;
+  capnamemale?: any;
   captainname?: any;
   captainskill?: any;
   captivee?: any;
@@ -854,13 +861,13 @@ export interface State {
   caressround?: any;
   carolevel?: any;
   carpbus?: any;
-  cash?: any; // number
-  cash_cr?: any; // number
-  cashg?: any; // number
+  cash?: any;
+  cash_cr?: any;
+  cashg?: any;
   cashorph?: any;
-  cashtot?: any; // number
-  cassius?: any; // number
-  casualmake?: any; // boolean
+  cashtot?: any;
+  cassius?: any;
+  casualmake?: any;
   casualv?: any;
   cat_beast?: any;
   catac?: any;
@@ -881,7 +888,7 @@ export interface State {
   catho_sera?: any;
   cathtrain?: any;
   cathtrained?: any;
-  cboards?: any; // number
+  cboards?: any;
   cccpintcap?: any;
   cccpskillpage?: any;
   cccptraitpage?: any;
@@ -889,14 +896,15 @@ export interface State {
   cel_masterlove?: any;
   cel_willpower?: any;
   celior?: any;
-  cellardoor?: any; // number
+  cellardoor?: any;
   cens?: any;
+  cerebrocap?: any;
   cguard1?: any;
   cguard2?: any;
   cguard3?: any;
   cguard4?: any;
   cguard5?: any;
-  chance?: any; // number
+  chance?: any;
   chance2?: any;
   chance3?: any;
   chanceadd?: any;
@@ -910,13 +918,13 @@ export interface State {
   changegr5?: any;
   changegr6?: any;
   changename?: any;
-  charisma?: any; // number
+  charisma?: any;
   charm?: any;
-  charmcount?: any; // number
+  charmcount?: any;
   charming?: any;
-  charpage?: any; // number
-  charpic?: any; // number
-  charview?: any; // number
+  charpage?: any;
+  charpic?: any;
+  charview?: any;
   chdo?: any;
   cheapgirl2?: any;
   cheats?: any;
@@ -925,25 +933,24 @@ export interface State {
   checkbusy?: any;
   checkdengihome?: any;
   checkedpower?: any;
+  checkelstimmed?: any;
   checkgirls?: any;
   checkgroup?: any;
   checkguest1?: any;
   checkguest2?: any;
   checkin?: any;
   checkingmo?: any;
-  checkingstats?: any; // boolean
+  checkingstats?: any;
   checknpcbusy?: any;
   checkraid?: any;
   checksand?: any;
-  chem?: any;
-  chemboo3?: any; // number
-  chembook1?: any; // number
-  chembook2?: any; // number
-  chembook3?: any; // number
-  chembook4?: any; // number
-  chembook5?: any; // number
+  chembook1?: any;
+  chembook2?: any;
+  chembook3?: any;
+  chembook4?: any;
+  chembook5?: any;
   chembook6?: any;
-  chfrumor?: any; // boolean
+  chfrumor?: any;
   childevent?: any;
   childevent2?: any;
   childevent2sex?: any;
@@ -951,26 +958,28 @@ export interface State {
   childraise?: any;
   childslot?: any;
   chimabad?: any;
-  chpagez?: any; // number
+  chpagez?: any;
   christianp?: any;
   chruchensay?: any;
   churchen?: any;
   churchensay?: any;
-  ciguse?: any; // number
+  ciguse?: any;
   cinebirth?: any;
   city?: any;
   cityinv?: any;
   cityinv777?: any;
-  clamped?: any; // boolean
+  clamped?: any;
   clamping?: any;
-  classe?: any; // number
-  cleanbus?: any; // number
-  cleancounter?: any; // number
+  classe?: any;
+  classroomAssistNow?: any;
+  classroomSetupMenu?: any;
+  cleanbus?: any;
+  cleancounter?: any;
   clearallclass?: any;
   clearcom?: any;
   cleargroup?: any;
   cleari?: any;
-  clearslotes?: any; // number
+  clearslotes?: any;
   clearthroat?: any;
   cleashot?: any;
   cleatav?: any;
@@ -978,36 +987,37 @@ export interface State {
   clingo?: any;
   clinsex?: any;
   clitcommand?: any;
-  clitpir?: any; // number
+  clitpir?: any;
   clitted?: any;
-  clock?: any; // number
+  clock?: any;
   closebook?: any;
   closed?: any;
-  cloth?: any; // number
+  cloth?: any;
   clueshow?: any;
   cname?: any;
   cname2?: any;
   cobloot?: any;
-  cock?: any; // number
+  cock?: any;
   coffeesip?: any;
-  coibanen?: any; // boolean
-  coilcap?: any; // number
-  collared?: any; // number
-  combat?: any; // number
+  coibanen?: any;
+  coilcap?: any;
+  collared?: any;
+  combat?: any;
   combatcheck?: any;
-  combatsoak?: any; // number
+  combatsoak?: any;
   combatsoak_cr?: any;
   combaty?: any;
-  comcho?: any; // number
+  comcho?: any;
   comesback?: any;
   comesfrom?: any;
   comesfromarena2?: any;
   comesfromarm?: any;
-  comesfrombed?: any; // boolean
+  comesfrombed?: any;
   comesfromcamp?: any;
   comesfromcamp2?: any;
-  comesfromchange?: any; // boolean
+  comesfromchange?: any;
   comesfromcity?: any;
+  comesfromdoc?: any;
   comesfromdream?: any;
   comesfromen?: any;
   comesfromenga?: any;
@@ -1016,14 +1026,15 @@ export interface State {
   comesfromfollow3?: any;
   comesfromhouse?: any;
   comesfromhouse2?: any;
-  comesfromint?: any; // boolean
+  comesfromint?: any;
   comesfromintera?: any;
   comesfromlibr?: any;
   comesfromload?: any;
   comesfromms?: any;
   comesfrommytav?: any;
-  comesfromout?: any; // boolean
-  comesfromsed?: any; // boolean
+  comesfromout?: any;
+  comesfromraid?: any;
+  comesfromsed?: any;
   comesfromservice?: any;
   comesfromslave?: any;
   comesfromyard?: any;
@@ -1032,27 +1043,27 @@ export interface State {
   commandevent?: any;
   compause?: any;
   complete?: any;
-  complevel?: any; // number
-  compliment?: any; // number
+  complevel?: any;
+  compliment?: any;
   comzep?: any;
-  connect?: any; // number
-  connectcap?: any; // number
+  connect?: any;
+  connectcap?: any;
   connorcheck?: any;
-  cont?: any; // number
+  cont?: any;
   continuehooking?: any;
   convert?: any;
   convertc?: any;
-  copper?: any; // number
-  copperore?: any; // number
+  copper?: any;
+  copperore?: any;
   corafirst?: any;
   coraloot1?: any;
   coraloot2?: any;
-  corfester?: any; // number
+  corfester?: any;
   couadvance?: any;
   cougo?: any;
   couini?: any;
   coursenr?: any;
-  courtday?: any; // number
+  courtday?: any;
   courtlevel?: any;
   courtxp?: any;
   coveredsemen?: any;
@@ -1062,11 +1073,11 @@ export interface State {
   crack?: any;
   cracked?: any;
   crafta?: any;
-  craftbook1?: any; // number
-  craftbook2?: any; // number
-  craftbook3?: any; // number
-  craftbook4?: any; // number
-  craftbook5?: any; // number
+  craftbook1?: any;
+  craftbook2?: any;
+  craftbook3?: any;
+  craftbook4?: any;
+  craftbook5?: any;
   craftcommand?: any;
   craftpage?: any;
   craftstage?: any;
@@ -1078,271 +1089,283 @@ export interface State {
   creastart?: any;
   creatione?: any;
   crederror?: any;
-  credit?: any; // number
-  credit_cr?: any; // number
-  creditevent?: any; // boolean
-  creditsave?: any; // number
-  credroll?: any; // number
-  credsuccessroll?: any; // number
-  credtot?: any; // number
-  crepage?: any; // number
-  crepoints?: any; // number
-  crew?: any; // number
-  crewword?: any; // string
-  crossbowcap?: any; // number
+  credit?: any;
+  credit_cr?: any;
+  creditevent?: any;
+  creditsave?: any;
+  credroll?: any;
+  credsuccessroll?: any;
+  credtot?: any;
+  crepage?: any;
+  crepoints?: any;
+  crew?: any;
+  crewword?: any;
+  crossbowcap?: any;
   crossbowshot?: any;
   crowd?: any;
   crows?: any;
   crusadego?: any;
-  crystalspec?: any; // number
-  cs1_actnpc?: any; // number
-  cs1_aff?: any; // number
-  cs1_afraid?: any; // number
-  cs1_age?: any; // number
-  cs1_armor?: any; // string
-  cs1_body?: any; // number
-  cs1_brawler?: any; // number
-  cs1_build?: any; // number
+  crystalspec?: any;
+  cs1_actnpc?: any;
+  cs1_aff?: any;
+  cs1_afraid?: any;
+  cs1_age?: any;
+  cs1_armimp?: any;
+  cs1_armor?: any;
+  cs1_body?: any;
+  cs1_brawler?: any;
+  cs1_build?: any;
   cs1_combatprow?: any;
   cs1_dead?: any;
-  cs1_devotion?: any; // number
-  cs1_dex?: any; // number
-  cs1_dis?: any; // number
-  cs1_discipline?: any; // number
-  cs1_girlid?: any; // number
-  cs1_happiness?: any; // number
-  cs1_health?: any; // number
-  cs1_id?: any; // number
+  cs1_devotion?: any;
+  cs1_dex?: any;
+  cs1_dis?: any;
+  cs1_discipline?: any;
+  cs1_eyeimp?: any;
+  cs1_girlid?: any;
+  cs1_happiness?: any;
+  cs1_health?: any;
+  cs1_id?: any;
   cs1_killed?: any;
   cs1_killedby?: any;
   cs1_killedmelee?: any;
-  cs1_kind?: any; // number
-  cs1_last?: any; // string
+  cs1_kind?: any;
+  cs1_last?: any;
+  cs1_legimp?: any;
   cs1_maxh?: any;
-  cs1_maxhealth?: any; // number
-  cs1_melee?: any; // number
-  cs1_misses?: any; // number
-  cs1_mweapon?: any; // string
-  cs1_name?: any; // string
-  cs1_pos?: any; // number
-  cs1_posb?: any; // number
-  cs1_pure?: any; // number
-  cs1_ranged?: any; // number
-  cs1_rel?: any; // number
-  cs1_respect?: any; // number
-  cs1_rweapon?: any; // string
+  cs1_maxhealth?: any;
+  cs1_melee?: any;
+  cs1_misses?: any;
+  cs1_mweapon?: any;
+  cs1_name?: any;
+  cs1_pos?: any;
+  cs1_posb?: any;
+  cs1_pure?: any;
+  cs1_ranged?: any;
+  cs1_rel?: any;
+  cs1_respect?: any;
+  cs1_rweapon?: any;
   cs1_scold?: any;
-  cs1_se?: any; // object
-  cs1_sex?: any; // number
-  cs1_stamina?: any; // number
-  cs1_state?: any; // number
-  cs1_status?: any; // number
-  cs1_str?: any; // number
-  cs1_survival?: any; // number
-  cs1_tempstamina?: any; // number
-  cs1_title?: any; // number
-  cs1_traitaggro?: any; // number
-  cs1_traitammo?: any; // number
-  cs1_traitcompany?: any; // array
-  cs1_traitcrack?: any; // number
-  cs1_traitheal?: any; // array
-  cs1_traitiron?: any; // array
-  cs1_traitjag?: any; // number
-  cs1_traitscav?: any; // number
-  cs1_traitstealth?: any; // number
+  cs1_se?: any;
+  cs1_sex?: any;
+  cs1_stamina?: any;
+  cs1_state?: any;
+  cs1_status?: any;
+  cs1_str?: any;
+  cs1_survival?: any;
+  cs1_tempstamina?: any;
+  cs1_title?: any;
+  cs1_traitaggro?: any;
+  cs1_traitammo?: any;
+  cs1_traitcompany?: any;
+  cs1_traitcrack?: any;
+  cs1_traitheal?: any;
+  cs1_traitiron?: any;
+  cs1_traitjag?: any;
+  cs1_traitscav?: any;
+  cs1_traitstealth?: any;
   cs1_traitstima?: any;
-  cs1_transformed?: any; // array
-  cs1_warrior?: any; // number
-  cs1_wear?: any; // string
-  cs1_wildborn?: any; // number
-  cs1_will?: any; // number
-  cs2_actnpc?: any; // number
-  cs2_aff?: any; // number
-  cs2_afraid?: any; // number
-  cs2_age?: any; // number
-  cs2_armor?: any; // string
-  cs2_body?: any; // number
-  cs2_brawler?: any; // number
-  cs2_build?: any; // number
+  cs1_transformed?: any;
+  cs1_warrior?: any;
+  cs1_wear?: any;
+  cs1_wildborn?: any;
+  cs1_will?: any;
+  cs2_actnpc?: any;
+  cs2_aff?: any;
+  cs2_afraid?: any;
+  cs2_age?: any;
+  cs2_armimp?: any;
+  cs2_armor?: any;
+  cs2_body?: any;
+  cs2_brawler?: any;
+  cs2_build?: any;
   cs2_combatprow?: any;
   cs2_dead?: any;
-  cs2_devotion?: any; // number
-  cs2_dex?: any; // number
-  cs2_dis?: any; // number
-  cs2_discipline?: any; // number
-  cs2_girlid?: any; // number
-  cs2_happiness?: any; // number
-  cs2_health?: any; // number
-  cs2_id?: any; // number
+  cs2_devotion?: any;
+  cs2_dex?: any;
+  cs2_dis?: any;
+  cs2_discipline?: any;
+  cs2_eyeimp?: any;
+  cs2_girlid?: any;
+  cs2_happiness?: any;
+  cs2_health?: any;
+  cs2_id?: any;
   cs2_killed?: any;
   cs2_killedby?: any;
   cs2_killedmelee?: any;
-  cs2_kind?: any; // number
-  cs2_last?: any; // string
+  cs2_kind?: any;
+  cs2_last?: any;
+  cs2_legimp?: any;
   cs2_maxh?: any;
-  cs2_maxhealth?: any; // number
-  cs2_melee?: any; // number
-  cs2_misses?: any; // number
-  cs2_mweapon?: any; // string
-  cs2_name?: any; // string
-  cs2_pos?: any; // number
-  cs2_posb?: any; // number
-  cs2_pure?: any; // number
-  cs2_ranged?: any; // number
-  cs2_rel?: any; // number
-  cs2_respect?: any; // number
-  cs2_rweapon?: any; // string
+  cs2_maxhealth?: any;
+  cs2_melee?: any;
+  cs2_misses?: any;
+  cs2_mweapon?: any;
+  cs2_name?: any;
+  cs2_pos?: any;
+  cs2_posb?: any;
+  cs2_pure?: any;
+  cs2_ranged?: any;
+  cs2_rel?: any;
+  cs2_respect?: any;
+  cs2_rweapon?: any;
   cs2_scold?: any;
-  cs2_se?: any; // object
-  cs2_sex?: any; // number
-  cs2_stamina?: any; // number
-  cs2_state?: any; // number
-  cs2_status?: any; // number
-  cs2_str?: any; // number
-  cs2_survival?: any; // number
-  cs2_tempstamina?: any; // number
-  cs2_title?: any; // number
-  cs2_traitaggro?: any; // number
-  cs2_traitammo?: any; // number
-  cs2_traitcompany?: any; // array
-  cs2_traitcrack?: any; // number
-  cs2_traitheal?: any; // array
-  cs2_traitiron?: any; // array
-  cs2_traitjag?: any; // number
-  cs2_traitscav?: any; // number
-  cs2_traitstealth?: any; // number
+  cs2_se?: any;
+  cs2_sex?: any;
+  cs2_stamina?: any;
+  cs2_state?: any;
+  cs2_status?: any;
+  cs2_str?: any;
+  cs2_survival?: any;
+  cs2_tempstamina?: any;
+  cs2_title?: any;
+  cs2_traitaggro?: any;
+  cs2_traitammo?: any;
+  cs2_traitcompany?: any;
+  cs2_traitcrack?: any;
+  cs2_traitheal?: any;
+  cs2_traitiron?: any;
+  cs2_traitjag?: any;
+  cs2_traitscav?: any;
+  cs2_traitstealth?: any;
   cs2_traitstima?: any;
-  cs2_transformed?: any; // array
-  cs2_warrior?: any; // number
-  cs2_wear?: any; // string
-  cs2_wildborn?: any; // number
-  cs2_will?: any; // number
-  cs3_actnpc?: any; // number
-  cs3_aff?: any; // number
-  cs3_afraid?: any; // number
-  cs3_age?: any; // number
-  cs3_armor?: any; // string
-  cs3_body?: any; // number
-  cs3_brawler?: any; // number
-  cs3_build?: any; // number
+  cs2_transformed?: any;
+  cs2_warrior?: any;
+  cs2_wear?: any;
+  cs2_wildborn?: any;
+  cs2_will?: any;
+  cs3_actnpc?: any;
+  cs3_aff?: any;
+  cs3_afraid?: any;
+  cs3_age?: any;
+  cs3_armimp?: any;
+  cs3_armor?: any;
+  cs3_body?: any;
+  cs3_brawler?: any;
+  cs3_build?: any;
   cs3_combatprow?: any;
   cs3_dead?: any;
-  cs3_devotion?: any; // number
-  cs3_dex?: any; // number
-  cs3_dis?: any; // number
-  cs3_discipline?: any; // number
-  cs3_girlid?: any; // number
-  cs3_happiness?: any; // number
-  cs3_health?: any; // number
-  cs3_id?: any; // number
+  cs3_devotion?: any;
+  cs3_dex?: any;
+  cs3_dis?: any;
+  cs3_discipline?: any;
+  cs3_eyeimp?: any;
+  cs3_girlid?: any;
+  cs3_happiness?: any;
+  cs3_health?: any;
+  cs3_id?: any;
   cs3_killed?: any;
   cs3_killedby?: any;
   cs3_killedmelee?: any;
-  cs3_kind?: any; // number
-  cs3_last?: any; // string
+  cs3_kind?: any;
+  cs3_last?: any;
+  cs3_legimp?: any;
   cs3_maxh?: any;
-  cs3_maxhealth?: any; // number
-  cs3_melee?: any; // number
-  cs3_misses?: any; // number
-  cs3_mweapon?: any; // string
-  cs3_name?: any; // string
-  cs3_pos?: any; // number
-  cs3_posb?: any; // number
-  cs3_pure?: any; // number
-  cs3_ranged?: any; // number
-  cs3_rel?: any; // number
-  cs3_respect?: any; // number
-  cs3_rweapon?: any; // string
+  cs3_maxhealth?: any;
+  cs3_melee?: any;
+  cs3_misses?: any;
+  cs3_mweapon?: any;
+  cs3_name?: any;
+  cs3_pos?: any;
+  cs3_posb?: any;
+  cs3_pure?: any;
+  cs3_ranged?: any;
+  cs3_rel?: any;
+  cs3_respect?: any;
+  cs3_rweapon?: any;
   cs3_scold?: any;
-  cs3_se?: any; // object
-  cs3_sex?: any; // number
-  cs3_stamina?: any; // number
-  cs3_state?: any; // number
-  cs3_status?: any; // number
-  cs3_str?: any; // number
-  cs3_survival?: any; // number
-  cs3_tempstamina?: any; // number
-  cs3_title?: any; // number
-  cs3_traitaggro?: any; // number
-  cs3_traitammo?: any; // number
-  cs3_traitcompany?: any; // array
-  cs3_traitcrack?: any; // number
-  cs3_traitheal?: any; // array
-  cs3_traitiron?: any; // array
-  cs3_traitjag?: any; // number
-  cs3_traitscav?: any; // number
-  cs3_traitstealth?: any; // number
+  cs3_se?: any;
+  cs3_sex?: any;
+  cs3_stamina?: any;
+  cs3_state?: any;
+  cs3_status?: any;
+  cs3_str?: any;
+  cs3_survival?: any;
+  cs3_tempstamina?: any;
+  cs3_title?: any;
+  cs3_traitaggro?: any;
+  cs3_traitammo?: any;
+  cs3_traitcompany?: any;
+  cs3_traitcrack?: any;
+  cs3_traitheal?: any;
+  cs3_traitiron?: any;
+  cs3_traitjag?: any;
+  cs3_traitscav?: any;
+  cs3_traitstealth?: any;
   cs3_traitstima?: any;
-  cs3_transformed?: any; // array
-  cs3_warrior?: any; // number
-  cs3_wear?: any; // string
-  cs3_wildborn?: any; // number
-  cs3_will?: any; // number
-  cs4_actnpc?: any; // number
-  cs4_aff?: any; // number
-  cs4_afraid?: any; // number
-  cs4_age?: any; // number
-  cs4_armor?: any; // string
-  cs4_body?: any; // number
-  cs4_brawler?: any; // number
-  cs4_build?: any; // number
+  cs3_transformed?: any;
+  cs3_warrior?: any;
+  cs3_wear?: any;
+  cs3_wildborn?: any;
+  cs3_will?: any;
+  cs4_actnpc?: any;
+  cs4_aff?: any;
+  cs4_afraid?: any;
+  cs4_age?: any;
+  cs4_armimp?: any;
+  cs4_armor?: any;
+  cs4_body?: any;
+  cs4_brawler?: any;
+  cs4_build?: any;
   cs4_combatprow?: any;
   cs4_dead?: any;
-  cs4_devotion?: any; // number
-  cs4_dex?: any; // number
-  cs4_dis?: any; // number
-  cs4_discipline?: any; // number
-  cs4_girlid?: any; // number
-  cs4_happiness?: any; // number
-  cs4_health?: any; // number
-  cs4_id?: any; // number
+  cs4_devotion?: any;
+  cs4_dex?: any;
+  cs4_dis?: any;
+  cs4_discipline?: any;
+  cs4_eyeimp?: any;
+  cs4_girlid?: any;
+  cs4_happiness?: any;
+  cs4_health?: any;
+  cs4_id?: any;
   cs4_killed?: any;
   cs4_killedby?: any;
   cs4_killedmelee?: any;
-  cs4_kind?: any; // number
-  cs4_last?: any; // string
+  cs4_kind?: any;
+  cs4_last?: any;
+  cs4_legimp?: any;
   cs4_maxh?: any;
-  cs4_maxhealth?: any; // number
-  cs4_melee?: any; // number
-  cs4_misses?: any; // number
-  cs4_mweapon?: any; // string
-  cs4_name?: any; // string
-  cs4_pos?: any; // number
-  cs4_posb?: any; // number
-  cs4_pure?: any; // number
-  cs4_ranged?: any; // number
-  cs4_rel?: any; // number
-  cs4_respect?: any; // number
-  cs4_rweapon?: any; // string
+  cs4_maxhealth?: any;
+  cs4_melee?: any;
+  cs4_misses?: any;
+  cs4_mweapon?: any;
+  cs4_name?: any;
+  cs4_pos?: any;
+  cs4_posb?: any;
+  cs4_pure?: any;
+  cs4_ranged?: any;
+  cs4_rel?: any;
+  cs4_respect?: any;
+  cs4_rweapon?: any;
   cs4_scold?: any;
-  cs4_se?: any; // object
-  cs4_sex?: any; // number
-  cs4_stamina?: any; // number
-  cs4_state?: any; // number
-  cs4_status?: any; // number
-  cs4_str?: any; // number
-  cs4_survival?: any; // number
-  cs4_tempstamina?: any; // number
-  cs4_title?: any; // number
-  cs4_traitaggro?: any; // number
-  cs4_traitammo?: any; // number
-  cs4_traitcompany?: any; // array
-  cs4_traitcrack?: any; // number
-  cs4_traitheal?: any; // number
-  cs4_traitiron?: any; // array
-  cs4_traitjag?: any; // number
-  cs4_traitscav?: any; // number
-  cs4_traitstealth?: any; // number
+  cs4_se?: any;
+  cs4_sex?: any;
+  cs4_stamina?: any;
+  cs4_state?: any;
+  cs4_status?: any;
+  cs4_str?: any;
+  cs4_survival?: any;
+  cs4_tempstamina?: any;
+  cs4_title?: any;
+  cs4_traitaggro?: any;
+  cs4_traitammo?: any;
+  cs4_traitcompany?: any;
+  cs4_traitcrack?: any;
+  cs4_traitheal?: any;
+  cs4_traitiron?: any;
+  cs4_traitjag?: any;
+  cs4_traitscav?: any;
+  cs4_traitstealth?: any;
   cs4_traitstima?: any;
-  cs4_transformed?: any; // array
-  cs4_warrior?: any; // number
-  cs4_wear?: any; // string
-  cs4_wildborn?: any; // number
-  cs4_will?: any; // number
-  cslot1?: any; // number
-  cslot2?: any; // number
-  cslot3?: any; // number
-  cslot4?: any; // number
+  cs4_transformed?: any;
+  cs4_warrior?: any;
+  cs4_wear?: any;
+  cs4_wildborn?: any;
+  cs4_will?: any;
+  cslot1?: any;
+  cslot2?: any;
+  cslot3?: any;
+  cslot4?: any;
   cstims?: any;
   cstook?: any;
   ctmen1?: any;
@@ -1351,17 +1374,18 @@ export interface State {
   cum?: any;
   cumaddict?: any;
   cumaddictevent?: any;
-  cumbuild?: any; // number
+  cumbuild?: any;
   cumcom?: any;
   cumhere?: any;
   cums?: any;
   cumsave?: any;
-  cumscene1?: any; // boolean
+  cumscene1?: any;
   cumshowerevent?: any;
   cun?: any;
   curloc?: any;
-  curpos?: any; // number
-  curprice?: any; // number
+  curpos?: any;
+  curprice?: any;
+  cut?: any;
   cydikar?: any;
   cykerboy?: any;
   cykerguard?: any;
@@ -1370,7 +1394,7 @@ export interface State {
   daikcoin?: any;
   daikdragon?: any;
   daiken?: any;
-  daikgames?: any; // number
+  daikgames?: any;
   daikknight?: any;
   daikname?: any;
   daikname2?: any;
@@ -1384,26 +1408,26 @@ export interface State {
   daksay2?: any;
   daksex?: any;
   dakwait?: any;
-  damage?: any; // number
+  damage?: any;
   dariafirst?: any;
   darkdung?: any;
-  darkhigh?: any; // number
+  darkhigh?: any;
   daughterspec?: any;
   daugtherspec?: any;
   dauname?: any;
   daunames?: any;
-  dayblock?: any; // number
-  daycount?: any; // number
-  dayend?: any; // boolean
-  dayount?: any; // null
-  days?: any; // number
-  daysa?: any; // number
-  daysabond?: any; // number
-  daysat_book?: any; // number
-  daytunnel?: any; // boolean
+  dayblock?: any;
+  daycount?: any;
+  dayend?: any;
+  dayount?: any;
+  days?: any;
+  daysa?: any;
+  daysabond?: any;
+  daysat_book?: any;
+  daytunnel?: any;
   dblowactive?: any;
   dblowround?: any;
-  dd?: any; // number
+  dd?: any;
   dd2?: any;
   deathevent?: any;
   deattemt?: any;
@@ -1413,18 +1437,18 @@ export interface State {
   deepcum?: any;
   deeprounds?: any;
   deeptime?: any;
-  defcount?: any; // number
+  defcount?: any;
   defcount_l?: any;
-  defe?: any; // number
-  defeated?: any; // boolean
+  defe?: any;
+  defeated?: any;
   defevent?: any;
   degrade?: any;
   delblow?: any;
   delcom?: any;
   delfollowcommand?: any;
   deliv?: any;
-  delivery1?: any; // number
-  delivery2?: any; // number
+  delivery1?: any;
+  delivery2?: any;
   delmain?: any;
   demandsal?: any;
   demcom?: any;
@@ -1454,7 +1478,7 @@ export interface State {
   dengi2en9?: any;
   dengi2en99?: any;
   dengi3?: any;
-  dengi_days?: any; // number
+  dengi_days?: any;
   dengi_init?: any;
   dengi_men?: any;
   dengibook?: any;
@@ -1471,83 +1495,115 @@ export interface State {
   dengiran5?: any;
   derpic?: any;
   derwin?: any;
-  descroll?: any; // number
-  descroll2?: any; // number
-  descroll3?: any; // number
-  descroll4?: any; // number
-  descroll5?: any; // number
-  descroll6?: any; // number
+  descroll?: any;
+  descroll2?: any;
+  descroll3?: any;
+  descroll4?: any;
+  descroll5?: any;
+  descroll6?: any;
   descrolle?: any;
-  dest?: any; // string
+  dest?: any;
   detected?: any;
   dev?: any;
   devent?: any;
   devilast?: any;
   dexevent?: any;
   dfood?: any;
-  diamond?: any; // number
-  dice?: any; // number
+  diamond?: any;
+  dice?: any;
   didgarden?: any;
   dids?: any;
   didskye?: any;
-  diff?: any; // number
-  dildo?: any; // number
-  dildoin?: any; // number
+  diff?: any;
+  dildo?: any;
+  dildoin?: any;
   dildoing?: any;
-  dinner?: any; // number
-  dinnertime?: any; // number
+  dinner?: any;
+  dinnertime?: any;
   dirty?: any;
-  discipline?: any; // number
+  discipline?: any;
   discr?: any;
   dismisscom?: any;
-  disp_book?: any; // number
-  disp_book2?: any; // number
-  disp_devi?: any; // number
-  disp_devi2?: any; // number
-  disp_dv?: any; // number
+  disp_book?: any;
+  disp_book2?: any;
+  disp_devi?: any;
+  disp_devi2?: any;
+  disp_dv?: any;
   disp_ezra?: any;
   disp_furry?: any;
   disp_geller?: any;
   disp_hk?: any;
-  disp_kym?: any; // number
+  disp_kym?: any;
   disp_mord?: any;
-  disp_nika?: any; // number
-  disp_roos?: any; // number
+  disp_nika?: any;
+  disp_roos?: any;
   disp_till?: any;
-  disp_under?: any; // number
-  disp_walton?: any; // number
+  disp_under?: any;
+  disp_walton?: any;
   disp_wolf?: any;
   dissa?: any;
   dmgbonus?: any;
-  dmname?: any; // string
+  dmname?: any;
   doart?: any;
+  doccash?: any;
+  doccassh?: any;
+  doccorr?: any;
+  doccouncil?: any;
+  docdays?: any;
+  docdonate?: any;
+  docevent1?: any;
+  docevent2?: any;
+  docevent3?: any;
   dockpunkpay?: any;
-  dockpunks?: any; // number
+  dockpunks?: any;
   dockpunkspay?: any;
   docksen1?: any;
-  docksen2?: any; // number
+  docksen2?: any;
   dockslave?: any;
-  dockstuff?: any; // array
+  dockstuff?: any;
+  docmctitle?: any;
+  docneeds?: any;
+  docnursecor?: any;
+  docnurserep?: any;
+  docprosp?: any;
+  docrep?: any;
+  docrese?: any;
+  docresefocus?: any;
+  docresesuccess?: any;
+  docresexp?: any;
+  docscavamount?: any;
+  docscavcomp?: any;
+  docscavreward?: any;
+  docsev?: any;
   docsigned?: any;
-  domass?: any; // boolean
+  doctech?: any;
+  docward1?: any;
+  docward2?: any;
+  docward3?: any;
+  docward4?: any;
+  docward5?: any;
+  docward6?: any;
+  domass?: any;
   dommake?: any;
-  domsuggest?: any; // boolean
+  domsuggest?: any;
   donatecom?: any;
   donatepower?: any;
-  donatepv?: any; // number
+  donatepv?: any;
   done?: any;
   donebad?: any;
   donebad2?: any;
   doorbell?: any;
-  dooropen?: any; // boolean
+  dooropen?: any;
   dooropen1?: any;
   dooropen2?: any;
-  dreamchecker?: any; // boolean
+  doscavcomp?: any;
+  dreamchecker?: any;
   drinkname?: any;
-  drool?: any; // number
-  drunk?: any; // number
-  duck1?: any; // number
-  duck2?: any; // number
+  drool?: any;
+  drugevent?: any;
+  drunk?: any;
+  duck1?: any;
+  duck2?: any;
   duckperv?: any;
   dung1?: any;
   dung2?: any;
@@ -1557,39 +1613,40 @@ export interface State {
   dung6?: any;
   dungroll?: any;
   dungsay?: any;
-  duracap?: any; // number
-  durasoak?: any; // number
-  durasteel?: any; // number
-  duraswag?: any; // number
+  duracap?: any;
+  durasoak?: any;
+  durasteel?: any;
+  duraswag?: any;
   durneed?: any;
-  earlyjobs?: any; // boolean
   eat?: any;
   edunaked?: any;
   eduset?: any;
-  effect?: any; // boolean
+  effect?: any;
   elevator?: any;
-  eli_disp?: any; // number
-  eli_story?: any; // number
+  eli_disp?: any;
+  eli_story?: any;
   elincum?: any;
-  eliquest?: any; // number
+  eliquest?: any;
   elisaid?: any;
   elit?: any;
   elite?: any;
+  elstim?: any;
   embinfo?: any;
-  embryl?: any; // number
-  emerald?: any; // number
+  embryl?: any;
+  emerald?: any;
   en3inc?: any;
   encatho2?: any;
   encatho2b?: any;
-  encour?: any; // boolean
+  encour?: any;
   endaikarch?: any;
   endaikdragon?: any;
   endaikknight?: any;
   endaikpes?: any;
   endaikspear?: any;
   endaiksword?: any;
-  endevent?: any; // number
-  endtunnel?: any; // boolean
+  endevent?: any;
+  endshift?: any;
+  endtunnel?: any;
   endwhip?: any;
   ene1?: any;
   ene1inc?: any;
@@ -1604,29 +1661,31 @@ export interface State {
   enemy1?: any;
   enemy1_armor?: any;
   enemy1_dex?: any;
+  enemy1_eyeimp?: any;
   enemy1_health?: any;
   enemy1_htype?: any;
-  enemy1_id?: any; // number
-  enemy1_level?: any; // number
+  enemy1_id?: any;
+  enemy1_level?: any;
   enemy1_pos?: any;
   enemy1_poswant?: any;
   enemy1_sex?: any;
   enemy1_soak?: any;
   enemy1_state?: any;
   enemy1_strength?: any;
-  enemy1_taken?: any; // number
+  enemy1_taken?: any;
   enemy1_traitnvis?: any;
-  enemy1_type?: any; // number
+  enemy1_type?: any;
   enemy1_var?: any;
   enemy1_weapon?: any;
   enemy1_wpskill?: any;
   enemy2?: any;
   enemy2_armor?: any;
   enemy2_dex?: any;
+  enemy2_eyeimp?: any;
   enemy2_health?: any;
   enemy2_htype?: any;
-  enemy2_id?: any; // number
-  enemy2_level?: any; // number
+  enemy2_id?: any;
+  enemy2_level?: any;
   enemy2_pos?: any;
   enemy2_poswant?: any;
   enemy2_sex?: any;
@@ -1635,17 +1694,18 @@ export interface State {
   enemy2_strength?: any;
   enemy2_taken?: any;
   enemy2_traitnvis?: any;
-  enemy2_type?: any; // number
+  enemy2_type?: any;
   enemy2_var?: any;
   enemy2_weapon?: any;
   enemy2_wpskill?: any;
   enemy3?: any;
   enemy3_armor?: any;
   enemy3_dex?: any;
+  enemy3_eyeimp?: any;
   enemy3_health?: any;
   enemy3_htype?: any;
-  enemy3_id?: any; // number
-  enemy3_level?: any; // number
+  enemy3_id?: any;
+  enemy3_level?: any;
   enemy3_pos?: any;
   enemy3_poswant?: any;
   enemy3_sex?: any;
@@ -1654,17 +1714,18 @@ export interface State {
   enemy3_strength?: any;
   enemy3_taken?: any;
   enemy3_traitnvis?: any;
-  enemy3_type?: any; // number
+  enemy3_type?: any;
   enemy3_var?: any;
   enemy3_weapon?: any;
   enemy3_wpskill?: any;
   enemy4?: any;
   enemy4_armor?: any;
   enemy4_dex?: any;
+  enemy4_eyeimp?: any;
   enemy4_health?: any;
   enemy4_htype?: any;
-  enemy4_id?: any; // number
-  enemy4_level?: any; // number
+  enemy4_id?: any;
+  enemy4_level?: any;
   enemy4_pos?: any;
   enemy4_poswant?: any;
   enemy4_sex?: any;
@@ -1673,33 +1734,34 @@ export interface State {
   enemy4_strength?: any;
   enemy4_taken?: any;
   enemy4_traitnvis?: any;
-  enemy4_type?: any; // number
+  enemy4_type?: any;
   enemy4_var?: any;
   enemy4_weapon?: any;
   enemy4_wpskill?: any;
-  enemy5?: any; // string
-  enemy5_armor?: any; // string
-  enemy5_dex?: any; // number
-  enemy5_health?: any; // number
-  enemy5_htype?: any; // number
-  enemy5_id?: any; // number
-  enemy5_level?: any; // number
-  enemy5_pos?: any; // number
-  enemy5_poswant?: any; // number
-  enemy5_sex?: any; // string
-  enemy5_soak?: any; // number
-  enemy5_state?: any; // number
-  enemy5_strength?: any; // number
+  enemy5?: any;
+  enemy5_armor?: any;
+  enemy5_dex?: any;
+  enemy5_eyeimp?: any;
+  enemy5_health?: any;
+  enemy5_htype?: any;
+  enemy5_id?: any;
+  enemy5_level?: any;
+  enemy5_pos?: any;
+  enemy5_poswant?: any;
+  enemy5_sex?: any;
+  enemy5_soak?: any;
+  enemy5_state?: any;
+  enemy5_strength?: any;
   enemy5_taken?: any;
   enemy5_traitnvis?: any;
-  enemy5_type?: any; // number
+  enemy5_type?: any;
   enemy5_var?: any;
-  enemy5_weapon?: any; // string
-  enemy5_wpskill?: any; // number
+  enemy5_weapon?: any;
+  enemy5_wpskill?: any;
   enemy6?: any;
   enemy6_armor?: any;
   enemy6_dex?: any;
-  enemy6_health?: any; // number
+  enemy6_health?: any;
   enemy6_htype?: any;
   enemy6_id?: any;
   enemy6_pos?: any;
@@ -1707,13 +1769,13 @@ export interface State {
   enemy6_sex?: any;
   enemy6_soak?: any;
   enemy6_state?: any;
-  enemy6_strength?: any; // number
-  enemy6_type?: any; // number
+  enemy6_strength?: any;
+  enemy6_type?: any;
   enemy6_weapon?: any;
   enemy6_wpskill?: any;
   enemyhits?: any;
-  enemypos?: any; // number
-  energyswag?: any; // number
+  enemypos?: any;
+  energyswag?: any;
   eng?: any;
   enhanced?: any;
   enhfix?: any;
@@ -1721,8 +1783,9 @@ export interface State {
   enstart?: any;
   enterdoor?: any;
   epic?: any;
-  equipped?: any; // string
-  erasecommand?: any; // boolean
+  equip?: any;
+  equipped?: any;
+  erasecommand?: any;
   erynwasp?: any;
   esc1?: any;
   esc2?: any;
@@ -1737,97 +1800,115 @@ export interface State {
   escapeevent?: any;
   escaping?: any;
   evaded?: any;
-  evefirst?: any; // number
-  event?: any; // number
+  evefirst?: any;
+  event?: any;
   event0bdone?: any;
   event0done?: any;
   event0roll?: any;
-  event1?: any; // boolean
-  event10?: any; // boolean
-  event10b?: any; // boolean
-  event11?: any; // boolean
-  event12?: any; // boolean
+  event1?: any;
+  event10?: any;
+  event100?: any;
+  event101?: any;
+  event1010?: any;
+  event10b?: any;
+  event11?: any;
+  event12?: any;
   event13?: any;
   event14?: any;
   event15?: any;
   event16?: any;
   event17?: any;
+  event170?: any;
   event18?: any;
   event19?: any;
-  event1b?: any; // boolean
+  event1900?: any;
+  event1b?: any;
   event1bdone?: any;
   event1done?: any;
   event1roll?: any;
-  event2?: any; // boolean
+  event2?: any;
   event20?: any;
-  event2b?: any; // boolean
+  event200?: any;
+  event2000?: any;
+  event21?: any;
+  event210?: any;
+  event22?: any;
+  event220?: any;
+  event2b?: any;
   event2bdone?: any;
   event2done?: any;
   event2roll?: any;
-  event3?: any; // boolean
-  event3b?: any; // boolean
+  event3?: any;
+  event300?: any;
+  event3b?: any;
   event3bdone?: any;
   event3done?: any;
   event3roll?: any;
-  event4?: any; // boolean
+  event4?: any;
   event40?: any;
-  event4b?: any; // boolean
+  event4b?: any;
   event4bdone?: any;
   event4done?: any;
   event4roll?: any;
-  event5?: any; // boolean
+  event5?: any;
   event50?: any;
-  event5b?: any; // boolean
+  event55?: any;
+  event555?: any;
+  event5b?: any;
   event5bdone?: any;
   event5done?: any;
   event5roll?: any;
-  event6?: any; // boolean
+  event6?: any;
+  event66?: any;
+  event666?: any;
   event66bdone?: any;
   event66done?: any;
   event66roll?: any;
-  event6b?: any; // boolean
-  event7?: any; // boolean
-  event7b?: any; // boolean
-  event7c?: any; // boolean
-  event8?: any; // boolean
-  event8b?: any; // boolean
-  event9?: any; // boolean
-  event9b?: any; // boolean
+  event6b?: any;
+  event7?: any;
+  event70?: any;
+  event7b?: any;
+  event7c?: any;
+  event8?: any;
+  event8b?: any;
+  event9?: any;
+  event9b?: any;
   eventb?: any;
   eventbbb?: any;
-  eventroll0?: any; // number
-  eventroll1?: any; // number
-  eventroll2?: any; // number
-  eventroll3?: any; // number
+  eventblock?: any;
+  eventroll0?: any;
+  eventroll1?: any;
+  eventroll2?: any;
+  eventroll3?: any;
   eventroll4?: any;
   eventroll5?: any;
-  eventroll66?: any; // number
+  eventroll66?: any;
   eventround1?: any;
-  evetunnel?: any; // boolean
-  evict?: any; // number
+  evetunnel?: any;
+  evict?: any;
   evicted?: any;
   execommand?: any;
-  execute?: any; // boolean
-  exhouse?: any; // boolean
+  execute?: any;
+  exhouse?: any;
   exitshower?: any;
   explo1?: any;
   explo2?: any;
   explo3?: any;
-  extratax?: any; // number
+  extratax?: any;
   ezraevent?: any;
   facecum?: any;
-  facen?: any; // object
+  facen?: any;
   facfight?: any;
   facgreet?: any;
   facialcum?: any;
-  facmi?: any; // number
-  faction?: any; // object
-  failed?: any; // number
+  facmi?: any;
+  faction?: any;
+  failed?: any;
   failedbelt?: any;
   failedbirth?: any;
   failedsoc?: any;
   failhack?: any;
-  fallen?: any; // number
+  fallen?: any;
   falthday?: any;
   famepoints?: any;
   famine?: any;
@@ -1836,55 +1917,56 @@ export interface State {
   fasttravel?: any;
   fav?: any;
   favadd?: any;
-  favbox?: any; // array
+  favbox?: any;
   favdel?: any;
   favo?: any;
   favodel?: any;
   fcallowedmod?: any;
   fcevent?: any;
   fcs?: any;
-  fearpoints?: any; // number
-  feedmeter?: any; // number
-  femalelimit?: any; // number
+  fearpoints?: any;
+  feedmeter?: any;
+  femalelimit?: any;
   femaleorg1?: any;
+  femevent?: any;
   fightend?: any;
-  finau?: any; // number
-  fingerbutt?: any; // number
+  finau?: any;
+  fingerbutt?: any;
   fingerinbutt?: any;
-  finishact?: any; // number
+  finishact?: any;
   firerange?: any;
   first?: any;
-  firstay?: any; // number
-  firstcheck2?: any; // number
+  firstay?: any;
+  firstcheck2?: any;
   firstclea?: any;
-  firstclean?: any; // boolean
-  firstdesc?: any; // number
+  firstclean?: any;
+  firstdesc?: any;
   firstinv?: any;
-  firstlogload?: any; // boolean
-  firstloren?: any; // number
+  firstlogload?: any;
+  firstloren?: any;
   firstmob?: any;
-  firstsay?: any; // boolean
+  firstsay?: any;
   firstsit?: any;
   firststook?: any;
   firstthroat?: any;
   firstwife?: any;
   firstwifeactive?: any;
-  fish_catch?: any; // number
-  fish_round?: any; // number
+  fish_catch?: any;
+  fish_round?: any;
   fisteq?: any;
   flooded?: any;
-  floor?: any; // number
-  fo1?: any; // string
-  fo1dead?: any; // boolean
-  fo1inc?: any; // boolean
-  fo2?: any; // string
+  floor?: any;
+  fo1?: any;
+  fo1dead?: any;
+  fo1inc?: any;
+  fo2?: any;
   fo2dead?: any;
-  fo2inc?: any; // boolean
-  fo3?: any; // string
-  fo3dead?: any; // boolean
+  fo2inc?: any;
+  fo3?: any;
+  fo3dead?: any;
   fo3inc?: any;
-  fo4?: any; // string
-  fo4dead?: any; // boolean
+  fo4?: any;
+  fo4dead?: any;
   fo4inc?: any;
   fo5?: any;
   fo5dead?: any;
@@ -1893,60 +1975,61 @@ export interface State {
   fo6dead?: any;
   fo6inc?: any;
   fochance?: any;
-  focus?: any; // number
+  focus?: any;
   folding?: any;
   followcommand?: any;
-  followers?: any; // number
+  followers?: any;
   followset?: any;
-  follpage?: any; // number
-  fonpc?: any; // string
-  foodfix?: any; // boolean
-  foodget?: any; // number
+  follpage?: any;
+  fonpc?: any;
+  food?: any;
+  foodfix?: any;
+  foodget?: any;
   foodgw?: any;
-  foodlimit?: any; // array
+  foodlimit?: any;
   foodlow?: any;
-  foodm?: any; // number
-  foodprice?: any; // number
-  foods?: any; // number
-  foodstuff?: any; // number
-  foodstuffadd?: any; // number
+  foodm?: any;
+  foodprice?: any;
+  foods?: any;
+  foodstuff?: any;
+  foodstuffadd?: any;
   foodw?: any;
   forcecloth?: any;
   forced?: any;
   forcepol?: any;
-  foslots?: any; // object
+  foslots?: any;
   foundbook?: any;
   freds?: any;
   free?: any;
   freed?: any;
   freed2?: any;
-  freedomfester?: any; // number
+  freedomfester?: any;
   freedslave?: any;
   freewatcher?: any;
   fromfollow?: any;
-  fuckcount?: any; // number
+  fuckcount?: any;
   fucking?: any;
-  fuckskill?: any; // number
-  fuckskill_at?: any; // number
-  fuckskill_cr?: any; // number
+  fuckskill?: any;
+  fuckskill_at?: any;
+  fuckskill_cr?: any;
   fulldaikname?: any;
   fullfight?: any;
-  fumble?: any; // boolean
+  fumble?: any;
   furnadd?: any;
   furry1?: any;
   furry2?: any;
   furry3?: any;
-  furry_cash?: any; // number
-  furry_cred?: any; // number
-  furry_round?: any; // number
-  furryday?: any; // number
-  furryrumor?: any; // number
-  furryrumorb?: any; // number
-  furrysell?: any; // number
+  furry_cash?: any;
+  furry_cred?: any;
+  furry_round?: any;
+  furryday?: any;
+  furryrumor?: any;
+  furryrumorb?: any;
+  furrysell?: any;
   gagagag?: any;
   gagga?: any;
   gaggaas?: any;
-  gagged?: any; // boolean
+  gagged?: any;
   gagging?: any;
   gagocha?: any;
   gale_toshi?: any;
@@ -1954,24 +2037,24 @@ export interface State {
   gamble?: any;
   gambledone?: any;
   gamblerdau?: any;
-  gambling?: any; // number
-  gambling_at?: any; // number
-  gambling_cr?: any; // number
-  gameDate?: any; // Date
+  gambling?: any;
+  gambling_at?: any;
+  gambling_cr?: any;
+  gameDate?: any;
   gamez?: any;
   garden?: any;
-  gardenskill?: any; // number
+  gardenskill?: any;
   gatedown?: any;
   gateopen?: any;
   gatepalace?: any;
   gatestate?: any;
-  gathererloot?: any; // object
+  gathererloot?: any;
   gaveanalcred_once?: any;
-  gavecred?: any; // boolean
+  gavecred?: any;
   gavefood?: any;
-  gaveinicred?: any; // boolean
+  gaveinicred?: any;
   gaveoralcred_once?: any;
-  gavepussycred_once?: any; // boolean
+  gavepussycred_once?: any;
   gavepusycred_once?: any;
   gaveteddy?: any;
   gavewrix?: any;
@@ -1981,7 +2064,7 @@ export interface State {
   gc5?: any;
   gc6?: any;
   gemstone?: any;
-  genround?: any; // number
+  genround?: any;
   geroinvest?: any;
   getback?: any;
   getnaked?: any;
@@ -1995,34 +2078,34 @@ export interface State {
   girl6?: any;
   girl7?: any;
   girl8?: any;
-  girldo?: any; // number
-  girlid?: any; // number
+  girldo?: any;
+  girlid?: any;
   girlids?: any;
-  girlname?: any; // string
-  girlnames?: any; // string
-  girlphase?: any; // number
-  girlroll?: any; // number
-  girlroll2?: any; // number
-  girlroll3?: any; // number
-  girlrollhp?: any; // number
-  give?: any; // number
+  girlname?: any;
+  girlnames?: any;
+  girlphase?: any;
+  girlroll?: any;
+  girlroll2?: any;
+  girlroll3?: any;
+  girlrollhp?: any;
+  give?: any;
   givecash?: any;
   givens?: any;
   giveprime?: any;
   giveth?: any;
   giving?: any;
-  glcap?: any; // number
+  glcap?: any;
   goctm?: any;
   goin?: any;
   goingtolib?: any;
   goingtooff?: any;
-  gold?: any; // number
+  gold?: any;
   goldattcheck?: any;
   golddown?: any;
   golden?: any;
-  goldore?: any; // number
+  goldore?: any;
   goldpan?: any;
-  goldprice?: any; // number
+  goldprice?: any;
   goldwine?: any;
   gonaked?: any;
   gonnadock?: any;
@@ -2035,7 +2118,7 @@ export interface State {
   gonnashower?: any;
   goodbuy?: any;
   goodcred?: any;
-  goodfester?: any; // number
+  goodfester?: any;
   goodhack?: any;
   goodjob?: any;
   goodsay?: any;
@@ -2043,28 +2126,28 @@ export interface State {
   gooniesremain?: any;
   goooo?: any;
   gooooga?: any;
-  goout?: any; // boolean
-  gothit?: any; // boolean
-  gotoanal?: any; // boolean
-  gotoanalvirgin?: any; // boolean
+  goout?: any;
+  gothit?: any;
+  gotoanal?: any;
+  gotoanalvirgin?: any;
   gotofac?: any;
   gotoman?: any;
-  gotooral?: any; // boolean
+  gotooral?: any;
   gotoother?: any;
-  gotopussy?: any; // boolean
-  gotovirgin?: any; // boolean
+  gotopussy?: any;
+  gotovirgin?: any;
   gotunc?: any;
   gounc?: any;
   govent?: any;
   goweather?: any;
-  gpow?: any; // number
-  gr1?: any; // object
-  gr2?: any; // object
-  gr3?: any; // object
-  gr4?: any; // object
-  gr5?: any; // object
-  gr6?: any; // object
-  graveyard?: any; // array
+  gpow?: any;
+  gr1?: any;
+  gr2?: any;
+  gr3?: any;
+  gr4?: any;
+  gr5?: any;
+  gr6?: any;
+  graveyard?: any;
   gritteramount?: any;
   gritterm?: any;
   gritterm2?: any;
@@ -2078,21 +2161,21 @@ export interface State {
   groadd?: any;
   groass?: any;
   gropedass?: any;
-  groperound?: any; // number
+  groperound?: any;
   groping?: any;
-  gswordcap?: any; // number
+  gswordcap?: any;
   guardbelow?: any;
   guardbelow2?: any;
-  guardloot1?: any; // number
+  guardloot1?: any;
   guardloot2?: any;
   guardloot3?: any;
   guardloot4?: any;
   guardloot5?: any;
   guardloot6?: any;
   guardloot7?: any;
-  guardloot8?: any; // number
+  guardloot8?: any;
   guardloot9?: any;
-  guardpool?: any; // number
+  guardpool?: any;
   guardsay?: any;
   guardsay1?: any;
   guardsay2?: any;
@@ -2110,23 +2193,23 @@ export interface State {
   guesthold2?: any;
   guests?: any;
   gunready?: any;
-  gym1?: any; // number
-  gym2?: any; // number
-  gympart?: any; // object
+  gym1?: any;
+  gym2?: any;
+  gympart?: any;
   haaa?: any;
   hackac?: any;
   hacking?: any;
-  hadanal?: any; // boolean
-  hadanalvirgin?: any; // boolean
+  hadanal?: any;
+  hadanalvirgin?: any;
   haddinner?: any;
   hadfood?: any;
   hadodinner?: any;
-  hadoral?: any; // boolean
+  hadoral?: any;
   hadparty?: any;
-  hadpussy?: any; // boolean
-  hadvirgin?: any; // boolean
+  hadpussy?: any;
+  hadvirgin?: any;
   haiclose?: any;
-  hamcap?: any; // array
+  hamcap?: any;
   hamfire?: any;
   hamloot?: any;
   hammerhit?: any;
@@ -2134,33 +2217,34 @@ export interface State {
   hanger?: any;
   hangerlove?: any;
   hangname?: any;
-  happiness?: any; // number
+  happiness?: any;
   hardanal?: any;
-  hardfester?: any; // number
+  hardfester?: any;
   hardsuggest?: any;
   haremaria?: any;
   haremlec?: any;
   harempart?: any;
   harnessattempt?: any;
   harnesstry?: any;
-  hascummed?: any; // boolean
-  hastasted?: any; // number
+  hascummed?: any;
+  hascummed2?: any;
+  hastasted?: any;
   hatch?: any;
-  hatemod?: any; // boolean
+  hatemod?: any;
   hatemodoff?: any;
   hawaii?: any;
   hbet?: any;
-  hchore?: any; // number
+  hchore?: any;
   headchef?: any;
   headdis?: any;
   headkind?: any;
-  headmaid?: any; // number
+  headmaid?: any;
   headmal?: any;
   headpure?: any;
   headwill?: any;
   heal?: any;
   healpart?: any;
-  health?: any; // number
+  health?: any;
   health0?: any;
   health_l?: any;
   heardcyber?: any;
@@ -2168,80 +2252,79 @@ export interface State {
   helm1say?: any;
   helm2?: any;
   helm2say?: any;
-  helped1?: any; // boolean
-  helped2?: any; // boolean
+  helped1?: any;
+  helped2?: any;
   helpstacey?: any;
   hemme?: any;
   heraldskill?: any;
   hide?: any;
   hideme?: any;
-  highskillroll?: any; // number
+  highskillroll?: any;
   himplant?: any;
   hire?: any;
-  hisactions?: any; // number
+  hisactions?: any;
   history?: any;
   hits?: any;
-  hleathersoak?: any; // number
-  hmres?: any; // boolean
-  holdrounds?: any; // number
+  hleathersoak?: any;
+  hmres?: any;
+  holdrounds?: any;
   holdvalue?: any;
-  holiday?: any; // number
+  holiday?: any;
   holidays?: any;
   hooking?: any;
-  hopesanswer?: any; // boolean
+  hopesanswer?: any;
   hopesmean?: any;
-  hopessaidno?: any; // number
-  housejobs?: any; // boolean
-  housename?: any; // string
-  housestatspage?: any; // number
+  hopessaidno?: any;
+  housename?: any;
+  housestatspage?: any;
   hroo_disp?: any;
-  hrulepage?: any; // number
+  hrulepage?: any;
   hskin?: any;
-  hulcmaxsoak?: any; // number
+  hulcmaxsoak?: any;
   hulco?: any;
-  hulcsoak?: any; // number
-  hulk1?: any; // number
-  hulk2?: any; // number
-  hulk3?: any; // number
-  hulk4?: any; // number
-  humiliation?: any; // number
+  hulcsoak?: any;
+  hulk1?: any;
+  hulk2?: any;
+  hulk3?: any;
+  hulk4?: any;
+  humiliation?: any;
   humiliation_r?: any;
-  hunger?: any; // number
-  hunt_avon?: any; // number
-  hunt_black?: any; // number
-  hunt_cora?: any; // number
+  hunger?: any;
+  hunt_avon?: any;
+  hunt_black?: any;
+  hunt_cora?: any;
   hunt_dark?: any;
-  hunt_imogen?: any; // number
-  hunt_wet?: any; // number
-  huntday?: any; // number
-  hunterreport?: any; // array
-  hunterweapon?: any; // array
+  hunt_imogen?: any;
+  hunt_wet?: any;
+  huntday?: any;
+  hunterreport?: any;
+  hunterweapon?: any;
   hunting?: any;
-  huntinggrounds?: any; // array
+  huntinggrounds?: any;
   huntmeth?: any;
   huntpass?: any;
   huntslave?: any;
   huntweapon?: any;
   hwalton_disp?: any;
   hwife?: any;
-  hygiene?: any; // number
+  hygiene?: any;
   ibid?: any;
   idolstuck?: any;
   ignorethis?: any;
-  ikacont?: any; // number
-  ikacor?: any; // number
-  ikapage?: any; // number
-  ikapro?: any; // number
+  ikacont?: any;
+  ikacor?: any;
+  ikapage?: any;
+  ikapro?: any;
   ilost?: any;
   ilver?: any;
-  imgpath?: any; // string
-  impcol?: any; // number
+  imgpath?: any;
+  impcol?: any;
   impflowers_toshi?: any;
-  improve?: any; // boolean
+  improve?: any;
   inarena?: any;
   inauto?: any;
   incboost?: any;
-  incense?: any; // number
+  incense?: any;
   inchance?: any;
   incine?: any;
   incombatroom?: any;
@@ -2251,7 +2334,7 @@ export interface State {
   infl?: any;
   infostat?: any;
   inherit?: any;
-  injectors?: any; // number
+  injectors?: any;
   inpalen1?: any;
   inpalen2?: any;
   inpalen3?: any;
@@ -2260,30 +2343,30 @@ export interface State {
   inpalen6?: any;
   inputname?: any;
   inputname2?: any;
-  inside?: any; // boolean
+  inside?: any;
   insideware?: any;
   inspect?: any;
   inspectarena?: any;
   inspectbody?: any;
   inspectbutt?: any;
   inspecten?: any;
-  intalk?: any; // boolean
-  interacting?: any; // boolean
+  intalk?: any;
+  interacting?: any;
   interdress?: any;
   interro?: any;
   interro_spec?: any;
   introd?: any;
   invdays?: any;
-  inve?: any; // object
-  invest?: any; // number
-  invhold?: any; // number
-  invite?: any; // number
-  invshow?: any; // number
-  invside?: any; // number
-  ionafirst?: any; // number
+  inve?: any;
+  invest?: any;
+  invhold?: any;
+  invite?: any;
+  invshow?: any;
+  invside?: any;
+  ionafirst?: any;
   ironcrusades?: any;
   ironman?: any;
-  ironore?: any; // number
+  ironore?: any;
   ironpray?: any;
   ironsilf1?: any;
   ironsilf2?: any;
@@ -2301,8 +2384,8 @@ export interface State {
   is_9?: any;
   isblowing?: any;
   iscleaning?: any;
-  ishirloot1?: any; // number
-  ishirloot2?: any; // number
+  ishirloot1?: any;
+  ishirloot2?: any;
   ishunting?: any;
   isincomb?: any;
   isinfollow?: any;
@@ -2311,21 +2394,21 @@ export interface State {
   isloot?: any;
   isloot2?: any;
   ismaking?: any;
-  issidact?: any; // number
+  issidact?: any;
   issidcost?: any;
   issids?: any;
   iswashingcock?: any;
   iwon?: any;
-  jobpage?: any; // number
-  jobsettings?: any; // array
-  jobtitlecheck?: any; // boolean
+  jobpage?: any;
+  jobsettings?: any;
+  jobtitlecheck?: any;
   joke?: any;
   jor?: any;
-  journal?: any; // number
+  journal?: any;
   joyaddict?: any;
   jugmatch?: any;
   jump?: any;
-  jumpup?: any; // number
+  jumpup?: any;
   juno_para1?: any;
   juno_para10?: any;
   juno_para2?: any;
@@ -2336,11 +2419,13 @@ export interface State {
   juno_para7?: any;
   juno_para8?: any;
   juno_para9?: any;
+  junosay1?: any;
   justadded?: any;
   justbid?: any;
+  justbsh?: any;
   justcombat?: any;
   justexp?: any;
-  justfight?: any; // number
+  justfight?: any;
   justgotamb?: any;
   justmarried?: any;
   justprocced?: any;
@@ -2349,23 +2434,24 @@ export interface State {
   justspanked?: any;
   justwhipped?: any;
   kah_captain?: any;
+  kalioff?: any;
   kansasfirst?: any;
   kansasfirst2?: any;
   kansassay?: any;
-  karate?: any; // number
-  kasey7roll?: any; // null
-  kaseyen1?: any; // number
-  kaseyen2?: any; // number
-  kaseyen3?: any; // number
-  kaseyen4?: any; // number
-  kaseyen5?: any; // number
-  kaseyen6?: any; // number
-  kaseyen7?: any; // number
-  kaseyen8?: any; // number
-  kaseyen9?: any; // number
-  kaseyquest?: any; // number
-  kaseytrade?: any; // number
-  katanacap?: any; // number
+  karate?: any;
+  kasey7roll?: any;
+  kaseyen1?: any;
+  kaseyen2?: any;
+  kaseyen3?: any;
+  kaseyen4?: any;
+  kaseyen5?: any;
+  kaseyen6?: any;
+  kaseyen7?: any;
+  kaseyen8?: any;
+  kaseyen9?: any;
+  kaseyquest?: any;
+  kaseytrade?: any;
+  katanacap?: any;
   katbadbath?: any;
   katcharm?: any;
   katsay1?: any;
@@ -2374,7 +2460,7 @@ export interface State {
   katsultan?: any;
   keepall?: any;
   keepdown?: any;
-  key?: any; // number
+  key?: any;
   keypadbutt?: any;
   kid?: any;
   kidarray?: any;
@@ -2382,92 +2468,91 @@ export interface State {
   kidlength?: any;
   kidnum?: any;
   kidresult?: any;
-  killeddebug?: any; // boolean
+  killeddebug?: any;
   killedken?: any;
-  killedkira?: any; // boolean
+  killedkira?: any;
   killstacey?: any;
   killurch?: any;
   killwrool?: any;
-  kind?: any; // number
+  kind?: any;
   kingpin?: any;
-  kira_standing?: any; // number
-  kissingxp?: any; // number
-  kisskill?: any; // number
-  kisskill_at?: any; // number
-  kisskill_cr?: any; // number
+  kira_standing?: any;
+  kissingxp?: any;
+  kisskill?: any;
+  kisskill_at?: any;
+  kisskill_cr?: any;
   kissround?: any;
-  kitchen?: any; // number
-  knifecap?: any; // number
+  kitchen?: any;
+  knifecap?: any;
   knock?: any;
   knowmurder?: any;
   knowunder?: any;
   kymsatchel?: any;
   lakeluck?: any;
-  lakewar?: any; // number
+  lakewar?: any;
   lancfirst?: any;
-  landedstrikes?: any; // number
-  last?: any; // string
+  landedstrikes?: any;
+  last?: any;
   lastansel?: any;
-  lastfood?: any; // number
+  lastfood?: any;
   lasttensor?: any;
   lasttest?: any;
-  latehousejobs?: any; // boolean
-  latejobs?: any; // boolean
+  latejobs?: any;
   latentgift?: any;
   lbody?: any;
-  leather?: any; // number
-  leathersoak?: any; // number
-  lectures?: any; // number
+  leather?: any;
+  leathersoak?: any;
+  lectures?: any;
   lesanogive?: any;
-  lesbian?: any; // number
-  lessons?: any; // number
-  liblevel?: any; // number
-  liboc?: any; // number
+  lesbian?: any;
+  lessons?: any;
+  liblevel?: any;
+  liboc?: any;
   libtime?: any;
   libtot?: any;
-  libuse?: any; // number
+  libuse?: any;
   lickround?: any;
   lickround2?: any;
-  lickskill?: any; // number
-  lickskill_at?: any; // number
-  lickskill_cr?: any; // number
-  lidhealth?: any; // number
-  like?: any; // boolean
+  lickskill?: any;
+  lickskill_at?: any;
+  lickskill_cr?: any;
+  lidhealth?: any;
+  like?: any;
   like2?: any;
-  like_factor?: any; // number
-  likeanal?: any; // number
-  likechance?: any; // number
-  likeoral?: any; // number
-  likepussy?: any; // number
-  likesadist?: any; // number
+  like_factor?: any;
+  likeanal?: any;
+  likechance?: any;
+  likeoral?: any;
+  likepussy?: any;
+  likesadist?: any;
   likesadist_r?: any;
-  linemod?: any; // boolean
+  linemod?: any;
   listenlon?: any;
-  liveroom?: any; // number
-  load?: any; // number
+  liveroom?: any;
+  load?: any;
   loan?: any;
   locdark?: any;
   lock?: any;
   loiter?: any;
   longtravel?: any;
   lookjune?: any;
-  loot?: any; // number
-  loot_12g?: any; // number
-  loot_306?: any; // number
+  loot?: any;
+  loot_12g?: any;
+  loot_306?: any;
   loot_556?: any;
   loot_9mm?: any;
   loot_bolts?: any;
   loot_coil?: any;
   loot_energy?: any;
-  lootbarrow?: any; // number
-  looted?: any; // boolean
+  lootbarrow?: any;
+  looted?: any;
   lootedoffice?: any;
-  lootedsmall?: any; // boolean
-  lootedstore?: any; // boolean
-  loothulc?: any; // number
+  lootedsmall?: any;
+  lootedstore?: any;
+  loothulc?: any;
   looting?: any;
   lootingmonster?: any;
-  lossroll?: any; // number
+  lossroll?: any;
   lostcombat?: any;
   lov_para1?: any;
   lov_para10?: any;
@@ -2484,19 +2569,21 @@ export interface State {
   lovmark?: any;
   loyalist1?: any;
   loyalist2?: any;
-  lube?: any; // boolean
+  lube?: any;
   luckwait?: any;
   luitalk1?: any;
   luitalk2?: any;
-  lux?: any; // number
-  m2scaving?: any; // number
-  m3scaving?: any; // number
-  m4scaving?: any; // number
-  macevid?: any; // number
-  mad1?: any; // number
+  lux?: any;
+  m2scaving?: any;
+  m3scaving?: any;
+  m4scaving?: any;
+  macevid?: any;
+  mad1?: any;
+  maecum?: any;
+  maesay1?: any;
   magadd?: any;
-  magstock?: any; // number
-  maid?: any; // boolean
+  magstock?: any;
+  maid?: any;
   maidbreak?: any;
   mainactive?: any;
   mainatter?: any;
@@ -2510,121 +2597,133 @@ export interface State {
   mairan4?: any;
   mairan4b?: any;
   maiseedask?: any;
-  makeoutrounds?: any; // number
-  malelimit?: any; // number
+  makeoutrounds?: any;
+  malelimit?: any;
   man2?: any;
   managearslave?: any;
   managemcarena?: any;
   manhole?: any;
-  manibook1?: any; // number
-  manibook2?: any; // number
-  manibook3?: any; // number
-  manibook4?: any; // number
-  manibook5?: any; // number
+  manibook1?: any;
+  manibook2?: any;
+  manibook3?: any;
+  manibook4?: any;
+  manibook5?: any;
   manibook6?: any;
-  manipulate?: any; // number
-  manipulate_at?: any; // number
-  manipulate_cr?: any; // number
+  manipulate?: any;
+  manipulate_at?: any;
+  manipulate_cr?: any;
   manipulcre?: any;
   manipulcre_cr?: any;
+  manout?: any;
   manscream?: any;
-  marepoints?: any; // number
+  marepoints?: any;
   marfeast?: any;
   marno?: any;
-  marsband1?: any; // number
-  marsband2?: any; // number
-  marsband3?: any; // number
-  marsband4?: any; // number
-  marschar?: any; // number
-  marsen1?: any; // number
-  marsen2?: any; // number
+  marsband1?: any;
+  marsband2?: any;
+  marsband3?: any;
+  marsband4?: any;
+  marschar?: any;
+  marsen1?: any;
+  marsen2?: any;
   marspro?: any;
   marsspec1?: any;
-  marstonwall?: any; // number
+  marstonwall?: any;
   mass1?: any;
   mass2?: any;
   massageround?: any;
   massagerounds?: any;
   massivecock?: any;
-  mastage?: any; // number
+  mastage?: any;
   master_lfactor?: any;
-  masteradmin?: any; // number
-  masterage?: any; // number
-  masterage_at?: any; // number
-  masterbeauty?: any; // number
-  masterbeauty_at?: any; // number
-  masterbeauty_cr?: any; // number
-  masterbeautycap?: any; // number
-  mastercharm?: any; // number
-  mastercharm_at?: any; // number
-  mastercharm_cr?: any; // number
-  masterdex?: any; // number
-  masterdex_at?: any; // number
-  masterdex_cr?: any; // number
-  masterfilth?: any; // number
-  masterhealth?: any; // number
-  masterhealth_at?: any; // number
-  masterhunger?: any; // number
-  masterint?: any; // number
-  masterint_at?: any; // number
-  masterint_cr?: any; // number
-  masterlove?: any; // number
+  masteradmin?: any;
+  masterage?: any;
+  masterage_at?: any;
+  masterbeauty?: any;
+  masterbeauty_at?: any;
+  masterbeauty_cr?: any;
+  masterbeautycap?: any;
+  mastercharm?: any;
+  mastercharm_at?: any;
+  mastercharm_cr?: any;
+  masterdex?: any;
+  masterdex_at?: any;
+  masterdex_cr?: any;
+  masterfilth?: any;
+  masterhealth?: any;
+  masterhealth_at?: any;
+  masterhunger?: any;
+  masterint?: any;
+  masterint_at?: any;
+  masterint_cr?: any;
+  masterlove?: any;
   masterlove_l?: any;
-  mastermaxhealth?: any; // number
-  mastermaxhealth_at?: any; // number
+  mastermaxhealth?: any;
+  mastermaxhealth_at?: any;
   mastersdef?: any;
   mastersletter?: any;
-  masterstamina?: any; // number
-  masterstamina_at?: any; // number
-  masterstamina_cr?: any; // number
-  masterstealth?: any; // number
-  masterstealth_at?: any; // number
-  masterstealth_cr?: any; // number
-  masterstrength?: any; // number
-  masterstrength_at?: any; // number
-  masterstrength_cr?: any; // number
-  mastertitle?: any; // number
-  masterwill?: any; // number
-  masterwill_at?: any; // number
-  masterwill_cr?: any; // number
-  maxarenanpcs?: any; // number
-  maxcyl?: any; // number
-  maxmasters?: any; // number
-  maxpro?: any; // number
-  maxpro2?: any; // boolean
-  maxstamina?: any; // number
+  masterstamina?: any;
+  masterstamina_at?: any;
+  masterstamina_cr?: any;
+  masterstealth?: any;
+  masterstealth_at?: any;
+  masterstealth_cr?: any;
+  masterstrength?: any;
+  masterstrength_at?: any;
+  masterstrength_cr?: any;
+  mastertitle?: any;
+  masterwill?: any;
+  masterwill_at?: any;
+  masterwill_cr?: any;
+  maxarenanpcs?: any;
+  maxcyl?: any;
+  maxdoc?: any;
+  maxmasters?: any;
+  maxnurse?: any;
+  maxpro?: any;
+  maxpro2?: any;
+  maxstamina?: any;
   mayordel?: any;
   mayorint?: any;
   mayorsex?: any;
   mayortalk?: any;
-  mbjgirl?: any; // string
-  mbjid?: any; // array
-  mbjidtemp?: any; // boolean
-  mc_se?: any; // object
+  mbjav?: any;
+  mbjbad?: any;
+  mbjbad2?: any;
+  mbjgirl?: any;
+  mbjgo?: any;
+  mbjhapp?: any;
+  mbjid?: any;
+  mbjidtemp?: any;
+  mbjoral?: any;
+  mc_se?: any;
   mcautoshower?: any;
+  mcdocs?: any;
   mcfam?: any;
   mcgemstones1?: any;
   mcgemstones2?: any;
   mcgemstones3?: any;
-  mch?: any; // object
-  mchouse?: any; // string
-  mcjew?: any; // string
+  mch?: any;
+  mchouse?: any;
+  mcjew?: any;
   mcjewhad?: any;
-  mckilled?: any; // number
+  mckilled?: any;
   mckilledmelee?: any;
   mckillednow?: any;
   mckilledranged?: any;
   mclowsenate?: any;
-  mcpower?: any; // number
-  mcrel?: any; // object
+  mcms?: any;
+  mcpower?: any;
+  mcrel?: any;
   mcsenate?: any;
   mcsenateask?: any;
   mcsenateask2?: any;
   mcsenateask3?: any;
   mcsenatefocus?: any;
-  mctakeanalvirgin?: any; // number
-  mctakevirgin?: any; // number
-  mctitle?: any; // string
+  mcsynth?: any;
+  mctakeanalvirgin?: any;
+  mctakevirgin?: any;
+  mctitle?: any;
   mctrait_cathleader?: any;
   mctraitat?: any;
   mctraitbrain?: any;
@@ -2634,11 +2733,11 @@ export interface State {
   mctraitdebt?: any;
   mctraitdefender?: any;
   mctraitdis?: any;
-  mctraitdominus?: any; // number
+  mctraitdominus?: any;
   mctraiten?: any;
   mctraitevil?: any;
   mctraitfilth?: any;
-  mctraitfort?: any; // number
+  mctraitfort?: any;
   mctraitglut?: any;
   mctraitgod?: any;
   mctraitgun?: any;
@@ -2649,10 +2748,10 @@ export interface State {
   mctraitlaw?: any;
   mctraitlimp?: any;
   mctraitman?: any;
-  mctraitmare?: any; // number
-  mctraitmentor?: any; // number
+  mctraitmare?: any;
+  mctraitmentor?: any;
   mctraitmis?: any;
-  mctraitmountain?: any; // number
+  mctraitmountain?: any;
   mctraitmwar?: any;
   mctraitordi?: any;
   mctraitpac?: any;
@@ -2660,7 +2759,7 @@ export interface State {
   mctraitpin?: any;
   mctraitpreach?: any;
   mctraitrepublic?: any;
-  mctraitrope?: any; // number
+  mctraitrope?: any;
   mctraitsavior?: any;
   mctraitscav?: any;
   mctraitserene?: any;
@@ -2668,49 +2767,49 @@ export interface State {
   mctraitsexp?: any;
   mctraitsight?: any;
   mctraitsniper?: any;
-  mctraitspage?: any; // number
+  mctraitspage?: any;
   mctraitstiff?: any;
   mctraitstima?: any;
   mctraittac?: any;
-  mctraittask?: any; // number
+  mctraittask?: any;
   mctraittech?: any;
   mctraittough?: any;
   mctraitugly?: any;
-  mctraitviking?: any; // number
+  mctraitviking?: any;
   mctraitwarmedal?: any;
   mctraitwb?: any;
   mctraitwild?: any;
   mctraitwolf?: any;
   mctraitww?: any;
-  mctraitz?: any; // number
-  mcwear?: any; // string
+  mctraitz?: any;
+  mcwear?: any;
   mcwh?: any;
   mcwore?: any;
-  mcwpslot1?: any; // string
-  mcwpslot2?: any; // string
-  mcwpslot3?: any; // string
-  mcwpslot4?: any; // number
-  mds?: any; // number
-  measure?: any; // number
-  meat?: any; // number
+  mcwpslot1?: any;
+  mcwpslot2?: any;
+  mcwpslot3?: any;
+  mcwpslot4?: any;
+  mds?: any;
+  measure?: any;
+  meat?: any;
   mech1?: any;
   med?: any;
   medbook5?: any;
   medcalc?: any;
-  medicine?: any; // number
-  medicine_at?: any; // number
-  medicine_cr?: any; // number
-  meduse?: any; // number
-  melboost?: any; // number
-  melee?: any; // number
-  melee_at?: any; // number
-  melee_cr?: any; // number
+  medicine?: any;
+  medicine_at?: any;
+  medicine_cr?: any;
+  meduse?: any;
+  melboost?: any;
+  melee?: any;
+  melee_at?: any;
+  melee_cr?: any;
   meleebonus?: any;
-  meleeequip?: any; // boolean
+  meleeequip?: any;
   meleeready?: any;
-  mencheck?: any; // boolean
-  menus?: any; // number
-  menva?: any; // boolean
+  mencheck?: any;
+  menus?: any;
+  menva?: any;
   merc1?: any;
   merc1pos?: any;
   merc1ranged?: any;
@@ -2727,10 +2826,10 @@ export interface State {
   merce6?: any;
   merce6love?: any;
   merchtaking?: any;
-  mercpes?: any; // number
-  mercrifle?: any; // number
+  mercpes?: any;
+  mercrifle?: any;
   mercsay?: any;
-  mercsword?: any; // number
+  mercsword?: any;
   merctold?: any;
   metalstair?: any;
   mich_para1?: any;
@@ -2743,17 +2842,17 @@ export interface State {
   mich_para7?: any;
   mich_para8?: any;
   mich_para9?: any;
-  michelle_coon?: any; // boolean
-  michlive?: any; // number
+  michelle_coon?: any;
+  michlive?: any;
   michloot?: any;
   michslave?: any;
-  michspecial?: any; // boolean
+  michspecial?: any;
   michtalk?: any;
   michtalk2?: any;
   michtalk3?: any;
   michtalke?: any;
   mindmelt?: any;
-  minerals?: any; // object
+  minerals?: any;
   minus?: any;
   mission?: any;
   missioncomp?: any;
@@ -2770,8 +2869,8 @@ export interface State {
   moben8?: any;
   moben9?: any;
   mobfight?: any;
-  moblow?: any; // number
-  moeday?: any; // number
+  moblow?: any;
+  moeday?: any;
   mogive?: any;
   mona_cross?: any;
   mona_herald?: any;
@@ -2780,23 +2879,24 @@ export interface State {
   monstergrowl2?: any;
   monsterhere?: any;
   monsters?: any;
-  morepout?: any; // boolean
-  morepoutanal?: any; // boolean
-  morningblow?: any; // boolean
+  morepout?: any;
+  morepoutanal?: any;
+  morningblow?: any;
   mother?: any;
   motherwtf?: any;
   mouthcum?: any;
   mouthpl?: any;
   mouthready?: any;
-  move?: any; // boolean
+  move?: any;
   move2?: any;
-  movepage?: any; // number
+  movepage?: any;
   moviez?: any;
   mpic?: any;
-  mq?: any; // number
+  mq?: any;
   msap?: any;
-  mscaving?: any; // number
+  mscaving?: any;
   mscomp?: any;
+  mscount?: any;
   msfight?: any;
   msg?: any;
   msg1?: any;
@@ -2817,16 +2917,16 @@ export interface State {
   msroom?: any;
   mssleep?: any;
   mssleep2?: any;
-  music?: any; // number
+  music?: any;
   musicturn?: any;
-  mybattles?: any; // number
-  mybattlesl?: any; // number
-  mybattlesw?: any; // number
+  mybattles?: any;
+  mybattlesl?: any;
+  mybattlesw?: any;
   mychild?: any;
   mygarden?: any;
   myhand?: any;
-  myprice?: any; // number
-  naked?: any; // boolean
+  myprice?: any;
+  naked?: any;
   nakedattempt?: any;
   nakedinspect?: any;
   nakedinterro?: any;
@@ -2838,12 +2938,12 @@ export interface State {
   name6?: any;
   name7?: any;
   namechild?: any;
-  nanites?: any; // number
-  nanny?: any; // number
-  nathen?: any; // boolean
+  nanites?: any;
+  nanny?: any;
+  nathen?: any;
   naturalsoak?: any;
-  nchains?: any; // number
-  neen?: any; // number
+  nchains?: any;
+  neen?: any;
   newallow?: any;
   newammocraft?: any;
   newcall?: any;
@@ -2857,28 +2957,28 @@ export interface State {
   newname?: any;
   newrandie?: any;
   newsoff?: any;
-  newspaper?: any; // string
+  newspaper?: any;
   newsroom?: any;
-  newweapons?: any; // boolean
-  newweaponsini?: any; // boolean
+  newweapons?: any;
+  newweaponsini?: any;
   nicnews?: any;
   nicolemaster?: any;
   nicpaper?: any;
   nicpower?: any;
-  nicran?: any; // number
+  nicran?: any;
   nicsu?: any;
   nicsu2?: any;
   nicup?: any;
-  nightblock?: any; // number
-  nipir?: any; // number
+  nightblock?: any;
+  nipir?: any;
   nipplecommand?: any;
   nippled?: any;
-  nipplerounds?: any; // number
-  nipplewear?: any; // number
+  nipplerounds?: any;
+  nipplewear?: any;
   noaca?: any;
   noacaslave?: any;
-  noammo?: any; // boolean
-  noanalday?: any; // boolean
+  noammo?: any;
+  noanalday?: any;
   noautosave?: any;
   nobarrow?: any;
   noblow?: any;
@@ -2890,7 +2990,7 @@ export interface State {
   noevent?: any;
   nogamble?: any;
   nogeller?: any;
-  nogroups?: any; // boolean
+  nogroups?: any;
   nohook?: any;
   noiryna?: any;
   nokids?: any;
@@ -2902,16 +3002,16 @@ export interface State {
   nomcap?: any;
   nomeatco?: any;
   nomichsex?: any;
-  nomore?: any; // boolean
+  nomore?: any;
   nomorew?: any;
-  nooralday?: any; // boolean
+  nooralday?: any;
   nopage?: any;
-  nopussyday?: any; // boolean
+  nopussyday?: any;
   noraiders?: any;
   norevitalage?: any;
-  normsuggest?: any; // boolean
+  normsuggest?: any;
   noscriptedcloth?: any;
-  noshow?: any; // boolean
+  noshow?: any;
   noskinco?: any;
   noslave?: any;
   noslaves?: any;
@@ -2919,42 +3019,42 @@ export interface State {
   notier1?: any;
   notier2?: any;
   noxipede?: any;
-  npc?: any; // object
+  npc?: any;
   npc2?: any;
-  npc_am?: any; // object
+  npc_am?: any;
   npc_pm?: any;
-  npccost?: any; // number
-  npcpage?: any; // object
+  npccost?: any;
+  npcpage?: any;
   npcpagetemp?: any;
-  npcpatrols?: any; // number
+  npcpatrols?: any;
   npcprice?: any;
   nsfw?: any;
-  nstalon?: any; // number
-  nurkids?: any; // number
-  nurq?: any; // object
-  nurseage?: any; // number
+  nstalon?: any;
+  nurkids?: any;
+  nurq?: any;
+  nurseage?: any;
   nursecommand?: any;
-  nursehappy?: any; // number
+  nursehappy?: any;
   nursepage?: any;
-  nursery?: any; // object
+  nursery?: any;
   nurserystat?: any;
-  nuslgirl?: any; // number
-  nuslmale?: any; // number
+  nuslgirl?: any;
+  nuslmale?: any;
   nwo?: any;
-  oasiscash?: any; // number
-  oasisday?: any; // boolean
+  oasiscash?: any;
+  oasisday?: any;
   obscore?: any;
   occu1?: any;
   occu3?: any;
   occu4?: any;
-  occult?: any; // number
-  occult2?: any; // number
-  occult3?: any; // number
-  occult4?: any; // number
-  occult5?: any; // number
-  occult6?: any; // number
-  occult_at?: any; // number
-  occult_cr?: any; // number
+  occult?: any;
+  occult2?: any;
+  occult3?: any;
+  occult4?: any;
+  occult5?: any;
+  occult6?: any;
+  occult_at?: any;
+  occult_cr?: any;
   occulthamah?: any;
   off?: any;
   offcloth?: any;
@@ -2965,41 +3065,42 @@ export interface State {
   offshow?: any;
   offslave?: any;
   ohioreward?: any;
-  okanswer?: any; // boolean
+  okanswer?: any;
+  oldies67?: any;
   oldint?: any;
   oldman?: any;
-  oldmonk?: any; // number
-  oldone2?: any; // number
+  oldmonk?: any;
+  oldone2?: any;
   oldone3?: any;
   oldone4?: any;
   oldonedata?: any;
   oldworkshop?: any;
-  onbh?: any; // number
+  onbh?: any;
   onechild?: any;
   onewithnature?: any;
   onlyonce?: any;
   open?: any;
   openbook?: any;
   opencomp?: any;
-  optionspage?: any; // number
-  oralgag?: any; // boolean
+  optionspage?: any;
+  oralgag?: any;
   oralnow?: any;
-  oralrounds?: any; // number
+  oralrounds?: any;
   oralsp1?: any;
   oralsp2?: any;
   oralsp3?: any;
   oralsp5?: any;
-  oralstate?: any; // number
+  oralstate?: any;
   oraltime?: any;
-  oraltimetotal?: any; // number
-  oralwear?: any; // number
+  oraltimetotal?: any;
+  oralwear?: any;
   oralwhip?: any;
-  oralwhips?: any; // number
-  oralxp?: any; // number
+  oralwhips?: any;
+  oralxp?: any;
   orbitevent?: any;
   orgcont?: any;
-  osbal?: any; // number
-  osinf?: any; // number
+  osbal?: any;
+  osinf?: any;
   othercum?: any;
   otherel?: any;
   othergirl?: any;
@@ -3019,281 +3120,283 @@ export interface State {
   owdur?: any;
   owgs?: any;
   owkwaki2?: any;
-  own50c?: any; // number
-  own50c2?: any; // number
-  ownaar?: any; // boolean
-  ownadora?: any; // boolean
+  own50c?: any;
+  own50c2?: any;
+  ownaar?: any;
+  ownadora?: any;
   ownadora2?: any;
-  ownadvoc?: any; // number
-  ownaeryn?: any; // number
+  ownadvoc?: any;
+  ownaeryn?: any;
   ownai?: any;
-  ownamel?: any; // number
-  ownanalhook?: any; // number
-  ownanalplugs?: any; // number
+  ownamel?: any;
+  ownanalhook?: any;
+  ownanalplugs?: any;
   ownannex?: any;
   ownannex2?: any;
-  ownapeskull?: any; // number
-  ownaplug1?: any; // number
-  ownaplug2?: any; // number
-  ownaplug3?: any; // number
-  ownaplug4?: any; // number
+  ownapeskull?: any;
+  ownaplug1?: any;
+  ownaplug2?: any;
+  ownaplug3?: any;
+  ownaplug4?: any;
   ownaplug5?: any;
   ownaplug6?: any;
-  ownaria?: any; // number
+  ownaria?: any;
   ownarizona?: any;
-  ownart?: any; // number
-  ownartifact?: any; // number
-  ownartifact2?: any; // number
-  ownartifact3?: any; // number
-  ownautorifle?: any; // number
-  ownautorifle2?: any; // number
-  ownautorifle_cr?: any; // number
-  ownaveril?: any; // number
+  ownart?: any;
+  ownartifact?: any;
+  ownartifact2?: any;
+  ownartifact3?: any;
+  ownautorifle?: any;
+  ownautorifle2?: any;
+  ownautorifle_cr?: any;
+  ownaveril?: any;
   ownazuk?: any;
-  ownazuk2?: any; // number
+  ownazuk2?: any;
   ownbackback?: any;
-  ownbag?: any; // number
-  ownbanedung?: any; // number
-  ownbed1?: any; // number
-  ownbed2?: any; // number
+  ownbag?: any;
+  ownbanedung?: any;
+  ownbed1?: any;
+  ownbed2?: any;
   ownblackstone?: any;
   ownbooster?: any;
-  ownbrack?: any; // number
-  ownbreaker?: any; // number
-  ownbrobook2?: any; // number
+  ownbrack?: any;
+  ownbreaker?: any;
+  ownbrobook2?: any;
   ownbuttplug?: any;
-  owncamp?: any; // number
-  owncandybowl?: any; // number
-  owncat?: any; // number
+  owncamp?: any;
+  owncandybowl?: any;
+  owncat?: any;
   ownceleste?: any;
-  owncha?: any; // number
-  owncha2?: any; // number
+  owncha?: any;
+  owncha2?: any;
   ownchems?: any;
-  ownchoco?: any; // number
+  ownchoco?: any;
   ownclea?: any;
   ownclothing?: any;
-  owncoil?: any; // number
-  owncoil2?: any; // number
-  owncollar?: any; // number
-  owncombat?: any; // boolean
-  owncombat_cr?: any; // boolean
+  owncoil?: any;
+  owncoil2?: any;
+  owncollar?: any;
+  owncombat?: any;
+  owncombat_cr?: any;
   owncondoc?: any;
   owncort?: any;
-  owncrossbow?: any; // number
-  owncrossbow2?: any; // number
-  owncuffs?: any; // number
-  owncyber?: any; // number
-  owncyber2?: any; // number
+  owncrossbow?: any;
+  owncrossbow2?: any;
+  owncuffs?: any;
+  owncyber?: any;
+  owncyber2?: any;
   owndak?: any;
   owndanugah?: any;
   owndefiler?: any;
-  owndesk?: any; // number
-  owndildo?: any; // number
-  owndildost?: any; // number
+  owndesk?: any;
+  owndildo?: any;
+  owndildost?: any;
   owndilsost?: any;
-  owndinnerset?: any; // number
-  owndoctor?: any; // number
-  owndoctor_cr?: any; // number
-  ownduraplate?: any; // boolean
-  owneden?: any; // number
-  owneli?: any; // number
+  owndinnerset?: any;
+  owndoctor?: any;
+  owndoctor_cr?: any;
+  owndualpowerkatana?: any;
+  ownduraplate?: any;
+  owneden?: any;
+  owneli?: any;
   ownelsa?: any;
-  ownem?: any; // number
-  ownenergy?: any; // number
-  ownenter?: any; // boolean
+  ownelstim?: any;
+  ownem?: any;
+  ownenergy?: any;
+  ownenter?: any;
   ownerica?: any;
   owneve?: any;
-  ownfelani?: any; // number
-  ownfishstick?: any; // number
-  ownfists2?: any; // number
+  ownfelani?: any;
+  ownfishstick?: any;
+  ownfists2?: any;
   ownfive?: any;
   ownfusion?: any;
-  owngags?: any; // number
-  owngale?: any; // number
-  owngarment1?: any; // number
-  owngarment2?: any; // number
-  owngateart?: any; // number
-  owngaxe?: any; // number
-  owngaxe2?: any; // number
-  owngchair?: any; // number
-  owngl?: any; // number
-  owngl2?: any; // number
-  owngown?: any; // number
-  owngown2?: any; // number
-  owngrenade?: any; // number
-  owngrenade2?: any; // number
-  owngridkey?: any; // number
+  owngags?: any;
+  owngale?: any;
+  owngarment1?: any;
+  owngarment2?: any;
+  owngateart?: any;
+  owngaxe?: any;
+  owngaxe2?: any;
+  owngchair?: any;
+  owngl?: any;
+  owngl2?: any;
+  owngown?: any;
+  owngown2?: any;
+  owngrenade?: any;
+  owngrenade2?: any;
+  owngridkey?: any;
   owngrobot?: any;
   owngs?: any;
-  owngsword?: any; // number
-  owngsword2?: any; // number
-  ownhakusan?: any; // number
-  ownhandcomp1?: any; // number
-  ownhandcomp2?: any; // number
-  ownhandcomp3?: any; // number
-  ownharness?: any; // number
-  ownharness2?: any; // number
-  ownhaxe?: any; // null
-  ownhaze?: any; // number
-  ownhleather?: any; // boolean
+  owngsword?: any;
+  owngsword2?: any;
+  ownhakusan?: any;
+  ownhandcomp1?: any;
+  ownhandcomp2?: any;
+  ownhandcomp3?: any;
+  ownharness?: any;
+  ownharness2?: any;
+  ownhaxe?: any;
+  ownhaze?: any;
+  ownhleather?: any;
   ownholicron?: any;
-  ownholiday?: any; // number
-  ownhorse?: any; // number
+  ownholiday?: any;
+  ownhorse?: any;
   ownhounds?: any;
-  ownhulc?: any; // boolean
-  ownhulcparts?: any; // number
+  ownhulc?: any;
+  ownhulcparts?: any;
   ownicea?: any;
-  owniceblade?: any; // number
-  owniceblade2?: any; // number
+  owniceblade?: any;
+  owniceblade2?: any;
   ownidol?: any;
-  ownidol1?: any; // number
+  ownidol1?: any;
   ownikoria?: any;
   ownimpflowers?: any;
   owniona?: any;
   ownjoyaddict?: any;
-  ownjuno?: any; // number
+  ownjuno?: any;
   ownkelly?: any;
   ownkessian?: any;
-  ownkey?: any; // boolean
-  ownknife?: any; // number
-  ownknife2?: any; // number
-  ownlab?: any; // number
-  ownlace?: any; // number
-  ownlake?: any; // number
-  ownleather?: any; // boolean
+  ownkey?: any;
+  ownknife?: any;
+  ownknife2?: any;
+  ownlab?: any;
+  ownlace?: any;
+  ownlake?: any;
+  ownleather?: any;
   ownledger?: any;
-  ownlesano?: any; // number
+  ownlesano?: any;
   ownletric?: any;
-  ownloom?: any; // number
-  ownlov?: any; // number
-  ownmae?: any; // number
-  ownmai?: any; // number
-  ownmaid?: any; // number
-  ownmal?: any; // number
-  ownmal2?: any; // number
-  ownmegabed?: any; // number
-  ownmich?: any; // number
-  ownminigun?: any; // number
-  ownminigun2?: any; // number
-  ownnanite?: any; // number
-  ownnecklace1?: any; // number
+  ownloom?: any;
+  ownlov?: any;
+  ownmae?: any;
+  ownmai?: any;
+  ownmaid?: any;
+  ownmal?: any;
+  ownmal2?: any;
+  ownmegabed?: any;
+  ownmich?: any;
+  ownminigun?: any;
+  ownminigun2?: any;
+  ownnanite?: any;
+  ownnecklace1?: any;
   ownnecklace2?: any;
-  ownnecklace3?: any; // number
-  ownnecklace4?: any; // number
-  ownnecklace5?: any; // number
-  ownneme?: any; // number
-  ownneme2?: any; // number
-  ownneura?: any; // number
+  ownnecklace3?: any;
+  ownnecklace4?: any;
+  ownnecklace5?: any;
+  ownneme?: any;
+  ownneme2?: any;
+  ownneura?: any;
   ownnicole?: any;
-  ownnipplechains?: any; // number
-  ownointment?: any; // number
+  ownnipplechains?: any;
+  ownointment?: any;
   ownold?: any;
-  ownoverall?: any; // number
-  ownpadded?: any; // boolean
-  ownpaper?: any; // number
-  ownpentacle?: any; // number
-  ownper1?: any; // number
-  ownper2?: any; // number
-  ownper3?: any; // number
-  ownpiper?: any; // number
-  ownpistol?: any; // number
-  ownpistol2?: any; // number
-  ownplasma?: any; // number
-  ownplasma2?: any; // number
-  ownpot?: any; // number
-  ownpowerkatana?: any; // number
-  ownpowerkatana2?: any; // number
+  ownoverall?: any;
+  ownpadded?: any;
+  ownpaper?: any;
+  ownpentacle?: any;
+  ownper1?: any;
+  ownper2?: any;
+  ownper3?: any;
+  ownpiper?: any;
+  ownpistol?: any;
+  ownpistol2?: any;
+  ownplasma?: any;
+  ownplasma2?: any;
+  ownpot?: any;
+  ownpowerkatana?: any;
+  ownpowerkatana2?: any;
   ownpredec?: any;
-  ownprerug?: any; // number
-  ownprifle?: any; // number
-  ownprifle2?: any; // number
-  ownprospect?: any; // number
-  ownprowler?: any; // number
-  ownr55?: any; // number
-  ownr552?: any; // number
-  ownrach?: any; // number
-  ownrack?: any; // number
+  ownprerug?: any;
+  ownprifle?: any;
+  ownprifle2?: any;
+  ownprospect?: any;
+  ownprowler?: any;
+  ownr55?: any;
+  ownr552?: any;
+  ownrach?: any;
+  ownrack?: any;
   ownrare?: any;
   ownrcybercannon?: any;
-  ownreb?: any; // number
-  ownrevolver?: any; // number
-  ownrevolver2?: any; // number
-  ownriding?: any; // number
-  ownridingcloth?: any; // number
-  ownrifle?: any; // number
-  ownrifle2?: any; // number
+  ownreb?: any;
+  ownrevolver?: any;
+  ownrevolver2?: any;
+  ownriding?: any;
+  ownridingcloth?: any;
+  ownrifle?: any;
+  ownrifle2?: any;
   ownrifle50?: any;
-  ownrifle_cr?: any; // number
-  ownrings?: any; // number
-  ownrobe?: any; // number
-  ownrope?: any; // number
-  ownrosita?: any; // number
+  ownrifle_cr?: any;
+  ownrings?: any;
+  ownrobe?: any;
+  ownrope?: any;
+  ownrosita?: any;
   ownrrc?: any;
   ownrrcnote?: any;
-  ownshelf?: any; // number
-  ownshotgun?: any; // number
-  ownshotgun2?: any; // number
-  ownshrine?: any; // number
-  ownsilo?: any; // number
-  ownskimpybox?: any; // number
-  ownslaet?: any; // number
-  ownslcombat?: any; // number
-  ownslcombat_cr?: any; // number
-  ownslduraplate?: any; // number
-  ownsledge?: any; // number
-  ownsledge2?: any; // number
-  ownslhleather?: any; // number
-  ownslhulc?: any; // number
-  ownslleather?: any; // number
-  ownslpadded?: any; // number
-  ownslstealth?: any; // number
-  ownslweave?: any; // number
-  ownslwega?: any; // number
-  ownsmith?: any; // number
+  ownshelf?: any;
+  ownshotgun?: any;
+  ownshotgun2?: any;
+  ownshrine?: any;
+  ownsilo?: any;
+  ownskimpybox?: any;
+  ownslaet?: any;
+  ownslcombat?: any;
+  ownslcombat_cr?: any;
+  ownslduraplate?: any;
+  ownsledge?: any;
+  ownsledge2?: any;
+  ownslhleather?: any;
+  ownslhulc?: any;
+  ownslleather?: any;
+  ownslpadded?: any;
+  ownslstealth?: any;
+  ownslweave?: any;
+  ownslwega?: any;
+  ownsmith?: any;
   ownsnakeletter?: any;
-  ownsofa1?: any; // number
-  ownsofa2?: any; // number
-  ownsofia?: any; // number
+  ownsofa1?: any;
+  ownsofa2?: any;
+  ownsofia?: any;
   ownspartanhelmet?: any;
-  ownspear?: any; // number
-  ownspear2?: any; // number
+  ownspear?: any;
+  ownspear2?: any;
   ownss?: any;
-  ownstaff?: any; // number
-  ownstaff2?: any; // number
+  ownstaff?: any;
+  ownstaff2?: any;
   ownstatue?: any;
   ownstatue2?: any;
-  ownstealth?: any; // boolean
-  ownstim?: any; // number
-  ownstima?: any; // number
-  ownstimb?: any; // number
-  ownstimb_cr?: any; // number
-  ownstring?: any; // number
-  ownsuit?: any; // number
+  ownstealth?: any;
+  ownstim?: any;
+  ownstima?: any;
+  ownstimb?: any;
+  ownstimb_cr?: any;
+  ownstring?: any;
+  ownsuit?: any;
   ownswg?: any;
-  ownsword?: any; // number
-  ownsword2?: any; // number
+  ownsword?: any;
+  ownsword2?: any;
   owntav?: any;
-  ownteddy?: any; // number
-  owntext2?: any; // number
-  owntools?: any; // number
+  ownteddy?: any;
+  owntext2?: any;
+  owntools?: any;
   owntori?: any;
   owntwins?: any;
-  ownwaki?: any; // number
-  ownwaki2?: any; // number
-  ownweave?: any; // boolean
-  ownwega?: any; // boolean
-  ownwhipstick?: any; // number
-  ownwhipstick2?: any; // number
+  ownwaki?: any;
+  ownwaki2?: any;
+  ownweave?: any;
+  ownwega?: any;
+  ownwhipstick?: any;
+  ownwhipstick2?: any;
   ownwmap?: any;
-  ownyouth?: any; // number
+  ownyouth?: any;
   ownzapin?: any;
-  paddedsoak?: any; // number
+  paddedsoak?: any;
   paddle?: any;
-  pain?: any; // number
+  pain?: any;
   pain_r?: any;
-  paineevent?: any; // number
-  palcred?: any; // number
-  palcredtot?: any; // number
+  paineevent?: any;
+  palcred?: any;
+  palcredtot?: any;
   palen1?: any;
   palen2?: any;
   palen3?: any;
@@ -3308,55 +3411,59 @@ export interface State {
   palloot3?: any;
   palloot4?: any;
   palloot5?: any;
-  panties?: any; // number
+  panties?: any;
   pantiespart?: any;
   pantiesrem?: any;
-  pantry?: any; // number
+  pantry?: any;
   pantryskill?: any;
-  pants?: any; // number
-  partiesheld?: any; // number
+  pants?: any;
+  partiesheld?: any;
   partsoc?: any;
   party1slave?: any;
-  partyactive?: any; // boolean
+  partyactive?: any;
   pass?: any;
-  passa?: any; // string
+  passa?: any;
   passae?: any;
   passage2?: any;
-  passionmake?: any; // boolean
-  passionsex?: any; // boolean
+  passionmake?: any;
+  passionsex?: any;
   passmake?: any;
   passon?: any;
+  pastres?: any;
+  patage?: any;
   patcher?: any;
-  pausemusic?: any; // boolean
+  patname?: any;
+  patname2?: any;
+  pausemusic?: any;
   payraid?: any;
-  pcFirstName?: any; // string
-  pcLastName?: any; // string
-  pcores?: any; // number
-  pcorescap?: any; // number
+  pcFirstName?: any;
+  pcLastName?: any;
+  pcores?: any;
+  pcorescap?: any;
   peltgive?: any;
-  pelts?: any; // number
+  pelts?: any;
   penetrateanal?: any;
   penetratepussy?: any;
   per1?: any;
   per2?: any;
   perfirst?: any;
-  performance?: any; // number
-  performance_at?: any; // number
-  performance_cr?: any; // number
+  performance?: any;
+  performance_at?: any;
+  performance_cr?: any;
   permdeb?: any;
-  persuadeagainsuccess?: any; // boolean
+  persuadeagainsuccess?: any;
   pfocus?: any;
-  phase1spec1?: any; // boolean
-  phase1spec2?: any; // boolean
-  phase1spec3?: any; // boolean
-  phase2spec1?: any; // boolean
-  phase2spec2?: any; // boolean
-  phase3spec1?: any; // boolean
-  phase3spec2?: any; // boolean
+  phase1spec1?: any;
+  phase1spec2?: any;
+  phase1spec3?: any;
+  phase2spec1?: any;
+  phase2spec2?: any;
+  phase3spec1?: any;
+  phase3spec2?: any;
   phorse?: any;
-  pic?: any; // number
+  pic?: any;
   picback?: any;
-  picking?: any; // boolean
+  picking?: any;
   pics?: any;
   piercho?: any;
   piper_para1?: any;
@@ -3371,13 +3478,13 @@ export interface State {
   piper_para9?: any;
   pirate1?: any;
   pirate2?: any;
-  pirate3?: any; // number
+  pirate3?: any;
   pirate4?: any;
   piratefight?: any;
   piratego?: any;
   piratehaggle?: any;
-  pistolcap?: any; // number
-  pistoleer?: any; // number
+  pistolcap?: any;
+  pistoleer?: any;
   pistolfire?: any;
   pl1hand?: any;
   pl1name?: any;
@@ -3396,13 +3503,13 @@ export interface State {
   place4?: any;
   place5?: any;
   place6?: any;
-  plasmacap?: any; // number
-  play?: any; // number
+  plasmacap?: any;
+  play?: any;
   playmus?: any;
   pleadingfear?: any;
-  plimp?: any; // array
+  plimp?: any;
   plop?: any;
-  plstock?: any; // number
+  plstock?: any;
   plugaway?: any;
   plunderpal?: any;
   plus?: any;
@@ -3412,36 +3519,36 @@ export interface State {
   poday?: any;
   pokeri?: any;
   pollapp?: any;
-  pollroll?: any; // number
-  pos?: any; // number
-  position?: any; // string
-  postcre?: any; // number
+  pollroll?: any;
+  pos?: any;
+  position?: any;
+  postcre?: any;
   pott?: any;
-  poutanal?: any; // boolean
+  poutanal?: any;
   poutass?: any;
-  poutlearn?: any; // number
-  poutmorepussy?: any; // boolean
-  poutnow?: any; // boolean
-  poutpussy?: any; // boolean
-  power_cyk?: any; // number
-  power_kym?: any; // number
-  pq?: any; // array
+  poutlearn?: any;
+  poutmorepussy?: any;
+  poutnow?: any;
+  poutpussy?: any;
+  power_cyk?: any;
+  power_kym?: any;
+  pq?: any;
   pquest?: any;
   pray?: any;
-  prayers?: any; // number
+  prayers?: any;
   prayin?: any;
-  prea?: any; // number
+  prea?: any;
   prefuck?: any;
-  pregage?: any; // number
-  pregnant?: any; // number
+  pregage?: any;
+  pregnant?: any;
   premusic?: any;
   preoraltime?: any;
   press1?: any;
   press2?: any;
   press3?: any;
   press4?: any;
-  prestcalc?: any; // boolean
-  priflecap?: any; // number
+  prestcalc?: any;
+  priflecap?: any;
   prisact?: any;
   prison?: any;
   pro?: any;
@@ -3450,18 +3557,18 @@ export interface State {
   procbirth?: any;
   procbondbirth?: any;
   prod?: any;
-  program?: any; // number
+  program?: any;
   programch?: any;
   promisedoral?: any;
   promod?: any;
-  prostdays?: any; // number
+  prostdays?: any;
   prosted?: any;
   prostgirl?: any;
   prostgirls?: any;
   prostgirls2?: any;
   prosti?: any;
-  prostloc?: any; // number
-  prostscore?: any; // number
+  prostloc?: any;
+  prostscore?: any;
   prowkill?: any;
   prowlerbh?: any;
   pt_cor?: any;
@@ -3474,96 +3581,99 @@ export interface State {
   pt_will?: any;
   punok?: any;
   pur?: any;
-  purefester?: any; // number
+  purefester?: any;
   pushcash?: any;
-  pussycred?: any; // boolean
+  pussycred?: any;
   pussycum?: any;
+  pussynoted?: any;
   pussynow?: any;
-  pussypart?: any; // string
-  pussyrounds?: any; // number
+  pussypart?: any;
+  pussyrounds?: any;
   pussyscene1?: any;
   pussyscene2?: any;
   pussyscene3?: any;
-  pussytime?: any; // number
-  pussytimetotal?: any; // number
-  pussywear?: any; // number
-  pussyxp?: any; // number
+  pussytime?: any;
+  pussytimetotal?: any;
+  pussywear?: any;
+  pussyxp?: any;
   putin?: any;
   qtech?: any;
-  quarter?: any; // number
-  quest1?: any; // number
+  quarter?: any;
+  quest1?: any;
   quest2?: any;
   quest_4y1?: any;
   quest_adora?: any;
-  quest_aes1?: any; // number
-  quest_aes10?: any; // number
-  quest_aes11?: any; // number
-  quest_aes2?: any; // number
-  quest_aes3?: any; // number
-  quest_aes4?: any; // number
+  quest_aes1?: any;
+  quest_aes10?: any;
+  quest_aes11?: any;
+  quest_aes2?: any;
+  quest_aes3?: any;
+  quest_aes4?: any;
   quest_aes4chname?: any;
-  quest_aes4loc?: any; // number
-  quest_aes4locdisplay?: any; // string
+  quest_aes4loc?: any;
+  quest_aes4locdisplay?: any;
   quest_aes4quest?: any;
-  quest_aes4reward?: any; // number
-  quest_aes4score?: any; // number
-  quest_aes4standing?: any; // number
-  quest_aes4task1?: any; // number
-  quest_aes4task2?: any; // number
-  quest_aes4task3?: any; // number
-  quest_aes4timer?: any; // number
-  quest_aes5?: any; // number
-  quest_aes6?: any; // number
-  quest_aes7?: any; // number
-  quest_aes8?: any; // number
-  quest_aes9?: any; // number
-  quest_aeslevel?: any; // number
+  quest_aes4reward?: any;
+  quest_aes4score?: any;
+  quest_aes4standing?: any;
+  quest_aes4task1?: any;
+  quest_aes4task2?: any;
+  quest_aes4task3?: any;
+  quest_aes4timer?: any;
+  quest_aes5?: any;
+  quest_aes6?: any;
+  quest_aes7?: any;
+  quest_aes8?: any;
+  quest_aes9?: any;
+  quest_aeslevel?: any;
   quest_ai?: any;
   quest_aim?: any;
   quest_amel?: any;
-  quest_aria?: any; // number
+  quest_aria?: any;
   quest_aria2?: any;
   quest_aria3?: any;
   quest_aria4?: any;
   quest_armand?: any;
   quest_ave?: any;
-  quest_baddy?: any; // number
+  quest_baddy?: any;
   quest_barrow?: any;
   quest_black?: any;
-  quest_book?: any; // number
+  quest_book?: any;
   quest_book2?: any;
   quest_book3?: any;
   quest_book4?: any;
-  quest_bro?: any; // number
+  quest_bro?: any;
   quest_bro2?: any;
   quest_bud?: any;
-  quest_cat?: any; // number
-  quest_catho1?: any; // number
-  quest_catho10?: any; // number
+  quest_cat?: any;
+  quest_catho1?: any;
+  quest_catho10?: any;
   quest_catho11?: any;
-  quest_catho12?: any; // number
-  quest_catho2?: any; // number
-  quest_catho3?: any; // number
-  quest_catho4?: any; // number
-  quest_catho5?: any; // number
-  quest_catho6?: any; // number
-  quest_catho7?: any; // number
-  quest_catho8?: any; // number
-  quest_catho9?: any; // number
+  quest_catho12?: any;
+  quest_catho2?: any;
+  quest_catho3?: any;
+  quest_catho4?: any;
+  quest_catho5?: any;
+  quest_catho6?: any;
+  quest_catho7?: any;
+  quest_catho8?: any;
+  quest_catho9?: any;
   quest_centi?: any;
   quest_clea?: any;
   quest_dengi?: any;
-  quest_dung?: any; // number
-  quest_ellen?: any; // number
+  quest_docres?: any;
+  quest_docscav?: any;
+  quest_dung?: any;
+  quest_ellen?: any;
   quest_ellie?: any;
   quest_freya?: any;
-  quest_guard?: any; // number
+  quest_guard?: any;
   quest_head?: any;
-  quest_hulk?: any; // number
+  quest_hulk?: any;
   quest_ill?: any;
-  quest_interro?: any; // number
+  quest_interro?: any;
   quest_interro2?: any;
-  quest_kah?: any; // number
+  quest_kah?: any;
   quest_kansas?: any;
   quest_lov?: any;
   quest_lovbull?: any;
@@ -3571,18 +3681,19 @@ export interface State {
   quest_mai?: any;
   quest_mich?: any;
   quest_miche?: any;
-  quest_missing?: any; // number
-  quest_ms?: any; // number
+  quest_missing?: any;
+  quest_ms?: any;
   quest_mstones?: any;
-  quest_nic?: any; // number
-  quest_oldone?: any; // number
+  quest_nic?: any;
+  quest_oldone?: any;
   quest_rach?: any;
   quest_reb?: any;
-  quest_reds?: any; // number
+  quest_reds?: any;
   quest_ring?: any;
-  quest_rosita?: any; // number
+  quest_rosita?: any;
   quest_rpal?: any;
-  quest_sera?: any; // number
+  quest_safranek?: any;
+  quest_sera?: any;
   quest_seve?: any;
   quest_seve2?: any;
   quest_seve3?: any;
@@ -3592,26 +3703,113 @@ export interface State {
   quest_smr?: any;
   quest_smrlate?: any;
   quest_space?: any;
-  quest_stacey?: any; // number
-  quest_stacey2?: any; // number
+  quest_stacey?: any;
+  quest_stacey2?: any;
   quest_staceyloc?: any;
-  quest_staceyname?: any; // string
+  quest_staceyname?: any;
   quest_swg?: any;
   quest_thedig?: any;
   quest_tori?: any;
-  quest_tut?: any; // number
-  quest_valerie?: any; // number
-  quest_valk?: any; // number
+  quest_tut?: any;
+  quest_valerie?: any;
+  quest_valk?: any;
   quest_velve?: any;
   quest_winton?: any;
   quest_yid?: any;
   questaria?: any;
-  questgo?: any; // number
+  questgo?: any;
   quickbj?: any;
+  quickmbj?: any;
+  raanaAmbushActive?: any;
+  raanaAmbushBypass?: any;
+  raanaAmbushDailyPenalty?: any;
+  raanaAmbushDestination?: any;
+  raanaAmbushDestinationWopos?: any;
+  raanaAmbushOrigin?: any;
+  raanaAmbushOriginWopos?: any;
+  raanaAmbushPenaltyDay?: any;
+  raanaAmbushStealthGain?: any;
+  raanaAmbushStealthSuccess?: any;
+  raanaAmbushTier?: any;
+  raanaAmbushVictoryProcessed?: any;
+  raanaAuctionSupplyAppliedV1689?: any;
+  raanaCaptDest?: any;
+  raanaCaptReturn?: any;
+  raanaCommanderAssignmentResult?: any;
+  raanaCommanderCandidate?: any;
+  raanaCommanderLastReport?: any;
+  raanaDiplomacyActor?: any;
+  raanaDiplomacyResult?: any;
+  raanaExpandedModulesV1677?: any;
+  raanaFactionExit?: any;
+  raanaFirstTitanAdding?: any;
+  raanaGarrisonReturn?: any;
+  raanaHeirEventV16143?: any;
+  raanaInfirmarySelectPage?: any;
+  raanaInfoNpc?: any;
+  raanaKahillRaidWorkerLoss?: any;
+  raanaKidnapNpcKey?: any;
+  raanaKidnapSlot?: any;
+  raanaLaraAutoLoot?: any;
+  raanaLaraBathInviteKeyV16130?: any;
+  raanaLaraBooksV1698?: any;
+  raanaLaraBusinessRollV1676?: any;
+  raanaLaraFirstDuelReward?: any;
+  raanaLaraOfferAcceptedV16122?: any;
+  raanaLaraRoute?: any;
+  raanaLaraTitfuckV16120?: any;
+  raanaMasterResult?: any;
+  raanaMasterTarget?: any;
+  raanaMerchantDaughterAdding?: any;
+  raanaMhBridgeActive?: any;
+  raanaMhBridgeCommitted?: any;
+  raanaMhBridgeGrade?: any;
+  raanaMhBridgeGroup?: any;
+  raanaMhBridgeMap?: any;
+  raanaMhBridgeSex?: any;
+  raanaMhBridgeSourceBed?: any;
+  raanaMhBridgeSourceSlot?: any;
+  raanaMhCellFurniture?: any;
+  raanaMhSavedManout?: any;
+  raanaMhSavedReturn?: any;
+  raanaMhSavedTaken?: any;
+  raanaMhSavedTakenUndefined?: any;
+  raanaMhSavedTakensl?: any;
+  raanaMhSavedWopos?: any;
+  raanaNeighbor?: any;
+  raanaNinaRescueRole?: any;
+  raanaNinaSkyguardExitPending?: any;
+  raanaSendoffAverage?: any;
+  raanaSendoffDest?: any;
+  raanaSendoffDone?: any;
+  raanaSendoffIncome?: any;
+  raanaSendoffLabel?: any;
+  raanaSendoffLoyaltyText?: any;
+  raanaSendoffName?: any;
+  raanaSendoffNpc?: any;
+  raanaSendoffReward?: any;
+  raanaSeraMineMenu?: any;
+  raanaSilfrenRaidWorkerLoss?: any;
+  raanaStreetCaught?: any;
+  raanaStreetControlPending?: any;
+  raanaStreetControlRolledDay?: any;
+  raanaStreetReportDay?: any;
+  raanaStreetWorkDay?: any;
+  raanaTitanAddictionExempt?: any;
+  raanaTitanCapFemaleSingleV1669?: any;
+  raanaTitanCapFemaleV1669?: any;
+  raanaTitanCapMaleSingleV1658?: any;
+  raanaTitanCapMaleV1658?: any;
+  raanaTitanLieutenantAdding?: any;
+  raanaVeraAdding?: any;
+  raanaVeraBusinessRollV1676?: any;
+  raanaYardChoiceGroup?: any;
+  raanaYardChoicePage?: any;
+  raanaYardChoiceRole?: any;
   rachpos?: any;
-  rackbusy?: any; // number
+  rackbusy?: any;
   radiation?: any;
-  raidch?: any; // number
+  raidch?: any;
   raidchance?: any;
   raidedfood?: any;
   raidedgold?: any;
@@ -3624,22 +3822,23 @@ export interface State {
   raidloot?: any;
   raidmar?: any;
   raidrepair?: any;
-  raien1?: any; // number
-  raien2?: any; // number
-  raien3?: any; // number
-  raien4?: any; // number
-  raien5?: any; // number
-  raien6?: any; // number
+  raien1?: any;
+  raien2?: any;
+  raien3?: any;
+  raien4?: any;
+  raien5?: any;
+  raien6?: any;
   raised?: any;
-  raistate?: any; // number
+  raistate?: any;
   ran?: any;
   ran_aca?: any;
   ran_acro?: any;
-  ran_admin?: any; // number
+  ran_admin?: any;
   ran_analxp?: any;
-  ran_aw?: any; // number
+  ran_armimp?: any;
+  ran_aw?: any;
   ran_beauty?: any;
-  ran_body?: any; // number
+  ran_body?: any;
   ran_charisma?: any;
   ran_dancing?: any;
   ran_deepxp?: any;
@@ -3647,34 +3846,39 @@ export interface State {
   ran_dex?: any;
   ran_discipline?: any;
   ran_domestic?: any;
+  ran_eyeimp?: any;
   ran_fame?: any;
   ran_garden?: any;
-  ran_height?: any; // number
+  ran_headimp?: any;
+  ran_healimp?: any;
+  ran_height?: any;
   ran_himp?: any;
   ran_int?: any;
   ran_kind?: any;
   ran_kissingxp?: any;
+  ran_legimp?: any;
   ran_lesbian?: any;
-  ran_likeanal?: any; // number
-  ran_likeoral?: any; // number
-  ran_likepussy?: any; // number
+  ran_likeanal?: any;
+  ran_likeoral?: any;
+  ran_likepussy?: any;
   ran_likesadist?: any;
   ran_masterlove?: any;
   ran_maxstamina?: any;
   ran_med?: any;
   ran_melee?: any;
   ran_occult?: any;
-  ran_oralwear?: any; // null
+  ran_oralwear?: any;
   ran_oralxp?: any;
   ran_per?: any;
   ran_prest?: any;
   ran_prostscore?: any;
   ran_pussy?: any;
-  ran_pussywear?: any; // null
+  ran_pussywear?: any;
   ran_pussyxp?: any;
   ran_ranged?: any;
   ran_scarefactor?: any;
-  ran_singing?: any; // number
+  ran_seximp?: any;
+  ran_singing?: any;
   ran_str?: any;
   ran_survival?: any;
   ran_taint?: any;
@@ -3689,9 +3893,10 @@ export interface State {
   ran_traitanal?: any;
   ran_traitartisan?: any;
   ran_traitatt?: any;
+  ran_traitber?: any;
   ran_traitbrat?: any;
   ran_traitbrawler?: any;
-  ran_traitbreed?: any; // number
+  ran_traitbreed?: any;
   ran_traitcompany?: any;
   ran_traitcrack?: any;
   ran_traitdaddy?: any;
@@ -3701,14 +3906,14 @@ export interface State {
   ran_traitemo?: any;
   ran_traitextro?: any;
   ran_traitfem?: any;
-  ran_traitfrigid?: any; // number
+  ran_traitfrigid?: any;
   ran_traitgstar?: any;
   ran_traitin?: any;
   ran_traitjaded?: any;
   ran_traitjester?: any;
   ran_traitmal?: any;
   ran_traitman?: any;
-  ran_traitmanhunter?: any; // number
+  ran_traitmanhunter?: any;
   ran_traitmat?: any;
   ran_traitmental?: any;
   ran_traitmusic?: any;
@@ -3730,7 +3935,7 @@ export interface State {
   ran_traitstima?: any;
   ran_traitsu?: any;
   ran_traitsub?: any;
-  ran_traitsweet?: any; // number
+  ran_traitsweet?: any;
   ran_traittech?: any;
   ran_traittrad?: any;
   ran_traitun?: any;
@@ -3743,18 +3948,18 @@ export interface State {
   ran_we?: any;
   ran_weight?: any;
   ran_willpower?: any;
-  ranan?: any; // number
+  ranan?: any;
   randen?: any;
-  randesc?: any; // number
-  randomroll?: any; // number
+  randesc?: any;
+  randomroll?: any;
   randomsex?: any;
-  ranged?: any; // number
-  ranged_at?: any; // number
-  ranged_cr?: any; // number
-  rangedbonus?: any; // number
-  rangedequip?: any; // boolean
+  ranged?: any;
+  ranged_at?: any;
+  ranged_cr?: any;
+  rangedbonus?: any;
+  rangedequip?: any;
   ranna?: any;
-  rannpc?: any; // number
+  rannpc?: any;
   ranop?: any;
   ranop2?: any;
   ranroll?: any;
@@ -3786,50 +3991,49 @@ export interface State {
   rebpro?: any;
   rebspec?: any;
   rebspecial?: any;
-  reden1?: any; // number
-  reden2?: any; // number
+  reden1?: any;
+  reden2?: any;
   redend?: any;
-  redsen0?: any; // number
-  redsen1?: any; // number
-  redsen2?: any; // number
-  redsen3?: any; // number
-  redspec1?: any; // number
-  redspec2?: any; // number
-  redspoi?: any; // number
+  redsen0?: any;
+  redsen1?: any;
+  redsen2?: any;
+  redsen3?: any;
+  redspec1?: any;
+  redspec2?: any;
+  redspoi?: any;
   redthw?: any;
   redtidewar?: any;
-  redtigerroll?: any; // number
-  redtigers?: any; // number
+  redtigerroll?: any;
+  redtigers?: any;
   reducecor?: any;
   refresh?: any;
   refreshdone?: any;
   refuse?: any;
-  refuse1?: any; // boolean
-  refuse10?: any; // boolean
-  refuse11?: any; // boolean
-  refuse2?: any; // boolean
-  refuse3?: any; // boolean
+  refuse1?: any;
+  refuse10?: any;
+  refuse11?: any;
+  refuse2?: any;
+  refuse3?: any;
   refuse3b?: any;
-  refuse4?: any; // boolean
-  refuse5?: any; // boolean
-  refuse6?: any; // boolean
-  refuse6b?: any; // boolean
-  refuse7?: any; // boolean
-  refuse7b?: any; // boolean
-  refuse7c?: any; // boolean
-  refuse8?: any; // boolean
-  refuse8a?: any; // boolean
-  refuse9?: any; // boolean
-  refuseclass?: any; // boolean
-  refusedanalvirgin?: any; // boolean
+  refuse4?: any;
+  refuse5?: any;
+  refuse6?: any;
+  refuse6b?: any;
+  refuse7?: any;
+  refuse7b?: any;
+  refuse7c?: any;
+  refuse8?: any;
+  refuse8a?: any;
+  refuse9?: any;
+  refuseclass?: any;
+  refusedanalvirgin?: any;
   refusedsug?: any;
-  refusedvirgin?: any; // boolean
+  refusedvirgin?: any;
   refusehook?: any;
-  refuseoral?: any; // boolean
-  refuseshower?: any; // boolean
-  refusestool?: any; // boolean
+  refuseoral?: any;
+  refuseshower?: any;
+  refusestool?: any;
   regest?: any;
-  regularjobs?: any; // boolean
   rel2?: any;
   rel4?: any;
   rel5?: any;
@@ -3846,26 +4050,26 @@ export interface State {
   relat7?: any;
   relat8?: any;
   relat9?: any;
-  relations?: any; // array
-  relats?: any; // array
+  relations?: any;
+  relats?: any;
   release?: any;
   reli?: any;
-  relsound?: any; // number
+  relsound?: any;
   relsuc?: any;
-  relwinds?: any; // number
-  rem?: any; // number
-  remfusion?: any; // number
-  remhulc?: any; // number
+  relwinds?: any;
+  rem?: any;
+  remfusion?: any;
+  remhulc?: any;
   remhulcparts?: any;
   removeall?: any;
-  removebutt?: any; // boolean
+  removebutt?: any;
   removetag?: any;
   removethis?: any;
   rempass?: any;
-  remspace?: any; // number
+  remspace?: any;
   renamenpc?: any;
   repairevent?: any;
-  repairfester?: any; // number
+  repairfester?: any;
   repairhouse?: any;
   repairtext?: any;
   repeatcom?: any;
@@ -3873,19 +4077,21 @@ export interface State {
   report?: any;
   report_npc?: any;
   resadd?: any;
+  resetot?: any;
+  resetotsuccess?: any;
   resmanage?: any;
-  respect?: any; // number
+  respect?: any;
   respectgain?: any;
-  respro?: any; // number
-  respro2?: any; // number
+  respro?: any;
+  respro2?: any;
   restplace?: any;
-  retainer?: any; // number
+  retainer?: any;
   retfromms?: any;
   retreatrounds?: any;
-  return?: any; // string
-  returned?: any; // number
+  return?: any;
+  returned?: any;
   returnpas?: any;
-  revitalch?: any; // boolean
+  revitalch?: any;
   revitaltake?: any;
   reward?: any;
   rheablood?: any;
@@ -3895,13 +4101,13 @@ export interface State {
   rheatalk2?: any;
   rheatype?: any;
   ridden?: any;
-  rifle50cap?: any; // number
-  riflecap?: any; // number
+  rifle50cap?: any;
+  riflecap?: any;
   rifleshot?: any;
   ringturns?: any;
   riteday?: any;
   roamroll?: any;
-  roamroll2?: any; // number
+  roamroll2?: any;
   rob?: any;
   robert?: any;
   rollingsave?: any;
@@ -3909,47 +4115,50 @@ export interface State {
   roobus?: any;
   rooparty?: any;
   ros?: any;
-  rosita_story?: any; // number
-  round?: any; // number
+  rosenasay?: any;
+  rosita_story?: any;
+  round?: any;
   roundgo?: any;
-  rpgnight?: any; // number
+  rpgnight?: any;
   s3?: any;
   sadista?: any;
   sadistevent?: any;
-  sadisuggest?: any; // boolean
+  sadisuggest?: any;
+  safranek?: any;
   saidass?: any;
   saidbeer?: any;
   saidbondlady?: any;
   saidfear?: any;
   saidfear2?: any;
   saidgood?: any;
-  saidnaked?: any; // number
-  saidpout?: any; // number
+  saidnaked?: any;
+  saidpout?: any;
   saidweather?: any;
-  salarycheck?: any; // boolean
-  salbutt?: any; // number
-  sandman?: any; // array
-  sandman2?: any; // number
-  sats?: any; // object
-  satslaves?: any; // number
+  salarycheck?: any;
+  salbutt?: any;
+  sandman?: any;
+  sandman2?: any;
+  sats?: any;
+  satslaves?: any;
   saved?: any;
   savedesc3?: any;
-  savelevel?: any; // number
-  savetop?: any; // number
-  sawarena?: any; // number
+  savelevel?: any;
+  savetop?: any;
+  sawarena?: any;
   sawbook?: any;
-  sawcrystal?: any; // boolean
-  sawdoctor?: any; // number
-  sawdragon?: any; // boolean
+  sawcrystal?: any;
+  sawdoctor?: any;
+  sawdragon?: any;
+  sawhospital?: any;
   sawhurt?: any;
-  sawmichy?: any; // boolean
-  sawmona?: any; // number
-  sawne?: any; // boolean
-  sawnikas?: any; // number
-  sawpond?: any; // boolean
-  sawshrine?: any; // boolean
+  sawmichy?: any;
+  sawmona?: any;
+  sawne?: any;
+  sawnikas?: any;
+  sawpond?: any;
+  sawshrine?: any;
   sawvoidmonster?: any;
-  sawwatery?: any; // boolean
+  sawwatery?: any;
   say0?: any;
   say1?: any;
   say2?: any;
@@ -3959,23 +4168,23 @@ export interface State {
   say6?: any;
   say66?: any;
   saybad?: any;
-  saydirt?: any; // number
+  saydirt?: any;
   sayevent?: any;
   saying?: any;
   saynow?: any;
   scare?: any;
-  scarefactor?: any; // number
+  scarefactor?: any;
   scarefactor_l?: any;
-  scars?: any; // number
+  scars?: any;
   scaving?: any;
   scene?: any;
   schem?: any;
   scifight?: any;
   scolding?: any;
   scoreview?: any;
-  scrap?: any; // number
-  scrapdeal?: any; // number
-  scrapplace?: any; // number
+  scrap?: any;
+  scrapdeal?: any;
+  scrapplace?: any;
   sdsadsa?: any;
   seagulls?: any;
   seat?: any;
@@ -3983,8 +4192,8 @@ export interface State {
   second?: any;
   secretblock?: any;
   seddown?: any;
-  sedpos?: any; // number
-  sedrounds?: any; // number
+  sedpos?: any;
+  sedrounds?: any;
   seeall?: any;
   seestuff?: any;
   sellfurn?: any;
@@ -3993,7 +4202,7 @@ export interface State {
   sellsteel?: any;
   selltext?: any;
   sellweapon?: any;
-  semenswallowed?: any; // number
+  semenswallowed?: any;
   senatedis?: any;
   senatexp?: any;
   sentipray?: any;
@@ -4002,113 +4211,118 @@ export interface State {
   serafight1?: any;
   serafight2?: any;
   serafight3?: any;
-  serafort?: any; // string
+  serafort?: any;
   seraslaves?: any;
   serasword?: any;
   serawait?: any;
-  serfsay?: any; // number
-  setsalary?: any; // boolean
+  serfsay?: any;
+  setsalary?: any;
   setstart?: any;
+  sevdisp?: any;
   sevefirstask?: any;
   sex?: any;
-  sexacts?: any; // boolean
+  sexacts?: any;
   sexeffect?: any;
-  sexfeel?: any; // number
+  sexfeel?: any;
   sexfocus?: any;
   sexoffer?: any;
   sexscene?: any;
   sexyfeel?: any;
-  shamefixer?: any; // boolean
-  shave?: any; // number
-  shewashit?: any; // boolean
-  shiftend?: any; // boolean
+  shamefixer?: any;
+  shave?: any;
+  shewashit?: any;
+  shiftend?: any;
   ship?: any;
-  shotguncap?: any; // number
-  shouseclear?: any; // boolean
-  showapp?: any; // number
+  shotguncap?: any;
+  shouseclear?: any;
+  showapp?: any;
   showarielle?: any;
   showbe?: any;
-  showea?: any; // number
+  showea?: any;
   showerblockcum?: any;
-  showered?: any; // boolean
+  showered?: any;
   showeth?: any;
   showethnu?: any;
-  showgate?: any; // boolean
+  showgate?: any;
   showletteri?: any;
   showloot?: any;
-  shownum?: any; // boolean
+  shownum?: any;
   showpoints?: any;
   showslaves?: any;
   showstudy?: any;
   showteach?: any;
   showtext?: any;
   showvelve?: any;
-  shrooms?: any; // number
+  shrooms?: any;
   shundrink?: any;
   shungamb?: any;
   shuttleh?: any;
   signingmc?: any;
   signingslave?: any;
-  silfen1?: any; // number
-  silfen2?: any; // number
-  silfen3?: any; // number
-  silfen4?: any; // number
-  silfen5?: any; // number
+  silfen1?: any;
+  silfen2?: any;
+  silfen3?: any;
+  silfen4?: any;
+  silfen5?: any;
   silfgo?: any;
-  silver?: any; // number
-  silvercap?: any; // number
-  silverore?: any; // number
+  silkleafchecker?: any;
+  silver?: any;
+  silvercap?: any;
+  silverore?: any;
+  sip?: any;
   siren?: any;
   sirenbook?: any;
-  skillbo?: any; // number
-  skillroll?: any; // number
-  skillroll2?: any; // number
-  skincap?: any; // number
-  skins?: any; // number
+  skillbo?: any;
+  skillroll?: any;
+  skillroll2?: any;
+  skincap?: any;
+  skins?: any;
   skye_disp?: any;
   skyecash?: any;
   skyehere?: any;
   skyevent?: any;
-  skyguard_disp?: any; // number
+  skyguard_disp?: any;
   skyhere?: any;
-  sl_starving?: any; // boolean
+  skypat?: any;
+  sl_starving?: any;
   slapping?: any;
   slaprest?: any;
   slaprest2?: any;
   slav?: any;
   slave1party?: any;
   slave1pos?: any;
-  slave1state?: any; // number
+  slave1state?: any;
   slave2active?: any;
-  slave2state?: any; // number
-  slave_roos?: any; // number
+  slave2state?: any;
+  slave_roos?: any;
   slavecalc?: any;
   slavecash?: any;
   slavechange?: any;
   slavedelcom?: any;
+  slaveevent?: any;
   slavefighting?: any;
   slavefought?: any;
-  slaveha?: any; // string
+  slaveha?: any;
   slavehere?: any;
   slavemiss?: any;
   slaveprice?: any;
   slaveround?: any;
-  slavetest?: any; // number
+  slavetest?: any;
   slavetold?: any;
-  sleep?: any; // number
-  sleeps?: any; // boolean
+  sleep?: any;
+  sleeps?: any;
   slesc?: any;
-  sllost?: any; // number
-  slot?: any; // array
-  slot10?: any; // number
-  slot11?: any; // number
-  slot12?: any; // number
-  slot13?: any; // number
+  sllost?: any;
+  slot?: any;
+  slot10?: any;
+  slot11?: any;
+  slot12?: any;
+  slot13?: any;
   slot7?: any;
   slot8?: any;
   slote?: any;
-  slres2?: any; // boolean
-  slwon?: any; // number
+  slres2?: any;
+  slwon?: any;
   smith?: any;
   smraria?: any;
   smrariasay1?: any;
@@ -4125,7 +4339,7 @@ export interface State {
   smugweber?: any;
   socbad?: any;
   socgood?: any;
-  sofafinger?: any; // number
+  sofafinger?: any;
   sofiaspecial?: any;
   softstair?: any;
   softstairs?: any;
@@ -4137,30 +4351,30 @@ export interface State {
   sonname?: any;
   sonnames?: any;
   sorry?: any;
-  sounds?: any; // boolean
+  sounds?: any;
   spaceclue1?: any;
   spacehorror?: any;
   spaceland?: any;
   spaceloot1?: any;
   spaceloot2?: any;
-  spanking?: any; // boolean
-  spankmarks?: any; // number
+  spanking?: any;
+  spankmarks?: any;
   spankmarks_r?: any;
   spankwho?: any;
-  speacts?: any; // boolean
-  spearcap?: any; // number
+  speacts?: any;
+  spearcap?: any;
   specialcombat?: any;
   specialpussysex?: any;
-  specialsex?: any; // boolean
-  specom?: any; // number
+  specialsex?: any;
+  specom?: any;
   speedkids?: any;
-  speloot?: any; // number
+  speloot?: any;
   spendlibtime?: any;
-  spherehp?: any; // number
+  spherehp?: any;
   spinningran?: any;
-  spokensex?: any; // number
-  staart?: any; // number
-  stable?: any; // number
+  spokensex?: any;
+  staart?: any;
+  stable?: any;
   staceyabom?: any;
   staceyane?: any;
   staceykey1?: any;
@@ -4169,63 +4383,63 @@ export interface State {
   staceykey4?: any;
   staceymonster?: any;
   staceysec?: any;
-  staceyspec1?: any; // number
-  staceyspec2?: any; // number
-  staceyspec3?: any; // number
+  staceyspec1?: any;
+  staceyspec2?: any;
+  staceyspec3?: any;
   staffcap?: any;
   stairs?: any;
   stam0?: any;
-  stampoints?: any; // number
+  stampoints?: any;
   standing?: any;
   starep?: any;
-  stargaze?: any; // number
-  startcheck?: any; // boolean
+  stargaze?: any;
+  startcheck?: any;
   starting?: any;
   startnight?: any;
   startseal?: any;
   startshowering?: any;
-  stasex?: any; // number
-  state?: any; // number
-  statespagenpc?: any; // number
-  statpage?: any; // number
+  stasex?: any;
+  state?: any;
+  statespagenpc?: any;
+  statpage?: any;
   status9?: any;
-  stealth?: any; // number
-  stealthsoak?: any; // number
-  steel?: any; // number
-  steelcap?: any; // number
+  stealth?: any;
+  stealthsoak?: any;
+  steel?: any;
+  steelcap?: any;
   stepsin?: any;
-  stimcapa?: any; // number
-  stimcapb?: any; // number
+  stimcapa?: any;
+  stimcapb?: any;
   stimcheck2?: any;
-  stimcontrol?: any; // array
+  stimcontrol?: any;
   stimmed?: any;
-  stimming?: any; // number
-  stokkeband1?: any; // number
-  stokkeband2?: any; // number
-  stokkeband3?: any; // number
-  stokkeband4?: any; // number
-  stokkeband5?: any; // number
-  stokkechar?: any; // number
-  stokkeen1?: any; // number
-  stokkeen2?: any; // number
-  stokkeen3?: any; // number
-  stokkeen4?: any; // number
+  stimming?: any;
+  stokkeband1?: any;
+  stokkeband2?: any;
+  stokkeband3?: any;
+  stokkeband4?: any;
+  stokkeband5?: any;
+  stokkechar?: any;
+  stokkeen1?: any;
+  stokkeen2?: any;
+  stokkeen3?: any;
+  stokkeen4?: any;
   stokkeen4holder?: any;
-  stokkeen5?: any; // number
-  stokkeen6?: any; // number
-  stokkescav?: any; // number
-  stokkespec1?: any; // boolean
-  stokkespec2?: any; // number
+  stokkeen5?: any;
+  stokkeen6?: any;
+  stokkescav?: any;
+  stokkespec1?: any;
+  stokkespec2?: any;
   stokkespec3?: any;
-  stokkespec4?: any; // number
+  stokkespec4?: any;
   stokkespec87?: any;
-  stokkewall?: any; // number
-  stoolbusy?: any; // number
+  stokkewall?: any;
+  stoolbusy?: any;
   stoool?: any;
   stop?: any;
   stopage?: any;
   stoparena?: any;
-  stopcheck?: any; // boolean
+  stopcheck?: any;
   stopeth?: any;
   stopfromfollow?: any;
   stoploop?: any;
@@ -4236,172 +4450,172 @@ export interface State {
   stopwife?: any;
   storegirlid?: any;
   stormchild?: any;
-  stralsund?: any; // number
-  strength?: any; // number
-  stress?: any; // number
-  string1?: any; // number
+  stralsund?: any;
+  strength?: any;
+  stress?: any;
+  string1?: any;
   string1b?: any;
-  string2?: any; // number
+  string2?: any;
   string2b?: any;
-  string3?: any; // number
+  string3?: any;
   string3b?: any;
-  string4?: any; // number
+  string4?: any;
   string4b?: any;
   strippedsl?: any;
   stripping?: any;
   stroke?: any;
+  strykercap?: any;
   studyraxior?: any;
   sucsoc?: any;
-  suggest_factor?: any; // number
-  suggestcon?: any; // boolean
-  suggestdone?: any; // boolean
+  suggest_factor?: any;
+  suggestcon?: any;
+  suggestdone?: any;
   suggestroll?: any;
-  suggestsuccess?: any; // number
+  suggestsuccess?: any;
   sultanroom?: any;
   sultansleep?: any;
   superhealth?: any;
   superior?: any;
-  survival?: any; // number
-  survival_at?: any; // number
-  survival_cr?: any; // number
-  swag?: any; // number
-  swagcap?: any; // number
-  swampen?: any; // boolean
+  survival?: any;
+  survival_at?: any;
+  survival_cr?: any;
+  swag?: any;
+  swagcap?: any;
+  swampen?: any;
   swampen1?: any;
   swampen2?: any;
   swampen3?: any;
   swampen4?: any;
   swampen5?: any;
-  swampen6?: any; // number
-  swampen7?: any; // number
-  swampen8?: any; // number
-  swampking?: any; // number
+  swampen6?: any;
+  swampen7?: any;
+  swampen8?: any;
+  swampking?: any;
   swamploot1?: any;
   swamploot2?: any;
-  swamploot3?: any; // number
-  swamploot4?: any; // number
+  swamploot3?: any;
+  swamploot4?: any;
   swampsay1?: any;
-  swampsay2?: any; // number
-  swampsay3?: any; // number
-  swampsay4?: any; // number
-  swamptribe?: any; // number
+  swampsay2?: any;
+  swampsay3?: any;
+  swampsay4?: any;
+  swamptribe?: any;
   swgbull?: any;
   swgloot1?: any;
   swgloot2?: any;
   swgloot3?: any;
   swgloot4?: any;
   swollowit?: any;
-  swordcap?: any; // number
+  swordcap?: any;
   swordhit2?: any;
   tac?: any;
   tact?: any;
-  tailmeat?: any; // number
+  tailmeat?: any;
   take?: any;
-  takeage?: any; // number
-  takebody?: any; // number
-  takecomb?: any; // number
+  takeage?: any;
+  takebody?: any;
+  takecomb?: any;
   takeeff?: any;
-  takeid?: any; // number
+  takeid?: any;
   takeloot?: any;
-  taken?: any; // object
-  takensl?: any; // number
+  taken?: any;
+  takensl?: any;
   takeslaves?: any;
   takeslot?: any;
   takevirgin?: any;
-  takewear?: any; // number
-  takewill?: any; // number
-  talk1?: any; // boolean
-  talk1b?: any; // boolean
-  talk2?: any; // boolean
-  talk2b?: any; // boolean
-  talk3?: any; // boolean
-  talk3b?: any; // boolean
-  talk4?: any; // boolean
-  talk5?: any; // boolean
-  talk5b?: any; // boolean
+  takewear?: any;
+  takewill?: any;
+  talk1?: any;
+  talk1b?: any;
+  talk2?: any;
+  talk2b?: any;
+  talk3?: any;
+  talk3b?: any;
+  talk4?: any;
+  talk5?: any;
+  talk5b?: any;
   talkars?: any;
-  talkchores?: any; // boolean
+  talkchores?: any;
   talkedslave?: any;
   talkingquest?: any;
   talkround?: any;
-  talksex?: any; // boolean
+  talksex?: any;
   tancwor?: any;
-  tavactions?: any; // number
+  tavactions?: any;
   tavernroom?: any;
   taxrate?: any;
   taye?: any;
   taye2?: any;
   tcc?: any;
-  teacher?: any; // number
+  teacher?: any;
   teacherch?: any;
   tear?: any;
-  tech?: any; // number
-  tech_at?: any; // number
-  tech_cr?: any; // number
-  techbook1?: any; // number
-  techbook2?: any; // number
-  techbook3?: any; // number
-  techbook4?: any; // number
-  techbook5?: any; // number
+  tech?: any;
+  tech_at?: any;
+  tech_cr?: any;
+  techbook1?: any;
+  techbook2?: any;
+  techbook3?: any;
+  techbook4?: any;
+  techbook5?: any;
   techbook6?: any;
   techer?: any;
-  techmod?: any; // number
+  techmod?: any;
   techup?: any;
   teeny?: any;
   tellmission?: any;
   tempfem?: any;
   templin?: any;
-  tempsadist?: any; // boolean
+  tempsadist?: any;
   tempsleep?: any;
-  tempstamina?: any; // number
+  tempstamina?: any;
   tempstamina_l?: any;
-  tendmaster?: any; // boolean
-  tendswag?: any; // number
+  tendmaster?: any;
+  tendswag?: any;
   tenduse?: any;
-  tenoint?: any; // boolean
+  tenoint?: any;
   termlevel?: any;
   terrorkilledsg?: any;
   terrormonster?: any;
   terrorsound?: any;
-  test11?: any; // number
-  testar?: any; // number
-  testbug?: any; // boolean
+  testar?: any;
+  testbug?: any;
   testernpc?: any;
   testfire?: any;
   testing1?: any;
   testing2?: any;
-  testprice?: any; // number
+  testprice?: any;
   testserver?: any;
   testsound?: any;
   testtroop?: any;
-  textile?: any; // number
+  textile?: any;
   tfish?: any;
   tgoods?: any;
   tgoodsamount?: any;
-  theft1?: any; // boolean
-  theft2?: any; // boolean
+  theft1?: any;
+  theft2?: any;
   thetrip?: any;
   thrash?: any;
   threatfirst?: any;
   throatcum?: any;
   throatrounds?: any;
   thump?: any;
-  ticket?: any; // number
-  tied?: any; // boolean
-  tillparty?: any; // number
+  ticket?: any;
+  tied?: any;
+  tillparty?: any;
   timeheld?: any;
   timeheldroll?: any;
   timparty?: any;
-  tipping?: any; // boolean
+  tipping?: any;
   tips?: any;
-  tired?: any; // boolean
-  title?: any; // number
+  tired?: any;
+  title?: any;
   titlechange?: any;
   to?: any;
-  tobacco?: any; // number
+  tobacco?: any;
   todung?: any;
   toldjerk?: any;
-  toobig?: any; // boolean
+  toobig?: any;
   tookazuk?: any;
   tookbody?: any;
   tookbro?: any;
@@ -4421,144 +4635,152 @@ export interface State {
   tookwine?: any;
   toolong?: any;
   top?: any;
-  topless?: any; // boolean
+  topless?: any;
   topprice?: any;
   toricheck?: any;
   torilov?: any;
   torimeat?: any;
   torimom?: any;
   torisay?: any;
-  toshitea?: any; // number
-  totfact?: any; // number
-  totfood?: any; // number
+  toshitea?: any;
+  totfact?: any;
+  totfood?: any;
   totgain?: any;
   toti?: any;
-  totleather?: any; // number
-  totmeat?: any; // number
-  totpelt?: any; // number
-  totskin?: any; // number
-  totswagin?: any; // number
+  totleather?: any;
+  totmeat?: any;
+  totpelt?: any;
+  totskin?: any;
+  totswagin?: any;
   tpic?: any;
-  trainboost?: any; // number
-  trained?: any; // number
+  trainboost?: any;
+  trained?: any;
   trainer?: any;
-  traitadvoc?: any; // number
-  traitaggro?: any; // number
-  traitammo?: any; // number
-  traitatt?: any; // number
-  traitbrawler?: any; // number
-  traitcrack?: any; // number
-  traitdaddy?: any; // number
-  traitdelicate?: any; // number
-  traitdom?: any; // number
-  traitextro?: any; // number
-  traitfem?: any; // number
-  traitfrigid?: any; // number
-  traitjaded?: any; // number
-  traitmat?: any; // number
-  traitmental?: any; // number
-  traitnerd?: any; // number
-  traitnymfo?: any; // number
-  traitoralfix?: any; // number
-  traitperf?: any; // number
-  traitperv?: any; // number
-  traitpure?: any; // number
-  traitrel?: any; // number
+  traitadvoc?: any;
+  traitaggro?: any;
+  traitammo?: any;
+  traitatt?: any;
+  traitbrawler?: any;
+  traitcrack?: any;
+  traitdaddy?: any;
+  traitdelicate?: any;
+  traitdom?: any;
+  traitextro?: any;
+  traitfem?: any;
+  traitfrigid?: any;
+  traitjaded?: any;
+  traitmat?: any;
+  traitmental?: any;
+  traitnerd?: any;
+  traitnymfo?: any;
+  traitoralfix?: any;
+  traitperf?: any;
+  traitperv?: any;
+  traitpure?: any;
+  traitrel?: any;
   traits?: any;
   traitsList?: any;
-  traitscav?: any; // number
-  traitshame?: any; // number
-  traitsize?: any; // number
-  traitspagenpc?: any; // number
-  traitstarlet?: any; // number
-  traitsub?: any; // number
-  traitsweet?: any; // number
-  traittech?: any; // number
-  traittough?: any; // number
-  traitvanilla?: any; // number
-  traitwarrior?: any; // number
-  traitwild?: any; // number
-  traitwork?: any; // number
+  traitscav?: any;
+  traitshame?: any;
+  traitsize?: any;
+  traitspagenpc?: any;
+  traitstarlet?: any;
+  traitsub?: any;
+  traitsweet?: any;
+  traittech?: any;
+  traittough?: any;
+  traitvanilla?: any;
+  traitwarrior?: any;
+  traitwild?: any;
+  traitwork?: any;
   trance?: any;
-  transsy?: any; // boolean
-  travel?: any; // number
+  transsy?: any;
+  travel?: any;
   travelbarhide?: any;
   treattime?: any;
   treespec?: any;
   tried?: any;
-  troop_cyk?: any; // number
-  troop_kym?: any; // number
-  troop_sky?: any; // number
+  troop_cyk?: any;
+  troop_kym?: any;
+  troop_sky?: any;
   troopshow?: any;
   troopshow2?: any;
   troopshow3?: any;
   troopshow4?: any;
-  truls?: any; // number
-  trulsnote?: any; // number
+  truls?: any;
+  trulsnote?: any;
   trycha?: any;
-  tryingplug?: any; // number
+  tryingplug?: any;
   tryplug?: any;
   tscav?: any;
   tuned?: any;
-  tuner?: any; // number
+  tuner?: any;
   tunnelhealth?: any;
-  tut?: any; // number
-  tutorial?: any; // number
+  tut?: any;
+  tutorial?: any;
   twomoons?: any;
-  ubody?: any; // number
-  ubodypart?: any; // string
+  ubody?: any;
+  ubodypart?: any;
   uncheck?: any;
   undeadinf?: any;
   undress?: any;
   undressbug?: any;
-  undressed?: any; // boolean
+  undressed?: any;
   unsetter?: any;
-  upact?: any; // number
+  upact?: any;
   upaction?: any;
-  upgrade?: any; // boolean
-  upgrade2?: any; // boolean
+  upgrade?: any;
+  upgrade2?: any;
   upgrade3?: any;
   upgradecommand?: any;
-  upmercs?: any; // boolean
+  upmercs?: any;
   upmich?: any;
-  urchevent?: any; // number
+  urchevent?: any;
   urchinkill?: any;
   urchready?: any;
-  usefc?: any; // array
-  useguard?: any; // number
-  usehounds?: any; // number
-  usemyself?: any; // number
+  usefc?: any;
+  useguard?: any;
+  usehounds?: any;
+  usemyself?: any;
   useonce?: any;
   useshrine?: any;
-  uwlakstudy?: any; // boolean
+  uwlakstudy?: any;
   val?: any;
   valkname?: any;
   valknames?: any;
   valksay1?: any;
-  valksay2?: any; // number
-  valkspec1?: any; // number
-  valkspec2?: any; // number
+  valksay2?: any;
+  valkspec1?: any;
+  valkspec2?: any;
   vallaspris?: any;
   valperv?: any;
-  velve?: any; // array
-  ver?: any; // number
+  velve?: any;
+  ver?: any;
   videos?: any;
+  viewimps?: any;
   viewocc?: any;
   viewraxior?: any;
   viewst?: any;
-  virgin?: any; // boolean
-  virgincancel?: any; // boolean
-  virgindildo?: any; // number
+  viewstudents?: any;
+  virgin?: any;
+  virgincancel?: any;
+  virgindildo?: any;
   virginialost?: any;
   virginiasay?: any;
-  virginrounds?: any; // number
+  virginrounds?: any;
   virgintime?: any;
-  virgintimetotal?: any; // number
+  virgintimetotal?: any;
   voidbeast?: any;
   voidbeast2?: any;
   voidbeastdef?: any;
   voidfiend?: any;
-  vol?: any; // number
+  vol?: any;
+  vote1?: any;
+  vote2?: any;
+  vote3?: any;
+  vote4?: any;
+  vote5?: any;
+  vote6?: any;
   w_afraid?: any;
   w_analwear?: any;
   w_arousal?: any;
@@ -4587,7 +4809,7 @@ export interface State {
   w_likesadist?: any;
   w_masterlove?: any;
   w_maxstamina?: any;
-  w_naked?: any; // boolean
+  w_naked?: any;
   w_nipir?: any;
   w_nipplewear?: any;
   w_oralwear?: any;
@@ -4615,16 +4837,16 @@ export interface State {
   w_wh?: any;
   w_willpower?: any;
   wait_kym?: any;
-  wakicap?: any; // number
-  walk?: any; // number
-  walker?: any; // number
-  walkerinvest?: any; // number
+  wakicap?: any;
+  walk?: any;
+  walker?: any;
+  walkerinvest?: any;
   waltbus?: any;
   walthire?: any;
-  wantgift?: any; // number
+  wantgift?: any;
   wardrobe?: any;
   warning?: any;
-  warpoints?: any; // number
+  warpoints?: any;
   washcancel?: any;
   washcockrounds?: any;
   washmaster?: any;
@@ -4634,48 +4856,48 @@ export interface State {
   watchdooro?: any;
   watchfinal?: any;
   watertravel?: any;
-  wateryen1?: any; // number
+  wateryen1?: any;
   wateryen2?: any;
-  wateryen3?: any; // number
-  wateryen4?: any; // number
-  wateryspec1?: any; // number
-  wateryspec2?: any; // number
+  wateryen3?: any;
+  wateryen4?: any;
+  wateryspec1?: any;
+  wateryspec2?: any;
   wateryspec3?: any;
   wateryspec4?: any;
   wcafe?: any;
   wcash?: any;
   weaponadd?: any;
-  weatherini?: any; // boolean
-  weatherroll?: any; // number
-  weavesoak?: any; // number
-  wegacap?: any; // number
-  wegasoak?: any; // number
+  weatherini?: any;
+  weatherroll?: any;
+  weavesoak?: any;
+  wegacap?: any;
+  wegasoak?: any;
   wentair?: any;
   wentdowndeep?: any;
   wenttosed?: any;
-  westen1?: any; // number
-  westen2?: any; // number
-  westen3?: any; // number
-  westraiders?: any; // number
-  wf?: any; // number
+  westen1?: any;
+  westen2?: any;
+  westen3?: any;
+  westraiders?: any;
+  wf?: any;
   what?: any;
   wheel?: any;
-  wheelnw1?: any; // number
-  whipmarks?: any; // number
-  whipping?: any; // boolean
+  wheelnw1?: any;
+  whipmarks?: any;
+  whipping?: any;
   whippingass?: any;
-  whipskill?: any; // number
-  whipskill_at?: any; // number
-  whipskill_cr?: any; // number
+  whipskill?: any;
+  whipskill_at?: any;
+  whipskill_cr?: any;
   wifefocus?: any;
   wifename?: any;
   wifesedcheck?: any;
   willdeath?: any;
   willp?: any;
-  willpower?: any; // number
+  willpower?: any;
   willpower_l?: any;
   wiltontalk?: any;
-  wine?: any; // number
+  wine?: any;
   winecap?: any;
   winpic?: any;
   wins?: any;
@@ -4686,36 +4908,36 @@ export interface State {
   withdrawmill?: any;
   withdrawmine?: any;
   withdrawpage?: any;
-  wives?: any; // number
+  wives?: any;
   wolf?: any;
   wolf2first?: any;
   wolflast?: any;
   wolfletter2?: any;
   wolfm?: any;
   woman?: any;
-  woncombat?: any; // boolean
-  wood?: any; // number
-  woodcap?: any; // number
-  wopos?: any; // number
-  workbook?: any; // number
-  workcarp?: any; // number
+  woncombat?: any;
+  wood?: any;
+  woodcap?: any;
+  wopos?: any;
+  workbook?: any;
+  workcarp?: any;
   workchange?: any;
   workchange2?: any;
   workdevi?: any;
-  workfester?: any; // number
-  workgolden?: any; // number
+  workfester?: any;
+  workgolden?: any;
   worknika?: any;
-  workroll?: any; // number
+  workroll?: any;
   workroo?: any;
   workwalton?: any;
   worldstart?: any;
   wpbefore?: any;
   wpchange?: any;
   wpic?: any;
-  wploot1?: any; // number
-  wploot2?: any; // number
-  wpname1?: any; // string
-  wpname2?: any; // string
+  wploot1?: any;
+  wploot2?: any;
+  wpname1?: any;
+  wpname2?: any;
   wpshow?: any;
   wreden?: any;
   wrest?: any;
@@ -4724,8 +4946,8 @@ export interface State {
   wroolbus?: any;
   wrooleat?: any;
   wroolgrowl?: any;
-  wroolpack1?: any; // number
-  wroolpack2?: any; // number
+  wroolpack1?: any;
+  wroolpack2?: any;
   wsex?: any;
   yidtalk?: any;
   zeph?: any;

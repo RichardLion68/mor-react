@@ -67,7 +67,9 @@ export default function p_MyTav() {
                   if (t.tavi.reserved1 === 0) {
                     if (t.tavi.sex === 0) {
                       text('Waitress');
-                      if (t.tavi.girlid === t.barmaidran) {
+                      if (t.tavi.raanaFirstTitan === true) {
+                        t.laraBarmaid119 = true;
+                      } else if (t.tavi.girlid === t.barmaidran) {
                         t.barmaidpic = t.tavi.girlid;
                       }
                     } else {
@@ -193,7 +195,15 @@ export default function p_MyTav() {
           }
         });
         el('div', { class: 'pic' }, () => {
-          if (t.barmaidpic >= 1) {
+          if (t.laraBarmaid119 === true && (t.barmaidpic === undefined || t.barmaidpic < 1)) {
+            text(' ');
+            if (s.faction.ikaanos.corruption <= 79) {
+              html(' <img src="setup.raanaLaraScenePicV16119(&quot;barmaid.jpg&quot;, &quot;Home/bar1.jpg&quot;)"> ');
+            } else {
+              html(' <img src="setup.raanaLaraScenePicV16119(&quot;barmaid2.jpg&quot;, &quot;Home/bar1.jpg&quot;)"> ');
+            }
+            text(' ');
+          } else if (t.barmaidpic >= 1) {
             text(' ');
             if (s.faction.ikaanos.corruption <= 79) {
               text(' ');

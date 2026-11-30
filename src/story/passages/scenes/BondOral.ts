@@ -13,6 +13,20 @@ export default function p_BondOral() {
   s.chance = s.mastercharm;
   text(' ');
   s.chance -= s.skillroll;
+  text('  ');
+  if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+    text(' ');
+    if (s.masterwill < t.npc.willpower) {
+      text(' ');
+      s.chance -= 100;
+      text(' ');
+    } else if (s.masterwill < t.npc.willpower + 40) {
+      text(' ');
+      s.chance -= 30;
+      text(' ');
+    }
+    text(' ');
+  }
   text(' ');
   if (s.likesadist >= 40) {
     s.chance += 80;
@@ -45,7 +59,7 @@ export default function p_BondOral() {
     s.chance += 15;
   }
   text(' ');
-  if (s.traitpure >= 75) {
+  if (t.npc.traitpure >= 75) {
     s.chance -= 15;
   }
   text(' ');
@@ -354,7 +368,9 @@ export default function p_BondOral() {
         text(' ');
         s.masterlove -= 2;
         text(' ');
-        s.happiness -= 1;
+        if (t.npc.traitjaded <= 49) {
+          s.happiness -= 1;
+        }
         text(' ');
         s.oralwear += 2;
         text(' ');
@@ -625,7 +641,11 @@ export default function p_BondOral() {
         text(' ');
         s.masterlove -= 2;
         text(' ');
-        s.happiness -= 2;
+        if (t.npc.traitjaded <= 49) {
+          s.happiness -= 2;
+        } else {
+          s.happiness -= 1;
+        }
         text(' ');
         s.likeoral -= 3;
         text(' ');

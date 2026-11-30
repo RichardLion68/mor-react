@@ -155,12 +155,8 @@ export default function p_ThreeEngine() {
               t.smrthree = true;
               text(' ');
             }
-            text(' ');
-            t.excuseme = true;
             text('  ');
             if (t.npc.girlid === 56 && t.other.girlid === 45) {
-              text(' ');
-              t.excuseme2 = true;
               text(' ');
               t.three = 'three6';
               text(' ');
@@ -175,6 +171,82 @@ export default function p_ThreeEngine() {
               t.pos = 'b';
               text(' ');
               t.brothree = true;
+              text(' ');
+            }
+            text('  ');
+            if (t.npc.girlid === 2 && t.other.girlid === 50) {
+              text(' ');
+              t.three = 'three7';
+              text(' ');
+              if (s.npc.av2.willpower >= 15 || s.npc.av50.willpower >= 15) {
+                t.badcop = true;
+              }
+              text(' ');
+            }
+            text(' ');
+            if (t.npc.girlid === 50 && t.other.girlid === 2) {
+              text(' ');
+              t.three = 'three7';
+              text(' ');
+              t.pos = 'b';
+              text(' ');
+              if (s.npc.av2.willpower >= 15 || s.npc.av50.willpower >= 15) {
+                t.badcop = true;
+              }
+              text(' ');
+            }
+            text('  ');
+            if (t.npc.girlid === 13 && t.other.girlid === 12) {
+              text(' ');
+              t.three = 'three8';
+              text(' ');
+              t.catmai = true;
+              text(' ');
+            }
+            text(' ');
+            if (t.npc.girlid === 12 && t.other.girlid === 13) {
+              text(' ');
+              t.three = 'three8';
+              text(' ');
+              t.pos = 'b';
+              text(' ');
+              t.catmai = true;
+              text(' ');
+            }
+            text('  ');
+            if (t.npc.girlid === 17 && t.other.girlid === 209) {
+              text(' ');
+              t.three = 'three9';
+              text(' ');
+              t.aifar = true;
+              text(' ');
+            }
+            text(' ');
+            if (t.npc.girlid === 209 && t.other.girlid === 17) {
+              text(' ');
+              t.three = 'three9';
+              text(' ');
+              t.pos = 'b';
+              text(' ');
+              t.aifar = true;
+              text(' ');
+            }
+            text('  ');
+            if (t.npc.girlid === 42 && t.other.girlid === 218) {
+              text(' ');
+              t.three = 'three10';
+              text(' ');
+              t.toricel = true;
+              text(' ');
+            }
+            text(' ');
+            if (t.npc.girlid === 218 && t.other.girlid === 42) {
+              text(' ');
+              t.three = 'three10';
+              text(' ');
+              t.pos = 'b';
+              text(' ');
+              t.toricel = true;
               text(' ');
             }
             text('  ');
@@ -218,6 +290,11 @@ export default function p_ThreeEngine() {
               t.fromthres += 80;
             }
             text(' ');
+            if (t.npc.willpower <= 4) {
+              s.chance += 40;
+              t.fromthres += 40;
+            }
+            text(' ');
             if (t.npc.traitperv >= 60) {
               s.chance += 20;
             }
@@ -232,9 +309,17 @@ export default function p_ThreeEngine() {
                 });
                 el('div', { class: 'green' }, () => {
                   if (s.chance >= 90) {
-                    text(' Ecstatic! ');
+                    text(' Ecstatic');
+                    if (t.npc.lesbian <= 19 && t.npc.likesadist <= 59) {
+                      text(' (from obedience)');
+                    }
+                    text('! ');
                   } else if (s.chance >= 70) {
-                    text(' Eager! ');
+                    text(' Eager');
+                    if (t.npc.lesbian <= 19 && t.npc.likesadist <= 59) {
+                      text(' (from obedience)');
+                    }
+                    text('! ');
                   } else if (s.chance >= 40) {
                     text(' Accepting! ');
                   } else if (s.chance >= 10) {
@@ -287,6 +372,10 @@ export default function p_ThreeEngine() {
                       text(' ');
                       if (t.other.willpower <= 4 || t.other.likesadist >= 60) {
                         s.chance2 += 80;
+                      }
+                      text(' ');
+                      if (t.other.willpower <= 4) {
+                        s.chance2 += 40;
                       }
                       text(' ');
                       if (t.other.traitperv >= 60) {
@@ -380,6 +469,30 @@ export default function p_ThreeEngine() {
                               }
                               if (t.npc.girlid === 45) {
                                 s.others.push(56);
+                              }
+                              if (t.npc.girlid === 2) {
+                                s.others.push(50);
+                              }
+                              if (t.npc.girlid === 50) {
+                                s.others.push(2);
+                              }
+                              if (t.npc.girlid === 12) {
+                                s.others.push(13);
+                              }
+                              if (t.npc.girlid === 13) {
+                                s.others.push(12);
+                              }
+                              if (t.npc.girlid === 17) {
+                                s.others.push(209);
+                              }
+                              if (t.npc.girlid === 209) {
+                                s.others.push(17);
+                              }
+                              if (t.npc.girlid === 42) {
+                                s.others.push(218);
+                              }
+                              if (t.npc.girlid === 218) {
+                                s.others.push(42);
                               }
                               el('div', { class: 'ab1 lighthover' }, () => {
                                 if (s.others.includes(t.other.girlid)) {
@@ -571,6 +684,30 @@ export default function p_ThreeEngine() {
                               }
                               if (t.npc.girlid === 45) {
                                 s.others.push(56);
+                              }
+                              if (t.npc.girlid === 2) {
+                                s.others.push(50);
+                              }
+                              if (t.npc.girlid === 50) {
+                                s.others.push(2);
+                              }
+                              if (t.npc.girlid === 12) {
+                                s.others.push(13);
+                              }
+                              if (t.npc.girlid === 13) {
+                                s.others.push(12);
+                              }
+                              if (t.npc.girlid === 17) {
+                                s.others.push(209);
+                              }
+                              if (t.npc.girlid === 209) {
+                                s.others.push(17);
+                              }
+                              if (t.npc.girlid === 42) {
+                                s.others.push(218);
+                              }
+                              if (t.npc.girlid === 218) {
+                                s.others.push(42);
                               }
                               el('div', { class: 'ab1 lighthover' }, () => {
                                 if (s.others.includes(t.other.girlid)) {

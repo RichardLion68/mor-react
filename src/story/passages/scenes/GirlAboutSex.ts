@@ -1226,6 +1226,10 @@ export default function p_GirlAboutSex() {
       text(' ');
     }
     text(' ');
+    if (t.angermod >= 3 && (t.npc.willpower <= 0 || t.npc.traitjaded >= 75)) {
+      t.angermod -= 2;
+    }
+    text(' ');
     if (t.angermod >= 1 && t.cumsatisfied !== true) {
       html('<br><br>');
       show(s.girlnames, '$girlnames');
@@ -1286,6 +1290,17 @@ export default function p_GirlAboutSex() {
     s.chance = s.likeoral;
     text(' ');
     s.chance -= s.skillroll;
+    text('  ');
+    if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+      text(' ');
+      if (s.masterwill < t.npc.willpower) {
+        s.chance -= 100;
+        text(' ');
+      } else if (s.masterwill < t.npc.willpower + 40) {
+        s.chance -= 30;
+        text(' ');
+      }
+    }
     text(' ');
     if (s.willpower >= 1) {
       s.chance -= s.willpower;
@@ -1373,7 +1388,25 @@ export default function p_GirlAboutSex() {
       text(' ');
     }
     text(' ');
-    t.oral = true;
+    t.event = true;
+    text(' ');
+    s.chance += s.afraid;
+    text(' ');
+    if (s.afraid >= 10) {
+      s.chance += 20;
+    }
+    text(' ');
+    if (s.afraid >= 10 && s.willpower <= 19) {
+      s.chance += 40;
+    }
+    text(' ');
+    if (s.afraid >= 20) {
+      s.chance += 20;
+    }
+    text(' ');
+    if (s.afraid >= 30) {
+      s.chance += 50;
+    }
     text(' ');
     if (s.mastercharm <= 20) {
       s.chance -= 10;
@@ -1564,7 +1597,7 @@ export default function p_GirlAboutSex() {
     text(' ');
     if (s.chance <= 0 && s.willpower >= 1 && s.washcockrounds === 1) {
       text(' ');
-      t.oral = true;
+      t.event = true;
       text(' ');
       include('Fail');
       html('<br><br><strong>The girl refuses to obey!</strong><br><br>');
@@ -1734,7 +1767,7 @@ export default function p_GirlAboutSex() {
       text(' ');
       if (s.washmaster !== true) {
         text(' ');
-        t.oral = true;
+        t.event = true;
         text(' ');
         include('Success');
         html('<br><br><strong>The girl agrees to your proposal.</strong><br><br>');

@@ -98,7 +98,7 @@ export default function p_SlaveInfo() {
                     text('Atheist.');
                   }
                   text(' ');
-                  if (s.ran_traitrel === 2) {
+                  if (s.ran_traitrel === 2 || s.ran_traitrel === 3) {
                     text('CTM.');
                   }
                   text(' ');
@@ -131,7 +131,7 @@ export default function p_SlaveInfo() {
                   }
                   text(' ');
                   if (s.ran_traitrel === 11) {
-                    text('Disciplie of Adem.');
+                    text('Dagosa cult.');
                   }
                   text(' ');
                   if (s.ran_traitrel === 12) {
@@ -183,8 +183,12 @@ export default function p_SlaveInfo() {
                     html('Artisan<br>');
                   }
                   text('  ');
-                  if (s.ran_traitatt >= 1) {
+                  if (s.ran_traitatt >= 5) {
                     html('Attention whore<br>');
+                  }
+                  text('  ');
+                  if (s.ran_traitber >= 1) {
+                    html('Berserker<br>');
                   }
                   text('  ');
                   if (s.ran_traitaggro >= 75) {
@@ -259,7 +263,7 @@ export default function p_SlaveInfo() {
                     html('Materialistic<br>');
                   }
                   text('  ');
-                  if (s.ran_traitmental >= 1) {
+                  if (s.ran_traitmental >= 50) {
                     html('Mentally challenged<br>');
                   }
                   text(' ');
@@ -355,7 +359,7 @@ export default function p_SlaveInfo() {
                     html('Traditionalist<br>');
                   }
                   text('  ');
-                  if (s.ran_traitun >= 1) {
+                  if (s.ran_traitun >= 75) {
                     html('Unbreakable<br>');
                   }
                   text('  ');

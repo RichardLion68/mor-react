@@ -1,5 +1,5 @@
 // Migrated from Twine passage "GirlCheck" (tags: nobr).
-import { include, s, t, text, values } from '../../api';
+import { include, s, setup, t, text, values } from '../../api';
 
 export const meta = { name: 'GirlCheck', tags: ['nobr'] };
 
@@ -464,4 +464,5 @@ export default function p_GirlCheck() {
   if (t.npcs <= 127 && s.ownannex2 === true) {
     t.okadd = true;
   }
+  t.okadd = setup.raanaGarrisonHasHouseSlotV1673();
 }

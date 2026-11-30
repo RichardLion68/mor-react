@@ -946,10 +946,32 @@ export default function p_PartyTexts2() {
             text(
               'But an influx of drugs, an unhealthy number of orgasms, and a primal submissive force that causes her legs to shiver, somehow manage to stimulate her immensely and pull her deeper down the well of depravity. ',
             );
+            for (t.mai of values(s.npc)) {
+              text(' ');
+              if (t.mainatt === t.mai.girlid && t.mainatt_girlname === t.mai.girlname) {
+                t.mai.likesadist += 4;
+                html('<br><br>');
+                show(t.mai.girlnames, '_mai.girlnames');
+                html(' <strong>Corruption (+4)</strong> has increased! ');
+              }
+              text(' ');
+            }
+            text(' ');
           } else {
             text(
-              "The final bout leaves her severely exhausted, but you're almost certain that she's had at least one orgasm during the ordeal. This might've affected her Corruption to a smaller degree.",
+              "The final bout leaves her severely exhausted, but you're almost certain that she's had at least one orgasm during the ordeal. This might've affected her Corruption to a smaller degree. ",
             );
+            for (t.mai of values(s.npc)) {
+              text(' ');
+              if (t.mainatt === t.mai.girlid && t.mainatt_girlname === t.mai.girlname) {
+                t.mai.likesadist += 1;
+                html('<br><br>');
+                show(t.mai.girlnames, '_mai.girlnames');
+                html(' <strong>Corruption (+1)</strong> has increased! ');
+              }
+              text(' ');
+            }
+            text(' ');
           }
           text(' ');
         } else {

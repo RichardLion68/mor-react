@@ -1,5 +1,5 @@
 // Migrated from Twine passage "EventEngine" (tags: no-transition gray).
-import { action, el, goto, html, image, include, link, random, s, show, t, text } from '../../api';
+import { action, el, goto, html, image, include, link, random, s, setup, show, t, text } from '../../api';
 import { addmins } from '../../widgets';
 
 export const meta = { name: 'EventEngine', tags: ['no-transition', 'gray'] };
@@ -195,6 +195,15 @@ export default function p_EventEngine() {
                     s.inside = false;
                     s.city = true;
                   });
+                  if (
+                    t.npc.raanaFirstTitan === true &&
+                    t.npc.age >= 18 &&
+                    t.npc.raanaLaraQuestV1696 !== undefined &&
+                    t.npc.raanaLaraQuestV1696.stage === 'completed'
+                  ) {
+                    html('<br>');
+                    link('A scenic detour', 'RaanaLaraScenicWalk1');
+                  }
                 } else {
                   html('<p class="usedpass">A walk in the city</p>');
                 }
@@ -282,10 +291,16 @@ export default function p_EventEngine() {
                 t.blockprop === undefined
               ) {
                 text(' ');
-                link('Propose marriage', 'QuestRoom', () => {
-                  s.questgo = 19;
-                  s.adpos = 0;
-                });
+                if (!setup.raanaLaraPendingV1699(t.npc)) {
+                  if (t.npc.title !== 901) {
+                    link('Propose marriage', 'QuestRoom', () => {
+                      s.questgo = 19;
+                      s.adpos = 0;
+                    });
+                  } else {
+                    html('<p class="usedpass">Revoke the Heir title before proposing marriage.</p>');
+                  }
+                }
                 text(' ');
               }
               text(' ');

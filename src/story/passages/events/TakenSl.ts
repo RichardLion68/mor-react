@@ -102,6 +102,10 @@ export default function p_TakenSl() {
         s.takeid = s.capmaleid;
         text(' ');
       }
+      text('  ');
+      if (s.takeid === 375) {
+        t.name = 'Ronan Harker';
+      }
       text(' ');
       s.takebody = 6;
       text(' ');
@@ -201,7 +205,58 @@ export default function p_TakenSl() {
     if (s.dd === 1) {
       text(' ');
       if (s.takeslaves === 1) {
+        text('   ');
+        if (s.takeid === 372) {
+          text(' ');
+          t.md = setup.raanaMerchantDaughterProfileV1608();
+          text(' ');
+          t.name = 'Rescued girl';
+          text(' ');
+          s.takewear = 1;
+          text(' ');
+          s.takewill = t.md.willpower;
+          text(' ');
+          s.takecomb = t.md.melee;
+          text(' ');
+          s.takebody = t.md.body;
+          text(' ');
+          s.takeage = 14;
+          text(' ');
+        }
         text('  ');
+        if (s.takeid === 376) {
+          text(' ');
+          t.vera = setup.raanaVeraKestrelV1617();
+          text(' ');
+          t.name = 'Vera Kestrel';
+          text(' ');
+          s.takewear = 0;
+          s.takewill = t.vera.stats.willpower;
+          text(' ');
+          s.takecomb = t.vera.stats.ranged;
+          s.takebody = t.vera.body;
+          s.takeage = t.vera.age;
+          text(' ');
+        }
+        text('  ');
+        if (s.takeid === 371) {
+          text(' ');
+          t.ft = setup.raanaNeighborFirstTitanV1606();
+          text(' ');
+          t.name = 'Lara Veyr';
+          text(' ');
+          s.takewear = 0;
+          text(' ');
+          s.takewill = t.ft.willpower;
+          text(' ');
+          s.takecomb = t.ft.melee;
+          text(' ');
+          s.takebody = 2;
+          text(' ');
+          s.takeage = t.ft.age;
+          text(' ');
+        }
+        text(' ');
         if (s.takeid === 203) {
           text('  ');
           t.name = s.capnamefemale[s.capind1];
@@ -528,6 +583,43 @@ export default function p_TakenSl() {
       text(' ');
       s.taken.slot1.id = s.takeid;
       text(' ');
+      if (s.combat >= 44 && s.combat <= 48) {
+        s.taken.slot1.raanaCompany = 'Urban Titans';
+      } else {
+        s.taken.slot1.raanaCompany = null;
+      }
+      text('  ');
+      if (
+        (s.combat === 44 ||
+          s.combat === 45 ||
+          s.combat === 46 ||
+          s.combat === 48 ||
+          s.combat === 92 ||
+          s.combat === 93 ||
+          s.combat === 94) &&
+        s.takeslaves === 2
+      ) {
+        text(' ');
+        s.taken.slot1.raanaTitanAddictionV1658 = setup.raanaTitanReadCaptureV1658(s.dd, s.capind2);
+        text(' ');
+      } else if (
+        s.combat === 44 ||
+        s.combat === 45 ||
+        s.combat === 46 ||
+        s.combat === 48 ||
+        s.combat === 92 ||
+        s.combat === 93 ||
+        s.combat === 94
+      ) {
+        if (s.takeslaves === 1) {
+          s.taken.slot1.raanaTitanAddictionV1658 = setup.raanaTitanReadFemaleCaptureV1669(s.dd, s.capind1);
+        } else {
+          s.taken.slot1.raanaTitanAddictionV1658 = null;
+        }
+      } else {
+        s.taken.slot1.raanaTitanAddictionV1658 = null;
+      }
+      text(' ');
       t.stop = true;
       text(' ');
     }
@@ -549,6 +641,43 @@ export default function p_TakenSl() {
       s.taken.slot2.body = s.takebody;
       text(' ');
       s.taken.slot2.id = s.takeid;
+      text(' ');
+      if (s.combat >= 44 && s.combat <= 48) {
+        s.taken.slot2.raanaCompany = 'Urban Titans';
+      } else {
+        s.taken.slot2.raanaCompany = null;
+      }
+      text(' ');
+      if (
+        (s.combat === 44 ||
+          s.combat === 45 ||
+          s.combat === 46 ||
+          s.combat === 48 ||
+          s.combat === 92 ||
+          s.combat === 93 ||
+          s.combat === 94) &&
+        s.takeslaves === 2
+      ) {
+        text(' ');
+        s.taken.slot2.raanaTitanAddictionV1658 = setup.raanaTitanReadCaptureV1658(s.dd, s.capind2);
+        text(' ');
+      } else if (
+        s.combat === 44 ||
+        s.combat === 45 ||
+        s.combat === 46 ||
+        s.combat === 48 ||
+        s.combat === 92 ||
+        s.combat === 93 ||
+        s.combat === 94
+      ) {
+        if (s.takeslaves === 1) {
+          s.taken.slot2.raanaTitanAddictionV1658 = setup.raanaTitanReadFemaleCaptureV1669(s.dd, s.capind1);
+        } else {
+          s.taken.slot2.raanaTitanAddictionV1658 = null;
+        }
+      } else {
+        s.taken.slot2.raanaTitanAddictionV1658 = null;
+      }
       text(' ');
       t.stop = true;
       text(' ');
@@ -572,6 +701,43 @@ export default function p_TakenSl() {
       text(' ');
       s.taken.slot3.id = s.takeid;
       text(' ');
+      if (s.combat >= 44 && s.combat <= 48) {
+        s.taken.slot3.raanaCompany = 'Urban Titans';
+      } else {
+        s.taken.slot3.raanaCompany = null;
+      }
+      text(' ');
+      if (
+        (s.combat === 44 ||
+          s.combat === 45 ||
+          s.combat === 46 ||
+          s.combat === 48 ||
+          s.combat === 92 ||
+          s.combat === 93 ||
+          s.combat === 94) &&
+        s.takeslaves === 2
+      ) {
+        text(' ');
+        s.taken.slot3.raanaTitanAddictionV1658 = setup.raanaTitanReadCaptureV1658(s.dd, s.capind2);
+        text(' ');
+      } else if (
+        s.combat === 44 ||
+        s.combat === 45 ||
+        s.combat === 46 ||
+        s.combat === 48 ||
+        s.combat === 92 ||
+        s.combat === 93 ||
+        s.combat === 94
+      ) {
+        if (s.takeslaves === 1) {
+          s.taken.slot3.raanaTitanAddictionV1658 = setup.raanaTitanReadFemaleCaptureV1669(s.dd, s.capind1);
+        } else {
+          s.taken.slot3.raanaTitanAddictionV1658 = null;
+        }
+      } else {
+        s.taken.slot3.raanaTitanAddictionV1658 = null;
+      }
+      text(' ');
       t.stop = true;
       text(' ');
     }
@@ -593,6 +759,43 @@ export default function p_TakenSl() {
       s.taken.slot4.body = s.takebody;
       text(' ');
       s.taken.slot4.id = s.takeid;
+      text(' ');
+      if (s.combat >= 44 && s.combat <= 48) {
+        s.taken.slot4.raanaCompany = 'Urban Titans';
+      } else {
+        s.taken.slot4.raanaCompany = null;
+      }
+      text(' ');
+      if (
+        (s.combat === 44 ||
+          s.combat === 45 ||
+          s.combat === 46 ||
+          s.combat === 48 ||
+          s.combat === 92 ||
+          s.combat === 93 ||
+          s.combat === 94) &&
+        s.takeslaves === 2
+      ) {
+        text(' ');
+        s.taken.slot4.raanaTitanAddictionV1658 = setup.raanaTitanReadCaptureV1658(s.dd, s.capind2);
+        text(' ');
+      } else if (
+        s.combat === 44 ||
+        s.combat === 45 ||
+        s.combat === 46 ||
+        s.combat === 48 ||
+        s.combat === 92 ||
+        s.combat === 93 ||
+        s.combat === 94
+      ) {
+        if (s.takeslaves === 1) {
+          s.taken.slot4.raanaTitanAddictionV1658 = setup.raanaTitanReadFemaleCaptureV1669(s.dd, s.capind1);
+        } else {
+          s.taken.slot4.raanaTitanAddictionV1658 = null;
+        }
+      } else {
+        s.taken.slot4.raanaTitanAddictionV1658 = null;
+      }
       text(' ');
       t.stop = true;
       text(' ');
@@ -616,6 +819,43 @@ export default function p_TakenSl() {
       text(' ');
       s.taken.slot5.id = s.takeid;
       text(' ');
+      if (s.combat >= 44 && s.combat <= 48) {
+        s.taken.slot5.raanaCompany = 'Urban Titans';
+      } else {
+        s.taken.slot5.raanaCompany = null;
+      }
+      text(' ');
+      if (
+        (s.combat === 44 ||
+          s.combat === 45 ||
+          s.combat === 46 ||
+          s.combat === 48 ||
+          s.combat === 92 ||
+          s.combat === 93 ||
+          s.combat === 94) &&
+        s.takeslaves === 2
+      ) {
+        text(' ');
+        s.taken.slot5.raanaTitanAddictionV1658 = setup.raanaTitanReadCaptureV1658(s.dd, s.capind2);
+        text(' ');
+      } else if (
+        s.combat === 44 ||
+        s.combat === 45 ||
+        s.combat === 46 ||
+        s.combat === 48 ||
+        s.combat === 92 ||
+        s.combat === 93 ||
+        s.combat === 94
+      ) {
+        if (s.takeslaves === 1) {
+          s.taken.slot5.raanaTitanAddictionV1658 = setup.raanaTitanReadFemaleCaptureV1669(s.dd, s.capind1);
+        } else {
+          s.taken.slot5.raanaTitanAddictionV1658 = null;
+        }
+      } else {
+        s.taken.slot5.raanaTitanAddictionV1658 = null;
+      }
+      text(' ');
       t.stop = true;
       text(' ');
     }
@@ -637,6 +877,43 @@ export default function p_TakenSl() {
       s.taken.slot6.body = s.takebody;
       text(' ');
       s.taken.slot6.id = s.takeid;
+      text(' ');
+      if (s.combat >= 44 && s.combat <= 48) {
+        s.taken.slot6.raanaCompany = 'Urban Titans';
+      } else {
+        s.taken.slot6.raanaCompany = null;
+      }
+      text(' ');
+      if (
+        (s.combat === 44 ||
+          s.combat === 45 ||
+          s.combat === 46 ||
+          s.combat === 48 ||
+          s.combat === 92 ||
+          s.combat === 93 ||
+          s.combat === 94) &&
+        s.takeslaves === 2
+      ) {
+        text(' ');
+        s.taken.slot6.raanaTitanAddictionV1658 = setup.raanaTitanReadCaptureV1658(s.dd, s.capind2);
+        text(' ');
+      } else if (
+        s.combat === 44 ||
+        s.combat === 45 ||
+        s.combat === 46 ||
+        s.combat === 48 ||
+        s.combat === 92 ||
+        s.combat === 93 ||
+        s.combat === 94
+      ) {
+        if (s.takeslaves === 1) {
+          s.taken.slot6.raanaTitanAddictionV1658 = setup.raanaTitanReadFemaleCaptureV1669(s.dd, s.capind1);
+        } else {
+          s.taken.slot6.raanaTitanAddictionV1658 = null;
+        }
+      } else {
+        s.taken.slot6.raanaTitanAddictionV1658 = null;
+      }
       text(' ');
       t.stop = true;
       text(' ');
@@ -662,6 +939,43 @@ export default function p_TakenSl() {
         text(' ');
         s.taken.slot7.id = s.takeid;
         text(' ');
+        if (s.combat >= 44 && s.combat <= 48) {
+          s.taken.slot7.raanaCompany = 'Urban Titans';
+        } else {
+          s.taken.slot7.raanaCompany = null;
+        }
+        text(' ');
+        if (
+          (s.combat === 44 ||
+            s.combat === 45 ||
+            s.combat === 46 ||
+            s.combat === 48 ||
+            s.combat === 92 ||
+            s.combat === 93 ||
+            s.combat === 94) &&
+          s.takeslaves === 2
+        ) {
+          text(' ');
+          s.taken.slot7.raanaTitanAddictionV1658 = setup.raanaTitanReadCaptureV1658(s.dd, s.capind2);
+          text(' ');
+        } else if (
+          s.combat === 44 ||
+          s.combat === 45 ||
+          s.combat === 46 ||
+          s.combat === 48 ||
+          s.combat === 92 ||
+          s.combat === 93 ||
+          s.combat === 94
+        ) {
+          if (s.takeslaves === 1) {
+            s.taken.slot7.raanaTitanAddictionV1658 = setup.raanaTitanReadFemaleCaptureV1669(s.dd, s.capind1);
+          } else {
+            s.taken.slot7.raanaTitanAddictionV1658 = null;
+          }
+        } else {
+          s.taken.slot7.raanaTitanAddictionV1658 = null;
+        }
+        text(' ');
         t.stop = true;
         text(' ');
       }
@@ -684,6 +998,43 @@ export default function p_TakenSl() {
         text(' ');
         s.taken.slot8.id = s.takeid;
         text(' ');
+        if (s.combat >= 44 && s.combat <= 48) {
+          s.taken.slot8.raanaCompany = 'Urban Titans';
+        } else {
+          s.taken.slot8.raanaCompany = null;
+        }
+        text(' ');
+        if (
+          (s.combat === 44 ||
+            s.combat === 45 ||
+            s.combat === 46 ||
+            s.combat === 48 ||
+            s.combat === 92 ||
+            s.combat === 93 ||
+            s.combat === 94) &&
+          s.takeslaves === 2
+        ) {
+          text(' ');
+          s.taken.slot8.raanaTitanAddictionV1658 = setup.raanaTitanReadCaptureV1658(s.dd, s.capind2);
+          text(' ');
+        } else if (
+          s.combat === 44 ||
+          s.combat === 45 ||
+          s.combat === 46 ||
+          s.combat === 48 ||
+          s.combat === 92 ||
+          s.combat === 93 ||
+          s.combat === 94
+        ) {
+          if (s.takeslaves === 1) {
+            s.taken.slot8.raanaTitanAddictionV1658 = setup.raanaTitanReadFemaleCaptureV1669(s.dd, s.capind1);
+          } else {
+            s.taken.slot8.raanaTitanAddictionV1658 = null;
+          }
+        } else {
+          s.taken.slot8.raanaTitanAddictionV1658 = null;
+        }
+        text(' ');
         t.stop = true;
         text(' ');
       }
@@ -705,6 +1056,43 @@ export default function p_TakenSl() {
         s.taken.slot9.body = s.takebody;
         text(' ');
         s.taken.slot9.id = s.takeid;
+        text(' ');
+        if (s.combat >= 44 && s.combat <= 48) {
+          s.taken.slot9.raanaCompany = 'Urban Titans';
+        } else {
+          s.taken.slot9.raanaCompany = null;
+        }
+        text(' ');
+        if (
+          (s.combat === 44 ||
+            s.combat === 45 ||
+            s.combat === 46 ||
+            s.combat === 48 ||
+            s.combat === 92 ||
+            s.combat === 93 ||
+            s.combat === 94) &&
+          s.takeslaves === 2
+        ) {
+          text(' ');
+          s.taken.slot9.raanaTitanAddictionV1658 = setup.raanaTitanReadCaptureV1658(s.dd, s.capind2);
+          text(' ');
+        } else if (
+          s.combat === 44 ||
+          s.combat === 45 ||
+          s.combat === 46 ||
+          s.combat === 48 ||
+          s.combat === 92 ||
+          s.combat === 93 ||
+          s.combat === 94
+        ) {
+          if (s.takeslaves === 1) {
+            s.taken.slot9.raanaTitanAddictionV1658 = setup.raanaTitanReadFemaleCaptureV1669(s.dd, s.capind1);
+          } else {
+            s.taken.slot9.raanaTitanAddictionV1658 = null;
+          }
+        } else {
+          s.taken.slot9.raanaTitanAddictionV1658 = null;
+        }
         text(' ');
         t.stop = true;
         text(' ');

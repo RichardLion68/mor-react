@@ -1,5 +1,5 @@
 // Migrated from Twine passage "MainThreatEngine".
-import { include, random, s, t, text } from '../../api';
+import { include, random, s, setup, t, text } from '../../api';
 
 export const meta = { name: 'MainThreatEngine', tags: [] };
 
@@ -76,15 +76,15 @@ export default function p_MainThreatEngine() {
     s.chance += 10;
   }
   text(' ');
-  if (s.likesadist >= 30) {
+  if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 30) {
     s.chance += 25;
   }
   text(' ');
-  if (s.likesadist >= 40) {
+  if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
     s.chance += 65;
   }
   text(' ');
-  if (s.likesadist >= 50) {
+  if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 50) {
     s.chance += 65;
   }
   text(' ');
@@ -110,8 +110,20 @@ export default function p_MainThreatEngine() {
   text(' ');
   s.chance += s.afraid;
   text(' ');
+  if (s.afraid >= 10) {
+    s.chance += 20;
+  }
+  text(' ');
+  if (s.afraid >= 10 && s.willpower <= 19) {
+    s.chance += 40;
+  }
+  text(' ');
   if (s.afraid >= 20) {
-    s.chance += 10;
+    s.chance += 20;
+  }
+  text(' ');
+  if (s.afraid >= 30) {
+    s.chance += 50;
   }
   text(' ');
   if (s.traitfem >= 90 && s.willpower >= 40) {
@@ -149,7 +161,7 @@ export default function p_MainThreatEngine() {
       t.npc.masterlove <= 74 &&
       t.npc.respect <= 49 &&
       t.npc.willpower >= 5 &&
-      t.npc.likesadist <= 79
+      setup.raanaEffectiveCorruptionV16109(t.npc, t.npc.likesadist) <= 79
     ) {
       text(' ');
       s.chance -= 40;
@@ -160,7 +172,10 @@ export default function p_MainThreatEngine() {
       s.chance -= 15;
     }
     text('  ');
-    if (t.npc.likesadist <= 24 && (t.npc.masterlove <= 59 || t.npc.afraid >= 6)) {
+    if (
+      setup.raanaEffectiveCorruptionV16109(t.npc, t.npc.likesadist) <= 24 &&
+      (t.npc.masterlove <= 59 || t.npc.afraid >= 6)
+    ) {
       text('  ');
       if (t.npc.daysabond >= 1) {
         s.chance += 20;
@@ -177,6 +192,22 @@ export default function p_MainThreatEngine() {
       if (t.npc.daysabond >= 8) {
         s.chance += 20;
       }
+      text(' ');
+    }
+    text('  ');
+    if (s.plimp[3] === 2) {
+      text(' ');
+      s.chance += 10;
+      text(' ');
+      if (t.npc.afraid >= 6) {
+        s.chance += 20;
+      }
+      text(' ');
+    }
+    text('  ');
+    if (s.mcsynth >= 40) {
+      text(' ');
+      s.chance += 10;
       text(' ');
     }
     text('  ');
@@ -204,7 +235,7 @@ export default function p_MainThreatEngine() {
   text(' ');
   if (t.inper === true) {
     text(' ');
-    if (s.girlid === 214 && t.npc.likesadist <= 39) {
+    if (s.girlid === 214 && setup.raanaEffectiveCorruptionV16109(t.npc, t.npc.likesadist) <= 39) {
       text(' ');
       if (s.npc.av1.state >= 1) {
         text(' ');
@@ -260,6 +291,20 @@ export default function p_MainThreatEngine() {
     text(' ');
     if (s.mcrel.devotion >= 100 && s.willpower <= 19) {
       s.chance += 100;
+    }
+    text(' ');
+  }
+  text('  ');
+  if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+    text(' ');
+    if (s.masterwill < t.npc.willpower) {
+      text(' ');
+      s.chance -= 100;
+      text(' ');
+    } else if (s.masterwill < t.npc.willpower + 40) {
+      text(' ');
+      s.chance -= 30;
+      text(' ');
     }
     text(' ');
   }

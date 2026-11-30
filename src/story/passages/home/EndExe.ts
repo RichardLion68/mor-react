@@ -1,5 +1,5 @@
 // Migrated from Twine passage "EndExe" (tags: nobr).
-import { s, t, text } from '../../api';
+import { s, setup, t, text } from '../../api';
 
 export const meta = { name: 'EndExe', tags: ['nobr'] };
 
@@ -227,10 +227,22 @@ export default function p_EndExe() {
     t.npc.armorwear = s.av_armorwear;
   }
   if (s.av_meleeweapon !== t.npc.meleeweapon && s.av_meleeweapon !== undefined) {
+    text(' ');
+    if (setup.raanaExpandedEnabledV1677('children')) {
+      setup.raanaChildSpecEquipmentChanged(t.npc, 'melee', s.av_meleeweapon);
+    }
+    text(' ');
     t.npc.meleeweapon = s.av_meleeweapon;
+    text(' ');
   }
   if (s.av_weapon !== t.npc.weapon && s.av_weapon !== undefined) {
+    text(' ');
+    if (setup.raanaExpandedEnabledV1677('children')) {
+      setup.raanaChildSpecEquipmentChanged(t.npc, 'ranged', s.av_weapon);
+    }
+    text(' ');
     t.npc.weapon = s.av_weapon;
+    text(' ');
   }
   if (s.collared !== t.npc.collared && s.collared !== undefined) {
     t.npc.collared = s.collared;
@@ -376,9 +388,6 @@ export default function p_EndExe() {
   }
   if (s.traitoralfix !== t.npc.traitoralfix && s.traitoralfix >= -100) {
     t.npc.traitoralfix = s.traitoralfix;
-  }
-  if (s.traitpure !== t.npc.traitpure && s.traitpure >= -100) {
-    t.npc.traitpure = s.traitpure;
   }
   if (s.traitadvoc !== t.npc.traitadvoc && s.traitadvoc >= -100) {
     t.npc.traitadvoc = s.traitadvoc;

@@ -1,5 +1,5 @@
 // Migrated from Twine passage "Book" (tags: gray no-transition).
-import { action, el, goto, html, image, include, link, popup, s, t, text, timed } from '../../api';
+import { action, el, goto, html, image, include, link, popup, print, s, setup, t, text, timed } from '../../api';
 
 export const meta = { name: 'Book', tags: ['gray', 'no-transition'] };
 
@@ -1289,26 +1289,39 @@ export default function p_Book() {
           }
           text(' ');
           if (s.event10 === true) {
+            t.price = 600;
+            if (s.goldprice >= -100) {
+              t.price += s.goldprice;
+            }
             el('div', { class: 'row' }, () => {
               html(
                 '<div class="vendorinfonew"> <em>' +
-                  'A perfect gift for the girl who owns your heart, or needs to be cheered up with something extraordinary. Chain and holder are made out of gold.</em>' +
+                  'The perfect wearable for the girl who owns your heart or needs to be cheered up with something extraordinary. Chain and holder are made out of gold.</em>' +
                   ' </div>',
               );
               el('div', { class: 'vendorbuynew' }, () => {
                 if (s.removebutt === false) {
                   text(' ');
-                  if (s.cash >= 600) {
-                    html('<center><strong>PRICE:</strong> $600</center>');
+                  if (s.cash >= t.price) {
+                    el('center', {}, () => {
+                      html('<strong>PRICE:</strong> $');
+                      print(setup.formatNumber(t.price));
+                    });
                   } else {
-                    html('<center><strong>Insufficient funds ($600)</strong></center>');
+                    el('center', {}, () => {
+                      el('strong', {}, () => {
+                        text('Insufficient funds ($');
+                        print(setup.formatNumber(t.price));
+                        text(')');
+                      });
+                    });
                   }
                   html('<br><br>');
-                  if (s.cash >= 600) {
+                  if (s.cash >= t.price) {
                     el('div', { class: 'ulvendor' }, () => {
                       link('Purchase', 'Book', () => {
                         s.event10 = true;
-                        s.cash -= 600;
+                        s.cash -= t.price;
                         s.ownnecklace3 += 1;
                         s.removebutt = true;
                       });

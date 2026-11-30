@@ -122,30 +122,38 @@ export default function p_SwallowNew() {
     text(' ');
     t.addroll -= s.load;
     text(' ');
-    if (t.addroll <= 1) {
+    if (t.npc.traitaddict === 66) {
       text('  ');
-      if (t.npc.traitaddictstr === 0 || t.npc.traitaddictstr === undefined) {
-        t.npc.traitaddictstr = 2;
-        html('<br><br>');
-        el('strong', {}, () => {
-          show(s.girlname, '$girlname');
-          text(' has gained an Addiction (Semen)!');
-        });
-        text(' ');
-      }
+      s.missiontake = true;
       text(' ');
-      t.npc.traitaddict = 66;
-      text(' ');
-      t.npc.traitaddictstr += random(10, 12);
+      t.npc.traitaddictstr += random(2, 12);
       text(' ');
       t.npc.traitaddictgood = 1;
       text('  ');
-      if (t.npc.traitaddictstr >= 120) {
-        t.npc.traitaddictstr = 120;
-      }
+    }
+    text('  ');
+    if (t.addroll <= 1 && t.npc.traitaddict !== 66) {
+      t.npc.traitaddictstr = random(2, 10);
+      t.npc.traitaddict = 66;
+      t.npc.traitaddictgood = 1;
+      html('<br><br>');
+      el('strong', {}, () => {
+        show(s.girlname, '$girlname');
+        text(' has gained an Addiction (Semen)!');
+      });
       text(' ');
-      s.joyaddict -= s.load;
+      s.missiontake = true;
       text(' ');
+    }
+    text('  ');
+    if (t.npc.traitaddictstr >= 120) {
+      t.npc.traitaddictstr = 120;
+    }
+    text(' ');
+    s.joyaddict -= s.load;
+    text(' ');
+    if (s.joyaddict < 0) {
+      s.joyaddict = 0;
     }
     text(' ');
   }

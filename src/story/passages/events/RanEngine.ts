@@ -1374,6 +1374,25 @@ export default function p_RanEngine() {
               });
               text(' ');
             }
+            text(' ');
+            if (
+              s.wopos === 170 &&
+              s.quest_docscav >= 1 &&
+              s.quest_docscav <= 49 &&
+              t.fight !== true &&
+              s.gemstone === undefined &&
+              s.goldpan === undefined &&
+              t.bhdesc !== true
+            ) {
+              text(' ');
+              link('gather silkleaf', 'M4Scaving', () => {
+                s.m4scaving = 38;
+                s.adpos = 0;
+                s.music = 13;
+                s.break = true;
+              });
+              text(' ');
+            }
           });
           el('div', { class: 'alt2' }, () => {
             include('OptionsOther');

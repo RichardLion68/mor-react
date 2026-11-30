@@ -560,6 +560,8 @@ export default function p_Start() {
       s.stokkeen4 = 1;
       s.stokkeen5 = 1;
       s.stokkeen6 = 1;
+      s.c79name = 'The Gutterpunks';
+      s.c79focus = 'highway robbery';
       s.stokkespec2 = 0;
       s.stokkespec4 = 1;
       s.wateryen1 = 1;
@@ -743,7 +745,7 @@ export default function p_Start() {
             });
             el('div', { class: 'gameversion' }, () => {
               el('strong', {}, () => {
-                text('Version: 0.8.5.1 (');
+                text('Version: 0.8.5.2 (');
                 if (s.invhold === 5) {
                   text('Tier2+');
                 }

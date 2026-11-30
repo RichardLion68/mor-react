@@ -24,6 +24,30 @@ import {
 export const meta = { name: 'NewCombatSimulator', tags: ['gray', 'no-transition'] };
 
 export default function p_NewCombatSimulator() {
+  text(' ');
+  if (s.combat === 49) {
+    text(' ');
+    s.cslot1 = -1;
+    s.cslot2 = -1;
+    s.cslot3 = -1;
+    s.cslot4 = -1;
+    text(' ');
+    s.cs1_pos = 0;
+    s.cs2_pos = 0;
+    s.cs3_pos = 0;
+    s.cs4_pos = 0;
+    text(' ');
+    s.cs1_state = 0;
+    s.cs2_state = 0;
+    s.cs3_state = 0;
+    s.cs4_state = 0;
+    text(' ');
+    if (s.round >= 2 && s.round <= 5) {
+      s.round = 6;
+    }
+    text(' ');
+  }
+  text(' ');
   if (s.worldstart >= 1 && s.faction.ikaanos.prosp <= 9) {
     t.noammopack = true;
   }
@@ -1056,6 +1080,19 @@ export default function p_NewCombatSimulator() {
                 text(' ');
               }
               text(' ');
+            }
+          });
+        }
+        text('   ');
+        if (t.critdisplay === true || t.headshotdisplay === true) {
+          html('<br>');
+          el('div', { class: 'critholder white' }, () => {
+            if (t.headshotdisplay === true) {
+              html(' <strong>HEADSHOT!</strong><br>');
+            }
+            text(' ');
+            if (t.critdisplay === true) {
+              html(' <strong>CRITICAL HIT!</strong> ');
             }
           });
         }

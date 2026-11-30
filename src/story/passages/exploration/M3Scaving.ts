@@ -4437,13 +4437,17 @@ export default function p_M3Scaving() {
                   html('<p class="usedpass">persuade</p>');
                 }
                 text(' ');
-                if (s.adpos3 !== 1 && s.quest_catho4 <= 2) {
-                  link('buy', 'M3Scaving', () => {
-                    s.adpos = 3;
-                    s.adpos3 = 1;
-                  });
-                } else {
-                  html('<p class="usedpass">buy</p>');
+                if (s.quest_catho4 <= 2) {
+                  text(' ');
+                  if (s.adpos3 !== 1) {
+                    link('buy ring', 'M3Scaving', () => {
+                      s.adpos = 3;
+                      s.adpos3 = 1;
+                    });
+                  } else {
+                    html('<p class="usedpass">buy ring</p>');
+                  }
+                  text(' ');
                 }
                 text(' ');
               }

@@ -92,6 +92,9 @@ export default function p_RanHistory() {
   if (t.npc.girlid === 138) {
     t.parback = -128;
   }
+  if (t.npc.girlid === 202) {
+    t.parback = -18;
+  }
   if (t.npc.girlid === 206) {
     t.parback = -23;
   }
@@ -5605,6 +5608,10 @@ export default function p_RanHistory() {
   text(' ');
   if (t.level === 2) {
     text('  ');
+    if (t.girlid === 202) {
+      t.sp = 202;
+    }
+    text(' ');
     if (t.girlid === 207) {
       t.sp = 207;
     }
@@ -5657,7 +5664,7 @@ export default function p_RanHistory() {
     text('  ');
     if (t.sp >= 1) {
       text(' ');
-      if (t.sp === 999) {
+      if (t.sp === 202) {
         html(' <strong>You:</strong>');
         el('em', {}, () => {
           text('Alright, ');
@@ -5669,7 +5676,32 @@ export default function p_RanHistory() {
           show(t.girlname, '_girlname');
           text(':');
         });
-        html(' <em>xx</em> ');
+        text(' ');
+        el('em', {}, () => {
+          html(
+            "My parents? Hmm... It's been a long time since anyone asked me about them. I suppose I haven't thought about home as much as I should lately. Or perhaps I've been trying not to. <br>" +
+              '<br>' +
+              " My father is named Takeshi. He comes from an old Hakusani family, although we're hardly nobility. His father was a military officer, and his grandfather before him. As you can imagine; honor, duty and obedience were very important in our household. Especially obedience. <br>" +
+              '<br>' +
+              " He was a strict man, but not cruel. He believed that every person had a place in society and that happiness came from fulfilling one's duties without complaint. I remember having to kneel before him every morning, bowing until my forehead nearly touched the floor. Only then could I wish him a good morning. <br>" +
+              '<br> My mother, ',
+          );
+          show(t.npc.mother, '_npc.mother');
+          html(
+            ', was very different. She came from a family of merchants in southern Hakusan, near the coast in the city of Yanai. She was a gentle woman who loved poetry, gardening and the old Hakusani traditions. Every spring, she would decorate our home with flowering branches and prepare little rice cakes for the neighborhood children. <br>' +
+              '<br>' +
+              ' But my father wanted me to become a proper Hakusani woman. Educated, disciplined, graceful and, above all, obedient. He arranged lessons in calligraphy, classical literature and etiquette. I also learned how to serve tea properly, something that is considerably more complicated than simply pouring hot water into a cup, I assure you (laughs)! <br>' +
+              '<br>' +
+              " But I was never particularly good at sitting still. I preferred riding, exploring the hills and watching the soldiers train. My father was horrified when he discovered I'd been secretly practicing with one of the household guards. I think he spent an entire evening lecturing me about the responsibilities of a young lady. <br>" +
+              '<br>' +
+              ' Eventually, though, he accepted that I had a certain talent for martial training. He never praised me openly, of course. That would have been most unlike him… But one day, he presented me with a beautiful practice sword and told me not to disgrace the family name. Coming from my father, that was practically a declaration of love. <br>' +
+              '<br>' +
+              ' My mother worried constantly, especially when I entered service under Master Haruto Pai. She told me that ambition could carry a person far from home, sometimes so far that finding the way back became impossible. I laughed at her concerns then. I was young and convinced that the world would unfold exactly as I wished. <br>' +
+              '<br>' +
+              " And now... well, here I am. In an entirely different world, far from Hakusan, serving the very man who defeated my master. (Pauses) I wonder what my father would say if he knew. Perhaps he'd disown me. Perhaps he'd simply sit in silence, which would somehow be worse. ",
+          );
+        });
+        text(' ');
       }
       text(' ');
       if (t.sp === 100) {
@@ -7448,6 +7480,10 @@ export default function p_RanHistory() {
       t.spec = 107;
     }
     text(' ');
+    if (t.girlid === 202) {
+      t.spec = 202;
+    }
+    text(' ');
     if (t.girlid === 204) {
       t.spec = 204;
     }
@@ -7614,6 +7650,56 @@ export default function p_RanHistory() {
             " People said I must've done it. Maybe I did… but it didn't feel like a mistake. It felt like something slipped inside me. Like the fire answered to me for a moment, and then turned against me. <br>" +
             '<br>' +
             ' I tried to put it out… I swear I did. But it only grew worse the more I fought it. By the time the guards arrived, there was nothing left to save… and nowhere left for me to run. </em>',
+        );
+      }
+      text(' ');
+      if (t.spec === 202) {
+        html(' <strong>You:</strong>');
+        el('em', {}, () => {
+          text('Tell me something, ');
+          show(t.girlname, '_girlname');
+          text('. What was life like under Haruto Pai?');
+        });
+        html('<br><br>');
+        el('strong', {}, () => {
+          show(t.girlname, '_girlname');
+          text(':');
+        });
+        html(
+          ' <em>' +
+            "Master Haruto? (Pauses) That's... a difficult question. I suppose I should begin by telling you that he wasn't quite the man you probably imagine. He was strict, certainly, and sometimes frightening, but he was also an extraordinary teacher. I learned more from him than I ever did from my instructors back in Hakusan. <br>" +
+            '<br>' +
+            ' He trained me personally. Not merely as a servant or attendant, but as a warrior. I received better training than most of the soldiers under his command. Swordsmanship, marksmanship, unarmed combat, survival... He believed that a loyal follower should be capable of defending both herself and her master under any circumstances. <br>' +
+            '<br>' +
+            " And his methods were... demanding, to put it mildly. We would train from sunrise until our bodies could barely endure another movement. Sometimes he'd wake me in the middle of the night and order me to defend myself against him. No warning, no preparation. He said an enemy would never offer me the courtesy of a good night's sleep. (Laughs) I hated those exercises. Once, I became so frustrated that I threw my practice sword at him. He caught it, of course, and knocked me to the ground. <br>" +
+            '<br>' +
+            ' But he was more than a military commander. Haruto was a spiritual leader, too. A prophet, according to some of his followers. He taught that the Hakusan Empire had lost its way, that our people had abandoned the virtues of our ancestors in favor of decadence and weakness. He believed he had been chosen to restore something that had been lost. We had ceremonies, prayers, long evenings listening to his teachings. Some of his followers worshipped him almost as a living deity. Looking back, I suppose you could call it a cult. At the time, however, it simply felt like belonging to something greater than ourselves. <br>' +
+            '<br>' +
+            " There were other women in his household, of course. Some were warriors like me, while others served him in different capacities. We weren't all particularly fond of one another, I'm afraid. There was a great deal of competition for his attention and the smallest sign of favoritism could cause weeks of resentment. <br>" +
+            '<br>' +
+            " I was his favorite. (Smiles) I know how that sounds, but it's true. He trusted me more than the others, took me along on important journeys and occasionally shared his thoughts with me when everyone else had been dismissed. I was terribly proud of that distinction. Perhaps too proud… Life was good, in either case. <br>" +
+            '<br>' +
+            ' Things changed after the ambush, however. We were traveling with a small group of followers when we came under attack. It happened so quickly that I barely understood what was going on. One moment we were moving along the road, and the next there was gunfire, shouting, and people falling all around us… (Long pause) Several of our companions were killed. Others fled in different directions and we never saw them again. By the time the fighting ended, Master Haruto and I were the only ones still together. We had lost most of our supplies, our equipment and nearly everyone who had accompanied us. <br>' +
+            '<br>' +
+            ' I expected him to gather the survivors and rebuild our little following but Master had other plans. He became increasingly secretive, speaking less about his teachings and more about enemies, betrayal and the need to remain hidden. We traveled quietly after that, avoiding settlements whenever possible. <br>' +
+            '<br>' +
+            ' It was a strange time. For the first time since entering his service, I had him almost entirely to myself. No other attendants, no competing disciples, no ceremonies. Just the two of us, traveling through a foreign land where very few people knew who we were. <br>' +
+            '<br>' +
+            ' And then came the incident with the Skyguard. (Long pause) I remember that day very clearly. We were stopped by a patrol while traveling through one of the outer districts. Their captain was a thoroughly unpleasant man who seemed to take an immediate dislike to us. <br>' +
+            '<br>' +
+            ' He ordered us to surrender our weapons. We complied, although Master Haruto was visibly furious. Then the soldiers demanded that we remove our clothing so they could search us properly. All of it. Right there, in front of the entire patrol. <br>' +
+            '<br>' +
+            ' I was humiliated, of course, but Haruto... I had never seen him so angry. He stood perfectly still while the captain mocked his accent and made insulting remarks about Hakusan. I could see his hands trembling, although his expression remained strangely calm. <br>' +
+            '<br>' +
+            " Then the captain said something about our people being little more than barbarians in expensive clothing. I don't remember his exact words. What I do remember is Haruto suddenly stepping forward. (Short pause) One moment the captain was laughing, and the next he was lying on the ground, dead. Haruto had killed him with one single hit to his throat before any of the soldiers could react. <br>" +
+            '<br>' +
+            " For a heartbeat, everyone simply stared. Even I was too shocked to move. Then someone shouted, a weapon was raised, and Haruto grabbed my arm and ordered me to run. (Sighs deeply) After that, there could be no question of returning to ordinary life. We had killed a Skyguard officer and the authorities would undoubtedly be searching for us. Haruto said the captain had deserved his fate - perhaps he did, but I knew we'd crossed a line that couldn't easily be undone. <br>" +
+            '<br>' +
+            ' I sometimes wonder whether that was the beginning of the end. We were already fugitives, but after the Skyguard incident, Haruto seemed to lose whatever patience he still had with the world around him. He became harsher, more suspicious and increasingly convinced that everyone was plotting against him. <br>' +
+            '<br>' +
+            ' (Deep sigh, smiles) And yet I remained loyal. He was still my master and I had sworn to follow him wherever he went. In Hakusan, such an oath is not something you abandon merely because circumstances become difficult. <br>' +
+            '<br>' +
+            " Then, of course, we encountered you. And you know very well how that ended. (Smiles sadly) Strange, isn't it? I spent years training to protect Haruto Pai, only to find myself sitting here, telling his story to the very man who defeated him. </em>",
         );
       }
       text(' ');

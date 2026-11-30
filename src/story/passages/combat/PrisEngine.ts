@@ -64,6 +64,12 @@ export default function p_PrisEngine() {
       if (t.guard.masterlove >= 75 || t.guard.likesadist >= 80 || t.npc.status <= 2) {
         text(' ');
         t.chance += t.guard.str;
+        text('  ');
+        if (t.guard.raanaVeraKestrel === true && t.guard.raanaEvilBitch === true) {
+          text(' ');
+          t.chance += 5;
+          text(' ');
+        }
         text(' ');
         t.guards += 1;
         text(' ');

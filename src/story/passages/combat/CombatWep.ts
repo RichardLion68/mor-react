@@ -1285,6 +1285,26 @@ export default function p_CombatWep() {
           }
           text(' ');
         }
+        text('  ');
+        if (s.curpos === 3) {
+          text(' ');
+          if (s.round === 2 && s.cs1_mweapon === 'dualpowerkatana') {
+            s.equipped = 'dualpowerkatana';
+          }
+          text(' ');
+          if (s.round === 3 && s.cs2_mweapon === 'dualpowerkatana') {
+            s.equipped = 'dualpowerkatana';
+          }
+          text(' ');
+          if (s.round === 4 && s.cs3_mweapon === 'dualpowerkatana') {
+            s.equipped = 'dualpowerkatana';
+          }
+          text(' ');
+          if (s.round === 5 && s.cs4_mweapon === 'dualpowerkatana') {
+            s.equipped = 'dualpowerkatana';
+          }
+          text(' ');
+        }
         text(' ');
         if (s.round === 2) {
           show(s.cs1_name, '$cs1_name');
@@ -1588,6 +1608,13 @@ export default function p_CombatWep() {
                   html('<img src="Pics/Weapons/katana.png">');
                 }
               });
+            }
+            text('  ');
+            if (s.equipped === 'dualpowerkatana') {
+              html(
+                '<center>(Dual Power Katana)</center><div class="combatsidesmallpistol" style="text-align:center">' +
+                  '<span class="raana-katana-combat-v16102"><img src="Mods/HouseWars/Dual-Katana.png"></span> </div>',
+              );
             }
             text(' ');
             if (s.equipped === 'prifle') {

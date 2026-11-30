@@ -1,14 +1,23 @@
 // Migrated from Twine passage "HomePics" (tags: nobr).
-import { image, s, t, text } from '../../api';
+import { html, image, s, t, text } from '../../api';
 
 export const meta = { name: 'HomePics', tags: ['nobr'] };
 
 export default function p_HomePics() {
+  t.testb = s.bedgirls;
   if (s.nsfw === undefined && s.bedgirls >= 0 && (s.comesfromdream === true || s.comesfromservice === true)) {
     text(' ');
     if (s.bedgirls >= 0 && s.bedgirls <= 4) {
-      text(' ');
-      image(s.imgpath + 'Interiors/wakeup' + s.bedgirls + '.jpg');
+      text('  ');
+      if (s.bedgirls === 1 && s.bedgirlav === 4) {
+        text(' ');
+        image(s.imgpath + 'Av' + s.bedgirlav + '/inbed.jpg');
+        text(' ');
+      } else {
+        text(' ');
+        image(s.imgpath + 'Interiors/wakeup' + s.bedgirls + '.jpg');
+        text(' ');
+      }
       text(' ');
     }
     text(' ');
@@ -50,6 +59,23 @@ export default function p_HomePics() {
       }
       text(' ');
     }
+    text('  ');
+    if (t.npc !== undefined && t.npc.raanaFirstTitan === true && t.npc.girlid === s.girlid && s.liveroom <= 1) {
+      text(' ');
+      t.okgirl = true;
+      t.path = 'Mods/HouseWars/AvA';
+      text(' ');
+    } else if (
+      t.npc !== undefined &&
+      t.npc.raanaFirstTitan === true &&
+      t.npc.girlid === s.girlid &&
+      (s.liveroom === 2 || s.liveroom === 3)
+    ) {
+      text(' ');
+      t.okgirl = true;
+      t.path = 'Mods/HouseWars/AvA';
+      text(' ');
+    }
     text(' ');
     if (s.bondage >= 1 || s.avatarunc === true || s.busy >= 1 || s.nsfw === 1) {
       t.okgirl = false;
@@ -73,14 +99,30 @@ export default function p_HomePics() {
         text(' ');
         if (s.liveroom === 2) {
           if (t.okgirl === true) {
-            image(t.path + '/home2.jpg');
+            if (t.path === 'Mods/HouseWars/AvA') {
+              html(
+                '<img src="setup.raanaLaraScenePicV16119(&quot;home2.jpg&quot;, &quot;Interiors/house2d.jpg&quot;)">',
+              );
+            } else {
+              image(t.path + '/home2.jpg');
+            }
           } else {
             image(s.imgpath + 'Interiors/house2d.jpg');
           }
         }
         text(' ');
         if (s.liveroom === 3) {
-          image(s.imgpath + 'Interiors/house3d.jpg');
+          if (t.okgirl === true) {
+            if (t.path === 'Mods/HouseWars/AvA') {
+              html(
+                '<img src="setup.raanaLaraScenePicV16119(&quot;home2.jpg&quot;, &quot;Interiors/house3d.jpg&quot;)">',
+              );
+            } else {
+              image(t.path + '/home2.jpg');
+            }
+          } else {
+            image(s.imgpath + 'Interiors/house3d.jpg');
+          }
         }
         text(' ');
         if (s.liveroom === 4) {
@@ -110,4 +152,7 @@ export default function p_HomePics() {
     }
     text(' ');
   }
+  delete s.bedgirlav;
+  delete s.mbjav;
+  delete s.bedgirls;
 }

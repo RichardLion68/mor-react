@@ -177,6 +177,18 @@ export default function p_LoadFollow() {
   delete s.cs2_traitstima;
   delete s.cs3_traitstima;
   delete s.cs4_traitstima;
+  delete s.cs1_eyeimp;
+  delete s.cs2_eyeimp;
+  delete s.cs3_eyeimp;
+  delete s.cs4_eyeimp;
+  delete s.cs1_legimp;
+  delete s.cs2_legimp;
+  delete s.cs3_legimp;
+  delete s.cs4_legimp;
+  delete s.cs1_armimp;
+  delete s.cs2_armimp;
+  delete s.cs3_armimp;
+  delete s.cs4_armimp;
   if (s.followers >= 1) {
     text(' ');
     if (s.cslot1 === undefined && s.foslots.slot1 >= 0) {
@@ -294,6 +306,12 @@ export default function p_LoadFollow() {
       s.cs1_traitcompany = t.fo1.traitcompany;
       text(' ');
       s.cs1_traitstima = t.fo1.traitstima;
+      text(' ');
+      s.cs1_eyeimp = t.fo1.eyeimp;
+      text(' ');
+      s.cs1_legimp = t.fo1.legimp;
+      text(' ');
+      s.cs1_armimp = t.fo1.armimp;
       text(' ');
       t.stopfo = true;
       text(' ');
@@ -419,6 +437,12 @@ export default function p_LoadFollow() {
       text(' ');
       s.cs2_traitstima = t.fo1.traitstima;
       text(' ');
+      s.cs2_eyeimp = t.fo1.eyeimp;
+      text(' ');
+      s.cs2_legimp = t.fo1.legimp;
+      text(' ');
+      s.cs2_armimp = t.fo1.armimp;
+      text(' ');
       t.stopfo = true;
       text(' ');
       if (s.foslots.slot3 >= 0) {
@@ -543,6 +567,12 @@ export default function p_LoadFollow() {
       text(' ');
       s.cs3_traitstima = t.fo1.traitstima;
       text(' ');
+      s.cs3_eyeimp = t.fo1.eyeimp;
+      text(' ');
+      s.cs3_legimp = t.fo1.legimp;
+      text(' ');
+      s.cs3_armimp = t.fo1.armimp;
+      text(' ');
       t.stopfo = true;
       text(' ');
       if (s.foslots.slot4 >= 0) {
@@ -562,8 +592,6 @@ export default function p_LoadFollow() {
       s.fonpc = t.skeys[s.foslots.slot4];
       text(' ');
       t.fo1 = s.npc[s.fonpc];
-      text(' ');
-      s.test11 = t.fo1.combatid;
       text(' ');
       s.cslot4 = t.fo1.combatid;
       text(' ');
@@ -668,6 +696,12 @@ export default function p_LoadFollow() {
       s.cs4_traitcompany = t.fo1.traitcompany;
       text(' ');
       s.cs4_traitstima = t.fo1.traitstima;
+      text(' ');
+      s.cs4_eyeimp = t.fo1.eyeimp;
+      text(' ');
+      s.cs4_legimp = t.fo1.legimp;
+      text(' ');
+      s.cs4_armimp = t.fo1.armimp;
       text(' ');
       t.stopfo = true;
       text(' ');

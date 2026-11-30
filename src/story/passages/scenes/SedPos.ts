@@ -1,5 +1,5 @@
 // Migrated from Twine passage "SedPos".
-import { el, html, include, random, s, show, t, text } from '../../api';
+import { el, html, include, random, s, setup, show, t, text } from '../../api';
 
 export const meta = { name: 'SedPos', tags: [] };
 
@@ -26,7 +26,13 @@ export default function p_SedPos() {
   text(' ');
   s.bathroom += 1;
   text(' ');
-  if (s.girlid === 13 && s.masterlove <= 59 && s.casualmake === true && s.willpower >= 10 && s.likesadist <= 39) {
+  if (
+    s.girlid === 13 &&
+    s.masterlove <= 59 &&
+    s.casualmake === true &&
+    s.willpower >= 10 &&
+    setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39
+  ) {
     text(' ');
     t.cat = true;
     html(' Caitlin gives you an indifferent gaze as you approach her. <br><br><strong>Caitlin:</strong> ');
@@ -1950,7 +1956,7 @@ export default function p_SedPos() {
           text(
             " before she's able to react, and she's further frozen in horror when she feels your hands searching their way down in between her thighs. ",
           );
-          if (s.likesadist <= 19) {
+          if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 19) {
             html('<br><br>This horrible ordeal catapults her into an even worse mental state than before.');
           }
         }
@@ -2169,7 +2175,7 @@ export default function p_SedPos() {
           text('You push ');
           show(s.girlname, '$girlname');
           text(' down over the sink, causing both water and ');
-          if (s.likesadist >= 40) {
+          if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
             text('nervous');
           } else {
             text('frightful');
@@ -3234,9 +3240,9 @@ export default function p_SedPos() {
         text('  ');
         include('MainThreatEngine');
         text(' ');
-        if (s.chance >= 1 && s.likesadist <= 39 && s.willpower >= 1) {
+        if (s.chance >= 1 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39 && s.willpower >= 1) {
           text(' ');
-          if (s.likesadist <= 12) {
+          if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 12) {
             text(' ');
             if (s.descroll2 === 1) {
               text(
@@ -3360,7 +3366,8 @@ export default function p_SedPos() {
             text(' ');
           }
           text('  ');
-          if (s.likesadist >= 13) {
+          if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 13) {
+            t.raanaRealCorrGuard109_7 = !setup.raanaLaraPendingV1699(t.npc) || s.likesadist >= 13;
             text(' ');
             if (s.descroll2 === 1) {
               text(
@@ -3445,7 +3452,9 @@ export default function p_SedPos() {
                 ' remains unresponsive. The incident has increased her love for <b>submissive sex</b>' +
                   ' by a slight degree. Her <b>WILLPOWER</b> has also decreased. ',
               );
-              s.likesadist += 1;
+              if (t.raanaRealCorrGuard109_7) {
+                s.likesadist += 1;
+              }
               text(' ');
             }
             text(' ');
@@ -3459,7 +3468,7 @@ export default function p_SedPos() {
           text(' ');
         }
         text(' ');
-        if (s.chance <= 0 && s.likesadist <= 39 && s.willpower >= 1) {
+        if (s.chance <= 0 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39 && s.willpower >= 1) {
           text(' ');
           if (s.descroll2 === 1) {
             text(
@@ -3561,7 +3570,7 @@ export default function p_SedPos() {
           text(' ');
         }
         text(' ');
-        if (s.willpower <= 0 && s.likesadist <= 39) {
+        if (s.willpower <= 0 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
           text(' ');
           if (s.descroll2 === 1) {
             text(
@@ -3652,7 +3661,7 @@ export default function p_SedPos() {
           text(' ');
         }
         text(' ');
-        if (s.likesadist >= 40) {
+        if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
           text(' ');
           if (s.descroll2 === 1) {
             text(
@@ -3738,7 +3747,7 @@ export default function p_SedPos() {
           if (s.masterlove <= 39) {
             s.descroll2 -= 1;
           }
-          if (s.masterlove >= 40 || s.arousal >= 3 || s.likesadist >= 40) {
+          if (s.masterlove >= 40 || s.arousal >= 3 || setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
             text(' ');
             s.descroll2 += 1;
           }
@@ -3862,7 +3871,13 @@ export default function p_SedPos() {
             text(
               'The girl answers your endeavor with an awkward silence and shows no willingness to give an intimate reaction back in return. ',
             );
-            if (s.masterage >= 46 && s.age <= 19 && s.masterlove <= 39 && s.daysa <= 9 && s.likesadist <= 19) {
+            if (
+              s.masterage >= 46 &&
+              s.age <= 19 &&
+              s.masterlove <= 39 &&
+              s.daysa <= 9 &&
+              setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 19
+            ) {
               text('You suspect that a girl ');
               show(s.girlnames, '$girlnames');
               text(' age, a teenager, doesn’t find it very amusing having an old man approaching her like this.');
@@ -3874,7 +3889,13 @@ export default function p_SedPos() {
             text(
               ' The girl turns stiff and unresponsive, despite your careful actions, which have created an awkwardness rather than the pleasantness you thought they would. ',
             );
-            if (s.masterage >= 46 && s.age <= 19 && s.masterlove <= 39 && s.daysa <= 9 && s.likesadist <= 19) {
+            if (
+              s.masterage >= 46 &&
+              s.age <= 19 &&
+              s.masterlove <= 39 &&
+              s.daysa <= 9 &&
+              setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 19
+            ) {
               text('The fact that an old guy like you has a sexual interest in ');
               show(s.girlname, '$girlname');
               text(", who's merely a teenager, doesn’t help with the situation either.");

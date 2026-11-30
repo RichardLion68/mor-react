@@ -29,6 +29,13 @@ This is how version **0.8.5 -> 0.8.5.1** was applied (2026-11-12), and how to re
 
 Result for 0.8.5.1: 568 of 676 passages identical to the new original and 102 failing identically (needing link context) on the newest save; the rest are the known meter-markup and `StoryInit` test artifacts.
 
+## Second update: 0.8.5.1 -> 0.8.5.2 + HouseWars (2026-11-30)
+
+Same procedure, with these differences: the new file (`MOR852/Masters of Raana/start_game_mod.html`) is the 0.8.5.2 game *with* the HouseWars mod.
+Only the 6 Spy Chief hook files were hand-edited, so after converting in a scratch copy the passage set was compared by name and everything that
+differed was copied, except those 6, whose hooks were re-applied from the Spy Chief commit (`git show ab1f547`, `patch --fuzz=3`).
+The runtime script is split by `tools/extract-mod-runtime.mjs` (see `docs/mods.md`). Result: 106 new + 262 changed passages, typecheck clean.
+
 ## If you edit passages that upstream also changes
 
 Keep your edits in separate passages/files where possible (new files never conflict). For edits to existing passages, commit them in git first; the commit history then shows exactly what you changed

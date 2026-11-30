@@ -93,10 +93,12 @@ export default function p_AcaSlots() {
         el('div', { class: 'ab2 ulsmall' }, () => {
           if (t.npc.dayblock === 0 && t.npc.age >= 13) {
             text(' ');
-            link('Science ($60)', 'SMenu2', () => {
-              t.npc.dayblock = 6;
-              t.npc.program = 1;
-            });
+            if (t.npc.title !== 901) {
+              link('Science ($60)', 'SMenu2', () => {
+                t.npc.dayblock = 6;
+                t.npc.program = 1;
+              });
+            }
             text(' ');
           } else {
             text(' ');
@@ -133,10 +135,12 @@ export default function p_AcaSlots() {
         el('div', { class: 'ab2 ulsmall' }, () => {
           if (t.npc.dayblock === 0 && t.npc.age >= 13) {
             text(' ');
-            link('History ($60)', 'SMenu2', () => {
-              t.npc.dayblock = 6;
-              t.npc.program = 2;
-            });
+            if (t.npc.title !== 901) {
+              link('History ($60)', 'SMenu2', () => {
+                t.npc.dayblock = 6;
+                t.npc.program = 2;
+              });
+            }
             text(' ');
           } else {
             text(' ');
@@ -173,10 +177,12 @@ export default function p_AcaSlots() {
         el('div', { class: 'ab2 ulsmall' }, () => {
           if (t.npc.dayblock === 0 && t.npc.age >= 13) {
             text(' ');
-            link('Domestic ($60)', 'SMenu2', () => {
-              t.npc.dayblock = 6;
-              t.npc.program = 3;
-            });
+            if (t.npc.title !== 901) {
+              link('Domestic ($60)', 'SMenu2', () => {
+                t.npc.dayblock = 6;
+                t.npc.program = 3;
+              });
+            }
             text(' ');
           } else {
             text(' ');
@@ -213,10 +219,12 @@ export default function p_AcaSlots() {
         el('div', { class: 'ab2 ulsmall' }, () => {
           if (t.npc.dayblock === 0 && t.npc.age >= 13) {
             text(' ');
-            link('gymnastics ($80)', 'SMenu2', () => {
-              t.npc.dayblock = 6;
-              t.npc.program = 4;
-            });
+            if (t.npc.title !== 901) {
+              link('gymnastics ($80)', 'SMenu2', () => {
+                t.npc.dayblock = 6;
+                t.npc.program = 4;
+              });
+            }
             text(' ');
           } else {
             text(' ');
@@ -264,11 +272,13 @@ export default function p_AcaSlots() {
         el('div', { class: 'ab2 ulsmall' }, () => {
           if (t.npc.dayblock === 0 && t.npc.age >= 15 && t.npc.aca >= 40 && s.maxpro >= 1) {
             text(' ');
-            link('lecturer', 'SMenu2', () => {
-              t.npc.dayblock = 7;
-              t.npc.teacher = 1;
-              s.maxpro -= 1;
-            });
+            if (t.npc.title !== 901) {
+              link('lecturer', 'SMenu2', () => {
+                t.npc.dayblock = 7;
+                t.npc.teacher = 1;
+                s.maxpro -= 1;
+              });
+            }
             text(' ');
           } else {
             text(' ');
@@ -305,11 +315,13 @@ export default function p_AcaSlots() {
         el('div', { class: 'ab2 ulsmall' }, () => {
           if (t.npc.dayblock === 0 && t.okage === true && t.npc.aca >= 70 && t.npc.age >= 15 && s.maxpro >= 1) {
             text(' ');
-            link('professor', 'SMenu2', () => {
-              t.npc.dayblock = 7;
-              t.npc.teacher = 3;
-              s.maxpro -= 1;
-            });
+            if (t.npc.title !== 901) {
+              link('professor', 'SMenu2', () => {
+                t.npc.dayblock = 7;
+                t.npc.teacher = 3;
+                s.maxpro -= 1;
+              });
+            }
             text(' ');
           } else {
             text(' ');
@@ -346,11 +358,13 @@ export default function p_AcaSlots() {
         el('div', { class: 'ab2 ulsmall' }, () => {
           if (t.npc.dayblock === 0 && t.npc.age >= 15 && t.npc.tech >= 40 && s.maxpro >= 1) {
             text(' ');
-            link('lecturer', 'SMenu2', () => {
-              t.npc.dayblock = 7;
-              t.npc.teacher = 2;
-              s.maxpro -= 1;
-            });
+            if (t.npc.title !== 901) {
+              link('lecturer', 'SMenu2', () => {
+                t.npc.dayblock = 7;
+                t.npc.teacher = 2;
+                s.maxpro -= 1;
+              });
+            }
             text(' ');
           } else {
             text(' ');
@@ -387,11 +401,13 @@ export default function p_AcaSlots() {
         el('div', { class: 'ab2 ulsmall' }, () => {
           if (t.npc.dayblock === 0 && t.okage === true && t.npc.tech >= 70 && t.npc.age >= 15 && s.maxpro >= 1) {
             text(' ');
-            link('professor', 'SMenu2', () => {
-              t.npc.dayblock = 7;
-              t.npc.teacher = 4;
-              s.maxpro -= 1;
-            });
+            if (t.npc.title !== 901) {
+              link('professor', 'SMenu2', () => {
+                t.npc.dayblock = 7;
+                t.npc.teacher = 4;
+                s.maxpro -= 1;
+              });
+            }
             text(' ');
           } else {
             text(' ');

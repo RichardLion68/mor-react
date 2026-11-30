@@ -484,19 +484,21 @@ export default function p_VelvetTexts() {
         if (s.quest_velve === 5) {
           html(
             ' <strong>Madame:</strong> <em>' +
-              'Okay. Session number two. Remember, arching that back like a cat and sticking your tongue deep inside my pussy will make you a free woman (evil smile). I promise.</em>' +
+              'Okay. Session number two. Remember, girl, arching that back like a cat and sticking your tongue deep inside my pussy will help making you a free woman. (Smiles) I promise.</em>' +
               '<br><br><strong>Avery:</strong> <em>' +
-              "Oh… Alright. I'll do my best. I swear. You're gonna feel me really good this time, Madame.</em> ",
+              "Oh… Alright. I'll do my best. I swear. (Shivering smile) You're gonna feel my pretty little tongue good this time, Madame.</em>" +
+              ' ',
           );
         }
         text(' ');
         if (s.quest_velve === 6) {
           html(
             ' <strong>Madame:</strong> <em>' +
-              "Right. Here we are. Haha… How unfortunate. For some of us. Okay. Devotion, young girl. That's all I'm asking for. Can you score it this time?</em>" +
+              "Right. Here we are. (Laughs) How unfortunate. For some of us. Okay. Devotion, young girl. That's all I'm asking for. Can you score it this time?</em>" +
               '<br><br><strong>Avery:</strong> <em>' +
-              "(Sigh) I… I'll do nothing else than devote myself entirely to you, Madame. And to our stallion. I promise. I really do! I'll lick your cunt and take his load. Like a really, really good slave.</em>" +
-              "<br><br><strong>Madame:</strong> <em>I'm sure you will, doll. Okay. Let's begin.</em> ",
+              "(Sigh) I… I'll do nothing else than devote myself entirely to you, Madame. And to our stallion. I promise. I really do! I'll lick your cunt and take his load. Like a really, really good slave girl.</em>" +
+              '<br><br><strong>Madame:</strong> <em>' +
+              "I'm sure you will, doll. (Smiles and pauses for a couple of seconds) Okay. Let's begin.</em> ",
           );
         }
         text(' ');

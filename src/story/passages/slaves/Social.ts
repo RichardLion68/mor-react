@@ -94,7 +94,7 @@ export default function p_Social() {
       t.nuso += 1;
     }
     if (s.bookname === undefined) {
-      s.bookname = 'Gandorian History';
+      s.bookname = 'Hazorian Culture';
     }
     t.social = true;
     if (s.changebookname !== true) {

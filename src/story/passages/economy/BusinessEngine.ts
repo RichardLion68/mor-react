@@ -1,9 +1,11 @@
 // Migrated from Twine passage "BusinessEngine" (tags: menu gray no-transition).
-import { action, el, goto, html, image, include, link, random, s, show, t, text } from '../../api';
+import { action, el, goto, html, image, include, link, print, random, s, setup, show, t, text } from '../../api';
 
 export const meta = { name: 'BusinessEngine', tags: ['menu', 'gray', 'no-transition'] };
 
 export default function p_BusinessEngine() {
+  setup.raanaTitanRepairCapturedNamesV1678();
+  html('<br>');
   el('div', { id: 'borderwrap' }, () => {
     el('div', { id: 'wrapper' }, () => {
       el('div', { class: 'row' }, () => {
@@ -908,7 +910,7 @@ export default function p_BusinessEngine() {
                   el('strong', {}, () => {
                     text('- ');
                     if (s.taken.slot5.state === 1) {
-                      show(s.taken.slot5.name, '$taken.slot5.name');
+                      print(s.taken.slot5.name);
                     } else {
                       text('SLOT V');
                     }

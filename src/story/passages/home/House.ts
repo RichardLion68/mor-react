@@ -2500,6 +2500,46 @@ export default function p_House() {
                           html('<p class="ulsmallselect">smelter</p>');
                         }
                         html('<div class="tex9px"><br></div>');
+                        if (setup.raanaExpandedEnabledV1677('mines')) {
+                          text(' ');
+                          if (t.active.reserved1 === 0) {
+                            text(' ');
+                            if (s.activehslot === 11) {
+                              text(' ');
+                              if (s.cash >= 500000) {
+                                text(' ');
+                                link('Add transport ($500,000)', 'House', () => {
+                                  t.active.reserved1 = 1;
+                                  s.cash -= 500000;
+                                });
+                                text(' ');
+                              } else {
+                                html('<p class="ulsmallused">Add transport ($500,000)</p>');
+                              }
+                              text(' ');
+                            }
+                            text(' ');
+                            if (s.activehslot === 12) {
+                              text(' ');
+                              if (s.cash >= 250000) {
+                                text(' ');
+                                link('Add transport ($250,000)', 'House', () => {
+                                  t.active.reserved1 = 1;
+                                  s.cash -= 250000;
+                                });
+                                text(' ');
+                              } else {
+                                html('<p class="ulsmallused">Add transport ($250,000)</p>');
+                              }
+                              text(' ');
+                            }
+                            text(' ');
+                          } else {
+                            html('<p class="ulsmallselect">Transport</p>');
+                          }
+                          html('<div class="tex9px"><br></div>');
+                        }
+                        text(' ');
                         if (t.active.other1 <= 2) {
                           link('Tunnel I (+)', 'House', () => {
                             s.event3 = 1;
@@ -2522,6 +2562,42 @@ export default function p_House() {
                           });
                         } else {
                           html('<p class="ulsmallselect">Max!</p>');
+                        }
+                        text(' ');
+                        if (setup.raanaExpandedEnabledV1677('mines')) {
+                          text('  ');
+                          if (s.activehslot === 11 && (t.active.goldoreav <= 0 || t.active.silveroreav <= 0)) {
+                            text(' ');
+                            link('Relocate mine', 'House', () => {
+                              t.active.goldoreav = random(135000, 165000);
+                              t.active.silveroreav = random(120000, 165000);
+                              t.active.level = 0;
+                              t.active.level2 = 0;
+                              t.active.other1 = 0;
+                              t.active.other2 = 0;
+                              t.active.other3 = 0;
+                              t.active.reserved1 = 0;
+                              t.active.setting1 = 0;
+                            });
+                            html('<div class="tex9px"><br></div>');
+                          }
+                          text(' ');
+                          if (s.activehslot === 12 && (t.active.ironoreav <= 0 || t.active.copperoreav <= 0)) {
+                            text(' ');
+                            link('Relocate mine', 'House', () => {
+                              t.active.ironoreav = random(280000, 320000);
+                              t.active.copperoreav = random(380000, 400000);
+                              t.active.level = 0;
+                              t.active.level2 = 0;
+                              t.active.other1 = 0;
+                              t.active.other2 = 0;
+                              t.active.other3 = 0;
+                              t.active.reserved1 = 0;
+                              t.active.setting1 = 0;
+                            });
+                            html('<div class="tex9px"><br></div>');
+                          }
+                          text(' ');
                         }
                         text(' ');
                         if (t.active.setting1 === 0) {
@@ -4296,6 +4372,8 @@ export default function p_House() {
                         show(t.active.other6, '_active.other6');
                         html('<br><strong>Maintenance:</strong> -$');
                         show(t.farmmain, '_farmmain');
+                        html('<br><strong>Guards:</strong> ');
+                        show(t.active.other8, '_active.other8');
                         html('<br><strong>Area effect:</strong> x0.9<br>');
                         t.ffoo = t.farmfood + 'R';
                         html('<strong>Daily yield:</strong> +');
@@ -5199,7 +5277,7 @@ export default function p_House() {
                     text(' ');
                     t.connect = 200;
                     text(' ');
-                    t.steel = 500;
+                    t.steel = 300;
                     text(' ');
                     t.wood = 200;
                     text(' ');
@@ -5209,14 +5287,14 @@ export default function p_House() {
                     text(' ');
                     include('ResMan');
                     text(' ');
-                    if (t.active.other6 >= 5000 && s.steel >= 500 && s.wood >= 100 && s.connect >= 200) {
+                    if (t.active.other6 >= 5000 && s.steel >= 300 && s.wood >= 100 && s.connect >= 200) {
                       link('x100 c-bows', 'House', () => {
                         t.active.other6 -= 5000;
                         s.owncrossbow += 100;
                         s.take = 1;
                         s.noclick = true;
                         s.withdraw = true;
-                        s.steel -= 400;
+                        s.steel -= 300;
                         s.wood -= 200;
                         s.connect -= 200;
                       });
@@ -6347,7 +6425,15 @@ export default function p_House() {
       el('div', { class: 'storybottomlow ulsmall padd80left padd80right' }, () => {
         el('div', { class: 'row' }, () => {
           if (s.action <= 0) {
-            html('<div class="resholderbig"> </div>');
+            el('div', { class: 'resholderbig' }, () => {
+              if (setup.raanaGarrisonRenovatedV1643() === true) {
+                html('<br>');
+                link('Garrison', 'RaanaGarrison', () => {
+                  s.raanaGarrisonReturn = 'House';
+                });
+                text(' ');
+              }
+            });
             el('div', { class: 'resholderbig' }, () => {
               html('<br>');
               link('NPC Menu', 'SMenu2');

@@ -1,5 +1,5 @@
 // Migrated from Twine passage "Wearables" (tags: nobr).
-import { either, random, s, t, text } from '../../api';
+import { either, random, s, setup, t, text } from '../../api';
 
 export const meta = { name: 'Wearables', tags: ['nobr'] };
 
@@ -194,7 +194,16 @@ export default function p_Wearables() {
   if (t.npc.necklace >= 4 && t.npc.traitmat >= 51 && t.npc.happiness <= 69) {
     t.npc.happiness += 1;
   }
-  if (t.npc.necklace >= 5 && t.npc.willpower < 20 && t.lossroll <= 1) {
+  if (
+    setup.raanaTeenGrowthAttemptV1608(
+      t.npc,
+      'willpower',
+      t.npc.necklace >= 5 && t.npc.willpower < 20 && t.lossroll <= 1,
+      t.npc.necklace >= 5,
+      t.npc.willpower,
+      20,
+    )
+  ) {
     t.npc.willpower += 1;
   }
   if (t.npc.necklace >= 3 && t.npc.traitmat >= 51 && t.npc.masterlove <= 59 && t.npc.scarefactor <= 0) {
@@ -210,10 +219,28 @@ export default function p_Wearables() {
   ) {
     t.npc.masterlove += 1;
   }
-  if (t.npc.necklace >= 3 && t.npc.willpower < 9 && t.lossroll === 1) {
+  if (
+    setup.raanaTeenGrowthAttemptV1608(
+      t.npc,
+      'willpower',
+      t.npc.necklace >= 3 && t.npc.willpower < 9 && t.lossroll === 1,
+      t.npc.necklace >= 3,
+      t.npc.willpower,
+      9,
+    )
+  ) {
     t.npc.willpower += 1;
   }
-  if (t.npc.necklace >= 3 && t.npc.willpower < 9 && t.npc.masterlove >= 75 && t.lossroll === 1) {
+  if (
+    setup.raanaTeenGrowthAttemptV1608(
+      t.npc,
+      'willpower',
+      t.npc.necklace >= 3 && t.npc.willpower < 9 && t.npc.masterlove >= 75 && t.lossroll === 1,
+      t.npc.necklace >= 3 && t.npc.masterlove >= 75,
+      t.npc.willpower,
+      9,
+    )
+  ) {
     t.npc.willpower += 1;
   }
   if (t.npc.necklace === 5 && t.npc.taint >= 1 && t.lossroll <= 2 && t.npc.girlid !== 353) {
@@ -527,7 +554,16 @@ export default function p_Wearables() {
           text(' ');
         }
         text(' ');
-        if (t.npc.likesadist <= 69 && t.lossroll <= 2) {
+        if (
+          setup.raanaTeenGrowthAttemptV1608(
+            t.npc,
+            'likesadist',
+            t.npc.likesadist <= 69 && t.lossroll <= 2,
+            true,
+            t.npc.likesadist,
+            70,
+          )
+        ) {
           t.npc.likesadist += 1;
         }
         text(' ');
@@ -536,11 +572,18 @@ export default function p_Wearables() {
     }
     text(' ');
     if (
-      t.ranp === 6 &&
-      t.npc.happiness >= 40 &&
-      t.npc.masterlove >= 40 &&
-      t.npc.likesadist <= 79 &&
-      t.npc.traitvanilla <= 0
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'likesadist',
+        t.ranp === 6 &&
+          t.npc.happiness >= 40 &&
+          t.npc.masterlove >= 40 &&
+          t.npc.likesadist <= 79 &&
+          t.npc.traitvanilla <= 0,
+        t.npc.happiness >= 40 && t.npc.masterlove >= 40 && t.npc.traitvanilla <= 0,
+        t.npc.likesadist,
+        80,
+      )
     ) {
       t.npc.likesadist += 1;
     }
@@ -552,7 +595,16 @@ export default function p_Wearables() {
       }
     }
     text(' ');
-    if (t.ranp >= 5 && t.npc.happiness >= 60 && t.npc.masterlove >= 60 && t.npc.likesadist <= 49) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'likesadist',
+        t.ranp >= 5 && t.npc.happiness >= 60 && t.npc.masterlove >= 60 && t.npc.likesadist <= 49,
+        t.npc.happiness >= 60 && t.npc.masterlove >= 60,
+        t.npc.likesadist,
+        50,
+      )
+    ) {
       t.npc.likesadist += 1;
     }
     text(' ');
@@ -560,15 +612,26 @@ export default function p_Wearables() {
       t.npc.analwear += 1;
     }
     text(' ');
-    if (t.npc.dayblock >= 1 && t.ranp >= 8 && t.npc.analxp <= 29) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'analxp',
+        t.npc.dayblock >= 1 && t.ranp >= 8 && t.npc.analxp <= 29,
+        t.npc.dayblock >= 1,
+        t.npc.analxp,
+        30,
+      )
+    ) {
       t.npc.analxp += 1;
     }
     text(' ');
-    if (t.npc.analxp <= 19 && t.ranp >= 3) {
+    if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'analxp', t.npc.analxp <= 19 && t.ranp >= 3, true, t.npc.analxp, 20)) {
       t.npc.analxp += 1;
     }
     text(' ');
-    if (t.npc.analxp <= 49 && t.ranp >= 11) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(t.npc, 'analxp', t.npc.analxp <= 49 && t.ranp >= 11, true, t.npc.analxp, 50)
+    ) {
       t.npc.analxp += 1;
     }
     text('  ');

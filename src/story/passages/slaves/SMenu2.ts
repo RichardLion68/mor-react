@@ -12,6 +12,7 @@ import {
   random,
   replace,
   s,
+  setup,
   show,
   t,
   text,
@@ -22,9 +23,17 @@ import {
 export const meta = { name: 'SMenu2', tags: ['nobr', 'gray', 'no-transition'] };
 
 export default function p_SMenu2() {
+  setup.raanaGarrisonNormalizeJobsV1682();
   text(' ');
   if (s.maxpro === undefined) {
     s.maxpro = 8;
+  }
+  text('  ');
+  setup.raanaGarrisonEnsureSlotsV1645();
+  text(' ');
+  if (s.npcpage.number >= 18 && s.npcpage.number > 17 + setup.raanaGarrisonDormLevelV1645()) {
+    text(' ');
+    s.npcpage.number = 1;
   }
   text(' ');
   if (s.removeall === true) {
@@ -224,110 +233,169 @@ export default function p_SMenu2() {
               s.call2 = [0, 121, 122, 123, 124, 125, 126, 127, 128];
               text(' ');
             }
+            include('RaanaManhunterInit');
+            text(' ');
+            if (s.npcpage.number === 17) {
+              text(' ');
+              s.call2 = [0, 129, 130, 131, 132, 133, 134, 135, 136];
+              text(' ');
+              s.npcpage.name17 = 'MANHUNTERS';
+              text(' ');
+            }
+            text('  ');
+            if (s.npcpage.number === 18) {
+              s.call2 = [0, 137, 138, 139, 140, 141, 142, 143, 144];
+            }
+            text(' ');
+            if (s.npcpage.number === 19) {
+              s.call2 = [0, 145, 146, 147, 148, 149, 150, 151, 152];
+            }
+            text(' ');
+            if (s.npcpage.number === 20) {
+              s.call2 = [0, 153, 154, 155, 156, 157, 158, 159, 160];
+            }
+            text(' ');
             if (s.npcpage.number === 1) {
               if (s.changename === true) {
                 s.npcpage.name1 = s.npcpagetemp;
               }
               t.pagename = s.npcpage.name1;
             }
+            text(' ');
             if (s.npcpage.number === 2) {
               if (s.changename === true) {
                 s.npcpage.name2 = s.npcpagetemp;
               }
               t.pagename = s.npcpage.name2;
             }
+            text(' ');
             if (s.npcpage.number === 3) {
               if (s.changename === true) {
                 s.npcpage.name3 = s.npcpagetemp;
               }
               t.pagename = s.npcpage.name3;
             }
+            text(' ');
             if (s.npcpage.number === 4) {
               if (s.changename === true) {
                 s.npcpage.name4 = s.npcpagetemp;
               }
               t.pagename = s.npcpage.name4;
             }
+            text(' ');
             if (s.npcpage.number === 5) {
               if (s.changename === true) {
                 s.npcpage.name5 = s.npcpagetemp;
               }
               t.pagename = s.npcpage.name5;
             }
+            text(' ');
             if (s.npcpage.number === 6) {
               if (s.changename === true) {
                 s.npcpage.name6 = s.npcpagetemp;
               }
               t.pagename = s.npcpage.name6;
             }
+            text(' ');
             if (s.npcpage.number === 7) {
               if (s.changename === true) {
                 s.npcpage.name7 = s.npcpagetemp;
               }
               t.pagename = s.npcpage.name7;
             }
+            text(' ');
             if (s.npcpage.number === 8) {
               if (s.changename === true) {
                 s.npcpage.name8 = s.npcpagetemp;
               }
               t.pagename = s.npcpage.name8;
             }
+            text(' ');
             if (s.npcpage.number === 9) {
               if (s.changename === true) {
                 s.npcpage.name9 = s.npcpagetemp;
               }
               t.pagename = s.npcpage.name9;
             }
+            text(' ');
             if (s.npcpage.number === 10) {
               if (s.changename === true) {
                 s.npcpage.name10 = s.npcpagetemp;
               }
               t.pagename = s.npcpage.name10;
             }
+            text(' ');
             if (s.npcpage.number === 11) {
               if (s.changename === true) {
                 s.npcpage.name11 = s.npcpagetemp;
               }
               t.pagename = s.npcpage.name11;
             }
+            text(' ');
             if (s.npcpage.number === 12) {
               if (s.changename === true) {
                 s.npcpage.name12 = s.npcpagetemp;
               }
               t.pagename = s.npcpage.name12;
             }
+            text(' ');
             if (s.npcpage.number === 13) {
               if (s.changename === true) {
                 s.npcpage.name13 = s.npcpagetemp;
               }
               t.pagename = s.npcpage.name13;
             }
+            text(' ');
             if (s.npcpage.number === 14) {
               if (s.changename === true) {
                 s.npcpage.name14 = s.npcpagetemp;
               }
               t.pagename = s.npcpage.name14;
             }
+            text(' ');
             if (s.npcpage.number === 15) {
               if (s.changename === true) {
                 s.npcpage.name15 = s.npcpagetemp;
               }
               t.pagename = s.npcpage.name15;
             }
+            text(' ');
             if (s.npcpage.number === 16) {
               if (s.changename === true) {
                 s.npcpage.name16 = s.npcpagetemp;
               }
               t.pagename = s.npcpage.name16;
             }
+            text(' ');
             if (s.npcpage.number === 17) {
               t.pagename = s.npcpage.name17;
             }
+            text(' ');
             if (s.npcpage.number === 18) {
+              if (s.changename === true) {
+                s.npcpage.name18 = s.npcpagetemp;
+              }
               t.pagename = s.npcpage.name18;
             }
+            text(' ');
+            if (s.npcpage.number === 19) {
+              if (s.changename === true) {
+                s.npcpage.name19 = s.npcpagetemp;
+              }
+              t.pagename = s.npcpage.name19;
+            }
+            text(' ');
+            if (s.npcpage.number === 20) {
+              if (s.changename === true) {
+                s.npcpage.name20 = s.npcpagetemp;
+              }
+              t.pagename = s.npcpage.name20;
+            }
+            text(' ');
             delete s.npcpagetemp;
+            text(' ');
             delete s.changename;
+            text(' ');
             if (s.inputname !== true && s.changeallow !== true && s.renamenpc !== true) {
               text(' ');
               t.nor = 7;
@@ -351,7 +419,25 @@ export default function p_SMenu2() {
                       html('<div class="resholder"></div>');
                       el('div', { class: 'resholder right' }, () => {
                         html('<div class="tex5px"><br></div>');
-                        if (s.npcpage.number >= 2) {
+                        if (s.npcpage.number === 17 && setup.raanaGarrisonDormLevelV1645() >= 1) {
+                          el('div', { class: 'lighthover' }, () => {
+                            imageLink(s.imgpath + 'Butt/carrowleft.png', 'SMenu2', () => {
+                              s.npcpage.number = 17 + setup.raanaGarrisonDormLevelV1645();
+                            });
+                          });
+                        } else if (s.npcpage.number === 17) {
+                          el('div', { class: 'lighthover' }, () => {
+                            imageLink(s.imgpath + 'Butt/carrowleft.png', 'SMenu2', () => {
+                              s.npcpage.number = t.nor + 1;
+                            });
+                          });
+                        } else if (s.npcpage.number === 18) {
+                          el('div', { class: 'lighthover' }, () => {
+                            imageLink(s.imgpath + 'Butt/carrowleft.png', 'SMenu2', () => {
+                              s.npcpage.number = t.nor + 1;
+                            });
+                          });
+                        } else if (s.npcpage.number >= 2) {
                           el('div', { class: 'lighthover' }, () => {
                             imageLink(s.imgpath + 'Butt/carrowleft.png', 'SMenu2', () => {
                               s.npcpage.number -= 1;
@@ -364,20 +450,61 @@ export default function p_SMenu2() {
                         }
                       });
                       el('div', { class: 'mediumsign' }, () => {
-                        link(
-                          () => show(t.pagename, '_pagename'),
-                          'SMenu2',
-                          () => {
-                            s.inputname = true;
-                          },
-                        );
+                        if (s.npcpage.number === 17) {
+                          text('MANHUNTERS');
+                        } else {
+                          link(
+                            () => show(t.pagename, '_pagename'),
+                            'SMenu2',
+                            () => {
+                              s.inputname = true;
+                            },
+                          );
+                        }
                       });
                       el('div', { class: 'resholder left' }, () => {
                         html('<div class="tex5px"><br></div>');
-                        if (s.npcpage.number <= t.nor) {
+                        if (s.npcpage.number === 17) {
+                          el('div', { class: 'opac' }, () => {
+                            image(s.imgpath + 'Butt/carrowright.png');
+                          });
+                        } else if (s.npcpage.number === t.nor + 1 && setup.raanaGarrisonDormLevelV1645() >= 1) {
+                          el('div', { class: 'lighthover' }, () => {
+                            imageLink(s.imgpath + 'Butt/carrowright.png', 'SMenu2', () => {
+                              s.npcpage.number = 18;
+                            });
+                          });
+                        } else if (
+                          s.npcpage.number >= 18 &&
+                          s.npcpage.number < 17 + setup.raanaGarrisonDormLevelV1645()
+                        ) {
                           el('div', { class: 'lighthover' }, () => {
                             imageLink(s.imgpath + 'Butt/carrowright.png', 'SMenu2', () => {
                               s.npcpage.number += 1;
+                            });
+                          });
+                        } else if (s.npcpage.number <= t.nor) {
+                          el('div', { class: 'lighthover' }, () => {
+                            imageLink(s.imgpath + 'Butt/carrowright.png', 'SMenu2', () => {
+                              s.npcpage.number += 1;
+                            });
+                          });
+                        } else if (
+                          s.manout.built === 1 ||
+                          s.slot[129] >= 1 ||
+                          s.slot[130] >= 1 ||
+                          s.slot[131] >= 1 ||
+                          s.slot[132] >= 1 ||
+                          s.slot[133] >= 1 ||
+                          s.slot[134] >= 1 ||
+                          s.slot[135] >= 1 ||
+                          s.slot[136] >= 1
+                        ) {
+                          el('div', { class: 'lighthover' }, () => {
+                            hovertip('Manhunters', () => {
+                              imageLink(s.imgpath + 'Butt/carrowright.png', 'SMenu2', () => {
+                                s.npcpage.number = 17;
+                              });
                             });
                           });
                         } else {
@@ -997,7 +1124,7 @@ export default function p_SMenu2() {
                             'Fucker',
                             'Asslover',
                             'Pussy',
-                          // @ts-ignore -- original content bug: Property 'contains' does not exist on type 'string[]'.
+                            // @ts-ignore -- original content bug: Property 'contains' does not exist on type 'string[]'.
                           ].contains(t.npc.girlname),
                           t.npc.last)
                         ) {

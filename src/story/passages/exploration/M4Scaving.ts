@@ -1,5 +1,5 @@
 // Migrated from Twine passage "M4Scaving" (tags: gray nobr no-transition menu).
-import { el, html, image, include, link, random, s, show, t, text } from '../../api';
+import { el, hovertip, html, image, include, link, print, random, s, setup, show, t, text } from '../../api';
 
 export const meta = { name: 'M4Scaving', tags: ['gray', 'nobr', 'no-transition', 'menu'] };
 
@@ -140,6 +140,22 @@ export default function p_M4Scaving() {
             text(' ');
             if (s.m4scaving === 30) {
               text('the office');
+            }
+            text(' ');
+            if (s.m4scaving === 31 || s.m4scaving === 32 || s.m4scaving === 34) {
+              text("doctor's hall");
+            }
+            text(' ');
+            if (s.m4scaving === 35 || s.m4scaving === 36) {
+              text('the catacombs');
+            }
+            text(' ');
+            if (s.m4scaving === 37) {
+              text('medicine ward');
+            }
+            text(' ');
+            if (s.m4scaving === 38) {
+              text('celior forest');
             }
           });
           include('M4ScavingTexts');
@@ -1092,6 +1108,404 @@ export default function p_M4Scaving() {
             } else {
               text(' ');
               image(s.imgpath + 'qpics/bro113.jpg');
+              text(' ');
+            }
+            text(' ');
+          }
+          text(' ');
+          if (s.m4scaving === 31) {
+            text(' ');
+            if (s.adpos <= 1) {
+              text(' ');
+              image(s.imgpath + 'qpics/doc1.jpg');
+              text(' ');
+            } else {
+              text(' ');
+              image(s.imgpath + 'qpics/doc2.jpg');
+              text(' ');
+            }
+            text(' ');
+          }
+          text('  ');
+          if (s.m4scaving === 32) {
+            text('  ');
+            if (s.adpos === 0 && s.nsfw === undefined) {
+              text(' ');
+              if (t.shownoble === true) {
+                text(' ');
+                image(s.imgpath + 'qpics/docnoble.jpg');
+                text(' ');
+              } else {
+                text(' ');
+                if (s.femevent === true) {
+                  text(' ');
+                  if (s.lossroll <= 2) {
+                    text(' ');
+                    if (t.opdirect === true) {
+                      text(' ');
+                      image(s.imgpath + 'qpics/docfem1op.jpg');
+                      text(' ');
+                    } else if (t.sexoffer1 === true) {
+                      text(' ');
+                      if (s.event === 1) {
+                        text(' ');
+                        image(s.imgpath + 'qpics/docfem1sex.jpg');
+                        text(' ');
+                      } else if (s.event === 2) {
+                        text(' ');
+                        image(s.imgpath + 'qpics/docfem1sexcum.jpg');
+                        text(' ');
+                      }
+                      text(' ');
+                    } else {
+                      text(' ');
+                      image(s.imgpath + 'qpics/docfem1.jpg');
+                      text(' ');
+                    }
+                    text(' ');
+                  } else if (s.lossroll <= 4) {
+                    text(' ');
+                    if (t.opdirect === true) {
+                      text(' ');
+                      image(s.imgpath + 'qpics/docfem2op.jpg');
+                      text(' ');
+                    } else {
+                      text(' ');
+                      image(s.imgpath + 'qpics/docfem2.jpg');
+                      text(' ');
+                    }
+                    text(' ');
+                  } else {
+                    text(' ');
+                    if (t.opdirect === true) {
+                      text(' ');
+                      image(s.imgpath + 'qpics/docfem3op.jpg');
+                      text(' ');
+                    } else {
+                      text(' ');
+                      image(s.imgpath + 'qpics/docfem3.jpg');
+                      text(' ');
+                    }
+                    text(' ');
+                  }
+                  text(' ');
+                } else {
+                  text(' ');
+                  if (t.opdirect === true) {
+                    text(' ');
+                    image(s.imgpath + 'qpics/docmale1op.jpg');
+                    text(' ');
+                  } else {
+                    text(' ');
+                    image(s.imgpath + 'qpics/docmale1.jpg');
+                    text(' ');
+                  }
+                  text(' ');
+                }
+                text(' ');
+              }
+              text(' ');
+            }
+            text('   ');
+            if (s.adpos === 1) {
+              text(' ');
+              t.ranp = random(1, 3);
+              text(' ');
+              if (s.action <= 2 || s.action === 56) {
+                text(' ');
+                if (s.faction.ikaanos.corruption <= 89) {
+                  text(' ');
+                  image(s.imgpath + 'qpics/docsoc' + t.ranp + '.jpg');
+                  text(' ');
+                } else {
+                  text(' ');
+                  image(s.imgpath + 'qpics/docsoc' + t.ranp + 'b.jpg');
+                  text(' ');
+                }
+                text(' ');
+              } else if (s.action <= 4) {
+                text(' ');
+                if (s.faction.ikaanos.corruption <= 89) {
+                  text(' ');
+                  image(s.imgpath + 'qpics/docnurse.jpg');
+                  text(' ');
+                } else {
+                  text(' ');
+                  image(s.imgpath + 'qpics/docnurseb.jpg');
+                  text(' ');
+                }
+                text(' ');
+              } else if (s.action === 5) {
+                text(' ');
+                image(s.imgpath + 'qpics/docnurse2.jpg');
+                text(' ');
+              } else if (s.action === 6) {
+                text(' ');
+                image(s.imgpath + 'qpics/docnurse3.jpg');
+                text(' ');
+              }
+              text(' ');
+            }
+            text('   ');
+            if (s.adpos === 2 && s.nsfw === undefined) {
+              text(' ');
+              if (t.teach === true) {
+                text(' ');
+                image(s.imgpath + 'qpics/docteach.jpg');
+                text(' ');
+              } else if (t.birth === true) {
+                text(' ');
+                image(s.imgpath + 'qpics/docbirth.jpg');
+                text(' ');
+              } else {
+                text(' ');
+                if (t.a1 >= 1) {
+                  text(' ');
+                  if (s.adpos2 === 0 || s.adpos2 === 3) {
+                    text(' ');
+                    if (s.lossroll <= 2) {
+                      text(' ');
+                      image(s.imgpath + 'qpics/docexam1.jpg');
+                      text(' ');
+                    } else if (s.lossroll <= 4) {
+                      text(' ');
+                      image(s.imgpath + 'qpics/docexam2.jpg');
+                      text(' ');
+                    } else {
+                      text(' ');
+                      image(s.imgpath + 'qpics/docexam3.jpg');
+                      text(' ');
+                    }
+                    text(' ');
+                  } else {
+                    text(' ');
+                    if (s.lossroll <= 2) {
+                      text(' ');
+                      image(s.imgpath + 'qpics/docexam1b.jpg');
+                      text(' ');
+                    } else if (s.lossroll <= 4) {
+                      text(' ');
+                      image(s.imgpath + 'qpics/docexam2b.jpg');
+                      text(' ');
+                    } else {
+                      text(' ');
+                      image(s.imgpath + 'qpics/docexam3b.jpg');
+                      text(' ');
+                    }
+                    text(' ');
+                  }
+                  text(' ');
+                } else {
+                  text(' ');
+                  if (s.femevent === true) {
+                    text(' ');
+                    if (s.lossroll <= 2) {
+                      text(' ');
+                      if (t.opdirect === true) {
+                        text(' ');
+                        image(s.imgpath + 'qpics/docfem1bop.jpg');
+                        text(' ');
+                      } else {
+                        text(' ');
+                        image(s.imgpath + 'qpics/docfem1b.jpg');
+                        text(' ');
+                      }
+                      text(' ');
+                    } else if (s.lossroll <= 4) {
+                      text(' ');
+                      if (t.opdirect === true) {
+                        text(' ');
+                        image(s.imgpath + 'qpics/docfem2bop.jpg');
+                        text(' ');
+                      } else {
+                        text(' ');
+                        image(s.imgpath + 'qpics/docfem2b.jpg');
+                        text(' ');
+                      }
+                      text(' ');
+                    } else {
+                      text(' ');
+                      if (t.opdirect === true) {
+                        text(' ');
+                        image(s.imgpath + 'qpics/docfem3bop.jpg');
+                        text(' ');
+                      } else {
+                        text(' ');
+                        image(s.imgpath + 'qpics/docfem3b.jpg');
+                        text(' ');
+                      }
+                      text(' ');
+                    }
+                    text(' ');
+                  } else {
+                    text(' ');
+                    if (t.opdirect === true) {
+                      text(' ');
+                      image(s.imgpath + 'qpics/docmale1bop.jpg');
+                      text(' ');
+                    } else {
+                      text(' ');
+                      image(s.imgpath + 'qpics/docmale1b.jpg');
+                      text(' ');
+                    }
+                    text(' ');
+                  }
+                  text(' ');
+                }
+                text(' ');
+              }
+              text(' ');
+            }
+            text('   ');
+            if (s.adpos === 3) {
+              text(' ');
+              t.ranp = random(1, 3);
+              text(' ');
+              if (s.adpos2 <= 1) {
+                text(' ');
+                image(s.imgpath + 'qpics/docres' + t.ranp + '.jpg');
+                text(' ');
+              } else {
+                text(' ');
+                image(s.imgpath + 'qpics/docresfin' + t.ranp + '.jpg');
+                text(' ');
+              }
+              text(' ');
+            }
+            text('  ');
+            if (s.adpos === 4) {
+              text(' ');
+              if (t.ran2 === 98) {
+                text(' ');
+                image(s.imgpath + 'qpics/saf1.jpg');
+                text(' ');
+              } else {
+                text(' ');
+                image(s.imgpath + 'qpics/docend.jpg');
+                text(' ');
+              }
+              text(' ');
+            }
+            text(' ');
+          }
+          text('   ');
+          if (s.m4scaving === 34) {
+            text(' ');
+            t.ranp = random(1, 2);
+            text(' ');
+            image(s.imgpath + 'qpics/doccouncil' + t.ranp + '.jpg');
+            text(' ');
+          }
+          text('  ');
+          if (s.m4scaving === 35) {
+            text(' ');
+            if (s.adpos <= 3) {
+              text(' ');
+              image(s.imgpath + 'qpics/saf2.jpg');
+              text(' ');
+            }
+            text(' ');
+            if (s.nsfw === undefined) {
+              text(' ');
+              if (s.adpos === 4) {
+                text(' ');
+                image(s.imgpath + 'qpics/saf3.jpg');
+                text(' ');
+              }
+              text(' ');
+              if (s.adpos === 5 || s.adpos === 7) {
+                text(' ');
+                image(s.imgpath + 'qpics/saf4.jpg');
+                text(' ');
+              }
+              text(' ');
+              if (s.adpos === 6) {
+                text(' ');
+                image(s.imgpath + 'qpics/saf5.jpg');
+                text(' ');
+              }
+              text(' ');
+            }
+            text('  ');
+          }
+          text('  ');
+          if (s.m4scaving === 36) {
+            text(' ');
+            if (s.adpos === 0) {
+              text(' ');
+              image(s.imgpath + 'qpics/saf6.jpg');
+              text(' ');
+            }
+            text(' ');
+            if (s.nsfw === undefined) {
+              text(' ');
+              if (s.adpos === 1) {
+                text(' ');
+                image(s.imgpath + 'qpics/saf7.jpg');
+                text(' ');
+              }
+              text(' ');
+              if (s.adpos === 2) {
+                text(' ');
+                image(s.imgpath + 'qpics/saf8.jpg');
+                text(' ');
+              }
+              text(' ');
+            }
+            text('  ');
+            if (s.adpos === 3) {
+              text(' ');
+              image(s.imgpath + 'qpics/saf9.jpg');
+              text(' ');
+            }
+            text(' ');
+            if (s.adpos === 4) {
+              text(' ');
+              image(s.imgpath + 'qpics/saf10.jpg');
+              text(' ');
+            }
+            text(' ');
+          }
+          text('  ');
+          if (s.m4scaving === 37) {
+            text(' ');
+            if (s.adpos <= 2) {
+              text(' ');
+              image(s.imgpath + 'qpics/docscav1.jpg');
+              text(' ');
+            } else {
+              text(' ');
+              image(s.imgpath + 'qpics/docscav1b.jpg');
+              text(' ');
+            }
+            text(' ');
+          }
+          text('  ');
+          if (s.m4scaving === 38) {
+            text(' ');
+            if (t.cave === true) {
+              text(' ');
+              image(s.imgpath + 'Exterior/gemstonecave.jpg');
+              text(' ');
+            } else if (t.raiders === true) {
+              text(' ');
+              image(s.imgpath + 'qpics/docscav2raiders.jpg');
+              text(' ');
+            } else if (t.losttown === true) {
+              text(' ');
+              image(s.imgpath + 'qpics/docscav2losttown.jpg');
+              text(' ');
+            } else if (t.outpost === true) {
+              text(' ');
+              image(s.imgpath + 'qpics/docscav2outpost.jpg');
+              text(' ');
+            } else if (t.darkness >= 1) {
+              text(' ');
+              image(s.imgpath + 'qpics/docscav2dark.jpg');
+              text(' ');
+            } else {
+              text(' ');
+              image(s.imgpath + 'qpics/docscav2.jpg');
               text(' ');
             }
             text(' ');
@@ -2426,9 +2840,475 @@ export default function p_M4Scaving() {
               }
               text(' ');
             }
+            text(' ');
+            if (s.m4scaving === 31) {
+              text(' ');
+              if (s.adpos === 0) {
+                text(' ');
+                link('begin!', 'M4Scaving', () => {
+                  s.adpos = 1;
+                });
+                text(' ');
+              }
+              text(' ');
+              if (t.suc === true) {
+                html('<p class="usedpass">begin!</p>');
+                link('continue', 'M4Scaving', () => {
+                  s.adpos = 2;
+                });
+                text(' ');
+              }
+              text(' ');
+            }
+            text(' ');
+            if (s.m4scaving === 32) {
+              text(' ');
+              if (s.adpos2 === 0 && (s.adpos === 0 || s.adpos === 2)) {
+                text(' ');
+                link(
+                  () => show('' + t.act1, '""+_act1'),
+                  'M4Scaving',
+                  () => {
+                    s.adpos2 = 1;
+                  },
+                );
+                text(' ');
+                if (t.act2 === 'Astrah bot' && s.doccash <= 199999) {
+                  html('<p class="usedpass">astrah (treasury low!)</p>');
+                } else {
+                  text(' ');
+                  link(
+                    () => show('' + t.act2, '""+_act2'),
+                    'M4Scaving',
+                    () => {
+                      s.adpos2 = 2;
+                    },
+                  );
+                  text(' ');
+                }
+                text(' ');
+                link(
+                  () => show('' + t.act3, '""+_act3'),
+                  'M4Scaving',
+                  () => {
+                    s.adpos2 = 3;
+                  },
+                );
+                text(' ');
+                if (t.change === true) {
+                  link('change diagnosis', 'M4Scaving', () => {
+                    s.adpos2 = 4;
+                  });
+                }
+                text(' ');
+              }
+              text(' ');
+              if (s.adpos === 1) {
+                text(' ');
+                if (s.adpos2 !== 1 && s.action !== 5) {
+                  link('socialize', 'M4Scaving', () => {
+                    s.adpos2 = 1;
+                    s.action = 1;
+                  });
+                } else {
+                  html('<p class="usedpass">socialize</p>');
+                }
+                text(' ');
+                if (s.adpos3 !== 1 && s.action !== 5) {
+                  link('Self-promote', 'M4Scaving', () => {
+                    s.adpos3 = 1;
+                    s.action = 2;
+                  });
+                } else {
+                  html('<p class="usedpass">Self-promote</p>');
+                }
+                text(' ');
+                if (s.adpos6 !== 1 && s.action !== 5) {
+                  link('drink coffee', 'M4Scaving', () => {
+                    s.adpos6 = 1;
+                    s.action = 56;
+                  });
+                } else {
+                  html('<p class="usedpass">drink coffe</p>');
+                }
+                text(' ');
+                if (s.hascummed2 !== true) {
+                  text(' ');
+                  if (s.adpos4 !== 1) {
+                    link('nurses (interact)', 'M4Scaving', () => {
+                      s.adpos4 = 1;
+                      s.action = 3;
+                    });
+                  } else {
+                    html('<p class="usedpass">nurses (interact)</p>');
+                    if (s.adpos5 !== 1) {
+                      link('nurses (corrupt)', 'M4Scaving', () => {
+                        s.adpos5 = 1;
+                        s.action = 4;
+                      });
+                    } else {
+                      html('<p class="usedpass">nurses (corrupt)</p>');
+                    }
+                    text(' ');
+                    if (s.action !== 5) {
+                      text(' ');
+                      if (s.hascummed !== true) {
+                        text(' ');
+                        if (s.docnursecor >= 50) {
+                          link('fuck nurses', 'M4Scaving', () => {
+                            s.action = 5;
+                          });
+                        } else {
+                          html('<p class="usedpass">fuck nur. (cor 50+)</p>');
+                        }
+                        text(' ');
+                      }
+                      text(' ');
+                    } else {
+                      text(' ');
+                      if (s.action !== 6) {
+                        link('continue', 'M4Scaving', () => {
+                          s.action = 6;
+                        });
+                      } else {
+                        html('<p class="usedpass">continue</p>');
+                      }
+                      text(' ');
+                    }
+                    text(' ');
+                  }
+                  text(' ');
+                }
+                text(' ');
+              }
+              text(' ');
+              if (s.docresexp >= t.maxres && s.adpos === 3) {
+                text(' ');
+                link('present research', 'M4Scaving', () => {
+                  s.adpos2 = 2;
+                });
+                text(' ');
+              }
+              text(' ');
+              if (s.adpos === 4) {
+                text(' ');
+                if (s.doccouncil === 0) {
+                  text(' ');
+                  link('attend meeting', 'M4Scaving', () => {
+                    s.adpos = 0;
+                    s.adpos2 = 0;
+                    s.adpos3 = 0;
+                    s.adpos4 = 0;
+                    s.m4scaving = 34;
+                  });
+                  text(' ');
+                } else if (t.ran2 === 98) {
+                  text(' ');
+                  link('sure', 'M4Scaving', () => {
+                    s.adpos = 0;
+                    s.adpos2 = 0;
+                    s.m4scaving = 35;
+                  });
+                  text(' ');
+                  link("I'm busy (end shift and return home)", 'Home', () => {
+                    s.comesfromdoc = true;
+                  });
+                  text(' ');
+                } else {
+                  text(' ');
+                  link('end shift', 'Doctors', () => {
+                    s.action = 0;
+                    s.endshift = true;
+                  });
+                  text(' ');
+                  link('end shift and return home', 'Home', () => {
+                    s.comesfromdoc = true;
+                  });
+                  text(' ');
+                }
+                text(' ');
+              }
+              text(' ');
+            }
+            text(' ');
+            if (s.m4scaving === 34) {
+              text(' ');
+              if (s.adpos === 0) {
+                html('<p class="usedpass">attend meeting</p>');
+                link('continue', 'M4Scaving', () => {
+                  s.adpos = 1;
+                });
+                text(' ');
+              }
+              text(' ');
+              if (s.adpos === 1) {
+                text(' ');
+                link('abstain vote', 'M4Scaving', () => {
+                  s.adpos = 2;
+                });
+                text(' ');
+              }
+              text(' ');
+            }
+            text(' ');
+            if (s.m4scaving === 35) {
+              text(' ');
+              if (s.adpos === 0) {
+                text(' ');
+                link('i enjoy it', 'M4Scaving', () => {
+                  s.adpos = 1;
+                });
+                text(' ');
+                link("i don't like it", 'M4Scaving', () => {
+                  s.adpos = 2;
+                });
+                text(' ');
+              }
+              text(' ');
+              if (s.adpos === 1 || s.adpos === 2) {
+                text(' ');
+                link('continue', 'M4Scaving', () => {
+                  s.adpos = 3;
+                });
+                text(' ');
+              }
+              text(' ');
+              if (s.adpos === 3) {
+                html('<p class="usedpass">continue</p>');
+                link('enter door', 'M4Scaving', () => {
+                  s.adpos = 4;
+                });
+                text(' ');
+              }
+              text(' ');
+              if (s.adpos === 4) {
+                text(' ');
+                link('continue', 'M4Scaving', () => {
+                  s.adpos = 5;
+                });
+                text(' ');
+              }
+              text(' ');
+              if (s.adpos === 5) {
+                text(' ');
+                link('i will help you', 'M4Scaving', () => {
+                  s.adpos = 6;
+                });
+                text(' ');
+                link('this is sick!', 'M4Scaving', () => {
+                  s.adpos = 7;
+                });
+                text(' ');
+              }
+              text(' ');
+            }
+            text(' ');
+            if (s.m4scaving === 36) {
+              text(' ');
+              if (s.adpos === 0) {
+                text(' ');
+                link('enter room', 'M4Scaving', () => {
+                  s.adpos = 1;
+                  s.music = 14;
+                  s.break = true;
+                });
+                text(' ');
+              }
+              text(' ');
+              if (s.adpos === 1) {
+                html('<p class="usedpass">enter room</p>');
+                link('continue', 'M4Scaving', () => {
+                  s.adpos = 2;
+                });
+                text(' ');
+              }
+              text(' ');
+              if (s.adpos === 2) {
+                text(' ');
+                link('about the data', 'M4Scaving', () => {
+                  s.adpos = 3;
+                });
+                text(' ');
+              }
+              text(' ');
+              if (s.adpos === 3) {
+                html('<p class="usedpass">about the data</p>');
+                link('talk to girl?', 'M4Scaving', () => {
+                  s.adpos = 4;
+                });
+                text(' ');
+              }
+              text(' ');
+            }
+            text(' ');
+            if (s.m4scaving === 37) {
+              text(' ');
+              if (s.quest_docscav === undefined) {
+                text(' ');
+                link('accept', 'M4Scaving', () => {
+                  s.adpos = 1;
+                });
+                text(' ');
+              }
+              text(' ');
+            }
+            text(' ');
+            if (s.m4scaving === 38) {
+              text(' ');
+              if (t.block !== true && s.docscavamount >= 1 && t.stamlow === undefined && s.adpos !== 3) {
+                text(' ');
+                link('collect silkleaf', 'M4Scaving', () => {
+                  s.adpos = 1;
+                });
+                text(' ');
+              }
+              text(' ');
+              if (t.block !== true && s.docscavamount <= 0 && s.adpos !== 3) {
+                html('<p class="usedpass">collect silkleaf</p>');
+                link("return to gritter's cove", 'Maps');
+                text(' ');
+              }
+              text(' ');
+              if (s.adpos === 3) {
+                text(' ');
+                link('return', 'M4Scaving', () => {
+                  s.adpos = 1;
+                });
+                text(' ');
+              }
+              text(' ');
+              if (t.raiders === true) {
+                text(' ');
+                link('fight!', 'CombatRoom', () => {
+                  s.combat = 199;
+                  s.neen = 60;
+                });
+                text(' ');
+              }
+              text(' ');
+              if (t.block === true && t.raiders !== true && t.lost !== true) {
+                html('<p class="usedpass">collect silkleaf</p>');
+                link('explore and loot', 'M4Scaving', () => {
+                  s.adpos = 3;
+                });
+                text(' ');
+                link('ignore and continue', 'M4Scaving', () => {
+                  s.adpos = 1;
+                  s.eventblock = true;
+                });
+                text(' ');
+              }
+              text(' ');
+              if (t.lost === true) {
+                html('<p class="usedpass">collect silkleaf</p>');
+                link('continue', 'M4Scaving', () => {
+                  s.adpos = 1;
+                  s.eventblock = true;
+                });
+                text(' ');
+              }
+              text(' ');
+            }
           });
           el('div', { class: 'alt2' }, () => {
             include('OptionsOther');
+            text(' ');
+            if (s.m4scaving === 38) {
+              text(' ');
+              if (t.block === undefined && s.adpos !== 3) {
+                text(' ');
+                link('set up camp', 'Camp', () => {
+                  s.action2 = true;
+                  s.silkleafchecker = true;
+                });
+                text(' ');
+              }
+              text(' ');
+            }
+            text(' ');
+            if (s.m4scaving === 37) {
+              text(' ');
+              link('leave', 'Doctors');
+              text(' ');
+            }
+            text(' ');
+            if ((s.m4scaving === 35 && s.adpos >= 6) || (s.m4scaving === 36 && s.adpos >= 3)) {
+              text(' ');
+              link('leave', 'Heights', () => {
+                s.break = true;
+                s.music = 1;
+              });
+              text(' ');
+              link('leave and return home', 'Home', () => {
+                s.comesfromdoc = true;
+                s.break = true;
+                s.music = 1;
+              });
+              text(' ');
+            }
+            text(' ');
+            if (s.m4scaving === 34 && s.adpos === 2) {
+              text(' ');
+              link('end council', 'Heights');
+              text(' ');
+              link('end council and return home', 'Home', () => {
+                s.comesfromdoc = true;
+              });
+              text(' ');
+            }
+            text(' ');
+            if (s.m4scaving === 32) {
+              text('  ');
+              if (s.adpos === 0 && s.adpos2 >= 1) {
+                text(' ');
+                link('continue', 'M4Scaving', () => {
+                  s.adpos = 1;
+                  s.adpos2 = 0;
+                  s.action = 0;
+                });
+                text(' ');
+              }
+              text('  ');
+              if (s.adpos === 1) {
+                html('<p class="usedpass">continue</p>');
+                link('start second shift', 'M4Scaving', () => {
+                  s.adpos = 2;
+                  s.adpos2 = 0;
+                });
+                text(' ');
+              }
+              text('  ');
+              if (s.adpos === 2 && s.adpos2 >= 1) {
+                text(' ');
+                link('continue', 'M4Scaving', () => {
+                  s.adpos = 4;
+                  s.adpos2 = 0;
+                });
+                text(' ');
+              }
+              text('  ');
+              if (s.adpos === 3) {
+                text(' ');
+                if (s.docresexp >= t.maxres) {
+                  text(' ');
+                } else {
+                  text(' ');
+                  link('return', 'Doctors', () => {
+                    s.adpos = 0;
+                    s.adpos2 = 0;
+                  });
+                  text(' ');
+                }
+                text(' ');
+              }
+              text(' ');
+            }
+            text(' ');
+            if (s.m4scaving === 31 && t.suc !== true) {
+              text(' ');
+              link('leave', 'Doctors');
+              text(' ');
+            }
             text(' ');
             if (s.m4scaving === 30 && s.adpos >= 4) {
               text(' ');
@@ -2663,10 +3543,50 @@ export default function p_M4Scaving() {
             }
           });
           el('div', { class: 'alt3' }, () => {
-            if (s.m4scaving !== 10) {
+            if (s.m4scaving !== 10 && s.m4scaving !== 32 && s.m4scaving !== 34) {
               text(' ');
               include('InteractStart');
               text(' ');
+            }
+            text(' ');
+            if (s.m4scaving === 32 || s.m4scaving === 34) {
+              el('div', { class: 'interactbox' }, () => {
+                html('<strong>- CHH TREASURY -</strong><br>');
+                el('strong', {}, () => {
+                  text('$');
+                  print(setup.formatNumber(s.doccash));
+                });
+                text(' ');
+                if (s.docrep >= -100) {
+                  html('<br><div class="tex10px"><br></div>');
+                  if (t.titleshow !== undefined) {
+                    text(' ');
+                    hovertip(
+                      () => {
+                        html('<strong>Current title:</strong> ');
+                        show(t.titleshow, '_titleshow');
+                        text('.');
+                      },
+                      () => {
+                        html('<strong>- REPUTATION -</strong>');
+                      },
+                    );
+                    html('<br>');
+                  } else {
+                    html(' <strong>- REPUTATION -</strong><br>');
+                  }
+                  text(' ');
+                  el('strong', {}, () => {
+                    print(setup.formatNumber(s.docrep));
+                  });
+                  text(' ');
+                }
+                text(' ');
+                if (s.docresexp >= 1 && t.maxres !== undefined) {
+                  html('<br><div class="tex10px"><br></div><strong>- RESEARCH PROGRESS -</strong>');
+                  el('progress', { value: String(s.docresexp), max: String(t.maxres) });
+                }
+              });
             }
           });
           el('div', { class: 'alt4' }, () => {

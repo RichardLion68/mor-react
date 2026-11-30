@@ -1,10 +1,12 @@
 // Migrated from Twine passage "FearEngine".
-import { el, html, include, random, s, show, t, text } from '../../api';
+import { el, html, include, random, s, setup, show, t, text } from '../../api';
 
 export const meta = { name: 'FearEngine', tags: [] };
 
 export default function p_FearEngine() {
   include('MainThreatEngine');
+  text('  ');
+  s.chance += setup.raanaNinaMCSlaveRollBonusV1642(t.npc, 'submission');
   text(' ');
   t.mani = true;
   text(' ');
@@ -941,10 +943,10 @@ export default function p_FearEngine() {
       if (s.traitjaded >= 50) {
         t.aff -= 1;
       }
-      if (s.masterlove >= 60 && s.likesadist <= 19) {
+      if (s.masterlove >= 60 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 19) {
         t.aff += 1;
       }
-      if (s.masterlove >= 80 && s.likesadist <= 19) {
+      if (s.masterlove >= 80 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 19) {
         t.aff += 1;
       }
       if (s.saidfear2 >= 3) {
@@ -1784,7 +1786,7 @@ export default function p_FearEngine() {
         t.aff += 1;
       }
       text(' ');
-      if (s.masterlove >= 60 && s.likesadist <= 19) {
+      if (s.masterlove >= 60 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 19) {
         t.aff += 1;
       }
       text(' ');

@@ -136,12 +136,31 @@ export default function p_Ikaanos() {
               text(' ');
             });
           });
+          include('RaanaManhunterInit');
           el('div', { class: 'ikastokke' }, () => {
-            hovertip('Stokke Hills', () => {
+            if (s.manout.built === 1 && t.tired !== true) {
+              el('div', { class: 'lighthover' }, () => {
+                hovertip('Stokke Hills', () => {
+                  imageLink(s.imgpath + 'Maps/ikabutt.png', 'Stokke');
+                });
+              });
+            } else {
               text(' ');
-              image(s.imgpath + 'Maps/ikabutt.png');
+              hovertip(
+                () => {
+                  text('Stokke Hills');
+                  if (s.manout.built !== 1) {
+                    text(' - Build the Manhunter Outpost to unlock fast travel.');
+                  }
+                },
+                () => {
+                  el('div', { class: 'opac' }, () => {
+                    image(s.imgpath + 'Maps/ikabutt.png');
+                  });
+                },
+              );
               text(' ');
-            });
+            }
           });
           el('div', { class: 'ikawatery' }, () => {
             hovertip('Watery eyes', () => {

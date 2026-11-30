@@ -25,6 +25,20 @@ export default function p_GreatAnalEngine() {
   s.chance = s.fuckskill;
   text(' ');
   s.chance -= s.skillroll;
+  text('  ');
+  if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+    text(' ');
+    if (s.masterwill < t.npc.willpower) {
+      text(' ');
+      s.chance -= 100;
+      text(' ');
+    } else if (s.masterwill < t.npc.willpower + 40) {
+      text(' ');
+      s.chance -= 30;
+      text(' ');
+    }
+    text(' ');
+  }
   text(' ');
   if (s.mastercharm <= 20) {
     s.chance -= 10;
@@ -207,6 +221,10 @@ export default function p_GreatAnalEngine() {
   text(' ');
   if (s.skillroll === 1) {
     s.chance += 60;
+  }
+  text(' ');
+  if (s.traitsize <= 4 && s.cock >= 4) {
+    s.chance -= 15;
   }
   text(' ');
   if (s.likesadist <= 29 && s.arousal <= 5) {
@@ -1605,7 +1623,7 @@ export default function p_GreatAnalEngine() {
       text(' ');
     }
     text(' ');
-    if (s.age <= 19 || s.traitpure >= 75) {
+    if (s.age <= 19 || t.npc.traitpure >= 75) {
       t.purefall = true;
     }
     text(' ');

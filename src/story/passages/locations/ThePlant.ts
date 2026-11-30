@@ -294,16 +294,73 @@ export default function p_ThePlant() {
           }
           text(' ');
           if (s.action === 8) {
+            text(' ');
+            t.ran = random(1, 10);
             text(' A ');
             if (s.daycount >= 190) {
               text('late-night ');
             }
             html(
-              'storage master inspects your pickup papers and directs you to a small container that holds a wide range of shipments. <br>' +
-                '<br><strong>Storage master: </strong> <em>Now be careful, these are very valuable.</em><br><br>',
+              'storage master inspects your pickup papers and directs you to a small container holding a wide assortment of adult entertainment products, specialized restraints and other rather questionable merchandise. Several wooden crates bear discreet shipping labels, while others are marked with warnings about their delicate or expensive contents. <br>' +
+                '<br><strong>Storage master:</strong> ',
             );
-            s.missiontake = true;
-            html('<strong><em>Four crates of dildos added to inventory.</em></strong> ');
+            el('em', {}, () => {
+              text(' ');
+              if (t.ran === 1) {
+                text('Now, be careful with those crates. Some of that equipment costs more than I make in a year.');
+              }
+              text(' ');
+              if (t.ran === 2) {
+                text(
+                  "Everything's accounted for. Just try not to drop anything. The last fellow who did had some explaining to do.",
+                );
+              }
+              text(' ');
+              if (t.ran === 3) {
+                text(
+                  "Ah, this shipment. Quite an interesting collection you've ordered. Don't worry, I don't ask questions. Oh, it's not for you?",
+                );
+              }
+              text(' ');
+              if (t.ran === 4) {
+                text(
+                  'Handle those carefully, will you? Some of the items inside are rather... sensitive. And expensive, I might add.',
+                );
+              }
+              text(' ');
+              if (t.ran === 5) {
+                text('Your papers are in order. Some of those crates are heavier than they look.');
+              }
+              text(' ');
+              if (t.ran === 6) {
+                text(
+                  "Well, well. Someone's planning an interesting evening, eh? Heh. Just a little joke. Everything's ready for collection.",
+                );
+              }
+              text(' ');
+              if (t.ran === 7) {
+                text('Be careful now, okay? We had a rather embarrassing accident with a similar shipment last month.');
+              }
+              text(' ');
+              if (t.ran === 8) {
+                text('All yours. Whatever you intend to do with this stuff is your business. ');
+              }
+              text(' ');
+              if (t.ran === 9) {
+                text(
+                  "I've seen some strange shipments pass through this warehouse but yours certainly ranks among the more unusual ones. Expensive tastes you've got there. It's not the items themselves - it's the amount.",
+                );
+              }
+              text(' ');
+              if (t.ran === 10) {
+                text(
+                  "Right, that's the lot. Keep the crates upright, especially the ones marked fragile. Trust me, you don't want to know what happens when those things break.",
+                );
+              }
+              html('<br><br>');
+              s.missiontake = true;
+              html('<strong><em>Double dildo belt crates (x4) added to Inventory!</em></strong> ');
+            });
           }
         });
         el('div', { class: 'pic' }, () => {

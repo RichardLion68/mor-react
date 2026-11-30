@@ -1,5 +1,22 @@
 // Migrated from Twine passage "SlaveInventory" (tags: no-transition gray menu).
-import { action, el, goto, hovertip, html, image, include, link, passage, random, s, show, t, text } from '../../api';
+import {
+  action,
+  capture,
+  el,
+  goto,
+  hovertip,
+  html,
+  image,
+  include,
+  link,
+  passage,
+  random,
+  s,
+  setup,
+  show,
+  t,
+  text,
+} from '../../api';
 import { addmins } from '../../widgets';
 
 export const meta = { name: 'SlaveInventory', tags: ['no-transition', 'gray', 'menu'] };
@@ -108,6 +125,9 @@ export default function p_SlaveInventory() {
                 show(s.pcLastName, '$pcLastName');
               } else {
                 show(t.npc.last, '_npc.last');
+              }
+              if (setup.raanaUniqueNpcRememberV16136(t.npc)) {
+                html('<span class="raana-unique-star-v16136" title="Unique NPC" aria-label="Unique NPC">★</span>');
               }
             });
           });
@@ -1011,6 +1031,10 @@ export default function p_SlaveInventory() {
                 s.ownpowerkatana += 1;
               }
               text(' ');
+              if (s.av_wpbefore === 'dualpowerkatana') {
+                s.owndualpowerkatana += 1;
+              }
+              text(' ');
               if (s.av_wpbefore === 'whipstick') {
                 s.ownwhipstick += 1;
               }
@@ -1163,6 +1187,38 @@ export default function p_SlaveInventory() {
           el('div', { class: 'slinmiddle' }, () => {
             html('<br>');
             include('SlavePics');
+            text(' ');
+            if (
+              t.npc.raanaFirstTitan === true &&
+              t.raanaLaraWardrobeV1693 !== undefined &&
+              t.raanaLaraWardrobeV1693 !== ''
+            ) {
+              text(' ');
+              capture(['raanaLaraWardrobeV1693'], () => {
+                el(
+                  'div',
+                  {
+                    class: 'raana-lara-random-v1694',
+                    style:
+                      'display:none;text-align:center;position:absolute;top:0;left:0;width:100%;z-index:6;font-size:12px;',
+                  },
+                  () => {
+                    action('Previous', () => {
+                      setup.raanaLaraChangeV1693(t.raanaLaraWardrobeV1693, 'previous');
+                    });
+                    text('   |   ');
+                    action('Reset', () => {
+                      setup.raanaLaraChangeV1693(t.raanaLaraWardrobeV1693, 'reset');
+                    });
+                    text('   |   ');
+                    action('Next', () => {
+                      setup.raanaLaraChangeV1693(t.raanaLaraWardrobeV1693, 'next');
+                    });
+                  },
+                );
+              });
+              text(' ');
+            }
             html('<div class="tex1px"><br></div>');
             el('div', { class: 'bottominvpic2' }, () => {
               el('div', { class: 'row' }, () => {
@@ -3405,8 +3461,12 @@ export default function p_SlaveInventory() {
                       '<div class="row"><div class="invvalue"> </div><div class="invnames opac">Empty slot</div></div>',
                     );
                   }
-                  text(' ');
+                  text('  ');
                   if (t.npc.girlid === 11 && s.quest_aria >= 20) {
+                    t.convictblock = true;
+                  }
+                  text(' ');
+                  if (setup.raanaLaraCannotDemoteV1699(t.npc)) {
                     t.convictblock = true;
                   }
                   text(' ');
@@ -4521,6 +4581,65 @@ export default function p_SlaveInventory() {
                       }
                       text(' ');
                     }
+                    text('   ');
+                    if (
+                      setup.raanaExpandedEnabledV1677('katana') &&
+                      (s.av_meleeweapon === 'dualpowerkatana' || s.owndualpowerkatana >= 1)
+                    ) {
+                      el('div', { class: 'row' }, () => {
+                        el('div', { class: 'invvalue' }, () => {
+                          if (s.av_meleeweapon === 'dualpowerkatana') {
+                            image(s.imgpath + 'Butt/cloth.png');
+                          }
+                        });
+                        el('div', { class: 'invnames' }, () => {
+                          if (s.av_meleeweapon === 'dualpowerkatana') {
+                            text(' Dual Power Katana ');
+                          } else if (t.npc.raanaNitojutsu >= 1 && t.npc.dex >= 80) {
+                            text(' ');
+                            action(
+                              'Dual Power Katana',
+                              () => {
+                                text(' ');
+                                s.av_wpbefore = s.av_meleeweapon;
+                                text(' ');
+                                if (s.av_armorwear === 'duraplate') {
+                                  s.ownslduraplate += 1;
+                                  s.av_armorwear = 'none';
+                                  s.av_soak = 0;
+                                }
+                                text(' ');
+                                if (s.av_armorwear === 'hulc') {
+                                  s.ownslhulc += 1;
+                                  s.av_armorwear = 'none';
+                                  s.av_soak = 0;
+                                }
+                                text(' ');
+                                if (s.av_armorwear === 'wega') {
+                                  s.ownslwega += 1;
+                                  s.av_armorwear = 'none';
+                                  s.av_soak = 0;
+                                }
+                                text(' ');
+                                s.av_meleeweapon = 'dualpowerkatana';
+                                text(' ');
+                                s.owndualpowerkatana -= 1;
+                                text(' ');
+                                s.wpchange = true;
+                                text(' ');
+                              },
+                              'SlaveInventory',
+                            );
+                            text(' ');
+                          } else if (t.npc.raanaNitojutsu >= 1) {
+                            html(' <span class="opac">Dual Power Katana</span> ');
+                          } else {
+                            html(' <span class="opac">Dual Power Katana</span> ');
+                          }
+                        });
+                        html('<div class="invvalue">55</div><div class="invvalue">Med.</div>');
+                      });
+                    }
                     text(' ');
                     if (t.wakiok === true) {
                       text(' ');
@@ -4726,7 +4845,10 @@ export default function p_SlaveInventory() {
                     });
                   }
                   text(' ');
-                  if (s.ownslduraplate >= 1 || s.av_armorwear === 'duraplate') {
+                  if (
+                    (s.ownslduraplate >= 1 || s.av_armorwear === 'duraplate') &&
+                    s.av_meleeweapon !== 'dualpowerkatana'
+                  ) {
                     el('div', { class: 'row' }, () => {
                       el('div', { class: 'invvalue' }, () => {
                         if (s.av_armorwear === 'duraplate') {
@@ -4746,7 +4868,7 @@ export default function p_SlaveInventory() {
                     });
                   }
                   text(' ');
-                  if (s.ownslhulc >= 1 || s.av_armorwear === 'hulc') {
+                  if ((s.ownslhulc >= 1 || s.av_armorwear === 'hulc') && s.av_meleeweapon !== 'dualpowerkatana') {
                     el('div', { class: 'row' }, () => {
                       el('div', { class: 'invvalue' }, () => {
                         if (s.av_armorwear === 'hulc') {
@@ -4766,7 +4888,7 @@ export default function p_SlaveInventory() {
                     });
                   }
                   text(' ');
-                  if (s.ownslwega >= 1 || s.av_armorwear === 'wega') {
+                  if ((s.ownslwega >= 1 || s.av_armorwear === 'wega') && s.av_meleeweapon !== 'dualpowerkatana') {
                     el('div', { class: 'row' }, () => {
                       el('div', { class: 'invvalue' }, () => {
                         if (s.av_armorwear === 'wega') {

@@ -1,5 +1,5 @@
 // Migrated from Twine passage "SedRules".
-import { include, s, t, text } from '../../api';
+import { include, s, setup, t, text } from '../../api';
 
 export const meta = { name: 'SedRules', tags: [] };
 
@@ -23,6 +23,10 @@ export default function p_SedRules() {
       t.atcrit = true;
     }
     text(' ');
+    if (t.npc.seximp === 2) {
+      s.chance += 30;
+    }
+    text(' ');
   }
   text(' ');
   if (s.action3 === true) {
@@ -33,21 +37,21 @@ export default function p_SedRules() {
       s.chance += 10;
     }
     text(' ');
-    if (s.traitdom >= 51 && s.likesadist <= 39) {
+    if (s.traitdom >= 51 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
       s.chance -= 20;
     }
     text(' ');
-    if (s.likesadist <= 44) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 44) {
       s.chance -= 35;
     } else {
       s.chance += 30;
     }
     text(' ');
-    if (s.likesadist >= 5) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 15) {
       s.chance += 20;
     }
     text(' ');
-    if (s.likesadist >= 15) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 25) {
       s.chance += 10;
     }
     text(' ');
@@ -57,7 +61,7 @@ export default function p_SedRules() {
       text(' ');
     }
     text(' ');
-    if (s.action14b === true && s.likesadist <= 44) {
+    if (s.action14b === true && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 44) {
       s.chance += 25;
     }
     text(' ');
@@ -71,13 +75,13 @@ export default function p_SedRules() {
     text('  ');
     s.chance = s.manipulate;
     text(' ');
-    if (s.likesadist >= 45) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 45) {
       s.chance += 50;
     }
     text(' ');
-    s.chance += s.likesadist;
+    s.chance += setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist);
     text(' ');
-    if (s.traitdom >= 51 && s.likesadist <= 39) {
+    if (s.traitdom >= 51 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
       s.chance -= 20;
     }
     text(' ');
@@ -151,6 +155,10 @@ export default function p_SedRules() {
       s.chance -= 18;
     }
     text(' ');
+    if (t.npc.seximp === 2) {
+      s.chance += 30;
+    }
+    text(' ');
   }
   text(' ');
   if (s.action10 === true) {
@@ -163,6 +171,10 @@ export default function p_SedRules() {
       s.chance += 15;
     }
     text(' ');
+    if (t.npc.seximp === 2) {
+      s.chance += 30;
+    }
+    text(' ');
   }
   text(' ');
   t.te = s.skillroll;
@@ -170,6 +182,12 @@ export default function p_SedRules() {
   t.te2 = s.chance;
   text(' ');
   s.chance -= s.skillroll;
+  text('  ');
+  if (s.action3 === true) {
+    s.chance += setup.raanaNinaMCSlaveRollBonusV1642(t.npc, 'bondage');
+  } else if (s.action6 === true) {
+    s.chance += setup.raanaNinaMCSlaveRollBonusV1642(t.npc, 'dominance');
+  }
   text(' ');
   t.te3 = s.chance;
   text(' ');
@@ -277,7 +295,7 @@ export default function p_SedRules() {
     s.chance += 30;
   }
   text(' ');
-  if (s.likesadist <= 44) {
+  if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 44) {
     text(' ');
     if (s.masterfilth <= 4) {
       s.chance -= 10;
@@ -379,6 +397,24 @@ export default function p_SedRules() {
   text(' ');
   if (s.stress >= 6) {
     s.chance -= 5;
+  }
+  text('  ');
+  if (s.plimp[3] === 2) {
+    text(' ');
+    if (t.npc.traittrad >= 75) {
+      s.chance -= 40;
+    }
+    text(' ');
+    if (t.npc.traittech <= 49) {
+      s.chance -= 20;
+    }
+    text(' ');
+  }
+  text('  ');
+  if (s.mcsynth >= 20 && t.npc.traittech <= 50) {
+    text(' ');
+    s.chance -= Math.floor(s.mcsynth / 2);
+    text(' ');
   }
   text('  ');
   if (t.npc.girlid === 10 && t.npc.program >= 1) {
@@ -557,5 +593,19 @@ export default function p_SedRules() {
   text(' ');
   if (t.npc.lesbian >= 50) {
     s.chance -= 30;
+  }
+  text('  ');
+  if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+    text(' ');
+    if (s.masterwill < t.npc.willpower) {
+      text(' ');
+      s.chance -= 100;
+      text(' ');
+    } else if (s.masterwill < t.npc.willpower + 40) {
+      text(' ');
+      s.chance -= 30;
+      text(' ');
+    }
+    text(' ');
   }
 }

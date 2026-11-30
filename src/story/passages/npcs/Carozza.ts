@@ -1,5 +1,6 @@
 // Migrated from Twine passage "Carozza" (tags: gray nobr no-transition).
-import { action, el, goto, html, image, imageLink, include, s, t, text } from '../../api';
+import { action, el, goto, html, image, imageLink, include, random, s, t, text } from '../../api';
+import { addmins } from '../../widgets';
 
 export const meta = { name: 'Carozza', tags: ['gray', 'nobr', 'no-transition'] };
 
@@ -26,6 +27,16 @@ export default function p_Carozza() {
           include('Checker');
           text(' ');
           s.action = 1;
+          text(' ');
+          t.timer = random(1, 3);
+          text(' ');
+          if (t.timer <= 1) {
+            text(' ');
+            addmins(6);
+            text(' ');
+            s.daycount += 1;
+            text(' ');
+          }
           text(' ');
           if (s.carolevel !== 2) {
             text(' ');

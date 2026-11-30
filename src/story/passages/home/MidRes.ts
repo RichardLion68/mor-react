@@ -54,6 +54,74 @@ export default function p_MidRes() {
     delete s.grittermdur;
     text(' ');
   }
+  text('  ');
+  if (s.quest_docscav >= 55) {
+    text(' ');
+    s.quest_docscav += 1;
+    text(' ');
+    if (s.quest_docscav >= 100) {
+      delete s.quest_docscav;
+    }
+    text(' ');
+  }
+  text('  ');
+  if (s.plimp !== undefined) {
+    text('  ');
+    if (s.plimp[7] === 1) {
+      text(' ');
+      t.cebran1 = random(1, 100);
+      text(' ');
+      t.cebran2 = random(1, 100);
+      text('  ');
+      if (t.cebran1 <= 10 && s.masterint <= 139) {
+        s.masterint += 1;
+      }
+      text(' ');
+      if (t.cebran2 <= 8 && s.tech <= 129) {
+        s.tech += 1;
+      }
+      text(' ');
+      if (t.cebran2 >= 95 && s.aca <= 99) {
+        s.aca += 1;
+      }
+      text(' ');
+    }
+    text(' ');
+    if (s.mcsynth >= 60) {
+      text(' ');
+      if (s.mastercharm >= 71) {
+        s.mastercharm -= 1;
+      }
+      text(' ');
+    }
+    text(' ');
+  }
+  text('   ');
+  if (s.doccash !== undefined) {
+    text(' ');
+    s.doccash += random(-10000, 50500);
+    text(' ');
+    if (s.faction.ikaanos.prosp >= 75) {
+      s.doccash += 15000;
+    }
+    text(' ');
+    if (s.faction.ikaanos.prosp >= 60) {
+      s.doccash += 5500;
+    }
+    text(' ');
+    if (s.faction.ikaanos.prosp <= 9) {
+      s.doccash -= 10000;
+    }
+    text(' ');
+    if (s.faction.ikaanos.control <= 9) {
+      s.doccash -= 2500;
+    }
+    text(' ');
+    if (s.doccash < 25000) {
+      s.doccassh = 25000;
+    }
+    text(' ');
+  }
   text(' ');
   if (s.faction !== undefined) {
     text('  ');

@@ -339,8 +339,13 @@ export default function p_ComSounds() {
           }
           text(' ');
         }
-        text(' ');
-        if (s.equipped === 'sword' || s.equipped === 'powerkatana' || s.equipped === 'iceblade') {
+        text('  ');
+        if (
+          s.equipped === 'sword' ||
+          s.equipped === 'powerkatana' ||
+          s.equipped === 'dualpowerkatana' ||
+          s.equipped === 'iceblade'
+        ) {
           text(' ');
           if (s.round <= 4) {
             text(' ');

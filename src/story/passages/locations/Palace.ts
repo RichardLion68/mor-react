@@ -18,6 +18,7 @@ export default function p_Palace() {
           delete s.adpos6;
           delete s.adpos7;
           delete s.playmus;
+          delete s.mscount;
           s.ticket = 0;
           if (s.retfromms === true) {
             text(' ');

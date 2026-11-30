@@ -175,7 +175,7 @@ export default function p_MScavingTexts() {
       if (s.additem === undefined) {
         html(
           ' <strong>Hannes:</strong> <em>' +
-            "I take 'em in chunks of 200. And once you've brought me a thousand skins, I'll give you a big, fat bonus!</em>" +
+            "I take 'em in chunks of 200. And once you've brought me a thousand skins, I'll give you a big, nice bonus.</em>" +
             '<br><br>',
         );
       } else {
@@ -185,57 +185,58 @@ export default function p_MScavingTexts() {
           el('strong', {}, () => {
             text(' ');
             if (s.additem === 1) {
-              text('2 Artifacts (rare)');
+              text('Rare Artifacts (x2)');
               s.ownartifact3 += 2;
             }
             text(' ');
             if (s.additem === 2) {
-              text('50 Energy cells');
-              s.aengery += 50;
+              text('Energy cells (x50)');
+              s.aenergy += 50;
             }
             text(' ');
             if (s.additem === 3) {
-              text('1,000 rounds of 9mm ammo');
-              s.a9mm += 1000;
+              text('9mm ammo (x500)');
+              s.a9mm += 500;
             }
             text(' ');
             if (s.additem === 4) {
-              text('1 Automatic rifle');
+              text('Automatic rifle');
               s.ownautorifle += 1;
             }
             text(' ');
             if (s.additem === 5) {
-              text('1 Eden dress');
+              text('Eden dress');
               s.owneden += 1;
             }
             text(' ');
             if (s.additem === 6) {
-              text('500 units of Merchandise');
+              text('Merchandise (x500)');
               s.swag += 500;
             }
             text(' ');
             if (s.additem === 7) {
-              text('5 units of Gold');
+              text('Gold (x5)');
               s.gold += 5;
             }
             text(' ');
             if (s.additem === 8) {
-              text('1 coil gun');
+              text('Coil gun');
               s.owncoil += 1;
             }
             text(' ');
             if (s.additem === 9) {
-              text('4 units of DuraSteel');
+              text('DuraSteel (x4)');
               s.durasteel += 4;
             }
             text(' ');
             if (s.additem === 10) {
-              text('250 units of gunpowder');
-              s.gpow += 250;
+              text('Gunpowder (300)');
+              s.gpow += 300;
             }
             text(' added to Inventory!');
           });
           html('<br><br>');
+          s.take = 1;
           delete s.additem;
           s.hskin = 0;
         }
@@ -2828,7 +2829,7 @@ export default function p_MScavingTexts() {
           text('   ');
         });
         text('   ');
-        if (t.ran <= 2 && t.npc.int <= 99) {
+        if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'int', t.ran <= 2 && t.npc.int <= 99, true, t.npc.int, 100)) {
           html("<br><br>Your wife's <strong>INTELLIGENCE (+1)</strong> has increased!");
           t.npc.int += 1;
         }
@@ -3710,6 +3711,8 @@ export default function p_MScavingTexts() {
           '<strong> x2 Artifacts (Uncommon) added to Inventory!<br> Strange cipher added to <div class="green">' +
           'Library!</div><br> x45 units of Merchandise added to Inventory!<br> </strong> ',
       );
+      s.missiontake = true;
+      text(' ');
       s.swag += 45;
       text(' ');
       s.ownartifact2 += 2;
@@ -4569,8 +4572,7 @@ export default function p_MScavingTexts() {
           text(' bolts at the targets, the courtyard littered with spent arrows and empty bottles. ');
           s.chance = s.ranged;
           s.chance -= t.npc.ranged;
-          // @ts-ignore -- original content bug: Left side of comma operator is unused and has no side effects.
-          s.chance += (-40, -30, -50, 10, 14, 25, 25, 12, 60);
+          s.chance += either(-40, -30, -50, 10, 14, 25, 25, 12, 60);
           html('<br><br>');
           if (s.chance >= 1) {
             el('div', { class: 'green' }, () => {
@@ -16272,7 +16274,7 @@ export default function p_MScavingTexts() {
   if (s.mscaving === 1004) {
     text(' ');
     include('NewLoad');
-    text(' ');
+    text('  ');
     t.stab = 10;
     text(' ');
     if (t.npc.willpower >= 7) {
@@ -16339,11 +16341,101 @@ export default function p_MScavingTexts() {
       t.stab /= s.mch.yardslot9.other5;
     }
     text(' ');
+    t.stab = Math.round(t.stab);
+    text('  ');
+    if (t.npc.masterlove >= 50) {
+      text(' ');
+      if (t.npc.ranged >= 40) {
+        t.guard = true;
+      }
+      text(' ');
+      if (t.npc.melee >= 40) {
+        t.guard = true;
+      }
+      text(' ');
+    }
+    text('  ');
+    t.guardstab = 0;
+    text(' ');
+    if (t.npc.willpower >= 7) {
+      text(' ');
+      if (t.npc.masterlove <= 9) {
+        t.guardstab -= 10;
+      }
+      text(' ');
+      if (t.npc.masterlove <= 19) {
+        t.guardstab -= 10;
+      }
+      text(' ');
+      if (t.npc.scarefactor >= 5) {
+        t.guardstab -= 10;
+      }
+      text(' ');
+      if (t.npc.scarefactor >= 15) {
+        t.guardstab -= 10;
+      }
+      text(' ');
+      if (t.npc.body >= 6 && t.npc.masterlove <= 14) {
+        t.guardstab -= 6;
+      }
+      text(' ');
+      if (t.npc.body >= 7 && t.npc.masterlove <= 14) {
+        t.guardstab -= 6;
+      }
+      text(' ');
+      if (t.npc.ranged >= 60 && t.npc.masterlove <= 14) {
+        t.guardstab -= 20;
+      }
+      text(' ');
+      if (t.npc.melee >= 60 && t.npc.masterlove <= 14) {
+        t.guardstab -= 20;
+      }
+      text(' ');
+    }
+    text(' ');
+    if (t.npc.masterlove >= 20 && t.npc.scarefactor <= 2) {
+      text(' ');
+      if (t.npc.ranged >= 50) {
+        t.guardstab += 10;
+      }
+      text(' ');
+      if (t.npc.ranged >= 80) {
+        t.guardstab += 10;
+      }
+      text(' ');
+      if (t.npc.melee >= 50) {
+        t.guardstab += 10;
+      }
+      text(' ');
+      if (t.npc.melee >= 80) {
+        t.guardstab += 10;
+      }
+      text(' ');
+      if (t.npc.masterlove >= 75) {
+        t.guardstab += 10;
+      }
+      text(' ');
+    }
+    text(' ');
+    if (s.mch.yardslot9.other8 >= 1) {
+      text(' ');
+      t.guardstab /= s.mch.yardslot9.other8;
+      text(' ');
+    }
+    text(' ');
+    t.guardstab = Math.round(t.guardstab);
+    text(' ');
+    t.guardstab += 10;
+    text(' ');
+    if (t.guardstab < 10) {
+      text(' ');
+      t.guardstab = 10;
+      text(' ');
+    }
+    text(' ');
     if (s.mch.yardslot9.other5 >= 50) {
       t.workerfull = true;
     }
-    text(' ');
-    t.stab = Math.round(t.stab);
     text(' ');
     if (s.adpos === 0) {
       text(' You contemplate on sending ');
@@ -16356,13 +16448,26 @@ export default function p_MScavingTexts() {
       }
       html(
         ' from the game! <br><br> A transfer also costs $100 in shipping fees. <br><br><strong>' +
-          'Stability modifier:</strong> ',
+          'Worker Stability modifier:</strong> ',
       );
       if (t.stab >= 0) {
         text('+');
       }
       show(t.stab, '_stab');
       html('.<br>');
+      if (t.guard === true) {
+        html('<strong>Guard Stability modifier:</strong> +');
+        show(t.guardstab, '_guardstab');
+        html('.<br>');
+      }
+      text(' ');
+      if (t.guard !== true) {
+        html(
+          '<br><center><strong>Guard assignment prerequisites not met!</strong><br> <em>' +
+            '(Requires Affection Friendly+ and either Melee </em>or<em> Ranged weapon skill 40+)!</em> </center>',
+        );
+      }
+      text(' ');
     } else if (s.adpos === 1) {
       html('<br><br>');
       el('center', {}, () => {
@@ -16373,22 +16478,33 @@ export default function p_MScavingTexts() {
           });
         });
       });
-      s.mch.yardslot9.other5 += 1;
-      html('<br><br><strong>Stability modifier:</strong> ');
-      if (t.stab >= 0) {
-        text('+');
+      if (s.guardsend === true) {
+        s.mch.yardslot9.other8 += 1;
+        s.mch.yardslot9.other6 += t.guardstab;
+        html('<br><br><strong>Guard Stability modifier:</strong> +');
+        show(t.guardstab, '_guardstab');
+        html('.<br>');
+      } else {
+        s.mch.yardslot9.other5 += 1;
+        s.mch.yardslot9.other6 += t.stab;
+        html('<br><br><strong>Worker Stability modifier:</strong> ');
+        if (t.stab >= 0) {
+          text('+');
+        }
+        show(t.stab, '_stab');
+        html('.<br>');
       }
-      show(t.stab, '_stab');
-      html('.<br>');
-      s.mch.yardslot9.other6 += t.stab;
+      text(' ');
       if (s.mch.yardslot9.other6 > 100) {
         text(' ');
         s.mch.yardslot9.other6 = 100;
         text(' ');
       }
-      html('<strong>Current Stability (Zapin Fields):</strong> ');
+      html(' <strong>Current Stability (Zapin Fields):</strong> ');
       show(s.mch.yardslot9.other6, '$mch.yardslot9.other6');
       text('. ');
+      delete s.guardsend;
+      text(' ');
       s.cash -= 100;
       text(' ');
       t.donateevent = true;

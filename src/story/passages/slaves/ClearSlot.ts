@@ -1,10 +1,12 @@
 // Migrated from Twine passage "ClearSlot" (tags: nobr).
-import { s, t, text, values } from '../../api';
+import { s, setup, t, text, values } from '../../api';
 
 export const meta = { name: 'ClearSlot', tags: ['nobr'] };
 
 export default function p_ClearSlot() {
   if (t.justclear !== true) {
+    text(' ');
+    setup.raanaAncestryArchiveBeforeRemovalV16137(s.npc['av' + t.clearslot]);
     text(' ');
     if (s.slot[1] === t.clearslot) {
       s.slot[1] = 0;
@@ -525,6 +527,14 @@ export default function p_ClearSlot() {
     if (s.slot[130] === t.clearslot) {
       s.slot[130] = 0;
     }
+    text('  ');
+    setup.raanaGarrisonClearSlotV1645(t.clearslot);
+    text('  ');
+    setup.raanaGarrisonYardReleaseV1646(t.clearslot);
+    text('  ');
+    setup.raanaGarrisonInfirmaryReleaseV1648(t.clearslot);
+    text('  ');
+    setup.raanaCommanderReleaseV1653(t.clearslot);
     text(' ');
   }
   if (t.npc.title === 1 && t.npc.sex === 0) {
@@ -695,8 +705,14 @@ export default function p_ClearSlot() {
   if (t.npc.dayblock === 600) {
     s.mch.yardslot20.other7 = 0;
   }
+  if (t.npc.dayblock === 29) {
+    s.maxnurse += 1;
+  }
   if (t.npc.dayblock === 30) {
     s.workcarp = 0;
+  }
+  if (t.npc.dayblock === 33) {
+    s.maxdoc += 1;
   }
   t.npc.sleep = 0;
   t.npc.dayblock = 0;
@@ -941,6 +957,10 @@ export default function p_ClearSlot() {
     if (t.npc.meleeweapon === 'powerkatana') {
       s.ownpowerkatana += 1;
     }
+    text('  ');
+    if (t.npc.meleeweapon === 'dualpowerkatana') {
+      s.owndualpowerkatana += 1;
+    }
     text(' ');
     if (t.npc.meleeweapon === 'gsword') {
       s.owngsword += 1;
@@ -1101,6 +1121,14 @@ export default function p_ClearSlot() {
     text(' ');
     t.npc.reserved4 = 0;
     text(' ');
+    delete t.npc.raanaUniqueNpcV16136;
+    text(' ');
+    delete t.npc.raanaAncestryRecordV16137;
+    text(' ');
+    delete t.npc.raanaDynastyV16143;
+    text(' ');
+    delete t.npc.raanaHouseBornV16143;
+    text(' ');
     t.npc.warfame = 0;
     text(' ');
     if (t.npc.transformed >= 1) {
@@ -1238,6 +1266,38 @@ export default function p_ClearSlot() {
     text(' ');
     if (t.npc.traitman >= 1) {
       t.npc.traitman = 0;
+    }
+    text(' ');
+    if (t.npc.traitber >= 1) {
+      t.npc.traitber = 0;
+    }
+    text(' ');
+    if (t.npc.eyeimp >= 1) {
+      t.npc.eyeimp = 0;
+    }
+    text(' ');
+    if (t.npc.legimp >= 1) {
+      t.npc.legimp = 0;
+    }
+    text(' ');
+    if (t.npc.headimp >= 1) {
+      t.npc.headimp = 0;
+    }
+    text(' ');
+    if (t.npc.healimp >= 1) {
+      t.npc.healimp = 0;
+    }
+    text(' ');
+    if (t.npc.seximp >= 1) {
+      t.npc.seximp = 0;
+    }
+    text(' ');
+    if (t.npc.armimp >= 1) {
+      t.npc.armimp = 0;
+    }
+    text(' ');
+    if (t.npc.elstimmed >= 1) {
+      t.npc.elstimmed = 0;
     }
     text(' ');
     if (t.npc.newrandie === true) {

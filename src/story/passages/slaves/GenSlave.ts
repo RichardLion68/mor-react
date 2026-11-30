@@ -1,5 +1,5 @@
 // Migrated from Twine passage "GenSlave" (tags: nobr).
-import { either, html, include, random, s, t, text } from '../../api';
+import { either, html, include, random, s, setup, t, text } from '../../api';
 
 export const meta = { name: 'GenSlave', tags: ['nobr'] };
 
@@ -542,6 +542,30 @@ export default function p_GenSlave() {
         t.lastname = s.pcLastName;
         text(' ');
       }
+      text(' ');
+    }
+    text('  ');
+    if (t.outadd === 372 && s.raanaNinaRescueRole !== undefined) {
+      text(' ');
+      t.md = setup.raanaMerchantDaughterProfileV1608();
+      text(' ');
+      s.adisplay = t.md.girlid;
+      s.aage = 14;
+      text(' ');
+      t.name = 'Nina';
+      text(' ');
+      if (s.raanaNinaRescueRole === 'adopt') {
+        t.lastname = s.pcLastName;
+        text(' ');
+      } else if (s.raanaNinaRescueRole === 'servant') {
+        t.lastname = 'Vestergaard';
+        text(' ');
+      } else {
+        t.lastname = '';
+      }
+      text(' ');
+      s.aback = -372;
+      s.aback1 = -372;
       text(' ');
     }
     text('  ');

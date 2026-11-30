@@ -18,8 +18,8 @@ export default function p_Credits() {
       '<div class="tex3px"><br></div> <br> <strong>OUR EMINENT CHANCELLORS</strong><br>' +
       ' Gunner Rey, Tahoe8754, HandBear, Rorsach <br> Junqir, Dan, Imagesetal, TheAncientOne <br>' +
       'Grey, Hausem, LazyDargon, Dog, Lorion<br>Lilfam, Pamp, mvpbull23, Daeghanos, Dollkkk<br>' +
-      ' Silverwind, Mount83, COLD, Saburo <br><br> <strong>OUR VENERABLE SPHEREMASTERS</strong><br>' +
-      ' HereNow, Harabec, Mjorgey, Gravity Well, Fornix <br>' +
+      ' Silverwind, Mount83, COLD, Saburo, Dr.Nobody <br><br> <strong>OUR VENERABLE SPHEREMASTERS</strong>' +
+      '<br> HereNow, Harabec, Mjorgey, Gravity Well, Fornix <br>' +
       'Vossi, Kupon, Verikon, TitanOfWaffles, Vidoka, SPRI <br>' +
       'Benjamin9746, jacobyt, Foxtrot, Chromelord, BabysitterJOE<br> Icemannix, scrodz, CAP101 <br><br>' +
       ' <strong>OTHER CONTRIBUTORS</strong><br>' +

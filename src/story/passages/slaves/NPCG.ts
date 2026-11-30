@@ -1,5 +1,5 @@
 // Migrated from Twine passage "NPCG" (tags: nobr).
-import { el, hovertip, image, imageLink, link, s, show, t, text } from '../../api';
+import { action, el, goto, hovertip, html, image, imageLink, include, link, s, setup, show, t, text } from '../../api';
 
 export const meta = { name: 'NPCG', tags: ['nobr'] };
 
@@ -332,5 +332,45 @@ export default function p_NPCG() {
         });
       });
     });
+    include('RaanaManhunterInit');
+    text(' ');
+    if (s.manout.built === 1) {
+      el('div', { class: 'raana-mh-group-jump center' }, () => {
+        if (s.npcpage.number !== 17) {
+          hovertip('Manhunters', () => {
+            imageLink('Mods/HouseWars/Man.out/Mh.png', 'SMenu2', () => {
+              s.npcpage.number = 17;
+            });
+          });
+        } else {
+          html('<div class="opac"><img src="Mods/HouseWars/Man.out/Mh.png"></div>');
+        }
+      });
+    }
+    text('  ');
+    if (setup.raanaGarrisonDormLevelV1645() >= 1) {
+      el('div', { class: 'raana-garrison-pages ulsmall center' }, () => {
+        action('Garrison I', () => {
+          s.npcpage.number = 18;
+          goto('SMenu2');
+        });
+        text(' ');
+        if (setup.raanaGarrisonDormLevelV1645() >= 2) {
+          text('  ');
+          action('Garrison II', () => {
+            s.npcpage.number = 19;
+            goto('SMenu2');
+          });
+        }
+        text(' ');
+        if (setup.raanaGarrisonDormLevelV1645() >= 3) {
+          text('  ');
+          action('Garrison III', () => {
+            s.npcpage.number = 20;
+            goto('SMenu2');
+          });
+        }
+      });
+    }
   });
 }

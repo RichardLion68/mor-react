@@ -8,6 +8,7 @@ import {
   image,
   imageLink,
   include,
+  link,
   popup,
   print,
   s,
@@ -39,6 +40,9 @@ export default function p_SlaveValues3() {
         show(s.pcLastName, '$pcLastName');
       } else {
         show(t.npc.last, '_npc.last');
+      }
+      if (setup.raanaUniqueNpcRememberV16136(t.npc)) {
+        html('<span class="raana-unique-star-v16136" title="Unique NPC" aria-label="Unique NPC">★</span>');
       }
     });
   });
@@ -389,7 +393,11 @@ export default function p_SlaveValues3() {
       t.rel = 'R. of Adem';
     }
     if (t.traitrel === 66) {
-      t.rel = 'Unknown';
+      if (t.npc.raanaFirstTitan === true && t.masterlove >= 20) {
+        t.rel = 'The Yellow Queen';
+      } else {
+        t.rel = 'Unknown';
+      }
     }
     if (t.likeoral <= 4) {
       text(' ');
@@ -1054,9 +1062,15 @@ export default function p_SlaveValues3() {
                 () => show(t.trait.name),
                 () => {
                   text('             ');
-                  s.tutorial = t.trait.tutorial;
-                  text('             ');
-                  popup('QuestTexts');
+                  if (t.trait.raanaLaraUnknownV1699 === true) {
+                    text(' ');
+                  } else {
+                    text('                 ');
+                    s.tutorial = t.trait.tutorial;
+                    text('                 ');
+                    popup('QuestTexts');
+                    text('             ');
+                  }
                   text('         ');
                 },
               );
@@ -1082,8 +1096,8 @@ export default function p_SlaveValues3() {
         t.birth -= t.agedays;
         el('div', { class: 'row left padd40left' }, () => {
           html(
-            '<div class="nameholder1"> Days in household:<br> Days until birthday:<br> Mother:<br> Status:<br>' +
-              ' </div>',
+            '<div class="nameholder1"> Days in household:<br> Days until birthday:<br> Mother:<br> Father:<br>' +
+              ' Status:<br> Cybernetics:<br> </div>',
           );
           el('div', { class: 'valueholder padd40right right' }, () => {
             print(setup.formatNumber(t.npc.daysa));
@@ -1091,6 +1105,8 @@ export default function p_SlaveValues3() {
             show(t.birth, '_birth');
             html('<br>');
             show(t.npc.mother, '_npc.mother');
+            html('<br>');
+            print(setup.raanaAncestryFatherV16137(t.npc));
             html('<br>');
             if (t.status === 1) {
               t.state2 = 'Convict';
@@ -1148,193 +1164,468 @@ export default function p_SlaveValues3() {
             } else {
               show(t.state2, '_state2');
             }
+            el('span', { class: 'raana-ancestry-help-v16137' }, () => {
+              capture(['npc'], () => {
+                action('?', () => {
+                  setup.raanaAncestryOpenV16137(t.npc);
+                });
+              });
+            });
             html('<br>');
-          });
-        });
-        html('<br><div class="signvendor">Implants &amp; Mods</div>');
-        el('div', { class: 'row left padd40left' }, () => {
-          html('<div class="nameholder1"> Health implant:<br> Healing implant:<br> </div>');
-          el('div', { class: 'valueholder padd40right right' }, () => {
-            t.hi = 'L' + '_npc.himp';
-            if (t.npc.himp >= 1) {
-              el('div', { class: 'green' }, () => {
-                show(t.hi, '_hi');
+            if (s.viewimps === true) {
+              link('Hide', 'SMenu2', () => {
+                s.viewimps = false;
               });
             } else {
-              text('None');
+              link('Show', 'SMenu2', () => {
+                s.viewimps = true;
+              });
             }
-            html('<br> None<br>');
           });
         });
-        html('<br><div class="signvendor">Status</div>');
-        el('div', { class: 'row left padd40left' }, () => {
-          el('div', { class: 'nameholder1' }, () => {
-            hovertip('Battles and adventures', () => {
-              text(' Fame: ');
+        html('<br>');
+        if (s.viewimps !== true) {
+          html('<div class="signvendor">Status</div>');
+          el('div', { class: 'row left padd40left' }, () => {
+            el('div', { class: 'nameholder1' }, () => {
+              hovertip('Battles and adventures', () => {
+                text(' Fame: ');
+              });
+              html('<br>');
+              hovertip('civilian accomplishments', () => {
+                text(' Prestige: ');
+              });
+              html('<br>');
+              hovertip('Sexual deeds', () => {
+                text(' Notoriety: ');
+              });
+              html('<br>');
+              if (t.npc.status === 10) {
+                html(' Married (days): <br>');
+              }
+              text(' ');
+              hovertip('As Follower or in the Arena', () => {
+                text(' Battles fought: ');
+              });
+              html('<br>');
+              hovertip('Killed/incapped enemies - As Follower', () => {
+                text(' Downed enemies: ');
+              });
+              html('<br>');
+              hovertip('Corrupted by esoteric forces', () => {
+                text(' Taint: ');
+              });
+              html('<br>');
+              hovertip('Applied to all combat rolls', () => {
+                text(' Combat modifier: ');
+              });
             });
-            html('<br>');
-            hovertip('civilian accomplishments', () => {
-              text(' Prestige: ');
-            });
-            html('<br>');
-            hovertip('Sexual deeds', () => {
-              text(' Notoriety: ');
-            });
-            html('<br>');
-            if (t.npc.status === 10) {
-              html(' Married (days): <br>');
-            }
-            text(' ');
-            hovertip('As Follower or in the Arena', () => {
-              text(' Battles fought: ');
-            });
-            html('<br>');
-            hovertip('Killed/incapped enemies - As Follower', () => {
-              text(' Downed enemies: ');
-            });
-            html('<br>');
-            hovertip('Corrupted by esoteric forces', () => {
-              text(' Taint: ');
-            });
-            html('<br>');
-            hovertip('Applied to all combat rolls', () => {
-              text(' Combat modifier: ');
+            el('div', { class: 'valueholder padd40right right' }, () => {
+              print(setup.formatNumber(t.npc.warfame));
+              html('<br>');
+              print(setup.formatNumber(t.npc.prest));
+              html('<br>');
+              print(setup.formatNumber(t.npc.prostscore));
+              html('<br>');
+              if (t.npc.status === 10) {
+                print(setup.formatNumber(t.npc.mardays));
+                html('<br>');
+              }
+              text(' ');
+              print(setup.formatNumber(t.npc.battles));
+              html('<br>');
+              print(setup.formatNumber(t.npc.killed));
+              html('<br>');
+              print(setup.formatNumber(t.npc.taint));
+              html('<br>');
+              hovertip(
+                () => {
+                  html('<center><strong>- ACTIVE MODIFIERS -</strong></center>');
+                  if (t.cch_trad !== 0) {
+                    show(t.cch_trad, '_cch_trad');
+                    html(' (Traditionalist trait)<br>');
+                  }
+                  text(' ');
+                  if (t.cch_aff !== 0) {
+                    if (t.cch_aff >= 1) {
+                      text('+');
+                    }
+                    show(t.cch_aff, '_cch_aff');
+                    html(' (Affection)<br>');
+                  }
+                  text(' ');
+                  if (t.cch_belt !== 0) {
+                    show(t.cch_belt, '_cch_belt');
+                    html(' (Wears a dildo belt)<br>');
+                  }
+                  text(' ');
+                  if (t.cch_plug !== 0) {
+                    show(t.cch_plug, '_cch_plug');
+                    html(' (Wears a large butt plug)<br>');
+                  }
+                  text(' ');
+                  if (t.cch_nerve !== 0) {
+                    show(t.cch_nerve, '_cch_nerve');
+                    html(' (Battle nervousness)<br>');
+                  }
+                  text(' ');
+                  if (t.cch_addict >= 1) {
+                    text('+');
+                    show(t.cch_addict, '_cch_addict');
+                    html(' (Focused from drug effects)<br>');
+                  }
+                  text(' ');
+                  if (t.cch_addict < 0) {
+                    show(t.cch_addict, '_cch_addict');
+                    html(' (Withdrawal effects)<br>');
+                  }
+                  text(' ');
+                  if (t.cch_preg !== 0) {
+                    show(t.cch_preg, '_cch_preg');
+                    html(' (late term pregnancy)<br>');
+                  }
+                  text(' ');
+                  if (t.cch_whip !== 0) {
+                    show(t.cch_whip, '_cch_whip');
+                    html(' (Whipmarks)<br>');
+                  }
+                  text(' ');
+                  if (t.cch_wear !== 0) {
+                    show(t.cch_wear, '_cch_wear');
+                    html(' (Sexual wear)<br>');
+                  }
+                  text(' ');
+                  if (t.cch_mis !== 0) {
+                    show(t.cch_mis, '_cch_mis');
+                    html(' (Misandrist trait effect)<br>');
+                  }
+                  text(' ');
+                  if (t.cch_stamina !== 0) {
+                    show(t.cch_stamina, '_cch_stamina');
+                    html(' (Low Stamina)<br>');
+                  }
+                  text(' ');
+                  if (t.cch_wrongweapon !== 0) {
+                    show(t.cch_wrongweapon, '_cch_wrongweapon');
+                    html(' (Wrong weapon)<br>');
+                  }
+                  text(' ');
+                  if (t.cch_happiness !== 0) {
+                    show(t.cch_happiness, '_cch_happiness');
+                    html(' (Depressed)<br>');
+                  }
+                  text(' ');
+                  if (t.cch_convict !== 0) {
+                    show(t.cch_convict, '_cch_convict');
+                    html(' (Convict aff. penalty)<br>');
+                  }
+                  text(' ');
+                  if (t.cch_crip !== 0) {
+                    show(t.cch_crip, '_cch_crip');
+                    html(' (Crippled!)<br>');
+                  }
+                  text(' ');
+                  if (t.cch_iron !== 0) {
+                    text('+');
+                    show(t.cch_iron, '_cch_iron');
+                    html(' (Iron order devotion effect)<br>');
+                  }
+                  text(' ');
+                  if (t.cch_traitcompany !== 0) {
+                    text('+');
+                    show(t.cch_traitcompany, '_cch_traitcompany');
+                    html(' (company/family bonus)<br>');
+                  }
+                  text(' ');
+                },
+                () => {
+                  if (t.cch >= 0) {
+                    el('div', { class: 'green' }, () => {
+                      text('+');
+                      show(t.cch, '_cch');
+                    });
+                  } else {
+                    el('div', { class: 'red' }, () => {
+                      show(t.cch, '_cch');
+                    });
+                  }
+                },
+              );
+              html('<br>');
             });
           });
-          el('div', { class: 'valueholder padd40right right' }, () => {
-            print(setup.formatNumber(t.npc.warfame));
-            html('<br>');
-            print(setup.formatNumber(t.npc.prest));
-            html('<br>');
-            print(setup.formatNumber(t.npc.prostscore));
-            html('<br>');
-            if (t.npc.status === 10) {
-              print(setup.formatNumber(t.npc.mardays));
-              html('<br>');
-            }
-            text(' ');
-            print(setup.formatNumber(t.npc.battles));
-            html('<br>');
-            print(setup.formatNumber(t.npc.killed));
-            html('<br>');
-            print(setup.formatNumber(t.npc.taint));
-            html('<br>');
-            hovertip(
-              () => {
-                html('<center><strong>- ACTIVE MODIFIERS -</strong></center>');
-                if (t.cch_trad !== 0) {
-                  show(t.cch_trad, '_cch_trad');
-                  html(' (Traditionalist trait)<br>');
+        } else {
+          html('<div class="signvendor">Implants &amp; Mods</div>');
+          t.npcread = true;
+          html('<br>');
+          el('div', { class: 'implantholder' }, () => {
+            el('div', { class: 'row center' }, () => {
+              el('div', { class: 'resholder0h' }, () => {
+                if (t.npc.headimp === 1) {
+                  text(' ');
+                  hovertip('cerebrocore', () => {
+                    el('div', { class: 'lighthover' }, () => {
+                      action(
+                        () => {
+                          image(s.imgpath + 'Butt/cogimp.png');
+                        },
+                        () => {
+                          text(' ');
+                          s.tutorial = 391;
+                          text('      ');
+                          popup('QuestTexts');
+                          text(' ');
+                        },
+                      );
+                    });
+                  });
+                  text(' ');
+                } else {
+                  el('div', { class: 'opac' }, () => {
+                    image(s.imgpath + 'Butt/buttsmall2.png');
+                  });
                 }
-                text(' ');
-                if (t.cch_aff !== 0) {
-                  if (t.cch_aff >= 1) {
-                    text('+');
-                  }
-                  show(t.cch_aff, '_cch_aff');
-                  html(' (Affection)<br>');
+              });
+              el('div', { class: 'resholder0h' }, () => {
+                if (t.npc.eyeimp <= 0) {
+                  el('div', { class: 'opac' }, () => {
+                    image(s.imgpath + 'Butt/buttsmall2.png');
+                  });
+                } else if (t.npc.eyeimp === 1) {
+                  text(' ');
+                  hovertip('sureshot implant', () => {
+                    el('div', { class: 'lighthover' }, () => {
+                      action(
+                        () => {
+                          image(s.imgpath + 'Butt/sureimp.png');
+                        },
+                        () => {
+                          text(' ');
+                          s.tutorial = 180;
+                          text('      ');
+                          popup('QuestTexts');
+                          text(' ');
+                        },
+                      );
+                    });
+                  });
+                  text('  ');
+                } else if (t.npc.eyeimp === 2) {
+                  text(' ');
+                  hovertip('predator lens', () => {
+                    el('div', { class: 'lighthover' }, () => {
+                      action(
+                        () => {
+                          image(s.imgpath + 'Butt/sureimp.png');
+                        },
+                        () => {
+                          text(' ');
+                          s.tutorial = 390;
+                          text('      ');
+                          popup('QuestTexts');
+                          text(' ');
+                        },
+                      );
+                    });
+                  });
+                  text(' ');
                 }
-                text(' ');
-                if (t.cch_belt !== 0) {
-                  show(t.cch_belt, '_cch_belt');
-                  html(' (Wears a dildo belt)<br>');
+              });
+              el('div', { class: 'resholder0h opac' }, () => {
+                image(s.imgpath + 'Butt/buttsmall2.png');
+              });
+            });
+            html('<br><br>');
+            el('div', { class: 'row' }, () => {
+              el('div', { class: 'resholder0h opac' }, () => {
+                image(s.imgpath + 'Butt/buttsmall2.png');
+              });
+              el('div', { class: 'resholder0h' }, () => {
+                if (t.npc.himp >= 1) {
+                  text(' ');
+                  hovertip('health implant', () => {
+                    el('div', { class: 'lighthover' }, () => {
+                      action(
+                        () => {
+                          image(s.imgpath + 'Butt/healthimp.png');
+                        },
+                        () => {
+                          text(' ');
+                          s.tutorial = 175;
+                          text('      ');
+                          popup('QuestTexts');
+                          text(' ');
+                        },
+                      );
+                    });
+                  });
+                  text(' ');
+                } else {
+                  el('div', { class: 'opac' }, () => {
+                    image(s.imgpath + 'Butt/buttsmall2.png');
+                  });
                 }
-                text(' ');
-                if (t.cch_plug !== 0) {
-                  show(t.cch_plug, '_cch_plug');
-                  html(' (Wears a large butt plug)<br>');
-                }
-                text(' ');
-                if (t.cch_nerve !== 0) {
-                  show(t.cch_nerve, '_cch_nerve');
-                  html(' (Battle nervousness)<br>');
-                }
-                text(' ');
-                if (t.cch_addict >= 1) {
-                  text('+');
-                  show(t.cch_addict, '_cch_addict');
-                  html(' (Focused from drug effects)<br>');
-                }
-                text(' ');
-                if (t.cch_addict < 0) {
-                  show(t.cch_addict, '_cch_addict');
-                  html(' (Withdrawal effects)<br>');
-                }
-                text(' ');
-                if (t.cch_preg !== 0) {
-                  show(t.cch_preg, '_cch_preg');
-                  html(' (late term pregnancy)<br>');
-                }
-                text(' ');
-                if (t.cch_whip !== 0) {
-                  show(t.cch_whip, '_cch_whip');
-                  html(' (Whipmarks)<br>');
-                }
-                text(' ');
-                if (t.cch_wear !== 0) {
-                  show(t.cch_wear, '_cch_wear');
-                  html(' (Sexual wear)<br>');
-                }
-                text(' ');
-                if (t.cch_mis !== 0) {
-                  show(t.cch_mis, '_cch_mis');
-                  html(' (Misandrist trait effect)<br>');
-                }
-                text(' ');
-                if (t.cch_stamina !== 0) {
-                  show(t.cch_stamina, '_cch_stamina');
-                  html(' (Low Stamina)<br>');
-                }
-                text(' ');
-                if (t.cch_wrongweapon !== 0) {
-                  show(t.cch_wrongweapon, '_cch_wrongweapon');
-                  html(' (Wrong weapon)<br>');
-                }
-                text(' ');
-                if (t.cch_happiness !== 0) {
-                  show(t.cch_happiness, '_cch_happiness');
-                  html(' (Depressed)<br>');
-                }
-                text(' ');
-                if (t.cch_convict !== 0) {
-                  show(t.cch_convict, '_cch_convict');
-                  html(' (Convict aff. penalty)<br>');
-                }
-                text(' ');
-                if (t.cch_crip !== 0) {
-                  show(t.cch_crip, '_cch_crip');
-                  html(' (Crippled!)<br>');
-                }
-                text(' ');
-                if (t.cch_iron !== 0) {
-                  text('+');
-                  show(t.cch_iron, '_cch_iron');
-                  html(' (Iron order devotion effect)<br>');
-                }
-                text(' ');
-                if (t.cch_traitcompany !== 0) {
-                  text('+');
-                  show(t.cch_traitcompany, '_cch_traitcompany');
-                  html(' (company/family bonus)<br>');
-                }
-                text(' ');
-              },
-              () => {
-                if (t.cch >= 0) {
-                  el('div', { class: 'green' }, () => {
-                    text('+');
-                    show(t.cch, '_cch');
+              });
+              el('div', { class: 'resholder0h' }, () => {
+                if (t.npc.armimp === undefined) {
+                  el('div', { class: 'opac' }, () => {
+                    image(s.imgpath + 'Butt/buttsmall2.png');
                   });
                 } else {
-                  el('div', { class: 'red' }, () => {
-                    show(t.cch, '_cch');
+                  text(' ');
+                  hovertip('Stryker V3 implant', () => {
+                    el('div', { class: 'lighthover' }, () => {
+                      action(
+                        () => {
+                          image(s.imgpath + 'Butt/s3implant.png');
+                        },
+                        () => {
+                          text(' ');
+                          s.tutorial = 392;
+                          text('      ');
+                          popup('QuestTexts');
+                          text(' ');
+                        },
+                      );
+                    });
+                  });
+                  text(' ');
+                }
+              });
+            });
+            html('<br><br>');
+            el('div', { class: 'row' }, () => {
+              el('div', { class: 'resholder0h' }, () => {
+                if (t.npc.seximp <= 0 || t.npc.seximp === undefined) {
+                  el('div', { class: 'opac' }, () => {
+                    image(s.imgpath + 'Butt/buttsmall2.png');
+                  });
+                } else if (t.npc.seximp === 1) {
+                  text(' ');
+                  hovertip('Evercock implant', () => {
+                    el('div', { class: 'lighthover' }, () => {
+                      action(
+                        () => {
+                          image(s.imgpath + 'Butt/everimplant.png');
+                        },
+                        () => {
+                          text(' ');
+                          s.tutorial = 178;
+                          text('      ');
+                          popup('QuestTexts');
+                          text(' ');
+                        },
+                      );
+                    });
+                  });
+                  text(' ');
+                } else if (t.npc.seximp === 2) {
+                  text(' ');
+                  hovertip('Erosyn', () => {
+                    el('div', { class: 'lighthover' }, () => {
+                      action(
+                        () => {
+                          image(s.imgpath + 'Butt/erosynimplant.png');
+                        },
+                        () => {
+                          text(' ');
+                          s.tutorial = 393;
+                          text('      ');
+                          popup('QuestTexts');
+                          text(' ');
+                        },
+                      );
+                    });
+                  });
+                  text(' ');
+                }
+              });
+              el('div', { class: 'resholder0h' }, () => {
+                if (t.npc.healimp >= 1) {
+                  text(' ');
+                  hovertip('healing implant', () => {
+                    el('div', { class: 'lighthover' }, () => {
+                      action(
+                        () => {
+                          image(s.imgpath + 'Butt/healimp.png');
+                        },
+                        () => {
+                          text(' ');
+                          s.tutorial = 174;
+                          text('      ');
+                          popup('QuestTexts');
+                          text(' ');
+                        },
+                      );
+                    });
+                  });
+                  text(' ');
+                } else {
+                  el('div', { class: 'opac' }, () => {
+                    image(s.imgpath + 'Butt/buttsmall2.png');
                   });
                 }
-              },
-            );
-            html('<br>');
+              });
+              el('div', { class: 'resholder0h opac' }, () => {
+                image(s.imgpath + 'Butt/buttsmall2.png');
+              });
+            });
+            html('<br><br>');
+            el('div', { class: 'row' }, () => {
+              el('div', { class: 'resholder0h opac' }, () => {
+                image(s.imgpath + 'Butt/buttsmall2.png');
+              });
+              el('div', { class: 'resholder0h opac' }, () => {
+                image(s.imgpath + 'Butt/buttsmall2.png');
+              });
+              el('div', { class: 'resholder0h' }, () => {
+                if (t.npc.legimp === 1) {
+                  text(' ');
+                  hovertip('neurostride implant', () => {
+                    el('div', { class: 'lighthover' }, () => {
+                      action(
+                        () => {
+                          image(s.imgpath + 'Butt/neuroimp.png');
+                        },
+                        () => {
+                          text(' ');
+                          s.tutorial = 394;
+                          text('      ');
+                          popup('QuestTexts');
+                          text(' ');
+                        },
+                      );
+                    });
+                  });
+                  text(' ');
+                } else if (t.npc.legimp === 2) {
+                  text(' ');
+                  hovertip('shockframe implant', () => {
+                    el('div', { class: 'lighthover' }, () => {
+                      action(
+                        () => {
+                          image(s.imgpath + 'Butt/shockframeimp.png');
+                        },
+                        () => {
+                          text(' ');
+                          s.tutorial = 395;
+                          text('      ');
+                          popup('QuestTexts');
+                          text(' ');
+                        },
+                      );
+                    });
+                  });
+                  text(' ');
+                } else {
+                  el('div', { class: 'opac' }, () => {
+                    image(s.imgpath + 'Butt/buttsmall2.png');
+                  });
+                }
+              });
+            });
           });
-        });
+        }
       });
     });
   }

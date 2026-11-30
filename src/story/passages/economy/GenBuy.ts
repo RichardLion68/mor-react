@@ -1,10 +1,31 @@
 // Migrated from Twine passage "GenBuy".
-import { el, fadeIn, goto, html, image, link, passage, print, random, s, setup, show, t, text, timed } from '../../api';
+import {
+  el,
+  fadeIn,
+  goto,
+  html,
+  image,
+  link,
+  numberbox,
+  passage,
+  print,
+  random,
+  s,
+  setup,
+  show,
+  t,
+  text,
+  timed,
+} from '../../api';
 import { addhours } from '../../widgets';
 
 export const meta = { name: 'GenBuy', tags: [] };
 
 export default function p_GenBuy() {
+  el('style', {}, () => {
+    html('<br><br>.pic {<br>    overflow-y: auto;<br>    overflow-x: hidden;<br>}<br>');
+  });
+  html('<br><br>');
   s.passa = passage();
   if (s.duracap < 0) {
     s.duracap = 0;
@@ -679,6 +700,13 @@ export default function p_GenBuy() {
       image(s.imgpath + 'Stuff/armorwega.png');
       text(' ');
     }
+    text('  ');
+    if (s.event === 186 && setup.raanaExpandedEnabledV1677('katana')) {
+      html(
+        '<center><div class="vsmalltex"><br></div><strong><div class="bigtex">DUAL POWER KATANA</div>' +
+          '</strong></center><br><img src="Mods/HouseWars/Dual-Katana.png"> ',
+      );
+    }
     text(' ');
     if (s.event === 187) {
       html(
@@ -892,6 +920,13 @@ export default function p_GenBuy() {
       text(' ');
     }
   });
+  el('div', { class: 'raana-shop-qty' }, () => {
+    el('center', {}, () => {
+      html('<strong>Quantity (stackable items):</strong> ');
+      numberbox('_raanaShopQty', 1);
+    });
+  });
+  html('<div class="tex4px"><br></div>');
   if (s.event === 199999) {
     t.price = s.foodprice;
     t.cap = 1000;
@@ -1235,8 +1270,12 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.gpow += 5000;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                s.cash -= t.price * t.raanaQty;
+                s.gpow += 5000 * t.raanaQty;
                 s.removebutt = true;
                 s.event = 3;
               });
@@ -1916,8 +1955,12 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.ownstima += 20;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                s.cash -= t.price * t.raanaQty;
+                s.ownstima += 20 * t.raanaQty;
                 s.removebutt = true;
                 s.event = 9;
               });
@@ -2058,11 +2101,15 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.ownstimb += 1;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                s.cash -= t.price * t.raanaQty;
+                s.ownstimb += 1 * t.raanaQty;
                 s.removebutt = true;
                 s.event = 10;
-                s.stimcontrol[0] -= 1;
+                s.stimcontrol[0] -= 1 * t.raanaQty;
               });
             });
           } else {
@@ -2237,11 +2284,15 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.ownstimb += 20;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                s.cash -= t.price * t.raanaQty;
+                s.ownstimb += 20 * t.raanaQty;
                 s.removebutt = true;
                 s.event = 11;
-                s.stimcontrol[0] -= 20;
+                s.stimcontrol[0] -= 20 * t.raanaQty;
               });
             });
           } else {
@@ -2315,8 +2366,12 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.owndoctor += 10;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                s.cash -= t.price * t.raanaQty;
+                s.owndoctor += 10 * t.raanaQty;
                 s.removebutt = true;
                 s.event = 12;
               });
@@ -2374,8 +2429,12 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.ownrope += 5;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                s.cash -= t.price * t.raanaQty;
+                s.ownrope += 5 * t.raanaQty;
                 s.removebutt = true;
                 s.event = 13;
               });
@@ -2516,8 +2575,12 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.ownimpflowers += 1;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                s.cash -= t.price * t.raanaQty;
+                s.ownimpflowers += 1 * t.raanaQty;
                 s.removebutt = true;
                 s.event = 15;
               });
@@ -2592,8 +2655,12 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.ownadvoc += 1;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                s.cash -= t.price * t.raanaQty;
+                s.ownadvoc += 1 * t.raanaQty;
                 s.removebutt = true;
                 s.event = 16;
               });
@@ -2666,8 +2733,12 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.owngale += 1;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                s.cash -= t.price * t.raanaQty;
+                s.owngale += 1 * t.raanaQty;
                 s.removebutt = true;
                 s.event = 17;
               });
@@ -2788,12 +2859,17 @@ export default function p_GenBuy() {
           if (s.cash >= t.price && s.credit >= t.credcost) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.credit / t.credcost));
                 s.event = 18;
-                s.cash -= t.price;
-                s.ownyouth += 5;
+                s.cash -= t.price * t.raanaQty;
+                s.ownyouth += 5 * t.raanaQty;
                 s.removebutt = true;
-                s.credit -= t.credcost;
-                s.boughtyouth += 5;
+                s.credit -= t.credcost * t.raanaQty;
+                s.boughtyouth += 5 * t.raanaQty;
               });
             });
           } else {
@@ -2818,12 +2894,17 @@ export default function p_GenBuy() {
             if (s.cash >= t.price && s.credit >= t.credcost) {
               el('div', { class: 'ulvendor' }, () => {
                 link('Purchase', s.passa, () => {
+                  t.raanaQty = Math.floor(t.raanaShopQty);
+                  t.raanaQty = Math.max(1, t.raanaQty);
+                  t.raanaQty = Math.min(100000, t.raanaQty);
+                  t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                  t.raanaQty = Math.min(t.raanaQty, Math.floor(s.credit / t.credcost));
                   s.event = 18;
-                  s.cash -= t.price;
-                  s.ownyouth += 5;
+                  s.cash -= t.price * t.raanaQty;
+                  s.ownyouth += 5 * t.raanaQty;
                   s.removebutt = true;
-                  s.credit -= t.credcost;
-                  s.boughtyouth += 5;
+                  s.credit -= t.credcost * t.raanaQty;
+                  s.boughtyouth += 5 * t.raanaQty;
                 });
               });
             } else {
@@ -2888,8 +2969,12 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.ownaplug1 += 1;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                s.cash -= t.price * t.raanaQty;
+                s.ownaplug1 += 1 * t.raanaQty;
                 s.removebutt = true;
                 s.event = 20;
               });
@@ -2953,8 +3038,12 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.ownaplug2 += 1;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                s.cash -= t.price * t.raanaQty;
+                s.ownaplug2 += 1 * t.raanaQty;
                 s.removebutt = true;
                 s.event = 21;
               });
@@ -3018,8 +3107,12 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.ownaplug3 += 1;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                s.cash -= t.price * t.raanaQty;
+                s.ownaplug3 += 1 * t.raanaQty;
                 s.removebutt = true;
                 s.event = 22;
               });
@@ -3085,8 +3178,12 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.owncollar += 1;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                s.cash -= t.price * t.raanaQty;
+                s.owncollar += 1 * t.raanaQty;
                 s.removebutt = true;
                 s.event = 23;
               });
@@ -3144,8 +3241,12 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.owncha += 1;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                s.cash -= t.price * t.raanaQty;
+                s.owncha += 1 * t.raanaQty;
                 s.removebutt = true;
                 s.event = 24;
               });
@@ -3203,8 +3304,12 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.owncha2 += 1;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                s.cash -= t.price * t.raanaQty;
+                s.owncha2 += 1 * t.raanaQty;
                 s.removebutt = true;
                 s.event = 25;
               });
@@ -3276,9 +3381,13 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
                 s.event = 30;
-                s.cash -= t.price;
-                s.owngsword += 1;
+                s.cash -= t.price * t.raanaQty;
+                s.owngsword += 1 * t.raanaQty;
                 s.removebutt = true;
               });
             });
@@ -3319,9 +3428,13 @@ export default function p_GenBuy() {
             if (s.cash >= t.price) {
               el('div', { class: 'ulvendor' }, () => {
                 link('Purchase', s.passa, () => {
+                  t.raanaQty = Math.floor(t.raanaShopQty);
+                  t.raanaQty = Math.max(1, t.raanaQty);
+                  t.raanaQty = Math.min(100000, t.raanaQty);
+                  t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
                   s.event = 30;
-                  s.cash -= t.price;
-                  s.owngsword += 1;
+                  s.cash -= t.price * t.raanaQty;
+                  s.owngsword += 1 * t.raanaQty;
                   s.removebutt = true;
                 });
               });
@@ -3365,9 +3478,13 @@ export default function p_GenBuy() {
           if (s.cash >= 350) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 350));
                 s.event = 31;
-                s.cash -= 350;
-                s.ownprifle += 1;
+                s.cash -= 350 * t.raanaQty;
+                s.ownprifle += 1 * t.raanaQty;
                 s.removebutt = true;
               });
             });
@@ -3408,9 +3525,13 @@ export default function p_GenBuy() {
             if (s.cash >= 350) {
               el('div', { class: 'ulvendor' }, () => {
                 link('Purchase', s.passa, () => {
+                  t.raanaQty = Math.floor(t.raanaShopQty);
+                  t.raanaQty = Math.max(1, t.raanaQty);
+                  t.raanaQty = Math.min(100000, t.raanaQty);
+                  t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 350));
                   s.event = 31;
-                  s.cash -= 350;
-                  s.ownprifle += 1;
+                  s.cash -= 350 * t.raanaQty;
+                  s.ownprifle += 1 * t.raanaQty;
                   s.removebutt = true;
                 });
               });
@@ -3467,11 +3588,15 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
                 s.event = 32;
-                s.cash -= t.price;
-                s.own50c += 1;
+                s.cash -= t.price * t.raanaQty;
+                s.own50c += 1 * t.raanaQty;
                 s.removebutt = true;
-                s.a50 += 10;
+                s.a50 += 10 * t.raanaQty;
               });
             });
           } else {
@@ -3511,11 +3636,15 @@ export default function p_GenBuy() {
             if (s.cash >= t.price) {
               el('div', { class: 'ulvendor' }, () => {
                 link('Purchase', s.passa, () => {
+                  t.raanaQty = Math.floor(t.raanaShopQty);
+                  t.raanaQty = Math.max(1, t.raanaQty);
+                  t.raanaQty = Math.min(100000, t.raanaQty);
+                  t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
                   s.event = 32;
-                  s.cash -= t.price;
-                  s.own50c += 1;
+                  s.cash -= t.price * t.raanaQty;
+                  s.own50c += 1 * t.raanaQty;
                   s.removebutt = true;
-                  s.a50 += 10;
+                  s.a50 += 10 * t.raanaQty;
                 });
               });
             } else {
@@ -3675,11 +3804,15 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
                 s.event = 34;
-                s.cash -= t.price;
-                s.ownautorifle += 1;
+                s.cash -= t.price * t.raanaQty;
+                s.ownautorifle += 1 * t.raanaQty;
                 s.removebutt = true;
-                s.a556 += 10;
+                s.a556 += 10 * t.raanaQty;
               });
             });
           } else {
@@ -3719,11 +3852,15 @@ export default function p_GenBuy() {
             if (s.cash >= t.price) {
               el('div', { class: 'ulvendor' }, () => {
                 link('Purchase', s.passa, () => {
+                  t.raanaQty = Math.floor(t.raanaShopQty);
+                  t.raanaQty = Math.max(1, t.raanaQty);
+                  t.raanaQty = Math.min(100000, t.raanaQty);
+                  t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
                   s.event = 34;
-                  s.cash -= t.price;
-                  s.ownautorifle += 1;
+                  s.cash -= t.price * t.raanaQty;
+                  s.ownautorifle += 1 * t.raanaQty;
                   s.removebutt = true;
-                  s.a556 += 10;
+                  s.a556 += 10 * t.raanaQty;
                 });
               });
             } else {
@@ -3777,9 +3914,13 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
                 s.event = 35;
-                s.cash -= t.price;
-                s.ownwaki += 1;
+                s.cash -= t.price * t.raanaQty;
+                s.ownwaki += 1 * t.raanaQty;
                 s.removebutt = true;
               });
             });
@@ -3820,9 +3961,13 @@ export default function p_GenBuy() {
             if (s.cash >= t.price) {
               el('div', { class: 'ulvendor' }, () => {
                 link('Purchase', s.passa, () => {
+                  t.raanaQty = Math.floor(t.raanaShopQty);
+                  t.raanaQty = Math.max(1, t.raanaQty);
+                  t.raanaQty = Math.min(100000, t.raanaQty);
+                  t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
                   s.event = 35;
-                  s.cash -= t.price;
-                  s.ownwaki += 1;
+                  s.cash -= t.price * t.raanaQty;
+                  s.ownwaki += 1 * t.raanaQty;
                   s.removebutt = true;
                 });
               });
@@ -3877,9 +4022,13 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
                 s.event = 36;
-                s.cash -= t.price;
-                s.ownspear += 1;
+                s.cash -= t.price * t.raanaQty;
+                s.ownspear += 1 * t.raanaQty;
                 s.removebutt = true;
               });
             });
@@ -3920,9 +4069,13 @@ export default function p_GenBuy() {
             if (s.cash >= t.price) {
               el('div', { class: 'ulvendor' }, () => {
                 link('Purchase', s.passa, () => {
+                  t.raanaQty = Math.floor(t.raanaShopQty);
+                  t.raanaQty = Math.max(1, t.raanaQty);
+                  t.raanaQty = Math.min(100000, t.raanaQty);
+                  t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
                   s.event = 36;
-                  s.cash -= t.price;
-                  s.ownspear += 1;
+                  s.cash -= t.price * t.raanaQty;
+                  s.ownspear += 1 * t.raanaQty;
                   s.removebutt = true;
                 });
               });
@@ -3978,11 +4131,15 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
                 s.event = t.event;
-                s.cash -= t.price;
-                s.ownshotgun += 1;
+                s.cash -= t.price * t.raanaQty;
+                s.ownshotgun += 1 * t.raanaQty;
                 s.removebutt = true;
-                s.a12g += 5;
+                s.a12g += 5 * t.raanaQty;
               });
             });
           } else {
@@ -4022,11 +4179,15 @@ export default function p_GenBuy() {
             if (s.cash >= t.price) {
               el('div', { class: 'ulvendor' }, () => {
                 link('Purchase', s.passa, () => {
+                  t.raanaQty = Math.floor(t.raanaShopQty);
+                  t.raanaQty = Math.max(1, t.raanaQty);
+                  t.raanaQty = Math.min(100000, t.raanaQty);
+                  t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
                   s.event = t.event;
-                  s.cash -= t.price;
-                  s.ownshotgun += 1;
+                  s.cash -= t.price * t.raanaQty;
+                  s.ownshotgun += 1 * t.raanaQty;
                   s.removebutt = true;
-                  s.a12g += 5;
+                  s.a12g += 5 * t.raanaQty;
                 });
               });
             } else {
@@ -4087,11 +4248,15 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
                 s.event = t.event;
-                s.cash -= t.price;
-                s.ownrifle += 1;
+                s.cash -= t.price * t.raanaQty;
+                s.ownrifle += 1 * t.raanaQty;
                 s.removebutt = true;
-                s.a306 += 5;
+                s.a306 += 5 * t.raanaQty;
               });
             });
           } else {
@@ -4131,11 +4296,15 @@ export default function p_GenBuy() {
             if (s.cash >= t.price) {
               el('div', { class: 'ulvendor' }, () => {
                 link('Purchase', s.passa, () => {
+                  t.raanaQty = Math.floor(t.raanaShopQty);
+                  t.raanaQty = Math.max(1, t.raanaQty);
+                  t.raanaQty = Math.min(100000, t.raanaQty);
+                  t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
                   s.event = t.event;
-                  s.cash -= t.price;
-                  s.ownrifle += 1;
+                  s.cash -= t.price * t.raanaQty;
+                  s.ownrifle += 1 * t.raanaQty;
                   s.removebutt = true;
-                  s.a306 += 5;
+                  s.a306 += 5 * t.raanaQty;
                 });
               });
             } else {
@@ -4189,11 +4358,15 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
                 s.event = 39;
-                s.cash -= t.price;
-                s.owncoil += 1;
+                s.cash -= t.price * t.raanaQty;
+                s.owncoil += 1 * t.raanaQty;
                 s.removebutt = true;
-                s.acoil += 3;
+                s.acoil += 3 * t.raanaQty;
               });
             });
           } else {
@@ -4233,11 +4406,15 @@ export default function p_GenBuy() {
             if (s.cash >= t.price) {
               el('div', { class: 'ulvendor' }, () => {
                 link('Purchase', s.passa, () => {
+                  t.raanaQty = Math.floor(t.raanaShopQty);
+                  t.raanaQty = Math.max(1, t.raanaQty);
+                  t.raanaQty = Math.min(100000, t.raanaQty);
+                  t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
                   s.event = 39;
-                  s.cash -= t.price;
-                  s.owncoil += 1;
+                  s.cash -= t.price * t.raanaQty;
+                  s.owncoil += 1 * t.raanaQty;
                   s.removebutt = true;
-                  s.acoil += 3;
+                  s.acoil += 3 * t.raanaQty;
                 });
               });
             } else {
@@ -4290,8 +4467,12 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.textile += 100;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                s.cash -= t.price * t.raanaQty;
+                s.textile += 100 * t.raanaQty;
                 s.removebutt = true;
                 s.event = 50;
               });
@@ -4354,8 +4535,12 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.cloth += 150;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                s.cash -= t.price * t.raanaQty;
+                s.cloth += 150 * t.raanaQty;
                 s.removebutt = true;
                 s.event = 51;
               });
@@ -4418,8 +4603,12 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.gold += 1;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                s.cash -= t.price * t.raanaQty;
+                s.gold += 1 * t.raanaQty;
                 s.removebutt = true;
                 s.event = 52;
               });
@@ -4493,9 +4682,14 @@ export default function p_GenBuy() {
           if (s.cash >= t.price && s.credit >= t.credcost) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.ownhandcomp3 += 1;
-                s.credit -= t.credcost;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.credit / t.credcost));
+                s.cash -= t.price * t.raanaQty;
+                s.ownhandcomp3 += 1 * t.raanaQty;
+                s.credit -= t.credcost * t.raanaQty;
                 s.removebutt = true;
                 s.event = 53;
               });
@@ -5229,12 +5423,18 @@ export default function p_GenBuy() {
           if (s.cash >= t.price && s.credit >= t.credcost && s.remhulc >= 1) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.credit / t.credcost));
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.remhulc / 1));
                 s.event = 111;
-                s.cash -= t.price;
-                s.ownslhulc += 1;
+                s.cash -= t.price * t.raanaQty;
+                s.ownslhulc += 1 * t.raanaQty;
                 s.removebutt = true;
-                s.credit -= t.credcost;
-                s.remhulc -= 1;
+                s.credit -= t.credcost * t.raanaQty;
+                s.remhulc -= 1 * t.raanaQty;
               });
             });
           } else {
@@ -5259,12 +5459,18 @@ export default function p_GenBuy() {
             if (s.cash >= t.price && s.credit >= t.credcost && s.remhulc >= 1) {
               el('div', { class: 'ulvendor' }, () => {
                 link('Purchase', s.passa, () => {
+                  t.raanaQty = Math.floor(t.raanaShopQty);
+                  t.raanaQty = Math.max(1, t.raanaQty);
+                  t.raanaQty = Math.min(100000, t.raanaQty);
+                  t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                  t.raanaQty = Math.min(t.raanaQty, Math.floor(s.credit / t.credcost));
+                  t.raanaQty = Math.min(t.raanaQty, Math.floor(s.remhulc / 1));
                   s.event = 111;
-                  s.cash -= t.price;
-                  s.ownslhulc += 1;
+                  s.cash -= t.price * t.raanaQty;
+                  s.ownslhulc += 1 * t.raanaQty;
                   s.removebutt = true;
-                  s.credit -= t.credcost;
-                  s.remhulc -= 1;
+                  s.credit -= t.credcost * t.raanaQty;
+                  s.remhulc -= 1 * t.raanaQty;
                 });
               });
             } else {
@@ -5353,11 +5559,16 @@ export default function p_GenBuy() {
           if (s.cash >= t.price && s.credit >= t.credcost) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.credit / t.credcost));
                 s.event = 112;
-                s.cash -= t.price;
-                s.owngl += 1;
+                s.cash -= t.price * t.raanaQty;
+                s.owngl += 1 * t.raanaQty;
                 s.removebutt = true;
-                s.credit -= t.credcost;
+                s.credit -= t.credcost * t.raanaQty;
               });
             });
           } else {
@@ -5382,11 +5593,16 @@ export default function p_GenBuy() {
             if (s.cash >= t.price && s.credit >= t.credcost) {
               el('div', { class: 'ulvendor' }, () => {
                 link('Purchase', s.passa, () => {
+                  t.raanaQty = Math.floor(t.raanaShopQty);
+                  t.raanaQty = Math.max(1, t.raanaQty);
+                  t.raanaQty = Math.min(100000, t.raanaQty);
+                  t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                  t.raanaQty = Math.min(t.raanaQty, Math.floor(s.credit / t.credcost));
                   s.event = 112;
-                  s.cash -= t.price;
-                  s.owngl += 1;
+                  s.cash -= t.price * t.raanaQty;
+                  s.owngl += 1 * t.raanaQty;
                   s.removebutt = true;
-                  s.credit -= t.credcost;
+                  s.credit -= t.credcost * t.raanaQty;
                 });
               });
             } else {
@@ -5474,11 +5690,16 @@ export default function p_GenBuy() {
           if (s.cash >= t.price && s.credit >= t.credcost) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.credit / t.credcost));
                 s.event = 113;
-                s.cash -= t.price;
-                s.ownplasma += 1;
+                s.cash -= t.price * t.raanaQty;
+                s.ownplasma += 1 * t.raanaQty;
                 s.removebutt = true;
-                s.credit -= t.credcost;
+                s.credit -= t.credcost * t.raanaQty;
               });
             });
           } else {
@@ -5503,11 +5724,16 @@ export default function p_GenBuy() {
             if (s.cash >= t.price && s.credit >= t.credcost) {
               el('div', { class: 'ulvendor' }, () => {
                 link('Purchase', s.passa, () => {
+                  t.raanaQty = Math.floor(t.raanaShopQty);
+                  t.raanaQty = Math.max(1, t.raanaQty);
+                  t.raanaQty = Math.min(100000, t.raanaQty);
+                  t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                  t.raanaQty = Math.min(t.raanaQty, Math.floor(s.credit / t.credcost));
                   s.event = 113;
-                  s.cash -= t.price;
-                  s.ownplasma += 1;
+                  s.cash -= t.price * t.raanaQty;
+                  s.ownplasma += 1 * t.raanaQty;
                   s.removebutt = true;
-                  s.credit -= t.credcost;
+                  s.credit -= t.credcost * t.raanaQty;
                 });
               });
             } else {
@@ -5592,9 +5818,14 @@ export default function p_GenBuy() {
           if (s.cash >= t.price && s.credit >= t.credcost) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.ownneura += 1;
-                s.credit -= t.credcost;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.credit / t.credcost));
+                s.cash -= t.price * t.raanaQty;
+                s.ownneura += 1 * t.raanaQty;
+                s.credit -= t.credcost * t.raanaQty;
                 s.removebutt = true;
                 s.event = 120;
               });
@@ -5678,9 +5909,14 @@ export default function p_GenBuy() {
           if (s.cash >= t.price && s.credit >= t.credcost) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.ownbreaker += 1;
-                s.credit -= t.credcost;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.credit / t.credcost));
+                s.cash -= t.price * t.raanaQty;
+                s.ownbreaker += 1 * t.raanaQty;
+                s.credit -= t.credcost * t.raanaQty;
                 s.removebutt = true;
                 s.event = 121;
               });
@@ -5767,12 +6003,18 @@ export default function p_GenBuy() {
           if (s.cash >= t.price && s.credit >= t.credcost && s.maxcyl >= 1) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.owngateart += 1;
-                s.credit -= t.credcost;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.credit / t.credcost));
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.maxcyl / 1));
+                s.cash -= t.price * t.raanaQty;
+                s.owngateart += 1 * t.raanaQty;
+                s.credit -= t.credcost * t.raanaQty;
                 s.removebutt = true;
                 s.event = 122;
-                s.maxcyl -= 1;
+                s.maxcyl -= 1 * t.raanaQty;
               });
             });
           } else {
@@ -5847,9 +6089,14 @@ export default function p_GenBuy() {
           if (s.cash >= t.price && s.credit >= t.credcost) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.ownhaze += 1;
-                s.credit -= t.credcost;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.credit / t.credcost));
+                s.cash -= t.price * t.raanaQty;
+                s.ownhaze += 1 * t.raanaQty;
+                s.credit -= t.credcost * t.raanaQty;
                 s.removebutt = true;
                 s.event = 123;
               });
@@ -5949,12 +6196,18 @@ export default function p_GenBuy() {
           if (s.cash >= t.price && s.credit >= t.credcost) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.ownhulcparts += 1;
-                s.credit -= t.credcost;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.credit / t.credcost));
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.remhulcparts / 1));
+                s.cash -= t.price * t.raanaQty;
+                s.ownhulcparts += 1 * t.raanaQty;
+                s.credit -= t.credcost * t.raanaQty;
                 s.removebutt = true;
                 s.event = 124;
-                s.remhulcparts -= 1;
+                s.remhulcparts -= 1 * t.raanaQty;
               });
             });
           } else {
@@ -6691,9 +6944,13 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
                 s.event = 152;
-                s.cash -= t.price;
-                s.ownslleather += 1;
+                s.cash -= t.price * t.raanaQty;
+                s.ownslleather += 1 * t.raanaQty;
                 s.removebutt = true;
               });
             });
@@ -6719,9 +6976,13 @@ export default function p_GenBuy() {
             if (s.cash >= t.price) {
               el('div', { class: 'ulvendor' }, () => {
                 link('Purchase', s.passa, () => {
+                  t.raanaQty = Math.floor(t.raanaShopQty);
+                  t.raanaQty = Math.max(1, t.raanaQty);
+                  t.raanaQty = Math.min(100000, t.raanaQty);
+                  t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
                   s.event = 152;
-                  s.cash -= t.price;
-                  s.ownslleather += 1;
+                  s.cash -= t.price * t.raanaQty;
+                  s.ownslleather += 1 * t.raanaQty;
                   s.removebutt = true;
                 });
               });
@@ -6794,9 +7055,13 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
                 s.event = 151;
-                s.cash -= t.price;
-                s.ownslhleather += 1;
+                s.cash -= t.price * t.raanaQty;
+                s.ownslhleather += 1 * t.raanaQty;
                 s.removebutt = true;
               });
             });
@@ -6822,9 +7087,13 @@ export default function p_GenBuy() {
             if (s.cash >= t.price) {
               el('div', { class: 'ulvendor' }, () => {
                 link('Purchase', s.passa, () => {
+                  t.raanaQty = Math.floor(t.raanaShopQty);
+                  t.raanaQty = Math.max(1, t.raanaQty);
+                  t.raanaQty = Math.min(100000, t.raanaQty);
+                  t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
                   s.event = 151;
-                  s.cash -= t.price;
-                  s.ownslhleather += 1;
+                  s.cash -= t.price * t.raanaQty;
+                  s.ownslhleather += 1 * t.raanaQty;
                   s.removebutt = true;
                 });
               });
@@ -6897,9 +7166,13 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
                 s.event = 150;
-                s.cash -= t.price;
-                s.ownslcombat += 1;
+                s.cash -= t.price * t.raanaQty;
+                s.ownslcombat += 1 * t.raanaQty;
                 s.removebutt = true;
               });
             });
@@ -6925,9 +7198,13 @@ export default function p_GenBuy() {
             if (s.cash >= t.price) {
               el('div', { class: 'ulvendor' }, () => {
                 link('Purchase', s.passa, () => {
+                  t.raanaQty = Math.floor(t.raanaShopQty);
+                  t.raanaQty = Math.max(1, t.raanaQty);
+                  t.raanaQty = Math.min(100000, t.raanaQty);
+                  t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
                   s.event = 150;
-                  s.cash -= t.price;
-                  s.ownslcombat += 1;
+                  s.cash -= t.price * t.raanaQty;
+                  s.ownslcombat += 1 * t.raanaQty;
                   s.removebutt = true;
                 });
               });
@@ -7000,9 +7277,13 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
                 s.event = 153;
-                s.cash -= t.price;
-                s.ownslpadded += 1;
+                s.cash -= t.price * t.raanaQty;
+                s.ownslpadded += 1 * t.raanaQty;
                 s.removebutt = true;
               });
             });
@@ -7028,9 +7309,13 @@ export default function p_GenBuy() {
             if (s.cash >= t.price) {
               el('div', { class: 'ulvendor' }, () => {
                 link('Purchase', s.passa, () => {
+                  t.raanaQty = Math.floor(t.raanaShopQty);
+                  t.raanaQty = Math.max(1, t.raanaQty);
+                  t.raanaQty = Math.min(100000, t.raanaQty);
+                  t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
                   s.event = 153;
-                  s.cash -= t.price;
-                  s.ownslpadded += 1;
+                  s.cash -= t.price * t.raanaQty;
+                  s.ownslpadded += 1 * t.raanaQty;
                   s.removebutt = true;
                 });
               });
@@ -7103,9 +7388,13 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
                 s.event = 154;
-                s.cash -= t.price;
-                s.ownslweave += 1;
+                s.cash -= t.price * t.raanaQty;
+                s.ownslweave += 1 * t.raanaQty;
                 s.removebutt = true;
               });
             });
@@ -7131,9 +7420,13 @@ export default function p_GenBuy() {
             if (s.cash >= t.price) {
               el('div', { class: 'ulvendor' }, () => {
                 link('Purchase', s.passa, () => {
+                  t.raanaQty = Math.floor(t.raanaShopQty);
+                  t.raanaQty = Math.max(1, t.raanaQty);
+                  t.raanaQty = Math.min(100000, t.raanaQty);
+                  t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
                   s.event = 154;
-                  s.cash -= t.price;
-                  s.ownslweave += 1;
+                  s.cash -= t.price * t.raanaQty;
+                  s.ownslweave += 1 * t.raanaQty;
                   s.removebutt = true;
                 });
               });
@@ -7206,9 +7499,13 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
                 s.event = 155;
-                s.cash -= t.price;
-                s.ownslduraplate += 1;
+                s.cash -= t.price * t.raanaQty;
+                s.ownslduraplate += 1 * t.raanaQty;
                 s.removebutt = true;
               });
             });
@@ -7234,9 +7531,13 @@ export default function p_GenBuy() {
             if (s.cash >= t.price) {
               el('div', { class: 'ulvendor' }, () => {
                 link('Purchase', s.passa, () => {
+                  t.raanaQty = Math.floor(t.raanaShopQty);
+                  t.raanaQty = Math.max(1, t.raanaQty);
+                  t.raanaQty = Math.min(100000, t.raanaQty);
+                  t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
                   s.event = 155;
-                  s.cash -= t.price;
-                  s.ownslduraplate += 1;
+                  s.cash -= t.price * t.raanaQty;
+                  s.ownslduraplate += 1 * t.raanaQty;
                   s.removebutt = true;
                 });
               });
@@ -7309,9 +7610,13 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
                 s.event = 156;
-                s.cash -= t.price;
-                s.ownslstealth += 1;
+                s.cash -= t.price * t.raanaQty;
+                s.ownslstealth += 1 * t.raanaQty;
                 s.removebutt = true;
               });
             });
@@ -7337,9 +7642,13 @@ export default function p_GenBuy() {
             if (s.cash >= t.price) {
               el('div', { class: 'ulvendor' }, () => {
                 link('Purchase', s.passa, () => {
+                  t.raanaQty = Math.floor(t.raanaShopQty);
+                  t.raanaQty = Math.max(1, t.raanaQty);
+                  t.raanaQty = Math.min(100000, t.raanaQty);
+                  t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
                   s.event = 156;
-                  s.cash -= t.price;
-                  s.ownslstealth += 1;
+                  s.cash -= t.price * t.raanaQty;
+                  s.ownslstealth += 1 * t.raanaQty;
                   s.removebutt = true;
                 });
               });
@@ -7400,8 +7709,12 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.owngchair += 1;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                s.cash -= t.price * t.raanaQty;
+                s.owngchair += 1 * t.raanaQty;
                 s.removebutt = true;
                 s.event = t.event;
               });
@@ -7463,8 +7776,12 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.ownsofa1 += 1;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                s.cash -= t.price * t.raanaQty;
+                s.ownsofa1 += 1 * t.raanaQty;
                 s.removebutt = true;
                 s.event = t.event;
               });
@@ -7526,8 +7843,12 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.ownsofa2 += 1;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                s.cash -= t.price * t.raanaQty;
+                s.ownsofa2 += 1 * t.raanaQty;
                 s.removebutt = true;
                 s.event = t.event;
               });
@@ -7589,8 +7910,12 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.ownshelf += 1;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                s.cash -= t.price * t.raanaQty;
+                s.ownshelf += 1 * t.raanaQty;
                 s.removebutt = true;
                 s.event = t.event;
               });
@@ -7650,8 +7975,12 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.ownbed1 += 1;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                s.cash -= t.price * t.raanaQty;
+                s.ownbed1 += 1 * t.raanaQty;
                 s.removebutt = true;
                 s.event = t.event;
               });
@@ -7712,8 +8041,12 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.ownbed2 += 1;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                s.cash -= t.price * t.raanaQty;
+                s.ownbed2 += 1 * t.raanaQty;
                 s.removebutt = true;
                 s.event = t.event;
               });
@@ -7775,8 +8108,12 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.owndinnerset += 1;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                s.cash -= t.price * t.raanaQty;
+                s.owndinnerset += 1 * t.raanaQty;
                 s.removebutt = true;
                 s.event = t.event;
               });
@@ -7838,8 +8175,12 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.owndesk += 1;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                s.cash -= t.price * t.raanaQty;
+                s.owndesk += 1 * t.raanaQty;
                 s.removebutt = true;
                 s.event = t.event;
               });
@@ -7926,9 +8267,14 @@ export default function p_GenBuy() {
           if (s.cash >= t.price && s.credit >= t.credcost) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.owncondoc += 1;
-                s.credit -= t.credcost;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.credit / t.credcost));
+                s.cash -= t.price * t.raanaQty;
+                s.owncondoc += 1 * t.raanaQty;
+                s.credit -= t.credcost * t.raanaQty;
                 s.removebutt = true;
                 s.event = 180;
               });
@@ -7992,8 +8338,12 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.ownprospect += 1;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                s.cash -= t.price * t.raanaQty;
+                s.ownprospect += 1 * t.raanaQty;
                 s.removebutt = true;
                 s.event = t.event;
               });
@@ -8062,9 +8412,13 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
                 s.event = 183;
-                s.cash -= t.price;
-                s.owngaxe += 1;
+                s.cash -= t.price * t.raanaQty;
+                s.owngaxe += 1 * t.raanaQty;
                 s.removebutt = true;
               });
             });
@@ -8105,9 +8459,13 @@ export default function p_GenBuy() {
             if (s.cash >= t.price) {
               el('div', { class: 'ulvendor' }, () => {
                 link('Purchase', s.passa, () => {
+                  t.raanaQty = Math.floor(t.raanaShopQty);
+                  t.raanaQty = Math.max(1, t.raanaQty);
+                  t.raanaQty = Math.min(100000, t.raanaQty);
+                  t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
                   s.event = 183;
-                  s.cash -= t.price;
-                  s.owngaxe += 1;
+                  s.cash -= t.price * t.raanaQty;
+                  s.owngaxe += 1 * t.raanaQty;
                   s.removebutt = true;
                 });
               });
@@ -8329,11 +8687,16 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.wegacap / 1));
                 s.event = 185;
-                s.cash -= t.price;
-                s.ownslwega += 1;
+                s.cash -= t.price * t.raanaQty;
+                s.ownslwega += 1 * t.raanaQty;
                 s.removebutt = true;
-                s.wegacap -= 1;
+                s.wegacap -= 1 * t.raanaQty;
               });
             });
           } else {
@@ -8358,9 +8721,13 @@ export default function p_GenBuy() {
             if (s.cash >= t.price) {
               el('div', { class: 'ulvendor' }, () => {
                 link('Purchase', s.passa, () => {
+                  t.raanaQty = Math.floor(t.raanaShopQty);
+                  t.raanaQty = Math.max(1, t.raanaQty);
+                  t.raanaQty = Math.min(100000, t.raanaQty);
+                  t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
                   s.event = 185;
-                  s.cash -= t.price;
-                  s.ownslwega += 1;
+                  s.cash -= t.price * t.raanaQty;
+                  s.ownslwega += 1 * t.raanaQty;
                   s.removebutt = true;
                 });
               });
@@ -8384,6 +8751,129 @@ export default function p_GenBuy() {
             text(' ');
           });
           html('<p class="ulvendorown">Purchase</p>');
+        }
+      });
+    });
+  }
+  text('  ');
+  if (s.event === 186 && setup.raanaExpandedEnabledV1677('katana')) {
+    t.price = 300000;
+    t.credcost = 3000;
+    el('div', { class: 'row' }, () => {
+      html(
+        '<div class="vendorinfonew"> <em>' +
+          'A paired Power Katana set balanced for Nitōjutsu. Its extreme offensive output demands exceptional coordination and cannot be used with DuraPlate, H.U.L.C. or W.E.G.A. armor.<br>' +
+          '<br> <strong>NPC children with Nitōjutsu only.</strong></em> </div>',
+      );
+      el('div', { class: 'vendorbuynew' }, () => {
+        if (s.seestuff !== true && s.removebutt !== true) {
+          text(' ');
+          if (s.cash >= t.price) {
+            el('center', {}, () => {
+              html('<strong>PRICE:</strong> $');
+              print(setup.formatNumber(t.price));
+            });
+          } else {
+            el('center', {}, () => {
+              el('strong', {}, () => {
+                text('Insufficient funds ($');
+                print(setup.formatNumber(t.price));
+                text(')');
+              });
+            });
+          }
+          text(' ');
+          if (s.credit >= t.credcost) {
+            el('center', {}, () => {
+              html('<strong>INFLUENCE COST:</strong> ');
+              print(setup.formatNumber(t.credcost));
+            });
+          } else {
+            el('center', {}, () => {
+              el('strong', {}, () => {
+                text('Insufficient Influence (');
+                print(setup.formatNumber(t.credcost));
+                text(')');
+              });
+            });
+          }
+          html('<div class="tex3-5px"><br></div>');
+          el('div', { class: 'ulvendor' }, () => {
+            link('View stats', s.passa, () => {
+              s.seestuff = true;
+              s.event = 186;
+            });
+          });
+          if (s.cash >= t.price && s.credit >= t.credcost) {
+            el('div', { class: 'ulvendor' }, () => {
+              link('Purchase', s.passa, () => {
+                s.event = 186;
+                s.cash -= t.price;
+                s.credit -= t.credcost;
+                s.owndualpowerkatana += 1;
+                s.removebutt = true;
+              });
+            });
+          } else {
+            html('<p class="ulvendorown">Purchase</p>');
+          }
+          text(' ');
+        }
+        text(' ');
+        if (s.seestuff === true) {
+          el('div', { class: 'wpstats' }, () => {
+            html('<strong>Damage:</strong> 55 pts<br>');
+            fadeIn('0.5s', () => {
+              html('<strong>Speed:</strong> Medium<br>');
+            });
+            text(' ');
+            fadeIn('1s', () => {
+              html('<strong>Armor Piercing:</strong> Yes<br>');
+            });
+            text(' ');
+            fadeIn('1.5s', () => {
+              html('<strong>Requirement:</strong> Nitōjutsu, DEX 80+<br>');
+            });
+            text(' ');
+            fadeIn('2s', () => {
+              html('<strong>Mastery:</strong> DEX 80-99: -25 hit; Melee below 100: -25 hit; DEX 130+: +5 damage.<br>');
+            });
+          });
+          timed('1s', () => {
+            text(' ');
+            if (s.cash >= t.price && s.credit >= t.credcost) {
+              el('div', { class: 'ulvendor' }, () => {
+                link('Purchase', s.passa, () => {
+                  s.event = 186;
+                  s.cash -= t.price;
+                  s.credit -= t.credcost;
+                  s.owndualpowerkatana += 1;
+                  s.removebutt = true;
+                });
+              });
+            } else {
+              html('<p class="ulvendorown">Purchase</p>');
+            }
+            text(' ');
+          });
+          text(' ');
+          delete s.seestuff;
+          text(' ');
+        }
+        text(' ');
+        if (s.removebutt === true) {
+          html(
+            '<center><strong><em>Dual Power Katana added to inventory!</em></strong></center><br><br>' +
+              '<p class="ulvendorown">Purchase</p>',
+          );
+          timed('0.2s', () => {
+            text(' ');
+            s.event = 186;
+            text(' ');
+            goto(s.passa);
+            text(' ');
+          });
+          text(' ');
         }
       });
     });
@@ -8488,6 +8978,9 @@ export default function p_GenBuy() {
   if (s.event === 188) {
     t.event = s.event;
     t.price = 795;
+    if (s.goldprice >= -100) {
+      t.price += s.goldprice;
+    }
     el('div', { class: 'row' }, () => {
       el('div', { class: 'vendorinfonew' }, () => {
         html(
@@ -8543,8 +9036,12 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.ownnecklace3 += 1;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                s.cash -= t.price * t.raanaQty;
+                s.ownnecklace3 += 1 * t.raanaQty;
                 s.removebutt = true;
                 s.event = t.event;
               });
@@ -8632,8 +9129,12 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.ownnecklace4 += 1;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                s.cash -= t.price * t.raanaQty;
+                s.ownnecklace4 += 1 * t.raanaQty;
                 s.removebutt = true;
                 s.event = t.event;
               });
@@ -8722,8 +9223,12 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.ownnecklace5 += 1;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                s.cash -= t.price * t.raanaQty;
+                s.ownnecklace5 += 1 * t.raanaQty;
                 s.removebutt = true;
                 s.event = t.event;
               });
@@ -8782,8 +9287,12 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.ownriding += 1;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                s.cash -= t.price * t.raanaQty;
+                s.ownriding += 1 * t.raanaQty;
                 s.removebutt = true;
                 s.event = t.event;
               });
@@ -8842,8 +9351,12 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.ownholiday += 1;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                s.cash -= t.price * t.raanaQty;
+                s.ownholiday += 1 * t.raanaQty;
                 s.removebutt = true;
                 s.event = t.event;
               });
@@ -8908,8 +9421,12 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.ownmegabed += 1;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                s.cash -= t.price * t.raanaQty;
+                s.ownmegabed += 1 * t.raanaQty;
                 s.removebutt = true;
                 s.event = t.event;
               });
@@ -8971,8 +9488,12 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.ownmaid += 1;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                s.cash -= t.price * t.raanaQty;
+                s.ownmaid += 1 * t.raanaQty;
                 s.removebutt = true;
                 s.event = t.event;
               });
@@ -9034,8 +9555,12 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.ownsuit += 1;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                s.cash -= t.price * t.raanaQty;
+                s.ownsuit += 1 * t.raanaQty;
                 s.removebutt = true;
                 s.event = t.event;
               });
@@ -9476,7 +10001,7 @@ export default function p_GenBuy() {
       html(
         '<div class="vendorinfonew"> <em>' +
           ' This is the last known batch of military-grade W.E.G.A. cannisters still in existence. <br><br>' +
-          ' <strong>Number of cannisters:</strong> 1,152. </em> </div>',
+          ' <strong>Number of cannisters:</strong> 752. </em> </div>',
       );
       el('div', { class: 'vendorbuynew' }, () => {
         if (s.removebutt !== true) {
@@ -9515,7 +10040,7 @@ export default function p_GenBuy() {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
                 s.cash -= t.price;
-                s.awega += 1152;
+                s.awega += 752;
                 s.credit -= t.credcost;
                 s.removebutt = true;
                 s.event = 200;
@@ -9812,11 +10337,15 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
                 s.event = 204;
-                s.cash -= t.price;
-                s.ownr55 += 1;
+                s.cash -= t.price * t.raanaQty;
+                s.ownr55 += 1 * t.raanaQty;
                 s.removebutt = true;
-                s.a50 += 10;
+                s.a50 += 10 * t.raanaQty;
               });
             });
           } else {
@@ -9856,11 +10385,15 @@ export default function p_GenBuy() {
             if (s.cash >= t.price) {
               el('div', { class: 'ulvendor' }, () => {
                 link('Purchase', s.passa, () => {
+                  t.raanaQty = Math.floor(t.raanaShopQty);
+                  t.raanaQty = Math.max(1, t.raanaQty);
+                  t.raanaQty = Math.min(100000, t.raanaQty);
+                  t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
                   s.event = 204;
-                  s.cash -= t.price;
-                  s.ownr55 += 1;
+                  s.cash -= t.price * t.raanaQty;
+                  s.ownr55 += 1 * t.raanaQty;
                   s.removebutt = true;
-                  s.a50 += 10;
+                  s.a50 += 10 * t.raanaQty;
                 });
               });
             } else {
@@ -10149,8 +10682,12 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.ownsuit += 1;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                s.cash -= t.price * t.raanaQty;
+                s.ownsuit += 1 * t.raanaQty;
                 s.removebutt = true;
                 s.event = 209;
               });
@@ -10205,8 +10742,12 @@ export default function p_GenBuy() {
           if (s.cash >= t.price) {
             el('div', { class: 'ulvendor' }, () => {
               link('Purchase', s.passa, () => {
-                s.cash -= t.price;
-                s.ownrobe += 1;
+                t.raanaQty = Math.floor(t.raanaShopQty);
+                t.raanaQty = Math.max(1, t.raanaQty);
+                t.raanaQty = Math.min(100000, t.raanaQty);
+                t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
+                s.cash -= t.price * t.raanaQty;
+                s.ownrobe += 1 * t.raanaQty;
                 s.removebutt = true;
                 s.event = 210;
               });

@@ -1,5 +1,5 @@
 // Migrated from Twine passage "BondRules2" (tags: nobr).
-import { random, s, t, text } from '../../api';
+import { either, random, s, setup, t, text } from '../../api';
 
 export const meta = { name: 'BondRules2', tags: ['nobr'] };
 
@@ -173,6 +173,168 @@ export default function p_BondRules2() {
       t.npc.nipplewear += 9;
       text(' ');
     }
+    text('   ');
+    if (t.npc.elstimmed === 1) {
+      text(' ');
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'likesadist',
+          t.npc.likesadist <= 79 && t.bondroll2 <= 30,
+          true,
+          t.npc.likesadist,
+          80,
+        )
+      ) {
+        t.npc.likesadist += 1;
+      }
+      text(' ');
+      if (t.npc.traitjaded >= 1 && t.bondroll2 <= 30) {
+        text(' ');
+        t.npc.traitjaded -= 1;
+        text(' ');
+      }
+      text(' ');
+      t.npc.arousal += 2;
+      text(' ');
+      t.npc.happiness += 4;
+      text(' ');
+    }
+    text('  ');
+    if (t.npc.elstimmed === 2) {
+      text(' ');
+      if (
+        setup.raanaTeenGrowthAttemptV1608(t.npc, 'taint', t.bondroll2 <= 10 && t.npc.taint <= 14, true, t.npc.taint, 15)
+      ) {
+        t.npc.taint += 1;
+      }
+      text(' ');
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'likesadist',
+          t.npc.likesadist <= 79 && t.bondroll2 <= 50,
+          true,
+          t.npc.likesadist,
+          80,
+        )
+      ) {
+        t.npc.likesadist += 1;
+      }
+      text(' ');
+      if (t.npc.hate >= 6) {
+        t.npc.hate -= 1;
+      }
+      text(' ');
+      t.npc.arousal += 3;
+      text(' ');
+      t.npc.happiness += 5;
+      text(' ');
+    }
+    text('  ');
+    if (t.npc.elstimmed === 3) {
+      text(' ');
+      if (
+        setup.raanaTeenGrowthAttemptV1608(t.npc, 'taint', t.bondroll2 <= 15 && t.npc.taint <= 19, true, t.npc.taint, 20)
+      ) {
+        t.npc.taint += 1;
+      }
+      text(' ');
+      if (t.bondroll2 <= 25 && t.npc.int >= 39) {
+        t.npc.int -= 1;
+      }
+      text(' ');
+      if (t.bondroll2 <= 30 && t.npc.willpower >= 0) {
+        t.npc.willpower -= 1;
+      }
+      text(' ');
+      if (t.npc.likesadist <= 99 && t.bondroll2 <= 50) {
+        t.npc.likesadist += random(1, 2);
+      }
+      text(' ');
+      if (t.bondroll2 <= 50) {
+        text(' ');
+        if (t.npc.traitemo >= 2) {
+          t.npc.traitemo -= 1;
+        }
+        text(' ');
+        if (t.npc.hate >= 2) {
+          t.npc.hate -= 1;
+        }
+        text(' ');
+      }
+      text(' ');
+      if (t.npc.traitjaded >= 1 && t.npc.scarefactor <= 3) {
+        text(' ');
+        t.npc.traitjaded -= 1;
+        text(' ');
+      }
+      text(' ');
+      if (t.npc.scarefactor >= 1 && t.bondroll2 <= 40) {
+        text(' ');
+        t.npc.scarefactor -= 1;
+        text(' ');
+      }
+      text(' ');
+      t.npc.arousal += 3;
+      text(' ');
+      t.npc.happiness += 7;
+      text(' ');
+    }
+    text('  ');
+    if (t.npc.elstimmed === 4) {
+      text(' ');
+      if (
+        setup.raanaTeenGrowthAttemptV1608(t.npc, 'taint', t.bondroll2 <= 25 && t.npc.taint <= 39, true, t.npc.taint, 40)
+      ) {
+        t.npc.taint += 1;
+      }
+      text(' ');
+      if (t.bondroll2 <= 45 && t.npc.int >= 39) {
+        t.npc.int -= 1;
+      }
+      text(' ');
+      if (t.bondroll2 <= 60 && t.npc.willpower >= 0) {
+        t.npc.willpower -= 1;
+      }
+      text(' ');
+      if (t.npc.likesadist <= 99) {
+        t.npc.likesadist += random(1, 3);
+      }
+      text(' ');
+      if (t.npc.scarefactor >= 1) {
+        t.npc.scarefactor -= 1;
+      }
+      text(' ');
+      if (t.npc.scarefactor >= 2) {
+        t.npc.scarefactor -= 2;
+      }
+      text(' ');
+      if (t.npc.traitemo >= 1) {
+        t.npc.traitemo -= either(1, 2);
+      }
+      text(' ');
+      if (t.npc.hate >= 2) {
+        t.npc.hate -= 1;
+      }
+      text(' ');
+      if (t.npc.hate >= 6) {
+        t.npc.hate -= 2;
+      }
+      text(' ');
+      t.npc.arousal += 5;
+      text(' ');
+      t.npc.happiness += 7;
+      text(' ');
+    }
+    text(' ');
+    if (t.npc.elstimmed >= 4) {
+      text(' ');
+      if (s.quest_safranek >= 2 && s.quest_safranek <= 19) {
+        s.quest_safranek += 1;
+      }
+      text(' ');
+    }
     text('  ');
   }
   if (t.npc.bondage === 3) {
@@ -262,7 +424,16 @@ export default function p_BondRules2() {
       t.corrchance += 2;
     }
     text(' ');
-    if (t.corrchance >= t.bondroll2) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'likesadist',
+        t.corrchance >= t.bondroll2,
+        true,
+        t.npc.likesadist,
+        1000000,
+      )
+    ) {
       t.npc.likesadist += 1;
     }
     text(' ');

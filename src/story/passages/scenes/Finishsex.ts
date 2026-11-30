@@ -268,20 +268,17 @@ export default function p_Finishsex() {
           if (s.event6 === true && s.event5 === true && s.hascummed === false && s.washcockrounds === 0) {
             text(' ');
             t.nocom = true;
-            text(' ');
+            text(' You have cancelled the intercourse after ');
             el('strong', {}, () => {
-              el('em', {}, () => {
-                text('You have cancelled the intercourse after ');
-                show(s.girlnames, '$girlnames');
-                text(' asked you to stop.');
-              });
+              show(s.girlnames, '$girlnames');
+              text(' asked');
             });
-            text(' ');
+            text(' you to stop. ');
             if (s.descroll >= 3) {
               text(' ');
-              if (s.masterlove <= 40 && s.scarefactor <= 3) {
-                html(' Her <strong>Affection (+1)</strong> toward you has increased!');
-                s.masterlove += 1;
+              if (s.masterlove <= 39) {
+                html('<br><br> Her <strong>Affection (+2)</strong> toward you has increased!');
+                s.masterlove += 2;
               }
             }
             html('<br><br>');

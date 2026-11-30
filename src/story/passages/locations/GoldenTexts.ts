@@ -44,6 +44,20 @@ export default function p_GoldenTexts() {
   s.chance = s.mastercharm;
   text(' ');
   s.chance -= s.skillroll;
+  text('  ');
+  if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+    text(' ');
+    if (s.masterwill < t.npc.willpower) {
+      text(' ');
+      s.chance -= 100;
+      text(' ');
+    } else if (s.masterwill < t.npc.willpower + 40) {
+      text(' ');
+      s.chance -= 30;
+      text(' ');
+    }
+    text(' ');
+  }
   text(' ');
   if (s.masterage <= 25) {
     s.chance += 10;
@@ -3473,6 +3487,20 @@ export default function p_GoldenTexts() {
     }
     text('   ');
     s.chance -= s.skillroll;
+    text('  ');
+    if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+      text(' ');
+      if (s.masterwill < t.npc.willpower) {
+        text(' ');
+        s.chance -= 100;
+        text(' ');
+      } else if (s.masterwill < t.npc.willpower + 40) {
+        text(' ');
+        s.chance -= 30;
+        text(' ');
+      }
+      text(' ');
+    }
     text('               ');
     if (s.chance <= 0) {
       text(' ');
@@ -5788,6 +5816,20 @@ export default function p_GoldenTexts() {
     s.chance = s.manipulate;
     text(' ');
     s.chance -= s.skillroll;
+    text('  ');
+    if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+      text(' ');
+      if (s.masterwill < t.npc.willpower) {
+        text(' ');
+        s.chance -= 100;
+        text(' ');
+      } else if (s.masterwill < t.npc.willpower + 40) {
+        text(' ');
+        s.chance -= 30;
+        text(' ');
+      }
+      text(' ');
+    }
     text(' ');
     t.mani = true;
     text('   ');
@@ -6498,6 +6540,20 @@ export default function p_GoldenTexts() {
       s.chance = s.manipulate;
       text(' ');
       s.chance -= s.skillroll;
+      text('  ');
+      if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+        text(' ');
+        if (s.masterwill < t.npc.willpower) {
+          text(' ');
+          s.chance -= 100;
+          text(' ');
+        } else if (s.masterwill < t.npc.willpower + 40) {
+          text(' ');
+          s.chance -= 30;
+          text(' ');
+        }
+        text(' ');
+      }
       text(' ');
       t.mani = true;
       text('   ');

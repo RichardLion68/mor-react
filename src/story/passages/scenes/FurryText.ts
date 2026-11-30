@@ -7,6 +7,7 @@ export const meta = { name: 'FurryText', tags: ['nobr'] };
 export default function p_FurryText() {
   s.descroll2 = random(1, 4);
   s.descroll3 = random(1, 4);
+  t.raise = random(1, 10);
   if (s.action2 === true) {
     text(' ');
     if (s.event5 === false && s.event6 === false && s.event7 === false) {
@@ -19,11 +20,11 @@ export default function p_FurryText() {
           html(
             ' It takes less than fifteen minutes before you find a couple of old friends that invite you to a round of beers. The temporary fellowship talks about past times, current politics, and recent adventures, but you fail to absorb new information or interesting rumors. <br>' +
               '<br>The drinking bout makes you really relaxed and social, however, which increases your <b>' +
-              'Influence</b> by a small degree. ',
+              'Influence (+2)</b> by a small degree. ',
           );
-          s.furry_cred += 1;
+          s.furry_cred += 2;
           text(' ');
-          s.credit += 1;
+          s.credit += 2;
           text(' ');
         }
         text(' ');
@@ -51,7 +52,7 @@ export default function p_FurryText() {
             'You fail to avoid an unpleasant scene with an old associate that doesn’t think highly of you. <br>' +
               '<br>' +
               'Luckily, you’re able to dodge a physical confrontation, but the alarm is not healthy for your <b>' +
-              'Influence</b>, which suffers to a small degree. ',
+              'Influence (-3)</b>, which suffers to a small degree. ',
           );
           s.credit -= 3;
           s.furry_cred -= 3;
@@ -129,7 +130,7 @@ export default function p_FurryText() {
             html(
               '<br><br>' +
                 'Despite your growing intoxication, a small but valuable lesson is cemented in your memory.<br><br>' +
-                'Your <b>Science skill</b> has increased!',
+                'Your <b>Science skill (+1)</b> has increased!',
             );
             s.tech += 1;
           }
@@ -343,7 +344,7 @@ export default function p_FurryText() {
         s.chance += 5;
       }
       text(' ');
-      if (s.drunk === true) {
+      if (s.drunk >= 8) {
         s.chance -= 10;
       }
       text(' ');
@@ -401,6 +402,12 @@ export default function p_FurryText() {
         text(' ');
         s.missiontake = true;
         text(' ');
+        if (t.raise >= 7 && s.masterdex <= 69) {
+          html('<br><br> Your <strong>DEXTERITY (+1)</strong> has also increased! ');
+          s.masterdex += 1;
+          text(' ');
+        }
+        text(' ');
       }
       text(' ');
       if (s.chance <= 0) {
@@ -436,6 +443,12 @@ export default function p_FurryText() {
           text(
             'You’re one of the finalists, even leading the scoreboard for a few rounds. One man is better than you, however, and you find yourself in second place after the game has finished. ',
           );
+        }
+        text(' ');
+        if (t.raise >= 8 && s.masterdex <= 69) {
+          html('<br><br> Your <strong>DEXTERITY (+1)</strong> has increased, however! ');
+          s.masterdex += 1;
+          text(' ');
         }
         text(' ');
         addmins(30);
@@ -721,11 +734,11 @@ export default function p_FurryText() {
           }
           html(
             ' your company progresses even further into a genuine bonding – you increase your friendship status with several locals and are seen as a person with better contacts than before. This raises your <b>' +
-              'Influence</b> by a considerable amount. ',
+              'Influence (+10)</b> by a considerable amount. ',
           );
-          s.credit += 4;
+          s.credit += 10;
           text(' ');
-          s.furry_cred += 4;
+          s.furry_cred += 10;
           text('  ');
         }
         text(' ');
@@ -745,12 +758,12 @@ export default function p_FurryText() {
             html(
               '<br><br>' +
                 'You succeed in gaining his attention and talk about things in general, business, new girls and troubles in the neighborhood. The conversation raises your <b>' +
-                'Influence</b> by a small degree.',
+                'Influence (+3)</b> by a small degree.',
             );
           }
           text(' ');
-          s.credit += 2;
-          s.furry_cred += 2;
+          s.credit += 3;
+          s.furry_cred += 3;
           text(' ');
           if (s.eli_disp >= 10 && s.npc.av15.state === -1) {
             html(
@@ -803,7 +816,7 @@ export default function p_FurryText() {
         if (s.chance >= 1) {
           html(
             ' You successfully avoid getting entangled with the brawl – in fact, you’re actually appreciated by the barkeeper and other attendants as you scold the troublemakers and make jokes about the incident that creates warm, cheerful laughs throughout the hall.<br>' +
-              '<br>Your <b>Influence</b> is increased by a small amount.  ',
+              '<br>Your <b>Influence (+1)</b> has increased by a small amount.  ',
           );
           s.credit += 1;
           text(' ');
@@ -834,7 +847,7 @@ export default function p_FurryText() {
         if (s.chance <= 0) {
           html(
             ' Due to a combination of uncertainty and drunken stupor, you manage to worsen the effects of your earlier confrontation by acting rude and foolish. Your <b>' +
-              'Influence</b> suffers even more!',
+              'Influence (-2)</b> suffers even more!',
           );
           s.credit -= 2;
           s.furry_cred -= 2;
@@ -848,7 +861,7 @@ export default function p_FurryText() {
         if (s.chance >= 1) {
           html(
             " You're a perfect conversationalist that adds to the barkeeper's stories with your own anecdotes about Ikaanos and the surrounding neighborhood. The two of you undergo a bonding of fellowship that increases your <b>" +
-              'Influence</b> by a small degree! ',
+              'Influence (+3)</b> by a small degree! ',
           );
           s.credit += 3;
           s.furry_cred += 3;
@@ -949,7 +962,7 @@ export default function p_FurryText() {
         if (s.chance >= 1) {
           html(
             ' You’re pulled away by a special appreciation for the surrounding squalor and dilapidation. It is indeed genuine, and you meet a lot of honest people that leave you with an impression after having talked openly about their background and current problems. <br>' +
-              '<br> You make a few new acquaintances, which rises your <b>Influence</b> by a small degree. ',
+              '<br> You make a few new acquaintances, which rises your <b>Influence (+1)</b> by a small degree. ',
           );
           s.credit += 1;
           s.furry_cred += 1;
@@ -1035,17 +1048,17 @@ export default function p_FurryText() {
         if (s.chance >= 1) {
           html(
             ' As the hours pass by, you successfully indulge yourself in a number of great conversations and are introduced to a couple of new contacts. This raises your <b>' +
-              'Influence</b> by a small degree.',
+              'Influence (+2)</b> by a small degree.',
           );
-          s.furry_cred += 1;
-          s.credit += 1;
+          s.furry_cred += 2;
+          s.credit += 2;
           text(' ');
         }
         text(' ');
         if (s.chance <= 0) {
           html(
             ' As you converse and socialize with a number of different people, you manage to make more bad impressions than good ones – brought on by a combination of misunderstandings and drunken stupor. <br>' +
-              '<br>Unfortunately, this lowers your <b>Influence</b> by a small degree.',
+              '<br>Unfortunately, this lowers your <b>Influence (-1)</b> by a small degree.',
           );
           s.furry_cred -= 1;
           s.credit += 1;
@@ -1100,10 +1113,10 @@ export default function p_FurryText() {
         if (s.chance >= 1) {
           html(
             ' You mingle with the barkeeper, the barmaids, and other locals as they move through your proximity, which builds up a cheerful aura around you. Many people show their appreciation, which increases your <b>' +
-              'Influence</b> by a small degree.',
+              'Influence (+3)</b> by a small degree.',
           );
-          s.furry_cred += 1;
-          s.credit += 1;
+          s.furry_cred += 3;
+          s.credit += 3;
           text(' ');
         }
         text(' ');
@@ -1146,17 +1159,17 @@ export default function p_FurryText() {
           if (s.descroll2 === 1 || s.descroll2 === 2) {
             html(
               'You become the center of everyone’s attention, telling interesting stories, making perfectly placed jokes, but still letting people feel involved – in your attempt to gain as much likeability and <strong>' +
-                'Influence</strong> as possible. ',
+                'Influence (+5)</strong> as possible. ',
             );
-            s.credit += 2;
-            s.furry_cred += 2;
+            s.credit += 5;
+            s.furry_cred += 5;
             text(' ');
           }
           text(' ');
           if (s.descroll2 === 3 || s.descroll2 === 4) {
             html(
               "You succeed in creating an aura of attentiveness about yourself and gain a lot of appreciation. With great skill, you deflect or transform everything that's thrown at you – harsh jokes, prying questions, and other social confrontations. <br>" +
-                '<br> The passing hours increase your <b>Influence</b> by a small degree.',
+                '<br> The passing hours increase your <strong>Influence (+3)</strong> by a small degree.',
             );
             s.credit += 3;
             s.furry_cred += 3;
@@ -1192,7 +1205,7 @@ export default function p_FurryText() {
           }
           html(
             '  the world outside turns irrelevant, and you travel through an inner universe of opulence that leaves a lasting mark of gratification. <br>' +
-              '<br> Your <b>Influence</b> has increased by a small degree!',
+              '<br> Your <b>Influence (+1)</b> has increased by a small degree!',
           );
           s.credit += 1;
           s.furry_cred += 1;
@@ -1274,21 +1287,21 @@ export default function p_FurryText() {
                 'Irish Jenny</em> – although her thin waist pulls almost as much attention as her song.',
             );
           }
-          s.credit += 1;
-          s.furry_cred += 1;
+          s.credit += 4;
+          s.furry_cred += 4;
           html(
             '<br><br>A couple of fantastic hours pass by, and your social skills have earned you some <b>' +
-              'Influence</b>!',
+              'Influence (+4)</b>!',
           );
         }
         text(' ');
         if (s.descroll2 === 2) {
           html(
             ' After the game has concluded, you indulge yourself with some old acquaintances and gain a lot of attention when your great charm raises their spirits. <br>' +
-              '<br>The positive vibe has earned you some <b>Influence!</b>',
+              '<br>The positive vibe has earned you some <b>Influence (+2)!</b>',
           );
-          s.credit += 1;
-          s.furry_cred += 1;
+          s.credit += 2;
+          s.furry_cred += 2;
         }
         text(' ');
         if (s.descroll2 === 3) {
@@ -1346,10 +1359,10 @@ export default function p_FurryText() {
         if (s.descroll2 === 3) {
           html(
             "You make a brave move at a free woman that’s enjoying a drink together with a larger group. Your angle of attack is a bit too bold and you treat her too dominantly, almost forgetting that she’s not a slave. This generates some non-violent disturbance that's more laughed at than scolded, but you’ve made a fool out of yourself, causing a drop in your <b>" +
-              'Influence</b>.',
+              'Influence (-3)</b>.',
           );
-          s.credit -= 1;
-          s.furry_cred -= 1;
+          s.credit -= 3;
+          s.furry_cred -= 3;
         }
         text(' ');
         if (s.descroll2 === 4) {
@@ -1383,7 +1396,7 @@ export default function p_FurryText() {
         if (s.descroll2 === 5) {
           html(
             'You get into a rambling argument with one of the barmaids. This leads to a firm admonition from the barkeeper, who doesn’t look blindly at when his staff is harassed, either verbally of physically.<br>' +
-              '<br>Your <b>Influence</b> has decreased by the incident!',
+              '<br>Your <b>Influence (-3)</b> has decreased by the incident!',
           );
           s.credit -= 3;
           s.furry_cred -= 3;

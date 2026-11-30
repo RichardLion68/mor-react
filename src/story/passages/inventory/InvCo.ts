@@ -32,15 +32,23 @@ export default function p_InvCo() {
         if (s.quest_tut === 4 && t.npc.weapon !== 'none') {
           text(' ');
           t.norec = true;
-          html(
-            ' <em> <div class="tex13px bold"> <strong>GREAT!</strong>' +
-              " I'll be a killing machine with this. Alright, so, are you ready for a fight? This place we're goin' to is an excellent opportunity to prove our skills. <br>" +
-              '<br>' +
-              " By the way, make sure we have enough ammo so we don't end up as sitting ducks out there just cuz' we didn’t prep ourselves. Head to Walton's Weaponstore here in Redhaven to buy some if you think we'll need it. <br>" +
-              '<br>' +
-              " Okay, so, the story is this… I've been hustled by a gang of raiders in Marston Swamps. There was this young lady who I invited to my tent a month or two ago. Believing she was a former floor crawler from Furry's, we had some fun out by the fire, drinkin', playing cards, and yeah, it eventually ended up inside my chateau. After it was all over, she left, with all my stuff! 50 rounds of 9mm ammo and 20 golden dollars I'd just scored as a prospector out in the Kamundra plains. Tough luck, yeah? I later found out that she's part of the Red Devils; three or four bandits livin' in an abandoned shack down there. <br>" +
-              "<br> Now, I'm gonna get my gold and ammo back! Can I count on you? <br><br> </div> </em>",
-          );
+          text(' ');
+          el('em', {}, () => {
+            el('div', { class: 'tex13px bold' }, () => {
+              s.missiontake = true;
+              html(
+                '<strong>GREAT!</strong>' +
+                  " I'll be a killing machine with this. Alright, so, are you ready for a fight? This place we're goin' to is an excellent opportunity to prove our skills. <br>" +
+                  '<br>' +
+                  " Okay, so, the story is this… I've been hustled by a gang of raiders in Marston Swamps. There was this young lady who I invited to my tent a month or two ago. Believing she was a former floor crawler from Furry's, we had some fun out by the fire, drinkin', playing cards, and yeah, it eventually ended up inside my chateau. After it was all over, she left, with all my stuff! 50 rounds of 9mm ammo and 20 golden dollars I'd just scored as a prospector out in the Feeder's Canyon. Tough luck, yeah? I later found out that she's part of the Red Devils; three or four bandits livin' in an abandoned shack down there. <br>" +
+                  '<br>' +
+                  " Now, I'm gonna get my gold and ammo back! And maybe we can capture that bitch if we knock her down with a cane or staff. We could have some good fun with her. Can I count on you? <br>" +
+                  '<br>' +
+                  " By the way, make sure we have enough ammo so we don't end up as sitting ducks out there just cuz' we didn’t prep ourselves. Head to Walton's Weaponstore here in Redhaven to buy some if you think we'll need it. <br>" +
+                  '<br>',
+              );
+            });
+          });
           el('div', { class: 'ulsmall' }, () => {
             el('div', { class: 'row center' }, () => {
               link('Hell yeah!', 'SlaveInventory', () => {

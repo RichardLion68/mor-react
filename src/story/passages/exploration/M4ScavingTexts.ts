@@ -1,8 +1,10 @@
 // Migrated from Twine passage "M4ScavingTexts" (tags: nobr).
 import {
+  action,
   audio,
   either,
   el,
+  goto,
   hovertip,
   html,
   imageLink,
@@ -11,11 +13,13 @@ import {
   linkReplace,
   print,
   random,
+  replace,
   s,
   setup,
   show,
   t,
   text,
+  textbox,
   values,
 } from '../../api';
 import { addhours, addmins } from '../../widgets';
@@ -650,7 +654,7 @@ export default function p_M4ScavingTexts() {
           if (t.fouse.likesadist <= 14 && t.fouse.kind >= 40 && t.fouse.dayblock === 999) {
             text(' ');
             show(t.fouse.girlname, '_fouse.girlname');
-            html("'s <strong>Affection (-2)</strong> toward you has increased (doesn't approve)!");
+            html("'s <strong>Affection (-2)</strong> toward you has decreased (doesn't approve)!");
             t.fouse.masterlove -= 2;
             html('<br>');
           }
@@ -3547,7 +3551,7 @@ export default function p_M4ScavingTexts() {
     if (s.adpos === 0) {
       html(
         ' You knock on the door leading into the Wernadskiy household. <br><br>' +
-          " Only a few seconds pass before one of the doors swings open. Waiting on the other side is the same man who delivered Lady Wernadskiy's invitation outside he Town Hall in Hamilton Square. He acknowledges you with a polite nod. <br>" +
+          " Only a few seconds pass before one of the doors swings open. Waiting on the other side is the same man who delivered Lady Wernadskiy's invitation outside the Town Hall in Hamilton Square. He acknowledges you with a polite nod. <br>" +
           '<br><strong>Man:</strong> <em>' +
           'Welcome. Lady Wernadska is expecting you in the drawing room. If you would be so kind... your weapons.</em>' +
           '<br><br>' +
@@ -3956,10 +3960,6 @@ export default function p_M4ScavingTexts() {
     text(' ');
     if (s.faction.ikaanos.control <= 9) {
       t.tevent -= 2;
-    }
-    text(' ');
-    if (s.state === 0) {
-      t.tevent = 1;
     }
     text('  ');
     t.crewnames2 = either('Eskil', 'Thomas', 'Larken', 'Frenar', 'Hammal', 'Dorian', 'Davido', 'Elsey');
@@ -5338,6 +5338,8 @@ export default function p_M4ScavingTexts() {
     }
     text(' ');
     if (s.adpos === 3) {
+      text(' ');
+      s.missiontake = true;
       text(" After a long journey, you arrive at Gritter's Cove and can disembark from ");
       show(t.boat, '_boat');
       html(
@@ -5678,7 +5680,11 @@ export default function p_M4ScavingTexts() {
           }
           text(' ');
         });
+        html('<br><br> Complete the <strong>ACTIVE TRADE DEAL</strong> above by delivering the required goods (x');
+        show(s.gritteramount, '$gritteramount');
         text(' ');
+        show(t.task, '_task');
+        text(') to the merchant before his trade timer expires (7/7). ');
       }
       text(' ');
     } else if (s.adpos === 1) {
@@ -7834,7 +7840,7 @@ export default function p_M4ScavingTexts() {
           '<br><br><em>(Long pause) Oh. Look at this. Fascinating.</em><br><br>' +
           ' The mural shown by Stacey depicts a strange, slender race standing alongside the inhabitants of a large city. Above them, two enormous spheres of a technological nature dominate the sky, surrounded by intricate patterns that could represent stars or energy fields. <br>' +
           '<br> Further along the mural, the same mysterious figures are shown ascending to the heavens. <br>' +
-          '<br><strong>Stacey:</strong> <em>These figures are referred to as the Watchers.</em><br><br>' +
+          '<br><strong>Stacey:</strong> <em>These figures are referred to as The Watchers.</em><br><br>' +
           ' She traces one of the symbols with her finger. <br><br><strong>Stacey:</strong> <em>' +
           "According to this, they came from the sky and helped another civilization of 'lesser beings' build the city. Or at least, that's how I'm interpreting it.</em>" +
           '<br><br>' +
@@ -7847,7 +7853,7 @@ export default function p_M4ScavingTexts() {
           '<strong>Stacey:</strong> <em>' +
           "Either these people had a remarkably strange mythology... or we've just found something that changes what we thought we knew about this world. I mean, of course, as a scientist, I have to admit we still have 200 years of first-wave culture to rule out but I'd say that connection would be astronomically small.  <br>" +
           '<br>' +
-          " (Long pause) Ah. Look here. There seems to be another race, behind the Watchers, 'the gate creators', who ascended into another world several millennia ago, leaving this universe behind. Damn. It's almost too much to take in. I need to study this at home. </em>" +
+          " (Long pause) Ah. Look here. There seems to be another race, behind The Watchers, 'the gate creators', who ascended into another world several millennia ago, leaving this universe behind. Damn. It's almost too much to take in. I need to study this at home. </em>" +
           "<br><br><em> Alright, let's push on. Let's se what that glowing thing is over there. </em><br><br>" +
           ' Your <strong>Occult skill (+5)</strong> has increased! ',
       );
@@ -7950,7 +7956,7 @@ export default function p_M4ScavingTexts() {
     text(' ');
     if (s.adpos === 0) {
       html(
-        " After catching the sent of something burning, you move cautiously through the ruined streets, eventually coming upon a small camp nestled between several ancient buildings. Unlike the abandoned camps you've encountered before, this one show clear signs of recent activity. <br>" +
+        " After catching the scent of something burning, you move cautiously through the ruined streets, eventually coming upon a small camp nestled between several ancient buildings. Unlike the abandoned camps you've encountered before, this one show clear signs of recent activity. <br>" +
           '<br>' +
           " At least three men occupy the camp, all dressed in dark, hooded capes that give them an unmistakably cult-like appearance. The men are surrounded by supplies, bedrolls and several weathered packs. It looks like they've been here for many weeks, if not months. <br>" +
           '<br>' +
@@ -8457,7 +8463,7 @@ export default function p_M4ScavingTexts() {
           '<br> After a long moment of silence, Kateryna looks toward you. <br><br><strong>Kateryna:</strong>' +
           ' <em>Thank you.</em><br><br><strong>You:</strong> <em>For what?</em><br><br>' +
           ' She lowers her gaze, watching the fire. <br><br><strong>Kateryna:</strong> <em>' +
-          "For… For looking out for me. With Yuriy gone... I'm completely left at your mercy. And I… Understand if you don't trust me after what happened. The ambush. Yuriy pointing his rile at you.</em>" +
+          "For… For looking out for me. With Yuriy gone... I'm completely left at your mercy. And I… Understand if you don't trust me after what happened. The ambush. Yuriy pointing his rifle at you.</em>" +
           '<br><br> She gives you a small, nervous smile. <br><br><strong>Kateryna:</strong> <em>' +
           "I don't know how I could ever repay you. All this… It means more than you know.</em> ",
       );
@@ -8644,7 +8650,7 @@ export default function p_M4ScavingTexts() {
           "I was worried when I couldn't reach you on radio. I thought signal had failed.</em><br><br>" +
           " Stacey's eyes narrow slightly. <br><br><strong>Stacey:</strong> <em>" +
           " We'll sort out the details later. Right now, I think we need to get back to Darkmere as quickly as possible and... report everything to Mrs. Wernadska.</em>" +
-          '<br><br> Bohan nods casually and gestures toward the Zoriya. <br><br><em>' +
+          '<br><br> Bohdan nods casually and gestures toward the Zoriya. <br><br><em>' +
           "She's fueled up and ready.</em> ",
       );
     }
@@ -9304,9 +9310,9 @@ export default function p_M4ScavingTexts() {
             '<br>' +
             " The descriptions of these gods are rather vague, unfortunately; bright figures, strange shapes… but I'm almost certain they were describing the Star Gate Creators. <br>" +
             '<br>' +
-            ' And apparently the Creators weren\'t alone - they brought another people with them called "The Watchers". <br>' +
+            ' And apparently the Creators weren\'t alone - they brought another race with them called "The Watchers". <br>' +
             '<br>' +
-            ' The Watchers seem to have been much closer to us in appearance than the Creators were. Humanoid, certainly. The Maru-Ersetim could speak with them, imitate them, perhaps even live alongside them. From what I can tell, the Creators eventually withdrew and left the Watchers here as some sort of custodians. You could call them teachers. Overseers… or Governors. <br>' +
+            ' The Watchers seem to have been much closer to us in appearance than the Creators were. Humanoid, certainly. The Maru-Ersetim could speak with them, imitate them, perhaps even live alongside them. From what I can tell, the Creators eventually withdrew and left The Watchers here as some sort of custodians. You could call them teachers. Overseers… or Governors. <br>' +
             '<br>' +
             ' In either case, according to the writings, these watchers changed everything. They taught the Maru-Ersetim agriculture, construction, metalworking, writing... probably mathematics as well. They helped build "the Great City" and a dozen additional towns spread across the Beryll mountain range, from where they overlooked their civilization for centuries. <br>' +
             '<br>' +
@@ -9423,5 +9429,21793 @@ export default function p_M4ScavingTexts() {
       text(' ');
     }
     text(' ');
+  }
+  text(' ');
+  if (s.m4scaving === 31) {
+    text(' ');
+    if (s.adpos === 0) {
+      html(
+        " Before you can begin practicing medicine at Crystal Heights Hospital, you'll need to undergo a formal interview and pass a comprehensive medical examination. <br>" +
+          '<br>' +
+          " If you manage to impress the hospital's senior staff and demonstrate that you have what it takes, you might earn yourself a position among Crystal Heights' medical professionals. ",
+      );
+    }
+    text(' ');
+    if (s.adpos === 1) {
+      text(' ');
+      addhours(3);
+      text(' ');
+      s.daycount += 15;
+      text(' ');
+      s.chance = s.medicine;
+      text(' ');
+      s.chance -= 85;
+      text(' ');
+      if (s.masterint >= 60) {
+        s.chance += 5;
+      }
+      text(' ');
+      if (s.masterint >= 90) {
+        s.chance += 15;
+      }
+      text(' ');
+      if (s.tech >= 60) {
+        s.chance += 5;
+      }
+      text(' ');
+      if (s.tech >= 90) {
+        s.chance += 15;
+      }
+      text(' ');
+      if (s.aca >= 120) {
+        s.chance += 5;
+      }
+      text(' ');
+      t.event = true;
+      html(
+        " You take a seat at a small desk in one of the hospital's examination rooms where a stern-looking supervisor hands you a thick stack of papers, briefly explains the rules and starts the timer. <br>" +
+          '<br>' +
+          ' The next three hours are spent working through a series of advanced medical questions, covering everything from human anatomy and pharmacology to surgical procedures and cybernetic implant protocols. <br>' +
+          '<br>',
+      );
+      if (s.chance >= 1) {
+        text(' ');
+        include('Success');
+        html(
+          '<br><br>' +
+            " After reviewing your answers, the supervisor looks up and gives you an approving nod. You've passed the medical examination with flying colors, proving that your knowledge and expertise meet the hospital's demanding standards. <br>" +
+            '<br> You move on to the formal interview, conducted by Chief Medical Officer John Safranek. ',
+        );
+        t.suc = true;
+        text('  ');
+      } else {
+        text(' ');
+        include('Fail');
+        html(
+          '<br><br>' +
+            " After reviewing your answers, the supervisor informs you that you've failed the medical examination. Your performance is not enough to meet the hospital's demanding standards. ",
+        );
+        if (s.courtlevel >= 4) {
+          html('<br><br><div class="green">Special Senate Effect!</div><br><strong>Examiner:</strong> ');
+          el('em', {}, () => {
+            text("(Strained smile) But... I'm sure ");
+            show(s.mctitle, '$mctitle');
+            text(
+              " is simply having a bad day. You're more than welcome at our hospital. I'll personally arrange your interview right away, my Lord.",
+            );
+          });
+          html('<br><br> You move on to the formal interview, conducted by Chief Medical Officer John Safranek. ');
+          t.suc = true;
+          text(' ');
+        }
+        text(' ');
+      }
+      text(' ');
+    }
+    text(' ');
+    if (s.adpos === 2) {
+      text(' ');
+      addhours(1);
+      text(' ');
+      s.daycount += 10;
+      text(' ');
+      s.chance = s.medicine;
+      text(' ');
+      s.chance -= 80;
+      text(' ');
+      if (s.masterint >= 60) {
+        s.chance += 5;
+      }
+      text(' ');
+      if (s.masterint >= 90) {
+        s.chance += 15;
+      }
+      text(' ');
+      if (s.mastercharm >= 60) {
+        s.chance += 5;
+      }
+      text(' ');
+      if (s.mastercharm >= 90) {
+        s.chance += 15;
+      }
+      text(' ');
+      if (s.tech >= 60) {
+        s.chance += 5;
+      }
+      text(' ');
+      t.event = true;
+      html(
+        " A nurse wearing a tightly fitted dress escorts you into a spacious office overlooking the hospital's main courtyard. There, behind a large desk, sits a middle-aged man in a pristine white medical coat. A small nameplate identifies him as Dr. John Safranek, Chief Medical Officer of Crystal Hills Hopsital. <br>" +
+          '<br> Safranek briefly studies your application before gesturing toward the chair opposite him. <br>' +
+          '<br><strong>Dr. Safranek:</strong> ',
+      );
+      el('em', {}, () => {
+        text('Please, have a seat, ');
+        show(s.mctitle, '$mctitle');
+        text('. ');
+        if (s.safranek >= 1) {
+          text("Welcome back. (Smiles) Let's hope things will turn out better this time.");
+        } else {
+          text(
+            "I understand you've successfully passed our medical examination. Now, I'd like to ask you a few questions to determine whether you have the qualities we expect of a physician here at Crystal Heights' Hospital.",
+          );
+        }
+      });
+      html(
+        '<br><br> He folds his hands on the desk, studying you with a measured expression. <br><br><strong>' +
+          'Dr. Safranek:</strong> ',
+      );
+      el('em', {}, () => {
+        text('Medical knowledge is one thing, but understanding what it means to be a physician is quite another');
+        if (s.courtlevel >= 4) {
+          text(", which I'm sure you're already familiar with, my Lord");
+        }
+        text(
+          ". Here at Crystal Heights, we expect our doctors to uphold certain principles, even when circumstances make doing so... inconvenient. Alright, let's begin.",
+        );
+      });
+      html('<br><br>');
+      if (s.chance >= 1) {
+        text(' ');
+        include('Success');
+        html(
+          '<br><br>' +
+            ' After nearly an hour of questions and discussion, Dr. Safranek leans back in his chair, looking visibly pleased with your answers. With an approving smile, he rises from his seat and extends his hand. <br>' +
+            '<br><strong>Dr. Safranek:</strong> ',
+        );
+        el('em', {}, () => {
+          text('Well, ');
+          show(s.mctitle, '$mctitle');
+          text(
+            ", I believe I've heard everything I need to hear. Your medical knowledge is sound and you seem to understand the responsibilities that come with practicing medicine in the city of Ikaanos. ",
+          );
+          if (s.safranek >= 1) {
+            text("And you've definitely improved your understanding since the last time we spoke.");
+          }
+        });
+        html(
+          '<br><br> He shakes your hand firmly and continues: <br><br><em>' +
+            "Congratulations! I'm pleased to formally welcome you to the medical staff of Crystal Heights' Hospital. I'll have your credentials registered immediately, and you may begin taking shifts whenever you're ready. But first…</em>" +
+            '<br><br> He gestures for you to stand. <br><br><strong>Dr. Safranek:</strong> ',
+        );
+        el('em', {}, () => {
+          text('Repeat after me, ');
+          show(s.mctitle, '$mctitle');
+          html(
+            '. <br><br> I swear to preserve life where life may be preserved, <br><br>' +
+              ' To ease suffering where suffering cannot be prevented, <br><br>' +
+              ' To wield my knowledge as an instrument of healing, never of cruelty, <br><br>' +
+              ' To treat the wounded without hatred, and the helpless without contempt, <br><br>' +
+              ' To speak truthfully of what I can cure, and honestly of what I cannot, <br><br>' +
+              ' To respect the secrets entrusted to me, <br><br>' +
+              ' And when faced with choices no physician should have to make, <br><br>' +
+              ' To act with wisdom, courage, and a steady hand. <br><br>' +
+              ' For on this broken world, where life is fragile and mercy often scarce, <br><br>' +
+              ' I shall remain a physician first. ',
+          );
+        });
+        html(
+          '<br><br>' +
+            ' Safranek listens in silence as you finish the oath. For a moment, he says nothing, until a faint smile crosses his face. <br>' +
+            '<br><strong>Dr. Safranek:</strong> <em>' +
+            'Perfect. And remember, a steady hand and a clear mind will serve you better than even the finest medical technology. Now, go save some lives, and do your part to uphold the proud legacy of medicine passed down to us from Old Earth.</em>' +
+            '<br><br><center> <div class="tex16px"> <strong>NEW PLAYER ASSIGNMENT UNLOCKED!  <br>' +
+            "(Crystal Hills' Hospital)</strong> </div> </center>",
+        );
+        s.sawhospital = 2;
+        s.missiontake = true;
+        delete s.safranek;
+      } else {
+        text(' ');
+        include('Fail');
+        html(
+          '<br><br>' +
+            ' After nearly an hour of questions and various discussions, Dr. Safranek leans back in his chair, looking noticeably disappointed with your answers. He studies your application before letting out a faint sigh. <br>' +
+            '<br><strong>Dr. Safranek:</strong> ',
+        );
+        el('em', {}, () => {
+          text("I'm afraid your performance has fallen short of my expectations, ");
+          show(s.mctitle, '$mctitle');
+          text(
+            ". Medical knowledge alone isn't enough. A physician must also demonstrate sound judgment, discipline and a proper understanding of their responsibilities.",
+          );
+        });
+        html('<br><br> He closes your application folder. <br><br><strong>Dr. Safranek:</strong> ');
+        el('em', {}, () => {
+          text(
+            "Unfortunately, I cannot approve your application. You'll need to retake both the medical examination and this interview before we can reconsider your candidacy. I suggest you come better prepared next time.",
+          );
+          if (s.courtlevel >= 4) {
+            text(
+              " Maybe my Lordship's place is at The Senate and not here, in a bustling hospital? (Polite smile) Something to consider, perhaps.",
+            );
+          }
+        });
+        html('<br><br> He rises from his chair, signaling that the interview is over. ');
+        s.safranek = 1;
+        text(' ');
+      }
+      text(' ');
+      if (s.quest_velve >= 6 && s.quest_safranek === undefined) {
+        html(
+          '<br><br><strong>Dr. Safranek</strong>' +
+            " – you've actually heard that name before, in ways that have no connection with the hospital. During one of your visits to The Velvet Room, you overheard his name mentioned in a hushed conversation, though you couldn't tell whether it had something to do with the carnal activities taking place there or if it was related to something else. ",
+        );
+        s.quest_safranek = 1;
+        text(' ');
+      }
+      text(' ');
+    }
+    text(' ');
+  }
+  text(' ');
+  if (s.m4scaving === 32 || s.m4scaving === 34) {
+    text(' ');
+    if (s.doccash === undefined) {
+      text(' ');
+      s.doccash = random(9000000, 15000000);
+      text(' ');
+      s.docrep = 0;
+      text('  ');
+      s.docmctitle = 1;
+      text('  ');
+    }
+    text(' ');
+    if (s.docward1 === undefined) {
+      text(' ');
+      s.docward1 = 30;
+      text('  ');
+      s.docward2 = 25;
+      text('  ');
+      s.docward3 = 28;
+      text('  ');
+      s.docward4 = 40;
+      text('  ');
+      s.docward5 = 50;
+      text('  ');
+      s.docward6 = 26;
+      text('  ');
+    }
+    text('  ');
+    if (typeof s.docward1 !== 'number' || !Number.isFinite(s.docward1)) {
+      text('     ');
+      s.docward1 = 30;
+      text(' ');
+    }
+    text(' ');
+    if (typeof s.docward2 !== 'number' || !Number.isFinite(s.docward2)) {
+      text('     ');
+      s.docward2 = 25;
+      text(' ');
+    }
+    text(' ');
+    if (typeof s.docward3 !== 'number' || !Number.isFinite(s.docward3)) {
+      text('     ');
+      s.docward3 = 28;
+      text(' ');
+    }
+    text(' ');
+    if (typeof s.docward4 !== 'number' || !Number.isFinite(s.docward4)) {
+      text('     ');
+      s.docward4 = 40;
+      text(' ');
+    }
+    text(' ');
+    if (typeof s.docward5 !== 'number' || !Number.isFinite(s.docward5)) {
+      text('     ');
+      s.docward5 = 50;
+      text(' ');
+    }
+    text(' ');
+    if (typeof s.docward6 !== 'number' || !Number.isFinite(s.docward6)) {
+      text('     ');
+      s.docward6 = 26;
+      text(' ');
+    }
+    text(' ');
+    if (s.docward1 >= 60) {
+      t.caremental = s.docward1 / 5;
+      t.caremental = Math.round(t.caremental);
+    }
+    text(' ');
+    if (s.docward2 >= 60) {
+      t.careastrah = s.docward2 / 5;
+      t.careastrah = Math.round(t.careastrah);
+    }
+    text(' ');
+    if (s.docward3 >= 60) {
+      t.caresurg = s.docward3 / 5;
+      t.caresurg = Math.round(t.caresurg);
+    }
+    text(' ');
+    if (s.docward4 >= 60) {
+      t.careemerg = s.docward4 / 5;
+      t.careemerg = Math.round(t.careemerg);
+    }
+    text(' ');
+    if (s.docward5 >= 60) {
+      t.caremed = s.docward5 / 5;
+      t.caremed = Math.round(t.caremed);
+    }
+    text(' ');
+    if (s.docward6 >= 60) {
+      t.careint = s.docward6 / 5;
+      t.careint = Math.round(t.careint);
+    }
+    text(' ');
+    if (s.docmctitle === 1) {
+      text(' ');
+      t.titleshow = 'Medical Intern';
+      text(' ');
+    }
+    text(' ');
+    if (s.docmctitle === 2) {
+      text(' ');
+      t.titleshow = 'Doctor';
+      text(' ');
+    }
+    text(' ');
+    if (s.docmctitle === 3) {
+      text(' ');
+      t.titleshow = 'Senior Physician';
+      text(' ');
+    }
+    text(' ');
+    if (s.docmctitle === 4) {
+      text(' ');
+      t.titleshow = 'Chief Medical Officer';
+      text(' ');
+    }
+    text(' ');
+  }
+  text(' ');
+  if (s.m4scaving === 32) {
+    text('  ');
+    if (s.state === 0) {
+      text(' ');
+      s.docevent1 = 7;
+      text(' ');
+      s.docevent2 = 12;
+      text(' ');
+    }
+    text('  ');
+    t.maxres = 25;
+    text('  ');
+    t.ranevent = random(1, 10);
+    text(' ');
+    if (s.docsev === undefined || s.docsev <= 0) {
+      text(' ');
+      s.docsev = random(5, 100);
+      text(' ');
+      if (s.adpos === 2 && (s.docevent2 === 3 || s.docevent2 === 4)) {
+        s.docsev = random(75, 100);
+      }
+      text(' ');
+    }
+    text(' ');
+    include('DiceRolls');
+    text(' ');
+    s.chance = s.medicine;
+    text('  ');
+    if (s.docrep >= 10) {
+      s.chance += 5;
+    }
+    text(' ');
+    if (s.docrep >= 25) {
+      s.chance += 5;
+    }
+    text(' ');
+    if (s.docrep >= 40) {
+      s.chance += 5;
+    }
+    text(' ');
+    if (s.docrep >= 150) {
+      s.chance += 8;
+    }
+    text(' ');
+    if (s.docrep >= 250) {
+      s.chance += 8;
+    }
+    text(' ');
+    if (s.docrep >= 500) {
+      s.chance += 10;
+    }
+    text(' ');
+    if (s.docrep >= 1000) {
+      s.chance += 10;
+    }
+    text(' ');
+    if (s.masterint >= 90) {
+      s.chance += 5;
+    }
+    text(' ');
+    if (s.masterint >= 120) {
+      s.chance += 15;
+    }
+    text(' ');
+    if (s.tech >= 90) {
+      s.chance += 10;
+    }
+    text(' ');
+    if (s.aca >= 120) {
+      s.chance += 5;
+    }
+    text(' ');
+    if (s.docnurserep >= 75) {
+      s.chance += 15;
+    }
+    text(' ');
+    s.chance -= s.skillroll;
+    text(' ');
+    s.chance -= s.docsev;
+    text(' ');
+    t.cashlow = 0;
+    text(' ');
+    if (s.doccash <= 3000000) {
+      s.chance -= 15;
+      t.cashlow -= 15;
+      text(' ');
+    }
+    text(' ');
+    if (s.doccash <= 1000000) {
+      s.chance -= 15;
+      t.cashlow -= 15;
+      text(' ');
+    }
+    text(' ');
+    if (s.doccash <= 500000) {
+      s.chance -= 15;
+      t.cashlow -= 15;
+      text(' ');
+    }
+    text('  ');
+    if (s.adpos2 === 1) {
+      text('  ');
+      if (s.patage <= 22) {
+        s.chance += 5;
+      }
+      text(' ');
+      if (s.patage >= 40) {
+        s.chance -= 10;
+      }
+      text(' ');
+      if (t.caresurg >= -100) {
+        s.chance += t.caresurg;
+        t.bonus = t.caresurg;
+      }
+      text(' ');
+    }
+    text('  ');
+    if (s.adpos2 !== 1) {
+      text(' ');
+      if (t.caresurg >= 1) {
+        s.chance += t.caresurg;
+      }
+      text(' ');
+      if (t.careemerg >= 1) {
+        s.chance += t.careemerg;
+      }
+      text(' ');
+      if (t.caremed >= 1) {
+        s.chance += t.caremed;
+      }
+      text(' ');
+      if (t.careint >= 1) {
+        s.chance += t.careint;
+      }
+      text(' ');
+    }
+    text(' ');
+    if (s.stampoints <= 4) {
+      s.chance -= 40;
+      t.exhausted = true;
+    }
+    text(' ');
+    if (s.masterfilth <= 14) {
+      s.chance -= 20;
+      t.filth = true;
+    }
+    text(' ');
+    t.med = true;
+    text('  ');
+    if (s.action !== 56) {
+      text(' ');
+      addmins(30);
+      text(' ');
+      s.daycount += 5;
+      text(' ');
+    }
+    text(' ');
+    if (s.stampoints >= 5) {
+      s.stampoints -= 1;
+    }
+    text(' ');
+    if (s.stampoints >= 20) {
+      s.stampoints -= 1;
+    }
+    text(' ');
+    if (s.mcdocs === undefined) {
+      text(' ');
+      s.mcdocs = [];
+      text(' ');
+      for (t.mcdoc of values(s.npc)) {
+        text(' ');
+        if (t.mcdoc.dayblock === 33 && t.mcdoc.state >= 1 && t.mcdoc.health >= 5) {
+          s.mcdocs.push(t.mcdoc.girlname + ' ' + t.mcdoc.last);
+        }
+        text(' ');
+      }
+      text(' ');
+    }
+    text(' ');
+    t.nursename = either(
+      'Charlotte',
+      'Montana',
+      'Jessie',
+      'Haley',
+      'Ruby',
+      'Voxia',
+      'Miranda',
+      'Elsie',
+      'Nova',
+      'Isabelle',
+    );
+    text(' ');
+    t.docname = either('Commodore', 'Ravencroft', 'Hargreaves', 'Doorke', 'Snapper', 'Hansen');
+    text(' ');
+    if (t.ranevent <= 8 && s.mcdocs !== undefined) {
+      text(' ');
+      if (s.mcdocs.length > 0) {
+        text(' ');
+        t.docname = s.mcdocs.random();
+        text(' ');
+      } else {
+        text(' ');
+      }
+      text(' ');
+    }
+    text(' ');
+    t.sym = either(
+      'swollen lymph-nodes',
+      'fuzzy vision',
+      'stomach ache',
+      'breathing issues',
+      'chest pains',
+      'terrible itching',
+      'fevers',
+      'a hardon',
+      'a legendary hardon',
+      'a rash',
+    );
+    text(' ');
+    t.badgang = either(
+      'a gang of Carozza hoodlums',
+      'a gang of raiders',
+      'a group of crazed denaar addicts',
+      'a group of Darkmere bandits',
+      'a group of highwaymen',
+      'a gang of Stokke Hills raiders',
+      'a group of unsanctioned raiders',
+      'a kidnapping syndicate',
+      'a group of professional rapists',
+      'an illegal cult',
+    );
+    text(' ');
+    t.case = either(
+      'schizophrenic',
+      'sex-crazed',
+      'borderline',
+      'severely depressed',
+      'bipolar',
+      'paranoid',
+      'delusional',
+      'obsessive-compulsive',
+      'manic',
+      'chronically anxious',
+      'suicidal',
+      'emotionally unstable',
+      'psychotic',
+      'traumatized',
+      'socially withdrawn',
+    );
+    text(' ');
+    t.bodypart = either(
+      'in my groin',
+      'inside my sexy parts',
+      'on my stomach',
+      'on my forehead',
+      'in my chest',
+      'on the inside of my arm',
+      'on my leg',
+      'on my lower back',
+      'underneath my nipple',
+      'in my temple',
+    );
+    text(' ');
+    t.profession = either(
+      'an antiques dealer ',
+      'a dildo sculpturer',
+      'a slave trainer',
+      'a bondage feeder',
+      'a fisherman',
+      'a farmer',
+      'an artist',
+      'a writer',
+      'a smith',
+      'a carpenter',
+      'a plumber',
+      'an adventurer',
+      'a glorious freebooter',
+      'a slave hunter',
+      'a farmer',
+      'a farmer',
+    );
+    text(' ');
+    t.goodpro = either(
+      'antiques dealer ',
+      'industrialist',
+      'slave trainer',
+      'dildo sculpturer',
+      'academist',
+      'landowner',
+      'artifact collector',
+      'warlord',
+      'goldsmith',
+      'jeweler',
+      'painter',
+      'house decorator',
+      'computer scientist',
+      'bondage instructor',
+    );
+    text(' ');
+    t.whos = either(
+      'guards',
+      'farm workers',
+      'captains',
+      'sons',
+      'brothers',
+      'relatives',
+      'co-workers',
+      'allies',
+      'educators',
+      'other slaves',
+    );
+    text(' ');
+    t.wheredist = either(
+      'Whitehaven',
+      "Crow's End",
+      'Redhaven',
+      'Westside',
+      'Crystal Hills',
+      'Crystal Heights',
+      'Hamilton Square',
+      'Whitehaven',
+    );
+    text(' ');
+    t.docint = either(
+      'Slavegirls',
+      'Music',
+      'Wrestling',
+      'Em-kid culture',
+      'History',
+      'Architecture',
+      'Women',
+      'Young women',
+      'Music',
+      'Geography',
+      'Medical Research',
+      'Medicine',
+      'Academics',
+      'Science',
+      'History',
+      'Anthropology',
+      'Archeology',
+      'Raanic history',
+    );
+    text(' ');
+    t.wildlands = either(
+      'New Klamath',
+      'The Connor Steppe',
+      'South Dengi Valley',
+      'The Beryll Mountains',
+      'Celior Jungles',
+      'Hazelmere Grasslands',
+      'Greater Celior',
+      'Outskirts',
+    );
+    text(' ');
+    t.wherebad = either(
+      'Whitehaven',
+      'Upper Westside',
+      'Redhaven',
+      'Westside',
+      'Marston Avenue',
+      'Westside',
+      'South Redhaven',
+      'Ishiir Valley',
+      'Stokke Hills',
+    );
+    text(' ');
+    t.item = either(
+      'a loading crane',
+      'a revver car',
+      'a carriage',
+      'a factory press',
+      'an unstable plasma rifle',
+      'a malfunctioning coilgun',
+      'a space shuttle',
+      'a gate',
+    );
+    text('  ');
+    if (s.adpos2 === 0) {
+      text('  ');
+      s.skillroll = random(1, 100);
+      text(' ');
+      s.chance2 = s.medicine;
+      text(' ');
+      s.chance2 -= s.skillroll;
+      text(' ');
+      if (s.masterint >= 90) {
+        s.chance2 += 10;
+      }
+      text('  ');
+      s.docneeds = random(-10, 10);
+      text('  ');
+      s.docneeds += s.docsev;
+      text('  ');
+      if (s.chance2 <= 0 && s.chance2 >= -15) {
+        text(' ');
+        if (s.docsev >= 0 && s.docsev <= 29) {
+          s.sevdisp = '0-29';
+        }
+        text(' ');
+        if (s.docsev >= 30 && s.docsev <= 59) {
+          s.sevdisp = '30-59';
+        }
+        text(' ');
+        if (s.docsev >= 60) {
+          s.sevdisp = '60+';
+        }
+        text(' ');
+      }
+      text(' ');
+      if (s.adpos === 0) {
+        text(' ');
+        if (s.weatherroll <= 5) {
+          text(' ');
+          s.femevent = true;
+          text(' ');
+          include('RanGirl');
+          text(' ');
+          s.patname = t.name;
+          text(' ');
+          s.patname2 = t.lastname;
+          text(' ');
+          s.patage = random(18, 35);
+          text(' ');
+        } else {
+          text(' ');
+          include('RanMale');
+          text(' ');
+          s.patage = random(20, 45);
+          text(' ');
+          s.patname = t.name;
+          text(' ');
+          s.patname2 = t.surname;
+          text(' ');
+        }
+        text('  ');
+        if (s.docevent1 === 8) {
+          s.patage = random(35, 85);
+        }
+        text(' ');
+      }
+      text('  ');
+      if (s.docevent1 === 5) {
+        text(' ');
+        s.patname = either(
+          'Anders',
+          'Edmund',
+          'Lucien',
+          'Augustus',
+          'Cassian',
+          'Leopold',
+          'Maximilian',
+          'Ambrose',
+          'Thaddeus',
+          'Cassian',
+          'Reginald',
+          'Malcolm',
+          'Laurent',
+          'Godfrey',
+          'Hadrian',
+          'Gregory',
+          'Sebastian',
+          'Florian',
+          'Evander',
+          'Leonardo',
+          'Isidore',
+          'Balthazar',
+          'Roderick',
+          'Tristan',
+          'Aurelian',
+          'Emeric',
+          'Osric',
+          'Vincenzo',
+          'Frederic',
+        );
+        text(' ');
+        s.patname2 = either(
+          'Cyker',
+          'Bellemme',
+          'Lancour',
+          'Fellborn',
+          'Valemont',
+          'Dravenhart',
+          'Arkwell',
+          'Thornfield',
+          'Blackmere',
+          'Virelli',
+          'Caerwyn',
+          'Stormeaux',
+          'Velstrade',
+          'Morcant',
+          'Ashbourne',
+          'Ravencroft',
+          'Elmsworth',
+          'Vanderholt',
+          'Lucentis',
+          'Kessleran',
+          'Gravesmere',
+          'Kalidar',
+          'Montclair',
+          'Devereaux',
+          'Silvershade',
+          'Orenthiel',
+          'Barrowind',
+          'Valkhurst',
+          'Nightmere',
+        );
+        text(' ');
+      }
+      text(' ');
+    }
+    text('  ');
+    if (s.adpos === 0) {
+      text(' ');
+      t.ran = random(1, 20);
+      text(' ');
+      t.act1 = 'operate';
+      text(' ');
+      t.act2 = 'medicine ($$$)';
+      text(' ');
+      t.act3 = 'medicine ($)';
+      text('  ');
+      if (s.docevent1 === 1) {
+        text(' ');
+        t.diag = 'Parasitic infection';
+        text(' ');
+      }
+      text('   ');
+      if (s.docevent1 === 2) {
+        text(' ');
+        t.diag = 'Limb trauma';
+        text(' ');
+        t.stimallergy = true;
+        text(' ');
+      }
+      text('   ');
+      if (s.docevent1 === 3) {
+        text(' ');
+        if (s.lossroll === 1) {
+          text(' ');
+          t.diag = 'Lung Cancer';
+          text(' ');
+        } else if (s.lossroll === 2) {
+          text(' ');
+          t.diag = 'Brain Cancer';
+          text(' ');
+        } else if (s.lossroll === 3) {
+          text(' ');
+          t.diag = 'Liver Cancer';
+          text(' ');
+        } else if (s.lossroll === 4) {
+          text(' ');
+          t.diag = 'Stomach Cancer';
+          text(' ');
+        } else if (s.lossroll === 5) {
+          text(' ');
+          t.diag = 'Kidney Cancer';
+          text(' ');
+        } else if (s.lossroll === 6) {
+          text(' ');
+          t.diag = 'Pancreatic Cancer';
+          text(' ');
+        }
+        text(' ');
+        t.stimallergy = true;
+        text('  ');
+        s.chance -= s.docsev;
+        text(' ');
+      }
+      text('   ');
+      if (s.docevent1 === 4) {
+        text(' ');
+        if (s.lossroll === 1) {
+          text(' ');
+          t.diag = 'The Whites';
+          text(' ');
+        } else if (s.lossroll === 2) {
+          text(' ');
+          t.diag = 'Raanic Flu';
+          text(' ');
+        } else if (s.lossroll === 3) {
+          text(' ');
+          t.diag = 'Prometheus fever';
+          text(' ');
+          s.chance -= 10;
+          text(' ');
+        } else if (s.lossroll === 4) {
+          text(' ');
+          t.diag = "Ashen's Widow";
+          text(' ');
+          s.chance -= 15;
+          text(' ');
+        } else if (s.lossroll === 5) {
+          text(' ');
+          t.diag = 'Ebola';
+          text(' ');
+          s.chance -= 20;
+          text(' ');
+        } else if (s.lossroll === 6) {
+          text(' ');
+          t.diag = 'Lassa fever';
+          text(' ');
+        }
+        text(' ');
+        t.disease = t.diag;
+        text(' ');
+      }
+      text('   ');
+      if (s.docevent1 === 5) {
+        text(' ');
+        t.diag = 'Bodily trauma';
+        text(' ');
+        t.stimallergy = true;
+        delete s.femevent;
+        text(' ');
+        t.opdirect = true;
+        text(' ');
+      }
+      text('   ');
+      if (s.docevent1 === 6) {
+        text(' ');
+        t.unidiag = 'Requested implant';
+        text(' ');
+        if (s.weatherroll === 1) {
+          text(' ');
+          t.diag = 'Lens modification';
+          text(' ');
+        } else if (s.weatherroll === 2) {
+          text(' ');
+          t.diag = 'Neurastride';
+          text(' ');
+        } else if (s.weatherroll === 3) {
+          text(' ');
+          t.diag = 'Genital enhancement';
+          text(' ');
+          s.chance -= 10;
+          text(' ');
+        } else if (s.weatherroll === 4) {
+          text(' ');
+          t.diag = 'Healing implant';
+          text(' ');
+          s.chance -= 15;
+          text(' ');
+        } else if (s.weatherroll === 5) {
+          text(' ');
+          t.diag = 'Cerebrocore';
+          text(' ');
+          s.chance -= 20;
+          text(' ');
+        } else if (s.weatherroll === 6) {
+          text(' ');
+          t.diag = 'Health implant';
+          text(' ');
+        } else if (s.weatherroll === 7) {
+          text(' ');
+          if (s.femevent === true) {
+            text(' ');
+            t.diag = 'Erosyn';
+            text(' ');
+          } else {
+            t.diag = 'Genital size reduction';
+            text(' ');
+          }
+          text(' ');
+        } else if (s.weatherroll === 8) {
+          text(' ');
+          t.diag = 'Stryker implant';
+          text(' ');
+        }
+        text(' ');
+        t.disease = t.diag;
+        text(' ');
+      }
+      text('   ');
+      if (s.docevent1 === 7) {
+        text(' ');
+        t.diag = 'Unknown';
+        text(' ');
+      }
+      text('   ');
+      if (s.docevent1 === 8) {
+        text(' ');
+        t.diag = 'Cardiac arrest';
+        text(' ');
+        t.opdirect = true;
+        text(' ');
+      }
+      text('   ');
+      if (s.docevent1 === 9) {
+        text(' ');
+        t.diag = 'Depression/Insomnia';
+        text(' ');
+      }
+      text('   ');
+      if (s.docevent1 === 10) {
+        text(' ');
+        t.diag = 'Foreign body';
+        text(' ');
+      }
+      text('   ');
+      if (s.docevent1 === 11) {
+        text(' ');
+        t.diag = 'Physical trauma';
+        text(' ');
+        t.stimallergy = true;
+        text(' ');
+        if (s.lossroll <= 1) {
+          text(' ');
+          s.patname2 = 'Cyker';
+          text(' ');
+        } else if (s.lossroll === 2) {
+          text(' ');
+          s.patname2 = 'Heisenberg';
+          text(' ');
+        } else if (s.lossroll === 3) {
+          text(' ');
+          s.patname2 = 'Adler';
+          text(' ');
+        } else if (s.lossroll === 4) {
+          text(' ');
+          s.patname2 = 'Lancour';
+          text(' ');
+        } else if (s.lossroll === 5) {
+          text(' ');
+          s.patname2 = 'Bellemme';
+          text(' ');
+        } else if (s.lossroll === 6) {
+          text(' ');
+          s.patname2 = 'Dravenhart';
+          text(' ');
+        }
+        text(' ');
+      }
+      html('   <strong>Patient:</strong> ');
+      show(s.patname, '$patname');
+      text(' ');
+      show(s.patname2, '$patname2');
+      html('.<br><strong>Age:</strong> ');
+      show(s.patage, '$patage');
+      html('.<br>');
+      el('strong', {}, () => {
+        if (t.unidiag === undefined) {
+          text('Suspected Diagnosis');
+        } else {
+          show(t.unidiag, '_unidiag');
+        }
+        text(':');
+      });
+      text(' ');
+      show(t.diag, '_diag');
+      html('.<br><strong>Tendstim allergy:</strong> ');
+      if (t.stimallergy === true) {
+        html('<div class="red">Positive!</div>');
+      } else {
+        html('<div class="green">Negative.</div>');
+      }
+      text(' ');
+      if (s.docevent1 !== 6 && s.docevent1 !== 7) {
+        html('<br><strong>Severity:</strong> ');
+        if (s.chance2 >= 1) {
+          show(s.docsev, '$docsev');
+          text('/100');
+        } else if (s.chance2 >= -15) {
+          show(s.sevdisp, '$sevdisp');
+        } else {
+          text('Unknown');
+        }
+        text('.');
+      } else {
+      }
+      text(' ');
+      if (s.adpos2 === 0) {
+        text(' ');
+        if (s.docnurserep >= 75) {
+          html(
+            '<br><br><div class="green">NURSES\' FAVORITE!</div><br>' +
+              "You've become a favorite among the nursing staff, who are particularly eager to assist you. You receive a <strong>" +
+              '+15 Chance modifier</strong> to all Medicine rolls. ',
+          );
+        }
+        text(' ');
+        if (t.exhausted === true) {
+          html(
+            '<br><br><div class="red">LOW STAMINA POINTS!</div><br>You are exhausted and suffer a <strong>' +
+              '-40 Chance penalty</strong> to all Medicine rolls. ',
+          );
+        }
+        text(' ');
+        if (t.filth === true) {
+          html(
+            '<br><br><div class="red">FILTHY!</div><br>' +
+              'Your personal hygiene is appalling, severely compromising your ability to provide medical care. You suffer a <strong>' +
+              '-20 Chance penalty</strong> to all Medicine rolls. ',
+          );
+        }
+        text(' ');
+        if (t.cashlow !== 0) {
+          html(
+            '<br><br><div class="red">LOW HOSPITAL FUNDS!</div><br>' +
+              'CHH is experiencing a shortage of funds, which affects the quality of medical care. You suffer a ',
+          );
+          el('strong', {}, () => {
+            show(t.cashlow, '_cashlow');
+            text(' Chance penalty');
+          });
+          text(' to all Medicine rolls. ');
+        }
+        text(' ');
+      }
+      html('<br><br>');
+      if (s.docevent1 === 1) {
+        text(' ');
+        if (s.adpos2 === 0) {
+          html(' <strong>Patient:</strong> ');
+          el('em', {}, () => {
+            text(' ');
+            if (t.ran === 1) {
+              text(
+                " There's something moving around inside my stomach, Doc. I can feel it twisting and crawling, especially after I've eaten. One of my relatives told me it might be a redworm. Please tell me he's wrong. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 2) {
+              text(
+                " I've been throwing up for three days straight. Yesterday, something long and white came up with it. I thought it was a piece of noodle at first, but then the damn thing started moving! ",
+              );
+            }
+            text(' ');
+            if (t.ran === 3) {
+              text(
+                " My belly's been swollen for weeks, and I'm hungry all the time. Please tell me it isn't Fetid Blindness! ",
+              );
+            }
+            text(' ');
+            if (t.ran === 4) {
+              text(
+                " I work down in the old flooding control tunnels. Filthy place, but the pay's decent. That's why I'm here. Anyway, something bit me down there last week, and now I've got these horrible cramps. My supervisor told me to get checked for parasites before coming back. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 5) {
+              text(
+                " I bought some cheap meat from a street vendor in Crow's End. Tasted a little strange, but I didn't think much of it. Now my guts feel like they're being tied into knots. You don't think there were eggs in that meat, do you? ",
+              );
+            }
+            text(' ');
+            if (t.ran === 6) {
+              text(
+                " Look, this is embarrassing, but my backside has been itching like crazy. Especially at night. I haven't slept properly in days, and this morning I noticed these tiny white things in the toilet. Please tell me you can get rid of them. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 7) {
+              text(
+                " I've been feeling weak and dizzy lately. Can't even climb the stairs back home without getting exhausted. Then yesterday I noticed something wriggling around in my stool. What is it? A tendstim shot didn't help… ",
+              );
+            }
+            text(' ');
+            if (t.ran === 8) {
+              text(
+                " I spent a few nights camping out in the wilderness, drinking water from a stream. Seemed clean enough at the time but a couple of days later, the diarrhea started. Now I can barely keep anything down. And tendstims don't help… ",
+              );
+            }
+            text(' ');
+            if (t.ran === 9) {
+              text(
+                " There's this lump just beneath my skin, right here. At first I thought it was a cyst, but it keeps changing position. Yesterday it was near my ribs, and this morning it was closer to my hip. That's not normal, is it, Doc? ",
+              );
+            }
+            text(' ');
+            if (t.ran === 10) {
+              text(
+                " I swear I can hear something scratching inside me. Every night when I lie down, there's this faint clicking sound coming from my belly. My mother thinks I'm imagining things, but I know what I've heard! ",
+              );
+            }
+            text(' ');
+            if (t.ran === 11) {
+              text(
+                " I've lost nearly ten pounds in the last month, and I haven't changed my diet one bit. I'm constantly hungry, constantly tired and my stomach hurts after every meal. Someone suggested I might have picked up a parasite. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 12) {
+              text(
+                " Hey Doc… Alright, I've tried maybe half-a-dozen tendstims but it won't kill it. I got cramps, nausea, terrible itching. I think I'm infected by something... Please, help. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 13) {
+              text(
+                " Hello, Doc. I'm a captain with the Skyguard and my unit has been patrolling outside the city lately. We found an old underground shelter, completely flooded. Had to wade through waist-deep water for hours. A few days later, these strange red marks appeared on my legs, and now my stomach's acting up. I dunno what it is… ",
+              );
+              s.skypat = true;
+              text(' ');
+            }
+            text(' ');
+            if (t.ran === 14) {
+              text(
+                " I ate something I shouldn't have. Some kind of grilled swamp creature they were selling at a market outside The Arena. The vendor swore it was perfectly safe. Well, I've had a fever and stomach cramps ever since, and I'm starting to think he lied. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 15) {
+              text(
+                " I keep getting these horrible pains, like something's biting me from the inside. They come and go, sometimes so badly I can't stand upright. (Sighs) I've tried tendstims, herbal remedies, even a bottle of industrial-grade liquor. Nothing helps. I'm at a loss… ",
+              );
+            }
+            text(' ');
+            if (t.ran === 16) {
+              text(
+                " This might sound crazy, but I think something laid eggs inside me. I woke up after sleeping in an abandoned building with a strange puncture wound on my abdomen. Now it's swollen, and I can feel this awful pressure beneath the skin. I'm an adventurer. And a quite successful one, so I've tried tendstims, pure nanites and even a Doctor's kit. Nothing helps… ",
+              );
+            }
+            text(' ');
+            if (t.ran === 17) {
+              text(
+                " I'm a foreman over at the Cyker Loading Facility. We process biological waste, among other things. Two of my coworkers have already been treated for intestinal parasites this month, and now I'm getting the same bloody symptoms. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 18) {
+              text(
+                " Hey, Doc. I've been coughing up these horrible little strands of mucus. Yesterday, one of them actually moved. I've also had a fever and this strange tightness in my chest. Could some kind of worm have gotten into my lungs? ",
+              );
+            }
+            text(' ');
+            if (t.ran === 19) {
+              text(
+                " I'm telling you, Doctor, there's something alive inside me! I've tried everything to get it out. Stopped eating for three days, drank nothing but saltwater, even swallowed a handful of parasite pills from the black market. Whatever it is, it's still there! ",
+              );
+            }
+            text(' ');
+            if (t.ran === 20) {
+              text(' ');
+              if (s.femevent === true) {
+                text(
+                  " Venerable Doctor, my Master sent me here. We both suspect I've been infected by his sacred manhood. It has explored many of Raana's orifices, and I fear it has picked up something rather unpleasant along the way – which now grows inside my belly. And I'm not talking about my Master's offspring.",
+                );
+              } else {
+                text(
+                  "I don't know what's happening to me. I've been having these strange stomach pains for weeks, and lately I've noticed little dark specks in my stool. Yesterday, one of them started crawling across the toilet bowl. I collected a few in this jar. Thought you might want to take a look.",
+                );
+              }
+              text(' ');
+            }
+            text(' ');
+          });
+          html('<br><br>');
+          t.ran2 = random(1, 15);
+          html('<strong>You:</strong> ');
+          el('em', {}, () => {
+            text(' ');
+            if (t.ran2 === 1) {
+              text("Hmm… We'll flush it out somehow, ");
+              show(s.patname, '$patname');
+              text('. Just relax.');
+            }
+            text(' ');
+            if (t.ran2 === 2) {
+              text("That's an interesting story. We'll get the parasite out, don't worry.");
+            }
+            text(' ');
+            if (t.ran2 === 3) {
+              text("Well, let's have a closer look before we decide how to proceed.");
+            }
+            text(' ');
+            if (t.ran2 === 4) {
+              text("A parasite of some sort, you say? It's certainly possible. Let's see what we're dealing with.");
+            }
+            text(' ');
+            if (t.ran2 === 5) {
+              text('Try to remain calm, ');
+              show(s.patname, '$patname');
+              text('. These things are usually treatable.');
+            }
+            text(' ');
+            if (t.ran2 === 6) {
+              text("How long have you been experiencing these symptoms? Never mind, we'll examine you properly.");
+            }
+            text(' ');
+            if (t.ran2 === 7) {
+              text("I've encountered similar cases before. We'll find out what's causing your discomfort.");
+            }
+            text(' ');
+            if (t.ran2 === 8) {
+              text("Let's not jump to conclusions. There could be several explanations for your symptoms.");
+            }
+            text(' ');
+            if (t.ran2 === 9) {
+              text("Well, parasites aren't exactly uncommon around Ikaanos. We'll run a few tests.");
+            }
+            text(' ');
+            if (t.ran2 === 10) {
+              text('I understand your concern, ');
+              show(s.patname, '$patname');
+              text(". Let's determine whether there's actually something living inside you.");
+            }
+            text(' ');
+            if (t.ran2 === 11) {
+              text("You've certainly had an unpleasant experience. Let's see if we can put an end to it.");
+            }
+            text(' ');
+            if (t.ran2 === 12) {
+              text("You've come to the right place, ");
+              show(s.patname, '$patname');
+              text(". We'll get it out, don't worry.");
+            }
+            text(' ');
+            if (t.ran2 === 13) {
+              text("Hmm. That does sound suspicious. I'll have the nurses prepare the necessary equipment.");
+            }
+            text(' ');
+            if (t.ran2 === 14) {
+              text("You'll be all right. Even the more troublesome parasites can usually be dealt with.");
+            }
+            text(' ');
+            if (t.ran2 === 15) {
+              text('All right, ');
+              show(s.patname, '$patname');
+              text(". Let's find out what's going on inside that ");
+              if (s.patage <= 20) {
+                text('little');
+              }
+              text(' body of yours.');
+            }
+            text(' ');
+          });
+          text('  ');
+        } else if (s.adpos2 === 1) {
+          text(' ');
+          t.opdirect = true;
+          text(' ');
+          addhours(1);
+          text(' ');
+          s.daycount += 10;
+          text(" You decide it's best to perform an emergency operation to get the parasite out of ");
+          show(s.patname, '$patname');
+          html("'s body. <br><br><strong>You:</strong> ");
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text('Nurse, get my surgical instruments ready!');
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text('We need to operate immediately!');
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text("Prep the patient, nurse. We're going in!");
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text("Let's get started. This beast needs to be pulled out of your body.");
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text('This thing will only come out if I pull it out. Nurse, prep the OP room!');
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text('Time is against us. Prepare the operating room!');
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text("Administer the anesthetic, nurse. I'll handle the rest. To the OP room.");
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text('Sterilize the instruments and get me a clean set of gloves. We need to operate.');
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text("All right, everyone. Let's make sure this patient survives. To the operation room!");
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text(
+                'Nurse! Take this patient to the operating room. We need to pull this… thing out with our bare hands.',
+              );
+            }
+            text(' ');
+          });
+          html('<br><br>');
+          if (s.chance >= 1) {
+            text(' ');
+            include('Success');
+            html(
+              '<br><br>' +
+                " The operation is a success and you're able to remove the foreign body from your patient's stomach. ",
+            );
+            if (s.docneeds <= 74) {
+              html(
+                '<br><br>' +
+                  " Your decision to operate is later deemed as unnecessary, however; administering medicine would've probably been sufficient to cure the patient. ",
+              );
+              if (s.docrep >= 100) {
+                html('<br><br> Your <strong>Medical Faculty Reputation (-1)</strong> has decreased! ');
+                s.docrep -= 1;
+                text(' ');
+              }
+              text('   ');
+            }
+            text(' ');
+          } else {
+            text(' ');
+            include('Fail');
+            html('<br><br> Unfortunately, the operation fails and a more seasoned physician is forced to take over.  ');
+            if (s.docneeds <= 74) {
+              html(
+                '<br><br>' +
+                  " Your decision to operate is also deemed unnecessary – administering medicine would've probably been sufficient to cure the patient. ",
+              );
+              if (s.docrep >= 10) {
+                html('<br><br> Your <strong>Medical Faculty Reputation (-1)</strong> has decreased! ');
+                s.docrep -= 1;
+                text(' ');
+              }
+              text('   ');
+            }
+            text(' ');
+            if (s.chance <= -40 && t.ranevent <= 5) {
+              html(
+                '<br><br><div class="red"><strong>Disastrous outcome!</strong></div><br>' +
+                  ' Your patient dies on the operating table following a series of catastrophic complications. Despite desperate attempts to stabilize ',
+              );
+              show(s.patname, '$patname');
+              html(
+                ', a sudden cardiac arrest leads to irreversible organ failure and death. <br><br> Your <strong>' +
+                  'Medical Faculty Reputation (-5)</strong> and <strong>Influence (-300)</strong> have decreased! ',
+              );
+              s.credit -= 300;
+              text(' ');
+              s.docrep -= 5;
+              text(' ');
+            } else {
+              html('<br><br> Thankfully, ');
+              show(s.patname, '$patname');
+              text(' survives your botched attempt and will later make a full recovery. ');
+            }
+            html('<br><br><strong>Operation costs:</strong><div class="red">-$2,500.</div>');
+            s.doccash -= 2500;
+          }
+          text('  ');
+        } else if (s.adpos2 === 2) {
+          html(
+            ' You decide to administer a batch of advanced and very expensive medicine <strong>(Zerovex)</strong>' +
+              ", hoping it'll flush out the parasite that's festering inside ",
+          );
+          show(s.patname, '$patname');
+          html("'s body. <br><br>");
+          if (s.docneeds <= 49) {
+            text(
+              ' The treatment proves highly effective, quickly eliminating the parasite. Such an expensive medication was hardly necessary for a relatively straightforward infection, however, and a less costly substance would probably have sufficed. ',
+            );
+          } else if (s.docneeds <= 74) {
+            html(
+              ' The medication works exactly as intended, successfully eradicating the parasite and allowing your patient to make a full recovery. <br>' +
+                '<br>',
+            );
+            el('strong', {}, () => {
+              show(s.patname, '$patname');
+              text(':');
+            });
+            text(' ');
+            el('em', {}, () => {
+              text(' ');
+              if (t.ranevent === 1) {
+                text('Thanks, Doc. Two of these each day? Got it.');
+              }
+              text(' ');
+              if (t.ranevent === 2) {
+                text('Feeling better already, Doctor. Thank you.');
+              }
+              text(' ');
+              if (t.ranevent === 3) {
+                text("That's a relief, Doc. I was starting to get worried.");
+              }
+              text(' ');
+              if (t.ranevent === 4) {
+                text('No more parasites if I take this? Wonderful news! Thanks, Doctor.');
+              }
+              text(' ');
+              if (t.ranevent === 5) {
+                text("I'll make sure to follow your instructions. Thank you!");
+              }
+              text(' ');
+              if (t.ranevent === 6) {
+                text('You have no idea how much better I feel already, Doc.');
+              }
+              text(' ');
+              if (t.ranevent === 7) {
+                text("So that's it? I'm cured? Fantastic!");
+              }
+              text(' ');
+              if (t.ranevent === 8) {
+                text("I'll never take good health for granted again, Doctor.");
+              }
+              text(' ');
+              if (t.ranevent === 9) {
+                text('I was expecting something much worse. What a relief!');
+              }
+              text(' ');
+              if (t.ranevent === 10) {
+                text("Thank you, Doctor. I'll recommend you to everyone I know.");
+              }
+              text(' ');
+            });
+            html('<br><br> Your <strong>Medical Faculty Reputation (+1)</strong> has increased! ');
+            s.docrep += 1;
+            text(' ');
+          } else {
+            text(
+              ' Unfortunately, the parasite proves resistant to the medication and requires surgical removal. A few days later, ',
+            );
+            show(s.patname, '$patname');
+            text(' will return to the hospital, where a more experienced physician performs the necessary procedure. ');
+            if (s.docrep >= 10) {
+              html('<br><br> Your <strong>Medical Faculty Reputation (-1)</strong> has decreased! ');
+              s.docrep -= 1;
+              text(' ');
+            }
+            text('   ');
+          }
+          html('<br><br><strong>Medicine cost:</strong><div class="red">-$1,000.</div>');
+          s.doccash -= 1000;
+        } else if (s.adpos2 === 3) {
+          html(
+            ' You decide to administer a common anti-parasitic medicine <strong>(Nematryl)</strong>' +
+              ", hoping it'll flush out the thing that's festering inside ",
+          );
+          show(s.patname, '$patname');
+          html("'s body. <br><br>");
+          if (s.docneeds <= 49) {
+            text(
+              " The initial assessment suggests that the treatment is highly effective and should quickly eliminate the parasite. Fortunately, the medication's modest cost means your patient can avoid the expense of more advanced treatments. Within a short time, ",
+            );
+            show(s.patname, '$patname');
+            html("'s symptoms disappear, and your patient makes a full recovery. <br><br>");
+            el('strong', {}, () => {
+              show(s.patname, '$patname');
+              text(':');
+            });
+            text(' ');
+            el('em', {}, () => {
+              text(' ');
+              if (t.ranevent === 1) {
+                text("I'll take the rest of the pills as prescribed, Doctor.");
+              }
+              text(' ');
+              if (t.ranevent === 2) {
+                text('Good riddance! The thought of that thing inside me was disgusting.');
+              }
+              text(' ');
+              if (t.ranevent === 3) {
+                text("I haven't felt this good in weeks. Thank you, Doc!");
+              }
+              text(' ');
+              if (t.ranevent === 4) {
+                text("Any chance it'll come back? No? That's reassuring.");
+              }
+              text(' ');
+              if (t.ranevent === 5) {
+                text('I hope my appetite will return after this. Alright, thanks, Doctor.');
+              }
+              text(' ');
+              if (t.ranevent === 6) {
+                text("You're a lifesaver, Doctor. I mean that.");
+              }
+              text(' ');
+              if (t.ranevent === 7) {
+                text("I'll be more careful about what I eat from now on.");
+              }
+              text(' ');
+              if (t.ranevent === 8) {
+                text("No surgery, no needles? Now that's my kind of treatment!");
+              }
+              text(' ');
+              if (t.ranevent === 9) {
+                text(
+                  "Incredible stuff, this medicine. Although I'm surprised a tendstim couldn't fix it. Anyway, thanks!",
+                );
+              }
+              text(' ');
+              if (t.ranevent === 10) {
+                text("I'll finish the treatment, don't worry. Learned my lesson! Have a good day, Doc.");
+              }
+              text(' ');
+            });
+            html('<br><br> Your <strong>Medical Faculty Reputation (+1)</strong> has increased! ');
+            s.docrep += 1;
+            text(' ');
+          } else if (s.docneeds <= 74) {
+            text(' The medication proves insufficient to eliminate the parasite. With the infection persisting, ');
+            show(s.patname, '$patname');
+            text(' will eventually be forced to return to the hospital or seek more effective treatment elsewhere. ');
+          } else {
+            text(
+              ' Unfortunately, the parasite proves resistant to the medication and requires surgical removal. A few days later, ',
+            );
+            show(s.patname, '$patname');
+            text(' will return to the hospital, where a more experienced physician performs the necessary procedure. ');
+            if (s.docrep >= 10) {
+              html('<br><br> Your <strong>Medical Faculty Reputation (-1)</strong> has decreased! ');
+              s.docrep -= 1;
+              text(' ');
+            }
+            text('   ');
+          }
+          html('<br><br><strong>Medicine cost:</strong><div class="red">-$100.</div>');
+          s.doccash -= 100;
+        }
+        text('  ');
+      }
+      text('   ');
+      if (s.docevent1 === 2) {
+        text(' ');
+        t.act2 = 'first aid (advanced)';
+        text(' ');
+        t.act3 = 'first aid';
+        text(' ');
+        if (s.adpos2 === 0) {
+          html(' <strong>Patient:</strong> ');
+          el('em', {}, () => {
+            text(' ');
+            if (t.ran === 1) {
+              text(
+                " I took a bad fall yesterday, Doc. Didn't think much of it at first, but now I can barely move without pain. Someone told me I should have it checked before it gets any worse. And those bloody tendstims won't do much. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 2) {
+              text(
+                " I was unloading a shipment when one of the crates slipped. Caught me pretty hard. I managed to finish my shift, but it's been aching ever since. Think you can do something about it? ",
+              );
+            }
+            text(' ');
+            if (t.ran === 3) {
+              text(
+                " It's all swollen, Doctor. I knocked it against a railing a couple of days ago, and the pain just keeps getting worse. Please tell me I haven't done any permanent damage. Look, it's all blue now… And I can't do tendstims. Will only make things worse. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 4) {
+              text(
+                " I slipped on a wet walkway and landed badly yesterday. My supervisor sent me here before he'd let me back on duty. It's getting worse… I have a fever now too. And Tendstims don't affect me. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 5) {
+              text(
+                " Some idiot in Crow's End knocked me over when I was walkin' down the street. Now every little movement hurts. I tried wrapping it up myself, but that hasn't helped much. And tendstims can't affect me… ",
+              );
+            }
+            text(' ');
+            if (t.ran === 6) {
+              text(
+                " Look, this is embarrassing, but I fell trying to climb over a fence. Tore my clothes and hurt myself pretty badly. I thought it would heal on its own, but it's still giving me trouble. And now it's getting all blackish here. Look. From my elbow to my shoulder… ",
+              );
+            }
+            text(' ');
+            if (t.ran === 7) {
+              text(
+                " I've been limping around since an accident at work. Well, limping isn't quite the word for it... Everything hurts when I move. Tried a tendstim shot, but that didn't do much. Considering I'm allergic to it. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 8) {
+              text(
+                " I was out in the wilderness when the ground gave way beneath me. Fell a fair distance and landed awkwardly. I managed to get home, but whatever I injured hasn't felt right since. Foot's even worse now. All black and blue. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 9) {
+              text(
+                " There's a nasty bruise here, Doc, and the swelling doesn't seem to be going down. I don't remember hitting it that hard. Do you think something underneath might be damaged? ",
+              );
+            }
+            text(' ');
+            if (t.ran === 10) {
+              text(
+                " Every time I try to move my arm, there's this horrible sharp pain. Sometimes I even hear a little clicking sound. My family says I'm exaggerating, but something is definitely wrong. And now I got a fever too. Wish I wasn't allergic to tendstims. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 11) {
+              text(
+                " I got hurt a few weeks back and figured it would sort itself out. Instead, the stiffness has gotten worse, and I can hardly get through a day's work anymore. Can you take a look? ",
+              );
+            }
+            text(' ');
+            if (t.ran === 12) {
+              text(
+                " Hey, Doc... All right, I've tried half a dozen tendstims, but the pain keeps coming back. Those bloody vials don't work on me… There's swelling, tenderness, the whole lot. I really need you to fix this. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 13) {
+              text(
+                " Hello, Doc. I'm a captain with the Skyguard. My unit was patrolling outside the city when I took a nasty tumble during an engagement. It didn't seem serious at the time, but I'm having trouble moving properly now. ",
+              );
+              s.skypat = true;
+              text(' ');
+            }
+            text(' ');
+            if (t.ran === 14) {
+              text(
+                " I was at the market in Redhaven when a loaded cart came rolling straight toward me. I got out of the way, mostly, but it clipped me hard. It's been throbbing ever since. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 15) {
+              text(
+                " It hurts like hell whenever I put any strain on it. Comes and goes, sometimes so badly I have to stop whatever I'm doing. I've tried tendstims, herbal salves, even industrial-grade liquor. Nothing helps. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 16) {
+              text(
+                " This might sound stupid, but I got hurt exploring an abandoned building. Something heavy came loose and struck me on the shoulder. I've tried tendstims but they are like water to me… I work out on the field so I need to get moving again. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 17) {
+              text(
+                " Hey Doc… Had an accident with some machinery a few days ago. Nothing I haven't seen before, but the swelling hasn't gone down, and my sups' keep telling me to see a doctor. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 18) {
+              text(
+                " Hey, Doc. I was sparring with a friend when things got a little out of hand. Didn't feel too bad at first, but this morning I could hardly move. You think I pulled something? It hurts like hell and tendstims won't help. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 19) {
+              text(
+                " I'm telling you, Doctor, I've tried everything! Rest, ice, wraps, painkillers from the black market... It's still painful, and I need to get back to work. Can you please take a proper look? ",
+              );
+            }
+            text(' ');
+            if (t.ran === 20) {
+              text(' ');
+              if (s.femevent === true) {
+                text(
+                  'Venerable Doctor, my Master sent me here. I suffered an unfortunate injury while attending to his personal needs, and he insists I recover as quickly as possible. I would rather not explain precisely how it happened.',
+                );
+              } else {
+                text(
+                  "I don't know how badly I've hurt myself. I slipped on some loose steps and landed hard. It was sore at first, but now there's swelling, and I can't move properly. I thought you might want to take a look.",
+                );
+              }
+              text(' ');
+            }
+            text(' ');
+          });
+          text('  ');
+        } else if (s.adpos2 === 1) {
+          text(' ');
+          t.opdirect = true;
+          text(' ');
+          addhours(1);
+          text(' ');
+          s.daycount += 10;
+          text(' You decide that ');
+          show(s.patname, '$patname');
+          html(
+            "'s injury requires an operation. Conservative treatment may not be enough, and surgical intervention offers the best chance of restoring proper function. <br>" +
+              '<br><strong>You:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text("Nurse, prepare the surgical instruments. We're operating.");
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text('We need to take this patient into surgery.');
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text('Prep the patient, nurse. I want a closer look at that injury.');
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text("This needs more than a bandage. Let's get to work.");
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text("I don't like the way this looks. Nurse, prepare the operating room.");
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text("We shouldn't delay any longer. Get the surgical team ready.");
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text("Administer the anesthetic, nurse. I'll take it from here.");
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text("Sterilize the instruments and prepare a clean field. We're operating.");
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text("All right, everyone. Let's see what we can do for this patient.");
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text('Nurse, take the patient to the operating room. We need to repair the damage.');
+            }
+            text(' ');
+          });
+          html('<br><br>');
+          if (s.chance >= 1) {
+            text(' ');
+            include('Success');
+            html(
+              '<br><br>' +
+                ' The operation is a success. You manage to treat the damaged tissue and stabilize the injury, leaving ',
+            );
+            show(s.patname, '$patname');
+            text(' with an excellent chance of recovering full function. ');
+            if (s.docneeds <= 74) {
+              html(
+                '<br><br>' +
+                  ' Your decision to operate is later questioned, however. The injury was probably minor enough to have been managed with first aid and careful monitoring. ',
+              );
+              if (s.docrep >= 100) {
+                html('<br><br> Your <strong>Medical Faculty Reputation (-1)</strong> has decreased! ');
+                s.docrep -= 1;
+                text(' ');
+              }
+              text('   ');
+            }
+            text(' ');
+          } else {
+            text(' ');
+            include('Fail');
+            html(
+              '<br><br>' +
+                ' Unfortunately, the procedure does not go as planned, and a more experienced surgeon is forced to take over before the injury can be properly treated. ',
+            );
+            if (s.docneeds <= 74) {
+              html(
+                '<br><br>' +
+                  ' Your decision to operate is also deemed unnecessary. A careful examination and appropriate first aid would probably have been sufficient. ',
+              );
+              if (s.docrep >= 10) {
+                html('<br><br> Your <strong>Medical Faculty Reputation (-1)</strong> has decreased! ');
+                s.docrep -= 1;
+                text(' ');
+              }
+              text('   ');
+            }
+            text(' ');
+            if (s.chance <= -30 && t.ranevent <= 5) {
+              html(
+                '<br><br><div class="red"><strong>Disastrous outcome!</strong></div><br>' +
+                  " Your patient's condition deteriorates rapidly during the procedure. Despite the team's efforts to control the complications and stabilize ",
+              );
+              show(s.patname, '$patname');
+              html(
+                ', the patient suffers a fatal cardiac arrest and dies on the operating table. <br><br> Your <strong>' +
+                  'Medical Faculty Reputation (-6)</strong> and <strong>Influence (-300)</strong> have decreased! ',
+              );
+              s.credit -= 300;
+              text(' ');
+              s.docrep -= 6;
+              text(' ');
+            }
+            html('<br><br><strong>Operation costs:</strong><div class="red">-$2,800.</div>');
+            s.doccash -= 2800;
+          }
+          text('  ');
+        } else if (s.adpos2 === 2) {
+          text(' You decide to treat ');
+          show(s.patname, '$patname');
+          html(
+            "'s injury with an extensive, non-nanite first-aid kit <strong>(TraumaSeal)</strong>" +
+              ', applying specialized dressings, protective bandages and additional support where needed. <br><br>',
+          );
+          if (s.docneeds <= 49) {
+            text(
+              ' The treatment works well, and the injured area is quickly stabilized. The costly supplies were excessive for an injury of this kind, however; ordinary bandages and basic first aid would almost certainly have been enough. ',
+            );
+          } else if (s.docneeds <= 74) {
+            text(
+              " The dressings and supports do exactly what they're supposed to, protecting the injured area and easing ",
+            );
+            show(s.patname, '$patname');
+            html(
+              "'s discomfort. With the damage properly managed, your patient is expected to recover without further intervention. <br>" +
+                '<br>',
+            );
+            el('strong', {}, () => {
+              show(s.patname, '$patname');
+              text(':');
+            });
+            text(' ');
+            el('em', {}, () => {
+              text(' ');
+              if (t.ranevent === 1) {
+                text('Thanks, Doc. How long should I keep this wrapped up?');
+              }
+              text(' ');
+              if (t.ranevent === 2) {
+                text('That feels a lot better already. Thank you, Doctor.');
+              }
+              text(' ');
+              if (t.ranevent === 3) {
+                text('I was getting worried about this. Glad you could help.');
+              }
+              text(' ');
+              if (t.ranevent === 4) {
+                text('So I just need to keep it supported for a while? Got it.');
+              }
+              text(' ');
+              if (t.ranevent === 5) {
+                text("I'll be careful with it, Doctor. Promise.");
+              }
+              text(' ');
+              if (t.ranevent === 6) {
+                text("It's a relief not having it hurt every time I move.");
+              }
+              text(' ');
+              if (t.ranevent === 7) {
+                text("No operation, then? That's fantastic news!");
+              }
+              text(' ');
+              if (t.ranevent === 8) {
+                text("I'll give it time to heal. Thanks for taking care of me.");
+              }
+              text(' ');
+              if (t.ranevent === 9) {
+                text('I thought this was going to be much worse. What a relief.');
+              }
+              text(' ');
+              if (t.ranevent === 10) {
+                text("You've done a great job, Doctor. I appreciate it.");
+              }
+              text(' ');
+            });
+            html('<br><br> Your <strong>Medical Faculty Reputation (+1)</strong> has increased! ');
+            s.docrep += 1;
+            text(' ');
+          } else {
+            text(' Despite the extensive treatment, the injury cannot be adequately stabilized with first aid alone. ');
+            show(s.patname, '$patname');
+            text(' is later referred for surgery, which a more experienced physician performs. ');
+            if (s.docrep >= 10) {
+              html('<br><br> Your <strong>Medical Faculty Reputation (-1)</strong> has decreased! ');
+              s.docrep -= 1;
+              text(' ');
+            }
+            text('   ');
+          }
+          html('<br><br><strong>First-aid supplies cost:</strong><div class="red">-$1,000.</div>');
+          s.doccash -= 1000;
+        } else if (s.adpos2 === 3) {
+          text(
+            ' You decide to provide basic first aid using an inexpensive supply of clean bandages and dressings, carefully protecting and supporting ',
+          );
+          show(s.patname, '$patname');
+          html("'s injured limb. <br><br>");
+          if (s.docneeds <= 49) {
+            text(
+              ' Your initial assessment suggests that basic first aid should be enough. After the wound is cleaned and the affected area properly dressed and supported, ',
+            );
+            show(s.patname, '$patname');
+            html(
+              ' is noticeably more comfortable. The injury heals without the need for more expensive treatment. <br>' +
+                '<br>',
+            );
+            el('strong', {}, () => {
+              show(s.patname, '$patname');
+              text(':');
+            });
+            text(' ');
+            el('em', {}, () => {
+              text(' ');
+              if (t.ranevent === 1) {
+                text("I'll leave the bandage on as instructed, Doctor.");
+              }
+              text(' ');
+              if (t.ranevent === 2) {
+                text('Good. I was getting tired of looking at that bruise.');
+              }
+              text(' ');
+              if (t.ranevent === 3) {
+                text("That's already much more comfortable. Thanks, Doc!");
+              }
+              text(' ');
+              if (t.ranevent === 4) {
+                text("And I don't need to come back unless it gets worse? All right.");
+              }
+              text(' ');
+              if (t.ranevent === 5) {
+                text('How long before I can get back to work? A few days? Fair enough.');
+              }
+              text(' ');
+              if (t.ranevent === 6) {
+                text("You're a lifesaver, Doctor. Well, maybe not literally, but still!");
+              }
+              text(' ');
+              if (t.ranevent === 7) {
+                text("I'll try not to be so careless next time.");
+              }
+              text(' ');
+              if (t.ranevent === 8) {
+                text("Just a bandage and some rest? Now that's my kind of treatment!");
+              }
+              text(' ');
+              if (t.ranevent === 9) {
+                text("Didn't think something so simple would help this much. Thanks!");
+              }
+              text(' ');
+              if (t.ranevent === 10) {
+                text("I'll keep it clean and take it easy. Have a good day, Doc.");
+              }
+              text(' ');
+            });
+            html('<br><br> Your <strong>Medical Faculty Reputation (+1)</strong> has increased! ');
+            s.docrep += 1;
+            text(' ');
+          } else if (s.docneeds <= 74) {
+            text(' The basic dressings provide some relief, but the injury remains unstable and painful. ');
+            show(s.patname, '$patname');
+            text(' will eventually need to return to the hospital or seek more comprehensive treatment elsewhere. ');
+          } else {
+            text(' Unfortunately, the damage is too extensive for basic first aid to address. ');
+            show(s.patname, '$patname');
+            text(' later returns to the hospital, where an experienced surgeon performs the necessary operation. ');
+            if (s.docrep >= 10) {
+              html('<br><br> Your <strong>Medical Faculty Reputation (-1)</strong> has decreased! ');
+              s.docrep -= 1;
+              text(' ');
+            }
+            text('   ');
+          }
+          html('<br><br><strong>First-aid supplies cost:</strong><div class="red">-$100.</div>');
+          s.doccash -= 100;
+        }
+        text('  ');
+      }
+      text('   ');
+      if (s.docevent1 === 3) {
+        text(' ');
+        t.act2 = 'Oncovex-9';
+        text(' ');
+        t.act3 = 'herbal remedies';
+        text(' ');
+        if (s.adpos2 === 0) {
+          html(' <strong>Patient:</strong> ');
+          el('em', {}, () => {
+            text(' ');
+            if (t.ran === 1) {
+              text(
+                " The biopsy came back positive, Doctor. They found a cancerous mass, and now everyone keeps telling me to get a tendstim. I've got the allergy marker, though. One shot could kill me. So what am I supposed to do? ",
+              );
+            }
+            text(' ');
+            if (t.ran === 2) {
+              text(
+                " I got the results yesterday. Malignant, they said. I was almost relieved when the nurse mentioned tendstims, until she checked my records. I'm one of the unlucky five percent. Is there another way to get rid of this thing? ",
+              );
+            }
+            text(' ');
+            if (t.ran === 3) {
+              text(
+                " The doctor at the district clinic confirmed it's cancer. He wanted to give me a tendstim right then and there, but I'm allergic. Severely allergic. Please tell me you have something else that works. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 4) {
+              text(
+                " I've been carrying this diagnosis around for two weeks, trying not to think about it. A cancerous growth, clear as day on the scan. They say tendstims would cure it, but my blood reacts badly to them. Very badly. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 5) {
+              text(
+                " My employer paid for a full medical screening. Lucky me, they found a malignant mass. Unlucky me, I can't touch tendstims. They had to rush me to emergency after my last injection. What are my options, Doc? It's in my head and it's growing, slowly but steadily. (Long pause) Am I going to die? ",
+              );
+            }
+            text(' ');
+            if (t.ran === 6) {
+              text(
+                " They've confirmed the mass is cancerous. I know, I know, most people just take a tendstim and get on with their lives. But that stuff sends my body into shock. I need a different treatment… ",
+              );
+            }
+            text(' ');
+            if (t.ran === 7) {
+              text(
+                " I was planning to leave the city next week, but then the biopsy results arrived. Cancer. The physician said it was treatable, except I'm allergic to the one thing they usually use. Can you help me before it gets worse? Maybe… Cut it out the old-fashioned way? ",
+              );
+            }
+            text(' ');
+            if (t.ran === 8) {
+              text(
+                " The clinic in Westside said they found a tumor. Sent the tissue off for testing, and now they say it's malignant. They even tested me for tendstim compatibility. Failed that too. Not exactly my lucky week, Doctor. Can you cut it out? (Long pause) Or am I… going to die? ",
+              );
+            }
+            text(' ');
+            if (t.ran === 9) {
+              text(
+                " I came here with my diagnosis already confirmed. There's no doubt it's cancer. What worries me is that my last encounter with tendstims nearly stopped my heart. I won't go through that again. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 10) {
+              text(
+                ' Doc, please be straight with me. The scans show a malignant growth, and my records say tendstim allergy, category five. The last doctor looked at those two things and went very quiet. How bad is this? ',
+              );
+            }
+            text(' ');
+            if (t.ran === 11) {
+              text(
+                " I thought the swelling was nothing – but it wouldn't go away... Turns out it's a cancerous mass. (Long pause) The hospital offered tendstim treatment until I told them I'm allergic. Now they want a specialist to decide what happens next. That's you, apparently. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 12) {
+              text(
+                " My family keeps saying, 'Just take a tendstim.' They don't understand. I'm in that five percent who can't. The cancer was confirmed three days ago, and I haven't slept properly since… What should I do? Can you cut it out? Keep it under check? ",
+              );
+            }
+            text(' ');
+            if (t.ran === 13) {
+              text(
+                " I'm with the army. My… medical officer detected a malignant mass during a routine scan. Normally we'd treat it with tendstims on the spot, but my allergy has been documented since recruitment. I need an alternative. Yeah, I know, joining SG Corps with a tendstim allergy. Stupid, right? Never thought cancer would be my nemesis though… ",
+              );
+            }
+            text(' ');
+            if (t.ran === 14) {
+              text(
+                " The biopsy report says malignant. (Sighs) I can read that much. What I can't understand is why every clinic assumes I can use tendstims. I can't! The last dose nearly killed me. Please, what else can you do? ",
+              );
+            }
+            text(' ');
+            if (t.ran === 15) {
+              text(
+                " A doctor in Redhaven confirmed the cancer and told me not to delay treatment. Then he saw my tendstim allergy and referred me here to the CHH. I'm trying to stay calm but frankly I'm terrified. Can you cut it out? ",
+              );
+            }
+            text(' ');
+            if (t.ran === 16) {
+              text(
+                " I work out in the wasteland. I've seen plenty of strange illnesses, but I never expected a cancer diagnosis. The scan picked up a mass, the biopsy confirmed it, and now my tendstim allergy's complicating everything. Can you help me, Doc? ",
+              );
+            }
+            text(' ');
+            if (t.ran === 17) {
+              text(
+                " The company physician says I've got a malignant tumor. Lovely. They'll pay for treatment, but they won't authorize a tendstim because of my allergy. So I'm here to hear what you can offer instead. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 18) {
+              text(
+                " I know tendstims cure this sort of thing for almost everyone. The problem is, I'm not almost everyone. I've had the allergy since childhood, and now I've got a confirmed cancerous mass. Can we do something about it? I know, I must be the most unlucky guy in Ikaanos. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 19) {
+              text(
+                " I brought the scans and the biopsy report. They both point to the same thing: cancer. I was told to find someone who handles non-tendstim cases, since I had a severe reaction years ago. You're my last referral, Doc. Please, help me! ",
+              );
+            }
+            text(' ');
+            if (t.ran === 20) {
+              text(' ');
+              if (s.femevent === true) {
+                text(
+                  'Venerable Doctor, my Master has ordered me to seek treatment. The physicians have confirmed a malignant growth, and my allergy makes tendstims forbidden. My Master expects me restored to health as soon as possible so I can continue my training. I would very much like to oblige him.',
+                );
+              } else {
+                text(
+                  "They found a cancerous mass during a routine checkup. Confirmed it with a biopsy, too. (Sighs, long pause) I'm allergic to tendstims, so the usual cure's off the table. Please tell me there's still something you can do. Please!",
+                );
+              }
+              text(' ');
+            }
+            text(' ');
+          });
+          html(
+            '<br><br>' +
+              ' You can either perform a high-risk operation, administer Oncovex-9, an expensive pre-Severance anti-cancer drug, or attempt treatment using traditional Hakusani medicine.  ',
+          );
+        } else if (s.adpos2 === 1) {
+          text(' ');
+          t.opdirect = true;
+          text(' ');
+          addhours(2);
+          text(' ');
+          s.daycount += 20;
+          text(' You decide to operate on ');
+          show(s.patname, '$patname');
+          html(
+            ', aiming to remove the malignant mass before it can spread further. With tendstims ruled out by a confirmed allergy, surgery offers a direct but very invasive and crude alternative. <br>' +
+              '<br><strong>You:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text("Nurse, prepare the operating room. We're removing the tumor.");
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text("We can't use tendstims here. Surgery is our best option. Nurse. Prepare the room.");
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text("Prep the patient, nurse. I want a clean field. Let's get this bastard out.");
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text("The scans show where we need to work. Let's get started. I think we can cure you, ");
+              show(s.patname, '$patname');
+              text('.');
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text("I'll need the surgical instruments, nurse. We're going after that mass.");
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text("No unnecessary delays. Nurse. Get the anesthetic ready. We're operating right away.");
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text("Nurse, prep the room. We're going in.");
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text('Sterilize the instruments. We need to remove the growth carefully.');
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text(
+                'All right, everyone. Our goal is to take out the mass and preserve healthy tissue. Nurse, prepare the operation room.',
+              );
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text("Take the patient to surgery, nurse. I'll be there shortly.");
+            }
+            text(' ');
+          });
+          html('<br><br>');
+          if (s.chance >= 1) {
+            text(' ');
+            include('Success');
+            html('<br><br> The operation proceeds without complications');
+            if (s.docsev >= 60) {
+              text(', despite the considerable complexity of the procedure');
+            }
+            text(
+              '. You remove the cancerous mass and carefully inspect the surrounding tissue. Follow-up scans reveal no remaining signs of the malignancy, and ',
+            );
+            show(s.patname, '$patname');
+            html(
+              ' is expected to make a full recovery. <br><br> Your <strong>Medical Faculty Reputation (+2)</strong>' +
+                ' has increased! ',
+            );
+            s.docrep += 2;
+            text(' ');
+            if (s.docsev >= 90) {
+              html(
+                '<br><br><div class="green">LEGENDARY OPERATION EFFECT!</div><br>' +
+                  ' The remarkable operation will be discussed in medical circles for years to come.  <br><br>' +
+                  ' Your <strong>Medical Faculty Reputation (+8)</strong> has increased! ',
+              );
+              s.docrep += 8;
+              text(' ');
+            }
+            text(' ');
+            if (s.docneeds <= 9) {
+              text(
+                ' Your decision to operate is questioned, however. The cancer, which later turns out to be a benign cyst, could probably have been treated without surgery using anti-tumor medication or a less invasive approach. ',
+              );
+              if (s.docrep >= 100) {
+                html('<br><br> Your <strong>Medical Faculty Reputation (-1)</strong> has decreased! ');
+                s.docrep -= 1;
+                text(' ');
+              }
+              text('   ');
+            }
+            text(' ');
+          } else {
+            text(' ');
+            include('Fail');
+            html(
+              '<br><br>' +
+                ' Unfortunately, the procedure runs into complications. You struggle to remove the mass safely, and a more experienced surgeon is called in to take over. ',
+            );
+            if (s.docneeds <= 9) {
+              html(
+                '<br><br>' +
+                  ' Your decision to operate is also deemed unnecessary. A course of non-tendstim treatment would probably have been sufficient, without exposing the patient to surgical risks. ',
+              );
+              if (s.docrep >= 10) {
+                html('<br><br> Your <strong>Medical Faculty Reputation (-1)</strong> has decreased! ');
+                s.docrep -= 1;
+                text(' ');
+              }
+              text('   ');
+            }
+            text(' ');
+            if (s.chance <= -30 && t.ranevent <= 5) {
+              html(
+                '<br><br><div class="red"><strong>Disastrous outcome!</strong></div><br>' +
+                  'Serious complications arise during the operation. Despite efforts to control the bleeding and stabilize ',
+              );
+              show(s.patname, '$patname');
+              html(
+                ', the patient suffers a fatal cardiac arrest and dies the operating table. <br><br> Your <strong>' +
+                  'Medical Faculty Reputation (-6)</strong> and <strong>Influence (-400)</strong> have decreased! ',
+              );
+              s.credit -= 400;
+              text(' ');
+              s.docrep -= 6;
+              text(' ');
+            } else {
+              html('<br><br>');
+              if (t.ranevent <= 5) {
+                text(' Thankfully, the patient is successfully treated by the other physician (Dr. ');
+                show(t.docname, '_docname');
+                text(') and will later make a full recovery. ');
+              } else {
+                text(' Even if the senior physician is able to stabilize the botched operation, ');
+                show(s.patname, '$patname');
+                text(' will later die from ');
+                if (s.femevent === true) {
+                  text('her');
+                } else {
+                  text('his');
+                }
+                text(' cancer.  ');
+              }
+              text(' ');
+            }
+            text(' ');
+          }
+          html('<br><br><strong>Operation costs:</strong>');
+          el('div', { class: 'red' }, () => {
+            text('-$');
+            if (s.docsev >= 75) {
+              text('50,000');
+            } else {
+              text('25,000');
+            }
+            text('.');
+          });
+          if (s.docsev >= 75) {
+            text(' ');
+            s.doccash -= 50000;
+            text(' ');
+          } else {
+            text(' ');
+            s.doccash -= 25000;
+            text(' ');
+          }
+        } else if (s.adpos2 === 2) {
+          html(
+            ' You prescribe a costly course of pre-Severance anti-cancer medication, <strong>Oncovex-9</strong>' +
+              ", designed in the 2160s to destroy malignant cells without relying on tendstim nanites. You carefully review the patient's allergy before beginning treatment. <br>" +
+              '<br>',
+          );
+          if (s.docneeds <= 19) {
+            text(
+              ' The drug works rapidly, and subsequent scans the next day will show that the mass is shrinking away. The outcome is excellent, although the expensive formulation appears excessive for this particular cancer; a cheaper, less aggressive treatment would probably have sufficed. ',
+            );
+          } else if (s.docneeds <= 29) {
+            text(
+              ' The administered medicine proves to be highly effective. The malignant mass steadily shrinks and follow-up tests will later confirm that the cancer is more or less gone. With no further treatment required, ',
+            );
+            show(s.patname, '$patname');
+            html(' eventually makes a full recovery. <br><br>');
+            el('strong', {}, () => {
+              show(s.patname, '$patname');
+              text(':');
+            });
+            text(' ');
+            el('em', {}, () => {
+              text(' ');
+              if (t.ranevent === 1) {
+                text("No tendstims, right? Good. I don't want another reaction.");
+              }
+              text(' ');
+              if (t.ranevent === 2) {
+                text("That's expensive stuff, Doc. But if it works, I'm not complaining.");
+              }
+              text(' ');
+              if (t.ranevent === 3) {
+                text("The scan looks clear? That's the best news I've heard in months.");
+              }
+              text(' ');
+              if (t.ranevent === 4) {
+                text("So the medicine will probably do it? I won't need an operation? Thank you!");
+              }
+              text(' ');
+              if (t.ranevent === 5) {
+                text('I was afraid the allergy left me with no options. What a relief.');
+              }
+              text(' ');
+              if (t.ranevent === 6) {
+                text("I'll follow the treatment schedule exactly, Doctor.");
+              }
+              text(' ');
+              if (t.ranevent === 7) {
+                text("I never thought I'd be this happy about a medical bill.");
+              }
+              text(' ');
+              if (t.ranevent === 8) {
+                text("You mean the mass is gone? Completely? That's incredible.");
+              }
+              text(' ');
+              if (t.ranevent === 9) {
+                text("I'm feeling more like myself already. Thank you, Doc.");
+              }
+              text(' ');
+              if (t.ranevent === 10) {
+                text('Please tell the nurses how grateful I am. All of you.');
+              }
+              text(' ');
+            });
+            html('<br><br> Your <strong>Medical Faculty Reputation (+1)</strong> has increased! ');
+            s.docrep += 1;
+            text(' ');
+          } else {
+            html(
+              ' Unfortunately, the malignancy proves resistant to the only non-nanite option available,  the pre-Severance anti-cancer medicine known as <strong>' +
+                'Oncovex-9</strong>. With the mass still present, ',
+            );
+            show(s.patname, '$patname');
+            text(
+              " is later referred to a senior surgeon, who performs the necessary operation. You never get to know the patient's outcome. ",
+            );
+            if (s.docrep >= 10) {
+              html('<br><br> Your <strong>Medical Faculty Reputation (-1)</strong> has decreased! ');
+              s.docrep -= 1;
+              text(' ');
+            }
+            text('   ');
+          }
+          html('<br><br><strong>Treatment cost:</strong><div class="red">-$6,000.</div>');
+          s.doccash -= 6000;
+        } else if (s.adpos2 === 3) {
+          html(
+            ' You decide to try an inexpensive course of traditional herbal remedies, combining several locally available extracts known or rumored to suppress abnormal cell growth. This includes various tinctures of native Raanic flora. The approach is far less costly than Oncovex-9, though its effectiveness is uncertain. <br>' +
+              '<br>',
+          );
+          if (s.docneeds <= 9) {
+            text(' ');
+            el('strong', {}, () => {
+              show(s.patname, '$patname');
+              text(':');
+            });
+            text(' ');
+            el('em', {}, () => {
+              text(' ');
+              if (t.ranevent === 1) {
+                text("Herbs? For cancer? Thank you, Doctor. I hope they'll work.");
+              }
+              text(' ');
+              if (t.ranevent === 2) {
+                text('I never expected a treatment this cheap. Alright. Fingers crossed.');
+              }
+              text(' ');
+              if (t.ranevent === 3) {
+                text("May The Moons stand at my side. I'll be back later for a checkup, Doc. Thank you.");
+              }
+              text(' ');
+              if (t.ranevent === 4) {
+                text("I was sure I'd need surgery. This is quite a surprise. Let's hope they work.");
+              }
+              text(' ');
+              if (t.ranevent === 5) {
+                text("I'll keep the follow-up appointment, Doc. Don't worry.");
+              }
+              text(' ');
+              if (t.ranevent === 6) {
+                text("Herbs? My family won't believe it. I'm going straight home to tell them.");
+              }
+              text(' ');
+              if (t.ranevent === 7) {
+                text(
+                  "I've spent days worrying about tendstims. And now this! I really hope they work. Haal-wood Chaga? Hmm…",
+                );
+              }
+              text(' ');
+              if (t.ranevent === 8) {
+                text("I admit, I have my doubts about these herbs. But if you say they work, doc. I'll trust you.");
+              }
+              text(' ');
+              if (t.ranevent === 9) {
+                text(
+                  "To think I almost spent a fortune on treatment elsewhere. I'll be back later for a check-up, Doc. Thanks.",
+                );
+              }
+              text(' ');
+              if (t.ranevent === 10) {
+                text("You've given me a second chance, Doctor. Thank you.");
+              }
+              text(' ');
+            });
+            html(
+              '<br><br>' +
+                ' Early examinations suggest that the herbal treatment is having an unusually strong effect. Over the following days, the malignant mass regresses until follow-up scans show no trace of it. ',
+            );
+            show(s.patname, '$patname');
+            html(
+              ' recovers without the need for expensive drugs or surgery. <br><br> Your <strong>' +
+                'Medical Faculty Reputation (+1)</strong> has increased! ',
+            );
+            s.docrep += 1;
+            text(' ');
+          } else if (s.docneeds <= 29) {
+            text(' The herbal remedies seem to ease some of ');
+            show(s.patname, '$patname');
+            text(
+              "'s symptoms, but the cancerous mass remains. With no convincing sign of regression, your patient will need to return for more effective treatment later. ",
+            );
+          } else {
+            text(' ');
+            el('strong', {}, () => {
+              show(s.patname, '$patname');
+              text(':');
+            });
+            text(' ');
+            el('em', {}, () => {
+              text(' ');
+              if (t.ranevent === 1) {
+                text("Haal-Chaga? You think it'll work? Alright. I trust you, Doc.");
+              }
+              text(' ');
+              if (t.ranevent === 2) {
+                text(
+                  "Finger's crossed for this one. Hmm… Haal-Chaga? Interesting. I'm just happy I don't have to do surgery.",
+                );
+              }
+              text(' ');
+              if (t.ranevent === 3) {
+                text(
+                  'Praise the Moons I don’t need surgery. That was my greatest fear. Having to be cut open… Thanks, doc.',
+                );
+              }
+              text(' ');
+              if (t.ranevent === 4) {
+                text("I was sure I'd need surgery. This is quite a surprise. Let's hope it works.");
+              }
+              text(' ');
+              if (t.ranevent === 5) {
+                text(
+                  "I'll keep the follow-up appointment, Doc. Don't worry. I'm feeling better already just by holding this lump of Chaga.",
+                );
+              }
+              text(' ');
+              if (t.ranevent === 6) {
+                text("Herbs? That's great! I'm glad it wasn't as severe as I thought.");
+              }
+              text(' ');
+              if (t.ranevent === 7) {
+                text("Alright. Let's hope this works. Thanks, Doc.");
+              }
+              text(' ');
+              if (t.ranevent === 8) {
+                text("Thank you. I'm so happy I don’t have to do surgery.");
+              }
+              text(' ');
+              if (t.ranevent === 9) {
+                text('Alright. Fingers crossed the wonders of Raana will help me recover. See you later, Doc.');
+              }
+              text(' ');
+              if (t.ranevent === 10) {
+                text("You've given me a second chance, Doctor. Thank you. I'm so happy I don’t have to do surgery.");
+              }
+              text(' ');
+            });
+            html(
+              '<br><br>' +
+                ' Unfortunately, later scans show the herbal preparations have no meaningful effect on the malignancy. The cancer persists and ',
+            );
+            show(s.patname, '$patname');
+            text(
+              " needs to undergo surgery at the hands of another physician. Your former patient's outcome is unknown. ",
+            );
+            if (s.docrep >= 10) {
+              html('<br><br> Your <strong>Medical Faculty Reputation (-2)</strong> has decreased! ');
+              s.docrep -= 2;
+              text(' ');
+            }
+            text('   ');
+          }
+          html('<br><br><strong>Treatment cost:</strong><div class="red">-$200.</div>');
+          s.doccash -= 200;
+        }
+        text('  ');
+      }
+      text('   ');
+      if (s.docevent1 === 4) {
+        text(' ');
+        t.act1 = 'experimental medicine';
+        text(' ');
+        t.act2 = 'expensive medicine';
+        text(' ');
+        t.act3 = 'basic medicine';
+        text(' ');
+        if (s.adpos2 === 0) {
+          text(' ');
+          if (t.ranevent === 1) {
+            text(
+              "Just after chugging down your second cup of CHH's pristine café latte, a visibly exhausted patient enters your examination room, moving slowly and occasionally leaning against the furniture for support. The nurse informs you that the patient has been experiencing persistent symptoms of an unidentified illness.",
+            );
+            s.stampoints += 1;
+          }
+          text(' ');
+          if (t.ranevent === 2) {
+            text(
+              'A patient is brought in by two concerned relatives after spending several days confined to bed. Despite receiving basic treatment at a local clinic, the symptoms have continued to worsen.',
+            );
+          }
+          text(' ');
+          if (t.ranevent === 3) {
+            text(
+              'You are approached by a pale, sweating patient who complains of feeling increasingly unwell. A preliminary examination suggests an illness that may require more specialized treatment.',
+            );
+          }
+          text(' ');
+          if (t.ranevent === 4) {
+            text('A patient arrives from ');
+            show(t.wheredist, '_wheredist');
+            text(
+              ', carrying a referral from a small neighborhood clinic. The attending physician suspects a serious disease and has recommended immediate examination at Crystal Heights Hospital.',
+            );
+          }
+          text(' ');
+          if (t.ranevent === 5) {
+            text(
+              "A well-dressed patient enters your examination room, accompanied by a worried family member. You learn that several private physicians have already been consulted - but none have managed to improve the patient's condition.",
+            );
+          }
+          text(' ');
+          if (t.ranevent === 6) {
+            text(
+              'A nurse escorts a visibly weakened patient into your office. The patient has reportedly suffered from recurring fever, fatigue and other troubling symptoms for several weeks.',
+            );
+          }
+          text(' ');
+          if (t.ranevent === 7) {
+            text('A patient from ');
+            show(t.wheredist, '_wheredist');
+            text(
+              ' arrives after collapsing at work earlier today. Although conscious and able to walk, the patient appears exhausted and complains of persistent aches and an unusual feeling of weakness.',
+            );
+          }
+          text(' ');
+          if (t.ranevent === 8) {
+            text('You receive a patient who recently returned from an extended journey through ');
+            show(t.wildlands, '_wildlands');
+            text(
+              '. Since returning to Ikaanos, the patient has developed several unexplained symptoms that have gradually become more severe.',
+            );
+          }
+          text(' ');
+          if (t.ranevent === 9) {
+            text(
+              'A nervous patient enters your examination room clutching a collection of medical reports. Several tests have already been performed, and the patient appears deeply concerned about the suspected diagnosis.',
+            );
+          }
+          text(' ');
+          if (t.ranevent === 10) {
+            text(
+              'A patient is brought in from another hospital department after ordinary medication failed to produce any improvement. The nurses have requested your assistance in evaluating the underlying illness and determining an appropriate treatment.',
+            );
+          }
+          html('<br><br><strong>Patient:</strong> ');
+          el('em', {}, () => {
+            text(' ');
+            if (t.ran === 1) {
+              text(' They finally put a name to it, Doctor. ');
+              show(t.disease, '_disease');
+              text(". I've had a fever for days and my whole body aches. Is there anything you can do? ");
+            }
+            text(' ');
+            if (t.ran === 2) {
+              text(
+                ' I thought I was coming down with an ordinary fever. Then the itching started and now I can barely sleep. The test says ',
+              );
+              show(t.disease, '_disease');
+              text(". That's not something I wanted to hear, Doc. ");
+            }
+            text(' ');
+            if (t.ran === 3) {
+              text(
+                ' My family dragged me to a clinic after I collapsed at work. They ran a few tests and diagnosed me with ',
+              );
+              show(t.disease, '_disease');
+              text(". I don't feel well at all. Please tell me this is treatable. ");
+            }
+            text(' ');
+            if (t.ran === 4) {
+              text(
+                " These strange red patches keep appearing on my skin. They fade, then come back somewhere else. The physician says it's ",
+              );
+              show(t.disease, '_disease');
+              text(
+                ", but he wouldn't tell me much more. Should I be worried? I also got fever, muscle cramps… The whole list. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 5) {
+              text(
+                " I've been running a high fever since last week. One moment I'm freezing, the next I'm sweating through my clothes. They confirmed I had ",
+              );
+              show(t.disease, '_disease');
+              text(' yesterday. What are my options? ');
+            }
+            text(' ');
+            if (t.ran === 6) {
+              text(
+                ' Hey, doc. (Coughs) A few days ago, my muscles started aching and I felt terribly weak. The local physician said I got ',
+              );
+              show(t.disease, '_disease');
+              text(' and sent me here to you. You got any medicine? ');
+            }
+            text(' ');
+            if (t.ran === 7) {
+              text(
+                " Look at my arms, Doc. These marks weren't here three days ago. And everything hurts, even when I'm resting. They say I've got ",
+              );
+              show(t.disease, '_disease');
+              text('. Can you help me get rid of it? ');
+            }
+            text(' ');
+            if (t.ran === 8) {
+              text(
+                " I was supposed to leave Ikaanos this morning. Instead I'm here with a fever and a diagnosis I can barely pronounce. ",
+              );
+              show(t.disease, '_disease');
+              text(", apparently. I don't suppose that's good news? ");
+            }
+            text(' ');
+            if (t.ran === 9) {
+              text(
+                " My head's been pounding, I've got these odd rashes, and I can hardly get through a normal day. The doctor in Westside confirmed ",
+              );
+              show(t.disease, '_disease');
+              text('. Said I needed proper treatment. ');
+            }
+            text(' ');
+            if (t.ran === 10) {
+              text(
+                " I've been feeling miserable for nearly two weeks. Sore all over, barely any appetite, and the fever won't go away. The scans and blood work point to ",
+              );
+              show(t.disease, '_disease');
+              text('. What now? Will I die? ');
+              if (s.lossroll <= 4) {
+                text('I got two kids to feed!');
+              }
+              text(' ');
+            }
+            text(' ');
+            if (t.ran === 11) {
+              text(
+                " I was hoping it would clear up on its own, but the itching's driving me mad. Now I've got a fever as well. The clinic says it's ",
+              );
+              show(t.disease, '_disease');
+              text(" and that I shouldn't put off treatment. ");
+            }
+            text(' ');
+            if (t.ran === 12) {
+              text(
+                " Doc, I don't care what it costs. I just want to stop feeling like this. Some of my relatives think it's ",
+              );
+              show(t.disease, '_disease');
+              text(" and I've been getting worse ever since. ");
+            }
+            text(' ');
+            if (t.ran === 13) {
+              text(
+                " I started feeling weak during one of my patrols and could barely hold my equipment by the end. Our medical officer says it's ",
+              );
+              show(t.disease, '_disease');
+              text(
+                ". I've been ordered to get treatment. The SG pays CHH good money so I expect the best type of medicine available, okay? ",
+              );
+            }
+            text(' ');
+            if (t.ran === 14) {
+              text(
+                " I can't remember the last time I slept through the night. The aches, the fever, the itching... it's relentless. Please help! Feels like I'm dying here. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 15) {
+              text(' A so-called physician in Redhaven gave me the diagnosis this morning. ');
+              show(t.disease, '_disease');
+              text(
+                ". He mentioned several treatments but couldn't say which was best. I'd rather hear it from a specialist. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 16) {
+              text(
+                " I spend a lot of time outside the city. I've caught my share of strange illnesses but nothing like this. One of your nurses ran tests and confirmed ",
+              );
+              show(t.disease, '_disease');
+              text(". Am I going to recover, Doctor? I don't want to die! ");
+            }
+            text(' ');
+            if (t.ran === 17) {
+              text(' My employer insisted on a medical examination after I missed several shifts. Apparently I have ');
+              show(t.disease, '_disease');
+              text(
+                ". Wonderful. The fever's bad enough but now my joints are starting to ache too. Feels like my whole Moon-damned body is falling apart. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 18) {
+              text(
+                ' It began with a little itching. Then came the rashes, the exhaustion and now… a dreadful fever. The diagnosis is ',
+              );
+              show(t.disease, '_disease');
+              text(". (Exhausted sigh) I've been told you deal with difficult cases here at CHH. ");
+            }
+            text(' ');
+            if (t.ran === 19) {
+              text(" Your nurse just came back with the test results, Doctor. Everything's in there. They say it's ");
+              show(t.disease, '_disease');
+              text(". I'm not sure how serious it is but I feel worse every morning and I'm getting frightened. ");
+            }
+            text(' ');
+            if (t.ran === 20) {
+              text(' ');
+              if (s.femevent === true) {
+                text(
+                  'Most esteemed Doctor, my Master sent me here after I developed a terrible fever and a terrible rash. The household physician has diagnosed me with ',
+                );
+                show(t.disease, '_disease');
+                text(
+                  '. I would be most grateful for your assistance. Master wants me back on all fours, strong and ready to take… on the hardships of his household.',
+                );
+              } else {
+                text('I was diagnosed with ');
+                show(t.disease, '_disease');
+                text(
+                  " after several days of fever and muscle pain. The rash keeps spreading, and I can hardly rest. They sent me here because the usual treatments aren't working. Can you help me, Doc?",
+                );
+              }
+              text(' ');
+            }
+            text(' ');
+          });
+          text('  ');
+        } else if (s.adpos2 === 1) {
+          text(' ');
+          addhours(1);
+          text(' ');
+          s.daycount += 10;
+          text(' You decide to treat ');
+          show(s.patname, '$patname');
+          text("'s ");
+          show(t.disease, '_disease');
+          text(" with an experimental drug, hoping it'll flush the disease out of ");
+          if (s.femevent === true) {
+            text('her');
+          } else {
+            text('his');
+          }
+          html(
+            ' systems. The compounds have shown promise in limited trials but their unpredictable effects make this a somewhat dangerous choice. You arrange for close monitoring throughout the treatment. <br>' +
+              '<br><strong>You:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text(
+                "Nurse, prepare the experimental compounds. We'll begin under observation. Shouldn't take more than 30 minutes before we see the results.",
+              );
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text(
+                "Check the patient's vitals. I want continuous monitoring once we start. Won't take long before we see the results.",
+              );
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text("Let's see what this formulation can do.");
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text("Nurse. Start with the prescribed dose. We'll monitor this closely.");
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text(
+                "This is an unproven treatment but I'm sure it'll rid you of the disease. Nurse, make sure everything is prepared.",
+              );
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text('Alright, nurse, administer this dosage right away. We should see the first results shortly.');
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text('Watch for any unexpected reactions. I want to know immediately.');
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text('All right, ');
+              show(s.patname, '$patname');
+              text(". We're going to try something more aggressive.");
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text('Nurse, prepare the infusion and arrange a monitoring station.');
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text("Let's proceed carefully. These compounds can be as dangerous as the disease itself.");
+            }
+            text(' ');
+          });
+          html('<br><br>');
+          if (s.chance >= 1) {
+            text(' ');
+            include('Success');
+            html('<br><br> The experimental treatment goes remarkably well');
+            if (s.docsev >= 60) {
+              text(", despite the patient's severe condition and the considerable risks involved");
+            }
+            text('. The symptoms of ');
+            show(t.disease, '_disease');
+            text(
+              ' begin to subside as the new compounds take effect and subsequent tests confirm that the disease is retreating. ',
+            );
+            show(s.patname, '$patname');
+            html(
+              ' is expected to recover fully. <br><br> Your <strong>Medical Faculty Reputation (+2)</strong>' +
+                ' has increased! ',
+            );
+            s.docrep += 2;
+            text(' ');
+            if (s.docneeds >= 90) {
+              html(
+                '<br><br><div class="green">LEGENDARY TREATMENT EFFECT!</div><br>' +
+                  ' Your successful use of an unproven therapy against an exceptionally difficult case of ',
+              );
+              show(t.disease, '_disease');
+              html(
+                ' attracts considerable attention in medical circles. The results will most likely influence future treatment protocols. <br>' +
+                  '<br> Your <strong>Medical Faculty Reputation (+8)</strong> has increased! ',
+              );
+              s.docrep += 8;
+              text(' ');
+            }
+            text(' ');
+            if (s.docneeds <= 19) {
+              html(
+                '<br><br>' +
+                  ' Unfortunately, your decision to employ an experimental drug is later questioned. This relatively mild case of ',
+              );
+              show(t.disease, '_disease');
+              text(
+                ' could almost certainly have been managed with basic medicine, without exposing the patient to such serious risks. ',
+              );
+              if (s.docrep >= 100) {
+                html('<br><br> Your <strong>Medical Faculty Reputation (-2)</strong> has decreased! ');
+                s.docrep -= 2;
+                text(' ');
+              }
+              text(' ');
+            }
+            text(' ');
+          } else {
+            text(' ');
+            include('Fail');
+            html('<br><br> The experimental regimen fails to control ');
+            show(t.disease, '_disease');
+            text('. ');
+            show(s.patname, '$patname');
+            text(
+              ' develops a troubling reaction to the compounds and a senior physician has to intervene to discontinue the treatment and stabilize the patient. ',
+            );
+            if (s.docneeds <= 19) {
+              html('<br><br> The decision to expose ');
+              show(s.patname, '$patname');
+              text(
+                ' to an experimental drug is also deemed unnecessary. A conventional course of basic medicine would likely have been sufficient. ',
+              );
+              if (s.docrep >= 10) {
+                html('<br><br> Your <strong>Medical Faculty Reputation (-1)</strong> has decreased! ');
+                s.docrep -= 1;
+                text(' ');
+              }
+              text(' ');
+            }
+            text(' ');
+            if (s.chance <= -40 && t.ranevent <= 5) {
+              html(
+                '<br><br><div class="red">Disastrous outcome!</div><br>' +
+                  ' Shortly after administration, the experimental compounds trigger a catastrophic systemic reaction. The medical team fights to stabilize ',
+              );
+              show(s.patname, '$patname');
+              html(
+                ", but the patient's organs begin to fail. Despite every effort, your patient suffers a fatal cardiac arrest and dies. <br>" +
+                  '<br> Your <strong>Medical Faculty Reputation (-5)</strong> and <strong>Influence (-600)</strong>' +
+                  ' have decreased! ',
+              );
+              s.credit -= 600;
+              text(' ');
+              s.docrep -= 5;
+              text(' ');
+            }
+            text(' ');
+          }
+          html('<br><br><strong>Experimental drug costs:</strong>');
+          el('div', { class: 'red' }, () => {
+            text('-$');
+            if (s.docsev >= 75) {
+              s.doccash -= 10000;
+              text('10,000');
+            } else {
+              s.doccash -= 5000;
+              text('5,000');
+            }
+            text('.');
+          });
+        } else if (s.adpos2 === 2) {
+          text(' You prescribe an expensive course of medicine specifically selected to combat ');
+          show(t.disease, '_disease');
+          html(
+            '. The treatment uses carefully refined compounds and requires close follow-up, but it avoids the uncertainty associated with experimental drugs. <br>' +
+              '<br>',
+          );
+          if (s.docneeds <= 19) {
+            text(' It later turns out that the medicine has an excellent effect. ');
+            show(s.patname, '$patname');
+            html(
+              "'s fever begins to fall and the discomfort slowly eases.  <br><br>" +
+                ' The costly prescription was more than this mild case required, however; basic medicine would probably have worked just as well. ',
+            );
+          } else if (s.docneeds <= 79) {
+            text(' The prescribed medicine works as intended. Over the next several days, ');
+            show(s.patname, '$patname');
+            text(
+              "'s symptoms diminish and laboratory results show steady improvement. The course successfully brings ",
+            );
+            show(t.disease, '_disease');
+            html(' under control, allowing your patient to make a full recovery. <br><br>');
+            el('strong', {}, () => {
+              show(s.patname, '$patname');
+              text(':');
+            });
+            text(' ');
+            el('em', {}, () => {
+              text(' ');
+              if (t.ranevent === 1) {
+                text("The fever's finally coming down. Thank you, Doctor.");
+              }
+              text(' ');
+              if (t.ranevent === 2) {
+                text("That's expensive medicine, but I'm glad we went with it.");
+              }
+              text(' ');
+              if (t.ranevent === 3) {
+                text('I can already feel some of the strength coming back.');
+              }
+              text(' ');
+              if (t.ranevent === 4) {
+                text("So the tests are looking better? That's a relief.");
+              }
+              text(' ');
+              if (t.ranevent === 5) {
+                text("I'll follow the instructions exactly, Doc. Don't worry.");
+              }
+              text(' ');
+              if (t.ranevent === 6) {
+                text("It's wonderful to wake up without feeling utterly miserable.");
+              }
+              text(' ');
+              if (t.ranevent === 7) {
+                text('I was starting to think this would never end. Thank you.');
+              }
+              text(' ');
+              if (t.ranevent === 8) {
+                text('No more itching? I almost forgot what that felt like!');
+              }
+              text(' ');
+              if (t.ranevent === 9) {
+                text("I don't mind the bill if it means I'm getting better.");
+              }
+              text(' ');
+              if (t.ranevent === 10) {
+                text("Please thank the nurses for me, Doctor. They've been wonderful.");
+              }
+              text(' ');
+            });
+            html('<br><br> Your <strong>Medical Faculty Reputation (+1)</strong> has increased! ');
+            s.docrep += 1;
+            text(' ');
+          } else {
+            text(' Unfortunately, ');
+            show(t.disease, '_disease');
+            text(
+              ' proves resistant to the prescribed medicine. The fever and other symptoms persist despite the expensive course and ',
+            );
+            show(s.patname, '$patname');
+            text(
+              " is eventually referred to a specialist for a more aggressive treatment. You never learn the patient's final outcome. ",
+            );
+            if (s.docrep >= 10) {
+              html('<br><br> Your <strong>Medical Faculty Reputation (-1)</strong> has decreased! ');
+              s.docrep -= 1;
+              text(' ');
+            }
+            text(' ');
+          }
+          html('<br><br><strong>Treatment cost:</strong><div class="red">-$1,000.</div>');
+          s.doccash -= 1000;
+        } else if (s.adpos2 === 3) {
+          text(' You prescribe a course of basic medicine to relieve ');
+          show(s.patname, '$patname');
+          html(
+            "'s symptoms and help the body overcome the disease. It's an inexpensive and familiar approach, although its effectiveness depends heavily on how advanced the illness has become. <br>" +
+              '<br>',
+          );
+          if (s.docneeds <= 9) {
+            text(' ');
+            el('strong', {}, () => {
+              show(s.patname, '$patname');
+              text(':');
+            });
+            text(' ');
+            el('em', {}, () => {
+              text(' ');
+              if (t.ranevent === 1) {
+                text("Just these tablets? All right. I'll take them as instructed.");
+              }
+              text(' ');
+              if (t.ranevent === 2) {
+                text('Thank the Moons. I was afraid this would cost a fortune.');
+              }
+              text(' ');
+              if (t.ranevent === 3) {
+                text("If this brings my fever down, I'll be eternally grateful.");
+              }
+              text(' ');
+              if (t.ranevent === 4) {
+                text("So there's no need for anything stronger? Good to hear, Doc.");
+              }
+              text(' ');
+              if (t.ranevent === 5) {
+                text("I'll come back for the follow-up. You have my word.");
+              }
+              text(' ');
+              if (t.ranevent === 6) {
+                text("I really hope the itching stops soon. It's been unbearable.");
+              }
+              text(' ');
+              if (t.ranevent === 7) {
+                text("Nothing fancy, then? Well, I'm not complaining.");
+              }
+              text(' ');
+              if (t.ranevent === 8) {
+                text("I'll take it easy for a few days, Doctor. Thank you.");
+              }
+              text(' ');
+              if (t.ranevent === 9) {
+                text('My family will be relieved to hear this. Thanks, Doc.');
+              }
+              text(' ');
+              if (t.ranevent === 10) {
+                text("A simple prescription sounds wonderful after the week I've had.");
+              }
+              text(' ');
+            });
+            html('<br><br> The initial response is encouraging! ');
+            show(s.patname, '$patname');
+            text("'s fever subsides, the aches and skin irritation gradually fade and follow-up tests confirm that ");
+            show(t.disease, '_disease');
+            html(
+              ' has cleared. Your patient recovers without requiring more expensive medication. <br><br>' +
+                ' Your <strong>Medical Faculty Reputation (+1)</strong> has increased! ',
+            );
+            s.docrep += 1;
+            text(' ');
+          } else if (s.docneeds <= 29) {
+            text(' The basic medicine provides some relief from the fever and discomfort but it fails to bring ');
+            show(t.disease, '_disease');
+            text(' under control. ');
+            show(s.patname, '$patname');
+            text(' will need to return for a stronger prescription or seek treatment elsewhere. ');
+          } else {
+            text(' ');
+            el('strong', {}, () => {
+              show(s.patname, '$patname');
+              text(':');
+            });
+            text(' ');
+            el('em', {}, () => {
+              text(' ');
+              if (t.ranevent === 1) {
+                text('You really think this will be enough, Doc? I feel awful.');
+              }
+              text(' ');
+              if (t.ranevent === 2) {
+                text("All right... I'll try it. I just hope the fever breaks.");
+              }
+              text(' ');
+              if (t.ranevent === 3) {
+                text("I was expecting something stronger… But you're the doctor.");
+              }
+              text(' ');
+              if (t.ranevent === 4) {
+                text("I'll do as you say. Just tell me what to watch out for.");
+              }
+              text(' ');
+              if (t.ranevent === 5) {
+                text("I suppose it's worth a try. (Looks at medicine) Are these… pre-Severance?");
+              }
+              text(' ');
+              if (t.ranevent === 6) {
+                text("I'm worried it's getting worse. I'll come back if it does.");
+              }
+              text(' ');
+              if (t.ranevent === 7) {
+                text("These pills look really old. Let's hope they got some punch to them. ");
+              }
+              text(' ');
+              if (t.ranevent === 8) {
+                text("I hope you're right about this, Doctor. I really do.");
+              }
+              text(' ');
+              if (t.ranevent === 9) {
+                text('My muscles still ache terribly. How long until these start working?');
+              }
+              text(' ');
+              if (t.ranevent === 10) {
+                text("Thanks, Doc. I'll be back if there's no improvement.");
+              }
+              text(' ');
+            });
+            html('<br><br> Unfortunately, the basic medicine has little effect on ');
+            show(t.disease, '_disease');
+            text('. ');
+            show(s.patname, '$patname');
+            text(
+              "'s condition continues to deteriorate and the patient is later admitted for intensive treatment under another physician. You never learn whether the intervention succeeds. ",
+            );
+            if (s.docrep >= 10) {
+              html('<br><br> Your <strong>Medical Faculty Reputation (-2)</strong> has decreased! ');
+              s.docrep -= 2;
+              text(' ');
+            }
+            text(' ');
+          }
+          html(' <strong>Treatment cost:</strong><div class="red">-$100.</div>');
+          s.doccash -= 100;
+        }
+        text('  ');
+      }
+      text('   ');
+      if (s.docevent1 === 5) {
+        text(' ');
+        t.act2 = 'Astrah bot';
+        text(' ');
+        t.act3 = 'first aid';
+        text(' ');
+        if (s.adpos2 === 0) {
+          html(
+            " After finishing your first morning coffee, you're approached by a nurse who informs you that a patient of considerable social standing has arrived for treatment. <br>" +
+              '<br><strong>Nurse:</strong> ',
+          );
+          el('em', {}, () => {
+            if (s.lossroll <= 2) {
+              text('(Yawns from tiredness)');
+            }
+            text(' ');
+            if (t.ran === 1) {
+              text(' Your patient here is Lord ');
+              show(s.patname2, '$patname2');
+              text(
+                ', Doctor, and he demands your full attention. The household guards found the noble lying unconscious among the rose gardens, with what appears to be a gunshot wound. Nobody seems willing to explain how it happened. ',
+              );
+            }
+            text(' ');
+            if (t.ran === 2) {
+              text(' They brought Lord ');
+              show(s.patname2, '$patname2');
+              text(
+                ' in from a private hunting estate. Apparently there was an accident during a shooting party. The servants say the patient collapsed before help could arrive.  ',
+              );
+            }
+            text(' ');
+            if (t.ran === 3) {
+              text(
+                " The family's carriage overturned on the way back from a banquet. The other passengers escaped with bruises, but Lord ",
+              );
+              show(s.patname2, '$patname2');
+              text(" here was found beneath the wreckage and hasn't regained consciousness. ");
+            }
+            text(' ');
+            if (t.ran === 4) {
+              text(' According to the household staff, Lord ');
+              show(s.patname2, '$patname2');
+              text(
+                ' fell from an upper balcony during a reception. The family insists it was an accident, but the guards have been questioning everyone who attended. ',
+              );
+            }
+            text(' ');
+            if (t.ran === 5) {
+              text(' A servant discovered Lord ');
+              show(s.patname2, '$patname2');
+              text(
+                " unconscious at the bottom of the grand staircase. There are signs of serious trauma, Doctor, and the patient's breathing is very shallow. I think we need to operate. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 6) {
+              text(
+                ' His Lordship was attending a private gathering at a country manor when a dispute broke out. By the time the guards intervened, Sir ',
+              );
+              show(s.patname2, '$patname2');
+              text(' was lying motionless on the marble floor. ');
+            }
+            text(' ');
+            if (t.ran === 7) {
+              text(' An armed intruder reportedly entered Lord ');
+              show(s.patname2, '$patname2');
+              text(
+                "'s estate just before dawn. His Lordship was found in the study shortly afterward, badly injured and unresponsive. The family is demanding discretion… ",
+              );
+            }
+            text(' ');
+            if (t.ran === 8) {
+              text(' (Nods) Doctor. They say Lord ');
+              show(s.patname2, '$patname2');
+              text(
+                " was riding through the family grounds when the mount panicked. His Lordship was thrown against a stone wall. We've managed to stabilize the vital signs, but only just... We need to operate. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 9) {
+              text(' Doctor. This is Lord ');
+              show(s.patname2, '$patname2');
+              text(". He was climbing a tree and fell badly when he lost his grip. It's bad. Really bad. ");
+            }
+            text(' ');
+            if (t.ran === 10) {
+              text(
+                " Doctor. This patient was discovered unconscious out on his estates. The attendants noticed substantial injuries, but none of them saw what happened. The household physician sent his Lordship here immediately. Could've been wrool cats, feral denaar addicts… ",
+              );
+            }
+            text(' ');
+            if (t.ran === 11) {
+              text(' This is Lord ');
+              show(s.patname2, '$patname2');
+              text(
+                ". His personal security detail claims there was an assassination attempt. I can't confirm that, Doctor, but his Lordship has sustained serious injuries and hasn't responded to us at all. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 12) {
+              text(' This is Lord ');
+              show(s.patname2, '$patname2');
+              text(
+                ". They were hosting a fencing exhibition at the mansion. Something went terribly wrong and his Lordship collapsed in front of the guests. The family's doctor says the damage may be far worse than it looks. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 13) {
+              text(' ');
+              show(s.patname, '$patname');
+              text(
+                " was found beneath a collapsed section of his estate's old observatory. The workers managed to free the patient but consciousness never returned. We may be dealing with internal injuries, Doctor. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 14) {
+              text(' A private boat struck something on its way to the family retreat in the Red River Basin. ');
+              show(s.patname, '$patname');
+              text(
+                ' was thrown across the cabin. The other passengers are fine but your patient is in critical condition. He was taken here by carriage as quickly as possible.  ',
+              );
+            }
+            text(' ');
+            if (t.ran === 15) {
+              text(' The household steward says ');
+              show(s.patname, '$patname');
+              text(
+                " was injured during an argument with a visiting dignitary. That's all he'll tell me. Whatever happened, we need to act quickly, Doctor. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 16) {
+              text(' An old pre-Severance drone malfunctioned during a garden demonstration. Witnesses say it struck ');
+              show(s.patname, '$patname');
+              text(' with considerable force. The patient lost consciousness almost immediately. ');
+            }
+            text(' ');
+            if (t.ran === 17) {
+              text(' They found ');
+              show(s.patname, '$patname');
+              text(
+                " near the estate's ceremonial gates after hearing gunfire. The guards are refusing to discuss the incident but the injuries are clearly severe. He needs an operation right away, Docyor. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 18) {
+              text(' According to the servants, ');
+              show(s.patname, '$patname');
+              text(
+                " was inspecting the family's underground vault when part of the passage gave way. We don't know how long the patient was trapped before being rescued. He has suffered severe bodily trauma, Doctor. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 19) {
+              text(
+                ' The family was returning from an exclusive gathering outside Ikaanos when their convoy was attacked. ',
+              );
+              show(s.patname, '$patname');
+              text(' was the only passenger brought here unconscious. The security chief insists we keep this quiet. ');
+            }
+            text(' ');
+            if (t.ran === 20) {
+              text(' Doctor, this is Lord ');
+              show(s.patname2, '$patname2');
+              text(
+                ", a member of one of the city's most influential households. The patient was found unresponsive after an incident at the family estate. His private captain is looking into the matter but the injuries are life-threatening so we need to operate immediately. ",
+              );
+            }
+            html("<br><br> Unfortunately, he's also allergic to tendstims so we need to use conventional methods. ");
+          });
+          html('<br><br>');
+        } else if (s.adpos2 === 1) {
+          text(' ');
+          addhours(1);
+          text(' ');
+          s.daycount += 10;
+          text(' You order an emergency operation on Lord ');
+          show(s.patname2, '$patname2');
+          html(
+            '. The unconscious noble has sustained potentially fatal injuries and immediate surgical intervention may be the only chance of survival – although you decide to <em>' +
+              'not</em> use your most expensive equipment in the procedure. <br><br><strong>You:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text("Nurse, prepare the operating room. We're losing precious time!");
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text('Alert the surgical team. This patient needs an operation immediately.');
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text("Get the anesthetist and prepare a sterile field. We're going in.");
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text("I want the latest scans on the display. Let's find out what we're dealing with.");
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text('Nurse, bring me the instruments. We have to stabilize this patient.');
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text('We cannot afford another delay. Prep the patient for surgery!');
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text("Keep monitoring the vital signs. I'll take responsibility for the procedure.");
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text('Whatever happened, our priority is keeping Lord ');
+              show(s.patname2, '$patname2');
+              text(" alive. Let's begin.");
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text('Get the emergency team in here, nurse. We may have very little time.');
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text('Prepare the operating room and inform the family. This is going to be difficult.');
+            }
+            text(' ');
+          });
+          html('<br><br>');
+          if (s.chance >= 1) {
+            text(' ');
+            include('Success');
+            html(
+              '<br><br>' +
+                " The operation is a success. You repair the worst of the damage and bring His Lordship's failing vital signs under control. The patient will remain unconscious for some time, but a full recovery is expected. <br>" +
+                '<br>',
+            );
+            if (s.docneeds <= 9) {
+              text(
+                ' Your decision to operate is later questioned, however. Despite the alarming presentation, the injuries were less serious than initially feared and could probably have been managed with careful first aid and observation. ',
+              );
+              if (s.docrep >= 100) {
+                html('<br><br> Your <strong>Medical Faculty Reputation (-1)</strong> has decreased! ');
+                s.docrep -= 1;
+                text(' ');
+              }
+              text(' ');
+            } else {
+              html(' Your <strong>Medical Faculty Reputation (+1)</strong> has increased! ');
+              s.docrep += 1;
+              text(' ');
+              if (s.docsev >= 90) {
+                html(
+                  '<br><br><div class="green">LEGENDARY OPERATION EFFECT!</div><br>' +
+                    ' The remarkable operation will be discussed in medical circles for years to come.  <br><br>' +
+                    ' Your <strong>Medical Faculty Reputation (+10)</strong> has increased further! ',
+                );
+                s.docrep += 8;
+                text(' ');
+              }
+              text(' ');
+            }
+            text(' ');
+          } else {
+            text(' ');
+            include('Fail');
+            html(
+              '<br><br>' +
+                ' The operation takes a dangerous turn. Unable to stabilize the injuries, you are forced to call in a senior surgeon to take over. Lord ',
+            );
+            show(s.patname2, '$patname2');
+            text(' remains in critical condition, and his outcome is uncertain. ');
+            if (s.docneeds <= 9) {
+              html(
+                '<br><br>' +
+                  ' Your decision to operate is also judged unnecessary. Less invasive first aid and monitoring would probably have been sufficient, avoiding the apparent risks of emergency surgery. ',
+              );
+              if (s.docrep >= 10) {
+                html('<br><br> Your <strong>Medical Faculty Reputation (-2)</strong> has decreased! ');
+                s.docrep -= 2;
+                text(' ');
+              }
+              text(' ');
+            }
+            text(' ');
+            if (s.chance <= -30 && t.ranevent <= 5) {
+              html(
+                '<br><br><div class="red"><strong>Disastrous outcome!</strong></div><br>' +
+                  ' Despite desperate attempts to stabilize the patient, catastrophic complications develop during surgery. Lord ',
+              );
+              show(s.patname2, '$patname2');
+              html(
+                " suffers a fatal cardiac arrest and dies on the operating table. The death of such a prominent noble sends shockwaves through the city's elite. <br>" +
+                  '<br> Your <strong>Medical Faculty Reputation (-15)</strong> and <strong>Influence (-1,000)</strong>' +
+                  ' have decreased! ',
+              );
+              s.credit -= 1000;
+              text(' ');
+              s.docrep -= 15;
+              text(' ');
+            }
+            text(' ');
+          }
+          html('<br><br><strong>Operation costs:</strong><div class="red">-$25,000.</div>');
+          s.doccash -= 25000;
+        } else if (s.adpos2 === 2) {
+          text(' ');
+          addhours(1);
+          text(' ');
+          s.daycount += 10;
+          html(
+            ' You authorize the use of the legendary pre-Severance <strong>Astrah bot</strong>' +
+              ', an autonomous medical system reserved for the most demanding cases brought to the CHH. Operating the bot comes at an almost astronomical cost, but its precision is unrivaled by any living physician in Ikaanos today. <br>' +
+              '<br><strong>You:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text('Nurse, activate the Astrah bot. We spare no expense.');
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text("Bring the Astrah unit online. We'll let old Earth's engineering do its work.");
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text('Prepare the Astrah bot and connect the patient to its monitoring system.');
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text('This family can afford the best. Activate Astrah immediately.');
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text('I want the Astrah bot ready. The patient will not die on our watch.');
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text('Nurse, initiate the autonomous treatment sequence.');
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text("No conventional procedure. We're deploying Astrah.");
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text('Power up the Astrah unit and clear the treatment area.');
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text('Let the bot handle the delicate work. Monitor every reading.');
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text("Activate Astrah's full emergency protocol. Begin treatment.");
+            }
+            text(' ');
+          });
+          html('<br><br>');
+          s.chance = 999;
+          include('Success');
+          html('<br><br> The Astrah bot goes to work with astonishing precision, scanning Lord ');
+          show(s.patname2, '$patname2');
+          html(
+            "'s injuries and repairing damaged tissue through a series of intricate procedures. Within a short time, the patient's vital signs finally stabilize and every injury is treated successfully. <br>" +
+              '<br> A follow-up examination later confirms that a complete recovery is expected. <br><br>' +
+              " The noble household's representatives are also visibly relieved. <br><br> Your <strong>" +
+              'Medical Faculty Reputation (+3)</strong> and <strong>Influence (+200)</strong> have increased! ',
+          );
+          s.docrep += 3;
+          s.credit += 200;
+          html('<br><br><strong>Astrah bot treatment costs:</strong><div class="red">-$100,000.</div>');
+          s.doccash -= 100000;
+        } else if (s.adpos2 === 3) {
+          text(
+            ' You decide to attempt conventional first aid, using dressings, pressure bandages and basic stabilization while monitoring Lord ',
+          );
+          show(s.patname2, '$patname2');
+          html(
+            "'s condition. Given the extent of the suspected injuries, this is a considerable gamble – although it'll spare CHH from the cost of other expensive treatments. <br>" +
+              '<br>',
+          );
+          if (s.docneeds <= 9) {
+            html(
+              " Against initial expectations, the injuries prove less severe than they appeared. Your first-aid measures stabilize His Lordship and the patient's condition steadily improves. Further examinations confirm that surgery was indeed unnecessary, and a full recovery is expected. <br>" +
+                '<br><strong>Nurse:</strong> ',
+            );
+            el('em', {}, () => {
+              text(' ');
+              if (t.ranevent === 1) {
+                text("The patient's waking up, Doctor! That's an enormous relief.");
+              }
+              text(' ');
+              if (t.ranevent === 2) {
+                text('I can hardly believe it. The vital signs are returning to normal.');
+              }
+              text(' ');
+              if (t.ranevent === 3) {
+                text('The household will be delighted. They were preparing for the worst.');
+              }
+              text(' ');
+              if (t.ranevent === 4) {
+                text("No surgery after all? That's wonderful news.");
+              }
+              text(' ');
+              if (t.ranevent === 5) {
+                text('Lord ');
+                show(s.patname2, '$patname2');
+                text(' is responding to us now. Excellent work, Doctor.');
+              }
+              text(' ');
+              if (t.ranevent === 6) {
+                text("The family's physician will be astonished when he sees these results.");
+              }
+              text(' ');
+              if (t.ranevent === 7) {
+                text('I was convinced we were about to lose the patient. What a relief.');
+              }
+              text(' ');
+              if (t.ranevent === 8) {
+                text('The swelling is subsiding, and the readings look much better.');
+              }
+              text(' ');
+              if (t.ranevent === 9) {
+                text("I'll inform the household immediately. They'll want to know.");
+              }
+              text(' ');
+              if (t.ranevent === 10) {
+                text('The patient is out of immediate danger. Well done, Doctor.');
+              }
+              text(' ');
+            });
+            html('<br><br> Your <strong>Medical Faculty Reputation (+2)</strong> has increased! ');
+            s.docrep += 2;
+            text(' ');
+          } else {
+            text(' Unfortunately, the first-aid measures are nowhere near sufficient. Lord ');
+            show(s.patname2, '$patname2');
+            text(
+              "'s condition continues to deteriorate and a senior surgeon is urgently summoned to perform a life-saving operation. The noble's eventual fate remains unknown to you. ",
+            );
+            if (s.docrep >= 10) {
+              html('<br><br> Your <strong>Medical Faculty Reputation (-5)</strong> has decreased! ');
+              s.docrep -= 5;
+              text(' ');
+            }
+            text(' ');
+          }
+          html('<br><br><strong>First-aid supplies cost:</strong><div class="red">-$200.</div>');
+          s.doccash -= 200;
+        }
+        text('  ');
+      }
+      text('   ');
+      if (s.docevent1 === 6) {
+        text(' ');
+        t.act1 = 'conventional operation';
+        text(' ');
+        t.act2 = 'Astrah bot';
+        text(' ');
+        t.act3 = 'refuse';
+        text(' ');
+        if (s.adpos2 === 0) {
+          text(' Your first patient for today is a ');
+          if (s.femevent === true) {
+            text('woman');
+          } else {
+            text('man');
+          }
+          html(' who expresses an interest in receiving a cybernetic implant. <br><br><strong>Patient:</strong> ');
+          el('em', {}, () => {
+            text(' ');
+            if (t.ran === 1) {
+              text(
+                " Doctor, I've spent years building my fortune, and now I'd like to invest some of it in myself. A cybernetic implant seems the obvious next step. I'm ready right away. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 2) {
+              text(
+                " I don't want to spend the rest of my life feeling limited by the body I was born with. Money isn't an obstacle, Doc. I'd like to discuss an implant I've been thinking about. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 3) {
+              text(
+                " My associates have all undergone some kind of augmentation. I held out for years, but I'm beginning to see the appeal. I want something that makes a real difference. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 4) {
+              text(
+                " I can afford the best, Doctor. I didn't come here for a cosmetic adjustment. I want a proper cybernetic enhancement while this dilapidated city is still living. Oh… and I'd prefer the procedure to be discreet. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 5) {
+              text(
+                " I've worked hard to get where I am. Now I want to enjoy the advantages that modern medicine can provide. Tell me about your implantation procedures. I'm ready right away and I've chosen what I want. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 6) {
+              text(
+                " My family thinks I'm making a mistake. Perhaps I am. But I've made up my mind: I want to change something fundamental about myself and I'm prepared to pay for it. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 7) {
+              text(
+                " Cybernetics… Fascinating technology. I've already decided to have one installed. The question is whether your hospital can handle it? ",
+              );
+            }
+            text(' ');
+            if (t.ran === 8) {
+              text(
+                " I've got the dollars, Doc, and I've got a very particular vision of who I want to become. This implant would be an excellent beginning, wouldn't you agree? ",
+              );
+            }
+            text(' ');
+            if (t.ran === 9) {
+              text(
+                " I feel like I've spent the last decade standing still while everyone around me gets ahead. I want an upgrade. Something permanent. Something worth the money. Can you provide me with this implant? ",
+              );
+            }
+            text(' ');
+            if (t.ran === 10) {
+              text(
+                ' Before you ask, yes, I know the risks. My private physician explained them in excruciating detail. I still want the implant I mentioned. Can we proceed? ',
+              );
+            }
+            text(' ');
+            if (t.ran === 11) {
+              text(
+                " I've been saving up for this for years. I know people who spend more on their aerocars than an implant costs, so I don't see why I should feel guilty about it. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 12) {
+              text(
+                " I want to be better than I am today, Doctor. Stronger, sharper and deffo more capable... I'm not entirely sure what the right choice is but I'm willing to explore it. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 13) {
+              text(
+                " My business partners keep telling me that cybernetics are what tells an ordinary Ikaanian apart from a real one. Frankly, they're probably right. I'd like to take advantage of that while I still can. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 14) {
+              text(
+                " I've been referred here by my personal physician. He says your facilities can carry out advanced implantation. I assume he wasn't exaggerating? Can you do what I ask for? ",
+              );
+            }
+            text(' ');
+            if (t.ran === 15) {
+              text(
+                " I have a major engagement coming up, Doctor, and I'd like to enter the next chapter of my life as a new person. Can you provide me with this implant? ",
+              );
+            }
+            text(' ');
+            if (t.ran === 16) {
+              text(
+                " I'm tired of relying on other people to do things I should be able to do myself. I've got plenty of raanic dollars. What I need now is the right augmentation. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 17) {
+              text(
+                " Someone at the Historical Society recommended CHH. Apparently, you have access to equipment that even the wealthiest households can't obtain privately. That caught my interest. Can you provide me with this implant? ",
+              );
+            }
+            text(' ');
+            if (t.ran === 18) {
+              text(
+                " You know, my grandfather would have called this unnatural. He also refused to ride in anything that wasn't a horse drawn cart. I'd rather live in the present, Doctor, and bask in the tech of Old Earth. Let's talk implants. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 19) {
+              text(" I don't particularly care what it costs, as long as it's done properly. Can you do this, Doc? ");
+            }
+            text(' ');
+            if (t.ran === 20) {
+              text(' ');
+              if (s.femevent === true) {
+                text(
+                  "My Master has graciously agreed to finance an enhancement for me. He believes it would make me more useful and I confess I'm rather excited. Would you examine me, Doctor? And enhance my body?",
+                );
+              } else {
+                text(
+                  "I've finally persuaded my family to fund the procedure. They think it's extravagant, but I say there's no finer investment than your own body. So, Doctor, shall we begin?",
+                );
+              }
+              text(' ');
+            }
+            text(' ');
+          });
+          html('<br><br>');
+        } else if (s.adpos2 === 1) {
+          text(' ');
+          t.opdirect = true;
+          text(' ');
+          s.chance -= 60;
+          text(' ');
+          addhours(2);
+          text(' ');
+          s.daycount += 20;
+          text(
+            ' You agree to install the cybernetic implant using conventional surgical techniques. It is an unusually old-fashioned approach to augmentation, demanding considerable precision and leaving little room for error. ',
+          );
+          show(s.patname, '$patname');
+          html(' is prepared for the procedure. <br><br><strong>You:</strong> ');
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text("Nurse, prepare the surgical suite. We'll install this one by hand. Like a piece of art.");
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text(
+                'No automated implantation today. I want the instruments ready and the patient monitored closely. This will be a unique piece of art. Done by me, a living human being. ',
+              );
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text(
+                'This is hardly the usual way to fit cybernetics but I believe we can manage it better than any damn Astrah bot.',
+              );
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text('Check the implant interface and sterilize the equipment. We proceed carefully.');
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text(
+                "The tolerances are tight. Nurse, I don't want any distractions during this procedure. I'm gonna do it by hand. Better that way.",
+              );
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text('All right, ');
+              show(s.patname, '$patname');
+              text(". We'll begin once the anesthetic has taken effect. Lay down.");
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text(
+                "I want the complete surgical set. We're doing this the conventional way. The Astrah bot is currently undergoing maintenance but that machine isn't any better than a skilled physician.",
+              );
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text('Nurse, confirm the implant specifications. We only get one chance to seat it correctly.');
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text('Prepare the patient and keep a close eye on the vital signs. Alright, ');
+              show(s.patname, '$patname');
+              text(', lie down.');
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text("Let's begin. Slow and steady, everyone. I'll do this by hand.");
+            }
+            text(' ');
+          });
+          html('<br><br>');
+          if (s.chance >= 1) {
+            text(' ');
+            include('Success');
+            html(
+              '<br><br>' +
+                ' Against the expectations of several colleagues, the conventional procedure goes remarkably well. You integrate the cybernetic implant and confirm that its systems respond correctly. After a period of observation, ',
+            );
+            show(s.patname, '$patname');
+            html(
+              ' is cleared to recover with the new augmentation in place. <br><br> Your <strong>' +
+                'Medical Faculty Reputation (+10)</strong> has increased! ',
+            );
+            s.docrep += 10;
+            text(' ');
+            if (s.tech <= 99) {
+              html('<br><br> Your <strong>Science skill (+1)</strong> has also increased! ');
+              s.tech += 1;
+              text(' ');
+            }
+            text(' ');
+          } else {
+            text(' ');
+            include('Fail');
+            html('<br><br>');
+            if (s.chance <= -30 && t.ranevent <= 5) {
+              html(
+                '<div class="red"><strong>Disastrous outcome!</strong></div><br>' +
+                  ' The implant fails to integrate, triggering a cascade of devastating complications. Despite frantic efforts to reverse the damage, ',
+              );
+              show(s.patname, '$patname');
+              html(
+                ' suffers a fatal collapse during the operation. The death of a wealthy patient following such an unconventional procedure quickly attracts unwanted attention. <br>' +
+                  '<br> Your <strong>Medical Faculty Reputation (-5)</strong> and <strong>Influence (-100)</strong>' +
+                  ' have decreased! ',
+              );
+              s.credit -= 100;
+              text(' ');
+              s.docrep -= 5;
+              text(' ');
+            } else {
+              html(
+                " The implantation proves far more difficult than what you anticipated. The implant fails to integrate safely and you are forced to abandon the procedure before permanent damage is done. A senior cybernetics specialist takes over the patient's care by activating the Astrah bot. <br>" +
+                  '<br> Your <strong>Medical Faculty Reputation (-10)</strong> has decreased! ',
+              );
+              s.docrep -= 10;
+              text(' ');
+              t.astrah = true;
+              text(' ');
+            }
+            text(' ');
+          }
+          html('<br><br><strong>Operation costs:</strong>');
+          el('div', { class: 'red' }, () => {
+            text('-$');
+            if (t.astrah === true) {
+              text('75,000');
+              s.doccash -= 75000;
+            } else {
+              text('10,000');
+              s.doccash -= 10000;
+            }
+            text('.');
+          });
+        } else if (s.adpos2 === 2) {
+          text(' ');
+          t.opdirect = true;
+          text(' ');
+          addhours(1);
+          text(' ');
+          s.daycount += 10;
+          text(' You arrange for ');
+          show(s.patname, '$patname');
+          html(
+            ' to undergo implantation using the pre-Severance Astrah bot. Its autonomous surgical systems can perform delicate integration work far beyond ordinary equipment, although activating the machine comes at an extraordinary cost. <br>' +
+              '<br><strong>You:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text("Nurse, authorize the Astrah bot. Let's do this properly.");
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text('The patient can afford the best. Bring the Astrah system online.');
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text('Run the compatibility checks, then let the machine take over.');
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text("We'll use the Astrah bot. I want every diagnostic channel monitored.");
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text('Prepare the implantation chamber. The Astrah will handle the difficult part.');
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text("Confirm the implant's configuration and begin the Astrah sequence.");
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text('No need to take unnecessary surgical risks. Activate the bot.');
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text('Nurse, initiate the pre-Severance implantation protocol.');
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text("The Astrah's precision should make this straightforward. Let's begin.");
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text("Bring the machine online. I'll supervise the entire procedure.");
+            }
+            text(' ');
+          });
+          html('<br><br> The Astrah bot unfolds its intricate instruments around ');
+          show(s.patname, '$patname');
+          text(
+            ' and begins the implantation sequence. Guided by advanced diagnostics, it installs and calibrates the cybernetic hardware with extraordinary accuracy. The implant later integrates successfully and ',
+          );
+          show(s.patname, '$patname');
+          html(' emerges from the procedure with the requested augmentation fully functional. <br><br>');
+          if (s.chance <= -80 && t.ranevent <= 5) {
+            html(
+              '<div class="red"><strong>Serious complication!</strong></div><br>' +
+                ' An unexpected interface malfunction occurs during the final calibration, however, forcing the Astrah to initiate emergency countermeasures. The machine ultimately completes the implantation successfully but the incident leaves ',
+            );
+            show(s.patname, '$patname');
+            html(
+              ' facing a prolonged recovery and raises serious questions about your supervision of the procedure. <br>' +
+                '<br> Your <strong>Medical Faculty Reputation (-5)</strong> has decreased! ',
+            );
+            s.docrep -= 5;
+            text(' ');
+          } else {
+            text(' The flawless result impresses both your patient and the attending staff. ');
+            show(s.patname, '$patname');
+            html(
+              ' is delighted to have undergone one of the most advanced procedures the hospital can offer. <br><br>' +
+                ' Your <strong>Medical Faculty Reputation (+2)</strong> has increased! ',
+            );
+            s.docrep += 2;
+            text(' ');
+          }
+          html('<br><br><strong>Astrah bot treatment costs:</strong><div class="red">-$50,000.</div>');
+          s.doccash -= 50000;
+        } else if (s.adpos2 === 3) {
+          html(
+            ' You decline to perform the cybernetic implantation, explaining that you are unwilling to authorize an elective augmentation under the present circumstances.  <br>' +
+              '<br><strong>You:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text("I'm not doing that. You'll need to find another physician.");
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text("No. I won't authorize this procedure, ");
+              show(s.patname, '$patname');
+              text(". You're too old.");
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text("I've made my decision. I won't perform the implantation. It's too risky.");
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text(
+                "I'm afraid I must refuse. You can seek another opinion. I am a traditionalist and won't dabble in unnatural augmentation.",
+              );
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text("Not here and not under my supervision. I'm sorry. You have to seek another doctor.");
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text("Your money doesn't change my decision. I won't do it, Mr. ");
+              show(s.patname2, '$patname2');
+              text('.');
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text("I'm not comfortable proceeding with this augmentation. Sorry, Mr. ");
+              show(s.patname2, '$patname2');
+              text('.');
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text("The answer is no. I'll have the nurse return your documents, Mr. ");
+              show(s.patname2, '$patname2');
+              text(". I'm afraid your physique makes the operation too risky.");
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text(
+                "I won't risk a procedure I don't believe is appropriate. Also, you're too obese. Fix that and I might reconsider.",
+              );
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text(" I'm sorry but I'm declining your request, Mr. ");
+              show(s.patname2, '$patname2');
+              text('. You may consult another specialist.');
+            }
+            text(' ');
+          });
+          html('<br><br> The rejection does not sit well with your patient. ');
+          show(s.patname, '$patname');
+          html(
+            " leaves the consultation frustrated and word of your refusal soon circulates among the hospital's more influential clientele. <br>" +
+              '<br> Your <strong>Medical Faculty Reputation (-1)</strong> has decreased! ',
+          );
+          s.docrep -= 1;
+          text(' ');
+        }
+        text('  ');
+      }
+      text('   ');
+      if (s.docevent1 === 7) {
+        text(' ');
+        t.act1 = 'accept';
+        text(' ');
+        t.act2 = 'refuse';
+        text(' ');
+        t.act3 = 'refuse and report';
+        text(' ');
+        if (s.adpos2 === 0) {
+          text(' ');
+          s.bribepay = random(10, 50) * 50;
+          html(
+            " Just as you're about to begin your shift at Crystal Heights Hospital, your first patient of the day arrives. Rather than seeking medical treatment, the patient seems interested in making a private arrangement with you. After making sure nobody is listening, they lower their voice and explain what they have in mind. <br>" +
+              '<br><strong>Visitor:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ran === 1) {
+              text(
+                "Hey. Listen. I'm a private detective, Doctor. A man I'm investigating was admitted here yesterday and I'd like five minutes alone with his records. I'll make it worth your while.",
+              );
+            }
+            text(' ');
+            if (t.ran === 2) {
+              text(
+                "Nah… I'm not sick… I just booked an appointment. Look, Doc, I know you keep the stronger stuff locked away. I can pay good dollars for a few doses of oxy, no questions asked. Nobody has to know. Come on… What do you say? ",
+              );
+              s.bribe = 1;
+              text(' ');
+            }
+            text(' ');
+            if (t.ran === 3) {
+              text("(Lowers voice) I'm actually not a patient, Doc. I'm Agent ");
+              show(s.patname2, '$patname2');
+              text(
+                " from the SGPD Special Investigation Branch. I don't think it's safe for you if I tell you why I'm here but I can assure you it is in the best interest of our city. I need fifteen minutes alone in the morgue. Can you arrange that? It comes with… special pay, if you know what I mean.",
+              );
+            }
+            text(' ');
+            if (t.ran === 4) {
+              text(
+                "Hey, Doc. I'm actually not a patient. I've come to ask a favor. Our family's trying to keep a certain medical condition out of the public eye. I need one document removed from the hospital archive, and I have the money to make that happen. What do you say?",
+              );
+            }
+            text(' ');
+            if (t.ran === 5) {
+              text(
+                "Alright, Doc. I'm not here for medical care. I'm employed by a rather prominent household from Emerald City. My employer would appreciate an early copy of a certain patient's examination results. Discretion would be handsomely rewarded. What do you say?",
+              );
+            }
+            text(' ');
+            if (t.ran === 6) {
+              text(
+                "I'm with the Ikaanos Police Department, Doctor. No, I'm not actually a patient. There is a patient here, however, who's wanted for questioning and I need access to his medical records. Unfortunately, I don't have a warrant, but I'm sure we can work something out. (Winks) Financially, I mean.",
+              );
+            }
+            text(' ');
+            if (t.ran === 7) {
+              text(
+                "Hey, Doc. I'm here to ask a favor of you. My brother failed his medical examination for the Skyguard. All I need is a slightly more favorable report. You'd be helping an entire family. And you'll get reimbursed, I promise.",
+              );
+            }
+            text(' ');
+            if (t.ran === 8) {
+              text(
+                "Hello, Doc. Got a minute? I represent a pharmaceutical distributor from House Teresto. We'd be very grateful if you happened to recommend our products over the usual alternatives. There's a private bonus for cooperative physicians. I got the papers here. All I need is a signature. What do you say?",
+              );
+            }
+            text(' ');
+            if (t.ran === 9) {
+              text(
+                "(Clears throat) Sorry but I had to fool the nurses. I'm not a patient. There's a man in the restricted ward I'd like to speak to, just for a few minutes. The guards won't let me through but perhaps a doctor could arrange something. Name your price.",
+              );
+            }
+            text(' ');
+            if (t.ran === 10) {
+              text(
+                "Alright. Here it goes… I lost my prescription, Doc. Well, not exactly lost, but let's not get into that. Write me another and I'll pay you twice what the clinic charges. ",
+              );
+              s.bribe = 1;
+              text(' ');
+            }
+            text(' ');
+            if (t.ran === 11) {
+              text(
+                'My daughter was involved in an unfortunate incident last night. If the admission record could be made a little less specific, the family would be extremely grateful. Financially grateful, I mean. What do you say, Doc?',
+              );
+            }
+            text(' ');
+            if (t.ran === 12) {
+              text(
+                "A competitor of mine is being treated here. I'd like to know how serious his condition is before tomorrow's negotiations. That's valuable information, Doctor, and I'll pay accordingly. What do you say?",
+              );
+            }
+            text(' ');
+            if (t.ran === 13) {
+              text(
+                "Hey, Doc. I… I need a certificate saying I'm medically unfit for duty. There's nothing actually wrong with me but my commander doesn't need to know that. How much for your signature?",
+              );
+            }
+            text(' ');
+            if (t.ran === 14) {
+              text(
+                "Hey, Doc. We're organizing a private party and need a few medical stimulants to keep everyone awake. Nothing dangerous, Doctor, just a small favor between civilized people. Much safer for us than having to search the streets for Denaar and amphetamines. What do you say? ",
+              );
+              s.bribe = 1;
+              text(' ');
+            }
+            text(' ');
+            if (t.ran === 15) {
+              text(
+                "I've heard the hospital is getting rid of some old diagnostic equipment. If a certain scanner disappeared before the auction, I could offer you a very respectable finder's fee. What do you say? ",
+              );
+              s.bribe = 1;
+            }
+            text(' ');
+            if (t.ran === 16) {
+              text(
+                "Hmm… Okay, Doc. I'm actually not a patient. But my employer wants to know which noble families have recently visited this hospital. Just the names and dates, nothing more. I can pay you in advance for the trouble.",
+              );
+            }
+            text(' ');
+            if (t.ran === 17) {
+              text(
+                "I'm supposed to be discharged from the CHH tomorrow, but I'd rather stay a few more days. The room is nicer than my apartment and my SGPD insurance is paying. Perhaps we can adjust… the chart? ",
+              );
+              s.bribe = 1;
+              text(' ');
+            }
+            text(' ');
+            if (t.ran === 18) {
+              text(
+                "Hey, Doc… I know a buyer who pays generously for sealed Doctor's kits. We could both benefit, if you're interested. What do you say? ",
+              );
+              s.bribe = 1;
+              text(' ');
+            }
+            text(' ');
+            if (t.ran === 19) {
+              text(
+                "I need proof that a certain physician was on duty during an incident last week. Doesn't matter whether it's true. A small amendment to the shift records would be worth quite a lot to me. What do you say?",
+              );
+            }
+            text(' ');
+            if (t.ran === 20) {
+              text(
+                "Hey, Doc. (Long pause) I work for a family with considerable influence in Ikaanos. We need an embarrassing medical report to quietly vanish before the next social gathering. Help us, Doctor, and you'll be rewarded very generously.",
+              );
+            }
+            html('<br><br><strong>Money offered:</strong> $');
+            print(setup.formatNumber(s.bribepay));
+            text('.  ');
+          });
+        } else if (s.adpos2 === 1) {
+          text(' ');
+          t.bribecaught = random(1, 100);
+          text(' ');
+          if (s.masterstealth >= 50) {
+            t.bribecaught += 5;
+          }
+          text(' ');
+          if (s.masterint >= 90) {
+            t.bribecaught += 5;
+          }
+          text(' ');
+          if (s.masterint >= 120) {
+            t.bribecaught += 5;
+          }
+          html(
+            " You decide to accept the offer. After agreeing on a discreet arrangement, you collect the promised dollars and do what you can to fulfill the visitor's request. <br>" +
+              '<br><strong>You:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text('Very well. But this conversation never happened.');
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text("I'll handle it. Just make sure the payment is ready.");
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text('You have yourself a deal. Keep my name out of it.');
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text('I suppose certain rules can be... interpreted.');
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text("I'll see what I can arrange. Quietly, of course.");
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text("Payment first, then we'll discuss the details.");
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text("Consider it done. Don't come looking for me afterward.");
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text('I trust you understand the importance of discretion.');
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text("You've made a persuasive argument. A very persuasive one.");
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text("All right. Let's keep this strictly between us.");
+            }
+            text(' ');
+          });
+          html('<br><br> The private arrangement has earned you ');
+          el('strong', {}, () => {
+            text('$');
+            print(setup.formatNumber(s.bribepay));
+          });
+          text(' dollars! ');
+          s.cash += s.bribepay;
+          t.lost = either(1000, 800, 1200, 3000, 2000);
+          html('<br><br><strong>Money (CHH):</strong>');
+          el('div', { class: 'red' }, () => {
+            text('-$');
+            print(setup.formatNumber(t.lost));
+            text('.');
+          });
+          s.doccash -= t.lost;
+          if (t.ran <= 2) {
+            html(
+              '<br><br>' +
+                ' Unfortunately, your actions set off a chain of events that have far-reaching consequences for the entire city. <br>' +
+                '<br><strong>Control (Ikaanos):</strong><div class="red">-1.</div>',
+            );
+            s.faction.ikaanos.control -= 1;
+          }
+          html('<br><br>');
+          if (t.bribecaught <= 20) {
+            html(
+              '<div class="red">BRIBERY EXPOSED!</div><br>' +
+                'Your actions attract unwanted attention, and word of the arrangement reaches the hospital administration. Although you keep the money, your standing among the medical staff suffers badly. <br>' +
+                '<br> Your <strong>Medical Faculty Reputation (-12)</strong> has decreased! ',
+            );
+            s.docrep -= 12;
+            text(' ');
+          } else {
+            text(
+              ' The arrangement goes unnoticed and the visitor departs without attracting suspicion. For now, your little side business remains a secret. ',
+            );
+          }
+          text('  ');
+        } else if (s.adpos2 === 2) {
+          html(
+            " You reject the visitor's offer and make it clear that you have no intention of getting involved. Whatever they were hoping to accomplish, they'll have to find someone else. <br>" +
+              '<br><strong>You:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text('No. You have to find someone else.');
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text("I'm a physician, not a hired accomplice.");
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text("Keep your money. I'm not interested.");
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text("That's not something I'm willing to do.");
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text("You'd better take that offer elsewhere.");
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text("I won't risk my career for a handful of denaars.");
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text('Absolutely not. This conversation is over.');
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text('No deal. Please leave me to my work.');
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text("Whatever you're planning, count me out.");
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text("Not interested. And don't ask me again.");
+            }
+            text(' ');
+          });
+          text('  ');
+        } else if (s.adpos2 === 3) {
+          html(
+            ' You refuse the offer and decide that the attempted bribery should be reported. You inform the appropriate hospital authorities and provide an account of the encounter. <br>' +
+              '<br><strong>You:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text("No. And I'll be reporting this immediately.");
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text('You picked the wrong doctor to approach.');
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text("I'm notifying hospital security. Stay where you are.");
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text("That offer is a serious breach of hospital rules. I'm reporting it.");
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text('You can explain your proposal to the administration.');
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text("I won't take your money, and I won't ignore this either.");
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text("This is exactly the sort of corruption we're meant to stop.");
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text('Hospital security will want a word with you.');
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text("I'm documenting everything you've just told me.");
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text("No deal. I'll make sure the Medical Council hears about this.");
+            }
+            text(' ');
+          });
+          html(
+            '<br><br>' +
+              ' Your decision to report the attempted bribe is appreciated by the hospital administration. <br><br>' +
+              ' Your <strong>Medical Faculty Reputation (+1)</strong> has increased! ',
+          );
+          s.docrep += 1;
+          text(' ');
+        }
+        text('  ');
+      }
+      text('   ');
+      if (s.docevent1 === 8) {
+        text(' ');
+        t.act2 = 'Electrical cardioversion';
+        text(' ');
+        t.act2 = 'anti-arrhythmic medication';
+        text(' ');
+        t.act3 = 'supportive care';
+        text(' ');
+        if (s.adpos2 === 0) {
+          html(
+            " A patient has been rushed to the emergency ward with a dangerous disturbance of the heart's rhythm.  <br>" +
+              '<br> A nurse approaches you with the details. <br><br><strong>Nurse:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ran === 1) {
+              text('Doctor, this patient collapsed during a morning banquet in ');
+              show(t.wheredist, '_wheredist');
+              text(
+                '. The servants say there was a brief cardiac arrest before the household medic managed to restore a pulse. The rhythm is unstable again.',
+              );
+            }
+            text(' ');
+            if (t.ran === 2) {
+              text(
+                'We brought in a factory supervisor who suddenly complained of a racing heart and severe dizziness. ',
+              );
+              if (s.femevent === true) {
+                text('She');
+              } else {
+                text('He');
+              }
+              text(' lost consciousness on the way here and ');
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('his');
+              }
+              text(' pulse keeps jumping from dangerously fast to very slow. Something must be done, Dcotor.');
+            }
+            text(' ');
+            if (t.ran === 3) {
+              text('Doctor, a merchant was found unconscious behind ');
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('his');
+              }
+              text(' stall in ');
+              show(t.wheredist, '_wheredist');
+              text('. ');
+              if (s.femevent === true) {
+                text('Her');
+              } else {
+                text('His');
+              }
+              text(
+                ' family reports recurring episodes of palpitations all week and the monitor is showing a dangerous irregular rhythm. Take a look at the charts here.',
+              );
+            }
+            text(' ');
+            if (t.ran === 4) {
+              text('This patient suffered a cardiac arrest while traveling through ');
+              show(t.wherebad, '_wherebad');
+              text('. The transport crew revived ');
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('him');
+              }
+              text(' with CPR but ');
+              if (s.femevent === true) {
+                text('she');
+              } else {
+                text('he');
+              }
+              text(' remains unconscious and ');
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('his');
+              }
+              text(' heartbeat is still erratic.');
+            }
+            text(' ');
+            if (t.ran === 5) {
+              text(
+                'Doctor, a young officer from the Skyguard complained of chest tightness before collapsing during inspection. ',
+              );
+              if (s.femevent === true) {
+                text('She');
+              } else {
+                text('He');
+              }
+              text(' has regained consciousness but ');
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('his');
+              }
+              text(' pulse is dangerously irregular. ');
+              s.skypat = true;
+            }
+            text(' ');
+            if (t.ran === 6) {
+              text('A wealthy landowner collapsed in the middle of a business meeting. ');
+              if (s.femevent === true) {
+                text('Her');
+              } else {
+                text('His');
+              }
+              text(' physician suspects a serious rhythm disturbance and sent ');
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('him');
+              }
+              text(' here when the ordinary medication failed.');
+            }
+            text(' ');
+            if (t.ran === 7) {
+              text('Doctor, this ');
+              if (s.femevent === true) {
+                text('woman');
+              } else {
+                text('man');
+              }
+              text(' was brought in from a private estate outside Ikaanos after ');
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('his');
+              }
+              text(
+                " heart stopped for several moments. The guards attempted emergency resuscitation and we now have a weak, unstable pulse. It's probably wise to act fast.",
+              );
+            }
+            text(' ');
+            if (t.ran === 8) {
+              text('This is a prominent scholar that was carried in from ');
+              show(t.wheredist, '_wheredist');
+              text(' after complaining that ');
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('his');
+              }
+              text(' heart was pounding out of ');
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('his');
+              }
+              text(' chest. ');
+              if (s.femevent === true) {
+                text("She's");
+              } else {
+                text("He's");
+              }
+              text(' pale, barely responsive and the cardiac monitor looks terrible. See the charts. Here.');
+            }
+            text(' ');
+            if (t.ran === 9) {
+              text('Doctor, a ');
+              if (s.femevent === true) {
+                text('noblewoman');
+              } else {
+                text('nobleman');
+              }
+              text(' fainted on the stairs of ');
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('his');
+              }
+              text(' residence. ');
+              if (s.femevent === true) {
+                text('Her');
+              } else {
+                text('His');
+              }
+              text(' attendants insist ');
+              if (s.femevent === true) {
+                text('she');
+              } else {
+                text('he');
+              }
+              text(' has suffered similar episodes before but this one left ');
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('him');
+              }
+              text(' unconscious for several minutes. Heartbeat is terribly irregular. ');
+            }
+            text(' ');
+            if (t.ran === 10) {
+              text('This patient collapsed after a long city walk. There are no obvious external injuries but ');
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('his');
+              }
+              text(' heartbeat is irregular and ');
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('his');
+              }
+              text(' blood pressure keeps falling. I think the patient is going into cardiac arrest.');
+            }
+            text(' ');
+            if (t.ran === 11) {
+              text('Doctor, a Crystal Hills banker suffered a cardiac arrest in ');
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('his');
+              }
+              text(' office just an hour ago. ');
+              if (s.femevent === true) {
+                text('Her');
+              } else {
+                text('His');
+              }
+              text(' staff managed to summon help quickly but the resuscitation team says ');
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('his');
+              }
+              text(
+                ' condition is still critical. This is not the first time a banker suffers from these kinds of symptoms.',
+              );
+            }
+            text(' ');
+            if (t.ran === 12) {
+              text('A servant was brought in by ');
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('his');
+              }
+              text(' employer after repeated episodes of fainting. ');
+              if (s.femevent === true) {
+                text('Her');
+              } else {
+                text('His');
+              }
+              text(
+                ' heart occasionally skips several beats, followed by an alarming burst of rapid contractions. Take a look at the charts here.',
+              );
+            }
+            text(' ');
+            if (t.ran === 13) {
+              text(
+                "Doctor, this patient became unresponsive during a routine medical examination. We restored a pulse after a brief cardiac arrest but the underlying rhythm hasn't settled.",
+              );
+            }
+            text(' ');
+            if (t.ran === 14) {
+              text('This prominent noble collapsed shortly after returning to Ikaanos. ');
+              if (s.femevent === true) {
+                text('Her');
+              } else {
+                text('His');
+              }
+              text(' servants say ');
+              if (s.femevent === true) {
+                text('she');
+              } else {
+                text('he');
+              }
+              text(' was exhausted and complained of an odd fluttering sensation in ');
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('his');
+              }
+              text(' chest before passing out.');
+            }
+            text(' ');
+            if (t.ran === 15) {
+              text('Doctor, a prominent scholar suddenly fell unconscious during a lecture at the Academy. ');
+              if (s.femevent === true) {
+                text('Her');
+              } else {
+                text('His');
+              }
+              text(' assistants rushed ');
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('him');
+              }
+              text(' here after noticing that ');
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('his');
+              }
+              text(' breathing and pulse had become erratic.');
+            }
+            text(' ');
+            if (t.ran === 16) {
+              text(
+                'We have a patient from Redhaven who has been suffering dizzy spells for several days. This morning the episodes became much worse, and ',
+              );
+              if (s.femevent === true) {
+                text("she's");
+              } else {
+                text("he's");
+              }
+              text(' now drifting in and out of consciousness.');
+            }
+            text(' ');
+            if (t.ran === 17) {
+              text('Doctor, this ');
+              show(t.goodpro, '_goodpro');
+              text("'s heart stopped while ");
+              if (s.femevent === true) {
+                text('she');
+              } else {
+                text('he');
+              }
+              text(' was dining with ');
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('his');
+              }
+              text(' family. ');
+              if (s.femevent === true) {
+                text('She');
+              } else {
+                text('He');
+              }
+              text(
+                ' was resuscitated but the monitoring equipment is warning us that another arrest may be imminent. We need to act now.',
+              );
+            }
+            text(' ');
+            if (t.ran === 18) {
+              text('A retired military commander was brought in by ');
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('his');
+              }
+              text(' relatives after a sudden collapse. ');
+              if (s.femevent === true) {
+                text("She's");
+              } else {
+                text("He's");
+              }
+              text(' conscious for the moment, though ');
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('his');
+              }
+              text(' heart is beating so erratically that we fear ');
+              if (s.femevent === true) {
+                text("she'll");
+              } else {
+                text("he'll");
+              }
+              text(' faint again.');
+            }
+            text(' ');
+            if (t.ran === 19) {
+              text(
+                'Doctor, this patient was found lying beside a busy market road. Witnesses report sudden convulsions and a brief loss of pulse, followed by a weak recovery before help arrived.',
+              );
+            }
+            text(' ');
+            if (t.ran === 20) {
+              text('A wealthy visitor from outside Ikaanos became unconscious at ');
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('his');
+              }
+              text(" hotel. The attending medic suspects a severe arrhythmia and we've already had to resuscitate ");
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('him');
+              }
+              text(' once on the way here.');
+            }
+            text(' ');
+          });
+          text('  ');
+        } else if (s.adpos2 === 1) {
+          text(' ');
+          addhours(1);
+          text(' ');
+          s.daycount += 10;
+          html(
+            ' You decide to attempt <em>electrical cardioversion</em>' +
+              ', hoping to restore a stable heartbeat before the patient suffers further complications. The nurses prepare the cardiac equipment while you take charge of the procedure. <br>' +
+              '<br><strong>You:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text('Prepare the cardioversion unit. (Short pause) Nurse. I want continuous monitoring.');
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text('Nurse, confirm the rhythm and get the equipment ready.');
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text("We're going to restore a proper heartbeat. Everyone, stand by.");
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text('Keep an eye on the pressure. I want this done carefully.');
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text('Ready the electrical unit. No unnecessary delays.');
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text('Nurse, check the leads again. We only get one patient here.');
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text('The rhythm is deteriorating. Prepare for a controlled shock.');
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text("Let's get the cardiac team in position. We're proceeding.");
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text('I want the monitor in full view. Prepare the equipment.');
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text("All right, let's see if we can bring that heartbeat under control.");
+            }
+            text(' ');
+          });
+          html('<br><br>');
+          if (s.chance >= 1) {
+            text(' ');
+            include('Success');
+            html(
+              '<br><br>' +
+                " The procedure goes smoothly and the patient's heartbeat gradually settles into a stable rhythm again. Follow-up monitoring shows improvement, allowing the staff to begin a more long-term recovery plan. <br>" +
+                '<br> Your <strong>Medical Faculty Reputation (+2)</strong> has increased! ',
+            );
+            s.docrep += 2;
+            text(' ');
+          } else {
+            text(' ');
+            include('Fail');
+            html('<br><br>');
+            if (s.chance <= -30 && t.ranevent <= 5) {
+              html(
+                '<div class="red"><strong>Disastrous outcome!</strong></div><br>' +
+                  ' You misjudge the unstable rhythm and fail to recognize several critical warning signs. The patient suffers another cardiac arrest, and despite desperate attempts at resuscitation, dies under your care. <br>' +
+                  '<br> Your <strong>Medical Faculty Reputation (-6)</strong> and <strong>Influence (-300)</strong>' +
+                  ' have decreased! ',
+              );
+              s.docrep -= 6;
+              text(' ');
+              s.credit -= 300;
+              text(' ');
+            } else {
+              html(
+                " Your fail to restore a reliable heartbeat and the patient's condition becomes increasingly unstable. A senior physician is called in to take over the emergency treatment before the situation worsens. You never get to learn the outcome of your patient.  <br>" +
+                  '<br> Your <strong>Medical Faculty Reputation (-1)</strong> has decreased! ',
+              );
+              s.docrep -= 1;
+              text(' ');
+            }
+            text(' ');
+          }
+          html('<br><br><strong>Cardiac procedure costs:</strong><div class="red">-$800.</div>');
+          s.doccash -= 800;
+        } else if (s.adpos2 === 2) {
+          html(
+            " You prescribe an expensive course of advanced antiarrhythmic medication, hoping to bring the patient's heartbeat under control without a more invasive intervention. A nurse prepares the drugs while the medical team monitors the patient closely. <br>" +
+              '<br><strong>You:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text('Prepare the medication. We need to stabilize that rhythm.');
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text('Start the prescribed treatment and keep the monitor running, nurse.');
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text('Nurse, check the dosage carefully before administering anything.');
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text("Let's try medication first. Watch for any sudden changes.");
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text('I want the cardiac readings every few minutes. Understood?');
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text("Prepare the drugs. We'll monitor the patient's response.");
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text('We need to get the heartbeat under control before it worsens. Get me the Idorfen capusles.');
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text('Nurse. Administer the medication and stay with the patient.');
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text("Nurse, keep the resuscitation equipment nearby, just in case. We'll monitor the patient for now.");
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text("Let's begin treatment. I want a full report on the response every 15 minutes..");
+            }
+            text(' ');
+          });
+          html('<br><br>');
+          if (s.chance >= 1) {
+            text(' ');
+            include('Success');
+            html(
+              '<br><br>' +
+                ' The medication begins to take effect, easing the dangerous rhythm disturbance and gradually restoring a more consistent heartbeat. The patient remains under observation but the immediate crisis has passed. <br>' +
+                '<br> Your <strong>Medical Faculty Reputation (+1)</strong> has increased! ',
+            );
+            s.docrep += 1;
+            text(' ');
+          } else {
+            text(' ');
+            include('Fail');
+            html('<br><br>');
+            if (s.chance <= -30 && t.ranevent <= 5) {
+              html(
+                '<div class="red"><strong>Disastrous outcome!</strong></div><br>' +
+                  " You overlook signs that the patient is reacting badly to the medication and fail to change course in time. The heartbeat collapses into cardiac arrest and the patient dies despite the team's attempts to revive them. <br>" +
+                  '<br> Your <strong>Medical Faculty Reputation (-6)</strong> and <strong>Influence (-300)</strong>' +
+                  ' have decreased! ',
+              );
+              s.docrep -= 6;
+              text(' ');
+              s.credit -= 300;
+              text(' ');
+            } else {
+              html(
+                " The medication fails to control the erratic heartbeat and the patient's condition remains dangerously unstable. A senior physician takes over and begins a different course of emergency treatment. The patient later makes a full recovery. <br>" +
+                  '<br> Your <strong>Medical Faculty Reputation (-1)</strong> has decreased! ',
+              );
+              s.docrep -= 1;
+              text(' ');
+            }
+            text(' ');
+          }
+          html('<br><br><strong>Medication cost:</strong><div class="red">-$1,000.</div>');
+          s.doccash -= 1000;
+        } else if (s.adpos2 === 3) {
+          text(' ');
+          s.chance -= 25;
+          html(
+            ' You decide to begin with conventional supportive care, placing the patient under close observation and providing basic treatment while hoping the heartbeat will stabilize. The nurses remain nearby in case the situation takes a sudden turn. <br>' +
+              '<br><strong>You:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text(
+                "Keep the patient comfortable and monitor every change. We won't waste resources on this one. I think it's a classic panic attack.",
+              );
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text('Nurse, I want frequent pulse and pressure checks.');
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text("Let's begin with supportive care and watch the rhythm closely.");
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text('Keep the emergency equipment within reach.  (Whispers toward nurse) Although I believe ');
+              show(s.patname, '$patname');
+              text(" here's just had a bad case of panic attacks.");
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text('(Fake smile) Get some rest, ');
+              show(s.patname, '$patname');
+              text(
+                ". We'll have the emergency equipment close by if anything happens. (Whispers toward nurse) I've seen this so many times, nurse. Panic attacks. Nothing more. Completely harmless. ",
+              );
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text("Don't leave the patient alone, nurse. We'll reassess shortly.");
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text('Start the usual supportive measures and track the readings.');
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text("We'll take a cautious approach. Keep me informed.");
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text("Check the patient's breathing and circulation regularly.");
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text("Let's see whether we can stabilize the patient with basic care.");
+            }
+            html('<br><br>');
+            if (s.chance >= 1) {
+              text(' ');
+              include('Success');
+              html(
+                ' Fortunately, the patient responds to supportive care and the heartbeat gradually becomes more regular. Continued observation confirms that the situation has stabilized without the need for expensive medication or electrical intervention. <br>' +
+                  '<br> Your <strong>Medical Faculty Reputation (+1)</strong> has increased! ',
+              );
+              s.docrep += 1;
+              text(' ');
+            } else {
+              text(' ');
+              include('Fail');
+              html('<br><br>');
+              if (s.chance <= -30 && t.ranevent <= 5) {
+                html(
+                  '<div class="red"><strong>Disastrous outcome!</strong></div><br>' +
+                    ' Your decision to rely on basic care and ignore critical warning signs proves disastrously inadequate. As you hesitate to escalate treatment, the patient suffers a sudden cardiac arrest and cannot be revived. <br>' +
+                    '<br> Your <strong>Medical Faculty Reputation (-6)</strong> and <strong>Influence (-300)</strong>' +
+                    ' have decreased! ',
+                );
+                t.death = true;
+                text(' ');
+                s.docrep -= 6;
+                text(' ');
+                s.credit -= 300;
+                text(' ');
+              } else {
+                html(
+                  ' The patient shows no meaningful improvement and the cardiac rhythm becomes increasingly erratic. A senior physician is summoned to take over before further complications develop. <br>' +
+                    '<br> Your <strong>Medical Faculty Reputation (-2)</strong> has decreased! ',
+                );
+                s.docrep -= 2;
+                text(' ');
+              }
+              text(' ');
+            }
+            html('<br><br><strong>Supportive care costs:</strong><div class="red">-$100.</div>');
+            s.doccash -= 100;
+          });
+        }
+        text('  ');
+      }
+      text('   ');
+      if (s.docevent1 === 9) {
+        text(' ');
+        t.act1 = ' psychological assessment';
+        text(' ');
+        t.act2 = 'standard consultation';
+        text(' ');
+        t.act3 = 'brief consultation';
+        text(' ');
+        if (t.caremental >= -100) {
+          s.chance += t.caremental;
+        }
+        text(' ');
+        if (s.adpos2 === 0) {
+          text(' ');
+          show(s.patname, '$patname');
+          text(' arrives for an appointment at the');
+          if (s.docdonate >= 1000000) {
+            text(' ');
+            show(s.pcFirstName, '$pcFirstName');
+            text(' ');
+            show(s.pcLastName, '$pcLastName');
+          }
+          html(
+            ' psychiatric ward, complaining of persistent exhaustion, low spirits and a general lack of energy. There are no obvious signs of an immediate medical emergency but the patient hopes you can explain why everyday life has become so difficult.  <br>' +
+              '<br>',
+          );
+          el('strong', {}, () => {
+            show(s.patname, '$patname');
+            text(':');
+          });
+          text(' ');
+          el('em', {}, () => {
+            text(' ');
+            if (t.ran === 1) {
+              text(
+                "I don't know what's wrong with me, Doctor. I wake up tired, spend the entire day feeling drained and go to bed without having accomplished anything. Even things I used to enjoy have started to feel like chores.  ",
+              );
+              if (s.lossroll <= 3 && s.femevent === true) {
+                html(
+                  '<br><br> (Long pause) Why do you want me to sit on the table here in my underwear, by the way? <em>' +
+                    ' <br><br> <strong>You:</strong> </em>' +
+                    "Oh. It's hospital rules. Sorry. Can't do anything about it. (Pause) Where were we?<em> </em>",
+                );
+              }
+            }
+            text(' ');
+            if (t.ran === 2) {
+              text(
+                "I've been feeling terribly low lately. Nothing particularly bad has happened but I can't seem to shake this miserable feeling. And I'm so exhausted that even climbing the stairs feels like work.",
+              );
+            }
+            text(' ');
+            if (t.ran === 3) {
+              text(
+                "I used to have plenty of energy, Doc. These days, I can barely make it through a morning without needing to sit down or take a nap. My family says I'm just getting lazy but it feels like more than that. Something's wrong. Carz disease? Fetid Blindness? I'm so worried.",
+              );
+            }
+            text(' ');
+            if (t.ran === 4) {
+              t.how = random(2, 9);
+              text('I give up. This has been going on for ');
+              show(t.how, '_how');
+              text(
+                " years now and I'm so sick of it. Wake up too early, constantly sleep-deprived. Thoughts racing. I'm gaining weight, feel hart palpitations all the time and worry about being terminally ill. I've spent thousands of dollars on tendstims last year alone, believing I have cancer. My next step is denaar. I swear, doc, I'll take it if this doesn't improve.  ",
+              );
+            }
+            text(' ');
+            if (t.ran === 5) {
+              text(
+                "I've lost interest in almost everything, Doctor. Work, friends, hobbies... none of it seems worthwhile anymore. I also feel physically weak and that's starting to worry me. Also been sleeping very bad lately… Life's shit…",
+              );
+            }
+            text(' ');
+            if (t.ran === 6) {
+              text(
+                'Some mornings, I just stare at the ceiling and dread getting up. I eventually force myself to work but my body feels heavy and my thoughts are all over the place. Is there something you can do? I barely sleep 5 hours each night. Thoughts are racing and I have trouble falling asleep. ',
+              );
+            }
+            text(' ');
+            if (t.ran === 7) {
+              text(
+                "I'm not exactly ill, at least not in the usual sense. No fever or terrible pain. I just feel worn out, sad and completely drained of my former self. Maybe this is how it is getting old…?",
+              );
+            }
+            text(' ');
+            if (t.ran === 8) {
+              text(
+                "I've been making mistakes, forgetting things and feeling miserable for months. I swear I'm trying my best but I'm losing it... I can't take this anymore. No proper sleep, I'm gaining weight… (Almost breaks out into tears)… Damn. I hate my life.",
+              );
+            }
+            text(' ');
+            if (t.ran === 9) {
+              text("I used to go for long walks after work. I'm a ");
+              show(t.goodpro, '_goodpro');
+              text(
+                " so plenty of stuff to do. Now even the thought of leaving the house exhausts me. I don't know whether it's my mind or my body that's letting me down. But something's not right, Doc.",
+              );
+            }
+            text(' ');
+            if (t.ran === 10) {
+              text(
+                "I can't remember the last time I felt genuinely happy. There's this constant tiredness, too, almost like I'm dragging a heavy load everywhere I go. My partner thinks I should get checked. I got the money for whatever medication or therapy that can help.",
+              );
+            }
+            text(' ');
+            if (t.ran === 11) {
+              text(
+                "I've been getting headaches, restless nights and spells of weakness. The worst part is that I can't stop worrying about everything, even when there's nothing to worry about. It's becoming unbearable.",
+              );
+            }
+            text(' ');
+            if (t.ran === 12) {
+              text(
+                "Alright. I'm gonna be honest. I am what one would call a seasoned em-kid. I was so fucking slay a couple of years ago so you wouldn't believe it. As I grew older, I had to take more drugs and booze to stay with the kids, if you know what mean. To keep the pace. Now, my mind is burned. I'm fucking burned. Nothing helps. Not even religion. Please, help me, doc. Parents will pay everything.",
+              );
+            }
+            text(' ');
+            if (t.ran === 13) {
+              text(
+                "Doctor, I don't want to sound dramatic, but I feel as though something inside me has gone quiet. AS if something's broken. I don't get excited about anything anymore. And my muscles ache even when I haven't done much.",
+              );
+            }
+            text(' ');
+            if (t.ran === 14) {
+              text(
+                "My appetite's been poor, my sleep is a mess and I can't focus. People keep telling me to cheer up, as though I haven't thought of that myself. I'd really like to know what's happening. It's been going on for over a year now. I feel so miserable. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 15) {
+              text(
+                "I keep cancelling plans because I don't have the energy to see anyone. Then I feel awful for staying home all day. It's a miserable little cycle and I don't know how to break it. I work as a ",
+              );
+              show(t.goodpro, '_goodpro');
+              text(" so I have to keep up my pace or lose everything. It's terrible. ");
+            }
+            text(' ');
+            if (t.ran === 16) {
+              text(
+                "There are days when I feel almost normal… and then the exhaustion returns without warning. I've started worrying that I'll lose my job if it keeps happening. Could this be some kind of illness? I've had it for years and I'm in a state of constant depression right now…",
+              );
+            }
+            text(' ');
+            if (t.ran === 17) {
+              text(
+                "My hands feel weak, my legs feel heavy and I can't seem to think clearly. I've also been unusually gloomy lately. The clinic in Westside told me to speak with someone here.",
+              );
+            }
+            text(' ');
+            if (t.ran === 18) {
+              text(
+                "I'm sleeping badly and spending most of the day worrying about how badly I'll sleep the next night. It's ridiculous, I know. But I'm so tired now that I can barely function. I need help.",
+              );
+            }
+            text(' ');
+            if (t.ran === 19) {
+              text(
+                "I don't feel like talking to anyone these days. Every little responsibility seems enormous and I'm constantly worn out. I thought it would pass but it's been going on for far too long. I'm willing to pay what it costs.",
+              );
+            }
+            text(' ');
+            if (t.ran === 20) {
+              if (s.femevent === true) {
+                text(
+                  "My Master sent me here because I've been having trouble focusing on my tasks lately. I've been his personal fuck-toy for very long and I should feel… happy… and honored, but… there's still something that troubles me… Please, can you help? ",
+                );
+                s.slaveevent = 1;
+                text(' ');
+              } else {
+                text(
+                  "I know people have worse problems than mine, Doctor. Still, something isn't right. I feel weak, unhappy and strangely empty. I… I was hoping you could help me understand why.",
+                );
+              }
+            }
+            text(' ');
+          });
+          text('  ');
+        } else if (s.adpos2 === 1) {
+          text(' ');
+          addhours(2);
+          text(' ');
+          s.daycount += 20;
+          text(' You decide to conduct a comprehensive psychological assessment of ');
+          show(s.patname, '$patname');
+          html(
+            ". Over the next two hours, you discuss the patient's mood, sleep, physical complaints, personal circumstances and medical history, looking for a possible explanation for the persistent exhaustion. <br>" +
+              '<br><strong>You:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text("Let's go through everything carefully, starting with when these symptoms began.");
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text("I'd like to understand both your physical symptoms and how you've been feeling emotionally.");
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text('We have time to explore this properly. Tell me what an ordinary day looks like for you.');
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text('Have there been changes in your sleep, appetite, workload or personal life?');
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text("Let's take a closer look at your routines and any patterns you've noticed.");
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text('I want to rule out possible physical causes before drawing any conclusions.');
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text("Tell me about the things you've stopped enjoying and when that started.");
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text("There's no need to rush. I'd like to hear the full story in your own words.");
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text("We'll review your history, discuss your symptoms and work out a sensible plan.");
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text("Let's examine what might be contributing to this and whether further testing is needed.");
+            }
+            text(' ');
+          });
+          html('<br><br>');
+          if (s.chance >= 1) {
+            text(' ');
+            include('Success');
+            html('<br><br> Your lengthy assessment gives you a much clearer picture of ');
+            show(s.patname, '$patname');
+            text(
+              "'s difficulties. You identify several likely contributing factors and continue by discussing practical next steps that can help your patient's mental recovery. ",
+            );
+            if (s.femevent === true) {
+              text('She');
+            } else {
+              text('He');
+            }
+            text(' leaves feeling heard and reassured. ');
+            if (t.ran <= 3 && s.mastercharm <= 79) {
+              html('<br><br> Your <strong>CHARISMA (+1)</strong> has increased! ');
+              s.mastercharm += 1;
+              text(' ');
+            }
+            html('<br><br> Your <strong>Medical Faculty Reputation (+2)</strong> has increased! ');
+            s.docrep += 2;
+            text(' ');
+            if (s.slaveevent === 1) {
+              html('<br><br>');
+              el('strong', {}, () => {
+                show(s.patname, '$patname');
+                text(':');
+              });
+              text(' ');
+              el('em', {}, () => {
+                text(' ');
+                if (t.ran === 1) {
+                  text(
+                    "I… Didn't know the absence of anal sex could have such consequences. I will talk to my master about it. Thank you, Doctor.",
+                  );
+                }
+                text(' ');
+                if (t.ran === 2) {
+                  text(
+                    "So your recommendation is to double the amount of sex I'm currently being subjected to? Alright. I will speak to my master about it. (Nods) Thank you.",
+                  );
+                }
+                text(' ');
+                if (t.ran === 3) {
+                  text('Walking around daily with a butt plug? Thank you for the recommendation, Doctor.');
+                }
+                text(' ');
+                if (t.ran === 4) {
+                  text('Thank you, Doctor. I will speak to my master about it.');
+                }
+                text(' ');
+                if (t.ran === 5) {
+                  text("I too think I deserve a vacation from my master's bed. Thank you for your time, Doc.");
+                }
+                text(' ');
+                if (t.ran === 6) {
+                  text(
+                    '"Dive straight into the wave and accept it". Alright. I will use those words as my new mantra, Doctor. Thank you.',
+                  );
+                }
+                text(' ');
+                if (t.ran === 7) {
+                  text(
+                    "Bondage sex? I didn't know how important that was. Thank you, Doctor. I will pass this on to my master.",
+                  );
+                }
+                text(' ');
+                if (t.ran === 8) {
+                  text('Thank you, Doctor. You have been most helpful.');
+                }
+                text(' ');
+                if (t.ran === 9) {
+                  text("I never would've realized that. Thank you, Doctor.");
+                }
+                text(' ');
+                if (t.ran === 10) {
+                  text(
+                    '(Long pause) Alright. I will offer myself fully and just accept my position. Thank you, Doctor.',
+                  );
+                }
+                text(' ');
+                if (t.ran === 11) {
+                  text('I didn’t realize that. Thank you.');
+                }
+                text(' ');
+                if (t.ran === 12) {
+                  text('I will speak to my master about it. Thank you, Doctor. I hope you have a good day.');
+                }
+                text(' ');
+                if (t.ran === 13) {
+                  text('Oh? Really? A female body can do that? And more? Thank you for the new insights, Doctor.');
+                }
+                text(' ');
+                if (t.ran === 14) {
+                  text(
+                    "I understand. The female body is sturdier and more flexible than one might think. Alright. I'll pass this on to my master.",
+                  );
+                }
+                text(' ');
+                if (t.ran === 15) {
+                  text('Thank you for your time, Doctor. A pleasure. ');
+                }
+                text(' ');
+                if (t.ran >= 16) {
+                  text(
+                    "Thank you, Doctor. I will speak to my Master about tuning down the amount of daily sex that's currently on my schedule.",
+                  );
+                }
+                text(' ');
+              });
+              text(' ');
+            }
+            text(' ');
+          } else {
+            text(' ');
+            include('Fail');
+            html(
+              '<br><br>' +
+                ' Despite spending considerable time on the assessment, you struggle to make sense of the symptoms and fail to provide a useful plan. ',
+            );
+            show(s.patname, '$patname');
+            text(' leaves without improving ');
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('his');
+            }
+            text(' mood. ');
+            if (s.docrep >= 100) {
+              html('<br><br> Your <strong>Medical Faculty Reputation (-1)</strong> has decreased! ');
+              s.docrep -= 1;
+              text(' ');
+            }
+            text(' ');
+          }
+          text('  ');
+        } else if (s.adpos2 === 2) {
+          text(' ');
+          addhours(1);
+          text(' ');
+          s.daycount += 10;
+          text(' You choose a standard consultation, spending roughly one and a half hour talking with ');
+          show(s.patname, '$patname');
+          html(
+            ' about the exhaustion, low mood and daily routine. You make a few basic observations and offer general advice without attempting a full psychological assessment. <br>' +
+              '<br><strong>You:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text('How long have you been feeling this way?');
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text("Let's talk about your sleep and how you've been managing lately.");
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text('Have you noticed anything that makes the tiredness better or worse?');
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text('Tell me what has changed most in your daily life.');
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text('Has work or something at home been particularly demanding?');
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text("I'd like to ask a few questions about your mood and energy levels.");
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text('Have you been eating and resting regularly?');
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text("Let's look at some possible reasons for your exhaustion.");
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text('Has anyone close to you noticed a change in your behavior?');
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text("We'll discuss your symptoms and decide what to do next.");
+            }
+            text(' ');
+          });
+          html('<br><br>');
+          s.chance -= 15;
+          if (s.chance >= 1) {
+            text(' ');
+            include('Success');
+            html(
+              '<br><br>' +
+                ' The consultation goes well. Although you cannot establish a definite cause for every symptom, you offer ',
+            );
+            show(s.patname, '$patname');
+            html(
+              ' some useful guidance and suggest sensible follow-up if the difficulties persist. The patient seems satisfied with your advice. <br>' +
+                '<br> Your <strong>Medical Faculty Reputation (+1)</strong> has increased! ',
+            );
+            s.docrep += 1;
+            text(' ');
+          } else {
+            text(' ');
+            include('Fail');
+            html('<br><br> The discussion never gets very far and your advice does little to address ');
+            show(s.patname, '$patname');
+            text("'s concerns. ");
+            if (s.docrep >= 100) {
+              html('<br><br> Your <strong>Medical Faculty Reputation (-1)</strong> has decreased! ');
+              s.docrep -= 1;
+              text(' ');
+            }
+            text(' ');
+          }
+          text('  ');
+        } else if (s.adpos2 === 3) {
+          text(' You decide to keep the appointment as brief as possible. Rather than exploring ');
+          show(s.patname, '$patname');
+          html(
+            "'s symptoms in detail, you offer a few quick observations and general suggestions before bringing the consultation to an end. <br>" +
+              '<br><strong>You:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text('Try to get some rest and see how you feel.');
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text('(Try to hide a yawn) A few changes to your daily routine might help.');
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text("(Yawn) Don't overwork yourself. Take things a little easier.");
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text('See whether a few quiet days make any difference.');
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text('Try keeping a regular sleep schedule for now.');
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text(
+                "It's worth paying attention to your meals and rest. Oh, and don't stay away from alcohol. That's just a myth. It's good medicine for a ",
+              );
+              if (s.femevent === true) {
+                text('girl');
+              } else {
+                text('guy');
+              }
+              text(' with your… condition. ');
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text('A little fresh air and some time away from work may help. You have to snap out of it, ');
+              show(s.patname, '$patname');
+              text('. Stop being a pussy. ');
+              if (s.femevent !== true) {
+                text('Man up.');
+              }
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text(
+                'If this continues, you should come back for a fuller assessment. For now, take some time off and hang out with friends, if you still got any.',
+              );
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text(
+                "Take care of yourself and monitor how you're feeling. I won't recommend any medicine. Just try to think it through.",
+              );
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text("(Yawn) Let's keep an eye on things before considering further steps. Alright. Time's up.");
+            }
+            text(' ');
+          });
+          html('<br><br>');
+          s.chance -= 50;
+          if (s.chance >= 1) {
+            text(' ');
+            include('Success');
+            html('<br><br> Your brief advice is enough to satisfy ');
+            show(s.patname, '$patname');
+            text(
+              ' for the moment. The patient agrees to make a few changes and return for a proper examination if the symptoms continue. ',
+            );
+          } else {
+            text(' ');
+            include('Fail');
+            html('<br><br> Your hurried remarks leave ');
+            show(s.patname, '$patname');
+            text(
+              ' feeling dismissed. The patient soon complains that the hospital provided little more than a few obvious suggestions instead of taking the problem seriously. ',
+            );
+            if (s.docrep >= 100) {
+              html('<br><br> Your <strong>Medical Faculty Reputation (-1)</strong> has decreased! ');
+              s.docrep -= 1;
+              text(' ');
+            }
+            text(' ');
+          }
+          text(' ');
+        }
+        text('  ');
+      }
+      text('   ');
+      if (s.docevent1 === 10) {
+        text(' ');
+        t.act1 = 'surgical extraction';
+        text(' ');
+        t.act2 = 'scan-guided extraction';
+        text(' ');
+        t.act3 = 'non-invasive procedure';
+        text(' ');
+        if (s.adpos2 === 0) {
+          text(' The first patient for today complains of a small, hard object somewhere beneath the skin. ');
+          show(s.patname, '$patname');
+          html(
+            ' first noticed it several months ago and cannot explain how it got there. Although there are no obvious signs of an emergency, the discomfort has become difficult to ignore. <br>' +
+              '<br> Tendstim applications have been fruitless, ruling out the possibility of a tumor. <br><br>',
+          );
+          el('strong', {}, () => {
+            show(s.patname, '$patname');
+            text(':');
+          });
+          text(' ');
+          el('em', {}, () => {
+            text(' ');
+            if (t.ran === 1) {
+              text(
+                "I've spent years working as a caravan guide, Doctor. About four months ago, after a particularly rough crossing, I started feeling something hard under my ribs. I don't remember getting injured, but it's still there.",
+              );
+            }
+            text(' ');
+            if (t.ran === 2) {
+              text(
+                'I used to explore old ruins outside Ikaanos. A few months ago, I noticed a little lump near my shoulder. It almost feels like a piece of metal, but I have no idea how it got there, despite my occupation.',
+              );
+            }
+            text(' ');
+            if (t.ran === 3) {
+              text('I was at a party in ');
+              show(t.wheredist, '_wheredist');
+              text(
+                " last spring. It was a wild night, yes, Sir, and I barely remember getting home. A few weeks later, I found something beneath the skin of my thigh. It's been bothering me ever since.",
+              );
+            }
+            text(' ');
+            if (t.ran === 4) {
+              text(
+                "I've traveled with trading expeditions from New Eden down to Raunse. I've seen it all. Somewhere along the way, I must've picked up an injury I didn't notice. There's a hard object in my side and it's starting to hurt when I sleep. Look, here. ",
+              );
+            }
+            text(' ');
+            if (t.ran === 5) {
+              text('I spent a few nights drinking with mercenaries in ');
+              show(t.wherebad, '_wherebad');
+              text(
+                ". I woke up with a bruise on my back, and a month later I noticed a small, solid lump underneath it. I thought it would go away, but it hasn't. Could you check, Doc?",
+              );
+            }
+            text(' ');
+            if (t.ran === 6) {
+              text(
+                "Hey, Doc. Alright… So, I never felt anything pierce my skin but now there's something moving slightly under my breast whenever I flex it. Here, feel it",
+              );
+              if (s.femevent === true) {
+                text(' (lifts her boob up)');
+              }
+              text('.');
+            }
+            text(' ');
+            if (t.ran === 7) {
+              text(
+                "I was working on an Irendorian ship for most of last year. Since returning to Ikaanos, I've had this strange pressure near my collarbone. I can actually feel a little object there with my fingers. Sure, I passed out a couple of times, we explored some islands… But Nothing happened that could explain it.",
+              );
+            }
+            text(' ');
+            if (t.ran === 8) {
+              text(
+                "I've been an explorer and mapper all my life, traveling great distances and visiting many remote townships. Despite this, I don't know how this lump got here. I never got into any fights or had anything injected into my body.",
+              );
+            }
+            text(' ');
+            if (t.ran === 9) {
+              text(
+                'I spent several weeks crossing the southern wilds with an expedition. There were insects, thorns, all kinds of things. Now something is stuck beneath my skin and no amount of rubbing makes it go away. Could you check it?',
+              );
+            }
+            text(' ');
+            if (t.ran === 10) {
+              text(
+                "Lately I've been feeling a sharp little object in my upper arm. Perhaps something has broken off in there? Could you check it?",
+              );
+            }
+            text(' ');
+            if (t.ran === 11) {
+              text(
+                "I noticed the lump in my abdomen after a long trip last season. It doesn't hurt much but the thought of something being inside me is unpleasant. I want it removed.",
+              );
+            }
+            text(' ');
+            if (t.ran === 12) {
+              text(
+                'I think I know how I got this, Doc. I visited an old underground complex with some friends. We had to squeeze through collapsed passages. I came home covered in scratches. A few months later this hard thing appeared under my knee.',
+              );
+            }
+            text(' ');
+            if (t.ran === 13) {
+              text(
+                "One morning I woke up with a terrible pain on my neck. There's been a lump there ever since and it occasionally gives me a headache. Strange thing is I don't remember the days before I got the lump.",
+              );
+            }
+            text(' ');
+            if (t.ran === 14) {
+              text(
+                'I can feel something embedded in my side. Here It might be shrapnel? Something metallic? I have no idea how it got there, Doc.',
+              );
+            }
+            text(' ');
+            if (t.ran === 15) {
+              text(
+                "I travel a lot for business, and I often fall asleep in unfamiliar places. A few months ago, I noticed something hard just below my shoulder blade. I can't see it properly and nobody can tell me what it is. Please, I need you to take it out.",
+              );
+            }
+            text(' ');
+            if (t.ran === 16) {
+              text(
+                "I've felt a little object pressing against the inside of my wrist for the past couple of months. I have no idea how it got there.",
+              );
+            }
+            text(' ');
+            if (t.ran === 17) {
+              text(
+                "I used to enjoy some rather reckless nights in the entertainment district. I don't always remember how I got home. Around three months ago, I found a strange lump ",
+              );
+              show(t.bodypart, '_bodypart');
+              text(". It's been getting more noticeable. I need it taken out.");
+            }
+            text(' ');
+            if (t.ran === 18) {
+              text(
+                'I spent years collecting curiosities from the wasteland. I handled all sorts of old machinery and broken devices. Now it feels as though a tiny piece of something is lodged beneath the skin near my chest. I don’t know what it was or how it got there but I want it out, Doctor.',
+              );
+            }
+            text(' ');
+            if (t.ran === 19) {
+              text(
+                'I crossed the Beryll mountains with a group of explorers last winter. It was a great adventure with many life-threatening events. Months later, however, I started feeling a lump. Right about here ',
+              );
+              show(t.bodypart, '_bodypart');
+              text(". I dunno but I suspect it's related to that trip. Maybe I got stung by something?");
+            }
+            text(' ');
+            if (t.ran === 20) {
+              text(
+                "It's been months, and I don't know how it got here, but I swear there's a little object buried here ",
+              );
+              show(t.bodypart, '_bodypart');
+              text('. I want to know what it is.');
+            }
+            text(' ');
+          });
+          html(
+            '<br><br>' +
+              ' A preliminary examination confirms that something solid is indeed embedded in the tissue. You cannot identify it by touch alone but the surrounding area shows no obvious signs of serious infection.  ',
+          );
+        } else if (s.adpos2 === 1) {
+          html(
+            ' You decide to remove the foreign body through a conventional surgical procedure. After preparing the affected area and administering a local anesthetic, you begin carefully separating the surrounding tissue. <br>' +
+              '<br><strong>You:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text("We'll make a small incision and remove it.");
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text("I'd rather see exactly what's in there. Prepare for surgery.");
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text("The object is close enough to the surface. I'll extract it directly.");
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text("Let's get this thing out before it causes further trouble.");
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text("I'll open the area and inspect the surrounding tissue.");
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text("There may be fragments. I'll check carefully as I remove it.");
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text('Prepare the instruments. This should be a straightforward extraction.');
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text('I want a clear view of the object before attempting removal.');
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text("We'll use a conventional approach. I'll keep the incision as small as possible.");
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text("Let's see what you've been carrying around all these months.");
+            }
+            text(' ');
+          });
+          html('<br><br>');
+          if (s.chance >= 1) {
+            text(' ');
+            include('Success');
+            html(
+              '<br><br>' +
+                ' The extraction goes smoothly. After a little searching, you locate the embedded object and remove it without damaging the surrounding tissue. You clean and close the incision, leaving ',
+            );
+            show(s.patname, '$patname');
+            html(
+              ' relieved to finally be rid of the troublesome object. <br><br> Your <strong>' +
+                'Medical Faculty Reputation (+1)</strong> has increased! ',
+            );
+            s.docrep += 1;
+            text(' ');
+            t.objectout = true;
+            text(' ');
+          } else {
+            text(' ');
+            include('Fail');
+            html(
+              '<br><br>' +
+                ' The object proves harder to reach than expected. Your attempts cause unnecessary irritation and bleeding, forcing you to stop before the damage becomes more serious. A senior surgeon takes over and completes the extraction. ',
+            );
+            show(s.patname, '$patname');
+            text(' later makes a full recovery from your botched surgical procedure. ');
+            if (s.docrep >= 100) {
+              html('<br><br> Your <strong>Medical Faculty Reputation (-1)</strong> has decreased! ');
+              s.docrep -= 1;
+              text(' ');
+            }
+            text(' ');
+          }
+          text('  ');
+        } else if (s.adpos2 === 2) {
+          html(
+            " You order advanced imaging with a pre-Severance device to determine the object's precise location before attempting a minimally invasive extraction. The procedure requires more specialized equipment but should cause less damage to the surrounding tissue. <br>" +
+              '<br><strong>You:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text("We'll scan the area first and guide the extraction from there.");
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text("Let's locate the object precisely before we touch it.");
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text('A guided procedure should minimize damage to the surrounding tissue.');
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text('Prepare the imaging equipment. I want a clear view of its position.');
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text('We can probably remove this without opening up the entire area.');
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text("I'll use the scans to work my way directly to the object.");
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text("Let's confirm its depth and orientation first.");
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text('A smaller incision should be sufficient if the scan is accurate.');
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text("We'll proceed carefully and monitor its position throughout.");
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text('The imaging system should help us avoid unnecessary cutting.');
+            }
+            text(' ');
+          });
+          html('<br><br>');
+          if (s.chance >= 1) {
+            text(' ');
+            include('Success');
+            html(
+              '<br><br>' +
+                " The scans give you a clear view of the object's position. Guided by the imaging equipment, you retrieve it through a small incision and close the wound with minimal difficulty. ",
+            );
+            show(s.patname, '$patname');
+            html(
+              ' is pleased with the outcome. <br><br> Your <strong>Medical Faculty Reputation (+1)</strong>' +
+                ' has increased! ',
+            );
+            s.docrep += 1;
+            text(' ');
+            t.objectout = true;
+            text(' ');
+          } else {
+            text(' ');
+            include('Fail');
+            html(
+              '<br><br>' +
+                ' The images prove difficult to interpret and you repeatedly lose track of the object during extraction either due to shaky hands or inexperience. After several unsuccessful attempts, a senior physician is summoned to finish the procedure. ',
+            );
+            if (s.docrep >= 100) {
+              html('<br><br> Your <strong>Medical Faculty Reputation (-1)</strong> has decreased! ');
+              s.docrep -= 1;
+              text(' ');
+            }
+            text(' ');
+          }
+          text('  ');
+        } else if (s.adpos2 === 3) {
+          html(
+            ' You decide against immediate extraction and instead offer conservative treatment. You examine the affected area, assess the discomfort and explain that some embedded objects can be safely left in place if there are no signs of complications. <br>' +
+              '<br><strong>You:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text("It isn't causing immediate harm. Let's manage the symptoms and monitor it.");
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text('Removing it may carry more risk than leaving it alone for now.');
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text("We'll treat the discomfort and arrange a follow-up examination.");
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text("I don't see a reason for surgery today. Let me explain what to watch for.");
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text('The object appears stable. We can take a conservative approach.');
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text("I'd prefer not to cut into healthy tissue unless we need to.");
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text("Let's address the irritation first and reassess if anything changes.");
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text('Not every embedded object needs to be removed immediately.');
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text("I'll provide something for the discomfort and explain the warning signs.");
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text('For now, observation may be the safest choice.');
+            }
+            text(' ');
+          });
+          html('<br><br>');
+          if (s.chance >= 1) {
+            text(' ');
+            include('Success');
+            html(
+              '<br><br>' +
+                ' Your examination finds no evidence of infection or immediate danger. You provide suitable relief for the irritation and arrange a follow-up examination. Although the object remains, ',
+            );
+            show(s.patname, '$patname');
+            text(' accepts your reasoning and leaves CHH relatively satisfied. ');
+            if (s.docrep <= 59) {
+              html('<br><br> Your <strong>Medical Faculty Reputation (+1)</strong> has increased! ');
+              s.docrep += 1;
+              text(' ');
+            }
+            text(' ');
+          } else {
+            text(' ');
+            include('Fail');
+            html(
+              '<br><br>' +
+                ' Your brief assessment fails to address the persistent discomfort or explain what the object might be. ',
+            );
+            show(s.patname, '$patname');
+            text(
+              ' leaves convinced that the hospital has ignored a potentially serious problem and will later have it surgically removed by another physician. ',
+            );
+            if (s.docrep >= 100) {
+              html('<br><br> Your <strong>Medical Faculty Reputation (-1)</strong> has decreased! ');
+              s.docrep -= 1;
+              text(' ');
+            }
+            text(' ');
+          }
+          text(' ');
+        }
+        text('  ');
+        if (t.objectout === true) {
+          html('<br><br>');
+          t.objecta = either(
+            'a fragment of crayfish shell',
+            'a bullet fragment',
+            'a shard of broken glass',
+            'a rusty nail',
+            'a piece of fish bone',
+            'a small metal splinter',
+            'a fragment of animal bone',
+            'a broken needle',
+            'a piece of crab shell',
+            'a tiny steel ball of unknown origin',
+            'a shard of ceramic',
+            'a wooden splinter',
+            'a fragment of a knife blade',
+            'a broken arrowhead',
+            'a piece of coral',
+            'a small fishing hook',
+            'a fragment of seashell',
+            'a piece of shattered pre-Severance dura plastic',
+            'a tiny Durasteel fragment',
+            'a fragment of a broken tooth',
+            'a small piece of gravel',
+            'a rusty screw',
+            'a piece of surgical equipment',
+            'a fragment of an old cybernetic implant',
+            'a small electronic circuit of unknown origin',
+            'a piece of metallic shrapnel',
+            'a very mysterious electronic circuit',
+            'a fragment of a hypodermic needle',
+            'a strange metallic capsule',
+            'a small piece of unidentified alloy',
+            'a fragment of a synthetic wire',
+            'a broken piercing',
+            'a piece of hardened resin',
+            'a fragment of an embryl stone',
+            'a small metallic bead',
+            "a piece of an insect's exoskeleton",
+            'a fragment of copper',
+            'a small electronics device',
+            'a strange black stone',
+            'a fragment of unidentified electronics',
+            'a tiny crystalline object',
+          );
+          html('<strong>Object extracted:</strong> ');
+          show(t.objecta, '_objecta');
+          text('. ');
+          if (
+            s.occult <= 29 &&
+            t.ran <= 6 &&
+            (t.objecta === 'a tiny steel ball of unknown origin' ||
+              t.objecta === 'a very mysterious electronic circuit' ||
+              t.objecta === 'a strange metallic capsule' ||
+              t.objecta === 'a strange black stone')
+          ) {
+            html(
+              '<br><br><div class="green">Occult object found!</div><br>Your <strong>Occult skill (+1)</strong>' +
+                ' has increased! ',
+            );
+            s.occult += 1;
+            text(' ');
+          }
+          text(' ');
+          if (
+            s.tech <= 79 &&
+            t.ran >= 10 &&
+            (t.objecta === 'a fragment of an old cybernetic implant' ||
+              t.objecta === 'a small electronic circuit of unknown origin' ||
+              t.objecta === 'a very mysterious electronic circuit' ||
+              t.objecta === 'a small electronics device' ||
+              t.objecta === 'a fragment of unidentified electronics')
+          ) {
+            html(
+              '<br><br><div class="green">Unknown Scientistic object found!</div><br>Your <strong>' +
+                'Science skill (+1)</strong> has increased! ',
+            );
+            s.tech += 1;
+            text(' ');
+          }
+          text(' ');
+        }
+        text('  ');
+      }
+      text('   ');
+      if (s.docevent1 === 11) {
+        text(' ');
+        t.act2 = 'Astrah bot';
+        text(' ');
+        t.act3 = 'refer to senior surgeon';
+        text(' ');
+        t.house = s.patname2;
+        text(' ');
+        t.aged = random(12, 25);
+        text(' ');
+        t.givecash = either(1000, 2000, 2500, 3000, 3500);
+        text(' ');
+        t.ran = random(1, 20);
+        text(' ');
+        if (s.adpos2 === 0) {
+          text(' ');
+          t.shownoble = true;
+          text(' During your morning shit, a high-ranking noble belonging to House ');
+          show(t.house, '_house');
+          html(
+            ' arrives at Crystal Heights Hospital, accompanied by several armed guards and a seriously injured family member. <br>' +
+              '<br>' +
+              " The noble immediately demands your attention, insisting that you abandon your current duties and personally oversee the patient's treatment. You are informed that the injured ",
+          );
+          if (s.femevent === true) {
+            text('woman');
+          } else {
+            text('man');
+          }
+          html(
+            ' suffers from a severe tendstim allergy, making conventional regenerative treatment impossible. <br>' +
+              '<br><strong>Noble:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ran === 1) {
+              text('Doctor, my ');
+              if (s.femevent === true) {
+                text('daughter');
+              } else {
+                text('son');
+              }
+              text(' has been shot twice during an attempted robbery. One bullet appears to have lodged somewhere in ');
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('his');
+              }
+              text(" abdomen. I expect you to operate immediately. You'll be generously compensated, provided ");
+              if (s.femevent === true) {
+                text('she');
+              } else {
+                text('he');
+              }
+              text(" survives. I trust I needn't explain what happens otherwise.");
+            }
+            text(' ');
+            if (t.ran === 2) {
+              text('My ');
+              if (s.femevent === true) {
+                text('sister');
+              } else {
+                text('brother');
+              }
+              text(' suffered a terrible accident at our estate. ');
+              if (s.femevent === true) {
+                text('Her');
+              } else {
+                text('His');
+              }
+              text(
+                " leg is badly damaged, and the bleeding simply won't stop. I want your finest equipment and your full attention, Doctor. Money is no concern, but failure most certainly is.",
+              );
+            }
+            text(' ');
+            if (t.ran === 3) {
+              text('My younger ');
+              if (s.femevent === true) {
+                text('sister');
+              } else {
+                text('brother');
+              }
+              text(' was attacked by some filthy criminals in Westside. ');
+              if (s.femevent === true) {
+                text("She's");
+              } else {
+                text("He's");
+              }
+              text(' barely conscious, and there appears to be considerable damage to ');
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('his');
+              }
+              text(' chest. Save ');
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('him');
+              }
+              text(
+                ", and you'll receive a handsome reward. Disappoint me, and we'll have a very different conversation.",
+              );
+            }
+            text(' ');
+            if (t.ran === 4) {
+              text('There was an unfortunate incident involving one of our family transports. My ');
+              if (s.femevent === true) {
+                text('daughter');
+              } else {
+                text('son');
+              }
+              text(' suffered serious injuries to ');
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('his');
+              }
+              text(
+                " spine and lower body. I don't care what the procedure costs, Doctor. I expect results, and House ",
+              );
+              show(t.house, '_house');
+              text(' has a long memory.');
+            }
+            text(' ');
+            if (t.ran === 5) {
+              text('My ');
+              if (s.femevent === true) {
+                text('niece');
+              } else {
+                text('nephew');
+              }
+              text(' has been stabbed several times. Some drunken disagreement at a private gathering, apparently. ');
+              if (s.femevent === true) {
+                text("She's");
+              } else {
+                text("He's");
+              }
+              text(
+                " losing blood and I want this dealt with immediately. Perform well, and you'll be rewarded. Otherwise, I shall remember your name.",
+              );
+            }
+            text(' ');
+            if (t.ran === 6) {
+              text('Doctor, my ');
+              if (s.femevent === true) {
+                text('sister');
+              } else {
+                text('brother');
+              }
+              text(
+                ' has suffered severe burns following an accident with some malfunctioning equipment. The skin and underlying tissue are badly damaged. I expect you to restore ',
+              );
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('his');
+              }
+              text(" health as quickly as possible. You'll find my family generous toward those who serve us well.");
+            }
+            text(' ');
+            if (t.ran === 7) {
+              text('My ');
+              if (s.femevent === true) {
+                text('daughter');
+              } else {
+                text('son');
+              }
+              text(
+                " was thrown from a horse during a hunting expedition. Several bones are broken and there's considerable swelling around ",
+              );
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('his');
+              }
+              text(
+                " abdomen. Look here (long pause) I demand immediate surgery. Don't concern yourself with expenses, Doctor. Concern yourself with keeping ",
+              );
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('him');
+              }
+              text(' alive. ');
+            }
+            text(' ');
+            if (t.ran === 8) {
+              text('One of my ');
+              if (s.femevent === true) {
+                text('daughters');
+              } else {
+                text('sons');
+              }
+              text(' was injured during a shooting outside our residence. The bullet struck ');
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('his');
+              }
+              text(
+                ' shoulder, though I suspect the damage is considerably worse than it appears. I want your personal attention. House ',
+              );
+              show(t.house, '_house');
+              text(
+                " rewards loyalty and competence, Doctor. Remember that. If you fail… Well, I wouldn't like to be in your shoes.",
+              );
+            }
+            text(' ');
+            if (t.ran === 9) {
+              text('My ');
+              if (s.femevent === true) {
+                text('sister');
+              } else {
+                text('brother');
+              }
+              text(' was caught beneath a collapsing section of masonry. ');
+              if (s.femevent === true) {
+                text('Her');
+              } else {
+                text('His');
+              }
+              text(
+                " arm is practically crushed and the attending physician suspects internal injuries as well. I expect you to put everything else aside. I'll make it worth your while, assuming you know what you're doing. If you fail, things won't be pretty.",
+              );
+            }
+            text(' ');
+            if (t.ran === 10) {
+              text('Doctor, my ');
+              if (s.femevent === true) {
+                text('wife');
+              } else {
+                text('brother');
+              }
+              text(' was involved in a rather unfortunate duel. The fool took a blade through ');
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('his');
+              }
+              text(' side, and now ');
+              if (s.femevent === true) {
+                text("she's");
+              } else {
+                text("he's");
+              }
+              text(' barely able to breathe. Save ');
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('his');
+              }
+              text(
+                " life and you'll receive a substantial payment. Fail, and I assure you the Medical Council will hear about it.",
+              );
+            }
+            text(' ');
+            if (t.ran === 11) {
+              text('My ');
+              if (s.femevent === true) {
+                text('daughter');
+              } else {
+                text('son');
+              }
+              text(' suffered a serious head injury during a fall. ');
+              if (s.femevent === true) {
+                text("She's");
+              } else {
+                text("He's");
+              }
+              text(
+                ' been drifting in and out of consciousness ever since. Our private physician recommended immediate surgical intervention. I expect nothing less than your best efforts, Doctor. Your future prospects may depend on them.',
+              );
+            }
+            text(' ');
+            if (t.ran === 12) {
+              text(
+                'A family member was injured when a pre-Severance electrical device malfunctioned at our estate. There are deep wounds across ',
+              );
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('his');
+              }
+              text(
+                " chest and considerable tissue damage. I expect you to repair the damage without delay. I'll pay generously, but I won't tolerate incompetence.",
+              );
+            }
+            text(' ');
+            if (t.ran === 13) {
+              text('My youngest ');
+              if (s.femevent === true) {
+                text('daughter');
+              } else {
+                text('son');
+              }
+              text(' (age ');
+              show(t.aged, '_aged');
+              text(') has been involved in some foolish business with a group of mercenaries. ');
+              if (s.femevent === true) {
+                text('She');
+              } else {
+                text('He');
+              }
+              text(
+                " returned with a shattered kneecap and several nasty wounds. I don't care how it happened. I want ",
+              );
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('him');
+              }
+              text(
+                " walking again. Do that, and you'll be well rewarded. Fail, and I'll make certain your superiors know about it.",
+              );
+            }
+            text(' ');
+            if (t.ran === 14) {
+              text('Doctor, my ');
+              if (s.femevent === true) {
+                text('niece');
+              } else {
+                text('nephew');
+              }
+              text(' (age ');
+              show(t.aged, '_aged');
+              text(
+                ') was badly injured during an explosion at one of our industrial facilities. There are fragments of metal embedded throughout ',
+              );
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('his');
+              }
+              text(
+                ' body and the bleeding is getting worse. I expect you to make this your highest priority. The financial rewards will be considerable, assuming you succeed.',
+              );
+            }
+            text(' ');
+            if (t.ran === 15) {
+              text('My ');
+              if (s.femevent === true) {
+                text('wife');
+              } else {
+                text('brother');
+              }
+              text(
+                " was attacked by a wild animal while traveling through the countryside. Several deep wounds have become infected and the flesh around them is beginning to deteriorate. I'll pay whatever is necessary, Doctor. But if ",
+              );
+              if (s.femevent === true) {
+                text('she');
+              } else {
+                text('he');
+              }
+              text(" dies under your care, don't expect this matter to end here.");
+            }
+            text(' ');
+            if (t.ran === 16) {
+              text('My ');
+              if (s.femevent === true) {
+                text('daughter');
+              } else {
+                text('son');
+              }
+              text(' (age ');
+              show(t.aged, '_aged');
+              text(
+                ') suffered extensive injuries during a riding competition. The physicians at our estate suspect a ruptured organ and considerable internal bleeding. I want you to take charge immediately. Save ',
+              );
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('him');
+              }
+              text(', and House ');
+              show(t.house, '_house');
+              text(' will remember your service. Fail, and we shall remember that as well.');
+            }
+            text(' ');
+            if (t.ran === 17) {
+              text('My ');
+              if (s.femevent === true) {
+                text('sister');
+              } else {
+                text('brother');
+              }
+              text(' was involved in an altercation at a private club. ');
+              if (s.femevent === true) {
+                text('She');
+              } else {
+                text('He');
+              }
+              text(
+                " sustained a serious injury to the neck and has lost an alarming amount of blood. Whatever else you're doing can wait. I'll ensure you're generously compensated, provided ",
+              );
+              if (s.femevent === true) {
+                text('she');
+              } else {
+                text('he');
+              }
+              text(' leaves this hospital alive. If not, things may turn ugly.');
+            }
+            text(' ');
+            if (t.ran === 18) {
+              text('Doctor, my ');
+              if (s.femevent === true) {
+                text('niece');
+              } else {
+                text('nephew');
+              }
+              text(' was struck by a malfunctioning industrial machine. The damage to ');
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('his');
+              }
+              text(
+                " lower body is quite severe. Our family has already endured enough embarrassment over this incident. I expect you to handle it discreetly and competently. You'll be rewarded accordingly.",
+              );
+            }
+            text(' ');
+            if (t.ran === 19) {
+              text('My ');
+              if (s.femevent === true) {
+                text('daughter');
+              } else {
+                text('son');
+              }
+              text(' (age ');
+              show(t.aged, '_aged');
+              text(
+                ') was wounded during an attempted kidnapping earlier today. The guards managed to drive off the attackers but ',
+              );
+              if (s.femevent === true) {
+                text('she');
+              } else {
+                text('he');
+              }
+              text(
+                " suffered several gunshot wounds in the process. I demand immediate treatment, Doctor. Your compensation will be excellent - but I strongly suggest you don't disappoint me.",
+              );
+            }
+            text(' ');
+            if (t.ran === 20) {
+              text('My ');
+              if (s.femevent === true) {
+                text('wife');
+              } else {
+                text('husband');
+              }
+              text(' has suffered a terrible accident aboard our private vessel. ');
+              if (s.femevent === true) {
+                text('Her');
+              } else {
+                text('His');
+              }
+              text(
+                " chest was crushed against a bulkhead and the attending medic fears serious internal damage. I expect you to use every resource at your disposal. Succeed, and I'll see that you're rewarded handsomely. Fail, and your reputation may suffer considerably.",
+              );
+            }
+            text(' ');
+          });
+          html(
+            '<br><br>' +
+              ' The noble\'s demands leave little room for negotiation. Although successful treatment could earn you a generous <div class="green">' +
+              'financial reward</div>, failure would almost certainly provoke retaliation from House ',
+          );
+          show(t.house, '_house');
+          html(
+            ', <div class="red">potentially damaging</div>' +
+              " both your standing within the Medical Faculty and your influence among Ikaanos' upper classes. <br>" +
+              '<br>' +
+              " You can either employ the hospital's advanced Astrah bot, perform a conventional surgical operation or transfer the patient to another senior physician. ",
+          );
+          if (s.masterwill <= 59) {
+            html(
+              '<br><br><div class="red">LOW WILLPOWER (&lt;59)!</div><br> A <strong>nervous effect (-10)</strong>' +
+                ' will be added to all Medicine rolls if you decide to proceed with a conventional operation. ',
+            );
+          }
+          text(' ');
+        }
+        text('  ');
+        if (s.adpos2 === 2) {
+          text(' ');
+          t.opdirect = true;
+          html(
+            " You decide to employ the hospital's legendary Astrah bot, hoping its advanced surgical capabilities will provide the safest possible treatment. <br>" +
+              '<br><strong>You:</strong> <em>' +
+              "We'll use the Astrah bot. It's the most advanced surgical equipment available at this hospital, and I believe it offers the best chance of a full recovery.</em>" +
+              '<br><br>' +
+              " You instruct the nurses to prepare the machine and transfer the patient to the operating theater. The Astrah bot's sophisticated diagnostic systems quickly identify the injuries and begin a carefully coordinated series of surgical procedures. <br>" +
+              '<br>' +
+              " After a lengthy operation, the machine completes its work successfully. The patient's damaged tissues and organs have been repaired and the vital signs gradually return to normal. <br>" +
+              '<br>',
+          );
+          s.chance = 999;
+          include('Success');
+          html('<br><br> The noble appears visibly relieved upon hearing the news. <br><br>');
+          t.ran = random(1, 20);
+          html('<strong>Noble:</strong> ');
+          el('em', {}, () => {
+            text(' ');
+            if (t.ran === 1) {
+              text(
+                "Excellent work, Doctor. I'm pleased to see that this hospital still possesses some truly exceptional equipment. You have my gratitude.",
+              );
+            }
+            text(' ');
+            if (t.ran === 2) {
+              text(
+                "Splendid! I must admit, I had my doubts when we arrived. You've certainly exceeded my expectations, Doctor.",
+              );
+            }
+            text(' ');
+            if (t.ran === 3) {
+              text('A most satisfactory outcome. House ');
+              show(s.patname2, '$patname2');
+              text(' will remember your assistance, Doctor. You can be certain of that.');
+            }
+            text(' ');
+            if (t.ran === 4) {
+              text(
+                'Remarkable equipment you have here. I can see why this hospital enjoys such a fine reputation. Thank you, Doctor.',
+              );
+            }
+            text(' ');
+            if (t.ran === 5) {
+              text(
+                "Well done, Doctor. You've spared my family a great deal of grief today. I shall see that your efforts are properly rewarded.",
+              );
+            }
+            text(' ');
+            if (t.ran === 6) {
+              text(
+                "Excellent news! I knew there was a reason we came to Crystal Heights Hospital. You've done your profession proud.",
+              );
+            }
+            text(' ');
+            if (t.ran === 7) {
+              text("I must say, I'm impressed. Your equipment and staff have performed admirably. Consider House ");
+              show(s.patname2, '$patname2');
+              text(' most grateful.');
+            }
+            text(' ');
+            if (t.ran === 8) {
+              text(
+                "Wonderful! I was beginning to fear the worst. You've earned my sincere appreciation, Doctor, and a generous reward as well.",
+              );
+            }
+            text(' ');
+            if (t.ran === 9) {
+              text(
+                "A fine result, Doctor. I'll be sure to mention your competence to several influential acquaintances of mine.",
+              );
+            }
+            text(' ');
+            if (t.ran === 10) {
+              text(
+                "Very good indeed. I expect nothing less from a hospital of this standing, but you've handled the matter exceptionally well.",
+              );
+            }
+            text(' ');
+            if (t.ran === 11) {
+              text(
+                "You've done excellent work today, Doctor. I trust the hospital administration understands the value of keeping physicians like you around.",
+              );
+            }
+            text(' ');
+            if (t.ran === 12) {
+              text(
+                "Ah, what a relief! You've saved us from a most unfortunate family tragedy. Naturally, your services will be generously compensated.",
+              );
+            }
+            text(' ');
+            if (t.ran === 13) {
+              text(
+                'Impressive, Doctor. I had heard stories about these Astrah machines, but seeing one perform such a procedure is quite another matter.',
+              );
+            }
+            text(' ');
+            if (t.ran === 14) {
+              text(
+                "My family will be delighted to hear the news. You've certainly earned yourself a favorable mention in House ",
+              );
+              show(s.patname2, '$patname2');
+              text('.');
+            }
+            text(' ');
+            if (t.ran === 15) {
+              text(
+                "Good, good! That's precisely the outcome I expected when I brought my family here. You've justified my confidence, Doctor.",
+              );
+            }
+            text(' ');
+            if (t.ran === 16) {
+              text(
+                'A remarkable achievement. Perhaps I should consider making a donation to this hospital. Clearly, some of its resources are being put to excellent use.',
+              );
+            }
+            text(' ');
+            if (t.ran === 17) {
+              text(
+                'You have my thanks, Doctor. Rest assured, I know how to reward those who provide valuable services to my family.',
+              );
+            }
+            text(' ');
+            if (t.ran === 18) {
+              text(
+                'Excellent! I was prepared to spend a fortune if necessary. Fortunately, it appears that money can still purchase the finest medical care in Ikaanos.',
+              );
+            }
+            text(' ');
+            if (t.ran === 19) {
+              text(
+                "Well, Doctor, you've certainly made a favorable impression. I'll make sure my associates know whom to contact should they require medical assistance.",
+              );
+            }
+            text(' ');
+            if (t.ran === 20) {
+              text(
+                "What a tremendous relief. You've handled this entire affair with admirable professionalism. House ",
+              );
+              show(s.patname2, '$patname2');
+              text(' is in your debt, Doctor.');
+            }
+            text(' ');
+          });
+          html(
+            '<br><br>' +
+              ' A generous payment is subsequently arranged in recognition of your successful treatment. <br><br>' +
+              ' Your <strong>Influence (+100)</strong> and <strong>Medical Faculty Reputation (+2)</strong>' +
+              ' have increased! <br><br>',
+          );
+          el('strong', {}, () => {
+            text('$');
+            print(setup.formatNumber(t.givecash));
+            text(' added to Inventory!');
+          });
+          if (t.givecash >= 1) {
+            s.cash += t.givecash;
+          }
+          s.credit += 100;
+          s.docrep += 2;
+          html('<br><br><strong>Operation costs:</strong><div class="red">-$110,000.</div>');
+          s.doccash -= 110000;
+        }
+        text('  ');
+        if (s.adpos2 === 1) {
+          text(' ');
+          t.opdirect = true;
+          html(
+            ' You decide to perform the operation yourself, relying on conventional surgical techniques and your own medical experience. <br>' +
+              '<br>',
+          );
+          t.ranevent = random(1, 10);
+          html('<strong>You:</strong> ');
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text(
+                "I'll perform the operation personally. The injuries are serious but I believe surgery offers a reasonable chance of success.",
+              );
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text(
+                "I'll take charge of the operation myself. It won't be easy but I'm confident we can handle the injuries.",
+              );
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text(
+                "We'll proceed with conventional surgery. I'll need my nursing team ready and an operating theater prepared immediately.",
+              );
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text(
+                "I believe I can handle this, but there are considerable risks involved. I'll do everything I can to ensure a successful outcome.",
+              );
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text(
+                "There's no time to waste. I'll perform the surgery myself and deal with any complications as they arise.",
+              );
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text(
+                "The injuries are extensive, but not beyond conventional treatment. I'll take personal responsibility for the operation.",
+              );
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text(
+                "I'll operate without the Astrah bot. My team and I have dealt with difficult cases before and I see no reason why this should be different.",
+              );
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text(
+                "I'll oversee the entire procedure personally. Just understand that surgery of this complexity carries certain risks.",
+              );
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text(
+                "I'll have the patient transferred to surgery immediately. The situation is serious, but I believe there's a good chance of recovery.",
+              );
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text(
+                "Leave this to me. I'll perform the operation and make certain the patient receives the best care I can provide.",
+              );
+            }
+            text(' ');
+          });
+          html(
+            '<br><br>' +
+              ' The patient is transferred to the operating theater, where you begin the demanding procedure with the assistance of several nurses. <br>' +
+              '<br>',
+          );
+          if (s.masterwill <= 59) {
+            s.chance -= 10;
+          }
+          if (s.chance >= 1) {
+            text(' ');
+            include('Success');
+            html(
+              '<br><br>' +
+                " Despite the severity of the injuries, you successfully identify and repair the damaged tissue. After several tense moments, the patient's vital signs stabilize, allowing you to bring the operation to a satisfactory conclusion. <br>" +
+                '<br> The noble receives news of the successful operation with considerable satisfaction. <br><br>' +
+                '<strong>Noble:</strong> ',
+            );
+            el('em', {}, () => {
+              text(' ');
+              if (t.ranevent === 1) {
+                text("Well done, Doctor. I was beginning to worry - but you've proven yourself quite capable. House ");
+                show(s.patname2, '$patname2');
+                text(' does not forget those who serve its interests.');
+              }
+              text(' ');
+              if (t.ranevent === 2) {
+                text(
+                  "Excellent work, Doctor. I must admit, I had my doubts about your approach, but you've certainly proven me wrong.",
+                );
+              }
+              text(' ');
+              if (t.ranevent === 3) {
+                text(
+                  "A most satisfactory outcome. You've spared my family a great deal of suffering - and I intend to reward you accordingly.",
+                );
+              }
+              text(' ');
+              if (t.ranevent === 4) {
+                text(
+                  "Very impressive, Doctor. I'll make certain your name is mentioned favorably among my associates. You deserve the recognition.",
+                );
+              }
+              text(' ');
+              if (t.ranevent === 5) {
+                text('Well, well! It appears your confidence was justified after all. House ');
+                show(s.patname2, '$patname2');
+                text(' is grateful for your assistance.');
+              }
+              text(' ');
+              if (t.ranevent === 6) {
+                text(
+                  'I was beginning to fear the worst, Doctor. Fortunately, you seem to know your profession rather well. You have my thanks.',
+                );
+              }
+              text(' ');
+              if (t.ranevent === 7) {
+                text(
+                  "Splendid! I must say, you've handled a difficult situation admirably. You'll find that my family knows how to reward good service.",
+                );
+              }
+              text(' ');
+              if (t.ranevent === 8) {
+                text(
+                  "Good news indeed. I was prepared to hold you personally responsible if things went badly, but you've delivered exactly what I expected. Well done.",
+                );
+              }
+              text(' ');
+              if (t.ranevent === 9) {
+                text(
+                  "You've done my family a considerable service today, Doctor. I won't forget it, and neither will the rest of House ",
+                );
+                show(s.patname2, '$patname2');
+                text('.');
+              }
+              text(' ');
+              if (t.ranevent === 10) {
+                text(
+                  "Excellent! Perhaps I underestimated your abilities. I'll see to it that you're properly compensated for your efforts.",
+                );
+              }
+              text(' ');
+            });
+            html(
+              '<br><br>' +
+                ' As promised, the noble arranges for a generous payment to be transferred to your account. <br><br>' +
+                ' Your <strong>Influence (+200)</strong> and <strong>Medical Faculty Reputation (+3)</strong>' +
+                ' have increased! ',
+            );
+            s.credit += 200;
+            html('<br><br>');
+            el('strong', {}, () => {
+              text('$');
+              print(setup.formatNumber(t.givecash));
+              text(' added to Inventory!');
+            });
+            if (t.givecash >= 1) {
+              s.cash += t.givecash;
+            }
+            s.docrep += 3;
+            html('<br><br><strong>Operation costs:</strong><div class="red">-$5,000.</div>');
+            s.doccash -= 5000;
+          } else {
+            text(' ');
+            include('Fail');
+            html('<br><br>');
+            if (s.chance <= -30 && t.ranevent <= 5) {
+              html(
+                " The operation quickly deteriorates as several unexpected complications develop. Your attempts to repair the damaged tissue only worsen the patient's condition and severe internal bleeding soon overwhelms your efforts. <br>" +
+                  '<br>' +
+                  ' Despite desperate attempts by the surgical team to stabilize the patient, the situation becomes impossible to control. The patient <strong>' +
+                  'suffers cardiac arrest and dies</strong> on the operating table. <br><br>' +
+                  " The noble is furious upon learning what happened, immediately accusing you of incompetence and threatening to involve the Medical Council and the family's influential associates. <br>" +
+                  '<br><strong>Noble:</strong> ',
+              );
+              el('em', {}, () => {
+                text('You incompetent fool! I entrusted you with a member of House ');
+                show(s.patname2, '$patname2');
+                text(', and this is the result? I promise you, Doctor, this will not be forgotten!');
+              });
+              html(
+                '<br><br>' +
+                  " The incident causes considerable damage to your professional standing and reputation among Ikaanos' nobility. <br>" +
+                  '<br> Your <strong>Influence (-750)</strong> and <strong>Medical Faculty Reputation (-10)</strong>' +
+                  ' have decreased! ',
+              );
+              s.credit -= 750;
+              text(' ');
+              s.docrep -= 10;
+              text(' ');
+            } else {
+              html(
+                ' The operation proves considerably more difficult than anticipated. Several complications arise, forcing you to summon a senior surgeon to take over the procedure. <br>' +
+                  '<br>' +
+                  ' The senior physician eventually manages to stabilize the patient and complete the necessary treatment, although your unsuccessful attempt has already attracted considerable attention. <br>' +
+                  '<br>' +
+                  ' The noble is visibly displeased upon learning that another surgeon was required to finish the operation. <br>' +
+                  '<br><strong>Noble:</strong> <em>' +
+                  'So much for your confidence, Doctor. Fortunately, someone else was capable of completing the procedure. I expected considerably better from you.</em>' +
+                  '<br><br>' +
+                  " Your failure to handle the operation personally damages your reputation and reduces your standing among the city's influential families. <br>" +
+                  '<br> Your <strong>Influence (-300)</strong> and <strong>Medical Faculty Reputation (-3)</strong>' +
+                  ' have decreased! ',
+              );
+              s.credit -= 300;
+              text(' ');
+              s.docrep -= 3;
+              text(' ');
+            }
+            text(' ');
+          }
+          text(' ');
+        }
+        text('  ');
+        if (s.adpos2 === 3) {
+          text(' ');
+          t.shownoble = true;
+          html(
+            " You decide that the risks associated with the patient's injuries are too great and recommend transferring the case to another senior physician. <br>" +
+              '<br><strong>You:</strong> <em>' +
+              "Given the severity of these injuries, I believe another senior surgeon should take responsibility for the operation. I'll arrange the transfer immediately.</em>" +
+              '<br><br> The noble appears irritated by your decision but eventually agrees. <br><br><strong>' +
+              'Noble:</strong> <em>' +
+              'Very well. I sincerely hope this other physician is as competent as you suggest. I have already wasted enough time here.</em>' +
+              '<br><br>' +
+              " You arrange for a senior surgeon to take over the case and inform the nursing staff of the patient's condition. With the transfer completed, you return to your regular duties. ",
+          );
+        }
+        text(' ');
+      }
+      text('  ');
+      if (s.adpos2 === 5) {
+        text(' Female offers sex. ');
+      }
+      text(' ');
+      if (s.adpos2 === 6) {
+        text(' sex. ');
+      }
+      text(' ');
+      if (s.adpos2 === 7) {
+        text(' Cum. Can continue. ');
+      }
+      text(' ');
+    }
+    text('    ');
+    if (s.adpos === 1) {
+      text(' ');
+      delete s.femevent;
+      text(' ');
+      delete s.skypat;
+      text(' ');
+      delete s.slaveevent;
+      text(' ');
+      include('DiceRolls');
+      text(' ');
+      s.chance = s.mastercharm;
+      text(' ');
+      t.charm = true;
+      text(' ');
+      s.chance -= s.skillroll;
+      text(' ');
+      s.chance -= 10;
+      text(' ');
+      delete t.med;
+      text(' ');
+      if (s.docrep >= 100) {
+        s.chance += 10;
+      }
+      text(' ');
+      if (s.masterint >= 100) {
+        s.chance += 10;
+      }
+      text(' ');
+      if (s.mctraitparty >= 100) {
+        s.chance += 10;
+      }
+      text(' ');
+      if (s.weatherroll >= 5) {
+        text(' ');
+        if (s.lossroll === 1) {
+          text(' ');
+          t.here = 'Dr. Safranek';
+          text(' ');
+          if (s.quest_safranek >= 21 && s.quest_safranek <= 66) {
+            s.chance += 20;
+          }
+          text(' ');
+        } else if (s.lossroll === 2) {
+          text(' ');
+          t.here = 'Dr. Commodore';
+          text(' ');
+          if (s.docscavcomp >= 5) {
+            s.chance += 20;
+          }
+          text(' ');
+        } else if (s.lossroll === 3) {
+          text(' ');
+          t.here = 'Dr. Maelstrom';
+          text(' ');
+        } else if (s.lossroll === 4) {
+          text(' ');
+          t.here = 'Dr. Percival Ravencroft';
+          text(' ');
+          if (s.credit >= 50000 || s.courtlevel >= 4) {
+          } else {
+            s.chance -= 25;
+          }
+          text(' ');
+          t.bully = true;
+          text(' ');
+        } else if (s.lossroll === 5) {
+          text(' ');
+          t.here = 'Dr. Victor Hargreaves';
+          text(' ');
+          if (s.credit >= 50000 || s.courtlevel >= 4) {
+          } else {
+            s.chance -= 20;
+          }
+          text(' ');
+          t.bully = true;
+          text(' ');
+        } else if (s.lossroll === 6) {
+          text(' ');
+          t.here = 'Dr. Strickland';
+          text(' ');
+        }
+        text(' ');
+      }
+      text(' ');
+      t.ran = random(1, 20);
+      text(' ');
+      t.ran2 = random(1, 10);
+      text('  ');
+      if (s.action === 0) {
+        text(' ');
+        s.crowd = true;
+        text(' ');
+        addmins(30);
+        text(' ');
+        s.daycount += 5;
+        text(' ');
+        if (t.ran === 1) {
+          text(
+            'The early afternoon brings a welcoming break from your duties. You head up to the staff lounge on the upper floors of Crystal Heights Hospital. Several doctors and nurses are already here, enjoying their lunches while chatting quietly.',
+          );
+        }
+        text(' ');
+        if (t.ran === 2) {
+          text("You make your way to the hospital's spacious upper lounge for a well-deserved lunch break. ");
+          if (s.weatherroll >= 5) {
+            text('Sunlight pours through');
+          } else {
+            text('A drizzle of rain falls outside');
+          }
+          text(
+            ' the enormous windows, offering a spectacular view of Ikaanos. A handful of physicians sit around the tables, discussing their morning shifts over steaming cups of first-grade coffee.',
+          );
+        }
+        text(' ');
+        if (t.ran === 3) {
+          text(
+            "It's time for your afternoon break and you leave the busy hospital corridors behind, making your way upstairs to the staff lounge. The place is unusually crowded today, with nurses, doctors and administrators gathering for lunch or a coffee break.",
+          );
+        }
+        text(' ');
+        if (t.ran === 4) {
+          text(
+            'You arrive at the upper-floor lounge just as the lunch crowd begins to thin out. A pair of senior doctors are arguing over something at a nearby table, while several nurses exchange gossip in the corner, holding steaming cups of first-grade coffee. The pleasant aroma of freshly prepared food fills the room.',
+          );
+        }
+        text(' ');
+        if (t.ran === 5) {
+          text(
+            "After a demanding morning, you decide to spend your lunch break in the hospital's luxurious staff lounge upstairs. The room is tastefully decorated with expensive furniture and several pieces of pre-Severance artwork. A few colleagues acknowledge your arrival before returning to their conversations.",
+          );
+        }
+        text(' ');
+        if (t.ran === 6) {
+          text(
+            'The afternoon lunch break offers a brief escape from the responsibilities of your medical assignment. You take the fancy elevator to the upper floors, where the hospital maintains a comfortable lounge for its medical staff.',
+          );
+        }
+        text(' ');
+        if (t.ran === 7) {
+          text(
+            'You enter the staff lounge through the old, pre-Severance elevator and are immediately engulfed by the pleasant aroma of newly-grounded coffee. A group of nurses are laughing at something near the food dispensers while an elderly physician quietly reads a medical journal. You make your way forward and place yourself on one of the comfortable sofas.',
+          );
+        }
+        text(' ');
+        if (t.ran === 8) {
+          text(
+            "The hospital's upper lounge is a welcome change from the busy corridors below. Large panoramic windows overlook the sprawling districts of Crystal Heights, while soft music plays in the background from an old ENSYS unit. Several members of the medical staff are enjoying their meals in comfortable silence and you join them by placing yourself on a nearby sofa.",
+          );
+        }
+        text(' ');
+        if (t.ran === 9) {
+          text(
+            'With your morning duties behind you, you head upstairs for lunch. The lounge is alive with conversation and you recognize a few familiar faces among the gathered physicians and nurses. After placing yourself on one of the comfortable sofas, you start your break by enjoying a much-deserved drink.',
+          );
+        }
+        text(' ');
+        if (t.ran === 10) {
+          text(
+            "You decide to take your afternoon break in the hospital's exclusive upper-floor lounge. A few well-dressed administrators occupy the tables nearest the windows, while junior doctors gather around the food dispensers. The atmosphere is relaxed; a pleasant contrast to the hectic medical corridors below.",
+          );
+        }
+        text(' ');
+        if (t.ran === 11) {
+          text(
+            'The lunch hour finally arrives and you make your way toward the staff lounge upstairs. Two nurses hurry past you carrying trays of food, apparently eager to make the most of their limited break. Inside the lounge, you find the several smaller annex rooms filled with quiet conversations and the comforting smell of warm meals.',
+          );
+        }
+        text(' ');
+        if (t.ran === 12) {
+          text(
+            'As the lunch hour finally arrives, you make your way to the upper lounge, where a spectacular view of the city greets you from a set of large panoramic windows. Several doctors are seated around the large tables, discussing recent developments in medical technology or current politics regarding the republic. Others seem more interested in their lunches than in anything related to work or the city, however.',
+          );
+        }
+        text(' ');
+        if (t.ran === 13) {
+          text(
+            "Your afternoon break begins with a short elevator ride to the hospital's upper floors. The lounge is pleasantly cool, its climate systems maintaining a comfortable atmosphere despite the ",
+          );
+          if (s.weatherroll >= 5) {
+            text('heat');
+          } else {
+            text('cold wind');
+          }
+          text(' outside. A number of colleagues are scattered around the room, eating reading or simply resting.');
+        }
+        text(' ');
+        if (t.ran === 14) {
+          text(
+            'You leave the medical wards behind and make your way to the staff lounge where most of the staff are quietly enjoying their lunches in one of the smaller, white-painted annex rooms.',
+          );
+        }
+        text(' ');
+        if (t.ran === 15) {
+          text(
+            'The upper-floor lounge is unusually peaceful this afternoon. A few nurses sit together on a sofa near the panoramic windows, while a senior doctor appears to have fallen asleep in a comfortable armchair in one of the other annex rooms.',
+          );
+        }
+        text(' ');
+        if (t.ran === 16) {
+          text(
+            "You arrive at the hospital's staff lounge shortly after the afternoon meal service begins. The small annex rooms buzz with casual conversation and occasional laughter and you place yourself in one of the comfortable sofas, ready to enjoy a much-deserved meal.",
+          );
+        }
+        text(' ');
+        if (t.ran === 17) {
+          text(
+            "With a few hours of work behind you, it's finally time for lunch. You enter the luxurious lounge reserved for Crystal Heights Hospital's medical personnel, where pre-Severance artifacts adorn the walls. Several colleagues greet you with friendly nods as you pass.",
+          );
+        }
+        text(' ');
+        if (t.ran === 18) {
+          text(
+            'You make your way upstairs, hoping to enjoy a peaceful afternoon break. The staff lounge is moderately busy, with doctors and nurses discussing everything from difficult patients to the latest rumors circulating around Ikaanos. You notice an empty seat near one of the enormous windows, where you place yourself.',
+          );
+        }
+        text(' ');
+        if (t.ran === 19) {
+          text(
+            "The hospital's upper lounge offers a magnificent view across the rooftops of Crystal Heights and beyond. You spend a moment admiring the scenery before turning your attention to the other medical personnel gathered for lunch. A group of young doctors are sharing jokes at a nearby table, apparently enjoying a rare moment away from their responsibilities downstairs.",
+          );
+        }
+        text(' ');
+        if (t.ran === 20) {
+          text(
+            "The early afternoon finds you heading toward the hospital's comfortable staff lounge upstairs. Several physicians are currently eating their meals, while a few nurses have gathered around a table to discuss their upcoming shifts. You place yourself in one of the comfortable sofas, grateful for a short respite from the demands of hospital life.",
+          );
+        }
+        text(' ');
+        if (s.weatherroll >= 5) {
+          html('<br><br><strong>INFLUENTIAL PRESENCE</strong><br>');
+          if (s.lossroll === 1) {
+            text(
+              ' Dr. Safranek is currently here, enjoying his lunch while chatting with a few colleagues. The esteemed physician acknowledges you with a polite nod. ',
+            );
+            if (s.quest_velve >= 6 && s.quest_safranek === undefined) {
+              html(
+                '<br><br>' +
+                  " You suddenly remember something about Doctor Safranek. During one of your visits to The Velvet Room, you overheard his name mentioned in a hushed conversation, though you couldn't tell whether it had something to do with the carnal activities taking place there or something else entirely. ",
+              );
+              s.quest_safranek = 1;
+              text(' ');
+            }
+            text(' ');
+            if (s.quest_safranek >= 21 && s.quest_safranek <= 66) {
+              html(
+                '<br><br><div class="green">"THE EXPERIMENT" EFFECT!</div><br>' +
+                  ' Any attempts at socializing receives a <strong>+20 chance modifier</strong>' +
+                  ' while Dr. Safranek is present. ',
+              );
+            }
+            text(' ');
+          } else if (s.lossroll === 2) {
+            text(
+              ' Chief Medical Officer Philip Commodore, the head of the medicine ward, is having a quiet lunch near the panoramic windows. The distinguished doctor recognizes you and offers a polite greeting before returning to his meal. ',
+            );
+            if (s.docscavcomp >= 5) {
+              html('<br><br><strong>Dr. Commodore:</strong> ');
+              el('em', {}, () => {
+                text(' ');
+                if (t.ranevent === 1) {
+                  text(
+                    "Ah, there you are! My favorite jungle explorer. I trust you're keeping yourself out of trouble between expeditions?",
+                  );
+                }
+                text(' ');
+                if (t.ranevent === 2) {
+                  text(
+                    'Good to see you! The laboratory staff speak rather highly of you these days. Quite an achievement, considering how much those people usually complain.',
+                  );
+                }
+                text(' ');
+                if (t.ranevent === 3) {
+                  text(
+                    "Ah, our dependable supplier! I hope those expeditions haven't become too exhausting. We'd hate to lose such a valuable contributor.",
+                  );
+                }
+                text(' ');
+                if (t.ranevent === 4) {
+                  text(
+                    "You know, you've become something of a familiar name around the laboratory. Hardly a week goes by without someone mentioning your gathering expeditions.",
+                  );
+                }
+                text(' ');
+                if (t.ranevent === 5) {
+                  text(
+                    "Ah, just the person! I was recently reviewing our supply records. You've certainly made a respectable contribution to the hospital. Much appreciated!",
+                  );
+                }
+                text(' ');
+                if (t.ranevent === 6) {
+                  text(
+                    "Good afternoon! I must say, you've saved my department quite a few headaches with those Silkleaf deliveries. Keep up the excellent work.",
+                  );
+                }
+                text(' ');
+                if (t.ranevent === 7) {
+                  text(
+                    "Ah, my favorite gatherer! Do have a seat, if you like. Although I warn you, hospital food is considerably more dangerous than anything you'll encounter in those jungles.",
+                  );
+                }
+                text(' ');
+                if (t.ranevent === 8) {
+                  text(
+                    "Always a pleasure! I hope you realize how useful your expeditions have been. Some of our patients owe you more than they'll ever know.",
+                  );
+                }
+                text(' ');
+                if (t.ranevent === 9) {
+                  text(
+                    "Ah, there you are! I've been meaning to thank you again for your continued assistance. Reliable suppliers are surprisingly difficult to find these days.",
+                  );
+                }
+                text(' ');
+                if (t.ranevent === 10) {
+                  text(
+                    "Good to see you again! I trust you're enjoying a little rest from those jungle expeditions? Even our most enthusiastic gatherers deserve a quiet afternoon now and then.",
+                  );
+                }
+                text(' ');
+              });
+              html(
+                '<br><br><div class="green">SILKLEAF GATHERER EFFECT!</div><br>' +
+                  ' Any attempts at socializing receives a <strong>+20 chance modifier</strong>' +
+                  ' while Dr. Commodore is present. ',
+              );
+            }
+            text(' ');
+          } else if (s.lossroll === 3) {
+            text(
+              ' Dr. Maelstrom is seated at a nearby table, enjoying his afternoon meal in the company of several colleagues. The esteemed physician appears relaxed and in good spirits, occasionally exchanging a few words with those around him. ',
+            );
+          } else if (s.lossroll === 4) {
+            html(
+              " Dr. Percival Ravencroft is holding court at one of the larger tables, loudly boasting about his surgical accomplishments. Dr. Ravencroft is a notorious bully who takes great pleasure in reminding everyone of his superior standing. As a member of one of Ikaanos' most influential noble families, he enjoys privileges that place him beyond the reach of the <em>" +
+                'Medical Council</em>, allowing him to behave as he pleases. <br><br>',
+            );
+            if (s.courtlevel >= 4 || s.credit >= 500000) {
+              text(
+                ' Dr. Ravencroft is wise enough to leave you alone, however, considering your position in the Ikaanian society.  ',
+              );
+            } else {
+              html(
+                ' Any attempts at socializing receives a <strong>-25 chance penalty</strong>' +
+                  ' while Dr. Ravencroft is present.  ',
+              );
+            }
+            text(' ');
+          } else if (s.lossroll === 5) {
+            html(
+              " You spot Dr. Victor Hargreaves in one of the annex rooms, where he's currently having an expensive lunch while engaging in his usual behavior; making condescending remarks and finding fault with those around him.  <br>" +
+                '<br>' +
+                ' The notoriously arrogant physician seems to take great pleasure in harassing younger colleagues and hospital staff, often over the most trivial matters. ',
+            );
+            if (s.docrep >= 100) {
+              text(
+                'He is also a known sexist who is rumored to engage in despicable sexual acts with helpless female nurses.',
+              );
+            }
+            html('<br><br>');
+            if (s.courtlevel >= 4 || s.credit >= 500000) {
+              text(
+                ' Dr. Hargreaves is wise enough to leave you alone, however, considering your influential position in the Ikaanian society.  ',
+              );
+            } else {
+              html(
+                ' Any attempts at socializing receives a <strong>-20 chance penalty</strong>' +
+                  ' while Dr. Hargreaves is present. ',
+              );
+            }
+            text(' ');
+          } else if (s.lossroll === 6) {
+            text(
+              " Dr. Strickland, who's worked at the CHH for over 90 years, is currently reviewing a stack of medical reports at one of the tables. The respected but notoriously demanding physician glances up as you enter the longue, acknowledging your presence with a faint nod. ",
+            );
+          }
+          text(' ');
+        }
+        text('  ');
+      } else if (s.action === 1) {
+        text(' ');
+        if (t.ran === 1) {
+          text('You decide to approach a group of physicians enjoying their lunch and join their conversation. ');
+          t.docsay = true;
+          text(' ');
+        }
+        text(' ');
+        if (t.ran === 2) {
+          text(
+            'You decide to join a conversation with a nearby doctor about general life and working at Crystal Heights Hospital. Several other physicians eventually join in, sharing their own experiences.',
+          );
+        }
+        text(' ');
+        if (t.ran === 3) {
+          text(
+            'You take a seat beside a group of colleagues and introduce yourself. The conversation gradually shifts toward the latest developments in medical science. ',
+          );
+          t.docsay = true;
+          text(' ');
+        }
+        text(' ');
+        if (t.ran === 4) {
+          text(
+            "You approach a senior physician and ask about his recent work, who begins describing some of the more unusual cases he's encountered. ",
+          );
+          t.docsay = true;
+          text(' ');
+        }
+        text(' ');
+        if (t.ran === 5) {
+          text(
+            "You join a group of other physicians that are currently discussing the hospital's medical facilities and equipment, exchanging opinions on various treatments and procedures.",
+          );
+        }
+        text(' ');
+        if (t.ran === 6) {
+          text(
+            'You introduce yourself to a few doctors gathered near the windows. The conversation revolves around hospital life, professional ambitions and recent political events in Ikaanos.',
+          );
+        }
+        text(' ');
+        if (t.ran === 7) {
+          text(
+            'You approach a table occupied by several younger physicians. They are discussing their experiences at the hospital - and you decide to offer a few observations of your own. ',
+          );
+          t.docsay = true;
+          text(' ');
+        }
+        text(' ');
+        if (t.ran === 8) {
+          text(
+            'You engage a nearby doctor in conversation about recent advances in medicine. The discussion touches on several promising technologies and experimental treatments. ',
+          );
+          t.docsay = true;
+          text(' ');
+        }
+        text(' ');
+        if (t.ran === 9) {
+          text(
+            "You decide to mingle with the other physicians, exchanging experiences and discussing your respective assignments. The conversation eventually drifts toward the hospital's internal politics.",
+          );
+        }
+        text(' ');
+        if (t.ran === 10) {
+          html(
+            "You approach a small gathering of doctors on one of the sofas, where they're discussing a particularly difficult patient. You listen to their observations before offering your own thoughts on the matter. <br>" +
+              '<br><strong>You:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ran2 === 1) {
+              text('Yeah. Dementia is a silent killer that we have no cure for.');
+            }
+            text(' ');
+            if (t.ran2 === 2) {
+              text('I heard they call it "Chancellor\'s Disease" down in the nurse\'s hall. Pretty fitting name.');
+            }
+            text(' ');
+            if (t.ran2 === 3) {
+              text("That's correct. I've had several patients exhibiting the same symptoms.");
+            }
+            text(' ');
+            if (t.ran2 === 4) {
+              text(
+                "I think it's an unknown and relatively new disease that's affecting the populace of Ikaanos. We must be watchful.",
+              );
+            }
+            text(' ');
+            if (t.ran2 === 5) {
+              if (s.quest_bro >= 55) {
+                text(
+                  "During my journeys, I've encountered… abominations with a far worse progression. I think you'd do best contacting Hunt Laboratories about this patient, Doctor.",
+                );
+              } else {
+                text("That's odd. We must be watchful.");
+              }
+            }
+            text(' ');
+            if (t.ran2 === 6) {
+              text('Whatever it is, there must be a cure for it. Your case is definitely good research material.');
+            }
+            text(' ');
+            if (t.ran2 === 7) {
+              text("2,500 units of nanites per day? He'll soak up our stock in a matter of weeks, Doctor.");
+            }
+            text(' ');
+            if (t.ran2 === 8) {
+              text('I think that action is the only viable option left, Doctor.');
+            }
+            text(' ');
+            if (t.ran2 >= 9) {
+              text(
+                "I know one guy with the same issues. A certain Mr. Bud Walton. I don't know if you've heard about him.",
+              );
+            }
+            text(' ');
+          });
+          text(' ');
+        }
+        text(' ');
+        if (t.ran === 11) {
+          text(
+            'You decide to start a casual conversation with a distinguished physician seated nearby. The discussion soon turns to medical research and the challenges of modern, post-Severance healthcare. ',
+          );
+          t.docsay = true;
+          text(' ');
+        }
+        text(' ');
+        if (t.ran === 12) {
+          text(
+            'You join a few colleagues discussing their morning shifts. Everyone seems to have an interesting story or unusual case to share.',
+          );
+        }
+        text(' ');
+        if (t.ran === 13) {
+          text(
+            'You approach a group of physicians and inquire about their current research projects. The conversation touches on several fields of medicine and their practical applications. ',
+          );
+          t.docsay = true;
+          text(' ');
+        }
+        text(' ');
+        if (t.ran === 14) {
+          text(
+            "You decide to spend some time talking with the hospital's medical staff over lunch. Topics range from professional experiences to the latest gossip circulating through Crystal Heights.",
+          );
+        }
+        text(' ');
+        if (t.ran === 15) {
+          text(
+            "You introduce yourself to a physician you haven't spoken with before. The two of you begin discussing your backgrounds and respective areas of medical expertise. ",
+          );
+          if (s.courtlevel >= 4 || s.credit >= 500000) {
+            html('<br><br><strong>Physician:</strong> ');
+            el('em', {}, () => {
+              show(s.mctitle, '$mctitle');
+              text('. Of course, I know who you are, but let me introduce myself.');
+            });
+            text(' ');
+          }
+          text(' ');
+        }
+        text(' ');
+        if (t.ran === 16) {
+          text(
+            "You join an ongoing conversation about the hospital's demanding work schedules. Several physicians share their thoughts on balancing professional responsibilities with their private lives.",
+          );
+        }
+        text(' ');
+        if (t.ran === 17) {
+          text(
+            'You approach a table where several doctors are debating the techniques involved in different medical procedures. You join their discussion and contribute a few opinions of your own. ',
+          );
+          t.docsay = true;
+          text(' ');
+        }
+        text(' ');
+        if (t.ran === 18) {
+          text(
+            'You decide to mingle with a handful of senior physicians, hoping to learn more about their work. The conversation covers everything from complex operations to routine patient care.',
+          );
+        }
+        text(' ');
+        if (t.ran === 19) {
+          text(
+            'You decide to start a conversation with some colleagues about the state of medicine in Ikaanos City. The discussion gradually expands to include healthcare elsewhere in the colony.',
+          );
+        }
+        text(' ');
+        if (t.ran === 20) {
+          text(
+            'You decide to approach a group of doctors enjoying their afternoon break. After exchanging introductions, you begin to discuss recent events at Crystal Heights Hospital.',
+          );
+        }
+        html('<br><br>');
+        if (s.chance >= 1) {
+          text(' ');
+          include('Success');
+          html(
+            '<br><br>' +
+              ' Your efforts are well received and you manage to make a good impression on your colleagues. ',
+          );
+          if (t.docsay === true) {
+            t.ran3 = random(1, 7);
+            html('<br><br><strong>Colleague:</strong> ');
+            el('em', {}, () => {
+              text(' ');
+              if (t.ran3 === 1) {
+                text('And I thought I was the only one.');
+              }
+              text(' ');
+              if (t.ran3 === 2) {
+                text('Excellent observation, Doctor ');
+                show(s.pcLastName, '$pcLastName');
+                text('.');
+              }
+              text(' ');
+              if (t.ran3 === 3) {
+                text('I have to agree with that, Doctor ');
+                show(s.pcLastName, '$pcLastName');
+                text('. Interesting observation.');
+              }
+              text(' ');
+              if (t.ran3 === 4) {
+                if (s.courtlevel >= 4 || s.credit >= 500000) {
+                  text("(Polite smile) That's an interesting idea, ");
+                  show(s.mctitle, '$mctitle');
+                  text('.');
+                } else {
+                  text('Hmm… Interesting.');
+                }
+                text(' ');
+              }
+              text(' ');
+              if (t.ran3 === 5) {
+                if (s.courtlevel >= 4 || s.credit >= 500000) {
+                  text('Always a pleasure and an honor speaking with you, ');
+                  show(s.mctitle, '$mctitle');
+                  text('.');
+                } else {
+                  text("I think you're right, Doctor. That should be pushed forward.");
+                }
+                text(' ');
+              }
+              text(' ');
+              if (t.ran3 === 6) {
+                if (s.courtlevel >= 4 || s.credit >= 500000) {
+                  text('(Polite laugh) Always an honor, ');
+                  show(s.mctitle, '$mctitle');
+                  text('. I hope we can speak again soon.');
+                } else {
+                  text('I agree. A very interesting theory, Doctor.');
+                }
+                text(' ');
+              }
+              text(' ');
+              if (t.ran3 === 7) {
+                text(' ');
+                if (s.courtlevel >= 4 || s.credit >= 500000) {
+                  text('(Polite nod) A very interesting theory, ');
+                  show(s.mctitle, '$mctitle');
+                  text(". I'll mention it in my next research project.");
+                } else {
+                  text("That's a very interesting theory, Doctor. You should definitely research some more about it.");
+                }
+                text(' ');
+              }
+              text(' ');
+            });
+            text(' ');
+          }
+          text(' ');
+          if (t.ranevent <= 7 && s.docrep <= 799) {
+            html('<br><br> Your <strong>Medical Faculty Reputation (+1)</strong> has increased! ');
+            s.docrep += 1;
+            text(' ');
+          }
+          text(' ');
+        } else {
+          text(' ');
+          include('Fail');
+          html(
+            '<br><br>' +
+              ' Unfortunately, your efforts are not well-received and you fail to make a good impression on your colleagues. ',
+          );
+          if (t.ranevent <= 5 && s.chance <= -50) {
+            html('<br><br>');
+            t.what = either(
+              'The Earth is a hoax-Theory',
+              'a tirade of criticism toward the Astrah bot',
+              'the incompetence of the Medical Council',
+              'anti-government propaganda',
+              'the topic of free health care for everyone',
+              'a very controversial research project',
+            );
+            html(
+              '<div class="red">SOCIAL BLUNDER!</div><br>' +
+                'Your awkward attempts at conversation leave your colleagues thoroughly unimpressed. ',
+            );
+            if (t.bully === true) {
+              text('The presence of ');
+              show(t.here, '_here');
+              text(' might have something to do with it.');
+            } else {
+              text(' The incident was most likely triggered when you brought up ');
+              show(t.what, '_what');
+              text('.');
+            }
+            html('<br><br> Your <strong>Medical Faculty Reputation (-1)</strong> has decreased! ');
+            s.docrep -= 1;
+            text(' ');
+          }
+          text(' ');
+        }
+        text('  ');
+        if (
+          s.mastercharm <= 69 &&
+          (s.skillroll <= 5 || s.skillroll === 69 || s.skillroll === 55 || s.skillroll === 99)
+        ) {
+          html('<br><br> Your <strong>CHARISMA (+1)</strong> has increased! ');
+          s.mastercharm += 1;
+          text(' ');
+        }
+        text(' ');
+      } else if (s.action === 2) {
+        text(' ');
+        include('DiceRolls');
+        text(' ');
+        s.chance = s.manipulate;
+        text(' ');
+        t.manipulate = true;
+        text(' ');
+        s.chance -= s.skillroll;
+        text(' ');
+        s.chance -= 10;
+        text(' ');
+        delete t.charm;
+        text(' ');
+        if (s.docrep >= 100) {
+          s.chance += 10;
+        }
+        text(' ');
+        if (s.masterint >= 100) {
+          s.chance += 10;
+        }
+        text(' ');
+        if (s.performance >= 80) {
+          s.chance += 10;
+        }
+        text(' ');
+        if (s.credit >= 75000) {
+          s.chance += 10;
+        }
+        text(' ');
+        if (t.ran === 1) {
+          text(
+            "You decide to promote your own achievements by highlighting your successful treatments and other medical accomplishments. You try to make sure your colleagues understand just how much you've contributed to the hospital.",
+          );
+        }
+        text(' ');
+        if (t.ran === 2) {
+          text(
+            'You approach a group of physicians and begin recounting some of your most challenging medical cases. You do your best to place particular emphasis on your own role in their successful outcomes.',
+          );
+        }
+        text(' ');
+        if (t.ran === 3) {
+          text(
+            'You approach another group of physicians and take the opportunity to discuss your growing reputation within the medical community.',
+          );
+        }
+        text(' ');
+        if (t.ran === 4) {
+          text(
+            'You join a conversation about recent medical developments and steer the discussion toward your own expertise. You casually mention several occasions when your knowledge proved invaluable.',
+          );
+        }
+        text(' ');
+        if (t.ran === 5) {
+          text(
+            'You decide to impress your colleagues by describing some of your more remarkable achievements. Your account leaves little doubt about who deserves most of the credit.',
+          );
+        }
+        text(' ');
+        if (t.ran === 6) {
+          text(
+            'You begin discussing your professional experience with a group of younger physicians. You make a point of emphasizing your accomplishments and the valuable lessons others could learn from them.',
+          );
+        }
+        text(' ');
+        if (t.ran === 7) {
+          text(
+            'You seize the opportunity to promote yourself by bringing up your recent successes at Crystal Heights Hospital. The conversation soon becomes a rather flattering account of your medical career.',
+          );
+        }
+        text(' ');
+        if (t.ran === 8) {
+          text(
+            'You approach several colleagues and begin sharing stories from your time as a physician and your experience out on the field. The most interesting examples tend to feature your own exceptional abilities.',
+          );
+        }
+        text(' ');
+        if (t.ran === 9) {
+          text(
+            "You decide to praise your medical expertise by discussing several complicated cases you've handled. You also carefully explain how your personal judgment contributed to their successful treatment.",
+          );
+        }
+        text(' ');
+        if (t.ran === 10) {
+          text(
+            'You join a group of senior physicians and begin talking about your professional achievements. You hope that a few impressive stories will help increase your disposition toward them.',
+          );
+        }
+        text(' ');
+        if (t.ran === 11) {
+          text(
+            "You decide to steer a casual conversation toward your own medical accomplishments and professional ambitions. Your intention is to make it clear that you're a physician worth remembering.",
+          );
+        }
+        text(' ');
+        if (t.ran === 12) {
+          text(
+            'You decide to showcase your abilities by describing a particularly demanding period of hospital work. You emphasize how your dedication and expertise helped overcome several difficult challenges.',
+          );
+        }
+        text(' ');
+        if (t.ran === 13) {
+          text(
+            'You approach a nearby table and begin discussing your experience with advanced medical procedures and your encounters while out on the field.',
+          );
+        }
+        text(' ');
+        if (t.ran === 14) {
+          text(
+            'You take advantage of the lunch gathering to draw attention to your professional progress. Several examples from your recent work provide opportunities to praise your own abilities',
+          );
+          if (s.ranged >= 90 || s.melee >= 90) {
+            text(' - which includes your experience as a combat medic');
+          }
+          text('.');
+        }
+        text(' ');
+        if (t.ran === 15) {
+          text(
+            'You approach a group of physcians and begin recounting some of your most memorable experiences as a doctor',
+          );
+          if (s.ranged >= 90 || s.melee >= 90) {
+            text(' and as a combat medic');
+          }
+          html('. You naturally focus on the occasions when <em>your</em> medical expertise made all the difference.');
+        }
+        text(' ');
+        if (t.ran === 16) {
+          text(
+            'You decide to strengthen your professional image by discussing your contributions to the hospital with a group of distinguished physicians. Your account tries to emphasize your dedication, competence and various impressive achievements',
+          );
+          if (s.ranged >= 90 || s.melee >= 90) {
+            text(' - which includes your experience as a combat medic');
+          }
+          text('.');
+        }
+        text(' ');
+        if (t.ran === 17) {
+          text(
+            'You join a discussion about difficult patients and begin sharing examples from your own experience. Each story somehow demonstrates your exceptional judgment and medical knowledge.',
+          );
+        }
+        text(' ');
+        if (t.ran === 18) {
+          text(
+            'You approach a distinguished colleague and begin talking about your latest medical accomplishments. You hope that emphasizing your successes will earn you greater recognition within the Medical Faculty.',
+          );
+        }
+        text(' ');
+        if (t.ran === 19) {
+          text(
+            "You decide to remind your fellow physicians of the important work you've been doing lately. You describe several successful treatments, making sure your own contributions receive proper attention.",
+          );
+        }
+        text(' ');
+        if (t.ran === 20) {
+          text(
+            "You use the afternoon gathering as an opportunity to promote your growing medical reputation. By highlighting your achievements and professional ambitions, in a careful yet thoroughly manner, you hope to establish yourself as one of the hospital's more capable physicians.",
+          );
+        }
+        html('<br><br>');
+        t.ran2 = random(1, 12);
+        html('<strong>You:</strong> ');
+        el('em', {}, () => {
+          text(' ');
+          if (t.ran2 === 1) {
+            text('And there I stood, scalpel in hand, ready to save lives. Which I also did…');
+          }
+          text(' ');
+          if (t.ran2 === 2) {
+            text(
+              "You should've seen the mother. Tears streaming with happiness. I had saved her son. A son doomed by every other physician.",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 3) {
+            text(
+              'Three doctors had already given up on the patient. Three! But I took one look at the charts and knew exactly what needed to be done.',
+            );
+          }
+          text(' ');
+          if (t.ran2 === 4) {
+            text(
+              "I'm not saying I'm the finest surgeon at Crystal Heights, of course. But I have yet to meet anyone who can match my results.",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 5) {
+            text(
+              'The entire operating room went silent when I announced my diagnosis. Nobody had even considered it. Nobody except me.',
+            );
+          }
+          text(' ');
+          if (t.ran2 === 6) {
+            text(
+              "You know, some physicians rely entirely on expensive equipment. I prefer to use my brain. An increasingly rare quality in our profession, I'm afraid.",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 7) {
+            text(
+              'The guy was practically dead. Two hours later, he was alive and recovering. Remarkable work, if I may say so myself.',
+            );
+          }
+          text(' ');
+          if (t.ran2 === 8) {
+            text(
+              "Even Dr. Safranek seemed impressed by my latest procedure. He didn't actually say anything, mind you, but I could tell by the way he looked at me.",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 9) {
+            text(
+              "I suppose some people are simply born with a gift for medicine. Years of education certainly help, but natural talent? You either have it or you don't.",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 10) {
+            text(
+              'They told me the operation was impossible. Impossible! Well, I suppose that word means different things to different physicians.',
+            );
+          }
+          text(' ');
+          if (t.ran2 === 11) {
+            text("I've lost count of how many patients");
+            if (s.ranged >= 90 || s.melee >= 90) {
+              text(' and combat allies');
+            }
+            text(
+              " that've personally thanked me for saving their lives. (Confident smile) It does become rather exhausting, all that gratitude, but someone has to do the work.",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 12) {
+            text(
+              "I don't usually discuss my accomplishments, gentlemen. But when you've achieved as much as I have, it becomes rather difficult to avoid the subject.",
+            );
+          }
+          text(' ');
+        });
+        html('<br><br>');
+        if (s.chance >= 1) {
+          text(' ');
+          include('Success');
+          html(
+            '<br><br>' +
+              ' Your self-promotion pays off, leaving your colleagues thoroughly impressed by your accomplishments. <br>' +
+              '<br> Your <strong>Medical Faculty Reputation (+1)</strong> and <strong>Influence (+25)</strong>' +
+              ' have increased! ',
+          );
+          s.docrep += 1;
+          text(' ');
+          s.credit += 25;
+          text(' ');
+        } else {
+          text(' ');
+          include('Fail');
+          html(
+            '<br><br> Your self-promotion backfires, leaving your colleagues more annoyed than impressed. <br>' +
+              '<br> Your <strong>Medical Faculty Reputation (-2)</strong> has decreased! ',
+          );
+          s.docrep -= 2;
+          text(' ');
+          if (t.ranevent <= 5 && s.chance <= -50) {
+            html(
+              '<br><br><div class="red">SOCIAL BLUNDER!</div><br>' +
+                ' Your shameless boasting makes you the quiet laughingstock of the lounge, seriously damaging your reputation among your colleagues. <br>' +
+                '<br> Your <strong>Medical Faculty Reputation (-3)</strong> has decreased further! ',
+            );
+            s.docrep -= 3;
+            text(' ');
+          }
+          text(' ');
+        }
+        text(' ');
+      } else if (s.action === 56) {
+        text(' ');
+        t.rancof = random(1, 10);
+        text(' ');
+        if (s.mctraitparty >= 100) {
+          t.rancof -= 1;
+        }
+        text(' ');
+        t.ran = random(1, 20);
+        text(' ');
+        if (t.ran === 1) {
+          text(
+            'You help yourself to a cup of freshly brewed black coffee. Its rich aroma and perfectly roasted flavor remind you that Crystal Heights Hospital takes its coffee almost as seriously as its medical work.',
+          );
+        }
+        text(' ');
+        if (t.ran === 2) {
+          text(
+            "You pour yourself a generous cup of black coffee from the hospital's expensive brewing machine. The beans, originating from a roastery north of Lake City, are clearly of exceptional quality, producing a strong, smooth flavor without a hint of bitterness.",
+          );
+        }
+        text(' ');
+        if (t.ran === 3) {
+          text(
+            "You prepare yourself a creamy café latte, watching the Teresto-produced machine blend rich espresso with perfectly steamed milk. The result is surprisingly delicious, easily rivaling the offerings of Ikaanos' finest cafés.",
+          );
+        }
+        text(' ');
+        if (t.ran === 4) {
+          text(
+            'You tell one of the first-year Nurses to bring you a wonderfully aromatic cup of black coffee. You take a few appreciative sips, enjoying its deep, roasted flavor.',
+          );
+        }
+        text(' ');
+        if (t.ran === 5) {
+          text(
+            "You treat yourself to a café latte, complete with a thick layer of silky milk foam. You throw an eye to the small sack of coffee beans an notice how today's batch has been roasted in Hakusan.",
+          );
+        }
+        text(' ');
+        if (t.ran === 6) {
+          text('You tell one of the first-year nurses to bring you a strong black coffee from a newly-prepared pot.');
+        }
+        text(' ');
+        if (t.ran === 7) {
+          text(
+            "You prepare a café latte using the hospital's sophisticated coffee machine. The balance between the rich espresso and warm milk is excellent, making it a welcome break from your duties.",
+          );
+        }
+        text(' ');
+        if (t.ran === 8) {
+          text(
+            "You pour yourself a cup of black coffee, immediately noticing its rich, inviting aroma. Whoever is responsible for purchasing the hospital's coffee beans certainly knows what they're doing.",
+          );
+        }
+        text(' ');
+        if (t.ran === 9) {
+          text(
+            'You help yourself to a freshly prepared café latte. Its creamy texture and wonderfully roasted espresso make you wonder why anyone would bother visiting a coffeehouse after work.',
+          );
+        }
+        text(' ');
+        if (t.ran === 10) {
+          text(
+            "The first sip of your black coffee brings a pleasant warmth and a deep, satisfying flavor. It's an exceptionally fine roast, clearly sourced from one of Ikaanos' more expensive suppliers.",
+          );
+        }
+        text(' ');
+        if (t.ran === 11) {
+          text(
+            "You decide on a café latte, allowing the Teresto-made machine to prepare a generous serving. The rich coffee blends beautifully with the steamed milk, producing a drink that's both smooth and flavorful.",
+          );
+        }
+        text(' ');
+        if (t.ran === 12) {
+          text(
+            'You fill your cup with freshly brewed black coffee and take a moment to appreciate its aroma. The hospital may have its problems, but the quality of its coffee is certainly not one of them.',
+          );
+        }
+        text(' ');
+        if (t.ran === 13) {
+          text(
+            'You prepare yourself a strong cup of black coffee, enjoying the wonderfully roasted aroma that fills the small lounge. Its bold, full-bodied flavor is exactly what you need after a demanding shift.',
+          );
+        }
+        text(' ');
+        if (t.ran === 14) {
+          text(
+            "You order a café latte from the hospital's automated coffee machine. It arrives with a thick layer of foam and a rich espresso flavor that leaves very little to be desired.",
+          );
+        }
+        text(' ');
+        if (t.ran === 15) {
+          text(
+            "You help yourself to a cup of black coffee, freshly ground and brewed to perfection. The dark roast has a pleasant hint of chocolate, making every sip particularly satisfying. Today's batch of coffee beans comes from a plantation in New Eden, of all places.",
+          );
+        }
+        text(' ');
+        if (t.ran === 16) {
+          text(
+            'You decide to enjoy a café latte before returning to your duties. The expensive machine delivers an excellent blend of strong espresso and creamy milk, leaving you pleasantly impressed.',
+          );
+        }
+        text(' ');
+        if (t.ran === 17) {
+          text(
+            "You take a moment to prepare some black coffee using the hospital's premium beans. The resulting brew is wonderfully smooth, with a rich aroma and just the right amount of bitterness.",
+          );
+        }
+        text(' ');
+        if (t.ran === 18) {
+          text(
+            'You select a café latte and watch the machine work its magic. The creamy drink tastes every bit as good as something served in an expensive Crystal Heights café.',
+          );
+        }
+        text(' ');
+        if (t.ran === 19) {
+          text(
+            'You pour yourself a steaming cup of black coffee and settle down for a brief rest. Its deep, roasted flavor is excellent, a small luxury you have come to appreciate during your shifts at CHH.',
+          );
+        }
+        text(' ');
+        if (t.ran === 20) {
+          text(
+            "You treat yourself to a large café latte, savoring the pleasant combination of freshly brewed espresso and warm, frothy milk. Crystal Heights Hospital certainly hasn't spared any expense when it comes to its coffee.",
+          );
+        }
+        html('<br><br> Your <strong>Stamina Points (+4)</strong> have increased! ');
+        if (t.rancof <= 2) {
+          html('<br><br><div class="green">COFFEE EVENT!</div><br>');
+          include('RanMale2');
+          html(
+            ' While enjoying your coffee, you strike up a conversation with a fellow hospital employee. The two of you spend a pleasant moment chatting about work, colleagues and everyday life at Crystal Heights Hospital. <br>' +
+              '<br><strong>Employee:</strong> ',
+          );
+          show(t.name2, '_name2');
+          text(' ');
+          show(t.surname2, '_surname2');
+          html('.<br><strong>Birthplace:</strong> ');
+          show(t.wheredist, '_wheredist');
+          html('.<br><strong>Interest:</strong> ');
+          show(t.docint, '_docint');
+          html('. <br><br>');
+          if (s.mastercharm <= 49) {
+            html(' Your <strong>CHARISMA (+1)</strong> has increased! ');
+            s.mastercharm += 1;
+            text(' ');
+          } else if (s.aca <= 79 && (t.docint === 'Academics' || t.docint === 'History')) {
+            html(' Your <strong>Academics skill (+1)</strong> has increased! ');
+            s.aca += 1;
+            text(' ');
+          } else {
+            html(' Your <strong>Influence (+25)</strong> has increased! ');
+            s.credit += 25;
+            text(' ');
+          }
+          text(' ');
+        }
+        text(' ');
+        s.sip = true;
+        text(' ');
+        s.stampoints += 4;
+        text(' ');
+        s.daycount += 2;
+        text(' ');
+        addmins(12);
+        text(' ');
+      } else if (s.action === 3) {
+        text(' ');
+        include('DiceRolls');
+        text(' ');
+        s.chance = s.mastercharm;
+        text(' ');
+        t.charm = true;
+        text(' ');
+        s.chance -= s.skillroll;
+        text(' ');
+        s.chance -= 20;
+        text(' ');
+        if (s.docrep >= 200) {
+          s.chance += 10;
+        }
+        text(' ');
+        if (s.masterint >= 90) {
+          s.chance += 10;
+        }
+        text(' ');
+        if (s.performance >= 80) {
+          s.chance += 10;
+        }
+        text(' ');
+        if (s.credit >= 75000) {
+          s.chance += 10;
+        }
+        text(' ');
+        if (s.masterbeauty >= 75) {
+          s.chance += 10;
+        }
+        text(' ');
+        if (s.masterbeauty >= 90) {
+          s.chance += 10;
+        }
+        text(' ');
+        if (s.masterbeauty >= 100) {
+          s.chance += 10;
+        }
+        text(' ');
+        if (s.teeny >= 1) {
+          s.chance += 10;
+        }
+        text(' ');
+        if (s.docnurserep === undefined) {
+          text(' ');
+          s.docnurserep = 0;
+          text(' ');
+          s.docnursecor = s.faction.ikaanos.corruption;
+          text(' ');
+          s.docnursecor *= 0.5;
+          text(' ');
+          s.docnursecor = Math.round(s.docnursecor);
+          text(' ');
+        }
+        html(
+          " You decide to spend some time mingling with the lower ranks of Crystal Heights Hospital's medical staff, particularly the nurses.  <br>" +
+            '<br>',
+        );
+        if (s.chance >= 1) {
+          text(' ');
+          include('Success');
+          html(
+            '<br><br> Your charming personality manages to impress the nurses. Their <strong>' +
+              'Affection (+1)</strong> toward you have increased! ',
+          );
+          s.docnurserep += 1;
+          html('<br><br><strong>Nurse:</strong> ');
+          el('em', {}, () => {
+            text(' ');
+            if (t.ran === 1) {
+              text("(Laughs) You're really funny, Doctor ");
+              show(s.pcLastName, '$pcLastName');
+              text('.');
+            }
+            text(' ');
+            if (t.ran === 2) {
+              text("(Smiles) Oh, I never would've thought that about Dr. Safranek. Interesting!");
+            }
+            text(' ');
+            if (t.ran === 3) {
+              text("You're a man with many surprises, Doctor.");
+            }
+            text(' ');
+            if (t.ran === 4) {
+              text("(Giggles) Oh, stop it, Doctor! You're making me blush.");
+            }
+            text(' ');
+            if (t.ran === 5) {
+              text('Really? I had no idea! You physicians certainly live interesting lives.');
+            }
+            text(' ');
+            if (t.ran === 6) {
+              text("(Smiles warmly) It's nice having a doctor who actually takes the time to talk to us.");
+            }
+            text(' ');
+            if (t.ran === 7) {
+              text('Oh, you should hear what the other nurses say about Dr. Hargreaves. That man is impossible!');
+            }
+            text(' ');
+            if (t.ran === 8) {
+              text("(Laughs) You're terrible, Doctor! But don't worry, your secret is safe with me.");
+            }
+            text(' ');
+            if (t.ran === 9) {
+              text("I've been working here for three years, and I still discover something new every day.");
+            }
+            text(' ');
+            if (t.ran === 10) {
+              text(
+                "(Grins) Careful, Doctor. Keep talking like that and you'll have half the nursing staff chasing after you.",
+              );
+            }
+            text(' ');
+            if (t.ran === 11) {
+              text("Oh, I know exactly what you mean! Some of these senior physicians think they're gods.");
+            }
+            text(' ');
+            if (t.ran === 12) {
+              text("(Smiles) You're quite different from the other doctors I've met. In a good way, I mean.");
+            }
+            text(' ');
+            if (t.ran === 13) {
+              text("Really? And what happened next? Oh, don't stop there, Doctor!");
+            }
+            text(' ');
+            if (t.ran === 14) {
+              text(
+                "(Chuckles) I probably shouldn't be telling you this, but the nurses have their own little gossip circle.",
+              );
+            }
+            text(' ');
+            if (t.ran === 15) {
+              text(
+                "You know, Doctor, it's refreshing to have a conversation that isn't about patients or medical procedures.",
+              );
+            }
+            text(' ');
+            if (t.ran === 16) {
+              text(
+                "(Raises an eyebrow) Well, well. I didn't expect someone of your standing to have such a mischievous side.",
+              );
+            }
+            text(' ');
+            if (t.ran === 17) {
+              text('Oh, Doctor ');
+              show(s.pcLastName, '$pcLastName');
+              text('! You certainly know how to make a girl laugh.');
+            }
+            text(' ');
+            if (t.ran === 18) {
+              text(
+                "(Smiles) I was actually hoping we'd get a chance to talk sometime. You're rather interesting, you know.",
+              );
+            }
+            text(' ');
+            if (t.ran === 19) {
+              text(
+                'Between you and me, Doctor, some of the things happening around this hospital would make your hair stand on end.',
+              );
+            }
+            text(' ');
+            if (t.ran === 20) {
+              text("(Laughs softly) Well, I suppose lunch breaks aren't quite so boring when you're around, Doctor.");
+            }
+          });
+          text(' ');
+        } else {
+          text(' ');
+          include('Fail');
+          html(
+            '<br><br>' +
+              " You're either too awkward or too boring to make a lasting impression on the nurses today. <br><br>" +
+              '<strong>Nurse:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ran === 1) {
+              text("(Looks away) Oh, that's... interesting, Doctor.");
+            }
+            text(' ');
+            if (t.ran === 2) {
+              text("(Fake smile) That's so funny, Doctor. Oh. My shift's over.");
+            }
+            text(' ');
+            if (t.ran === 3) {
+              text('Right. Well, I should probably get back to work.');
+            }
+            text(' ');
+            if (t.ran === 4) {
+              text("(Forced smile) That's… nice, Doctor.");
+            }
+            text(' ');
+            if (t.ran === 5) {
+              text('(Polite smile, silence)…');
+            }
+            text(' ');
+            if (t.ran === 6) {
+              text('(Raises an eyebrow) You really think so?');
+            }
+            text(' ');
+            if (t.ran === 7) {
+              text("Excuse me, Doctor. I think someone's calling me.");
+            }
+            text(' ');
+            if (t.ran === 8) {
+              text("(Sighs, polite smile) I've heard that story before, Doctor.");
+            }
+            text(' ');
+            if (t.ran === 9) {
+              text("Well, that's certainly one way of looking at it.");
+            }
+            text(' ');
+            if (t.ran === 10) {
+              text('(Fake smile) Oh, interesting… Very interesting.');
+            }
+            text(' ');
+            if (t.ran === 11) {
+              text("I'd rather not discuss that, if you don't mind.");
+            }
+            text(' ');
+            if (t.ran === 12) {
+              text('(Awkward silence) Anyway... How about that weather?');
+            }
+            text(' ');
+            if (t.ran === 13) {
+              text('I suppose we all have different opinions, Doctor.');
+            }
+            text(' ');
+            if (t.ran === 14) {
+              text("(Tries to hide a yawn) I'll make sure to remember that, Doctor.");
+            }
+            text(' ');
+            if (t.ran === 15) {
+              text("Oh. I see. Well, that's... something.");
+            }
+            text(' ');
+            if (t.ran === 16) {
+              text("I'm sorry, Doctor, but I really don't have time for this. It was a pleasure talking to you.");
+            }
+            text(' ');
+            if (t.ran === 17) {
+              text('(Looks uncomfortable) Perhaps we should change the subject, Doctor.');
+            }
+            text(' ');
+            if (t.ran === 18) {
+              text("(Fake smile) Wow. I'm impressed.");
+            }
+            text(' ');
+            if (t.ran === 19) {
+              text('(Exchanges glances with another nurse) Right... Anyway.');
+            }
+            text(' ');
+            if (t.ran === 20) {
+              text("That's… very funny, Doctor. Anyway, my shift's over.");
+            }
+            text(' ');
+          });
+          text(' ');
+          if (s.chance <= -50 || t.ranevent <= 2) {
+            html(
+              '<br><br><div class="red">SOCIAL BLUNDER!</div><br> Their <strong>Affection (-1)</strong>' +
+                ' toward you has decreased! ',
+            );
+            s.docnurserep -= 1;
+            text(' ');
+          }
+          text(' ');
+          if (s.docnurserep <= 24 && s.masterbeauty <= 89 && s.chance <= -10 && s.docnursecor <= 49) {
+            text(' ');
+            t.nobel = true;
+            text(' ');
+            include('DiceRolls');
+            text(' ');
+            s.chance = s.masterint;
+            text(' ');
+            s.chance -= s.skillroll;
+            text(' ');
+            t.int = true;
+            text(' ');
+            if (s.chance >= 1) {
+              html('<br><br>');
+              include('Success');
+              html(
+                '<br><br>' +
+                  " You manage to overhear what the nurses really think of you as two of them exchange whispered remarks, apparently unaware that you're listening. ",
+              );
+              t.ran3 = random(1, 15);
+              html('<br><br><strong>Nurse:</strong> ');
+              el('em', {}, () => {
+                text(' ');
+                if (t.ran3 === 1) {
+                  text('(Whispers) Awkward… Who does he think he is? Walking around like he owns the place.');
+                }
+                text(' ');
+                if (t.ran3 === 2) {
+                  if (s.masterage >= 40 && s.masterbeauty <= 49) {
+                    text("(Whispers and giggles) Who is that guy? He's so old. And so ugly…");
+                  } else {
+                    text('What did that guy want? Eww…');
+                  }
+                }
+                text(' ');
+                if (t.ran3 === 3) {
+                  if (s.masterbeauty <= 49) {
+                    text('(Whispers) Ugh… Have you seen his face? I can barely look at him without cringing.');
+                  } else {
+                    text("He's got such an inflated opinion of himself. It's almost embarrassing to watch.");
+                  }
+                }
+                text(' ');
+                if (t.ran3 === 4) {
+                  text(
+                    '(Rolls her eyes) Oh, here we go again. Another one who thinks the nurses are here to admire him.',
+                  );
+                }
+                text(' ');
+                if (t.ran3 === 5) {
+                  if (s.masterage >= 40) {
+                    text(
+                      "(Giggles) Isn't he a little old to be acting like that? Honestly, it's pathetic. He should be looking for moms and not teens like us. Daah…",
+                    );
+                  } else {
+                    text("He's so full of himself. Someone really ought to bring him down a notch.");
+                  }
+                }
+                text(' ');
+                if (t.ran3 === 6) {
+                  text("(Whispers) Did you hear the way he spoke to me? He honestly think he's gonna get laid?");
+                }
+                text(' ');
+                if (t.ran3 === 7) {
+                  if (s.masterage >= 40 && s.masterbeauty <= 49) {
+                    text("(Snickers) He looks like someone's creepy old uncle. Why does he keep hanging around us?");
+                  } else {
+                    text('(Sighs) I swear, every time that man shows up, my day gets a little worse.');
+                  }
+                }
+                text(' ');
+                if (t.ran3 === 8) {
+                  text(
+                    "(Whispers) You know what bothers me most? That smug expression of his. Like we're supposed to be impressed.",
+                  );
+                }
+                text(' ');
+                if (t.ran3 === 9) {
+                  if (s.masterbeauty <= 49) {
+                    text(
+                      "(Makes a disgusted face) Ugh… He's not exactly pleasant to look at, is he? And that attitude certainly doesn't help.",
+                    );
+                  } else {
+                    text("I'll admit he's not bad-looking, but goodness, what a personality.");
+                  }
+                }
+                text(' ');
+                if (t.ran3 === 10) {
+                  text("(Giggles quietly) Did you see that? He actually thinks he's charming. Poor guy.");
+                }
+                text(' ');
+                if (t.ran3 === 11) {
+                  if (s.masterage >= 40) {
+                    text(
+                      "(Whispers) He's old enough to know better. You'd think a man his age would have learned that girls our age aren't interested.",
+                    );
+                  } else {
+                    text("Who does he think he is? Last guy I'd sleep with right now.");
+                  }
+                }
+                text(' ');
+                if (t.ran3 === 12) {
+                  text("(Shakes her head) Look at that guy's clothes… So old-fashioned.");
+                }
+                text(' ');
+                if (t.ran3 === 13) {
+                  if (s.masterage >= 40 && s.masterbeauty <= 49) {
+                    text("(Laughs under her breath) Old, ugly and arrogant. Quite the combination, isn't it?");
+                  } else {
+                    text(
+                      "(Whispers and eyes you carefully) Something about him just gives me the creeps. I can't quite put my finger on it.",
+                    );
+                  }
+                }
+                text(' ');
+                if (t.ran3 === 14) {
+                  text('(Whispers) ');
+                  if (s.masterbeauty <= 39) {
+                    text(
+                      "Honestly, I'd rather clean the surgical drains than spend another five minutes close to that ugly face.",
+                    );
+                  } else {
+                    text('Whaaat was that? (Laughs)…');
+                  }
+                }
+                text(' ');
+                if (t.ran3 === 15) {
+                  if (s.masterbeauty <= 49) {
+                    text(
+                      "(Giggles) Did you see him trying to look important? Someone should tell him that ridiculous face isn't doing him any favors.",
+                    );
+                  } else if (s.masterage >= 40) {
+                    text(
+                      '(Whispers) Look at him, strutting around like some young hotshot. Someone ought to remind him how old he is.',
+                    );
+                  } else {
+                    text('(Smirks) There he goes again. Doctors should keep to themselves.');
+                  }
+                }
+                text(' ');
+              });
+              text(' ');
+            }
+            text(' ');
+          }
+          text(' ');
+        }
+        text(' ');
+        if (
+          s.mastercharm <= 69 &&
+          (s.skillroll <= 5 || s.skillroll === 69 || s.skillroll === 55 || s.skillroll === 99)
+        ) {
+          html('<br><br> Your <strong>CHARISMA (+1)</strong> has increased! ');
+          s.mastercharm += 1;
+          text(' ');
+          t.nobel = true;
+          text(' ');
+        }
+        text(' ');
+        if (s.docnurserep < 0) {
+          s.docnurserep = 0;
+        }
+        text(' ');
+      } else if (s.action === 4) {
+        text(' ');
+        include('DiceRolls');
+        text(' ');
+        s.chance = s.mastercharm;
+        text(' ');
+        t.charm = true;
+        text(' ');
+        s.chance -= s.skillroll;
+        text(' ');
+        s.chance -= 25;
+        text(' ');
+        if (s.docnurserep >= -25) {
+          s.chance += s.docnurserep;
+        }
+        text(' ');
+        s.chance += s.docnursecor;
+        text(' ');
+        if (s.docrep >= 200) {
+          s.chance += 10;
+        }
+        text(' ');
+        if (s.masterint >= 90) {
+          s.chance += 10;
+        }
+        text(' ');
+        if (s.performance >= 80) {
+          s.chance += 10;
+        }
+        text(' ');
+        if (s.credit >= 75000) {
+          s.chance += 10;
+        }
+        text(' ');
+        if (s.masterbeauty >= 75) {
+          s.chance += 10;
+        }
+        text(' ');
+        if (s.masterbeauty >= 90) {
+          s.chance += 10;
+        }
+        text(' ');
+        if (s.teeny >= 1) {
+          s.chance += 10;
+        }
+        text(' ');
+        if (s.faction.ikaanos.corruption <= 24) {
+          s.chance -= 30;
+        }
+        text(' ');
+        if (s.faction.ikaanos.corruption >= 90) {
+          s.chance += 30;
+        }
+        html(
+          " You decide to try and corrupt the nurses' innocent minds with lewd remarks, suggestive jokes and a healthy dose of indecent humor. <br>" +
+            '<br>',
+        );
+        if (s.chance >= 1) {
+          text(' ');
+          include('Success');
+          html(
+            '<br><br>' +
+              ' Your indecent remarks are surprisingly well received and the nurses seem more than happy to play along with your increasingly suggestive humor. <br>' +
+              '<br>',
+          );
+          el('strong', {}, () => {
+            text('Nurse (');
+            show(t.nursename, '_nursename');
+            text('):');
+          });
+          text(' ');
+          el('em', {}, () => {
+            text(' ');
+            if (t.ran === 1) {
+              text("(Giggles) Oh, Doctor! You really shouldn't say things like that in here!");
+            }
+            text(' ');
+            if (t.ran === 2) {
+              text("(Blushes) Well, I certainly wasn't expecting that from you, Doctor ");
+              show(s.pcLastName, '$pcLastName');
+              text('.');
+            }
+            text(' ');
+            if (t.ran === 3) {
+              text("(Laughs) You're absolutely terrible… Go on, I'm listening.");
+            }
+            text(' ');
+            if (t.ran === 4) {
+              text('(Grins) Is that how you speak to all your nurses, Doctor?');
+            }
+            text(' ');
+            if (t.ran === 5) {
+              text('Oh, my! And here I thought you were such a respectable gentleman.');
+            }
+            text(' ');
+            if (t.ran === 6) {
+              text('(Giggles) Careful, Doctor. Someone might actually take you up on that offer.');
+            }
+            text(' ');
+            if (t.ran === 7) {
+              text("(Lowers her voice) Oh. Interesting. I didn't know buttplugs had such history.");
+            }
+            text(' ');
+            if (t.ran === 8) {
+              text("Ah… And it's only available at Devious Tools? I must try them one day.");
+            }
+            text(' ');
+            if (t.ran === 9) {
+              text("(Blushes) Well… I've never… Wow… That was… Very private of you.");
+            }
+            text(' ');
+            if (t.ran === 10) {
+              text("(Blushes and laughs) Stop it! You're putting all sorts of ideas in my head.");
+            }
+            text(' ');
+            if (t.ran === 11) {
+              text("Oh, Doctor… Stop it. I'm blushing here.");
+            }
+            text(' ');
+            if (t.ran === 12) {
+              text("(Winks) Keep talking like that and I might forget we're at work.");
+            }
+            text(' ');
+            if (t.ran === 13) {
+              text('(Giggles) I never knew medical terminology could sound quite so dirty.');
+            }
+            text(' ');
+            if (t.ran === 14) {
+              text("(Faint smile) You're going to get us both in trouble, Doctor…");
+            }
+            text(' ');
+            if (t.ran === 15) {
+              text(
+                "(Laughs) I thought a butt could take more than that. (Whispers) Depends on who's holding the… whip I guess.",
+              );
+            }
+            text(' ');
+            if (t.ran === 16) {
+              text("(Leans closer) Damn. I've never heard such stories before… Please. (Whispers) Tell me more.");
+            }
+            text(' ');
+            if (t.ran === 17) {
+              text('(Grins) Is that a professional recommendation or a personal invitation?');
+            }
+            text(' ');
+            if (t.ran === 18) {
+              text("(Giggles) You're a bad influence, Doctor ");
+              show(s.pcLastName, '$pcLastName');
+              text('. A very bad influence.');
+            }
+            text(' ');
+            if (t.ran === 19) {
+              text('(Laughs softly) I suppose that explains why some nurses volunteer for your shifts.');
+            }
+            text(' ');
+            if (t.ran === 20) {
+              text("(Smiles) Well, Doctor, then we can both confirm that I'm a VERY bad girl sometimes…");
+            }
+            text(' ');
+          });
+          text(' ');
+          if (s.docnursecor <= 99) {
+            html('<br><br> Their <strong>Corruption (+1)</strong> has increased! ');
+            s.docnursecor += 1;
+            text(' ');
+          }
+          text(' ');
+        } else {
+          text(' ');
+          include('Fail');
+          html(
+            '<br><br>' +
+              ' Your lewd remarks fall flat, leaving the nurses visibly uncomfortable and far less interested in your company. <br>' +
+              '<br>',
+          );
+          el('strong', {}, () => {
+            text('Nurse (');
+            show(t.nursename, '_nursename');
+            text('):');
+          });
+          text(' ');
+          el('em', {}, () => {
+            text(' ');
+            if (t.ran === 1) {
+              text("(Frowns) That's hardly appropriate, Doctor.");
+            }
+            text(' ');
+            if (t.ran === 2) {
+              text('Excuse me? Did you really just say that?');
+            }
+            text(' ');
+            if (t.ran === 3) {
+              text("(Looks away) I'd rather not discuss such things with you.");
+            }
+            text(' ');
+            if (t.ran === 4) {
+              text("That's a rather disgusting thing to say, Doctor. You know how old I am?");
+            }
+            text(' ');
+            if (t.ran === 5) {
+              text('(Crosses her arms) Are you always this charming with the nursing staff?');
+            }
+            text(' ');
+            if (t.ran === 6) {
+              text("I don't find that particularly amusing, Doctor ");
+              show(s.pcLastName, '$pcLastName');
+              text('.');
+            }
+            text(' ');
+            if (t.ran === 7) {
+              text("(Rolls her eyes) Oh, wonderful. Another physician who thinks he's irresistible.");
+            }
+            text(' ');
+            if (t.ran === 8) {
+              text('Perhaps you should keep those thoughts to yourself, Doctor.');
+            }
+            text(' ');
+            if (t.ran === 9) {
+              text('(Sighs) And here I thought we were having a pleasant conversation.');
+            }
+            text(' ');
+            if (t.ran === 10) {
+              text("You know how old I am, right? That's very inappropriate. ");
+            }
+            text(' ');
+            if (t.ran === 11) {
+              text('(Glances at another nurse) That was completely unnecessary.');
+            }
+            text(' ');
+            if (t.ran === 12) {
+              text('I expected a little more professionalism from someone of your standing, Doctor.');
+            }
+            text(' ');
+            if (t.ran === 13) {
+              text("(Nervous smile) I… I don't like discussing my private areas with you. Sorry, ");
+              show(s.mctitle, '$mctitle');
+              text('.');
+            }
+            text(' ');
+            if (t.ran === 14) {
+              text("Y… You're really something, aren't you?");
+            }
+            text(' ');
+            if (t.ran === 15) {
+              text('(Looks unimpressed) How very mature of you.');
+            }
+            text(' ');
+            if (t.ran === 16) {
+              text("Oh, please. I've heard better lines from drunken patients.");
+            }
+            text(' ');
+            if (t.ran === 17) {
+              text('(Frowns) Doctor..! I… I suggest we keep this conversation professional.');
+            }
+            text(' ');
+            if (t.ran === 18) {
+              text("You're making me rather uncomfortable, Doctor. Please, stop.");
+            }
+            text(' ');
+            if (t.ran === 19) {
+              text("I… I don't want to discuss my… my sexual experiences with you, Sir. ");
+              if (s.masterage >= 38) {
+                text("You're old enough to be my father.");
+              }
+            }
+            text(' ');
+            if (t.ran === 20) {
+              text('Doctor ');
+              show(s.pcLastName, '$pcLastName');
+              text("! I… I don't want to discuss that with… with you of all people!");
+            }
+            text(' ');
+          });
+          text(' ');
+        }
+        text(' ');
+      } else if (s.action === 5) {
+        text(' ');
+        t.ran = random(1, 10);
+        text(' ');
+        if (t.ran === 1) {
+          text(
+            "You convince two of the nurses to accompany you to a secluded storage room for a little 'romantic' adventure. The three of you slip away from the lounge, hoping nobody notices your absence.",
+          );
+        }
+        text(' ');
+        if (t.ran === 2) {
+          text(
+            'You invite two particularly beautiful nurses to join you somewhere more private. A nearby storage room seems like the perfect place for some intimate company.',
+          );
+        }
+        text(' ');
+        if (t.ran === 3) {
+          text(
+            'After exchanging a few suggestive remarks, you persuade two nurses to follow you into an empty storage room. Your afternoon break is about to become considerably more interesting.',
+          );
+        }
+        text(' ');
+        if (t.ran === 4) {
+          text(
+            'You decide to spend some quality time with two nurses who seem equally interested in your company. Together, you sneak into a quiet storage room away from prying eyes.',
+          );
+        }
+        text(' ');
+        if (t.ran === 5) {
+          text(
+            'You suggest a more "private" gathering with two of the nurses. They agree, and the three of you discreetly make your way toward a nearby storage room.',
+          );
+        }
+        text(' ');
+        if (t.ran === 6) {
+          text(
+            "You decide to take two of the nurses for a little romantic rendezvous in one of the hospital's storage rooms. They are either too sexually corrupted or too docile to refuse.",
+          );
+        }
+        text(' ');
+        if (t.ran === 7) {
+          text(
+            'You manage to charm two nurses into joining you for a private encounter. The three of you make your way into a conveniently deserted storage room.',
+          );
+        }
+        text(' ');
+        if (t.ran === 8) {
+          text(
+            'You propose a rather unconventional way of spending the remainder of your lunch break. Two nurses, that are either too sexually corrupted or too docile to refuse, accept your invitation and accompany you to a nearby storage room.',
+          );
+        }
+        text(' ');
+        if (t.ran === 9) {
+          text(
+            'You exchange knowing glances with two nurses before suggesting a "change of scenery". One minute later, the three of you slip into an empty storage room for some private entertainment.',
+          );
+        }
+        text(' ');
+        if (t.ran === 10) {
+          text(
+            'You decide that a session of kinky sex would make your afternoon break far more enjoyable. Two willing nurses share your enthusiasm, and the three of you decide to retreat to a secluded storage room.',
+          );
+        }
+        t.ran2 = random(1, 20);
+        html('<br><br>');
+        el('strong', {}, () => {
+          text('Nurse (');
+          show(t.nursename, '_nursename');
+          text('):');
+        });
+        text(' ');
+        el('em', {}, () => {
+          text(' ');
+          if (t.ran2 === 1) {
+            text("I can't wait to have your cock inside me, Doctor.");
+          }
+          text(' ');
+          if (t.ran2 === 2) {
+            text('(Whispers) Oh, Doctor ');
+            show(s.pcLastName, '$pcLastName');
+            text("… You're full of surprises, aren't you?");
+          }
+          text(' ');
+          if (t.ran2 === 3) {
+            text("Mmmh, this certainly wasn't how I expected to spend my lunch break!");
+          }
+          text(' ');
+          if (t.ran2 === 4) {
+            text("(Smiles) Just promise you'll lock the door, Doctor. And promise you'll fuck me really hard…");
+          }
+          text(' ');
+          if (t.ran2 === 5) {
+            text("Oh..! The three of us? You're certainly ambitious, Doctor.");
+          }
+          text(' ');
+          if (t.ran2 === 6) {
+            text('(Laughs) I suppose we could all use a little excitement around here.');
+          }
+          text(' ');
+          if (t.ran2 === 7) {
+            text(
+              "I've been looking forward to spending some time with you, Doctor. I can't wait to take that cock of yours in my mouth.",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 8) {
+            text(
+              "(Winks) Mmmh… My next shift doesn't start for another hour. That leaves time for a long, hard fuck, Doctor…",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 9) {
+            text('Ooh… Doctor ');
+            show(s.pcLastName, '$pcLastName');
+            text(". You're so hard…");
+          }
+          text(' ');
+          if (t.ran2 === 10) {
+            text("(Blushes) I've never done anything quite like this before. Please, Doctor, be careful…");
+          }
+          text(' ');
+          if (t.ran2 === 11) {
+            text("I hope you know what you're getting yourself into, Doctor… Mmmh… Yes…");
+          }
+          text(' ');
+          if (t.ran2 === 12) {
+            text('(Giggles) If anyone asks, we were checking the medical supplies. (Turns to her friends) Agreed?');
+          }
+          text(' ');
+          if (t.ran2 === 13) {
+            text('(Nervous smile) Oh, this is terribly improper…');
+          }
+          text(' ');
+          if (t.ran2 === 14) {
+            text("(Nervous smile) I'll miss my lunch because of this. I hope you… have enough to feed me, Doctor…");
+          }
+          text(' ');
+          if (t.ran2 === 15) {
+            text('(Nervous smile) Well, I suppose some rules were made to be broken…');
+          }
+          text(' ');
+          if (t.ran2 === 16) {
+            text('(Laughs) Just imagine the gossip if someone catches us… We have to be really careful…');
+          }
+          text(' ');
+          if (t.ran2 === 17) {
+            text('I always suspected you had a… bad side, Doctor.');
+            if (s.corfester >= 150) {
+              text(' There are so many rumors about that household of yours…');
+            }
+          }
+          text(' ');
+          if (t.ran2 === 18) {
+            text('(Grins) All right, but don’t tell the other nurses about this…');
+          }
+          text(' ');
+          if (t.ran2 === 19) {
+            text('(Shaking from nervousness) You have to be really careful, Doctor. And really quiet.');
+          }
+          text(' ');
+          if (t.ran2 === 20) {
+            text('(Smiles submissively) Lead the way, Doctor ');
+            show(s.pcLastName, '$pcLastName');
+            text(". We're right behind you.");
+          }
+          text(' ');
+        });
+        text(' ');
+      } else if (s.action === 6) {
+        html(
+          ' You spend the next 45 minutes engaged in a sweaty, intimate encounter with the two nurses, enjoying a thoroughly inappropriate but memorable afternoon break as you fuck their bodies raw. <br>' +
+            '<br> Right before finishing, you grab ',
+        );
+        show(t.nursename, '_nursename');
+        text("'s head and push your ");
+        if (s.cock >= 3) {
+          text('massive ');
+        }
+        html('cock inside her mouth, emptying your sticky load all across her tongue.  <br><br>');
+        el('strong', {}, () => {
+          show(t.nursename, '_nursename');
+          text(':');
+        });
+        text(' ');
+        el('em', {}, () => {
+          text(' ');
+          if (t.ran === 1) {
+            text(
+              '(Grins and wipes your cum away from her lips) That was absolutely filthy, Doctor. I loved every second of it!',
+            );
+          }
+          text(' ');
+          if (t.ran === 2) {
+            text('(Wipes her lips clean) I always suspected you were a naughty man, Doctor ');
+            show(s.pcLastName, '$pcLastName');
+            text('. Now I know for certain…');
+          }
+          text(' ');
+          if (t.ran === 3) {
+            text('Mmmh… You taste so good… Next time, Doctor, perhaps we should bring a few more willing volunteers.');
+          }
+          text(' ');
+          if (t.ran === 4) {
+            text(
+              "(Blushes) Oh… I never imagined I'd enjoy being so terribly improper. I'm covered by your cum, Doctor…",
+            );
+          }
+          text(' ');
+          if (t.ran === 5) {
+            text("(Wipes her mouth clean) Mmmh… I'm going to have trouble keeping a straight face around you now.");
+          }
+          text(' ');
+          if (t.ran === 6) {
+            text(
+              "(Smirks) You really are a bad influence, Doctor. And I'm starting to think that's exactly what I need… (Wipes your cum away from her lips)…",
+            );
+          }
+          text(' ');
+          if (t.ran === 7) {
+            text(
+              "(Swallows, short pause) Mmmh… I'll never volunteer for inventory duty again without thinking of you, Doctor.",
+            );
+          }
+          text(' ');
+          if (t.ran === 8) {
+            text("(Swallows, short pause) Alright, we need to get back… I'm exhausted. So much for our lunch break…");
+          }
+          text(' ');
+          if (t.ran === 9) {
+            text(
+              '(Swallows, long pause) That was delicious. We really ought to make a habit of these little gatherings.',
+            );
+          }
+          text(' ');
+          if (t.ran === 10) {
+            text("(Laughs softly) Mmh… I'm so exhausted… In a good way…");
+          }
+          text(' ');
+          if (t.ran === 11) {
+            text(
+              "(Nervous smile) You have quite the imagination, Doctor. I wonder what other wicked ideas and techniques you're hiding. (Turns toward her friend) Alright, let's head back before we're missed.",
+            );
+          }
+          text(' ');
+          if (t.ran === 12) {
+            text(
+              "(Nervous smile) I feel like such a bad girl. You really shouldn't encourage us, Doctor… If my father knew what I was doing…",
+            );
+          }
+          text(' ');
+          if (t.ran === 13) {
+            text('(Swallows) Thank you, Doctor. That was…delicious…');
+          }
+          text(' ');
+          if (t.ran === 14) {
+            text(
+              "(Smiles) If the head nurse knew what we'd been doing, she'd have a real outburst. Mostly from jealousy!",
+            );
+          }
+          text(' ');
+          if (t.ran === 15) {
+            text(
+              "(Blushes and laughs) Well, Doctor, you've certainly taught me a few things they never covered at nursing school.",
+            );
+          }
+          text(' ');
+          if (t.ran === 16) {
+            text("(Faint smile) I thought I was the naughty one around here. I believe I've met my match.");
+          }
+          text(' ');
+          if (t.ran === 17) {
+            text(
+              "(Giggles) That was wonderful… I don't think I'll be able to concentrate for the rest of my shift. And the taste of you will follow me to all day…",
+            );
+          }
+          text(' ');
+          if (t.ran === 18) {
+            text(
+              "(Swallows, short pause, winks) Careful, Doctor. Keep treating us this and we'll start fighting over your lunch breaks.",
+            );
+          }
+          text(' ');
+          if (t.ran === 19) {
+            text('(Laughs) The CHH would never be the same if people knew what we were doing down here.');
+          }
+          text(' ');
+          if (t.ran === 20) {
+            text('(Smiles, swallows and winks) That was only the beginning, Doctor ');
+            show(s.pcLastName, '$pcLastName');
+            text('. Next time, I intend to surprise you.');
+          }
+          text(' ');
+        });
+        html('<br>');
+        if (s.fuckskill <= 99 && t.ranevent <= 5) {
+          html('<br> Your <strong>Copulation skill (+1)</strong> has increased! ');
+          s.fuckskill += 1;
+          text(' ');
+        }
+        text(' ');
+        if (s.docnursecor <= 99) {
+          html('<br> Their <strong>Corruption (+1)</strong> has increased! ');
+          s.docnursecor += 1;
+          text(' ');
+        }
+        text(' ');
+        if (s.cock >= 4 && t.ran >= 15) {
+          html(
+            '<br>' +
+              ' Unfortunately, your unnaturally-sized cock caused one of the girls considerable soreness, which sends a wave of fear through the nursing staff. <br>' +
+              '<br> Their <strong>Affection (-1)</strong> has decreased! ',
+          );
+          s.docnurserep -= 1;
+          text(' ');
+          t.nobel = true;
+          text(' ');
+        }
+        text(' ');
+        s.hascummed = true;
+        text(' ');
+        s.cumbuild = 0;
+        text(' ');
+      }
+      text(' ');
+      if (s.action >= 3 && s.action <= 6 && t.nobel !== true) {
+        el('div', { class: 'storybottom' }, () => {
+          el('div', { class: 'row' }, () => {
+            el('div', { class: 'resholderbig' }, () => {
+              html('<strong>AFFECTION</strong><br>');
+              show(s.docnurserep, '$docnurserep');
+            });
+            html('<div class="resholderbig"></div>');
+            el('div', { class: 'resholderbig' }, () => {
+              html('<strong>CORRUPTION</strong><br>');
+              show(s.docnursecor, '$docnursecor');
+            });
+          });
+        });
+      }
+      text(' ');
+      delete s.docsev;
+      text(' ');
+    }
+    text('   ');
+    if (s.adpos === 2) {
+      text(' ');
+      t.ran = random(1, 20);
+      text(' ');
+      t.act1 = 'operate';
+      text(' ');
+      t.act2 = 'medicine ($$$)';
+      text(' ');
+      t.act3 = 'medicine ($)';
+      text('  ');
+      if (s.adpos2 === 0) {
+        text(' ');
+        if (s.weatherroll >= 6 || s.docevent2 === 6 || s.docevent2 === 9) {
+          text(' ');
+          s.femevent = true;
+          text(' ');
+          include('RanGirl');
+          text(' ');
+          s.patname = t.name;
+          text(' ');
+          s.patname2 = t.lastname;
+          text(' ');
+          s.patage = random(17, 29);
+          text(' ');
+          if (s.docevent2 === 6) {
+            s.patage = random(18, 29);
+          }
+          text(' ');
+        } else {
+          text(' ');
+          include('RanMale');
+          text(' ');
+          s.patage = random(25, 55);
+          text(' ');
+          s.patname = t.name;
+          text(' ');
+          s.patname2 = t.surname;
+          text(' ');
+        }
+        text(' ');
+      }
+      text('  ');
+      if (s.docevent2 === 1) {
+        text(' ');
+        t.diag = 'Poisoning';
+        text(' ');
+      }
+      text('   ');
+      if (s.docevent2 === 2) {
+        text(' ');
+        t.diag = 'Suspected fracture';
+        text(' ');
+        t.stimallergy = true;
+        text(' ');
+      }
+      text('   ');
+      if (s.docevent2 === 3) {
+        text(' ');
+        t.diag = 'Critical trauma';
+        text(' ');
+      }
+      text('   ');
+      if (s.docevent2 === 4) {
+        text(' ');
+        t.diag = 'Failed operation';
+        text(' ');
+      }
+      text('   ');
+      if (s.docevent2 === 5) {
+        text(' ');
+        t.diag = 'Gunshot wound';
+        text(' ');
+        t.stimallergy = true;
+        text(' ');
+      }
+      text('   ');
+      if (s.docevent2 === 6) {
+        text(' ');
+        t.diag = 'Special';
+        text(' ');
+        s.femevent = true;
+        text(' ');
+        s.chance2 = -99;
+        text(' ');
+      }
+      text('   ');
+      if (s.docevent2 === 7) {
+        text(' ');
+        t.diag = 'Unknown';
+        text(' ');
+        s.chance2 = -99;
+        text(' ');
+      }
+      text('   ');
+      if (s.docevent2 === 8) {
+        text(' ');
+        t.diag = 'Inexperience';
+        text(' ');
+        s.chance2 = -99;
+        text(' ');
+        s.patage = 'Young';
+        text(' ');
+        s.patname = 'Younger';
+        text(' ');
+        s.patname2 = 'doctors';
+        text(' ');
+        s.chance2 = -99;
+        text(' ');
+        t.teach = true;
+        text(' ');
+      }
+      text('   ');
+      if (s.docevent2 === 9) {
+        text(' ');
+        t.diag = 'Complicated childbirth';
+        text(' ');
+        t.birth = true;
+        text(' ');
+      }
+      text('   ');
+      if (s.docevent2 === 10) {
+        text(' ');
+        t.diag = 'Dehydration/Malnutrition';
+        text(' ');
+        t.opdirect = true;
+        text(' ');
+      }
+      text('   ');
+      if (s.docevent2 === 11) {
+        text(' ');
+        t.diag = 'Severe Withdrawal Syndrom';
+        text(' ');
+      }
+      text('   ');
+      if (s.docevent2 === 12) {
+        text(' ');
+        t.diag = 'Trama (undefined)';
+        text(' ');
+        t.opdirect = true;
+        text(' ');
+        t.stimallergy = true;
+        text(' ');
+      }
+      html('   <strong>Patient:</strong> ');
+      show(s.patname, '$patname');
+      text(' ');
+      show(s.patname2, '$patname2');
+      html('.<br><strong>Age:</strong> ');
+      show(s.patage, '$patage');
+      html('.<br>');
+      el('strong', {}, () => {
+        if (t.unidiag === undefined) {
+          text('Suspected Diagnosis');
+        } else {
+          show(t.unidiag, '_unidiag');
+        }
+        text(':');
+      });
+      text(' ');
+      show(t.diag, '_diag');
+      html('.<br><strong>Tendstim allergy:</strong> ');
+      if (t.stimallergy === true) {
+        html('<div class="red">Positive!</div>');
+      } else {
+        html('<div class="green">Negative.</div>');
+      }
+      html('<br><strong>Severity:</strong> ');
+      if (s.chance2 >= 1) {
+        show(s.docsev, '$docsev');
+        text('/100');
+      } else if (s.chance2 >= -15) {
+        show(s.sevdisp, '$sevdisp');
+      } else {
+        text('Unknown');
+      }
+      text('. ');
+      if (s.adpos2 === 0) {
+        text(' ');
+        if (s.docnurserep >= 75) {
+          html(
+            '<br><br><div class="green">NURSES\' FAVORITE!</div><br>' +
+              "You've become a favorite among the nursing staff, who are particularly eager to assist you. You receive a <strong>" +
+              '+15 Chance modifier</strong> to all Medicine rolls. ',
+          );
+        }
+        text(' ');
+        if (t.exhausted === true) {
+          html(
+            '<br><br><div class="red">LOW STAMINA POINTS!</div><br>You are exhausted and suffer a <strong>' +
+              '-40 Chance penalty</strong> to all Medicine rolls. ',
+          );
+        }
+        text(' ');
+        if (t.filth === true) {
+          html(
+            '<br><br><div class="red">FILTHY!</div><br>' +
+              'Your personal hygiene is appalling, severely compromising your ability to provide medical care. You suffer a <strong>' +
+              '-20 Chance penalty</strong> to all Medicine rolls. ',
+          );
+        }
+        text(' ');
+        if (t.cashlow !== 0) {
+          html(
+            '<br><br><div class="red">LOW HOSPITAL FUNDS!</div><br>' +
+              'CHH is experiencing a shortage of funds, which affects the quality of medical care. You suffer a ',
+          );
+          el('strong', {}, () => {
+            show(t.cashlow, '_cashlow');
+            text(' Chance penalty');
+          });
+          text(' to all Medicine rolls. ');
+        }
+        text(' ');
+      }
+      html('<br><br>');
+      if (s.docevent2 === 1) {
+        text(' ');
+        t.act2 = 'advanced antidote';
+        text(' ');
+        t.act3 = 'basic medicine';
+        text(' ');
+        if (s.adpos2 === 0) {
+          html(' <strong>Patient:</strong> ');
+          el('em', {}, () => {
+            text(' ');
+            if (t.ran === 1) {
+              text(
+                "(Trembling voice) I started feeling sick after dinner last night, Doc. Now I can't keep anything down, my head's spinning, and the district clinic thinks I was poisoned. Can you help?",
+              );
+            }
+            text(' ');
+            if (t.ran === 2) {
+              text(
+                "(Exhausted gaze) Someone slipped something into my drink at a party. I remember the room getting blurry and ever since then I've been shaking and feeling terribly weak.",
+              );
+            }
+            text(' ');
+            if (t.ran === 3) {
+              text(
+                "I work with industrial chemicals, Doctor. There was a leak during my shift, and by the time I got home I could barely stand. My supervisor says the exposure was harmless but I don't believe him.",
+              );
+            }
+            text(' ');
+            if (t.ran === 4) {
+              text(
+                "I bought some medicine from a street vendor in Crow's End. It was supposed to help me sleep but now my stomach's in knots and everything tastes like metal. I haven’t slept properly… for a week… And (almost passes out)…",
+              );
+            }
+            text(' ');
+            if (t.ran === 5) {
+              text(
+                "My servants insist the food was perfectly safe. Then why am I the only one who fell ill after last night's banquet? I'd like you to check for poison, Doctor. ",
+              );
+              s.docsev = random(4, 20);
+            }
+            text(' ');
+            if (t.ran === 6) {
+              text(
+                "I was cleaning an old storage chamber when I knocked over a sealed container. A strange smell filled the room… and I've felt awful ever since. Whatever was in there wasn't ordinary cleaning fluid… ",
+              );
+            }
+            text(' ');
+            if (t.ran === 7) {
+              text(
+                "I think someone wants me dead, Doc. I found an odd residue at the bottom of my glass and a few hours later I started sweating and vomiting. Please tell me you can do something. Feels like my body's on fire.",
+              );
+            }
+            text(' ');
+            if (t.ran === 8) {
+              text(
+                "(Exhausted gaze) Hey, Doc. Okay, let me explain my predicament… Isn't the first time this has happened. I work at the Cyker Loading Facility in the Docks… For the department that handles the unboxing of pre-Severance supplies. I handled a few damaged packages and now my hands are trembling. Local clinic says there's some kind of toxin in my blood but it's too advanced for them to treat. Can you help me?",
+              );
+            }
+            text(' ');
+            if (t.ran === 9) {
+              text(
+                "I ate at a roadside establishment outside the city. I've been getting dizzy spells and painful cramps ever since. My traveling companion is sick too. Didn't pass after a couple of days… Now, things are worse than ever. Can you help?",
+              );
+            }
+            text(' ');
+            if (t.ran === 10) {
+              text(
+                "I've been feeling strangely tired for several days, and today I nearly collapsed on the stairs. The preliminary tests suggest poisoning, though nobody can tell me where it came from.",
+              );
+            }
+            text(' ');
+            if (t.ran === 11) {
+              text(
+                "Something stung me while I was working in the gardens. I didn't see what it was, but the pain spread and I started feeling light-headed. The swelling isn't even the worst part.",
+              );
+            }
+            text(' ');
+            if (t.ran === 12) {
+              text(
+                "I took a few tablets that a friend recommended. Nothing unusual, or so I thought. Now I'm sweating through my clothes and my heart keeps racing. I think… I'm poisoned…",
+              );
+            }
+            text(' ');
+            if (t.ran === 13) {
+              text(
+                "(Reddish, exhausted eyes) Hey Doc… I'm one of those unlucky bastards who got stung by a chanoga wasp. I'm… sure you got a treatment plan for idiots like us… Please, help… It's getting… worse…",
+              );
+            }
+            text(' ');
+            if (t.ran === 14) {
+              text(
+                "I was at a private reception when I suddenly felt as though I was going to faint. The house physician suspects something was added to my food. I don't want to cause a scandal, but I do want to live! Please, help!",
+              );
+            }
+            text(' ');
+            if (t.ran === 15) {
+              text(
+                "I've got this terrible burning feeling inside, Doctor. It started after I drank from an old bottle of wine. The label had faded away years ago so I dunno what it was. Can you help me?",
+              );
+            }
+            text(' ');
+            if (t.ran === 16) {
+              text(
+                "I'm a Skyguard officer, and we recovered some suspicious materials during a patrol. I was exposed while securing them and the medics sent me straight here. They said it might get worse if I don't get treatment. ",
+              );
+              s.skypat = true;
+            }
+            text(' ');
+            if (t.ran === 17) {
+              text(
+                "Alright, Doc. As the nurse probably told you, my local clinic found unusual compounds in my blood. I've no idea how they got there, but I'm nauseous, feverish and barely able to concentrate… Is it as serious as it sounds? Can you help?",
+              );
+            }
+            text(' ');
+            if (t.ran === 18) {
+              text(
+                "I spent the night in a cheap hostel near the docks. There was a peculiar smell in my room and this morning I woke up confused and barely able to walk straight. Something was wrong with that place. I went straight here. I got the means to pay… Please tell me it's nothing serious…",
+              );
+            }
+            text(' ');
+            if (t.ran === 19) {
+              text(
+                "My family thinks I'm exaggerating but I know something is wrong. My vision keeps going strange and I've been having these awful bouts of weakness for the past weeks. The doctor who examined me mentioned toxins and sent me here...",
+              );
+            }
+            text(' ');
+            if (t.ran === 20) {
+              if (s.femevent === true) {
+                text(
+                  "Venerable Doctor, my Master believes someone tried to poison me during a gathering at his estate. I've been terribly ill ever since and he ordered me to seek treatment immediately. Please, I don't wish to disappoint him.",
+                );
+              } else {
+                text(
+                  "I was celebrating a business agreement when I suddenly became violently sick. My associates claim I drank too much but the clinic found evidence of a toxic substance. I'm worried somebody arranged this deliberately.",
+                );
+              }
+            }
+            text(' ');
+          });
+          html(
+            '<br><br>' +
+              ' You can either perform an emergency operation to remove the source of the contamination, administer an expensive antidote or attempt treatment using basic medicine.  ',
+          );
+        } else if (s.adpos2 === 1) {
+          text(' ');
+          t.opdirect = true;
+          text(' ');
+          addhours(2);
+          text(' ');
+          s.daycount += 20;
+          text(' You decide that ');
+          show(s.patname, '$patname');
+          html(
+            ' may require emergency surgery to remove the source of contamination or at least so you can address the damage caused by the poisoning. It is an invasive and uncommon approach but in severe cases the alternatives may prove insufficient. <br>' +
+              '<br><strong>You:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text('Nurse, prepare the operating room. We may need to remove the source of the poisoning directly.');
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text("The scans suggest we can't rely on medication alone. Nurse… Get the surgical team ready.");
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text('I want the patient stabilized before we begin. This is going to require careful work.');
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text(
+                'Prepare the instruments, nurse. We need to deal with the damaged tissue and any remaining contamination.',
+              );
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text(
+                "There's still something in the patient's system that we may have to reach surgically. Let's get started.",
+              );
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text("Nurse, call the anesthetist and prepare a sterile field. I don't want any unnecessary delays.");
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text("We'll attempt surgical removal. Monitor the patient's condition throughout the procedure.");
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text('I know this is an unusual approach but we may not have another choice. Prepare the room, nurse.');
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text(
+                "All right. We need to address the source of the poisoning without causing further damage. I'm sorry, ",
+              );
+              show(s.patname, '$patname');
+              text(' but this is serious.');
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text('Take ');
+              show(s.patname, '$patname');
+              text(" into surgery, nurse. I'll be there once the equipment is ready.");
+            }
+            text(' ');
+          });
+          html('<br><br>');
+          if (s.chance >= 1) {
+            text(' ');
+            include('Success');
+            html(
+              '<br><br>' +
+                ' The operation is successful. You address the immediate source of the poisoning and stabilize the affected tissue, allowing the remaining toxins to be safely extracted. Over the following days, ',
+            );
+            show(s.patname, '$patname');
+            html(
+              ' will recover under close medical supervision. <br><br> Your <strong>' +
+                'Medical Faculty Reputation (+1)</strong> has increased! ',
+            );
+            s.docrep += 1;
+            text(' ');
+            if (s.docneeds <= 74) {
+              html(
+                '<br><br>' +
+                  ' Your decision to operate is later questioned, however. The poisoning was probably manageable with medication and supportive care, without exposing the patient to surgical risks. ',
+              );
+              if (s.docrep >= 100) {
+                html('<br><br> Your <strong>Medical Faculty Reputation (-1)</strong> has decreased! ');
+                s.docrep -= 1;
+                text(' ');
+              }
+              text(' ');
+            }
+            text(' ');
+          } else {
+            text(' ');
+            include('Fail');
+            html('<br><br>');
+            if (s.chance <= -30 && t.ranevent <= 5) {
+              html(
+                '<div class="red"><strong>Disastrous outcome!</strong></div><br>' +
+                  " The procedure takes a catastrophic turn when the patient's already weakened condition gives way to severe complications. Despite desperate attempts to stabilize ",
+              );
+              show(s.patname, '$patname');
+              html(
+                ', the medical team is unable to prevent a fatal collapse. Your patient dies on the operating table. <br>' +
+                  '<br> Your <strong>Medical Faculty Reputation (-6)</strong> and <strong>Influence (-400)</strong>' +
+                  ' have decreased! ',
+              );
+              s.credit -= 400;
+              text(' ');
+              s.docrep -= 6;
+              text(' ');
+              t.death = true;
+              text(' ');
+            } else {
+              html(
+                " The procedure proves more complicated than anticipated and you struggle to control the patient's worsening condition. A senior surgeon is summoned to take over, leaving the final outcome uncertain. <br>" +
+                  '<br> Your <strong>Medical Faculty Reputation (-3)</strong> has decreased! ',
+              );
+              s.docrep -= 3;
+              text(' ');
+              if (s.docneeds <= 74) {
+                html(
+                  '<br><br>' +
+                    ' Your choice of surgery is also criticized as an unnecessary escalation. A properly selected course of medicine would probably have been enough. ',
+                );
+              }
+              text(' ');
+            }
+            text(' ');
+          }
+          html('<br><br><strong>Operation costs:</strong>');
+          el('div', { class: 'red' }, () => {
+            text('-$');
+            if (s.docsev >= 75) {
+              text('20,000');
+            } else {
+              text('15,000');
+            }
+            text('.');
+          });
+          if (s.docsev >= 75) {
+            text(' ');
+            s.doccash -= 20000;
+            text(' ');
+          } else {
+            text(' ');
+            s.doccash -= 15000;
+            text(' ');
+          }
+        } else if (s.adpos2 === 2) {
+          text(
+            ' You decide to administer an expensive course of advanced antidotes and toxin-binding medicine, carefully tailored to ',
+          );
+          show(s.patname, '$patname');
+          html(
+            "'s condition. The specialized compounds are costly but offer a chance to neutralize the poison without resorting to surgery. <br>" +
+              '<br>',
+          );
+          if (s.docneeds <= 49) {
+            text(' The treatment quickly brings the poisoning under control, and ');
+            show(s.patname, '$patname');
+            text(
+              ' begins to recover. The costly formulation was more than the situation required, however; ordinary medicine and careful observation would probably have been enough. ',
+            );
+          } else if (s.docneeds <= 74) {
+            text(
+              ' The advanced medication performs exactly as intended, gradually clearing the toxin and reversing its effects. ',
+            );
+            show(s.patname, '$patname');
+            html(
+              "'s condition improves steadily and follow-up examinations confirm that no further intervention is necessary. <br>" +
+                '<br>',
+            );
+            el('strong', {}, () => {
+              show(s.patname, '$patname');
+              text(':');
+            });
+            text(' ');
+            el('em', {}, () => {
+              text(' ');
+              if (t.ranevent === 1) {
+                text("That's quite a relief, Doctor. I was afraid it would get much worse.");
+              }
+              text(' ');
+              if (t.ranevent === 2) {
+                text('So the expensive treatment really works? Thank the Moons for that.');
+              }
+              text(' ');
+              if (t.ranevent === 3) {
+                text("I'm already feeling steadier. Thank you, Doc.");
+              }
+              text(' ');
+              if (t.ranevent === 4) {
+                text("I don't care what it costs, as long as this poison is gone.");
+              }
+              text(' ');
+              if (t.ranevent === 5) {
+                text("Will I need another dose? All right, I'll follow your instructions.");
+              }
+              text(' ');
+              if (t.ranevent === 6) {
+                text('I can finally think clearly again. What a horrible experience.');
+              }
+              text(' ');
+              if (t.ranevent === 7) {
+                text('You have no idea how frightened I was. Thank you.');
+              }
+              text(' ');
+              if (t.ranevent === 8) {
+                text("I'm glad we caught it in time, Doctor. Truly.");
+              }
+              text(' ');
+              if (t.ranevent === 9) {
+                text("I was starting to think I'd never feel normal again.");
+              }
+              text(' ');
+              if (t.ranevent === 10) {
+                text("I'll be a great deal more careful about what I eat and drink from now on.");
+              }
+              text(' ');
+            });
+            html('<br><br> Your <strong>Medical Faculty Reputation (+1)</strong> has increased! ');
+            s.docrep += 1;
+            text(' ');
+          } else {
+            text(' Unfortunately, the poisoning proves too severe for even the advanced antidotes to resolve. ');
+            show(s.patname, '$patname');
+            text(
+              ' deteriorates and is transferred to the emergency surgical unit, where a specialist takes over the case. You do not learn the final outcome. ',
+            );
+            if (s.docrep >= 10) {
+              html('<br><br> Your <strong>Medical Faculty Reputation (-1)</strong> has decreased! ');
+              s.docrep -= 1;
+              text(' ');
+            }
+            text(' ');
+          }
+          html('<br><br><strong>Treatment cost:</strong><div class="red">-$5,000.</div>');
+          s.doccash -= 5000;
+        } else if (s.adpos2 === 3) {
+          text(
+            ' You prescribe a modest course of basic anti-poisoning medicine and supportive care, hoping the symptoms can be managed without expensive antidotes or surgery. ',
+          );
+          show(s.patname, '$patname');
+          html(' is kept under observation while the treatment takes effect. <br><br>');
+          if (s.docneeds <= 49) {
+            text(' The treatment is sufficient for this relatively mild case. ');
+            show(s.patname, '$patname');
+            html(
+              "'s symptoms begin to ease, and the remaining effects of the poisoning subside with rest and careful monitoring. <br>" +
+                '<br>',
+            );
+            el('strong', {}, () => {
+              show(s.patname, '$patname');
+              text(':');
+            });
+            text(' ');
+            el('em', {}, () => {
+              text(' ');
+              if (t.ranevent === 1) {
+                text("Just these medicines and some rest? That's a relief.");
+              }
+              text(' ');
+              if (t.ranevent === 2) {
+                text("I'm glad it wasn't as bad as I feared, Doctor.");
+              }
+              text(' ');
+              if (t.ranevent === 3) {
+                text("I'll take the rest exactly as prescribed. Thank you.");
+              }
+              text(' ');
+              if (t.ranevent === 4) {
+                text('That already seems to have helped. I can finally relax a little.');
+              }
+              text(' ');
+              if (t.ranevent === 5) {
+                text('No expensive treatment, then? Wonderful news!');
+              }
+              text(' ');
+              if (t.ranevent === 6) {
+                text("I'll avoid that place from now on, believe me.");
+              }
+              text(' ');
+              if (t.ranevent === 7) {
+                text('Thank the Moons. I thought I was in serious trouble.');
+              }
+              text(' ');
+              if (t.ranevent === 8) {
+                text("I'll come back if the symptoms return, Doctor.");
+              }
+              text(' ');
+              if (t.ranevent === 9) {
+                text('I never imagined something so ordinary could make me this sick.');
+              }
+              text(' ');
+              if (t.ranevent === 10) {
+                text("You've been very helpful, Doc. I appreciate it.");
+              }
+              text(' ');
+            });
+            html('<br><br> Your <strong>Medical Faculty Reputation (+1)</strong> has increased! ');
+            s.docrep += 1;
+            text(' ');
+          } else if (s.docneeds <= 74) {
+            text(' The basic medication offers some temporary relief but the toxin remains in ');
+            show(s.patname, '$patname');
+            text(
+              "'s system. Your patient will need to return for a stronger course of treatment or seek help elsewhere. ",
+            );
+          } else {
+            text(' The medicine has little effect on the advanced poisoning, and ');
+            show(s.patname, '$patname');
+            html(
+              "'s condition continues to worsen. The patient is later urgently transferred to a specialist for invasive treatment. You never get to learn the outcome of your patient. <br>" +
+                '<br> Your <strong>Medical Faculty Reputation (-2)</strong> has decreased! ',
+            );
+            s.docrep -= 2;
+            text(' ');
+          }
+          html('<br><br><strong>Treatment cost:</strong><div class="red">-$250.</div>');
+          s.doccash -= 250;
+        }
+        text('  ');
+      }
+      text('   ');
+      if (s.docevent2 === 2) {
+        text(' ');
+        t.act2 = 'first aid';
+        text(' ');
+        t.act3 = 'painkillers';
+        text(' ');
+        if (s.adpos2 === 0) {
+          html(' <strong>Patient:</strong> ');
+          el('em', {}, () => {
+            text(' ');
+            if (t.ran === 1) {
+              text(
+                "I… I slipped on the steps outside my apartment and landed badly, Doc. My arm's been hurting ever since, and the district clinic thinks something might be broken. I'm allergic to tendstims, so they sent me here instead.",
+              );
+            }
+            text(' ');
+            if (t.ran === 2) {
+              text(
+                "A loading crate came loose when I was down in the basement. It hit my leg. The swelling's getting worse and I can barely put weight on it. They say I might have a fracture but tendstims are out of the question for me. They just give me ",
+              );
+              show(t.sym, '_sym');
+              text('.');
+            }
+            text(' ');
+            if (t.ran === 3) {
+              text('I took a nasty fall when I was bicycling through ');
+              show(t.wheredist, '_wheredist');
+              text(
+                ' last night. So stupid… Now my arm hurts every time I move it and the nurse suspects a broken bone. I also got a severe tendstim allergy, Doctor. Those injectors only give me ',
+              );
+              show(t.sym, '_sym');
+              text('.');
+            }
+            text(' ');
+            if (t.ran === 4) {
+              text(
+                "I was thrown from a carriage when the driver took a corner too sharply yesterday. My leg hasn't felt right since and there's a horrible pain when I stand. Please tell me I won't need surgery. Please!",
+              );
+            }
+            text(' ');
+            if (t.ran === 5) {
+              text(
+                "Some fool knocked me down outside Redhaven market. I heard a crack when I hit the ground, though maybe I imagined it. Either way, the clinic wouldn't give me a tendstim because of my allergy. Can you help me?",
+              );
+            }
+            text(' ');
+            if (t.ran === 6) {
+              text(
+                "I fell while fixing the roof, Doctor. So stupid… I've kept my arm still since then but it looks swollen and feels worse by each passing hour. They think it's broken and told me to come straight here.",
+              );
+            }
+            text(' ');
+            if (t.ran === 7) {
+              text(
+                "My horse stumbled on the road to Ikaanos and sent me flying… I'm fairly sure I've injured my leg, though I don't know how badly. Unfortunately, I can't take tendstims like everyone else. They just give me ",
+              );
+              show(t.sym, '_sym');
+              text('.');
+            }
+            text(' ');
+            if (t.ran === 8) {
+              text(
+                "A security guard shoved me during an argument and I landed awkwardly against a railing. My arm's been giving me hell ever since. A local nurse suggested a possible fracture and sent me here due to my tendstim allergy.",
+              );
+            }
+            text(' ');
+            if (t.ran === 9) {
+              text(
+                'I tripped over a loose cable at the workshop. At first I thought it was just a bruise but now I can hardly use my hand or arm. Tendstims give me a terrible reaction, so I need another solution.',
+              );
+            }
+            text(' ');
+            if (t.ran === 10) {
+              text("There was a fight outside a bar I was visitin' in ");
+              show(t.wheredist, '_wheredist');
+              text(
+                " and someone knocked me down in the confusion. I think I've broken something in my leg. Please be careful, Doc; I'm one of those unlucky tendstim-allergic people.",
+              );
+            }
+            text(' ');
+            if (t.ran === 11) {
+              text(
+                "I slipped on a wet floor at home and twisted my leg under me. The swelling's bad and walking is almost impossible. My family doctor suspects a fracture. ",
+              );
+              if (s.weatherroll >= 7 && s.femevent !== true) {
+                text(
+                  "(Long pause, angry sigh) I can't wait to get back into shape so I can punish that stupid slave-maid who caused this. She'll fell it, in every hole of her body. Trust me.",
+                );
+              }
+            }
+            text(' ');
+            if (t.ran === 12) {
+              text(
+                "I was moving furniture when a heavy cabinet tipped over. It caught my arm before I could jump clear. I'm worried it's broken and I can't use tendstims because of my allergy.",
+              );
+            }
+            text(' ');
+            if (t.ran === 13) {
+              text("Hello Doc. I'm Captain ");
+              show(s.patname2, '$patname2');
+              text(
+                '. We had a rough landing during a Skyguard exercise. I managed to get up but my leg has been throbbing ever since. The medic said it might be fractured and referred me to you. Can you help? ',
+              );
+              s.skypat = true;
+            }
+            text(' ');
+            if (t.ran === 14) {
+              text(
+                "I fell off one of those ridiculous bicycles they're selling in Westside. I landed straight on my arm and now it feels like something's out of place. A tendstim isn't an option for me, Doctor. Please, can you help?",
+              );
+            }
+            text(' ');
+            if (t.ran === 15) {
+              text(
+                "A stack of supplies collapsed at the warehouse and pinned me down for a moment. My leg took most of the impact. I can still move it but the pain's making me think I've cracked a bone.",
+              );
+            }
+            text(' ');
+            if (t.ran === 16) {
+              if (s.femevent === true) {
+                text(
+                  "I slipped while exploring an old building outside the city. I landed on my arm and heard an unpleasant little snap. Given my tendstim allergy, I thought I'd better see a real physician. I know, I know. A fragile girl with a tendstim allergy choosing the life of an adventurer. Stupid. But please, save me the lecture, Doc. ",
+                );
+              } else {
+                text("Yo, Doc. I'm ");
+                show(s.patname, '$patname');
+                text(' ');
+                show(s.patname2, '$patname2');
+                text(
+                  ". Probably heard o' me. I'm a revver here from Em City. (Laughs) We're the ones terrorizing the good folks of Ikaanos at night. I… crashed my vehicle the other day and leg's been acting up ever since. I need you to fix me.",
+                );
+              }
+            }
+            text(' ');
+            if (t.ran === 17) {
+              text('I had a heated argument at a night club in ');
+              show(t.wheredist, '_wheredist');
+              text(
+                " the other night. It ended in a brawl… I've barely been able to walk since. Someone said it might be a broken leg but I don't know what to believe. Help me, please.",
+              );
+            }
+            text(' ');
+            if (t.ran === 18) {
+              text(
+                "I was helping unload a wagon when one of the wheels struck my leg. It's bruised, swollen and terribly painful. They tested my tendstim compatibility years ago and I'm definitely allergic.",
+              );
+            }
+            text(' ');
+            if (t.ran === 19) {
+              text(
+                "I stumbled in the dark and fell down half a flight of stairs. My arm's in a makeshift sling now but it's not getting any better. Can you find out whether it's broken, Doctor?",
+              );
+            }
+            text(' ');
+            if (t.ran === 20) {
+              if (s.femevent === true) {
+                text(
+                  "Venerable Doctor, my Master sent me here after an… incident. I was the Main Attraction during a… most pleasant orgy. My arm may be fractured and I am forbidden from taking tendstims because of my allergy. I hope you can help me recover quickly. I need to service my Master's ",
+                );
+                show(t.whos, '_whos');
+                text(' later this week.');
+              } else {
+                text(
+                  "I don't know what happened exactly, Doc. One moment I was on my feet, the next I was on the ground with this awful pain in my leg. The clinic suspects a fracture but they can't use tendstims on me. Got the allergy…",
+                );
+              }
+            }
+            text('  ');
+          });
+        } else if (s.adpos2 === 1) {
+          text(' ');
+          t.opdirect = true;
+          text(' ');
+          addhours(1);
+          text(' ');
+          s.daycount += 10;
+          text(' You decide to operate on ');
+          show(s.patname, '$patname');
+          html(
+            "'s injured limb. With tendstims ruled out by the patient's allergy, conventional surgery offers a way to repair and stabilize the suspected fracture, though it comes with considerable risks. <br>" +
+              '<br><strong>You:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text('Nurse, prepare the operating room. We may need to repair the fracture.');
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text('This injury needs a surgical approach. Get the team ready, nurse.');
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text("Prep the patient, nurse. We're operating.");
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text('This bone needs proper attention. Nurse, prepare my instruments.');
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text(
+                "I don't want to risk a poor recovery. Let's take this to surgery. Prepare the operating room, nurse.",
+              );
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text("Get the anesthetic ready, nurse. We'll address the injury directly.");
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text("We're going to stabilize the damaged area surgically. Prepare the room, nurse ");
+              show(t.nursename, '_nursename');
+              text('.');
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text('(Looks at nurse) ');
+              show(t.nursename, '_nursename');
+              text(', have the surgical equipment brought in immediately.');
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text("All right, let's see about repairing this injury properly.");
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text('Take the patient to the operating room, ');
+              show(t.nursename, '_nursename');
+              text(". I'll join you shortly.");
+            }
+            text(' ');
+          });
+          html('<br><br>');
+          if (s.chance >= 1) {
+            text(' ');
+            include('Success');
+            html('<br><br> The operation is successful. You carefully repair and stabilize the damaged area, leaving ');
+            show(s.patname, '$patname');
+            html(' with an excellent chance of regaining full use of the injured limb. <br><br>');
+            if (s.docneeds <= 74) {
+              text(
+                ' The procedure is later deemed to have been more invasive than necessary, however. First aid and careful immobilization would probably have been sufficient for an injury of this severity. ',
+              );
+              if (s.docrep >= 100) {
+                html('<br><br> Your <strong>Medical Faculty Reputation (-1)</strong> has decreased! ');
+                s.docrep -= 1;
+                text(' ');
+              }
+              text(' ');
+            }
+            text(' ');
+          } else {
+            text(' ');
+            include('Fail');
+            html(
+              '<br><br>' +
+                ' The operation runs into complications and a more experienced surgeon is called in to take over. ',
+            );
+            show(s.patname, '$patname');
+            text(' remains under close observation while the medical team attempts to stabilize the injury. ');
+            if (s.docneeds <= 74) {
+              html(
+                '<br><br>' +
+                  ' Your decision to operate is also criticized as unnecessary, exposing the patient to unnecessary risks. The injury could probably have been managed with first aid and proper support instead. ',
+              );
+              if (s.docrep >= 10) {
+                html('<br><br> Your <strong>Medical Faculty Reputation (-1)</strong> has decreased! ');
+                s.docrep -= 1;
+                text(' ');
+              }
+              text(' ');
+            }
+            text(' ');
+            if (s.chance <= -30 && t.ranevent <= 5) {
+              html(
+                '<br><br><div class="red"><strong>Disastrous outcome!</strong></div><br>' +
+                  'A sudden complication during the procedure causes ',
+              );
+              show(s.patname, '$patname');
+              text(
+                "'s condition to collapse. Despite desperate attempts to stabilize the patient, the team cannot reverse the resulting cardiac arrest, and ",
+              );
+              show(s.patname, '$patname');
+              html(
+                ' dies on the operating table. <br><br> Your <strong>Medical Faculty Reputation (-7)</strong>' +
+                  ' and <strong>Influence (-300)</strong> have decreased! ',
+              );
+              s.credit -= 300;
+              text(' ');
+              s.docrep -= 7;
+              text(' ');
+              t.death = true;
+              text(' ');
+            }
+            text(' ');
+          }
+          html('<br><br><strong>Operation costs:</strong><div class="red">-$2,800.</div>');
+          s.doccash -= 2800;
+        } else if (s.adpos2 === 2) {
+          text(' You decide to treat ');
+          show(s.patname, '$patname');
+          html(
+            ' using conventional first aid. After examining the injured limb, you apply suitable support and immobilization, using bandages, splints and other basic supplies. <br>' +
+              '<br>',
+          );
+          if (s.docneeds <= 9) {
+            text(
+              ' The examination suggests that the suspected fracture is little more than a minor injury. Your first-aid treatment provides adequate protection, although painkillers and rest alone would probably have been sufficient. ',
+            );
+          } else if (s.docneeds <= 74) {
+            text(
+              ' The injury responds well to careful immobilization and supportive treatment. With the limb properly protected, ',
+            );
+            show(s.patname, '$patname');
+            html(' is expected to recover without the need for surgery. <br><br>');
+            el('strong', {}, () => {
+              show(s.patname, '$patname');
+              text(':');
+            });
+            text(' ');
+            el('em', {}, () => {
+              text(' ');
+              if (t.ranevent === 1) {
+                text('So I need to keep it supported for a while? Understood, Doctor.');
+              }
+              text(' ');
+              if (t.ranevent === 2) {
+                text("That's a relief. I was afraid you'd have to operate.");
+              }
+              text(' ');
+              if (t.ranevent === 3) {
+                text('It already feels a little more secure. Thank you, Doc.');
+              }
+              text(' ');
+              if (t.ranevent === 4) {
+                text("I'll make sure not to put any unnecessary strain on it.");
+              }
+              text(' ');
+              if (t.ranevent === 5) {
+                text('A splint and some rest? I can manage that.');
+              }
+              text(' ');
+              if (t.ranevent === 6) {
+                text("I was worried I'd never use it properly again. Thanks, Doctor.");
+              }
+              text(' ');
+              if (t.ranevent === 7) {
+                text("How long before I can get back to work? I'll follow your instructions.");
+              }
+              text(' ');
+              if (t.ranevent === 8) {
+                text("No surgery? That's the best news I've heard all day.");
+              }
+              text(' ');
+              if (t.ranevent === 9) {
+                text("I'll return for the follow-up examination. Thank you.");
+              }
+              text(' ');
+              if (t.ranevent === 10) {
+                text("I appreciate the care, Doctor. I'll take it easy from now on.");
+              }
+              text(' ');
+            });
+            html('<br><br> Your <strong>Medical Faculty Reputation (+1)</strong> has increased! ');
+            s.docrep += 1;
+            text(' ');
+          } else {
+            text(' Despite your efforts, the injury is too serious to be managed with first aid alone. ');
+            show(s.patname, '$patname');
+            text(' is later referred for an operation, which a more experienced surgeon performs. ');
+            if (s.docrep >= 10) {
+              html('<br><br> Your <strong>Medical Faculty Reputation (-1)</strong> has decreased! ');
+              s.docrep -= 1;
+              text(' ');
+            }
+            text(' ');
+          }
+          html('<br><br><strong>First-aid supplies cost:</strong><div class="red">-$150.</div>');
+          s.doccash -= 150;
+        } else if (s.adpos2 === 3) {
+          html(
+            ' You decide to prescribe inexpensive painkillers and recommend rest, hoping the suspected fracture is actually a minor injury that can heal without immobilization or surgery. <br>' +
+              '<br>',
+          );
+          if (s.docneeds <= 19) {
+            text(
+              " A closer examination reveals that the injury isn't as serious as first thought, with no significant fracture. The painkillers help ease ",
+            );
+            show(s.patname, '$patname');
+            html("'s discomfort and some rest is all that's needed for a full recovery. <br><br>");
+            el('strong', {}, () => {
+              show(s.patname, '$patname');
+              text(':');
+            });
+            text(' ');
+            el('em', {}, () => {
+              text(' ');
+              if (t.ranevent === 1) {
+                text("Just take these pills and hit the pillow? That's a welcome surprise.");
+              }
+              text(' ');
+              if (t.ranevent === 2) {
+                text("So nothing's actually broken? What a relief, Doc.");
+              }
+              text(' ');
+              if (t.ranevent === 3) {
+                text('I thought this was going to cost me a fortune. Thank you!');
+              }
+              text(' ');
+              if (t.ranevent === 4) {
+                text("I'll take the tablets as instructed, Doctor.");
+              }
+              text(' ');
+              if (t.ranevent === 5) {
+                text(
+                  "That's good news. I was expecting something far worse. I guess the pain can sometimes be worse than the actual injury.",
+                );
+              }
+              text(' ');
+              if (t.ranevent === 6) {
+                text('I can already feel the pain easing a little. Thanks, Doc.');
+              }
+              text(' ');
+              if (t.ranevent === 7) {
+                text('No splint and no operation? Wonderful!');
+              }
+              text(' ');
+              if (t.ranevent === 8) {
+                text("I'll be careful until the soreness has passed.");
+              }
+              text(' ');
+              if (t.ranevent === 9) {
+                text('I suppose I panicked when I heard the word fracture. Thank you.');
+              }
+              text(' ');
+              if (t.ranevent === 10) {
+                text("I'll rest for a few days and come back if it gets worse.");
+              }
+              text(' ');
+            });
+            html('<br><br> Your <strong>Medical Faculty Reputation (+1)</strong> has increased! ');
+            s.docrep += 1;
+            text(' ');
+          } else if (s.docneeds <= 74) {
+            text(
+              ' The painkillers provide temporary relief but do nothing to support the injured bone. As the pain and swelling persist, ',
+            );
+            show(s.patname, '$patname');
+            text(' is forced to seek proper immobilization and further treatment elsewhere. ');
+          } else {
+            text(
+              ' Unfortunately, the injury is much more serious than your treatment can address. The painkillers briefly mask the symptoms while the damage remains untreated and ',
+            );
+            show(s.patname, '$patname');
+            text(' eventually requires an operation by another physician. ');
+            if (s.docrep >= 10) {
+              html('<br><br> Your <strong>Medical Faculty Reputation (-1)</strong> has decreased! ');
+              s.docrep -= 1;
+              text(' ');
+            }
+            text(' ');
+          }
+          html('<br><br><strong>Painkiller cost:</strong><div class="red">-$30.</div>');
+          s.doccash -= 30;
+        }
+        text('  ');
+      }
+      text('   ');
+      if (s.docevent2 === 3) {
+        text(' ');
+        t.opdirect = true;
+        text(' ');
+        t.act2 = 'Astrah bot';
+        text(' ');
+        t.act3 = 'refer to senior surgeon';
+        text(' ');
+        if (s.adpos2 === 0) {
+          html(
+            ' An unconscious patient is brought into the emergency ward with devastating injuries, far beyond what tendstims can repair. A concerned nurse approaches you to explain the situation. <br>' +
+              '<br><strong>Nurse:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ran === 1) {
+              text('Doctor! The emergency crew brought ');
+              show(s.patname, '$patname');
+              text(
+                " in after a factory press accident. One arm is badly crushed and the patient hasn't regained consciousness since the rescue.",
+              );
+            }
+            text(' ');
+            if (t.ran === 2) {
+              text('We have a critical case, Doctor. ');
+              show(s.patname, '$patname');
+              text(
+                " was struck by a speeding vehicle and the damage to one leg is extensive. The first responder team says tendstims can't handle injuries on this scale.",
+              );
+            }
+            text(' ');
+            if (t.ran === 3) {
+              text(
+                "The patient fell several floors through an unfinished stairwell. There's severe trauma to a limb, possibly more, and ",
+              );
+              show(s.patname, '$patname');
+              text(' is completely unresponsive.');
+            }
+            text(' ');
+            if (t.ran === 4) {
+              show(s.patname, '$patname');
+              text(
+                " was caught in a loading crane's mechanism at the docks. The rescuers say they almost couldn't free the leg and we've barely managed to stabilize the patient.",
+              );
+            }
+            text(' ');
+            if (t.ran === 5) {
+              show(s.patname, '$patname');
+              text(' here fell through an old elevator shaft down in ');
+              show(t.wheredist, '_wheredist');
+              text(
+                ". One arm appears shattered and there may be serious damage around the shoulder as well. It's too severe for tendstims.",
+              );
+            }
+            text(' ');
+            if (t.ran === 6) {
+              text(
+                'This patient was involved in a freak accident, Doctor. (Squints her eyes) The limb injuries are horrific and the trauma team is concerned about the neck. ',
+              );
+              show(s.patname, '$patname');
+              text(" hasn't opened their eyes once. It's too severe for tendstims.");
+            }
+            text(' ');
+            if (t.ran === 7) {
+              text('A machine malfunctioned in a workshop at Westside. ');
+              show(s.patname, '$patname');
+              text(
+                "'s leg was caught beneath a heavy assembly and the emergency staff are worried we may lose it. Tendstims can't fix this…",
+              );
+            }
+            text(' ');
+            if (t.ran === 8) {
+              text('They found ');
+              show(s.patname, '$patname');
+              text(' here after an accident involving ');
+              show(t.item, '_item');
+              text(
+                '. One arm is badly mangled and the patient lost consciousness before reaching us. We must operate immediately.',
+              );
+            }
+            text(' ');
+            if (t.ran === 9) {
+              text(
+                'The Skyguard brought this one in after an explosion during a patrol. The limb trauma is severe and the ordinary tendstim protocol has already been ruled out. Poor fellow… The scars are going to be catastrophic. ',
+              );
+              s.skypat = true;
+            }
+            text(' ');
+            if (t.ran === 10) {
+              show(s.patname, '$patname');
+              text(
+                ' was injured during a hunting trip outside Ikaanos. Something large struck the patient, leaving a badly damaged body and a dangerously unstable condition. Look. Tendstims would never be able to fix this, Doc.',
+              );
+            }
+            text(' ');
+            if (t.ran === 11) {
+              text(
+                "A transport accident at the Cyker facility, Doctor. The patient was pinned between two cargo units and we're seeing major damage to both arm and nearby tissue. Too severe for tendstims…",
+              );
+            }
+            text(' ');
+            if (t.ran === 12) {
+              if (s.femevent !== true) {
+                text('This is Lord ');
+                show(s.patname2, '$patname2');
+                text(', Doctor. He was involved in a freak accident, something about ');
+                show(t.item, '_item');
+                text('.');
+              } else {
+                text('This is Lady ');
+                show(s.patname2, '$patname2');
+                text(', Doc. She was involved in a terrible freak accident.');
+              }
+              text(
+                " As you can see, there's an extremely serious injury to one leg and the entire lower body. We haven't been able to wake the patient.",
+              );
+            }
+            text(' ');
+            if (t.ran === 13) {
+              text(
+                'This patient was pulled from the wreckage of a private shuttle. The trauma is concentrated around the arms and shoulders but the initial examination also suggests internal trauma. We might lose this one, Doc.',
+              );
+            }
+            text(' ');
+            if (t.ran === 14) {
+              text(
+                "An industrial saw caused the injury, Doctor. I won't describe the scene in detail, it must've been horrific, but ",
+              );
+              show(s.patname, '$patname');
+              text(" needs immediate attention if there's any hope of saving the limb.");
+            }
+            text(' ');
+            if (t.ran === 15) {
+              text('The patient was caught in a blast near ');
+              show(t.wheredist, '_wheredist');
+              text('. One leg is in dreadful condition and our initial attempts to stabilize ');
+              show(s.patname, '$patname');
+              text(' have only bought us a little time.');
+            }
+            text(' ');
+            if (t.ran === 16) {
+              text('A horse threw ');
+              show(s.patname, '$patname');
+              text(
+                ' against a stone barrier on a rural estate. The arm and shoulder are badly damaged and the patient has remained unconscious ever since. Examinations also suggest internal bleeding.',
+              );
+            }
+            text(' ');
+            if (t.ran === 17) {
+              show(s.patname, '$patname');
+              text(
+                " was dragged beneath a heavy merchant crawler before the driver managed to stop. We're looking at extensive limb trauma, Doctor, with circulation deteriorating rapidly.",
+              );
+            }
+            text(' ');
+            if (t.ran === 18) {
+              text('The rescue crew found ');
+              show(s.patname, '$patname');
+              text(
+                " trapped in a damaged elevator shaft. One leg is almost completely destroyed and there's concern about injuries near the neck as well.",
+              );
+            }
+            text(' ');
+            if (t.ran === 19) {
+              text('A combat training accident went terribly wrong. ');
+              show(s.patname, '$patname');
+              text(' suffered a devastating blow to ');
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('his');
+              }
+              text(
+                ' arms and chest and the patient has been unresponsive since arriving here. We must prioritize this ',
+              );
+              if (s.femevent === true) {
+                text('female');
+              } else {
+                text('man');
+              }
+              text(', Doctor. ');
+              s.skypat = true;
+            }
+            text(' ');
+            if (t.ran === 20) {
+              show(s.patname, '$patname');
+              text(
+                " was recovered from a collapsed service tunnel. The limb injuries are beyond anything our tendstim team can repair and the patient's condition is getting worse by the minute.",
+              );
+            }
+            text('  ');
+          });
+        } else if (s.adpos2 === 1) {
+          text(' ');
+          t.opdirect = true;
+          text(' ');
+          addhours(2);
+          text(' ');
+          s.daycount += 20;
+          text(' You decide to operate on ');
+          show(s.patname, '$patname');
+          html(
+            ' yourself, considering the Astrah bot an unnecessarily expensive alternative to conventional surgery. <br>' +
+              '<br><strong>You:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text("Nurse, get the operating room ready. We're doing this ourselves.");
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text('Call the surgical team. We need to reconstruct as much as we can.');
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text('Prepare the instruments and keep those vital signs on screen.');
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text("We're not losing this patient without a fight. Let's operate.");
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text('I want a full trauma setup and every available specialist nearby.');
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text("Stabilize the patient as best you can. I'll handle the damaged tissue.");
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text("This isn't a job for tendstims or doctor's kits. Prepare for emergency surgery.");
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text('Get me the latest exam, ');
+              show(t.nursename, '_nursename');
+              text('. We have to decide where to begin.');
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text('Nurse, prepare a sterile field. This will be a difficult procedure.');
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text("Let's get to work. The sooner we intervene, the better.");
+            }
+            text(' ');
+          });
+          html('<br><br>');
+          if (s.chance >= 1) {
+            text(' ');
+            include('Success');
+            html(
+              '<br><br>' +
+                ' The operation is a success. After a long and demanding procedure, you manage to repair the worst of the damage and restore stable circulation. ',
+            );
+            show(s.patname, '$patname');
+            html(
+              ' remains unconscious for some time but the immediate danger has passed and further recovery now appears possible. <br>' +
+                '<br> Your <strong>Medical Faculty Reputation (+2)</strong> has increased! ',
+            );
+            s.docrep += 2;
+            text(' ');
+            if (s.docsev >= 90 && s.chance >= 50) {
+              html(
+                '<br><br><div class="green">LEGENDARY OPERATION EFFECT!</div><br>' +
+                  ' The remarkable operation will be discussed in medical circles for years to come.  <br><br>' +
+                  ' Your <strong>Medical Faculty Reputation (+8)</strong> has increased! ',
+              );
+              s.docrep += 8;
+              text(' ');
+            }
+            text(' ');
+          } else {
+            text(' ');
+            include('Fail');
+            html(
+              '<br><br>' +
+                " Despite your efforts, the procedure proves too difficult. The patient's condition worsens and a senior surgeon is called in to take over while ",
+            );
+            show(s.patname, '$patname');
+            text(' remains in critical condition. ');
+            if (s.chance <= -30 && t.ranevent <= 5) {
+              html(
+                '<br><br><div class="red"><strong>Disastrous outcome!</strong></div><br>' +
+                  ' Catastrophic complications develop during the second attempt at surgery and the patient suffers a fatal cardiac arrest. The surgical team attempts to revive ',
+              );
+              show(s.patname, '$patname');
+              html(
+                ' but nothing can be done. <br><br> Your <strong>Medical Faculty Reputation (-2)</strong>' +
+                  ' has decreased! ',
+              );
+              s.docrep -= 2;
+              text(' ');
+              t.death = true;
+              text(' ');
+            } else {
+              html(
+                '<br><br>' +
+                  ' Fortunately, the patient survives and will recover, but not until after extensive and lengthy rehabilitation.  ',
+              );
+            }
+            text(' ');
+          }
+          html('<br><br><strong>Operation costs:</strong><div class="red">-$3,500.</div>');
+          s.doccash -= 3500;
+        } else if (s.adpos2 === 2) {
+          text(' ');
+          addhours(2);
+          text(' ');
+          s.daycount += 20;
+          html(
+            ' You authorize the use of the legendary pre-Severance Astrah bot. The autonomous surgical machine is capable of reconstructing even the most devastating injuries but operating it comes at an enormous cost. <br>' +
+              '<br><strong>You:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text('Nurse, bring Astrah online. We need its full reconstruction suite.');
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text("Authorize the Astrah bot. I don't want any delays.");
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text('Clear the treatment area and activate the Astrah unit.');
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text("We're leaving this one to Astrah. Prepare the patient, Nurse ");
+              show(t.nursename, '_nursename');
+              text('.');
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text("Nurse! Initiate Astrah's emergency trauma protocol. We'll let the old tech solve this.");
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text("Nurse, connect the patient to Astrah's monitoring system.");
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text('Activate the bot. Conventional surgery would be too risky.');
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text('I want the autonomous surgical unit ready immediately.');
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text('Power up Astrah and load the latest scans.');
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text('No shortcuts. Use the legendary bot and monitor the procedure.');
+            }
+            text(' ');
+          });
+          html('<br><br>');
+          s.chance = 999;
+          include('Success');
+          html(
+            '<br><br>' +
+              " Astrah begins its work, mapping every damaged structure before undertaking an intricate sequence of automated repairs. The ruined limb is reconstructed with astonishing precision and the patient's vital signs steadily recover. ",
+          );
+          show(s.patname, '$patname');
+          html(
+            ' is saved, with the bot recording a complete surgical success. <br><br> Your <strong>' +
+              'Medical Faculty Reputation (+1)</strong> has increased! ',
+          );
+          s.docrep += 1;
+          html('<br><br><strong>Astrah bot treatment costs:</strong><div class="red">-$75,000.</div>');
+          s.doccash -= 75000;
+        } else if (s.adpos2 === 3) {
+          text(' You decide that ');
+          show(s.patname, '$patname');
+          html(
+            "'s injuries are too complex to handle personally and refer the case to a more experienced surgeon. The hospital's senior trauma team is summoned to take charge of the emergency procedure. <br>" +
+              '<br><strong>You:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text("(Long sigh). Nurse. Call a senior surgeon. This is beyond what I'm prepared to handle.");
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text("I won't attempt this operation. Nurse. Refer the patient to the trauma chief.");
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text('Nurse, contact the most experienced surgeon on duty.');
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text("We need a specialist here, immediately. I'll hand over the case.");
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text('Arrange an urgent transfer to the senior surgical team.');
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text("I'm stepping aside on this one. Find someone with more experience.");
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text("Get the chief surgeon. I'm not taking unnecessary risks here.");
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text('This requires a steadier hand than mine. Call the senior team.');
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text('I want an experienced trauma surgeon in charge of this case.');
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text("Have the senior physician take over. The patient can't afford a mistake.");
+            }
+            text(' ');
+          });
+          html('<br><br> The other surgeon (');
+          show(t.docname, '_docname');
+          text(
+            ') accepts the case and begins preparing the patient for immediate treatment. You hand over your findings and leave the outcome in more experienced hands. ',
+          );
+          if (s.docrep >= 300) {
+            html(
+              '<br><br>' +
+                ' At your level of standing, colleagues expected you to handle this case personally, however. <br>' +
+                '<br> Your <strong>Medical Faculty Reputation (-1)</strong> has decreased! ',
+            );
+            s.docrep -= 1;
+            text(' ');
+          }
+          html('<br><br><strong>Treatment costs:</strong><div class="red">-$50,000.</div>');
+          s.doccash -= 50000;
+        }
+        text('  ');
+      }
+      text('   ');
+      if (s.docevent2 === 4) {
+        text(' ');
+        t.opdirect = true;
+        text(' ');
+        t.act2 = 'Astrah bot';
+        text(' ');
+        t.act3 = 'first aid';
+        text(' ');
+        if (s.adpos2 === 0) {
+          text(
+            " Shortly after returning from lunch, you're approached by a nurse with troubling news. An operation performed by Dr. ",
+          );
+          show(t.docname, '_docname');
+          html(
+            " has gone badly wrong, leaving the patient unconscious and in critical condition. The damage is too severe for tendstims to repair; urgent surgery is now required to save the patient's life. <br>" +
+              '<br><strong>Nurse:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ran === 1) {
+              text('(Panting voice) Doctor, we have a serious problem. Dr. ');
+              show(t.docname, '_docname');
+              text(
+                " attempted a difficult operation earlier, but something went wrong. We've been instructed to bring the case directly to you. Are you able to handle this patient?",
+              );
+            }
+            text(' ');
+            if (t.ran === 2) {
+              text('This is the patient in operating room three. Dr. ');
+              show(t.docname, '_docname');
+              text(
+                " started the procedure, then stopped when complications developed. We're hoping you can finish what was started. Or should we fire up the Astrah bot? It's your call.",
+              );
+            }
+            text(' ');
+            if (t.ran === 3) {
+              text('Dr. ');
+              show(t.docname, '_docname');
+              text(
+                " was operating on a badly injured patient when the situation took a turn for the worse. The doctor has stepped aside and requested someone with more experience. That's why I'm here. Can you take this case?",
+              );
+            }
+            text(' ');
+            if (t.ran === 4) {
+              text("We've brought you a patient whose heart procedure didn't go as planned. Dr. ");
+              show(t.docname, '_docname');
+              text(
+                " couldn't complete the operation safely and has asked you to take over. The patient is still unconscious.",
+              );
+            }
+            text(' ');
+            if (t.ran === 5) {
+              text('Doctor, Dr. ');
+              show(t.docname, '_docname');
+              text(
+                ' had to abandon a cancer operation midway through. There were unexpected complications and the patient is now in a critical condition. We need a second surgeon immediately. Can you take this case?',
+              );
+            }
+            text(' ');
+            if (t.ran === 6) {
+              text('Dr. ');
+              show(t.docname, '_docname');
+              text(
+                ' was treating a severe limb injury when the procedure became much more complicated than expected. The patient has been stabilized for the moment but the operation remains unfinished.',
+              );
+            }
+            text(' ');
+            if (t.ran === 7) {
+              text('We have a patient from the surgical wing who needs your attention. Dr. ');
+              show(t.docname, '_docname');
+              text(
+                " attempted an emergency procedure and ran into trouble. The staff are preparing the room for you now. There's very little time!",
+              );
+            }
+            text(' ');
+            if (t.ran === 8) {
+              text('I hate to interrupt, Doctor, but Dr. ');
+              show(t.docname, '_docname');
+              text(
+                "'s operation has gone badly wrong. We don't know exactly what happened yet, only that the patient is unconscious and needs further surgery. Can you step in?",
+              );
+            }
+            text(' ');
+            if (t.ran === 9) {
+              text('A routine operation turned into a disaster for Dr. ');
+              show(t.docname, '_docname');
+              text(
+                ", who botched the procedure. The patient developed serious complications and the operation was left incomplete. You're the senior physician they've asked for. Can you take this case?",
+              );
+            }
+            text(' ');
+            if (t.ran === 10) {
+              text('Doctor, the surgical team is waiting for you! Dr. ');
+              show(t.docname, '_docname');
+              text(
+                " was trying to repair some internal damage but couldn't finish the procedure. The patient's condition is becoming increasingly unstable and you were asked for.",
+              );
+            }
+            text(' ');
+            if (t.ran === 11) {
+              text('Dr. ');
+              show(t.docname, '_docname');
+              text(
+                " had been working on a complicated tumor removal when everything started going wrong. The patient is still on the table and we've been told you might be able to salvage the situation. There's very little time!",
+              );
+            }
+            text(' ');
+            if (t.ran === 12) {
+              text('(Panting voice) Doctor ');
+              show(s.pcLastName, '$pcLastName');
+              text("! We're transferring a patient from Dr. ");
+              show(t.docname, '_docname');
+              text(
+                "'s operating room to yours. There was an unexpected problem during surgery and the original team could go no further. The patient needs immediate attention.",
+              );
+            }
+            text(' ');
+            if (t.ran === 13) {
+              text('Doctor, I wish I had better news. Dr. ');
+              show(t.docname, '_docname');
+              text(
+                " attempted to correct a serious injury but made little progress before complications set in. The patient hasn't regained consciousness. Can you step in and save the situation?",
+              );
+            }
+            text(' ');
+            if (t.ran === 14) {
+              text('Dr. ');
+              show(t.docname, '_docname');
+              text(
+                " asked me to fetch you personally. A delicate procedure involving the patient's chest went wrong and the team is struggling to keep things under control. They're ready for you to take over.",
+              );
+            }
+            text(' ');
+            if (t.ran === 15) {
+              text("We've had an unfortunate incident in the surgical ward. Dr. ");
+              show(t.docname, '_docname');
+              text(
+                " couldn't complete an operation involving a case of extensive tissue damage. The patient is in bad shape and the nurses are growing worried. Can you take this case?",
+              );
+            }
+            text(' ');
+            if (t.ran === 16) {
+              text('Doctor, the patient was supposed to be recovering by now. Instead, Dr. ');
+              show(t.docname, '_docname');
+              text(
+                "'s operation ended with serious complications and another procedure is needed. We've been asked to bring the case to you.",
+              );
+            }
+            text(' ');
+            if (t.ran === 17) {
+              text('Dr. ');
+              show(t.docname, '_docname');
+              text(
+                " attempted surgery on a patient with severe internal injuries but the procedure didn't go according to plan. The patient is unconscious and the operating team has asked for you, Sir.",
+              );
+            }
+            text(' ');
+            if (t.ran === 18) {
+              text("We've got a patient with an unfinished operation and a very unhappy surgical team. Dr. ");
+              show(t.docname, '_docname');
+              text(' has admitted the case is beyond their ability and asked us to contact you. Can you help?');
+            }
+            text(' ');
+            if (t.ran === 19) {
+              text('Doctor, something went wrong while Dr. ');
+              show(t.docname, '_docname');
+              text(
+                " was operating on a damaged limb. The patient is still in critical condition and there's concern that further delay will make things worse.",
+              );
+            }
+            text(' ');
+            if (t.ran === 20) {
+              text("There's an urgent case waiting for you. Dr. ");
+              show(t.docname, '_docname');
+              text(
+                ' encountered serious complications during an operation and has handed the patient over. The surgical team is standing by for your instructions. Can you take over?',
+              );
+            }
+            text('  ');
+          });
+        } else if (s.adpos2 === 1) {
+          text(' ');
+          t.opdirect = true;
+          text(' ');
+          addhours(2);
+          text(' ');
+          s.daycount += 20;
+          html(
+            ' You decide to take over the failed operation yourself. The patient needs urgent surgery and you believe your experience offers a chance of correcting the earlier complications and completing the procedure. <br>' +
+              '<br><strong>You:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text("Nurse, prepare the instruments. I'll finish this operation myself.");
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text("Let's see what went wrong in there. Get the surgical team ready.");
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text("I want the full report, then we're going straight back in.");
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text('No time to waste. Prepare the patient for another procedure.');
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text("We'll have to correct the damage and complete the operation. Let's begin.");
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text('Nurse, bring me the scans and a fresh instrument tray.');
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text("I'll take over from Dr. ");
+              show(t.docname, '_docname');
+              text('. Make sure the room is ready.');
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text("Keep the patient stable. We're going to finish what was started.");
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text('Get everyone into position. We have a difficult operation ahead.');
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text(
+                "Right, let's see if we can put this mess behind us. Prepare for surgery. This one needs a skilled human hand.",
+              );
+            }
+            text(' ');
+          });
+          html('<br><br>');
+          if (s.chance >= 1) {
+            text(' ');
+            include('Success');
+            html(
+              '<br><br>' +
+                ' The operation is successful! You correct the complications left by the previous procedure and complete the necessary surgical work, giving ',
+            );
+            show(s.patname, '$patname');
+            html(
+              ' a good chance of recovery. <br><br> Your <strong>Medical Faculty Reputation (+5)</strong>' +
+                ' has increased! ',
+            );
+            s.docrep += 5;
+            text(' ');
+            if (s.docsev >= 90 && s.chance >= 50) {
+              html(
+                '<br><br><div class="green">LEGENDARY OPERATION EFFECT!</div>' +
+                  'Your rescue of a case abandoned by another surgeon becomes a topic of conversation throughout the hospital. Even the senior physicians take notice of your remarkable work. <br>' +
+                  '<br> Your <strong>Medical Faculty Reputation (+8)</strong> has increased! ',
+              );
+              s.docrep += 8;
+              text(' ');
+            }
+            text(' ');
+          } else {
+            text(' ');
+            include('Fail');
+            html(
+              '<br><br>' +
+                ' Unfortunately, the rescue operation fails. Despite your efforts, the damage proves difficult to correct and another senior surgeon is called in to take over the case. <br>' +
+                '<br>',
+            );
+            if (t.ranevent <= 7) {
+              html(
+                '<div class="red"><strong>Disastrous outcome!</strong></div><br>' +
+                  "The patient's condition collapses during the attempt to repair the damage. Despite an emergency effort by the surgical team, ",
+              );
+              show(s.patname, '$patname');
+              text(' dies on the operating table. ');
+              t.death = true;
+              text(' ');
+            } else {
+              text(' The Moons are with ');
+              show(s.patname, '$patname');
+              text(' today, however. ');
+              if (s.femevent === true) {
+                text('She');
+              } else {
+                text('He');
+              }
+              text(' survives the operation and is later expected to recover. ');
+            }
+            text(' ');
+          }
+          html('<br><br><strong>Operation costs:</strong><div class="red">-$8,000.</div>');
+          s.doccash -= 8000;
+          t.death = true;
+        } else if (s.adpos2 === 2) {
+          text(' ');
+          addhours(1);
+          text(' ');
+          s.daycount += 10;
+          html(
+            " You arrange for the Astrah bot to complete the abandoned procedure. The machine's unparalleled surgical precision more or less guarantees a successful intervention, although its use comes at an extraordinary cost. <br>" +
+              '<br><strong>You:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text('Bring in the Astrah bot. This calls for a pre-Severance wonder.');
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text("Nurse! Activate Astrah and load the patient's scans.");
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text("No more manual attempts. We'll let Astrah handle the procedure. Nurse, prep the bot room.");
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text('Nurse, prepare the surgical bot and initiate its diagnostic routine.');
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text('I want Astrah brought online immediately. Begin the setup!');
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text("Nurse! Transfer the records to Astrah. We'll use its surgical protocols.");
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text("Get the Astrah unit ready. We can't afford another mistake.");
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text("Run the bot's checks and prepare the patient for automated surgery.");
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text('Nurse, call for Astrah. Let the machine finish this properly.');
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text("Initiate Astrah's surgical sequence. I'll oversee the procedure.");
+            }
+            text(' ');
+          });
+          html(
+            '<br><br>' +
+              " The Astrah bot examines the previous surgeon's work, identifies the complications and performs the necessary corrections with flawless precision. ",
+          );
+          show(s.patname, '$patname');
+          html(' is stabilized and the operation is later successfully completed. <br><br>');
+          if (s.docneeds >= 40) {
+            html(
+              " The extraordinary complexity of the case makes Astrah's involvement entirely justified. Even experienced surgeons acknowledge that using the machine was the safest decision. <br>" +
+                '<br> Your <strong>Medical Faculty Reputation (+2)</strong> has increased! ',
+            );
+            s.docrep += 2;
+            text(' ');
+          } else {
+            text(
+              ' The intervention is successful, but some of your colleagues question whether such an expensive machine was necessary for a case a skilled surgeon could have handled. ',
+            );
+          }
+          html('<br><br><strong>Total treatment costs:</strong><div class="red">-$100,000.</div>');
+          s.doccash -= 100000;
+        } else if (s.adpos2 === 3) {
+          text(' Rather than attempt to finish the botched operation, you decide to provide first aid and stabilize ');
+          show(s.patname, '$patname');
+          html(
+            '. This may keep the patient alive until further surgery can be arranged after the patient has regained some if their strength. <br>' +
+              '<br><strong>You:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text("We're not attempting another operation right now. Prepare first aid.");
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text("Let's stabilize the patient before we do anything else.");
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text('Bring me the emergency supplies. We need to buy some time.');
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text('Dress the affected area and keep a close eye on the patient.');
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text("Nurse, get the first-aid equipment. We'll manage the immediate danger.");
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text("We'll start with basic stabilization. Prepare the supplies.");
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text("No surgery from me at this stage. Let's deal with the immediate injuries.");
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text("Keep the patient still. I'll try to stabilize the condition.");
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text("Get me a clean kit. We'll see whether first aid is enough for now.");
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text("Let's control what we can and arrange continued surgical care.");
+            }
+            text(' ');
+          });
+          html('<br><br>');
+          if (s.docneeds <= 49) {
+            text(
+              ' Your first-aid measures are enough to keep the patient stable. With the immediate danger under control, ',
+            );
+            show(s.patname, '$patname');
+            html(
+              ' is later transferred to another surgeon to complete the necessary operation. <br><br> Your <strong>' +
+                'Medical Faculty Reputation (+1)</strong> has increased! ',
+            );
+            s.docrep += 1;
+            text(' ');
+          } else {
+            text(
+              " Unfortunately, the patient's condition is far too severe for first aid to accomplish anything meaningful. ",
+            );
+            show(s.patname, '$patname');
+            html(
+              ' deteriorates rapidly and dies before another operation can be arranged. <br><br><div class="red">' +
+                '<strong>Fatal outcome!</strong></div><br> Your <strong>Medical Faculty Reputation (-1)</strong>' +
+                ' has decreased! ',
+            );
+            s.docrep -= 1;
+            text(' ');
+          }
+          html('<br><br><strong>First-aid supplies cost:</strong><div class="red">-$100.</div>');
+          s.doccash -= 100;
+        }
+        text('  ');
+      }
+      text('   ');
+      if (s.docevent2 === 5) {
+        text(' ');
+        t.opdirect = true;
+        text(' ');
+        t.act2 = 'Astrah bot';
+        text(' ');
+        t.act3 = 'first aid';
+        text(' ');
+        if (s.adpos2 === 0) {
+          html(
+            " Just after you've returned from your afternoon lunch, a patient is brought into the emergency ward with a gunshot wound – the same ward where your current shift is. This particular case suffers from tendstim allergy and has to be treated the old fashioned way. <br>" +
+              '<br><strong>Nurse:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ran === 1) {
+              text('Doctor, the patient was caught in a shooting outside a market in ');
+              show(t.wherebad, '_wherebad');
+              text(
+                '. The bleeding has slowed but the scans suggest the bullet may have caused more damage than we first thought.',
+              );
+            }
+            text(' ');
+            if (t.ran === 2) {
+              text('We have a gunshot victim from a fight in ');
+              show(t.wherebad, '_wherebad');
+              text(
+                ", Doctor. The local clinic managed to keep the patient alive but they couldn't determine how much internal damage was done. This one was on the winning side, that's why they were able to take em' here.",
+              );
+            }
+            text(' ');
+            if (t.ran === 3) {
+              text(
+                "This patient was shot during a robbery in the Docks. We're seeing some troubling signs and the emergency team wants a surgeon to assess the wound.",
+              );
+            }
+            text(' ');
+            if (t.ran === 4) {
+              text('Doctor, a Skyguard patrol brought this one in after a firefight against ');
+              show(t.badgang, '_badgang');
+              text(". They need him alive for questioning, so it's crucial that you manage to save ");
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('him');
+              }
+              text('.');
+            }
+            text(' ');
+            if (t.ran === 5) {
+              text(
+                "A stray round struck this patient during a fight between rival gangs. The entry wound doesn't look particularly dramatic but the patient's condition is getting worse.",
+              );
+            }
+            text(' ');
+            if (t.ran === 6) {
+              text(
+                'The patient was found outside a private estate with a gunshot wound, Doctor. The household guards insist it was an accident, though none of them seem eager to explain what happened.',
+              );
+            }
+            text(' ');
+            if (t.ran === 7) {
+              text(
+                'We received this patient from a checkpoint outside Ikaanos. There was a shooting earlier today, between the Skyguard and ',
+              );
+              show(t.badgang, '_badgang');
+              text('. The medical team suspects the bullet may still be lodged somewhere inside.');
+              s.skypat = true;
+            }
+            text(' ');
+            if (t.ran === 8) {
+              text('Doctor, this patient was brought in from ');
+              show(t.wherebad, '_wherebad');
+              text(' by ');
+              if (s.femevent === true) {
+                text('her');
+              } else {
+                text('his');
+              }
+              text(
+                " friend. Bleeding's getting worse and there's no response to tendstims. You think you can handle it?",
+              );
+            }
+            text(' ');
+            if (t.ran === 9) {
+              text(
+                'This glorified hunter was brought in from the outskirts with a gunshot injury. Apparently another member of the party mistook a sudden movement for something dangerous.',
+              );
+            }
+            text(' ');
+            if (t.ran === 10) {
+              text('This patient was injured during a dispute at a drinking establishment in ');
+              show(t.wherebad, '_wherebad');
+              text(
+                '. Witnesses heard a single shot and by the time the guards arrived, everyone involved had disappeared. Can you handle it?',
+              );
+            }
+            text(' ');
+            if (t.ran === 11) {
+              text(
+                "Doctor, this one needs your attention now! A merchant's escort was ambushed on the road into the city. The patient survived the initial attack but is now showing signs of serious internal injury.",
+              );
+            }
+            text(' ');
+            if (t.ran === 12) {
+              text(
+                'We have a suspected gunshot injury from an old pre-Severance firearm that somehow malfunctioned. Got internal bleeding and massive tissue damage. This one needs your attention right away.',
+              );
+            }
+            text(' ');
+            if (t.ran === 13) {
+              text(
+                'This patient was struck during a security exercise that went badly wrong. Someone apparently loaded live ammunition and the officers involved are refusing to discuss it.',
+              );
+            }
+            text(' ');
+            if (t.ran === 14) {
+              text('Doctor, this patient arrived unconscious after a shooting in ');
+              show(t.wherebad, '_wherebad');
+              text(". The wound has been dressed but the patient's vital signs remain unstable.");
+            }
+            text(' ');
+            if (t.ran === 15) {
+              text(
+                'This is a bodyguard who was shot while protecting a wealthy client, Doctor. The employer has paid for immediate treatment and insists that the matter be handled discreetly.',
+              );
+            }
+            text(' ');
+            if (t.ran === 16) {
+              text(
+                "This patient was wounded during a confrontation with armed scavengers. There's swelling around the injury and we may be dealing with more than the obvious damage. Internal bleeding, organ failure. Looks bad from the swelling.",
+              );
+            }
+            text(' ');
+            if (t.ran === 17) {
+              text(
+                'Doctor, an SG police officer was brought in with a gunshot wound sustained during an arrest. The emergency team is concerned about blood loss and possible damage beneath the surface. Can you handle it?',
+              );
+            }
+            text(' ');
+            if (t.ran === 18) {
+              text(
+                'This unidentified patient was dropped off at the hospital entrance with a gunshot wound. Whoever brought them here left before security could ask any questions.',
+              );
+            }
+            text(' ');
+            if (t.ran === 19) {
+              text(
+                'Doctor, this patient was shot at close range during what appears to have been a domestic dispute. We need to determine whether the damage can be treated without an operation. Can you handle the case?',
+              );
+            }
+            text(' ');
+            if (t.ran === 20) {
+              text(
+                "The patient was caught in crossfire near the old transport tunnels. We've managed to stabilize the immediate bleeding but there's still a risk of complications from the injury.",
+              );
+            }
+            text('  ');
+          });
+        } else if (s.adpos2 === 1) {
+          text(' ');
+          t.opdirect = true;
+          text(' ');
+          addhours(1);
+          text(' ');
+          s.daycount += 10;
+          text(' You decide to operate on ');
+          show(s.patname, '$patname');
+          html(
+            ' yourself, aiming to remove any embedded projectile and repair the damage caused by the gunshot. <br>' +
+              '<br><strong>You:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text('Prepare the operating room. We need to assess the damage properly.');
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text("Nurse, get the surgical team ready. I'm handling this one.");
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text("Let's locate the projectile and repair whatever it damaged.");
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text("I want the patient under anesthesia. We're operating.");
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text("Get me the latest scans, nurse. We can't afford any surprises.");
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text("This isn't something I want to leave untreated. Prepare for surgery.");
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text("We'll address the bleeding first and deal with the remaining damage afterward.");
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text('Sterilize the instruments and bring the patient in.');
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text('I want a clean field and the full surgical team on standby.');
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text("All right, nurse. Let's see if we can put this patient back together.");
+            }
+            text(' ');
+          });
+          html('<br><br>');
+          if (s.chance >= 1) {
+            text(' ');
+            include('Success');
+            html(
+              '<br><br>' +
+                " The operation is a success. You deal with the projectile and damaged tissue, bringing the patient's condition under control. With further observation and recovery time, ",
+            );
+            show(s.patname, '$patname');
+            html(
+              ' is expected to recover. <br><br> Your <strong>Medical Faculty Reputation (+2)</strong>' +
+                ' has increased! ',
+            );
+            s.docrep += 2;
+            text(' ');
+            if (s.docsev >= 90 && s.chance >= 50) {
+              html(
+                '<br><br><div class="green">LEGENDARY OPERATION EFFECT!</div><br>' +
+                  'The exceptional procedure draws the attention of senior physicians, who will later be discussing your surgical skill throughout the hospital. <br>' +
+                  '<br> Your <strong>Medical Faculty Reputation (+5)</strong> has increased! ',
+              );
+              s.docrep += 5;
+              text(' ');
+            }
+            text(' ');
+            if (s.docneeds <= 39) {
+              html(
+                '<br><br>' +
+                  ' Despite the successful operation, your colleagues later question whether surgery was necessary. The wound was relatively manageable and careful first aid might have sufficed. ',
+              );
+              if (s.docrep >= 100) {
+                html('<br><br> Your <strong>Medical Faculty Reputation (-1)</strong> has decreased! ');
+                s.docrep -= 1;
+                text(' ');
+              }
+              text(' ');
+            }
+            text(' ');
+          } else {
+            text(' ');
+            include('Fail');
+            html(
+              '<br><br>' +
+                ' Unfortunately, the operation does not go as planned. You struggle to control the complications, and a more experienced surgeon is called in to complete the procedure. ',
+            );
+            if (s.docneeds <= 49) {
+              html(
+                '<br><br>' +
+                  ' Your decision to operate is also questioned, as the injury might have been managed with first aid and careful monitoring. ',
+              );
+              if (s.docrep >= 10) {
+                html('<br><br> Your <strong>Medical Faculty Reputation (-1)</strong> has decreased! ');
+                s.docrep -= 1;
+                text(' ');
+              }
+              text(' ');
+            }
+            text(' ');
+            if (s.chance <= -30 && t.ranevent <= 5) {
+              html(
+                '<br><br><div class="red">Disastrous outcome!</div><br>' +
+                  'The patient suffers catastrophic complications during the procedure. Despite frantic efforts to control the bleeding and restore vital functions, ',
+              );
+              show(s.patname, '$patname');
+              html(
+                ' dies on the operating table. <br><br> Your <strong>Medical Faculty Reputation (-4)</strong>' +
+                  ' and <strong>Influence (-100)</strong> have decreased! ',
+              );
+              s.credit -= 100;
+              text(' ');
+              s.docrep -= 4;
+              text(' ');
+              t.death = true;
+              text(' ');
+            }
+            text(' ');
+          }
+          html('<br><br><strong>Operation costs:</strong><div class="red">-$2,500.</div>');
+          s.doccash -= 2500;
+        } else if (s.adpos2 === 2) {
+          html(' <strong>You:</strong> ');
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text('Activate the Astrah bot. I want its full diagnostic system engaged.');
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text("Let's use the pre-Severance machine. Prepare the patient for robotic surgery.");
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text("Bring Astrah online, nurse. We'll leave the delicate work to it.");
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text('I want Astrah handling this procedure from start to finish.');
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text('Connect the patient to the Astrah unit and begin the preoperative scan.');
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text("The machine's precision should make short work of this. Activate it.");
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text('Prepare the Astrah bot for projectile extraction and tissue repair.');
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text("We'll use the most advanced equipment available. Start the Astrah sequence.");
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text("Nurse, authorize Astrah's surgical protocols. No unnecessary risks.");
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text("Let's give the patient the best chance possible. Bring Astrah online.");
+            }
+            text(' ');
+          });
+          html('<br><br>');
+          s.chance = 999;
+          include('Success');
+          html(
+            '<br><br>' +
+              ' Astrah identifies the full extent of the injury, extracts any lodged projectile and repairs the damaged structures. The procedure is flawlessly completed, leaving ',
+          );
+          show(s.patname, '$patname');
+          html(
+            ' in stable condition and on the way to recovery. <br><br> Your <strong>' +
+              'Medical Faculty Reputation (+1)</strong> has increased! ',
+          );
+          s.docrep += 1;
+          text(' ');
+          if (s.docneeds <= 49) {
+            html(
+              '<br><br>' +
+                ' The result is excellent, although several colleagues quietly question whether such an expensive machine was necessary for this relatively manageable injury. <br>' +
+                '<br> Your <strong>Medical Faculty Reputation (-1)</strong> has decreased! ',
+            );
+            s.docrep -= 1;
+            text(' ');
+          }
+          html('<br><br><strong>Astrah bot treatment costs:</strong><div class="red">-$50,000.</div>');
+          s.doccash -= 50000;
+        } else if (s.adpos2 === 3) {
+          html(
+            ' You decide to treat the gunshot wound with conventional first aid, using clean dressings and basic stabilization rather than immediately proceeding with surgery. <br>' +
+              '<br><strong>You:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text("Nurse, prepare the dressings. We'll start with first aid.");
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text("Let's control the bleeding and keep the patient under observation.");
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text('Clean the wound and prepare a proper dressing.');
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text("We'll stabilize the injury and monitor the patient's condition.");
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text('Bring me the trauma kit. I want the wound treated immediately.');
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text("Let's see how the patient responds to basic treatment.");
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text('Keep the patient still while we dress the wound.');
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text('Start with a pressure dressing and arrange follow-up examinations.');
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text('I want a careful assessment before we decide whether anything else is needed.');
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text("All right, nurse. We'll manage the immediate injury without surgery.");
+            }
+            text(' ');
+          });
+          html('<br><br>');
+          if (s.docneeds <= 49) {
+            text(' ');
+            s.chance = random(5, 55);
+            text(' ');
+            include('Success');
+            html(
+              '<br><br>' +
+                ' Further examination reveals that the injury is less serious than initially feared. You manage the bleeding, clean and dress the wound and keep ',
+            );
+            show(s.patname, '$patname');
+            html(
+              ' under observation. The patient recovers without requiring an operation. <br><br> Your <strong>' +
+                'Medical Faculty Reputation (+2)</strong> has increased! ',
+            );
+            s.docrep += 2;
+            text(' ');
+          } else if (s.docneeds <= 74) {
+            text(
+              ' The dressings provide temporary relief but first aid alone cannot address the damage beneath the surface. ',
+            );
+            show(s.patname, '$patname');
+            text(' is later referred for surgery under another physician after the condition fails to improve. ');
+          } else {
+            text(' ');
+            s.chance = random(-5, -55);
+            text(' ');
+            include('Fail');
+            html(
+              '<br><br>' +
+                " Unfortunately, the injury proves far too serious for first aid alone. The patient's condition deteriorates rapidly and despite emergency attempts to intervene, ",
+            );
+            show(s.patname, '$patname');
+            text(' dies a few hours later from complications of the gunshot wound. ');
+            if (s.docrep >= 10) {
+              html('<br><br> Your <strong>Medical Faculty Reputation (-3)</strong> has decreased! ');
+              s.docrep -= 3;
+              text(' ');
+            }
+            text(' ');
+          }
+          html('<br><br><strong>First-aid supplies cost:</strong><div class="red">-$100.</div>');
+          s.doccash -= 100;
+        }
+        text('  ');
+      }
+      text('   ');
+      if (s.docevent2 === 6) {
+        text(' ');
+        t.a1 = random(1, 100);
+        text(' ');
+        t.a2 = random(10, 100);
+        text(' ');
+        t.a3 = random(30, 100);
+        text(' ');
+        t.a4 = either(
+          'Delicate',
+          'Tight',
+          'Bruised',
+          'Well-used',
+          'Flexible',
+          'Loose',
+          'Meaty',
+          'Normal',
+          'Normal',
+          'Normal',
+          'Normal',
+        );
+        text(' ');
+        t.a5 = either(
+          'Delicate',
+          'Very tight',
+          'Tight',
+          'Bruised',
+          'Abused',
+          'Flexible',
+          'Very flexible',
+          'Loose',
+          'Normal',
+          'Normal',
+          'Normal',
+          'Normal',
+        );
+        text(' ');
+        t.a5 = either(
+          'Delicate',
+          'Very tight',
+          'Tight',
+          'Bruised',
+          'Abused',
+          'Flexible',
+          'Very flexible',
+          'Loose',
+          'Normal',
+          'Normal',
+          'Normal',
+          'Normal',
+        );
+        text(' ');
+        t.a6 = either(
+          'full lips',
+          'puffy lips',
+          'thin lips',
+          'slim lips',
+          'plump lips',
+          'swollen lips',
+          'bruised lips',
+          'chapped lips',
+          'dry lips',
+          'cracked lips',
+          'soft lips',
+          'narrow lips',
+          'wide lips',
+          'soft lips',
+          'well-defined lips',
+          'pale lips',
+          'reddened lips',
+          'scarred lips',
+          'asymmetrical lips',
+          'naturally pouty lips',
+        );
+        text(' ');
+        t.a7 = either('AAA-cup', 'AA-cup', 'A-cup', 'A-cup', 'B-cup', 'B-cup', 'C-cup', 'D-cup', 'DD-cup', 'DDD-cup');
+        text(' ');
+        t.a8 = either(
+          'porcelain',
+          'very fair',
+          'fair',
+          'light',
+          'light beige',
+          'rosy',
+          'olive',
+          'light olive',
+          'tan',
+          'golden',
+          'bronze',
+          'medium brown',
+          'warm brown',
+          'dark brown',
+          'deep brown',
+        );
+        text(' ');
+        t.a9 = either(
+          'high cheekbones',
+          'prominent cheekbones',
+          'round cheeks',
+          'hollow cheeks',
+          'freckles',
+          'dimples',
+          'a sharp jawline',
+          'a soft jawline',
+          'a rounded chin',
+          'a pointed chin',
+          'a square jaw',
+          'a broad forehead',
+          'a narrow forehead',
+          'a small nose',
+          'a prominent nose',
+          'a button nose',
+          'a crooked nose',
+          'a straight nose',
+          'an upturned nose',
+          ' narrow – mouse like',
+          'round shape',
+          'oval shape',
+          'angular shape',
+          'heart-shaped',
+          'a strong brow',
+          'delicate features',
+          'sharp features',
+          'soft features',
+          'asymmetrical features',
+          'a small facial scar',
+          'a beauty mark',
+          'faint wrinkles',
+          'dark circles under the eyes',
+          'a cleft chin',
+          'long',
+          'looks younger than physical age',
+        );
+        text(' ');
+        t.a10 = random(0, 100);
+        text(' ');
+        t.act1 = 'thorough examination';
+        text(' ');
+        t.act2 = 'standard examination';
+        text(' ');
+        t.act3 = 'refuse examination';
+        text(' ');
+        if (s.adpos2 === 0) {
+          text(
+            " A prominent nobleman has requested a special ICRE-92 medical certificate for a female slave he intends to sell at an upcoming auction. The document requires a physician's assessment of her general health and you've been assigned to conduct the examination. The nobleman arrives with ",
+          );
+          show(s.patname, '$patname');
+          html(' and explains his request. <br><br><strong>Nobleman:</strong> ');
+          el('em', {}, () => {
+            text(' ');
+            if (t.ran === 1) {
+              text(
+                "I'm putting this girl up for auction tomorrow, Doctor. The organizers insist on an ICRE-92 certificate, so I'd appreciate it if you could examine her today. I've had great fun with this one, but I need to rejuvenate my stable.",
+              );
+            }
+            text(' ');
+            if (t.ran === 2) {
+              text(
+                "I hope she'll bring in some extra cash if I have a signed health report. She's never given me reason for concern but I need you to put that in writing.",
+              );
+            }
+            text(' ');
+            if (t.ran === 3) {
+              text(
+                "I'd like a proper assessment of this one, Doctor. A clean ICRE-92 will make the paperwork considerably easier when the bidding begins. I know those documents are fairly uncommon but that'll only give me an advantage.",
+              );
+            }
+            text(' ');
+            if (t.ran === 4) {
+              text(
+                "She's due to be sold at a private auction in Crystal Heights – not at the standard slave hall. They demand a physician's certificate, apparently, so here we are. Bidders will be a group of highly perverted Spheremasters so I need the examination to be thorough. Every hole of her body must be assessed and documented.",
+              );
+            }
+            text(' ');
+            if (t.ran === 5) {
+              text(
+                'I paid a considerable sum for her and I expect a good return, even if I took her anal and vaginal virginity a long time ago. An official medical examination should reassure any prospective buyers.',
+              );
+            }
+            text(' ');
+            if (t.ran === 6) {
+              text(
+                "Her auction is approaching, Doctor, and I'm missing just one document: the ICRE-92. I trust you can take care of that without too much delay.",
+              );
+            }
+            text(' ');
+            if (t.ran === 7) {
+              text(
+                "My household physician is away, which leaves me in a rather awkward position. I need someone qualified to examine her and issue the appropriate certificate. She's getting sold to a high-class brothel tomorrow and they demand a signed document.",
+              );
+            }
+            text(' ');
+            if (t.ran === 8) {
+              text(
+                "I'd like you to inspect this girl and certify whatever you find. Make the examination thorough. (Laughs) I know she'll appreciate that.",
+              );
+            }
+            text(' ');
+            if (t.ran === 9) {
+              text(
+                'I have a buyer interested already but he insists on seeing an ICRE-92 first. Please examine the girl thoroughly and prepare the report.',
+              );
+            }
+            text(' ');
+            if (t.ran === 10) {
+              text(
+                "She's been in my household for years and has always seemed healthy enough. Nevertheless, the new buyer requires a medical certificate before the sale.",
+              );
+            }
+            text(' ');
+            if (t.ran === 11) {
+              text(
+                'I could have taken her to a cheaper clinic but I prefer the reputation of Crystal Heights Hospital. Her buyer is a very peculiar man with peculiar tastes and he insists on a signed document.',
+              );
+            }
+            text(' ');
+            if (t.ran === 12) {
+              text(
+                "This girl has been a fantastic fuck-toy that I've enjoyed daily for so long… I'm not getting bored but I need some change. We all do sometimes, right? Anyway… I need a signed document – her buyer insists on it.",
+              );
+            }
+            text(' ');
+            if (t.ran === 13) {
+              text(
+                "I'm told an ICRE-92 examination is mandatory for this particular auction – a private one in Crow's End. And a tedious formality, perhaps, but I'm willing to pay for it.",
+              );
+            }
+            text(' ');
+            if (t.ran === 14) {
+              text(
+                "Several buyers have asked about her general condition. I'd much rather show them an official examination report than answer their questions myself. Can you do it? Thoroughly. Leave nothing to chance.",
+              );
+            }
+            text(' ');
+            if (t.ran === 15) {
+              text(
+                "She's leaving my household at the end of the week. Before that happens, I need her body properly examined and the results entered on an ICRE-92 form.",
+              );
+            }
+            text(' ');
+            if (t.ran === 16) {
+              text(
+                "I'm arranging a sale through a respectable auction house, Doctor. They won't list her until a physician has completed the necessary health assessment.",
+              );
+            }
+            text(' ');
+            if (t.ran === 17) {
+              text(
+                "She's never complained about her health but that doesn't seem to satisfy the buyer. Perhaps your signature on an ICRE-92 will. He demands one before the sale can be completed.",
+              );
+            }
+            text(' ');
+            if (t.ran === 18) {
+              text(
+                "I want the examination handled professionally and discreetly. The auction is an important affair and I'd rather avoid any last-minute complications.",
+              );
+            }
+            text(' ');
+            if (t.ran === 19) {
+              text(
+                'My steward suggested having her examined before we finalize the auction arrangements. An ICRE-92 appropriate. Can you fix it?',
+              );
+            }
+            text(' ');
+            if (t.ran === 20) {
+              text(
+                "I have no intention of arriving at tomorrow's auction with incomplete paperwork. Examine her, Doctor, and let me know when the certificate is ready.",
+              );
+            }
+            text(' ');
+          });
+          text('  ');
+        } else if (s.adpos2 === 1) {
+          text(' ');
+          addhours(1);
+          text(' ');
+          s.daycount += 10;
+          text(' You agree to conduct a thorough medical examination. You review ');
+          show(s.patname, '$patname');
+          html(
+            "'s available records, ask about her health and perform a careful series of routine assessments. <br>" +
+              '<br>',
+          );
+          el('strong', {}, () => {
+            show(s.patname, '$patname');
+            text(':');
+          });
+          text(' ');
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text("Yes, Doctor. I'll answer whatever questions you have.");
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text('Of course, Doctor. My master told me to cooperate fully.');
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text('I understand, Doctor. Please tell me what you need me to do. My body is at your disposal.');
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text("Yes, Doctor. I haven't been ill recently, if that's what you're asking.");
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text("I'll do my best to answer accurately, Doctor. Please, examine my body in any way necessary.");
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text('Certainly, Doctor. Shall I tell you about my medical history first? Or should I get undressed?');
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text('Thank you, Doctor. I hope everything is in order.');
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text("As you wish, Doctor. I don't believe there's anything wrong with me. I'll take my clothes off.");
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text('Yes, Doctor. My master said this examination was important. I will cooperate fully.');
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text(
+                "Understood, Doctor. I'll remain here, naked and in any position you require, until you've finished.",
+              );
+            }
+            text('  ');
+          });
+          html('<br><br><strong>Examination (physique):</strong> ');
+          show(t.a1, '_a1');
+          html('/100.<br><strong>Examination (cognitive abilities):</strong> ');
+          show(t.a2, '_a2');
+          html('/100.<br><strong>Examination (immune system):</strong> ');
+          show(t.a3, '_a3');
+          html('/100.<br><strong>Examination (bondage &amp; pain experience):</strong> ');
+          show(t.a10, '_a10');
+          html('/100.<br><strong>Area examined (pussy):</strong> ');
+          show(t.a4, '_a4');
+          html('.<br><strong>Area examined (sphincter):</strong> ');
+          show(t.a5, '_a5');
+          html('.<br><strong>Area examined (mouth):</strong> ');
+          show(t.a6, '_a6');
+          html('.<br><strong>Area examined (breasts):</strong> ');
+          show(t.a7, '_a7');
+          html('.<br><strong>Area examined (skin):</strong> ');
+          show(t.a8, '_a8');
+          html('.<br><strong>Area examined (facial features):</strong> ');
+          show(t.a9, '_a9');
+          html(
+            '.<br><br>' +
+              ' You record your findings, sign the ICRE-92 and return the finished certificate to the nobleman. <br>' +
+              '<br><strong>Nobleman:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text("Excellent work, Doctor. I'll make sure your efforts are properly rewarded.");
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text('Thank you, Doctor ');
+              show(s.pcLastName, '$pcLastName');
+              text('. This certificate should make the auction considerably easier.');
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text("Splendid! You've been most helpful, Doctor. Most helpful indeed.");
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text('Very thorough, Doctor. I appreciate your professionalism and discretion.');
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text('Wonderful! The auctioneer will be delighted to receive such a detailed report.');
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text('My thanks, Doctor. I shall certainly recommend your services to my acquaintances.');
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text("Ah, excellent news! You've saved me a great deal of trouble.");
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text(
+                "Thank you kindly, Doctor. It's refreshing to deal with someone who understands the needs of a prominent slaver.",
+              );
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text('Most satisfactory! I trust the ICRE-92 documentation is now in perfect order? Good. Very good.');
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text("You've done me a fine service today, Doctor. Rest assured, I won't forget it.");
+            }
+            text(' ');
+          });
+          text(' ');
+          if (s.docrep <= 99) {
+            html('<br><br> Your <strong>Medical Faculty Reputation (+1)</strong> has increased! ');
+            s.docrep += 1;
+            text(' ');
+          }
+          text(' ');
+          if (s.docrep >= 50 && s.lossroll === 1 && t.ran === 1 && s.faction.ikaanos.standing <= 29) {
+            html(
+              '<br><br><div class="green">SPECIAL RUMOR EFFECT (Friend of the Nobility)!</div><strong>' +
+                'Standing (Ikaanos):</strong><div class="green">+1.</div>',
+            );
+            s.faction.ikaanos.standing += 1;
+          }
+          text(' ');
+          if (t.a10 >= 98 && s.bondskill <= 69) {
+            html('<br><br> Examining and questioning ');
+            show(s.patname, '$patname');
+            html(
+              "'s experience regarding bondage sex and the many contraptions used by her master has greatly increased your insights on the subject. <br>" +
+                '<br> Your <strong>Bondage skill (+1)</strong> has increased! ',
+            );
+            s.bondskill += 1;
+            text(' ');
+          }
+          html('<br><br><strong>Examination costs:</strong><div class="red">-$200.</div>');
+          s.doccash -= 200;
+        } else if (s.adpos2 === 2) {
+          text(
+            ' You agree to perform a medical examination but limit the assessment to the routine checks required for an ICRE-92 certificate in order to speed things up. You review ',
+          );
+          show(s.patname, '$patname');
+          html(
+            "'s general condition, ask a few basic health questions and complete the necessary paperwork. <br>" +
+              '<br>',
+          );
+          el('strong', {}, () => {
+            show(s.patname, '$patname');
+            text(':');
+          });
+          text(' ');
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text("Of course, Doctor. I'll follow your instructions.");
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text('Yes, Doctor. I feel perfectly well, thank you.');
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text('Understood, Doctor. Is there anything else you need to know?');
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text("My master said this shouldn't take very long, Doctor.");
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text("Certainly, Doctor. I've had no recent complaints.");
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text("Yes, Doctor. I'll answer your questions as best I can.");
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text('I understand, Doctor. Thank you for explaining.');
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text('As you wish, Doctor. I hope the report is satisfactory.');
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text("No, Doctor, I haven't noticed any unusual symptoms.");
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text('Thank you, Doctor. May I return to my master now?');
+            }
+            text(' ');
+          });
+          html('<br><br><strong>Examination (physique):</strong> ');
+          show(t.a1, '_a1');
+          html('/100.<br><strong>Examination (cognitive abilities):</strong> ');
+          show(t.a2, '_a2');
+          html('/100.<br><strong>Area examined (pussy):</strong> ');
+          show(t.a4, '_a4');
+          html('.<br><strong>Area examined (breasts):</strong> ');
+          show(t.a7, '_a7');
+          html('.<br><strong>Area examined (skin):</strong> ');
+          show(t.a8, '_a8');
+          html('.<br><strong>Area examined (facial features):</strong> ');
+          show(t.a9, '_a9');
+          html(
+            '.<br><br>' +
+              ' The routine examination is completed without complications. You finish the required ICRE-92 paperwork and hand the certificate to the nobleman, who seems satisfied that the auction formalities are settled. <br>' +
+              '<br><strong>Examination costs:</strong><div class="red">-$100.</div>',
+          );
+          s.doccash -= 100;
+        } else if (s.adpos2 === 3) {
+          html(
+            ' You refuse to conduct an examination intended to facilitate the sale of another human being. You explain that, whatever the auction house requires, you will not lend your medical credentials to the transaction. <br br>' +
+              '<strong>You:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text("I'm not issuing a certificate for a slave auction. You'll have to find another physician.");
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text("I won't examine someone for the purpose of selling them. That's where I draw the line.");
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text("No, I'm not participating in this. My medical qualifications aren't for validating slave sales.");
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text('I became a doctor to treat people, not to prepare them for auction. I refuse.');
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text("You can take your ICRE-92 request elsewhere. I won't be signing it.");
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text("I have no intention of helping you sell her. This examination isn't happening.");
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text(
+                "If she needs medical care, I'll discuss that with her. An auction certificate is another matter entirely.",
+              );
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text("I won't use my position at this hospital to support the slave trade. My answer is no.");
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text("You may consider this routine paperwork, but I don't. Find someone else.");
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text("I'm sorry, but I won't provide medical clearance for the sale of a person.");
+            }
+            text(' ');
+          });
+          html('<br><br> The nobleman reacts with obvious frustration. He gathers his papers and orders ');
+          show(s.patname, '$patname');
+          text(
+            ' to follow him, leaving without the certificate while muttering about finding a more accommodating physician. ',
+          );
+          if (s.faction.ikaanos.corruption >= 30 || s.faction.ikaanos.lib <= 49) {
+            html('<br><br> Your <strong>Medical Faculty Reputation (-2)</strong> has decreased! ');
+            s.docrep -= 2;
+            text(' ');
+          }
+          text(' ');
+        }
+        text('  ');
+      }
+      text('   ');
+      if (s.docevent2 === 7) {
+        text(' ');
+        t.cause = either(
+          'gunshot wound',
+          'internal hemorrhage',
+          'cardiac arrest',
+          'heart attack',
+          'stroke',
+          'severe head trauma',
+          'blunt force trauma',
+          'multiple stab wounds',
+          'respiratory failure',
+          'organ failure',
+          'acute kidney failure',
+          'liver failure',
+          'severe blood loss',
+          'brain hemorrhage',
+          'drug overdose',
+          'alcohol poisoning',
+          'toxic exposure',
+          'carbon monoxide poisoning',
+          'electrocution',
+          'drowning',
+          'asphyxiation',
+          'strangulation',
+          'severe burns',
+          'hypothermia',
+          'heatstroke',
+          'septic shock',
+          'anaphylactic shock',
+          'acute infection',
+          'viral encephalitis',
+          'severe pneumonia',
+          'pulmonary embolism',
+          'cerebral aneurysm',
+          'ruptured blood vessel',
+          'intestinal perforation',
+          'internal organ rupture',
+          'radiation poisoning',
+          'neurotoxin exposure',
+          'industrial chemical poisoning',
+          'fatal allergic reaction',
+          'malignant tumor',
+          'advanced cancer',
+          'complications from surgery',
+          'cybernetic implant malfunction',
+          'experimental drug reaction',
+          'nanite-induced organ failure',
+          'severe dehydration',
+          'complications from Fetid Blindness',
+          'traumatic spinal injury',
+          'crushed internal organs',
+          'unknown neurological disorder',
+          'unexplained cardiac failure',
+          'extreme fright',
+          'natural causes',
+          'unknown causes',
+        );
+        text(' ');
+        t.other = either(
+          'none',
+          'none',
+          'none',
+          'none',
+          'none',
+          'none',
+          'minor bruising',
+          'several old scars',
+          'unusual skin discoloration',
+          'black rock embedded in the brain',
+          'traces of an unidentified chemical',
+          'an unusual metallic fragment',
+          'multiple healed fractures',
+          'evidence of previous surgery',
+          'extensive internal scarring',
+          'an unidentified cybernetic implant',
+          'traces of radioactive material',
+          'several unexplained puncture wounds',
+          'unusual tissue growth',
+          'signs of prolonged malnutrition',
+          'an unidentified parasite',
+          'a strange discoloration of the blood',
+          'foreign material in the lungs',
+          'an unusual surgical incision',
+          'traces of an experimental drug',
+          'evidence of recent physical restraint',
+          'unexplained burn marks',
+          'an unidentified biological substance',
+          'several missing teeth',
+          'an unusual genetic mutation',
+          'microscopic metallic particles',
+          'an unidentified tracking device',
+          'a small object lodged beneath the skin',
+          'extensive tattooing',
+          'signs of previous torture',
+          'an old gunshot wound',
+          'an unusual crystalline formation',
+          'traces of an unknown neurotoxin',
+          'abnormal bone growth',
+          'an unexplained surgical implant',
+          'strange markings on the skin',
+          'evidence of extensive drug use',
+          'an unidentified substance in the stomach',
+          'unusual neurological degeneration',
+          'an artificial organ of unknown origin',
+          'several recently healed wounds',
+          'an unexplained foreign object',
+          'a partially dissolved cybernetic component',
+          'strange black deposits in the lungs',
+          'an unusual concentration of nanites',
+          'evidence of repeated medical experimentation',
+          'an unidentified pre-Severance device',
+          'an abnormal number of ribs',
+          'an unusual metallic taste in the bodily fluids',
+          'faint traces of an unknown radiation source',
+          'a mysterious symbol carved into the skin',
+          'evidence of a previous organ transplant',
+        );
+        text(' ');
+        if (
+          t.other === 'black rock embedded in the brain' ||
+          t.other === 'an unusual metallic fragment' ||
+          t.other === 'an unidentified cybernetic implant' ||
+          t.other === 'an unidentified parasite' ||
+          t.other === 'an unidentified tracking device' ||
+          t.other === 'a small object lodged beneath the skin' ||
+          t.other === 'an unexplained foreign object' ||
+          t.other === 'a partially dissolved cybernetic component'
+        ) {
+          text(' ');
+          t.inca = true;
+          text(' ');
+        }
+        text(' ');
+        t.opdirect = true;
+        text(' ');
+        t.act1 = 'thorough autopsy';
+        text(' ');
+        t.act2 = 'normal autopsy';
+        text(' ');
+        t.act3 = 'sloppy autopsy';
+        text(' ');
+        if (s.adpos2 === 0) {
+          html(
+            " Right after lunch, a nurse approaches you with a new case from the hospital morgue, which has just concluded yesterday's intakes. A body has arrived under uncertain circumstances and the cause of death needs to be established through an autopsy. <br>" +
+              '<br><strong>Nurse:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ran === 1) {
+              text('Doctor, the body was found in an alley in ');
+              show(t.wheredist, '_wheredist');
+              text(
+                ". There are a few marks that don't quite match the initial report, so we've been asked to establish the cause of death.",
+              );
+            }
+            text(' ');
+            if (t.ran === 2) {
+              text(
+                'This one came from a private estate in Crystal Heights. The household physician signed off on it but the family wants a proper postmortem examination.',
+              );
+            }
+            text(' ');
+            if (t.ran === 3) {
+              text(
+                'A foreman was found dead at the Cyker Loading Facility. Management says it was an accident but nobody seems willing to explain exactly what happened.',
+              );
+            }
+            text(' ');
+            if (t.ran === 4) {
+              text(
+                'The Skyguard brought this body in earlier today. It was recovered outside the city and their report contains very little useful information. The deceased belonged to a high-class family in Ikaanos, so it must be done discretely. ',
+              );
+            }
+            text(' ');
+            if (t.ran === 5) {
+              text('A ');
+              if (s.femevent === true) {
+                text('woman');
+              } else {
+                text('man');
+              }
+              text(
+                ' was discovered in an upper-class apartment in Whitehaven. There were no obvious signs of a struggle but the circumstances are strange enough to warrant an autopsy.',
+              );
+            }
+            text(' ');
+            if (t.ran === 6) {
+              text(
+                "This patient died shortly after being admitted last night. The attending physician couldn't establish a definite cause, so the case has been passed to us.",
+              );
+            }
+            text(' ');
+            if (t.ran === 7) {
+              text('The body was recovered outside an estate in ');
+              show(t.wheredist, '_wheredist');
+              text(
+                ". We don't know how long it was down there or what happened but the hospital wants a full exam. The deceased is obviously someone of importance.",
+              );
+            }
+            text(' ');
+            if (t.ran === 8) {
+              text(
+                "Here's the deceased. A prominent merchant found dead in his office. The family suspects foul play, although the SGPD haven't been able to find anything.",
+              );
+            }
+            text(' ');
+            if (t.ran === 9) {
+              text('The authorities delivered this one from ');
+              show(t.wheredist, '_wheredist');
+              text(
+                ". They say the deceased collapsed in public but several witnesses gave conflicting accounts. You've been assigned to the autopsy.",
+              );
+            }
+            text(' ');
+            if (t.ran === 10) {
+              text(
+                'Doctor, this body came from a wealthy household. The relatives are demanding answers and the administration would appreciate a clear finding.',
+              );
+            }
+            text(' ');
+            if (t.ran === 11) {
+              text(
+                "A security guard was discovered at his post this morning. His employers are calling it a natural death but they'd like us to confirm that. Somethings point to… death by other means.",
+              );
+            }
+            text(' ');
+            if (t.ran === 12) {
+              text(
+                'An unidentified person was found near the industrial district. We have almost no medical history so the autopsy may be our best chance of understanding what happened. His peculiar state warrants a proper autopsy, however.',
+              );
+            }
+            text(' ');
+            if (t.ran === 13) {
+              text(
+                "The deceased was brought in from an outskirts settlement where they held a prominent title of some sort. The locals reported a sudden illness but nobody could agree on the symptoms. That's all I know.",
+              );
+            }
+            text(' ');
+            if (t.ran === 14) {
+              text(
+                "One of the hospital's former patients has returned to us, unfortunately. The death occurred at home and there are questions about the original diagnosis.",
+              );
+            }
+            text(' ');
+            if (t.ran === 15) {
+              text('A body was discovered in an abandoned building near ');
+              show(t.wheredist, '_wheredist');
+              text(". The Skyguard couldn't determine what happened from the scene alone so they left the body to us.");
+            }
+            text(' ');
+            if (t.ran === 16) {
+              text('The deceased was recovered from a building in ');
+              show(t.wheredist, '_wheredist');
+              text(
+                " last night. The authorities want to know how death occurred. It's obviously a person of importance.",
+              );
+            }
+            text(' ');
+            if (t.ran === 17) {
+              text(
+                'A visiting scholar from Prometheus died in his assigned bedchamber last night. His companions insist he was perfectly healthy yesterday, which makes the case rather unusual.',
+              );
+            }
+            text(' ');
+            if (t.ran === 18) {
+              text(
+                'The deceased was found in a locked room with no obvious injuries. The investigators have asked for an examination before they close the case.',
+              );
+            }
+            text(' ');
+            if (t.ran === 19) {
+              text(
+                'We\'ve received a pretty decomposed body from a remote research outpost. The accompanying records are incomplete and the cause of death is listed as unknown. "Someone" upstairs wants to know what happened.',
+              );
+            }
+            text(' ');
+            if (t.ran === 20) {
+              text(
+                'Doctor, this case has attracted some unwanted attention from the city authorities. The body was discovered under suspicious circumstances and we need a careful autopsy before releasing it.',
+              );
+            }
+            text(' ');
+          });
+          text('  ');
+        } else if (s.adpos2 === 1) {
+          text(' ');
+          addhours(2);
+          text(' ');
+          s.daycount += 20;
+          html(
+            ' You decide to conduct a thorough autopsy, carefully examining the body and reviewing every available medical record. The procedure is time-consuming, but you intend to leave as little unanswered as possible. <br>' +
+              '<br><strong>You:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text('Prepare the instruments, nurse. I want a complete examination.');
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text("We're doing this properly. Bring me the case records.");
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text("Let's start with the external findings and work our way through.");
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text('Nothing gets overlooked today. Set up the examination room.');
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text('I want samples preserved and every observation documented.');
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text('Get the imaging results. We need the whole picture.');
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text("Let's see whether the evidence agrees with the official report.");
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text('Have the laboratory ready for additional tests.');
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text("We owe the deceased a careful examination. Let's begin.");
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text('Set aside enough time for a full postmortem, nurse.');
+            }
+            text(' ');
+          });
+          html('<br><br>');
+          if (s.chance >= 1) {
+            text(' ');
+            include('Success');
+            html(
+              '<br><br>' +
+                ' Your careful examination reveals an important detail that had been missed in the preliminary report. You establish a convincing cause of death and document the findings in a comprehensive autopsy report. <br>' +
+                '<br><strong>Probable cause of death:</strong> ',
+            );
+            show(t.cause, '_cause');
+            html('.<br><strong>Other noticeable findings:</strong> ');
+            show(t.other, '_other');
+            html('.<br><br> Your <strong>Medical Faculty Reputation (+2)</strong> has increased! ');
+            s.docrep += 2;
+            text(' ');
+          } else {
+            text(' ');
+            include('Fail');
+            html(
+              '<br><br>' +
+                ' Despite the extensive examination, the evidence remains inconclusive. You document what you can but the report offers no firm explanation for the death. ',
+            );
+          }
+          html('<br><br><strong>Autopsy costs:</strong><div class="red">-$1,500.</div>');
+          s.doccash -= 1500;
+        } else if (s.adpos2 === 2) {
+          text(' ');
+          s.chance -= 20;
+          text(' ');
+          addhours(1);
+          text(' ');
+          s.daycount += 10;
+          html(
+            ' You carry out a routine autopsy, focusing on the most obvious findings and the information supplied with the body. The examination should be sufficient for a standard medical report. <br>' +
+              '<br><strong>You:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text("Let's proceed with the usual examination, nurse.");
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text('Prepare the standard instruments and case notes.');
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text("We'll focus on the most likely causes of death.");
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text("Nothing unusual planned. Let's begin the autopsy.");
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text('Get the examination room ready, please.');
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text("We'll complete a routine postmortem report.");
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text("Let's check the main findings against the medical history.");
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text('Prepare a few samples for the laboratory.');
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text('We should be able to finish this with a standard examination.');
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text("All right, nurse. Let's see what we can establish.");
+            }
+            text(' ');
+          });
+          html('<br><br>');
+          if (s.chance >= 1) {
+            text(' ');
+            include('Success');
+            html(
+              '<br><br>' +
+                ' The autopsy reveals a useful finding that helps clarify the circumstances of the death. You complete the official report with a reasonably clear conclusion. <br>' +
+                '<br><strong>Probable cause of death:</strong> ',
+            );
+            show(t.cause, '_cause');
+            html('.<br><strong>Other noticeable findings:</strong> ');
+            show(t.other, '_other');
+            html('.<br><br> Your <strong>Medical Faculty Reputation (+1)</strong> has increased! ');
+            s.docrep += 1;
+            text(' ');
+          } else {
+            text(' ');
+            include('Fail');
+            html(
+              '<br><br>' +
+                ' The routine examination fails to establish a definite cause of death. You file an inconclusive report and recommend further investigation if the case remains open. ',
+            );
+          }
+          html('<br><br><strong>Autopsy costs:</strong><div class="red">-$500.</div>');
+          s.doccash -= 500;
+        } else if (s.adpos2 === 3) {
+          text(' ');
+          addhours(1);
+          text(' ');
+          s.daycount += 5;
+          html(
+            ' You decide to rush through the autopsy, spending little time on the details. After a cursory examination, you prepare a vague report without establishing a reliable cause of death. <br>' +
+              '<br><strong>You:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text("That should be enough. Let's finish the paperwork. I need to get back home to my girl.");
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text('No need to spend all afternoon on this one. I have more important stuff to do.');
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text("Just note the obvious findings, nurse. This one's dead anyway.");
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text("We'll keep the report short.");
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text("I think we've seen enough here. I'm about to head home.");
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text("Let's get this over with and move on. I need to go home and blow some steam off.");
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text("The details can wait. Close the case and let's head home.");
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text('Write down what we have and leave it at that.');
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text("I'm not spending another hour on this body. Got a household to run.");
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text('Mark the cause as undetermined and file it.');
+            }
+            text(' ');
+          });
+          html('<br><br>');
+          s.chance = -99;
+          include('Fail');
+          html(
+            '<br><br>' +
+              " Your hasty examination produces no useful findings and the resulting report offers little value to the investigators or the deceased's family. ",
+          );
+          if (random(1, 100) <= 30) {
+            html(
+              '<br><br>' +
+                ' Unfortunately, your careless work does not go unnoticed. A colleague later questions the quality of the autopsy and the matter eventually reaches the Medical Faculty. <br>' +
+                '<br> Your <strong>Medical Faculty Reputation (-1)</strong> has decreased! ',
+            );
+            s.docrep -= 1;
+            text(' ');
+          }
+          html('<br><br><strong>Autopsy costs:</strong><div class="red">-$300.</div>');
+          s.doccash -= 300;
+        }
+        text('  ');
+        if (t.inca === true && s.chance >= 1 && s.adpos2 >= 1 && s.adpos2 <= 2) {
+          text(' ');
+          if (t.ran <= 7 && s.occult <= 29) {
+            html(
+              '<br><br><div class="green">Occult object found!</div><br>Your <strong>Occult skill (+1)</strong>' +
+                ' has increased! ',
+            );
+            s.occult += 1;
+            text(' ');
+          }
+          text(' ');
+          if (t.ran >= 12 && s.tech <= 89) {
+            html(
+              '<br><br><div class="green">Unknown science object found!</div><br>Your <strong>' +
+                'Science skill (+1)</strong> has increased! ',
+            );
+            s.tech += 1;
+            text(' ');
+          }
+          text(' ');
+        }
+        text(' ');
+      }
+      text('   ');
+      if (s.docevent2 === 8) {
+        text(' ');
+        t.act1 = 'advanced lecture';
+        text(' ');
+        t.act2 = 'practical demonstration';
+        text(' ');
+        t.act3 = 'refuse';
+        text(' ');
+        if (s.adpos2 === 0) {
+          html(
+            " Shortly after your lunch, you're approached by Dr. Safranek with an unusual request. A group of younger physicians has gathered for a medical training session and he wants you to demonstrate your expertise in front of them.  <br>" +
+              '<br>' +
+              ' He warns you that the session will take a full two hours, leaving little time for your regular duties. <br>' +
+              '<br><strong>Dr. Safranek:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ran === 1) {
+              text(
+                "We've got a room full of young doctors upstairs and they could use some proper instruction. Think you can spare two hours to show them how it's done?",
+              );
+            }
+            text(' ');
+            if (t.ran === 2) {
+              text(
+                'I need someone experienced to address our latest recruits. Two hours of your time, Doctor. Try to make it worth theirs.',
+              );
+            }
+            text(' ');
+            if (t.ran === 3) {
+              text(
+                "The junior physicians have been asking for a demonstration. You're available and I expect you can teach them something useful.",
+              );
+            }
+            text(' ');
+            if (t.ran === 4) {
+              text("We've arranged a training session for the younger doctors. I'd like you to lead it, Doctor ");
+              show(s.pcLastName, '$pcLastName');
+              text('.');
+            }
+            text(' ');
+            if (t.ran === 5) {
+              text(
+                'Some of our new physicians are far too confident for their own good. Perhaps two hours with a more experienced colleague will do them some good.',
+              );
+            }
+            text(' ');
+            if (t.ran === 6) {
+              text(
+                "There's a lecture hall waiting upstairs, Doctor. All it needs is someone who knows what they're talking about. Care to volunteer?",
+              );
+            }
+            text(' ');
+            if (t.ran === 7) {
+              text(
+                "I'm organizing a professional development session for our junior staff. I'd like you to demonstrate a few things they've yet to master.",
+              );
+            }
+            text(' ');
+            if (t.ran === 8) {
+              text(
+                'I\'d like you to take control over one of the examination rooms and teach our younger physicians a thing or two about how things are done around here. Care you take the "case"?',
+              );
+            }
+            text(' ');
+            if (t.ran === 9) {
+              text(
+                "Two hours, Doctor. That's all I'm asking. The students need a proper demonstration, not another tedious reading from a medical manual…",
+              );
+            }
+            text(' ');
+            if (t.ran === 10) {
+              text(
+                "I've promised the trainees a session with an experienced physician. Don't make me regret recommending you.",
+              );
+            }
+            text(' ');
+            if (t.ran === 11) {
+              text(
+                'Our latest recruits seem remarkably unfamiliar with hospital procedure. I thought you might give them a little practical guidance.',
+              );
+            }
+            text(' ');
+            if (t.ran === 12) {
+              text(
+                "We've been asked to provide additional training for the medical juniors. I'd prefer to have you conduct it rather than waste my own afternoon.",
+              );
+            }
+            text(' ');
+            if (t.ran === 13) {
+              text(
+                "There's an audience of aspiring doctors and nurses waiting for a proper instructor. You can lecture them or show them something practical. Your choice.",
+              );
+            }
+            text(' ');
+            if (t.ran === 14) {
+              text(
+                "I'd like our trainees to see how a qualified physician approaches difficult cases. If you have two hours, the session is yours.",
+              );
+            }
+            text(' ');
+            if (t.ran === 15) {
+              text(
+                "Teaching isn't everyone's talent, Doctor. Still, I imagine you'll manage to keep the young ones occupied for a couple of hours.",
+              );
+            }
+            text(' ');
+            if (t.ran === 16) {
+              text(
+                "You have an opportunity to make an impression on our junior physicians today. Note that they're expecting a proper medical demonstration.",
+              );
+            }
+            text(' ');
+            if (t.ran === 17) {
+              text(
+                'I need you in the training hall this afternoon. Nothing too elaborate, just two hours of instruction for a group of relatively inexperienced doctors and a handful of nurses.',
+              );
+            }
+            text(' ');
+            if (t.ran === 18) {
+              text(
+                'The faculty expects its senior personnel to contribute to training. Consider this your chance to demonstrate your value to the institution.',
+              );
+            }
+            text(' ');
+            if (t.ran === 19) {
+              text(
+                "The young physicians have been complaining that they never see proper medical work demonstrated. Perhaps you'd like to prove them wrong, Sir?",
+              );
+            }
+            text(' ');
+            if (t.ran === 20) {
+              text(
+                "I've set aside two hours for a teaching session and need someone to lead it. You can either give an advanced lecture or conduct a practical demonstration.",
+              );
+            }
+            text(' ');
+          });
+          text('  ');
+        } else if (s.adpos2 === 1) {
+          text(' ');
+          addhours(2);
+          text(' ');
+          s.daycount += 20;
+          html(
+            ' You agree to give an advanced medical lecture, spending the next two hours presenting complex cases, treatment principles and observations from your own work at Crystal Heights Hospital. <br>' +
+              '<br><strong>You:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text("Let's begin with the mistakes that get inexperienced doctors into trouble.");
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text("Medicine isn't just a matter of memorizing procedures. It's knowing when to apply them.");
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text(
+                "Today, we'll be discussing several cases that aren't quite as straightforward as they first appear.",
+              );
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text("I hope you've brought something to write with. There's a great deal to cover.");
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text('A proper diagnosis often matters more than the sophistication of your equipment.');
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text("Let's examine a few difficult cases and see whether your conclusions match mine.");
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text("Some of the most important lessons in medicine aren't found in textbooks.");
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text("I'll be expecting questions, gentlemen. Preferably intelligent ones.");
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text("A physician's judgment can mean the difference between recovery and catastrophe.");
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text("Let's see how much you've learned before we move on to the advanced material.");
+            }
+            text(' ');
+          });
+          html('<br><br>');
+          if (s.chance >= 1) {
+            text(' ');
+            include('Success');
+            html(
+              '<br><br>' +
+                ' Your lecture goes remarkably well. The younger physicians follow your explanations closely and even the more difficult questions are handled with confidence. Dr. Safranek seems satisfied with the quality of your instruction. <br>' +
+                '<br> Your <strong>Medical Faculty Reputation (+5)</strong> has increased! ',
+            );
+            s.docrep += 5;
+            text(' ');
+          } else {
+            text(' ');
+            include('Fail');
+            html(
+              '<br><br>' +
+                " The lecture doesn't go as planned. Your explanations become difficult to follow, several questions catch you off guard and the audience gradually loses interest. ",
+            );
+          }
+          text('  ');
+        } else if (s.adpos2 === 2) {
+          text(' ');
+          addhours(2);
+          text(' ');
+          s.daycount += 20;
+          html(
+            " You choose to conduct a practical demonstration instead, taking the junior physicians into one of the hospital's training rooms. Over the next two hours, you walk them through several procedures using medical instruments, diagnostic equipment and a short rundown of one of the Astrah bots. <br>" +
+              '<br><strong>You:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text("Everyone gather around. I want you to see exactly what I'm doing.");
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text('Watch the instruments carefully. Small mistakes can have serious consequences in our profession.');
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text("We'll start with the basics before moving on to something more demanding.");
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text("Don't just watch my hands. Think about why I'm taking each step.");
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text('This is the sort of procedure that looks easy until you have to perform it yourself.');
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text('Keep your eyes on the readings and tell me if you notice anything unusual.');
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text("I'll demonstrate it once. Then I'd like one of you to try.");
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text("Precision matters, Doctors. There's no reward for doing this quickly and badly.");
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text("Now, suppose the patient's condition suddenly deteriorates. What would you do?");
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text('Pay attention to the sequence. Every step has a purpose.');
+            }
+            text(' ');
+          });
+          html('<br><br>');
+          if (s.chance >= 1) {
+            text(' ');
+            include('Success');
+            html(
+              '<br><br>' +
+                ' The demonstration goes surprisingly well! You handle the equipment confidently, explain each procedure and keep the trainees engaged throughout the session. Several younger physicians thank you afterward and Dr. Safranek acknowledges your work with a rare nod of approval. <br>' +
+                '<br> Your <strong>Medical Faculty Reputation (+2)</strong> has increased! ',
+            );
+            s.docrep += 2;
+            text(' ');
+          } else {
+            text(' ');
+            include('Fail');
+            html(
+              '<br><br>' +
+                " Unfortunately, the demonstration becomes rather embarrassing. A few procedures don't go as expected and your attempts to explain the mistakes only confuse the trainees further. Dr. Safranek eventually steps in to bring the session to a close. ",
+            );
+          }
+          text('  ');
+        } else if (s.adpos2 === 3) {
+          html(
+            " You decline Dr. Safranek's request, explaining that you have no intention of spending two hours entertaining a group of younger physicians. <br>" +
+              '<br><strong>You:</strong> ',
+          );
+          el('em', {}, () => {
+            text(' ');
+            if (t.ranevent === 1) {
+              text("Not today, Safranek. I've got more important things to do.");
+            }
+            text(' ');
+            if (t.ranevent === 2) {
+              text("Two hours? I'm afraid you'll have to find another instructor.");
+            }
+            text(' ');
+            if (t.ranevent === 3) {
+              text('I came here to practice medicine, not teach a class. I also have an empire to run back home.');
+            }
+            text(' ');
+            if (t.ranevent === 4) {
+              text("You'll need someone else for this. I'm declining.");
+            }
+            text(' ');
+            if (t.ranevent === 5) {
+              text("Sorry, Doctor. My schedule doesn't allow for it. ");
+              if (s.mcpower >= 100) {
+                text('Please note that I have an empire to run in addition to working here.');
+              }
+            }
+            text(' ');
+            if (t.ranevent === 6) {
+              text("I'm not particularly interested in giving lectures today. Sorry, Doctor. ");
+            }
+            text(' ');
+            if (t.ranevent === 7) {
+              text('Let one of the other physicians handle it. I have patients to see.');
+            }
+            text(' ');
+            if (t.ranevent === 8) {
+              text("I'm afraid training the junior staff isn't on my agenda today.");
+            }
+            text(' ');
+            if (t.ranevent === 9) {
+              text("No, thank you. Two hours is more time than I'm willing to spend on this.");
+            }
+            text(' ');
+            if (t.ranevent === 10) {
+              text("I appreciate the invitation but I'll have to pass.");
+            }
+            text(' ');
+          });
+          html(
+            '<br>' +
+              '<br Dr. Safranek accepts your answer with visible irritation and turns to find another instructor. Your unwillingness to assist with the faculty s training program doesn t go entirely unnoticed, however. if $docrep gte 100>' +
+              '&gt; <br><br> Your <strong>Medical Faculty Reputation (-2)</strong> has decreased! ',
+          );
+          s.docrep -= 2;
+          text(' ');
+        }
+        text(' ');
+      }
+      text('  ');
+    }
+    text('   ');
+    if (s.docevent2 === 9) {
+      text(' ');
+      t.act1 = 'C-section';
+      text(' ');
+      t.act2 = 'Astrah-assisted delivery';
+      text(' ');
+      t.act3 = 'normal delivery';
+      text(' ');
+      t.birth = true;
+      text(' ');
+      if (s.adpos2 === 0) {
+        text(' ');
+        if (s.effect === true) {
+          text(' ');
+          audio('ouch7', 'volume', 0.8, 'play');
+          text(' ');
+        }
+        html(
+          ' Right after your afternoon meal, an urgent call brings you to the maternity ward, where a woman is struggling through a complicated delivery. The nurses warn that both mother and child may be in danger and that there is little time to decide how to proceed. <br>' +
+            '<br><strong>Nurse:</strong> ',
+        );
+        el('em', {}, () => {
+          text(' ');
+          if (t.ran === 1) {
+            text(
+              "Doctor, please hurry! The labor has been going on for hours and she's getting weaker. We need someone to take charge immediately.",
+            );
+          }
+          text(' ');
+          if (t.ran === 2) {
+            text(
+              "We're having serious trouble with the delivery, Doctor. Her contractions are getting stronger but the baby still isn't coming.",
+            );
+          }
+          text(' ');
+          if (t.ran === 3) {
+            text(
+              "Doctor! Her condition has deteriorated in the last few minutes. We've done what we can but we need your help now.",
+            );
+          }
+          text(' ');
+          if (t.ran === 4) {
+            text('The patient was brought in from ');
+            show(t.wheredist, '_wheredist');
+            text(
+              " just moments ago. She's exhausted, in terrible pain, and the delivery is not progressing as it should.",
+            );
+          }
+          text(' ');
+          if (t.ran === 5) {
+            text(
+              "This woman arrived with her family less than an hour ago. Things were going reasonably well until she suddenly began to struggle. The child isn't positioned as it should, Doctor.",
+            );
+          }
+          text(' ');
+          if (t.ran === 6) {
+            text(
+              "Doctor, the baby's position is causing us difficulties. The mother is still conscious but she's becoming increasingly distressed.",
+            );
+          }
+          text(' ');
+          if (t.ran === 7) {
+            text(
+              "We've been monitoring her since this morning. The situation has taken a turn for the worse and I don't think we can afford to delay the decision much further.",
+            );
+          }
+          text(' ');
+          if (t.ran === 8) {
+            text(
+              "The patient has been in labor far longer than expected. She's in considerable pain and her vital signs are beginning to worry us. What should we do, Doctor?",
+            );
+          }
+          text(' ');
+          if (t.ran === 9) {
+            text(
+              "Doctor, please come quickly! The delivery has stalled and the mother's condition is becoming unstable. We need a decision.",
+            );
+          }
+          text(' ');
+          if (t.ran === 10) {
+            text('She was transferred here from a small clinic in ');
+            show(t.wherebad, '_wherebad');
+            text(". Their staff couldn't manage the delivery and she's in a bad way.");
+          }
+          text(' ');
+          if (t.ran === 11) {
+            text(
+              "This is her first child, Doctor. She's frightened, exhausted and something clearly isn't going according to plan. Look at the charts, here.",
+            );
+          }
+          text(' ');
+          if (t.ran === 12) {
+            text(
+              "The family insists she was perfectly healthy until the labor began. Whatever happened, she's now in serious trouble.",
+            );
+          }
+          text(' ');
+          if (t.ran === 13) {
+            text(
+              "We've tried adjusting her position and assisting the delivery but nothing seems to be helping. She's growing weaker by the minute. How should we proceed?",
+            );
+          }
+          text(' ');
+          if (t.ran === 14) {
+            text(
+              "Doctor, there's been a sudden complication in the delivery room. The attending midwife asked me to fetch you immediately.",
+            );
+          }
+          text(' ');
+          if (t.ran === 15) {
+            text(
+              "Her contractions are extremely painful and she says she can't keep going. I'm concerned about how much longer she can endure this.",
+            );
+          }
+          text(' ');
+          if (t.ran === 16) {
+            text(
+              "The baby's heartbeat has become irregular, Doctor. The mother is in great distress. We have to act quickly.",
+            );
+          }
+          text(' ');
+          if (t.ran === 17) {
+            text(
+              'She came in accompanied by two household servants from The Palace. They say her labor began unexpectedly and the situation is now critical. This is a noblewoman. Spare no expense, Doctor.',
+            );
+          }
+          text(' ');
+          if (t.ran === 18) {
+            text(
+              "Doctor, we've reached the point where ordinary assistance may no longer be enough. Both patients need your immediate attention.",
+            );
+          }
+          text(' ');
+          if (t.ran === 19) {
+            text(
+              "The mother is conscious but barely able to speak between contractions. We're worried that the delivery could become life-threatening.",
+            );
+          }
+          text(' ');
+          if (t.ran === 20) {
+            text(
+              "Please, Doctor, there's no time to waste. The delivery has become dangerously complicated and everyone is waiting for your decision.",
+            );
+          }
+          text(' ');
+        });
+        text('  ');
+      } else if (s.adpos2 === 1) {
+        text(' ');
+        t.opdirect = true;
+        text(' ');
+        addhours(2);
+        text(' ');
+        s.daycount += 20;
+        html(
+          ' You decide that an emergency C-section offers the best chance of bringing the baby into the world safely. The mother is prepared for surgery and given an anesthetic while the surgical team readies the operating room. <br>' +
+            '<br><strong>You:</strong> ',
+        );
+        el('em', {}, () => {
+          text(' ');
+          if (t.ranevent === 1) {
+            text("Nurse, prepare the operating room. We're performing an emergency C-section.");
+          }
+          text(' ');
+          if (t.ranevent === 2) {
+            text("We can't afford to wait any longer. Get the surgical team ready.");
+          }
+          text(' ');
+          if (t.ranevent === 3) {
+            text("Prepare the patient for anesthesia. We'll deliver the baby surgically.");
+          }
+          text(' ');
+          if (t.ranevent === 4) {
+            text('I want a sterile field and the instruments ready. We need to move quickly.');
+          }
+          text(' ');
+          if (t.ranevent === 5) {
+            text("All right, everyone. We're going ahead with a C-section.");
+          }
+          text(' ');
+          if (t.ranevent === 6) {
+            text('The risks of waiting are too high. Nurse, prepare for surgery.');
+          }
+          text(' ');
+          if (t.ranevent === 7) {
+            text("Let's get the mother stabilized and begin the procedure.");
+          }
+          text(' ');
+          if (t.ranevent === 8) {
+            text('Notify the neonatal staff. I want everyone ready when we deliver the baby.');
+          }
+          text(' ');
+          if (t.ranevent === 9) {
+            text("We're taking over from here. Prepare the patient and check the equipment.");
+          }
+          text(' ');
+          if (t.ranevent === 10) {
+            text("There's no more time for hesitation. Let's begin the operation.");
+          }
+          text(' ');
+        });
+        html('<br><br>');
+        if (s.chance >= 1) {
+          text(' ');
+          include('Success');
+          html(
+            '<br><br>' +
+              ' The C-section goes smoothly and you successfully deliver the baby after performing the operation. The surgical team attends to both patients and the mother begins recovering from the procedure without further complications. <br>' +
+              '<br> Your <strong>Medical Faculty Reputation (+2)</strong> has increased! ',
+          );
+          s.docrep += 2;
+          text(' ');
+          t.sucbaby = true;
+          text(' ');
+        } else {
+          text(' ');
+          include('Fail');
+          html(
+            '<br><br>' +
+              ' The operation proves more difficult than expected. Complications force you to call in a senior surgeon who takes over the procedure while the remaining staff work to stabilize the mother and child. <br>' +
+              '<br>',
+          );
+          if (s.chance <= -30 && t.ranevent <= 5) {
+            html(
+              '<div class="red">Disastrous outcome!</div><br>' +
+                " The situation deteriorates rapidly during surgery as you fail to recognize several warning signs and make a series of critical mistakes. By the time you realize the severity of your errors, it's too late. Despite desperate attempts to save them, both the mother and her baby die from catastrophic complications. <br>" +
+                '<br> Your <strong>Medical Faculty Reputation (-3)</strong> and <strong>Influence (-50)</strong>' +
+                ' have decreased! ',
+            );
+            s.docrep -= 3;
+            text(' ');
+            s.credit -= 50;
+            text(' ');
+            t.death = true;
+            text(' ');
+          } else {
+            html(
+              '<br><br>' +
+                ' The baby is eventually delivered safely, though the credit goes entirely to the senior surgeon who took over. ',
+            );
+            if (t.ran >= 17) {
+              html(
+                '<br><br>' +
+                  'Unfortunately, the mother later dies from severe internal bleeding. Despite desperate attempts to save her, the damage proves too extensive for even tendstims to repair.',
+              );
+            }
+            text(' ');
+          }
+          text(' ');
+        }
+        html('<br><br><strong>Operation costs:</strong><div class="red">-$3,000.</div>');
+        s.doccash -= 3000;
+      } else if (s.adpos2 === 2) {
+        text(' ');
+        addhours(2);
+        text(' ');
+        s.daycount += 20;
+        html(
+          ' You decide to entrust the delivery to the pre-Severance Astrah bot. Although its services are extraordinarily expensive, its advanced systems offer a safe way to manage even the most complicated childbirth. <br>' +
+            '<br><strong>You:</strong> ',
+        );
+        el('em', {}, () => {
+          text(' ');
+          if (t.ranevent === 1) {
+            text('Activate Astrah and prepare the maternity protocol.');
+          }
+          text(' ');
+          if (t.ranevent === 2) {
+            text("Nurse, bring Astrah online. We're not taking unnecessary risks.");
+          }
+          text(' ');
+          if (t.ranevent === 3) {
+            text("Have the patient transferred to Astrah's treatment station.");
+          }
+          text(' ');
+          if (t.ranevent === 4) {
+            text('Initiate the assisted-delivery sequence. Astrah will handle the complications.');
+          }
+          text(' ');
+          if (t.ranevent === 5) {
+            text("Prepare the mother for Astrah's intervention. We need a clean transfer.");
+          }
+          text(' ');
+          if (t.ranevent === 6) {
+            text('The situation calls for the best equipment we have. Activate Astrah.');
+          }
+          text(' ');
+          if (t.ranevent === 7) {
+            text('Let the bot complete its diagnostics, then begin the delivery.');
+          }
+          text(' ');
+          if (t.ranevent === 8) {
+            text("Nurse, initialize Astrah's obstetric systems and monitor the patient.");
+          }
+          text(' ');
+          if (t.ranevent === 9) {
+            text('This is exactly the kind of case Astrah was built for. Start the procedure.');
+          }
+          text(' ');
+          if (t.ranevent === 10) {
+            text("Bring 'The Machine' online, Nurse ");
+            show(t.nursename, '_nursename');
+            text('. I want both patients in its care immediately.');
+          }
+          text(' ');
+        });
+        html('<br><br>');
+        s.chance = 999;
+        include('Success');
+        html(
+          '<br><br>' +
+            ' Astrah quickly assesses the complications and begins its intricate delivery sequence. Within a short time, the baby is delivered safely and the mother is stabilized, with both patients showing immediate signs of recovery. <br>' +
+            '<br> Your <strong>Medical Faculty Reputation (+1)</strong> has increased! ',
+        );
+        s.docrep += 1;
+        html('<br><br><strong>Astrah bot treatment costs:</strong><div class="red">-$60,000.</div>');
+        s.doccash -= 60000;
+      } else if (s.adpos2 === 3) {
+        text(' ');
+        s.chance -= 20;
+        text(' ');
+        addhours(2);
+        text(' ');
+        s.daycount += 20;
+        html(
+          ' You decide to attempt a normal delivery, relying on your medical experience and the assistance of the maternity staff. The mother remains awake as you prepare to guide her through the difficult final stages of labor. <br>' +
+            '<br>',
+        );
+        el('strong', {}, () => {
+          show(s.patname, '$patname');
+          text(':');
+        });
+        text(' ');
+        el('em', {}, () => {
+          text(' ');
+          if (t.ranevent === 1) {
+            text("(Screams) Please, Doctor! I can't take much more of this!");
+          }
+          text(' ');
+          if (t.ranevent === 2) {
+            text('(Cries out) It hurts! Please tell me the baby is coming!');
+          }
+          text(' ');
+          if (t.ranevent === 3) {
+            text("(Screams) Something's wrong! Please, help me!");
+          }
+          text(' ');
+          if (t.ranevent === 4) {
+            text("(Gasps) Doctor, I'm trying! I really am!");
+          }
+          text(' ');
+          if (t.ranevent === 5) {
+            text('(Screams) Oh, by the Moons! Make it stop!');
+          }
+          text(' ');
+          if (t.ranevent === 6) {
+            text('(Sobs) Is my baby all right? Please tell me!');
+          }
+          text(' ');
+          if (t.ranevent === 7) {
+            text("(Cries out) I can't do this! I can't!");
+          }
+          text(' ');
+          if (t.ranevent === 8) {
+            text('(Screams) Hurry, Doctor! Please hurry!');
+          }
+          text(' ');
+          if (t.ranevent === 9) {
+            text("(Gasps between contractions) Tell me what to do! I'll do anything!");
+          }
+          text(' ');
+          if (t.ranevent === 10) {
+            text("(Screams) Please don't let anything happen to my baby!");
+          }
+          text(' ');
+        });
+        html('<br><br><strong>You:</strong> ');
+        el('em', {}, () => {
+          text(' ');
+          if (t.ranevent === 1) {
+            text("You're doing well. Keep breathing and follow my instructions.");
+          }
+          text(' ');
+          if (t.ranevent === 2) {
+            text("Stay with me. We're going to take this one step at a time.");
+          }
+          text(' ');
+          if (t.ranevent === 3) {
+            text('Listen to my voice and focus. We need one more effort.');
+          }
+          text(' ');
+          if (t.ranevent === 4) {
+            text("I know it hurts. Keep going, we're here with you.");
+          }
+          text(' ');
+          if (t.ranevent === 5) {
+            text("Nurse, support her. We're continuing the delivery.");
+          }
+          text(' ');
+          if (t.ranevent === 6) {
+            text("Try to stay calm. We're monitoring the baby closely.");
+          }
+          text(' ');
+          if (t.ranevent === 7) {
+            text('Look at me. Take a breath and push when I tell you.');
+          }
+          text(' ');
+          if (t.ranevent === 8) {
+            text("Hold on. We're almost ready for the next contraction.");
+          }
+          text(' ');
+          if (t.ranevent === 9) {
+            text("You're not alone. Everyone here is helping you.");
+          }
+          text(' ');
+          if (t.ranevent === 10) {
+            text('Stay focused. We need to finish this safely.');
+          }
+          text(' ');
+        });
+        html('<br><br>');
+        if (s.chance >= 1) {
+          text(' ');
+          include('Success');
+          html(
+            '<br><br>' +
+              ' After a tense and exhausting delivery, the baby is finally born. Both mother and child are examined and stabilized, and the nurses congratulate you on handling the complications without surgical intervention. <br>' +
+              '<br>',
+          );
+          t.sucbaby = true;
+          html(' Your <strong>Medical Faculty Reputation (+2)</strong> has increased! ');
+          s.docrep += 2;
+          text(' ');
+        } else {
+          text(' ');
+          include('Fail');
+          html(
+            '<br><br>' +
+              ' The mother becomes increasingly distressed and another, more experienced physician is called in to assist. ',
+          );
+          if (s.chance <= -30 && t.ranevent <= 5) {
+            html(
+              '<br><br><div class="red">Disastrous outcome!</div><br>' +
+                'The delivery takes a catastrophic turn before the medical team can regain control. Despite frantic attempts to resuscitate them, neither the mother nor her baby survives. <br>' +
+                '<br> Your <strong>Medical Faculty Reputation (-2)</strong> and <strong>Influence (-40)</strong>' +
+                ' have decreased! ',
+            );
+            s.docrep -= 2;
+            text(' ');
+            s.credit -= 40;
+            text(' ');
+            t.death = true;
+            text(' ');
+          } else {
+            html(
+              '<br><br>' +
+                ' The baby is eventually delivered successfully, though the credit goes entirely to the senior surgeon who took over. ',
+            );
+            if (t.ran >= 18) {
+              html(
+                '<br><br>' +
+                  'Unfortunately, the mother later dies from severe internal bleeding. Despite desperate attempts to save her, the damage proves too extensive for even tendstims to repair.',
+              );
+            }
+            text(' ');
+          }
+          text(' ');
+        }
+        html('<br><br><strong>Delivery supplies cost:</strong><div class="red">-$500.</div>');
+        s.doccash -= 500;
+      }
+      text('  ');
+      if (t.sucbaby === true) {
+        html('<br><br> The mother, ');
+        show(s.patname, '$patname');
+        text(' ');
+        show(s.patname2, '$patname2');
+        text(' has given birth to a healthy ');
+        if (t.ranevent <= 5) {
+          include('RanMale2');
+          text('boy!');
+        } else {
+          text('baby girl!');
+          include('RanGirl2');
+        }
+        html('<br><br>');
+        if (t.ran <= 3 && t.ranevent <= 5) {
+          text(' ');
+          el('strong', {}, () => {
+            show(s.patname, '$patname');
+            text(':');
+          });
+          text(' ');
+          el('em', {}, () => {
+            text('(Exhausted gaze) Thank you, Doctor, for saving us. I will name my son after you. ');
+            show(s.pcFirstName, '$pcFirstName');
+            text(' ');
+            show(s.patname2, '$patname2');
+            text('. ');
+            if (s.courtlevel >= 4) {
+              text('(Smiles) Wow… Having a Senator delivering my baby. I feel so blessed.');
+            }
+          });
+          html('<br><br> Your <strong>Influence (+50)</strong> has increased! ');
+        } else {
+          text(' The child will be named ');
+          show(t.name2, '_name2');
+          text('. ');
+        }
+        text(' ');
+      }
+      text(' ');
+    }
+    text('   ');
+    if (s.docevent2 === 10) {
+      text(' ');
+      t.act1 = 'IV treatment';
+      text(' ');
+      t.act2 = 'oral rehydration';
+      text(' ');
+      t.act3 = 'basic care';
+      text(' ');
+      if (s.adpos2 === 0) {
+        text(' Later during the afternoon, an unconscious patient is brought into your ward. ');
+        if (s.femevent === true) {
+          text('She');
+        } else {
+          text('He');
+        }
+        text(
+          " suffers from severe dehydration and exhaustion after an ordeal outside the city's safer districts. The patient comes from a relatively privileged background and those who brought ",
+        );
+        if (s.femevent === true) {
+          text('her');
+        } else {
+          text('him');
+        }
+        html(
+          ' in are demanding immediate attention.  <br><br> A nurse approaches you with the details: <br><br>' +
+            '<strong>Nurse:</strong> ',
+        );
+        el('em', {}, () => {
+          text(' ');
+          if (t.ran === 1) {
+            text('Doctor, this is the child of a wealthy merchant from Crystal Heights. ');
+            if (s.femevent === true) {
+              text('Her');
+            } else {
+              text('His');
+            }
+            text(" family's guards found ");
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('him');
+            }
+            text(' wandering the wasteland after ');
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('his');
+            }
+            text(' transport broke down three days ago. ');
+            if (s.femevent === true) {
+              text("She's");
+            } else {
+              text("He's");
+            }
+            text(' barely had anything to drink and ');
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('his');
+            }
+            text(' father is demanding the best treatment we can provide.');
+          }
+          text(' ');
+          if (t.ran === 2) {
+            text('We have an Academy researcher here, Doctor. ');
+            if (s.femevent === true) {
+              text('Her');
+            } else {
+              text('His');
+            }
+            text(' colleagues found ');
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('him');
+            }
+            text(
+              ' unconscious near an abandoned field station, apparently after several days without proper food or water. They brought ',
+            );
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('him');
+            }
+            text(' directly to us and insist we do everything possible.');
+          }
+          text(' ');
+          if (t.ran === 3) {
+            text('This patient works for one of the Great Houses. ');
+            if (s.femevent === true) {
+              text('Her');
+            } else {
+              text('His');
+            }
+            text(' employees found ');
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('him');
+            }
+            text(' collapsed in a ');
+            show(t.wheredist, '_wheredist');
+            text(' alley, where ');
+            if (s.femevent === true) {
+              text('she');
+            } else {
+              text('he');
+            }
+            text("'d apparently been stranded since a robbery. ");
+            if (s.femevent === true) {
+              text("She's");
+            } else {
+              text("He's");
+            }
+            text(' severely dehydrated, Doctor, and ');
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('his');
+            }
+            text(' employers are paying more than enough for ');
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('his');
+            }
+            text(' care.');
+          }
+          text(' ');
+          if (t.ran === 4) {
+            text("Doctor, this patient is from a nobleman's household. ");
+            if (s.femevent === true) {
+              text('She');
+            } else {
+              text('He');
+            }
+            text(' was found on the outskirts after getting lost during a hunting expedition. ');
+            if (s.femevent === true) {
+              text("She's");
+            } else {
+              text("He's");
+            }
+            text(' unconscious and extremely weak, and the household expects us to restore ');
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('him');
+            }
+            text(' to full health. Spare no expenses.');
+          }
+          text(' ');
+          if (t.ran === 5) {
+            text('This Skyguard officer was brought here by ');
+            if (s.femevent === true) {
+              text('her own unit');
+            } else {
+              text('his own men');
+            }
+            text(', Doctor. ');
+            if (s.femevent === true) {
+              text('Her');
+            } else {
+              text('His');
+            }
+            text(' patrol became separated during a storm and ');
+            if (s.femevent === true) {
+              text('she');
+            } else {
+              text('he');
+            }
+            text(' went without supplies for several days. The unit commander personally requested that we take over ');
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('his');
+            }
+            text(' treatment. ');
+            s.skypat = true;
+          }
+          text(' ');
+          if (t.ran === 6) {
+            text('This is the child of a prominent industrialist. ');
+            if (s.femevent === true) {
+              text('Her');
+            } else {
+              text('His');
+            }
+            text(' security detail recovered ');
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('him');
+            }
+            text(' from an abandoned building in ');
+            show(t.wherebad, '_wherebad');
+            text(' after a kidnapping attempt went wrong. ');
+            if (s.femevent === true) {
+              text("She's");
+            } else {
+              text("He's");
+            }
+            text(" badly dehydrated and hasn't been properly fed in days.");
+          }
+          text(' ');
+          if (t.ran === 7) {
+            text('Doctor, this is a visiting diplomat from the Prometheus region. ');
+            if (s.femevent === true) {
+              text('Her');
+            } else {
+              text('His');
+            }
+            text(' aides say ');
+            if (s.femevent === true) {
+              text('she');
+            } else {
+              text('he');
+            }
+            text(
+              " was found unconscious after taking a misguided trip beyond the city walls. They're terribly worried about the consequences if we can't save ",
+            );
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('him');
+            }
+            text('.');
+          }
+          text(' ');
+          if (t.ran === 8) {
+            text("One of the hospital's wealthy patrons has been brought in by ");
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('his');
+            }
+            text(' household staff. ');
+            if (s.femevent === true) {
+              text('She');
+            } else {
+              text('He');
+            }
+            text(
+              ' disappeared while visiting properties near the slums and was found this morning in a derelict warehouse. ',
+            );
+            if (s.femevent === true) {
+              text('She');
+            } else {
+              text('He');
+            }
+            text(' appears to have gone days without enough water or food.');
+          }
+          text(' ');
+          if (t.ran === 9) {
+            text('This patient is a senior administrator from the Senate offices. Coworkers found ');
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('him');
+            }
+            text(' barely breathing in a deserted service tunnel after ');
+            if (s.femevent === true) {
+              text('she');
+            } else {
+              text('he');
+            }
+            text(' went missing on an inspection. They say the tunnel systems trapped ');
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('him');
+            }
+            text(' for several days.');
+          }
+          text(' ');
+          if (t.ran === 10) {
+            text('A well-known financier has been brought in by ');
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('his');
+            }
+            text(' bodyguards. ');
+            if (s.femevent === true) {
+              text('She');
+            } else {
+              text('He');
+            }
+            text(' apparently wandered into the wilderness after an accident left ');
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('his');
+            }
+            text(' convoy stranded. ');
+            if (s.femevent === true) {
+              text("She's");
+            } else {
+              text("He's");
+            }
+            text(' suffered prolonged exposure and severe dehydration. The guards are insisting we act quickly.');
+          }
+          text(' ');
+          if (t.ran === 11) {
+            text("Doctor, we've got the heir to a rather influential family here. ");
+            if (s.femevent === true) {
+              text('Her');
+            } else {
+              text('His');
+            }
+            text(' relatives found ');
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('him');
+            }
+            text(' in a Redhaven tenement after ');
+            if (s.femevent === true) {
+              text('she');
+            } else {
+              text('he');
+            }
+            text("'d been missing for nearly a week. ");
+            if (s.femevent === true) {
+              text("She's");
+            } else {
+              text("He's");
+            }
+            text(' unconscious, badly undernourished and… ');
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('his');
+            }
+            text(' family is waiting outside. Spare no expenses, Doc.');
+          }
+          text(' ');
+          if (t.ran === 12) {
+            text('This patient owns several workshops across Ikaanos. ');
+            if (s.femevent === true) {
+              text("She's Mrs. ");
+              show(s.patname2, '$patname2');
+              text(
+                ", you know, one of those daughters who inherited their father's businesses after The Aria Purge if they swore allegiance to House Adler? Her",
+              );
+            } else {
+              text('His');
+            }
+            text(' foreman found ');
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('him');
+            }
+            text(' collapsed near an isolated mining site after the supply vehicle failed to arrive. ');
+            if (s.femevent === true) {
+              text('She');
+            } else {
+              text('He');
+            }
+            text(' seems to have survived on almost nothing for days.');
+          }
+          text(' ');
+          if (t.ran === 13) {
+            text("We've received an officer from the private security force of House Bellemme, Doctor. ");
+            if (s.femevent === true) {
+              text('Her');
+            } else {
+              text('His');
+            }
+            text(' commanding officer says ');
+            if (s.femevent === true) {
+              text('she');
+            } else {
+              text('he');
+            }
+            text(' was separated from the others during a patrol and found in the hills, completely exhausted. ');
+            if (s.femevent === true) {
+              text('She');
+            } else {
+              text('He');
+            }
+            text(" hasn't regained consciousness since they brought ");
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('him');
+            }
+            text(' in.');
+          }
+          text(' ');
+          if (t.ran === 14) {
+            text('A respected physician from a private clinic is our patient today. ');
+            if (s.femevent === true) {
+              text('Her');
+            } else {
+              text('His');
+            }
+            text(' colleagues discovered ');
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('him');
+            }
+            text(' in a deserted section of the city after ');
+            if (s.femevent === true) {
+              text('she');
+            } else {
+              text('he');
+            }
+            text("'d vanished during a house call. They suspect ");
+            if (s.femevent === true) {
+              text('she');
+            } else {
+              text('he');
+            }
+            text(
+              ' was trapped there without supplies for quite some time. This is far from the first time a small-business Doctor has wandered off like that.',
+            );
+          }
+          text(' ');
+          if (t.ran === 15) {
+            text('Doctor, this is a wealthy ');
+            show(t.goodpro, '_goodpro');
+            text(' from ');
+            show(t.wheredist, '_wheredist');
+            text('. ');
+            if (s.femevent === true) {
+              text('Her');
+            } else {
+              text('His');
+            }
+            text(' assistants tracked ');
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('him');
+            }
+            text(' to an old ruin beyond Ikaanos after ');
+            if (s.femevent === true) {
+              text('she');
+            } else {
+              text('he');
+            }
+            text(' failed to return from an expedition. They carried ');
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('him');
+            }
+            text(' back unconscious and ');
+            if (s.femevent === true) {
+              text('she');
+            } else {
+              text('he');
+            }
+            text("'s clearly gone far too long without water.");
+          }
+          text(' ');
+          if (t.ran === 16) {
+            text('This patient is a prominent ');
+            show(t.goodpro, '_goodpro');
+            text(' living in ');
+            show(t.wheredist, '_wheredist');
+            text('. ');
+            if (s.femevent === true) {
+              text('Her');
+            } else {
+              text('His');
+            }
+            text(' servants found ');
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('him');
+            }
+            text(
+              ' in the slums after an apparent abduction, barely conscious and severely weakened. We need to act fast. Kidnappings like these are like the plague. Never stops…',
+            );
+          }
+          text(' ');
+          if (t.ran === 17) {
+            text("We've got a high-ranking engineer from the Cyker facilities, Doctor. ");
+            if (s.femevent === true) {
+              text('Her');
+            } else {
+              text('His');
+            }
+            text(' coworkers say a transport malfunction left ');
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('him');
+            }
+            text(' stranded outside the city with no functioning water supply. By the time the rescue team arrived, ');
+            if (s.femevent === true) {
+              text('she');
+            } else {
+              text('he');
+            }
+            text("'d collapsed.");
+          }
+          text(' ');
+          if (t.ran === 18) {
+            text('A family from Emerald City brought in one of their ');
+            if (s.femevent === true) {
+              text('daughters');
+            } else {
+              text('sons');
+            }
+            text(' just a few minutes ago. ');
+            if (s.femevent === true) {
+              text('She');
+            } else {
+              text('He');
+            }
+            text(' wandered away from ');
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('his');
+            }
+            text(
+              ' escort during a trip outside the city and was discovered several days later near an abandoned facility. ',
+            );
+            if (s.femevent === true) {
+              text("She's");
+            } else {
+              text("He's");
+            }
+            text(' in a very poor state, Doctor.');
+          }
+          text(' ');
+          if (t.ran === 19) {
+            text('Doctor, the ');
+            if (s.femevent === true) {
+              text('daughter');
+            } else {
+              text('son');
+            }
+            text(' of a prominent merchant was found in a rundown apartment in ');
+            show(t.wherebad, '_wherebad');
+            text('. ');
+            if (s.femevent === true) {
+              text('Her');
+            } else {
+              text('His');
+            }
+            text(' relatives believe ');
+            if (s.femevent === true) {
+              text('she');
+            } else {
+              text('he');
+            }
+            text("'d been held there against ");
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('his');
+            }
+            text(' will, with very little to eat or drink. ');
+            if (s.femevent === true) {
+              text("She's");
+            } else {
+              text("He's");
+            }
+            text(' unconscious and the family is begging us to make this our top priority.');
+          }
+          text(' ');
+          if (t.ran === 20) {
+            text('This patient is an important employee of a research facility here in Ikaanos. ');
+            if (s.femevent === true) {
+              text('Her');
+            } else {
+              text('His');
+            }
+            text(' supervisor found ');
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('him');
+            }
+            text(' in a remote wilderness shelter after a surveying mission went badly wrong. ');
+            if (s.femevent === true) {
+              text("She's");
+            } else {
+              text("He's");
+            }
+            text(' dangerously weak and the affiliating Great House has arranged for immediate treatment here.');
+          }
+          text(' ');
+        });
+        text('  ');
+      } else if (s.adpos2 === 1) {
+        text(' ');
+        addhours(1);
+        text(' ');
+        s.daycount += 10;
+        text(
+          ' You decide to administer an intensive course of intravenous fluids and nutritional support. The treatment is expensive and requires careful monitoring but it offers the best chance of restoring ',
+        );
+        show(s.patname, '$patname');
+        html("'s dangerously depleted reserves. <br><br><strong>You:</strong> ");
+        el('em', {}, () => {
+          text(' ');
+          if (t.ranevent === 1) {
+            text('Nurse, establish an IV line and prepare the fluids. We need to get this patient stabilized.');
+          }
+          text(' ');
+          if (t.ranevent === 2) {
+            text('Start intravenous rehydration immediately. I want continuous monitoring.');
+          }
+          text(' ');
+          if (t.ranevent === 3) {
+            text("Prepare the infusion equipment, nurse. We can't afford to lose more time.");
+          }
+          text(' ');
+          if (t.ranevent === 4) {
+            text("Let's restore the fluid balance carefully. Keep an eye on the patient's vital signs.");
+          }
+          text(' ');
+          if (t.ranevent === 5) {
+            text('Get the IV supplies ready. This patient needs more than a glass of water.');
+          }
+          text(' ');
+          if (t.ranevent === 6) {
+            text('Nurse, prepare a controlled infusion and the necessary nutritional supplements.');
+          }
+          text(' ');
+          if (t.ranevent === 7) {
+            text('I want the patient monitored throughout the procedure. Begin intravenous treatment.');
+          }
+          text(' ');
+          if (t.ranevent === 8) {
+            text("We're going with IV fluids. Inform me immediately if anything changes.");
+          }
+          text(' ');
+          if (t.ranevent === 9) {
+            text("Set up the infusion station, nurse. Let's see if we can turn this around.");
+          }
+          text(' ');
+          if (t.ranevent === 10) {
+            text('Start the IV treatment and keep the patient under close observation.');
+          }
+          text(' ');
+        });
+        html('<br><br>');
+        s.chance += 10;
+        if (s.patage <= 29) {
+          s.chance += 10;
+        }
+        if (s.chance >= 1) {
+          text(' ');
+          include('Success');
+          html(
+            '<br><br>' +
+              ' The treatment works as intended. With fluid levels gradually restored and careful nutritional support provided, ',
+          );
+          show(s.patname, '$patname');
+          html(
+            "'s condition steadily improves. Your patient eventually regains consciousness and is expected to fully recover. <br>" +
+              '<br> Your <strong>Medical Faculty Reputation (+2)</strong> has increased! ',
+          );
+          s.docrep += 2;
+          text(' ');
+        } else {
+          text(' ');
+          include('Fail');
+          html(
+            '<br><br>' +
+              " Despite your efforts, you fail to correct the patient's worsening condition. Serious complications develop during treatment and ",
+          );
+          show(s.patname, '$patname');
+          html(' dies before the medical team can restore stable vital functions. <br><br>');
+          t.death = true;
+          html(' Your <strong>Medical Faculty Reputation (-1)</strong> has decreased! ');
+          s.docrep -= 1;
+          text(' ');
+        }
+        html('<br><br><strong>Treatment costs:</strong><div class="red">-$2,000.</div>');
+        s.doccash -= 2000;
+      } else if (s.adpos2 === 2) {
+        text(' You decide to rely on a less expensive course of oral rehydration and nutritional supplements. Since ');
+        show(s.patname, '$patname');
+        html(
+          ' is unconscious, the hospital staff must first ensure the patient can receive the treatment safely, making the approach slower and more demanding than usual. <br>' +
+            '<br><strong>You:</strong> ',
+        );
+        el('em', {}, () => {
+          text(' ');
+          if (t.ranevent === 1) {
+            text("Nurse, prepare the rehydration solution. We'll proceed carefully.");
+          }
+          text(' ');
+          if (t.ranevent === 2) {
+            text("Let's try oral rehydration once it's safe to administer. Monitor the patient closely.");
+          }
+          text(' ');
+          if (t.ranevent === 3) {
+            text("Prepare the supplements and keep checking the patient's responses, Nurse.");
+          }
+          text(' ');
+          if (t.ranevent === 4) {
+            text(
+              'We may be able to manage this without an expensive infusion. CHH must survive too. Stay with the patient, Nurse.',
+            );
+          }
+          text(' ');
+          if (t.ranevent === 5) {
+            text('Get the rehydration supplies ready. We need to proceed carefully.');
+          }
+          text(' ');
+          if (t.ranevent === 6) {
+            text('Nurse, monitor the patient until oral treatment can be given safely.');
+          }
+          text(' ');
+          if (t.ranevent === 7) {
+            text("We'll attempt a conventional rehydration course. No unnecessary risks.");
+          }
+          text(' ');
+          if (t.ranevent === 8) {
+            text('Prepare a measured supply of fluids and nutrients. Keep me informed.');
+          }
+          text(' ');
+          if (t.ranevent === 9) {
+            text("Let's see whether a simpler treatment will be sufficient. Watch the vital signs.");
+          }
+          text(' ');
+          if (t.ranevent === 10) {
+            text("The patient needs fluids and nourishment. Begin the oral course when it's safe.");
+          }
+          text(' ');
+        });
+        html('<br><br>');
+        s.chance -= 5;
+        if (s.chance >= 1) {
+          text(' ');
+          include('Success');
+          html('<br><br> After careful observation and gradual treatment, ');
+          show(s.patname, '$patname');
+          html(
+            " finally begins responding to your efforts. The patient's strength slowly returns and the rehydration course is eventually completed without major complications. A full recovery is expected. <br>" +
+              '<br> Your <strong>Medical Faculty Reputation (+1)</strong> has increased! ',
+          );
+          s.docrep += 1;
+          text(' ');
+        } else {
+          text(' ');
+          include('Fail');
+          html(
+            '<br><br>' +
+              " Unfortunately, the patient's condition deteriorates before the treatment can take effect. Your attempt to manage the case without intravenous support proves unsuccessful and ",
+          );
+          show(s.patname, '$patname');
+          html(
+            " will later die despite the staff's attempts to intervene. <br><br> Your <strong>" +
+              'Medical Faculty Reputation (-3)</strong> has decreased! ',
+          );
+          s.docrep -= 3;
+          text(' ');
+          t.death = true;
+          text(' ');
+        }
+        html('<br><br><strong>Supplies cost:</strong><div class="red">-$200.</div>');
+        s.doccash -= 200;
+      } else if (s.adpos2 === 3) {
+        text(
+          ' You choose basic supportive care, arranging for rest, warmth and close observation while the nursing staff attempts to restore ',
+        );
+        show(s.patname, '$patname');
+        html(
+          "'s strength with ordinary supplies. It's a cheap a traditional approach. <br><br><strong>" +
+            'You:</strong> ',
+        );
+        el('em', {}, () => {
+          text(' ');
+          if (t.ranevent === 1) {
+            text(
+              'Nurse, keep the patient comfortable and monitor the vital signs. I see no difference between a noble and a factory worker. All should be treated equal. ',
+            );
+          }
+          text(' ');
+          if (t.ranevent === 2) {
+            text("Let's start with basic supportive care. Inform me if the condition changes.");
+          }
+          text(' ');
+          if (t.ranevent === 3) {
+            text("Keep the patient warm and under observation. We'll reevaluate the situation later.");
+          }
+          text(' ');
+          if (t.ranevent === 4) {
+            text('No advanced equipment for now but make sure the patient is watched carefully, nurse.');
+          }
+          text(' ');
+          if (t.ranevent === 5) {
+            text(
+              'Nurse, arrange a quiet bed and the necessary basic supplies. I treat a noble just as I would treat a poor factory worker. No special benefits.',
+            );
+          }
+          text(' ');
+          if (t.ranevent === 6) {
+            text("We'll attempt simple supportive measures first. Keep monitoring the patient, nurse.");
+          }
+          text(' ');
+          if (t.ranevent === 7) {
+            text(
+              'See that the patient rests, nurse, and let me know about any deterioration. (Sigh) I need some coffee.',
+            );
+          }
+          text(' ');
+          if (t.ranevent === 8) {
+            text(
+              "Prepare the standard care supplies, nurse. I'll be in my assigned office. Let me know if the patient's condition deteriorates.",
+            );
+          }
+          text(' ');
+          if (t.ranevent === 9) {
+            text("Let's begin with observation and basic support. Stay nearby, nurse, and report any deterioration .");
+          }
+          text(' ');
+          if (t.ranevent === 10) {
+            text('Nurse. Keep the patient under supervision and provide appropriate basic care.');
+          }
+          text(' ');
+        });
+        html('<br><br>');
+        if (s.chance >= 1) {
+          text(' ');
+          include('Success');
+          html('<br><br> Against expectations, ');
+          show(s.patname, '$patname');
+          html(
+            "'s condition gradually stabilizes under the staff's care. The patient eventually regains consciousness and is able to take fluids and nourishment normally. With continued rest, a full recovery is most likely expected. <br>" +
+              '<br> Your <strong>Medical Faculty Reputation (+2)</strong> has increased! ',
+          );
+          s.docrep += 2;
+          text(' ');
+        } else {
+          text(' ');
+          include('Fail');
+          html('<br><br> The basic measures prove insufficient for such a serious case. ');
+          show(s.patname, '$patname');
+          html(
+            "'s condition worsens rapidly and by the time the staff realizes how grave the situation has become, it's too late. The patient dies under your care. <br>" +
+              '<br>',
+          );
+          t.death = true;
+          html(
+            ' Your <strong>Medical Faculty Reputation (-5)</strong> and <strong>Influence (-100)</strong>' +
+              ' have decreased! ',
+          );
+          s.docrep -= 5;
+          text(' ');
+          s.credit -= 100;
+          text(' ');
+          t.death = true;
+          text(' ');
+        }
+        html('<br><br><strong>Basic care costs:</strong><div class="red">-$25.</div>');
+        s.doccash -= 25;
+      }
+      text('  ');
+    }
+    text('   ');
+    if (s.docevent2 === 11) {
+      text(' ');
+      t.act1 = 'Intensive management';
+      text(' ');
+      t.act2 = 'Standard treatment';
+      text(' ');
+      t.act3 = 'Basic symptom relief';
+      text(' ');
+      if (t.caremed >= -100) {
+        s.chance += t.caremed;
+      }
+      text('  ');
+      if (s.drugevent === undefined) {
+        s.drugevent = either(
+          'alcohol',
+          'opioid',
+          'sedative',
+          'stimulant',
+          'Meth-amphetamine',
+          'Denaar',
+          'Spice',
+          'Raxin',
+          'synthetic opioid',
+          'Fentanyl',
+        );
+      }
+      text('  ');
+      if (s.adpos2 === 0) {
+        text(' ');
+        t.ran = random(1, 20);
+        text(
+          " Later during the afternoon, you're assigned a shift in the Internal Medicine Ward, where a patient has been admitted with severe withdrawal symptoms associated with prolonged ",
+        );
+        show(s.drugevent, '$drugevent');
+        html(' use. <br><br> The attending nurse explains that the ');
+        if (s.patage <= 29) {
+          text('young ');
+        }
+        if (s.femevent === true) {
+          text('woman');
+        } else {
+          text('man');
+        }
+        text(
+          ' has been experiencing increasingly severe symptoms, including trembling, exhaustion, nausea and considerable psychological distress. ',
+        );
+        show(s.patname, '$patname');
+        html(
+          ' is visibly sweating, occasionally struggling to maintain a coherent conversation. <br><br>' +
+            ' Despite the severity of the condition, the patient remains conscious and manages to speak to you. <br>' +
+            '<br>',
+        );
+        el('strong', {}, () => {
+          show(s.patname, '$patname');
+          text(':');
+        });
+        text(' ');
+        el('em', {}, () => {
+          text(' ');
+          if (t.ran === 1) {
+            text(
+              "Doc… Please… I can't take this anymore. My whole body is shaking… I haven't slept properly in days. My mother brought me here… Said you could help… Please…",
+            );
+          }
+          text(' ');
+          if (t.ran === 2) {
+            text(
+              "I… I need something, Doctor… Anything… My head feels like it's going to explode. I've been using for years… Never thought stopping would be this bad…",
+            );
+          }
+          text(' ');
+          if (t.ran === 3) {
+            text(
+              "Please… Help me… I tried quitting on my own, but… Oh, gods… The pain… I can't even stand without shaking…",
+            );
+          }
+          text(' ');
+          if (t.ran === 4) {
+            text('My family… They took everything away… All my ');
+            show(s.drugevent, '$drugevent');
+            text("… Said I had to stop… (Trembles)… I thought I'd be fine… But I'm not… I'm really not…");
+          }
+          text(' ');
+          if (t.ran === 5) {
+            text(
+              "Doctor… I haven't eaten in two days… Can't keep anything down… My brother found me lying on the floor this morning… I think… I think something's really wrong…",
+            );
+          }
+          text(' ');
+          if (t.ran === 6) {
+            text(
+              "I keep hearing things… Voices… Noises… (Looks nervously around)… They're not real, are they? Please tell me they're not real…",
+            );
+          }
+          text(' ');
+          if (t.ran === 7) {
+            text(
+              "I… I used to take some every evening… Just to relax… Then more… And more… (Long pause)… Now I can't live without it…",
+            );
+          }
+          text(' ');
+          if (t.ran === 8) {
+            text(
+              "My hands… Look at them, Doctor… (Raises trembling hands)… I can't stop shaking… My heart's racing… I feel like I'm dying…",
+            );
+          }
+          text(' ');
+          if (t.ran === 9) {
+            if (s.drugevent === 'stimulant' || s.drugevent === ' Meth-amphetamine') {
+              text(
+                "I'm a prominent foreman over at… over at Westside Assembly plant. I've been using speed for several years to deal with the 18-hour shifts… But… I collapsed… I can't take this anymore… I'm gonna start a new… a new life as ",
+              );
+              show(t.profession, '_profession');
+              text(". But… I don't think I can survive… the withdrawal…");
+            } else {
+              text(
+                "Please don't send me home… I tried that already… Three times… I always end up taking more… I just… I need help… Proper help…",
+              );
+            }
+          }
+          text(' ');
+          if (t.ran === 10) {
+            text(
+              "My wife… No… My husband… (Shakes head)… Sorry… Can't think straight… My family brought me here… Said I was acting strange… I don't remember much… Please help me…",
+            );
+          }
+          text(' ');
+          if (t.ran === 11) {
+            text("I feel so cold… But I'm sweating… (Breathes heavily)… Everything hurts… I didn't know ");
+            show(s.drugevent, '$drugevent');
+            text(' could do this to a person…');
+          }
+          text(' ');
+          if (t.ran === 12) {
+            text(
+              "Doctor… I stopped taking it four days ago… Or was it three? I… I can't remember… I haven't slept… Everything feels wrong… Please… help…",
+            );
+          }
+          text(' ');
+          if (t.ran === 13) {
+            text(
+              "My father said he'd disown me if I didn't quit… So I stopped… Just like that… (Long pause)… Now I wish I hadn't… Oh, gods…",
+            );
+          }
+          text(' ');
+          if (t.ran === 14) {
+            text(
+              'I used to have a good job… Good money… Then I started… Just for fun, you know? (Coughs)… Now look at me…',
+            );
+          }
+          text(' ');
+          if (t.ran === 15) {
+            text(
+              "Please, Doctor… Make it stop… My muscles keep twitching… I feel sick all the time… My head won't let me rest…",
+            );
+          }
+          text(' ');
+          if (t.ran === 16) {
+            text(
+              "I tried cutting down… A little every day… But I couldn't… (Closes eyes)… Everything became so horrible… I just wanted to feel normal again…",
+            );
+          }
+          text(' ');
+          if (t.ran === 17) {
+            text(
+              "Someone told me withdrawal only lasts a day or two… They lied… (Trembles)… It's getting worse… Every hour… I don't know what to do…",
+            );
+          }
+          text(' ');
+          if (t.ran === 18) {
+            text(
+              "My sister found me yesterday… I was talking to people who weren't there… (Long pause)… I don't remember any of it… I'm scared, Doctor…",
+            );
+          }
+          text(' ');
+          if (t.ran === 19) {
+            text(
+              "I know… I know I did this to myself… But please… Don't lecture me… (Breathes heavily)… Just help me get through this…",
+            );
+          }
+          text(' ');
+          if (t.ran === 20) {
+            text(
+              "Doctor… I don't want to use anymore… I really don't… But my body… It keeps begging for it… I can't make it stop…",
+            );
+          }
+          text(' ');
+        });
+        html(
+          '<br><br>' +
+            ' You examine the patient and review the preliminary medical reports. The symptoms are consistent with a serious withdrawal syndrome, although the precise complications and their severity remain difficult to predict. <br>' +
+            '<br>' +
+            ' You can either admit the patient for intensive withdrawal management, administer a standard course of withdrawal-specific medication or attempt to manage the symptoms using basic supportive care. <br>' +
+            '<br>' +
+            ' The more comprehensive treatments will require additional hospital resources, but inadequate care could result in serious complications. ',
+        );
+      }
+      text('  ');
+      if (s.adpos2 === 1) {
+        text(' ');
+        t.ran2 = random(1, 10);
+        html(
+          ' You decide to admit the patient for intensive withdrawal management, arranging continuous monitoring and a carefully supervised course of treatment. <br>' +
+            '<br><strong>You:</strong> ',
+        );
+        el('em', {}, () => {
+          text(' ');
+          if (t.ran2 === 1) {
+            text("We'll admit you for intensive treatment, ");
+            show(s.patname, '$patname');
+            text('. I want your condition monitored closely until the worst symptoms have passed.');
+          }
+          text(' ');
+          if (t.ran2 === 2) {
+            text(
+              "You're in no condition to manage this alone. We'll keep you under observation and provide the medication you need.",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 3) {
+            text(
+              "I think we should take this seriously. I'll arrange a bed and have the nurses begin the necessary treatment.",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 4) {
+            text(
+              'Your symptoms are quite severe. I want you admitted for proper medical supervision until we can stabilize your condition.',
+            );
+          }
+          text(' ');
+          if (t.ran2 === 5) {
+            text(
+              "We'll need to monitor your vital signs and treat the withdrawal carefully. It may take some time, but we'll do what we can.",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 6) {
+            text(
+              "I'll arrange intensive care for the time being. Your body is under considerable stress, and I don't want to take unnecessary risks.",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 7) {
+            text(
+              "We're going to stabilize you first, then deal with the underlying dependence. I'll have the nursing staff prepare everything.",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 8) {
+            text(
+              "This isn't something I'd recommend treating at home. You'll remain here under medical supervision until you're stable.",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 9) {
+            text(
+              "I'm prescribing a comprehensive treatment program, including medication and regular examinations. We'll watch your progress closely.",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 10) {
+            text(
+              "We'll take care of the immediate symptoms first. Once you're stable, we can discuss how to prevent this from happening again.",
+            );
+          }
+          text(' ');
+        });
+        html(
+          '<br><br>' +
+            " The patient is transferred to a monitored bed, where the nursing staff begin administering appropriate medication and supportive treatment. Regular neurological and cardiovascular assessments are performed while the patient's condition is monitored. <br>" +
+            '<br>' +
+            ' The treatment is expensive, requiring additional staff, specialized medication and extensive hospital resources. <br>' +
+            '<br>',
+        );
+        s.chance += 20;
+        if (s.chance >= 1) {
+          text(' ');
+          include('Success');
+          html(
+            '<br><br>' +
+              " Over the following days, the patient's condition gradually improves. The trembling becomes less severe, the vital signs stabilize and the intense psychological distress begins to subside. <br>" +
+              '<br>' +
+              ' After a week or two, the patient will be resting comfortably under continued observation. Although further treatment is probably necessary, the immediate danger appears to have passed. <br>' +
+              '<br> Your <strong>Medical Faculty Reputation (+2)</strong> has increased! ',
+          );
+          s.docrep += 2;
+          text(' ');
+        } else {
+          text(' ');
+          include('Fail');
+          html('<br><br>');
+          if (s.chance <= -50 && t.ranevent <= 5) {
+            html(
+              '<div class="red">Catastrophic outcome!</div><br>' +
+                " Despite intensive treatment, the patient's condition deteriorates unexpectedly. Severe cardiovascular and neurological complications develop, leaving the medical staff struggling to maintain stable vital signs. <br>" +
+                '<br>' +
+                ' The patient suddenly becomes unresponsive and emergency resuscitation measures are initiated. Unfortunately, your attempts to stabilize the situation prove unsuccessful. <br>' +
+                '<br>' +
+                ' The patient dies following catastrophic complications associated with the withdrawal syndrome. <br>' +
+                '<br> Your <strong>Medical Faculty Reputation (-5)</strong> has decreased! ',
+            );
+            s.docrep -= 5;
+            text(' ');
+          } else {
+            html(
+              " The treatment proves considerably less effective than anticipated. Despite your efforts, the patient's symptoms continue to worsen, requiring the immediate attention of a senior physician. <br>" +
+                '<br>' +
+                ' The senior physician reviews the treatment plan, introduces additional measures and eventually manages to stabilize the patient. Although the patient survives, your failure to bring the condition under control reflects poorly on your medical judgment. <br>' +
+                '<br> Your <strong>Medical Faculty Reputation (-2)</strong> has decreased! ',
+            );
+            s.docrep -= 2;
+            text(' ');
+          }
+          text(' ');
+        }
+        html('<br><br><strong>Treatment costs:</strong><div class="red">-$5,000.</div>');
+        s.doccash -= 5000;
+      }
+      text('  ');
+      if (s.adpos2 === 2) {
+        text(' ');
+        t.ran2 = random(1, 10);
+        html(
+          ' You decide to treat the patient using a standard course of withdrawal-specific medication and supportive care, without committing the resources required for intensive monitoring. <br>' +
+            '<br><strong>You:</strong> ',
+        );
+        el('em', {}, () => {
+          text(' ');
+          if (t.ran2 === 1) {
+            text(
+              "We'll start with medication to manage your symptoms. I'll have the nurses monitor you while we see how you respond.",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 2) {
+            text('I think we can manage this with conventional treatment, ');
+            show(s.patname, '$patname');
+            text(". You'll need medication, rest, and regular observation. We'll get through this, I promise.");
+          }
+          text(' ');
+          if (t.ran2 === 3) {
+            text(
+              "Let's begin with a standard treatment program. If your condition worsens, we'll reconsider our approach.",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 4) {
+            text(
+              "I'll prescribe medication appropriate for your withdrawal symptoms. Hopefully, that will make the coming hours more manageable.",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 5) {
+            text("We'll try conventional medication first, ");
+            show(s.patname, '$patname');
+            text('. Your symptoms are serious, but I believe this is a reasonable approach.');
+          }
+          text(' ');
+          if (t.ran2 === 6) {
+            text(
+              "I'll have the nurses prepare your medication and arrange for regular examinations. We need to keep an eye on those symptoms.",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 7) {
+            text(
+              "We'll focus on stabilizing your condition with standard treatment. You should begin feeling some relief once the medication takes effect.",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 8) {
+            text(
+              "I'm going to prescribe a course of withdrawal medication and keep you here for observation. We'll see how your body responds.",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 9) {
+            text(
+              "You need proper medication and some rest. I'll arrange both and have the staff check on you regularly.",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 10) {
+            text(
+              "We'll proceed with a conventional treatment plan. It won't be pleasant, but it should help control the worst symptoms.",
+            );
+          }
+          text(' ');
+        });
+        html(
+          '<br><br>' +
+            " You administer withdrawal-specific medication appropriate for the patient's condition, alongside fluids and other supportive measures. The patient remains under observation while the nursing staff monitor the response. <br>" +
+            '<br>',
+        );
+        if (s.chance >= 1) {
+          text(' ');
+          include('Success');
+          html(
+            '<br><br>' +
+              " The medication gradually begins to take effect. The patient's symptoms become less pronounced after some time and the previous agitation gives way to noticeable exhaustion. <br>" +
+              '<br>' +
+              ' After several hours of observation, you determine that the immediate withdrawal symptoms have been brought under reasonable control. The patient is however scheduled for further treatment and follow-up care. <br>' +
+              '<br> Your <strong>Medical Faculty Reputation (+1)</strong> has increased! ',
+          );
+          s.docrep += 1;
+          text(' ');
+        } else {
+          text(' ');
+          include('Fail');
+          html('<br><br>');
+          if (s.chance <= -40 && t.ranevent <= 5) {
+            html(
+              '<div class="red">Catastrophic outcome!</div><br>' +
+                " The patient's condition takes a sudden turn for the worse. The medication fails to control the escalating symptoms and severe complications develop before additional treatment can be arranged. <br>" +
+                '<br>' +
+                ' You attempt to stabilize the patient, but the situation deteriorates rapidly. Despite emergency intervention, the patient suffers a fatal collapse. The death prompts considerable criticism of your decision to rely on standard treatment rather than more comprehensive medical supervision. <br>' +
+                '<br> Your <strong>Medical Faculty Reputation (-5)</strong> has decreased! ',
+            );
+            s.docrep -= 5;
+            text(' ');
+          } else {
+            html(
+              ' The prescribed medication fails to bring the withdrawal symptoms under control. The patient becomes increasingly agitated and physically unstable, forcing you to request assistance. <br>' +
+                '<br>' +
+                " A senior physician takes over the case and arranges more intensive treatment. After a difficult period, the patient's condition finally begins to improve. <br>" +
+                '<br> Your <strong>Medical Faculty Reputation (-1)</strong> has decreased! ',
+            );
+            s.docrep -= 1;
+            text(' ');
+          }
+          text(' ');
+        }
+        html('<br><br><strong>Treatment costs:</strong><div class="red">-$1,000.</div>');
+        s.doccash -= 1000;
+      }
+      text('  ');
+      if (s.adpos2 === 3) {
+        text(' ');
+        t.ran2 = random(1, 10);
+        html(
+          ' You decide to provide only basic supportive treatment, hoping the withdrawal symptoms will gradually diminish without requiring expensive medication or prolonged medical supervision. <br>' +
+            '<br><strong>You:</strong> ',
+        );
+        el('em', {}, () => {
+          text(' ');
+          if (t.ran2 === 1) {
+            text(
+              "We'll start with some basic treatment and see how you manage. Try to get as much rest as possible. I've seen worse cases than this, ",
+            );
+            show(s.patname, '$patname');
+            text(". You'll be fine.");
+          }
+          text(' ');
+          if (t.ran2 === 2) {
+            text(
+              "I don't think we need anything particularly elaborate just yet. We'll provide some fluids and keep an eye on you.",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 3) {
+            text(
+              "Let's see whether your symptoms improve with rest and basic supportive care. I'll ask the nurses to check on you.",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 4) {
+            text("We'll try a simpler approach first, ");
+            show(s.patname, '$patname');
+            text('. Hopefully, your condition will begin to improve naturally.');
+          }
+          text(' ');
+          if (t.ran2 === 5) {
+            text(
+              "I'll arrange some basic medication for the discomfort and have you rest for a while. I've seen worse, believe me.",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 6) {
+            text(
+              "For now, let's focus on keeping you comfortable. We can consider stronger measures if they become necessary.",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 7) {
+            text(
+              "We'll begin with basic care and observation. Let me know if anything gets worse. This isn't so bad, ",
+            );
+            show(s.patname, '$patname');
+            text('. ');
+            if (s.npc.av26.daysa >= 50 && s.femevent !== true) {
+              text('(Laughs) You remind me of an acquaintance of mine. Ansel Motte. ');
+            }
+          }
+          text(' ');
+          if (t.ran2 === 8) {
+            text(
+              "I want you to rest, drink what you can, and avoid unnecessary exertion. We'll see how things develop.",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 9) {
+            text(
+              "(Reassuring voice) Your body needs time to recover. We'll provide some simple treatment and reassess your condition later.",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 10) {
+            text(
+              "Let's try managing the symptoms conservatively. If your condition doesn't improve, we'll have to reconsider.",
+            );
+          }
+          text(' ');
+        });
+        html(
+          '<br><br>' +
+            ' The nursing staff provide fluids, basic symptom relief and a quiet place for the patient to rest. No specialized withdrawal medication is administered - the patient receives only limited medical supervision. <br>' +
+            '<br>',
+        );
+        if (s.docsev >= 50) {
+          text(' ');
+          s.chance -= 10;
+          text(' ');
+        }
+        if (s.chance >= 1) {
+          text(' ');
+          include('Success');
+          html(
+            '<br><br>' +
+              " Fortunately, the patient's symptoms gradually begin to subside. The trembling becomes less noticeable and ",
+          );
+          show(s.patname, '$patname');
+          html(
+            ' manages to rest for several hours without developing further complications. <br><br>' +
+              ' Although the withdrawal has not completely resolved, the immediate symptoms appear manageable. You arrange for follow-up treatment and further assessment before the patient leaves your care. <br>' +
+              '<br> Your <strong>Medical Faculty Reputation (-1)</strong> has decreased! ',
+          );
+          s.docrep -= 1;
+          text(' ');
+        } else {
+          text(' ');
+          include('Fail');
+          html('<br><br>');
+          if (s.chance <= -30 && t.ranevent <= 5) {
+            html(
+              '<div class="red">Catastrophic outcome!</div><br>' +
+                " Your decision to provide only basic care proves disastrous. The patient's withdrawal symptoms escalate rapidly, developing into a severe medical emergency. <br>" +
+                '<br>' +
+                ' By the time the nursing staff recognize the seriousness of the situation and summon additional assistance, ',
+            );
+            show(s.patname, '$patname');
+            html(
+              "'s condition has already deteriorated beyond control. Despite desperate attempts at resuscitation, the patient dies. <br>" +
+                '<br>' +
+                ' The Medical Faculty will later strongly criticize your decision to provide inadequate treatment for such a serious condition. <br>' +
+                '<br> Your <strong>Medical Faculty Reputation (-6)</strong> has decreased! ',
+            );
+            s.docrep -= 6;
+            text(' ');
+          } else {
+            html(
+              " The patient's symptoms fail to improve. Instead, the trembling and agitation become increasingly severe, making the attending nurses express concern about the limited treatment provided. <br>" +
+                '<br>' +
+                ' A senior physician eventually intervenes and orders the patient transferred for more comprehensive care. <br>' +
+                '<br>' +
+                ' Although the patient survives, your decision to rely on basic treatment is later questioned by several colleagues. <br>' +
+                '<br> Your <strong>Medical Faculty Reputation (-2)</strong> has decreased! ',
+            );
+            s.docrep -= 2;
+            text(' ');
+          }
+          text(' ');
+        }
+        html('<br><br><strong>Treatment costs:</strong><div class="red">-$100.</div>');
+        s.doccash -= 100;
+      }
+      text(' ');
+    }
+    text('   ');
+    if (s.docevent2 === 12) {
+      text(' ');
+      t.act2 = 'Astrah bot';
+      text(' ');
+      t.act3 = 'first aid';
+      text(' ');
+      if (s.adpos2 === 0) {
+        html(
+          " Later in the afternoon, you're assigned to a rather peculiar case that has apparently caused quite a stir among the hospital staff. <br>" +
+            '<br>' +
+            " Upon entering the examination room, you find a patient in considerable discomfort lying on the table. A nurse approaches you with the medical chart, looking as though she's struggling to maintain her usual professional composure. <br>" +
+            '<br>',
+        );
+        t.ran = random(1, 40);
+        html('<strong>Nurse:</strong> ');
+        el('em', {}, () => {
+          text(' ');
+          if (t.ran === 1) {
+            text(
+              'Doctor, this patient slipped in the bathroom and landed on a glass bottle. Unfortunately, the bottle is now lodged inside ',
+            );
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('his');
+            }
+            text(' rectum. ');
+            if (s.femevent === true) {
+              text('She');
+            } else {
+              text('He');
+            }
+            text(" insists it was an accident, although I'm not entirely convinced.");
+          }
+          text(' ');
+          if (t.ran === 2) {
+            text(
+              'We have a patient who attempted to remove a chanoga nest using a homemade flamethrower. The chanogas survived. ',
+            );
+            if (s.femevent === true) {
+              text('Her');
+            } else {
+              text('His');
+            }
+            text(" eyebrows didn't. ");
+            if (s.femevent === true) {
+              text("She's");
+            } else {
+              text("He's");
+            }
+            text(' also suffering from second-degree burns across large parts of ');
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('his');
+            }
+            text(' body.');
+          }
+          text(' ');
+          if (t.ran === 3) {
+            text('Doctor, this patient tried to rescue ');
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('his');
+            }
+            text(' wrool cat kitten from a tree. ');
+            if (s.femevent === true) {
+              text('She');
+            } else {
+              text('He');
+            }
+            text(' fell, broke an arm and fractured two ribs. The cat climbed down on its own shortly afterward.');
+          }
+          text(' ');
+          if (t.ran === 4) {
+            text('This patient attempted to impress a group of admirers by jumping between two rooftops. ');
+            if (s.femevent === true) {
+              text('She');
+            } else {
+              text('He');
+            }
+            text(' misjudged the distance rather badly. Both legs are broken and ');
+            if (s.femevent === true) {
+              text('she');
+            } else {
+              text('he');
+            }
+            text(' keeps asking whether anyone was impressed.');
+          }
+          text(' ');
+          if (t.ran === 5) {
+            text(
+              "We've got a rather embarrassing situation here, doctor. The patient inserted a small mechanical device into… (whispers) ",
+            );
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('his');
+            }
+            text(
+              " rectum, and its expansion mechanism activated and is now permanently locked in an open position. Maybe there's some you could do?",
+            );
+          }
+          text(' ');
+          if (t.ran === 6) {
+            text('This patient decided to test whether ');
+            if (s.femevent === true) {
+              text('she');
+            } else {
+              text('he');
+            }
+            text(' could outrun a charging fenner beast. ');
+            if (s.femevent === true) {
+              text('She');
+            } else {
+              text('He');
+            }
+            text(" couldn't. Several broken ribs, a dislocated shoulder and some rather impressive bruising.");
+          }
+          text(' ');
+          if (t.ran === 7) {
+            text('Doctor, the patient fell asleep while smoking and set ');
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('his');
+            }
+            text(' trousers on fire. ');
+            if (s.femevent === true) {
+              text('She');
+            } else {
+              text('He');
+            }
+            text(' managed to extinguish the flames, but not before suffering some rather unpleasant burns to ');
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('his');
+            }
+            text(' lower body.');
+          }
+          text(' ');
+          if (t.ran === 8) {
+            text(
+              'This patient attempted to open a sealed food container with a combat dagger. The container is fine, but ',
+            );
+            if (s.femevent === true) {
+              text("she's");
+            } else {
+              text("he's");
+            }
+            text(' managed to drive the blade straight through ');
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('his');
+            }
+            text(' hand. ');
+            if (s.femevent === true) {
+              text('She');
+            } else {
+              text('He');
+            }
+            text(' says ');
+            if (s.femevent === true) {
+              text("she'd");
+            } else {
+              text("he'd");
+            }
+            text(' like the dagger back afterward.');
+          }
+          text(' ');
+          if (t.ran === 9) {
+            text('Apparently, this ');
+            show(t.wheredist, '_wheredist');
+            text(
+              ' patient decided to climb inside an industrial washing machine on a dare. Someone then switched it on. ',
+            );
+            if (s.femevent === true) {
+              text("She's");
+            } else {
+              text("He's");
+            }
+            text(' suffered multiple fractures and a concussion and is in a rather serious condition.');
+          }
+          text(' ');
+          if (t.ran === 10) {
+            text(
+              'Doctor, we have a patient who attempted to swallow several golden dollar coins for an unknown reason. ',
+            );
+            if (s.femevent === true) {
+              text("She's");
+            } else {
+              text("He's");
+            }
+            text(' now experiencing severe abdominal pain.');
+          }
+          text(' ');
+          if (t.ran === 11) {
+            text('This poor patient was attacked by ');
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('his');
+            }
+            text(' own domestic animal. Apparently, ');
+            if (s.femevent === true) {
+              text('she');
+            } else {
+              text('he');
+            }
+            text(' tried to give the creature a bath. There are several deep bite wounds, and ');
+            if (s.femevent === true) {
+              text("she's");
+            } else {
+              text("he's");
+            }
+            text(' refusing to explain what kind of animal it was.');
+          }
+          text(' ');
+          if (t.ran === 12) {
+            text(
+              "We've got a patient who attempted to repair an electrical generator while standing barefoot in a puddle. ",
+            );
+            if (s.femevent === true) {
+              text("She's");
+            } else {
+              text("He's");
+            }
+            text(' suffered some nasty electrical burns, and ');
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('his');
+            }
+            text(' heart rhythm is still a little irregular. A remarkable display of stupidity, really.');
+          }
+          text(' ');
+          if (t.ran === 13) {
+            text('Doctor, the patient was participating in a drinking competition when ');
+            if (s.femevent === true) {
+              text('she');
+            } else {
+              text('he');
+            }
+            text(' accidentally swallowed a piece of broken glass. ');
+            if (s.femevent === true) {
+              text("She's");
+            } else {
+              text("He's");
+            }
+            text(' in considerable pain and the imaging suggests the object may have caused severe, internal damage.');
+          }
+          text(' ');
+          if (t.ran === 14) {
+            text('This patient was trying to retrieve a valuable necklace from a ventilation shaft. ');
+            if (s.femevent === true) {
+              text('She');
+            } else {
+              text('He');
+            }
+            text(' somehow managed to get an entire arm stuck, and the rescue team had to remove part of the wall. ');
+            if (s.femevent === true) {
+              text('Her');
+            } else {
+              text('His');
+            }
+            text(' shoulder is badly dislocated and there are several fractures that needs to be attended.');
+          }
+          text(' ');
+          if (t.ran === 15) {
+            text('This patient somehow managed to insert a pre-Severance nanite lamp into ');
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('his');
+            }
+            text(
+              ' rectum. Quite an achievement, considering the size of the device. Unfortunately, it was punctured while still lodged inside and caused severe burns to the colon and perineum.',
+            );
+          }
+          text(' ');
+          if (t.ran === 16) {
+            text('Doctor, this patient thought ');
+            if (s.femevent === true) {
+              text('she');
+            } else {
+              text('he');
+            }
+            text(' could demonstrate ');
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('his');
+            }
+            text(
+              " remarkable swordsmanship by slicing a fruit balanced on a friend's head. Unfortunately, the friend ducked, and the sword struck ",
+            );
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('his');
+            }
+            text(' own leg. Quite deeply, I might add.');
+          }
+          text(' ');
+          if (t.ran === 17) {
+            text('The patient attempted to manufacture ');
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('his');
+            }
+            text(' own alcohol using an improvised distillation apparatus down in ');
+            show(t.wherebad, '_wherebad');
+            text('. Something exploded, and ');
+            if (s.femevent === true) {
+              text("she's");
+            } else {
+              text("he's");
+            }
+            text(' sustained extensive burns to ');
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('his');
+            }
+            text(' arms and chest. ');
+            if (s.femevent === true) {
+              text('She');
+            } else {
+              text('He');
+            }
+            text(' keeps insisting the recipe was perfectly safe, however.');
+          }
+          text(' ');
+          if (t.ran === 18) {
+            text('This patient was showing off ');
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('his');
+            }
+            text(' strength by lifting an enormous piece of machinery. ');
+            if (s.femevent === true) {
+              text('She');
+            } else {
+              text('He');
+            }
+            text(' managed to lift it, apparently, but then dropped the whole thing on ');
+            if (s.femevent === true) {
+              text('herself');
+            } else {
+              text('himself');
+            }
+            text('. Several bones are crushed beyond recognition.');
+          }
+          text(' ');
+          if (t.ran === 19) {
+            text(
+              "Doctor, we have a patient who attempted to remove an ingrown toenail using a pre-Severance drill. I'm afraid ",
+            );
+            if (s.femevent === true) {
+              text("she's");
+            } else {
+              text("he's");
+            }
+            text(" done considerably more than remove the nail. There's extensive damage to the surrounding tissue.");
+          }
+          text(' ');
+          if (t.ran === 20) {
+            text('This patient decided to test an experimental stimulant on ');
+            if (s.femevent === true) {
+              text('herself');
+            } else {
+              text('himself');
+            }
+            text('. ');
+            if (s.femevent === true) {
+              text('She');
+            } else {
+              text('He');
+            }
+            text(' then attempted to jump from ');
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('his');
+            }
+            text(' balcony, convinced ');
+            if (s.femevent === true) {
+              text('she');
+            } else {
+              text('he');
+            }
+            text(' could fly. ');
+            if (s.femevent === true) {
+              text("She's");
+            } else {
+              text("He's");
+            }
+            text(' suffered several fractures and is in a serious condition.');
+          }
+          text(' ');
+          if (t.ran === 21) {
+            text(
+              '(Polite smile) Doctor, this patient attempted to remove a troublesome tooth using a fishing line attached to a moving carriage. The tooth remains firmly in place but ',
+            );
+            if (s.femevent === true) {
+              text("she's");
+            } else {
+              text("he's");
+            }
+            text(
+              ' suffered a fractured jaw and severe neck injuries. Apparently, the carriage was traveling rather faster than anticipated.',
+            );
+          }
+          text(' ');
+          if (t.ran === 22) {
+            text('We have a patient who attempted to swallow a live beetle as part of a tavern bet in ');
+            show(t.wheredist, '_wheredist');
+            text('. Unfortunately, the creature lodged itself in ');
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('his');
+            }
+            text(
+              ' throat, causing severe swelling and damage to the surrounding tissue. The beetle, incidentally, survived.',
+            );
+          }
+          text(' ');
+          if (t.ran === 23) {
+            text(
+              'Doctor, this patient tried to impress some friends by performing a backflip from an industrial transport wagon. ',
+            );
+            if (s.femevent === true) {
+              text('She');
+            } else {
+              text('He');
+            }
+            text(
+              ' landed directly on a pile of construction materials. Several fractures, deep cuts and a rather spectacular concussion.',
+            );
+          }
+          text(' ');
+          if (t.ran === 24) {
+            text(
+              'Apparently, this patient attempted to fix an old cybernetic implant using a homemade electrical device. The implant overheated and caused extensive burns to the surrounding tissue. ',
+            );
+            if (s.femevent === true) {
+              text('She');
+            } else {
+              text('He');
+            }
+            text(' insists the instructions were perfectly clear, despite having written them ');
+            if (s.femevent === true) {
+              text('herself');
+            } else {
+              text('himself');
+            }
+            text('.');
+          }
+          text(' ');
+          if (t.ran === 25) {
+            text(
+              "Doctor, we have a rather unusual case involving a domesticated wrool cat. The patient attempted to ride it through the streets, apparently believing it was docile enough. It wasn't. Both ankles are fractured, along with several ribs. Riding wrool cats is obviously an em-kid phenomenon discussed on various boards out on The Grid.",
+            );
+          }
+          text(' ');
+          if (t.ran === 26) {
+            text(
+              "Doctor. This patient, who's a foreman at Westside Assembly plant, tried to retrieve a shiny object in the waste disposal machine. Unfortunately, someone activated the machinery while ",
+            );
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('his');
+            }
+            text(' was still inside. You can see the results lying in front of you here.');
+          }
+          text(' ');
+          if (t.ran === 27) {
+            text(
+              'We have a patient who accidentally swallowed a small magnetic device. Rather than seeking medical assistance, ',
+            );
+            if (s.femevent === true) {
+              text('she');
+            } else {
+              text('he');
+            }
+            text(
+              " swallowed another magnet attached to a string, apparently hoping the two would attract each other and somehow solve the problem. There's now a serious intestinal obstruction. ",
+            );
+            t.stupid = true;
+            text(' ');
+          }
+          text(' ');
+          if (t.ran === 28) {
+            text(
+              'Doctor, this patient was tricked into buying an "experimental anti-gravity belt" purchased from a traveling merchant. The device did briefly lift ',
+            );
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('him');
+            }
+            text(
+              ' several feet into the air before exploding. Multiple fractures and some rather nasty burns. The merchant has since disappeared. ',
+            );
+            t.stupid = true;
+            text(' ');
+          }
+          text(' ');
+          if (t.ran === 29) {
+            text(
+              'This patient was attempting to remove a stubborn tree stump using homemade explosives. Unfortunately, ',
+            );
+            if (s.femevent === true) {
+              text('she');
+            } else {
+              text('he');
+            }
+            text(' underestimated the amount required. The stump remains exactly where it was, but ');
+            if (s.femevent === true) {
+              text("she's");
+            } else {
+              text("he's");
+            }
+            text(' sustained extensive injuries from flying debris. ');
+            t.stupid = true;
+            text(' ');
+          }
+          text(' ');
+          if (t.ran === 30) {
+            text(
+              'Doctor, this patient claims to have accidentally sat on a sharp dagger. The blade penetrated deep into ',
+            );
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('his');
+            }
+            text(' lower abdomen. ');
+            if (s.femevent === true) {
+              text('She');
+            } else {
+              text('He');
+            }
+            text(
+              ' insists it happened while rearranging furniture, although the explanation has changed three times since admission.',
+            );
+          }
+          text(' ');
+          if (t.ran === 31) {
+            text(
+              "We've got a patient who tried to remove an infected cybernetic implant using an industrial cutting tool. ",
+            );
+            if (s.femevent === true) {
+              text('She');
+            } else {
+              text('He');
+            }
+            text(
+              ' succeeded in removing the implant, along with a considerable amount of perfectly healthy tissue. The severed components arrived in a separate bag.',
+            );
+          }
+          text(' ');
+          if (t.ran === 32) {
+            text('Doctor, this patient attempted to jump over a moving cargo transporter on a dare. Unfortunately, ');
+            if (s.femevent === true) {
+              text('she');
+            } else {
+              text('he');
+            }
+            text(" forgot to account for the vehicle's cargo. The resulting collision has left ");
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('him');
+            }
+            text(' with multiple fractures and internal bruising.');
+          }
+          text(' ');
+          if (t.ran === 33) {
+            text('We have a patient who attempted to prove that ');
+            if (s.femevent === true) {
+              text('she');
+            } else {
+              text('he');
+            }
+            text(' was immune to electricity by grabbing an exposed power cable. ');
+            if (s.femevent === true) {
+              text('She');
+            } else {
+              text('He');
+            }
+            text(
+              ' was apparently quite confident until the current was switched on. Extensive electrical burns and possible nerve damage.',
+            );
+          }
+          text(' ');
+          if (t.ran === 34) {
+            text(
+              'Doctor, this patient tried to manufacture a homemade jetpack using two industrial fuel canisters. The device worked for approximately three seconds before launching ',
+            );
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('him');
+            }
+            text(
+              ' into the side of a building. Several broken bones, severe burns and absolutely no regrets, according to the patient. ',
+            );
+            t.stupid = true;
+            text(' ');
+          }
+          text(' ');
+          if (t.ran === 35) {
+            text(
+              'This patient swallowed an entire collection of small gemstones for an unknown reason. Unfortunately, several have become lodged in ',
+            );
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('his');
+            }
+            text(' digestive tract. ');
+            if (s.femevent === true) {
+              text('She');
+            } else {
+              text('He');
+            }
+            text(' wants us to recover every single stone and has already asked whether we charge by the hour. ');
+          }
+          text(' ');
+          if (t.ran === 36) {
+            text(
+              'Doctor, this patient attempted to repair a malfunctioning machine without disconnecting its power supply. The machine suddenly activated, causing extensive injuries to ',
+            );
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('his');
+            }
+            text(' body.');
+          }
+          text(' ');
+          if (t.ran === 37) {
+            text(
+              "We've got a rather peculiar case involving an experimental muscle-enhancing drug known as denaar-x. The patient administered several times the recommended dosage and attempted to lift a horse carriage. The resulting muscle contractions were so violent that ",
+            );
+            if (s.femevent === true) {
+              text('she');
+            } else {
+              text('he');
+            }
+            text(' fractured ');
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('his');
+            }
+            text(' own arms.');
+          }
+          text(' ');
+          if (t.ran === 38) {
+            text(
+              'Doctor, this patient accepted a dare to jump into the Red River from a moving cargo transporter. Unfortunately, ',
+            );
+            if (s.femevent === true) {
+              text('she');
+            } else {
+              text('he');
+            }
+            text(' landed badly, breaking several ribs and fracturing ');
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('his');
+            }
+            text(' pelvis.');
+          }
+          text(' ');
+          if (t.ran === 39) {
+            text(
+              'This patient decided to demonstrate an ancient martial arts technique involving breaking a stone slab with ',
+            );
+            if (s.femevent === true) {
+              text('her');
+            } else {
+              text('his');
+            }
+            text(' forehead. Unfortunately, the slab proved considerably stronger than anticipated. ');
+            if (s.femevent === true) {
+              text("She's");
+            } else {
+              text("He's");
+            }
+            text(' suffered a serious concussion and a fractured skull.');
+          }
+          text(' ');
+          if (t.ran === 40) {
+            text('Doctor, this patient purchased what ');
+            if (s.femevent === true) {
+              text('she');
+            } else {
+              text('he');
+            }
+            text(
+              ' believed to be a harmless pre-Severance personal massage device. Unfortunately, it turned out to be an industrial tool. The resulting injuries are rather difficult to describe, and the nursing staff have unanimously requested that you examine the patient yourself.',
+            );
+          }
+          text(' ');
+        });
+        text(' ');
+        if (t.stupid === true && s.femevent !== true) {
+          t.ran2 = random(1, 20);
+          html('<br><br>');
+          el('strong', {}, () => {
+            show(s.patname, '$patname');
+            text(':');
+          });
+          text(' ');
+          el('em', {}, () => {
+            text(' ');
+            if (t.ran2 === 1) {
+              text('Ohh... My body hurts, boss-doctor. Can you make it stop hurting?');
+            }
+            text(' ');
+            if (t.ran2 === 2) {
+              text('Why no Tendstim help? Tendstim fix everything, no?');
+            }
+            text(' ');
+            if (t.ran2 === 3) {
+              text('Doc... I think something inside me is broken. Can you look?');
+            }
+            text(' ');
+            if (t.ran2 === 4) {
+              text("Owww... It hurts real bad. I don't like hospitals, boss-doctor.");
+            }
+            text(' ');
+            if (t.ran2 === 5) {
+              text('You good doctor, yes? You fix me and I go home?');
+            }
+            text(' ');
+            if (t.ran2 === 6) {
+              text('I did something stupid, doctor-man. Now everything hurts.');
+            }
+            text(' ');
+            if (t.ran2 === 7) {
+              text('Why my body do this? It worked good yesterday!');
+            }
+            text(' ');
+            if (t.ran2 === 8) {
+              text('Mister doctor... You got one of them magic healing machines?');
+            }
+            text(' ');
+            if (t.ran2 === 9) {
+              text("Ow! Don't touch there! That's the hurty part!");
+            }
+            text(' ');
+            if (t.ran2 === 10) {
+              text('I think my bones got mixed up, doctor. Can you put them back right?');
+            }
+            text(' ');
+            if (t.ran2 === 11) {
+              text("Boss-doctor, am I gonna die? I don't wanna die today.");
+            }
+            text(' ');
+            if (t.ran2 === 12) {
+              text("I told everybody I was fine. But I wasn't fine… Ouch.");
+            }
+            text(' ');
+            if (t.ran2 === 13) {
+              text('Can you give me the strong medicine? The one that makes the ouch go away?');
+            }
+            text(' ');
+            if (t.ran2 === 14) {
+              text("I didn't know that could happen to a person. Nobody told me!");
+            }
+            text(' ');
+            if (t.ran2 === 15) {
+              text('You fix people all day, huh? Must be good at fixing things then.');
+            }
+            text(' ');
+            if (t.ran2 === 16) {
+              text("Ohhh... Everything's spinning, boss-doctor. Make the room stand still.");
+            }
+            text(' ');
+            if (t.ran2 === 17) {
+              text('Can I have Tendstim now? Just a little? Please, doctor-man?');
+            }
+            text(' ');
+            if (t.ran2 === 18) {
+              text('I was doing real good until the bad thing happened. Then not so good.');
+            }
+            text(' ');
+            if (t.ran2 === 19) {
+              text('Doc, you gonna cut me open? I got important stuff inside there!');
+            }
+            text(' ');
+            if (t.ran2 === 20) {
+              text('If you make me better, I promise not to do that again. Maybe.');
+            }
+            text(' ');
+          });
+          text(' ');
+        }
+        text('  ');
+      } else if (s.adpos2 === 1) {
+        text(' ');
+        addhours(1);
+        text(' ');
+        s.daycount += 10;
+        html(
+          ' You decide to operate on the patient, hoping to repair the damage before further complications develop. The nurses prepare the surgical equipment while you examine the medical charts and determine the best approach. <br>' +
+            '<br><strong>You:</strong> ',
+        );
+        el('em', {}, () => {
+          text(' ');
+          if (t.ranevent === 1) {
+            text(
+              "All right, nurse. Prepare the operating room. Let's see what we can do about this… unfortunate situation.",
+            );
+          }
+          text(' ');
+          if (t.ranevent === 2) {
+            text("We're going to operate. I want the surgical instruments ready in ten minutes.");
+          }
+          text(' ');
+          if (t.ranevent === 3) {
+            text('(Sighs) Another day, another accident. Nurse, prepare the patient for surgery.');
+          }
+          text(' ');
+          if (t.ranevent === 4) {
+            text("Let's get this sorted out before things get any worse. Prepare the usual surgical equipment.");
+          }
+          text(' ');
+          if (t.ranevent === 5) {
+            text(
+              'Nurse, administer the anesthetic. I think our patient has suffered enough embarrassment for one day. (Smile and whisper toward nurse) Why do I always get these cases on the afternoon?',
+            );
+          }
+          text(' ');
+          if (t.ranevent === 6) {
+            text("Well, at least this should be an interesting procedure. Let's get started.");
+          }
+          text(' ');
+          if (t.ranevent === 7) {
+            text('Prepare for surgery. I want the patient monitored throughout the procedure.');
+          }
+          text(' ');
+          if (t.ranevent === 8) {
+            text(
+              "All right, everyone. Let's concentrate on fixing the injuries rather than discussing how they happened.",
+            );
+          }
+          text(' ');
+          if (t.ranevent === 9) {
+            text(
+              "Nurse, prepare the instruments. And someone make sure the patient doesn't attempt anything else in the meantime.",
+            );
+          }
+          text(' ');
+          if (t.ranevent === 10) {
+            text("Let's operate. With a little luck, we'll have this unfortunate business resolved in time.");
+          }
+          text(' ');
+        });
+        html('<br><br>');
+        if (s.chance >= 1) {
+          text(' ');
+          include('Success');
+          html(
+            '<br><br>' +
+              " Despite the unusual circumstances, the operation proceeds remarkably well. You manage to repair the patient's injuries without serious complications, and the nurses eventually transfer the patient to the recovery ward. <br>" +
+              '<br> Your <strong>Medical Faculty Reputation (+2)</strong> has increased! ',
+          );
+          s.docrep += 2;
+          text(' ');
+        } else {
+          text(' ');
+          include('Fail');
+          html('<br><br>');
+          if (s.chance <= -40 && t.ranevent <= 5) {
+            html(
+              '<div class="red"><strong>Disastrous outcome!</strong></div><br>' +
+                ' The operation takes a disastrous turn when several unexpected complications develop. Despite your attempts to stabilize the patient, the injuries prove too severe, and the patient dies on the operating table. <br>' +
+                '<br> What began as a rather ridiculous accident has ended in tragedy. <br><br> Your <strong>' +
+                'Medical Faculty Reputation (-5)</strong> and <strong>Influence (-100)</strong> have decreased! ',
+            );
+            t.death = true;
+            text(' ');
+            s.docrep -= 5;
+            text(' ');
+            s.credit -= 100;
+            text(' ');
+          } else {
+            html(
+              " The operation proves considerably more difficult than anticipated and you're unable to repair the damage without risking further complications. A senior surgeon is eventually summoned to take over the procedure. <br>" +
+                '<br>' +
+                ' The patient survives, although your unsuccessful intervention attracts some criticism from the attending staff. <br>' +
+                '<br> Your <strong>Medical Faculty Reputation (-1)</strong> has decreased! ',
+            );
+            s.docrep -= 1;
+            text(' ');
+          }
+          text(' ');
+        }
+        html('<br><br><strong>Operation costs:</strong><div class="red">-$2,000.</div>');
+        s.doccash -= 2000;
+      } else if (s.adpos2 === 2) {
+        text(' ');
+        addhours(1);
+        text(' ');
+        s.daycount += 10;
+        html(
+          " You decide to use the pre-Severance Astrah bot to treat the patient's injuries. The ancient machine is brought into the examination room, where its sophisticated diagnostic systems begin analyzing the damage. <br>" +
+            '<br><strong>You:</strong> ',
+        );
+        el('em', {}, () => {
+          text(' ');
+          if (t.ranevent === 1) {
+            text("Activate the Astrah bot, nurse. Let's give our patient the finest treatment money can buy.");
+          }
+          text(' ');
+          if (t.ranevent === 2) {
+            text("I want the Astrah unit prepared immediately. We're not taking any chances with this one.");
+          }
+          text(' ');
+          if (t.ranevent === 3) {
+            text("Nurse, bring in the Astrah bot. I'm curious to see how it handles a case like this.");
+          }
+          text(' ');
+          if (t.ranevent === 4) {
+            text("Let's leave this one to the machine. I suspect it's seen stranger things in its time.");
+          }
+          text(' ');
+          if (t.ranevent === 5) {
+            text("Prepare the Astrah unit. Yes, I know it's expensive. Just get it ready.");
+          }
+          text(' ');
+          if (t.ranevent === 6) {
+            text(
+              "We'll use the Astrah bot. Its diagnostic systems should help us avoid any unnecessary complications.",
+            );
+          }
+          text(' ');
+          if (t.ranevent === 7) {
+            text("Nurse, activate the machine. Let's see what pre-Severance medical technology can accomplish.");
+          }
+          text(' ');
+          if (t.ranevent === 8) {
+            text('I want the Astrah bot handling this procedure. Make sure everything is calibrated correctly.');
+          }
+          text(' ');
+          if (t.ranevent === 9) {
+            text(
+              "Prepare the unit. Perhaps our patient will learn something from watching fifty thousand raanic dollars' worth of medical treatment.",
+            );
+          }
+          text(' ');
+          if (t.ranevent === 10) {
+            text(
+              "Let's proceed with the Astrah bot. Hopefully, it'll be able to fix what common sense failed to prevent.",
+            );
+          }
+          text(' ');
+        });
+        html('<br><br>');
+        s.chance += 70;
+        if (s.chance >= 1) {
+          text(' ');
+          include('Success');
+          html(
+            '<br><br>' +
+              " The Astrah bot begins its treatment with remarkable efficiency, using its advanced surgical instruments and regenerative technology to repair the patient's injuries. <br>" +
+              '<br>' +
+              ' Within an hour, the machine announces that the procedure has been completed successfully. The attending nurses appear impressed, although the patient seems rather bewildered by the entire experience. <br>' +
+              '<br> Your <strong>Medical Faculty Reputation (+1)</strong> has increased! ',
+          );
+          s.docrep += 1;
+          text(' ');
+        } else {
+          text(' ');
+          include('Fail');
+          html('<br><br>');
+          if (s.chance <= -30 && t.ranevent <= 5) {
+            html(
+              '<div class="red"><strong>Disastrous outcome!</strong></div><br>' +
+                " An unexpected malfunction occurs during the procedure, forcing the medical staff to intervene. Unfortunately, the patient's condition deteriorates rapidly, and the damage proves impossible to reverse. <br>" +
+                '<br> Despite the extraordinary technology at your disposal, the patient dies. <br><br> Your <strong>' +
+                'Medical Faculty Reputation (-5)</strong> and <strong>Influence (-100)</strong> have decreased! ',
+            );
+            t.death = true;
+            text(' ');
+            s.docrep -= 5;
+            text(' ');
+            s.credit -= 100;
+            text(' ');
+          } else {
+            html(
+              " It's just too bizarre, even for pre-Severance technology. The Astrah bot encounters an unexpected complication and suspends its treatment before further damage can occur. A senior physician is called in to examine the patient and arrange an alternative procedure. <br>" +
+                '<br> Your <strong>Medical Faculty Reputation (-1)</strong> has decreased! ',
+            );
+            s.docrep -= 1;
+            text(' ');
+          }
+          text(' ');
+        }
+        html('<br><br>');
+        if (s.docneeds <= 74) {
+          html(
+            ' The hospital administration questions your decision to spend such an enormous sum on a case that could probably have been handled using conventional medical equipment. <br>' +
+              '<br> Your <strong>Medical Faculty Reputation (-2)</strong> has decreased! ',
+          );
+          s.docrep -= 2;
+          text(' ');
+        }
+        html('<br><br><strong>Astrah bot treatment costs:</strong><div class="red">-$50,000.</div>');
+        s.doccash -= 50000;
+      } else if (s.adpos2 === 3) {
+        text(' ');
+        s.chance -= 25;
+        html(
+          " You decide that basic medical treatment should be sufficient, at least for the time being. The nurses prepare the necessary supplies while you begin examining the patient's injuries more closely. <br>" +
+            '<br><strong>You:</strong> ',
+        );
+        el('em', {}, () => {
+          text(' ');
+          if (t.ranevent === 1) {
+            text(
+              "Let's start with basic first aid. I don't think we need to turn this into a major surgical operation.",
+            );
+          }
+          text(' ');
+          if (t.ranevent === 2) {
+            text("Nurse, bring me the first aid equipment. We'll see what we can accomplish without surgery. ");
+            show(s.patname, '$patname');
+            text(' just have to deal with it.');
+          }
+          text(' ');
+          if (t.ranevent === 3) {
+            text(
+              "I think we can handle this with conventional treatment. Prepare the usual supplies. (Whispers to nurse) If we're unsuccessful, this idiot will learn a good lesson.",
+            );
+          }
+          text(' ');
+          if (t.ranevent === 4) {
+            text("(Sighs) Honestly, some people shouldn't be allowed outside. Nurse, get the medical kit.");
+          }
+          text(' ');
+          if (t.ranevent === 5) {
+            text("Let's keep things simple. Clean the wounds and prepare the necessary dressings.");
+          }
+          text(' ');
+          if (t.ranevent === 6) {
+            text('Nurse, I want the patient stabilized and the injuries treated as carefully as possible.');
+          }
+          text(' ');
+          if (t.ranevent === 7) {
+            text(
+              "We'll attempt first aid before considering anything more expensive. Keep an eye on the patient's condition.",
+            );
+          }
+          text(' ');
+          if (t.ranevent === 8) {
+            text(
+              "Prepare the usual supplies, nurse. Let's see whether we can get this unfortunate fellow back on their feet.",
+            );
+          }
+          text(' ');
+          if (t.ranevent === 9) {
+            text("I suspect some rest and proper wound care might do the trick. Let's get started.");
+          }
+          text(' ');
+          if (t.ranevent === 10) {
+            text("Nurse, prepare the treatment room. We'll try the inexpensive approach first.");
+          }
+          text(' ');
+        });
+        html('<br><br>');
+        if (s.chance >= 1) {
+          text(' ');
+          include('Success');
+          html(
+            '<br><br>' +
+              ' Fortunately, the patient responds well to your treatment. After cleaning and dressing the injuries, you manage to stabilize the condition without the need for an expensive surgical procedure. <br>' +
+              '<br>' +
+              ' The nurses arrange for the patient to recover under observation, apparently satisfied with the outcome. <br>' +
+              '<br> Your <strong>Medical Faculty Reputation (+2)</strong> has increased! ',
+          );
+          s.docrep += 2;
+          text(' ');
+        } else {
+          text(' ');
+          include('Fail');
+          html('<br><br>');
+          if (s.chance <= -30 && t.ranevent <= 5) {
+            html(
+              '<div class="red"><strong>Disastrous outcome!</strong></div><br>' +
+                " Your decision to rely on basic first aid proves woefully inadequate. The patient's injuries are considerably more serious than anticipated and several complications develop before the medical staff can intervene. <br>" +
+                '<br>' +
+                ' Despite emergency attempts to stabilize the patient, the condition deteriorates beyond recovery. What should have been a routine treatment ends in tragedy. <br>' +
+                '<br> Your <strong>Medical Faculty Reputation (-3)</strong> has decreased! ',
+            );
+            t.death = true;
+            text(' ');
+            s.docrep -= 3;
+            text(' ');
+          } else {
+            html(
+              " Unfortunately, your attempts to treat the injuries prove unsuccessful. The patient's condition shows little improvement, forcing the nurses to summon a more experienced physician. <br>" +
+                '<br>' +
+                ' The patient is eventually transferred to another department for further treatment, leaving you with an unsuccessful case on your record. <br>' +
+                '<br> Your <strong>Medical Faculty Reputation (-1)</strong> has decreased! ',
+            );
+            s.docrep -= 1;
+            text(' ');
+          }
+          text(' ');
+        }
+        html('<br><br><strong>First aid costs:</strong><div class="red">-$100.</div>');
+        s.doccash -= 100;
+      }
+      text('  ');
+    }
+    text('  ');
+    if (t.death === true) {
+      text(' ');
+      if (s.skypat === true) {
+        html('<br><br><strong>Soldiers (Ikaanos):</strong><div class="red">-1.</div>');
+        s.faction.ikaanos.men -= 1;
+        delete s.skypat;
+      }
+      text(' ');
+    }
+    text(' ');
+  }
+  text('    ');
+  if (s.adpos === 3) {
+    text(' ');
+    if (s.docresefocus === undefined) {
+      text(' ');
+      s.docresefocus = 0;
+      text(' ');
+      s.docresesuccess = 0;
+      text(' ');
+      s.docresexp = 0;
+      text(' ');
+      s.docprosp = 0;
+      text(' ');
+      s.doccorr = 0;
+      text(' ');
+      s.doctech = 0;
+      text(' ');
+    }
+    text(' ');
+    if (s.resetot === undefined) {
+      s.resetot = 0;
+      s.resetotsuccess = 0;
+    }
+    text(' ');
+    if (s.adpos2 === 0) {
+      text(' ');
+      if (s.docrese === undefined || s.docrese === '') {
+        html('<br>');
+        el('center', {}, () => {
+          el('div', { class: 'ulvendor storybottom' }, () => {
+            html('<strong>- NAME RESEARCH -</strong><br>');
+            textbox('$docrese', '');
+            html('<br><br><br><br><br><br><br><br><br>');
+            action('Continue', () => {
+              text(' \t');
+              s.docrese = s.docrese.trim();
+              text(' \t');
+              if (s.docrese === '') {
+                text(' \t\t');
+                replace('#input-error', () => {
+                  html('<center>Please enter at least one character.</center>');
+                });
+                text(' \t');
+              } else {
+                text(' \t\t');
+                goto('M4Scaving');
+                text(' \t');
+              }
+              text(' ');
+            });
+          });
+          html('<span id="input-error"></span>');
+        });
+      } else {
+        html('<br>');
+        el('center', {}, () => {
+          html('<strong>CURRENT RESEARCH</strong><br>');
+          el('strong', {}, () => {
+            el('em', {}, () => {
+              show(s.docrese, '$docrese');
+            });
+          });
+        });
+        html('<br><br><br><center><strong> FOCUS </strong></center><br>');
+        el('div', { class: 'row' }, () => {
+          el('div', { class: 'vendorleft ulsmall' }, () => {
+            if (s.docresefocus !== 0) {
+              link('normal', 'M4Scaving', () => {
+                s.docresefocus = 0;
+              });
+            } else {
+              html('<p class="ulsmallselect">normal</p>');
+            }
+            html('<br>');
+            if (s.docresefocus !== 1) {
+              text(' ');
+              link('prosperity', 'M4Scaving', () => {
+                s.docresefocus = 1;
+              });
+            } else {
+              html('<p class="ulsmallselect">prosperity</p>');
+            }
+          });
+          el('div', { class: 'vendorleft ulsmall' }, () => {
+            if (s.docresefocus !== 2) {
+              link('corruption', 'M4Scaving', () => {
+                s.docresefocus = 2;
+              });
+            } else {
+              html('<p class="ulsmallselect">corruption</p>');
+            }
+            html('<br>');
+            if (s.docresefocus !== 3) {
+              link('technological', 'M4Scaving', () => {
+                s.docresefocus = 3;
+              });
+            } else {
+              html('<p class="ulsmallselect">technological</p>');
+            }
+          });
+        });
+        el('div', { class: 'storybottom ulvendor' }, () => {
+          link('start research', 'M4Scaving', () => {
+            s.adpos2 = 1;
+          });
+        });
+      }
+      text(' ');
+    } else if (s.adpos2 === 1) {
+      html('<br>');
+      el('center', {}, () => {
+        html('<strong>CURRENT RESEARCH</strong><br>');
+        el('strong', {}, () => {
+          el('em', {}, () => {
+            show(s.docrese, '$docrese');
+          });
+        });
+      });
+      html('<br>');
+      t.ran = random(1, 5);
+      addhours(4);
+      text(' ');
+      s.daycount += 40;
+      text(' ');
+      include('WeatherTimeEffect');
+      text(' ');
+      include('DiceRolls');
+      text(' ');
+      t.doc = 1;
+      text(' ');
+      s.chance = s.medicine;
+      text(' ');
+      s.chance -= s.skillroll;
+      text(' ');
+      s.chance -= 40;
+      text(' ');
+      if (s.doccash <= 9000000) {
+        s.chance -= 10;
+      }
+      text(' ');
+      if (s.doccash <= 7000000) {
+        s.chance -= 10;
+      }
+      text(' ');
+      if (s.doccash <= 5000000) {
+        s.chance -= 10;
+      }
+      text(' ');
+      if (s.doccash >= 11000000) {
+        s.chance += 10;
+      }
+      text(' ');
+      if (s.doccash >= 12000000) {
+        s.chance += 10;
+      }
+      text(' ');
+      if (s.doccash >= 15000000) {
+        s.chance += 10;
+      }
+      text(' ');
+      if (s.masterint >= 90) {
+        s.chance += 10;
+      }
+      text(' ');
+      if (s.masterint >= 120) {
+        s.chance += 10;
+      }
+      text(' ');
+      if (s.aca >= 90) {
+        s.chance += 10;
+      }
+      text(' ');
+      if (s.tech >= 90) {
+        s.chance += 10;
+      }
+      text(' ');
+      if (s.tech >= 120) {
+        s.chance += 10;
+      }
+      text(' ');
+      if (s.chance >= 50) {
+        t.doc += 1;
+      }
+      text(' ');
+      if (s.chance >= 90) {
+        t.doc += 1;
+      }
+      text(' ');
+      if (s.skillroll <= 4) {
+        t.doc += 1;
+      }
+      text(' ');
+      if (s.chance >= 120) {
+        t.doc += 1;
+        s.docresesuccess += 1;
+      }
+      text(' ');
+      if (s.chance >= 60 || s.skillroll <= 4) {
+        text(' ');
+        if (s.docresefocus === 1) {
+          s.docprosp += 1;
+          t.docshow = 1;
+          text(' ');
+        }
+        text(' ');
+        if (s.docresefocus === 2) {
+          s.doccorr += 1;
+          t.docshow = 2;
+          text(' ');
+        }
+        text(' ');
+        if (s.docresefocus === 3) {
+          s.doctech += 1;
+          t.docshow = 3;
+          text(' ');
+        }
+        text(' ');
+        s.docresesuccess += 1;
+        text(' ');
+      }
+      text(' ');
+      if (t.ran === 1) {
+        text(
+          " You dedicate the next four hours to poring over clinical studies and anatomical references. While much of the material is familiar, you uncover a few intriguing findings that broaden your understanding of modern medicine and the project you're currently dabbling in. ",
+        );
+      } else if (t.ran === 2) {
+        text(
+          " An interesting article on regenerative medicine draws you into a lengthy research session that lasts nearly four hours, hoping it'll add to your current research. Several experimental procedures catch your attention, offering fascinating insights into the future of surgical treatment. ",
+        );
+      } else if (t.ran === 3) {
+        text(
+          ' The next four hours pass as you immerse yourself in complex studies involving rare diseases and unusual physiological conditions that are somehow related to your research. By comparing symptoms and treatment outcomes, you sharpen your ability to recognize certain medical patterns. ',
+        );
+      } else if (t.ran === 4) {
+        text(
+          ' Your curiosity leads you down a rabbit hole of pharmaceutical research, consuming the better part of four hours. A particularly interesting paper on bodily regeneration keeps you occupied well beyond your original plans – in the hope of it contributing to your current research. ',
+        );
+      } else if (t.ran === 5) {
+        text(
+          ' You spend roughly four hours exploring a batch of archived medical journals from the Pre-Severance era that involves various surgical techniques. The session proves surprisingly productive, leaving you with several new ideas and a deeper appreciation for the complexities of the human body. ',
+        );
+      }
+      t.ran2 = random(1, 30);
+      html('<br><br><strong>You:</strong> ');
+      el('em', {}, () => {
+        text(' ');
+        if (t.ran2 === 1) {
+          text(' Hmm. Interesting… ');
+        } else if (t.ran2 === 2) {
+          text(" (Mumble) Now that's something I didn't know. ");
+        } else if (t.ran2 === 3) {
+          text(' (Mumble) Fascinating... ');
+        } else if (t.ran2 === 4) {
+          text(" Oh… That actually makes sense. I'll have to practice this at home… ");
+        } else if (t.ran2 === 5) {
+          text(' (Mumble) I should remember that. ');
+        } else if (t.ran2 === 6) {
+          text(' Wait, is that really possible? ');
+        } else if (t.ran2 === 7) {
+          text(' …You learn something new every day. ');
+        } else if (t.ran2 === 8) {
+          text(' Huh. Never thought of it that way. ');
+        } else if (t.ran2 === 9) {
+          text(" That's a rather clever approach… Interesting… ");
+        } else if (t.ran2 === 10) {
+          text(' I wonder if that works in practice. ');
+        } else if (t.ran2 === 11) {
+          text(' Good to know. ');
+        } else if (t.ran2 === 12) {
+          text(' That explains a few things. ');
+        } else if (t.ran2 === 13) {
+          text(" Hmm. I'll have to look into this further… ");
+        } else if (t.ran2 === 14) {
+          text(" That's... surprisingly disturbing… ");
+        } else if (t.ran2 === 15) {
+          text(" Who would've thought? Disturbing… ");
+        } else if (t.ran2 === 16) {
+          text(' Seems straightforward enough. But also very… disturbing… ');
+        } else if (t.ran2 === 17) {
+          text(" Now that's an unusual case. ");
+        } else if (t.ran2 === 18) {
+          text(" I've seen something similar before… Gotta check it again… ");
+        } else if (t.ran2 === 19) {
+          text(' Interesting theory. Not sure I buy it, though. Fringe science… ');
+        } else if (t.ran2 === 20) {
+          text(" That's definitely worth remembering… ");
+        } else if (t.ran2 === 21) {
+          text(' Wait a minute... that changes everything… Oh, Gods, this is so… disturbing. ');
+        } else if (t.ran2 === 22) {
+          text(" Well, that's one way to do it… ");
+        } else if (t.ran2 === 23) {
+          text(' (Mumble) I wonder what Safranek would think of this. ');
+        } else if (t.ran2 === 24) {
+          text(" (Mumble) That's a lot more complicated than I expected. ");
+        } else if (t.ran2 === 25) {
+          text(" Huh. So that's how it works. ");
+        } else if (t.ran2 === 26) {
+          text(' I could actually use this. ');
+        } else if (t.ran2 === 27) {
+          text(" (Mumble) That's a rather unpleasant side effect. ");
+        } else if (t.ran2 === 28) {
+          text(' Someone actually tried that? Disturbing… ');
+        } else if (t.ran2 === 29) {
+          text(" I'll need to read that again. ");
+        } else if (t.ran2 === 30) {
+          text(' Medicine never ceases to amaze me… ');
+        }
+        text(' ');
+      });
+      html('<br><br>');
+      t.medicine = true;
+      if (s.chance >= 1) {
+        text(' ');
+        include('Success');
+        text(' ');
+      } else {
+        text(' ');
+        include('Fail');
+        text(' ');
+        s.docresesuccess -= random(1, 0);
+        text(' ');
+      }
+      html('<br><br><strong>Research progress:</strong>');
+      el('div', { class: 'green' }, () => {
+        text('+');
+        show(t.doc, '_doc');
+        text('.');
+      });
+      html('<br>');
+      if (t.docshow === 1) {
+        html('<strong>Research focus (Prosperity):</strong><div class="green">+1.</div><br>');
+      }
+      text(' ');
+      if (t.docshow === 2) {
+        html('<strong>Research focus (Corruption):</strong><div class="green">+1.</div><br>');
+      }
+      text(' ');
+      if (t.docshow === 3) {
+        html('<strong>Research focus (Tech):</strong><div class="green">+1.</div><br>');
+      }
+      text(' ');
+      s.docresexp += t.doc;
+      text(' ');
+      s.docresesuccess += 1;
+      html(' <strong>Accumulated research success (session):</strong>');
+      el('div', { class: 'green' }, () => {
+        show(s.docresesuccess, '$docresesuccess');
+        text('.');
+      });
+      html('<br><strong>Accumulated research success (total):</strong>');
+      el('div', { class: 'green' }, () => {
+        show(s.resetotsuccess, '$resetotsuccess');
+        text('.');
+      });
+      html('<br>');
+      s.missioncomp = true;
+    }
+    text('   ');
+    if (s.adpos2 === 2) {
+      s.chance = s.mastercharm;
+      if (s.masterint >= 90) {
+        s.chance += 5;
+      }
+      if (s.masterint >= 120) {
+        s.chance += 10;
+      }
+      if (s.medicine >= 90) {
+        s.chance += 5;
+      }
+      if (s.medicine >= 120) {
+        s.chance += 10;
+      }
+      s.chance -= s.skillroll;
+      s.chance -= 20;
+      if (s.doccorr >= 5 && s.faction.ikaanos.corruption <= 39) {
+        s.chance -= 15;
+      }
+      if (s.doccorr >= 5 && s.faction.ikaanos.corruption <= 19) {
+        s.chance -= 15;
+      }
+      if (s.chance <= -60) {
+        s.docresesuccess -= 1;
+      }
+      if (s.chance <= -30) {
+        s.docresesuccess -= 1;
+      }
+      if (s.chance <= 0) {
+        s.docresesuccess -= 1;
+      }
+      if (s.chance >= 60) {
+        s.docresesuccess += 1;
+      }
+      if (s.chance >= 90) {
+        s.docresesuccess += 2;
+      }
+      if (s.chance >= 120) {
+        s.docresesuccess += 3;
+      }
+      t.charm = true;
+      t.rescash = 500;
+      t.resinf = 200;
+      if (s.docresesuccess >= 3) {
+        t.rescash += 500;
+        t.resinf += 100;
+      }
+      if (s.docresesuccess >= 5) {
+        t.rescash += 500;
+        t.resinf += 100;
+      }
+      if (s.docresesuccess >= 8) {
+        t.rescash += 2500;
+        t.resinf += 200;
+      }
+      if (s.docresesuccess >= 10) {
+        t.rescash += 5000;
+        t.resinf += 200;
+      }
+      if (s.docresesuccess >= 12 && s.doccash >= 4000000) {
+        t.rescash += 10000;
+        t.resinf += 300;
+      }
+      if (s.docresesuccess >= 15 && s.doccash >= 5000000) {
+        t.rescash += 25000;
+        t.resinf += 400;
+      }
+      if (s.chance >= 90) {
+        t.rescash += 2000;
+        t.resinf += 100;
+      }
+      html('<br>');
+      el('center', {}, () => {
+        html('<strong>CURRENT RESEARCH</strong><br>');
+        el('strong', {}, () => {
+          el('em', {}, () => {
+            show(s.docrese, '$docrese');
+          });
+        });
+      });
+      html('<br>');
+      t.ran = random(1, 5);
+      if (t.ran === 1) {
+        text(
+          " You step before your assembled colleagues to present the findings of your latest research. After a brief introduction, you begin explaining your methodology, observations and the conclusions you've drawn from your work. ",
+        );
+      } else if (t.ran === 2) {
+        text(
+          ' You spend a few minutes organizing your notes before addressing the gathered researchers. With your supporting data ready, you launch into a detailed presentation of your recent discoveries. ',
+        );
+      } else if (t.ran === 3) {
+        text(
+          " The room gradually falls silent as you take your place at the front and prepare to share your findings. You guide your audience through the various stages of your research, highlighting the most significant results you've found during the late nights at the hospital. ",
+        );
+      } else if (t.ran === 4) {
+        text(
+          " You've been given an opportunity to demonstrate the value of your latest post-Severance research before a panel of medical professionals. Drawing upon your experiments and accumulated observations, you begin making your case. ",
+        );
+      } else if (t.ran === 5) {
+        text(
+          ' Armed with several pages of notes and experimental data, you begin outlining the results of your recent investigations. Your presentation covers everything from the initial hypotheses to the practical implications of your discoveries. ',
+        );
+      }
+      html('<br><br><strong>You:</strong> ');
+      el('em', {}, () => {
+        text(' ');
+        t.ran2 = random(1, 25);
+        text(' ');
+        if (t.ran2 === 1) {
+          text(
+            'My diligent test subjects have served me well. Their contributions to science will not be forgotten. I give my thanks to them, as well as the staff of this great hospital.',
+          );
+        }
+        text(' ');
+        if (t.ran2 === 2) {
+          text(
+            "This is the dawn of a new age in Ikaanos. The things we've uncovered could change everything. Thank you, everyone.",
+          );
+        }
+        text(' ');
+        if (t.ran2 === 3) {
+          text(
+            "Another successful investigation. I must say, I'm rather pleased with these results. Alright. That's all. You have all the details in the books presented to you.",
+          );
+        }
+        text(' ');
+        if (t.ran2 === 4) {
+          text(
+            "The implications of these findings are far greater than I initially suspected. Judge for yourself; either in your offices of out on the fields. I promise, you'll be greatly surprised.",
+          );
+        }
+        text(' ');
+        if (t.ran2 === 5) {
+          text(
+            "That's another mystery solved. At least until someone comes along and proves me wrong. (Laugh) Alright, thank you, everyone.",
+          );
+        }
+        text(' ');
+        if (t.ran2 === 6) {
+          text(
+            'Months of tedious work, endless calculations, and questionable decisions. All worth it in the end, I must say. Thank you, dear colleagues.',
+          );
+        }
+        text(' ');
+        if (t.ran2 === 7) {
+          text(
+            "I wonder what the old professors at the Academy would make of this. (Laugh) Probably gibberish considering they won't understand half of it. Alright, thanks, dear colleagues.  ",
+          );
+        }
+        text(' ');
+        if (t.ran2 === 8) {
+          text("The data doesn't lie. That's all I have to say. Thank you for listening.");
+        }
+        text(' ');
+        if (t.ran2 === 9) {
+          text(
+            "I'd call this a remarkable breakthrough. (Laughs) I should probably celebrate before someone steals the credit.",
+          );
+        }
+        text(' ');
+        if (t.ran2 === 10) {
+          text(
+            "Science marches forward, one experiment at a time. Preferably with a generous research budget. Alright. That's all. You each have a dossier with my results. They don't lie. ",
+          );
+        }
+        text(' ');
+        if (t.ran2 === 11) {
+          text(
+            "I had my doubts about this particular line of inquiry, but the results speak for themselves. I will continue practicing my findings at home. I implore you to do the same. The data doesn't lie.",
+          );
+        }
+        text(' ');
+        if (t.ran2 === 12) {
+          text('Another contribution to the great body of human knowledge. It has been an honor. Thank you.');
+        }
+        text(' ');
+        if (t.ran2 === 13) {
+          text(
+            'Alright, thank you everyone for listening. You each have a dossier with the results. Read them, practice them wherever you go. Trust me, you will be surprised.',
+          );
+        }
+        text(' ');
+        if (t.ran2 === 14) {
+          text(
+            "My brother Joseph used to say: a little ingenuity, a great deal of patience and just enough recklessness. That's what real research is all about. (Short pause) Thank you, everyone.",
+          );
+        }
+        text(' ');
+        if (t.ran2 === 15) {
+          text(
+            'The final results are here, in my hands. Now comes the unpleasant business of explaining them to people who refuse to accept them. That is not my task alone, however. (Long pause) Alright, thank you for listening.',
+          );
+        }
+        text(' ');
+        if (t.ran2 === 16) {
+          text(
+            "I believe I've just answered a question that has troubled researchers for decades. It's satisfying. But also, a bit frightening. What will come of this? (Long pause) Alright, thank you, everyone.",
+          );
+        }
+        text(' ');
+        if (t.ran2 === 17) {
+          text(
+            "Some might question my methods, but I doubt they'll question the results. They are here. And they don't lie.",
+          );
+        }
+        text(' ');
+        if (t.ran2 === 18) {
+          text(
+            'This is another great step toward understanding the intricate machinery of the human body. Thank you, everyone.',
+          );
+        }
+        text(' ');
+        if (t.ran2 === 19) {
+          text(
+            "I have documented everything carefully. These notes might be worth a fortune someday. Now go home, practice what I've spoken about, and I promise the surprise of a lifetime. Thank you.",
+          );
+        }
+        text(' ');
+        if (t.ran2 === 20) {
+          text(
+            'To think it all began with a simple hypothesis. Sometimes the smallest questions lead to the greatest discoveries. Alright, thank you, everyone.',
+          );
+        }
+        text(' ');
+        if (t.ran2 === 21) {
+          text(
+            'My dear brother Joseph, who was an amateur researcher, used to say: The crack of a whip can, for a second, change the thought of a single mind, but the writing of the pen can change a civilization forever. (Bow) Thank you.',
+          );
+        }
+        text(' ');
+        if (t.ran2 === 22) {
+          text(
+            'That settles my hypothesis. (Laugh) Now I can finally get some proper sleep. Or start another project. Thank you for listening, my dear colleagues. ',
+          );
+        }
+        text(' ');
+        if (t.ran2 === 23) {
+          text(
+            'I suppose this is what separates the brilliant minds from the ordinary ones. Persistence, curiosity and a complete disregard for office hours. Thank you.',
+          );
+        }
+        text(' ');
+        if (t.ran2 === 24) {
+          text(
+            "There's something deeply satisfying about watching a theory become established fact. Especially when it's your own theory. But a true researcher must be careful not to blind himself. I think I've succeeded pretty well in navigating the grey halls of our great profession. Alright. That's all. Thank you for listening.",
+          );
+        }
+        text(' ');
+        if (t.ran2 === 25) {
+          text(
+            'With this, another chapter has been finished. I wonder what fascinating secrets Ikaanos still has waiting to be uncovered. I will head out again, searching for answers. You should too. (Smile) Thank you. ',
+          );
+        }
+        text(' ');
+      });
+      html('<br><br>');
+      if (s.chance >= 1) {
+        text(' ');
+        include('Success');
+        html(
+          '<br><br>' +
+            ' Your presentation is met with considerable interest and approval from the assembled researchers. Several members of the audience ask questions, giving you an opportunity to elaborate on your findings and further demonstrate your expertise.  <br>' +
+            '<br><strong>Medical Faculty Reputation:</strong>',
+        );
+        el('div', { class: 'green' }, () => {
+          text('+');
+          show(s.docresesuccess, '$docresesuccess');
+          text('.');
+        });
+      } else {
+        text(' ');
+        include('Fail');
+        html(
+          '<br><br>' +
+            " Unfortunately, your presentation fails to generate the enthusiasm you'd hoped for. Several researchers appear unconvinced by your conclusions, while others question the reliability of your methods and supporting evidence.  <br>",
+        );
+        if (s.docresesuccess >= 1) {
+          html(
+            '<br>' +
+              " Despite this, your work has generated a small amount of impact on your standing at Doctor's Hall.  <br>" +
+              '<br><strong>Medical Faculty Reputation:</strong>',
+          );
+          el('div', { class: 'green' }, () => {
+            text('+');
+            show(s.docresesuccess, '$docresesuccess');
+            text('.');
+          });
+        }
+        text(' ');
+      }
+      html('<br><strong>Research award:</strong>');
+      el('div', { class: 'green' }, () => {
+        text('+$');
+        print(setup.formatNumber(t.rescash));
+        text('.');
+      });
+      html('<br><strong>Influence gained:</strong>');
+      el('div', { class: 'green' }, () => {
+        text('+');
+        print(setup.formatNumber(t.resinf));
+        text('.');
+      });
+      html('<br>');
+      if (t.rescash >= 1) {
+        text(' ');
+        s.cash += t.rescash;
+        text(' ');
+        s.doccash -= t.rescash;
+        text(' ');
+      }
+      if (t.resinf >= 1) {
+        s.credit += t.resinf;
+      }
+      if (s.doccorr >= 5 && s.faction.ikaanos.corruption <= 89 && s.chance >= 1) {
+        html(
+          '<br><br>' +
+            " Your research contains noticeably depraved ideas that'll have lasting effects on Ikaanos' ruling elite. <br>" +
+            '<br><strong>Corruption (Ikaanos):</strong><div class="green">+1.</div><br>',
+        );
+        s.faction.ikaanos.corruption += 1;
+      }
+      text(' ');
+      if (s.docprosp >= 5 && s.faction.ikaanos.prosperity <= 89 && s.chance >= 1) {
+        html(
+          '<br><br>' +
+            " Your research contains unique ideas that'll have lasting, positive effects on the Ikaanian society. <br>" +
+            '<br><strong>Prosperity (Ikaanos):</strong><div class="green">+1.</div><br><strong>' +
+            'Influence gained:</strong><div class="green">+500.</div><br>',
+        );
+        s.faction.ikaanos.prosperity += 1;
+        s.credit += 500;
+      }
+      text(' ');
+      if (s.effect === true) {
+        text(' ');
+        audio('complete', 'volume', 0.8, 'play');
+        text(' ');
+      }
+      text(' ');
+      if (s.pastres === undefined) {
+        text(' ');
+        s.pastres = [];
+        text(' ');
+      }
+      text(' ');
+      t.datee = String.format(
+        '{1} {2}, {3}',
+        GameDays[s.gameDate.getDay()],
+        GameMonths[s.gameDate.getMonth()],
+        s.gameDate.getDate(),
+        s.gameDate.getFullYear(),
+      );
+      text(' ');
+      t.docrese = '• ' + s.docrese + ' - completed on ' + t.datee + ' (success score: ' + s.docresesuccess + ').';
+      text(' ');
+      s.pastres.push(t.docrese);
+      text(' ');
+      if (s.docresesuccess >= 1) {
+        text(' ');
+        s.docrep += s.docresesuccess;
+        text(' ');
+      }
+      text('  ');
+      if (s.resetot === undefined) {
+        s.resetot = 0;
+        s.resetotsuccess = 0;
+      }
+      text(' ');
+      s.resetot += 1;
+      text(' ');
+      s.resetotsuccess += s.docresesuccess;
+      text(' ');
+      delete s.docrese;
+      text(' ');
+      delete s.docresefocus;
+      text(' ');
+      delete s.docresesuccess;
+      text(' ');
+      delete s.docresexp;
+      text(' ');
+      delete s.docprosp;
+      text(' ');
+      delete s.doccorr;
+      text(' ');
+      delete s.doctech;
+      text(' ');
+    }
+    text('  ');
+  }
+  text('  ');
+  if (s.adpos === 4) {
+    text(' ');
+    s.missiontake = true;
+    text(' ');
+    if (s.docdays === undefined) {
+      s.docdays = 0;
+    }
+    text(' ');
+    t.ranun = random(1, 3);
+    text('  ');
+    t.ran2 = random(1, 20);
+    text('   ');
+    if (s.quest_safranek === 1 && s.lossroll <= 4 && s.docrep >= 200 && s.corfester >= 100 && s.doccouncil !== 0) {
+      text(' ');
+      t.ran2 = 98;
+      text(' ');
+      t.ranun = 1;
+      text(' ');
+    }
+    text('  ');
+    addmins(30);
+    text(' ');
+    s.daycount += 5;
+    text(' ');
+    t.ran = random(1, 20);
+    text(' ');
+    t.what = either(
+      'an elevator',
+      'a flight of stairs',
+      'a broken window',
+      'a hidden cellar compartment',
+      'a discarded injector',
+      'a needle',
+      'a vial with toxic materials',
+      'a crazed addict',
+      'a schizophrenic patient',
+      'a troubled patient',
+    );
+    text(' ');
+    t.what2 = either(
+      'a nurse',
+      'a book',
+      'a wrool cat',
+      'a young patient',
+      'another doctor',
+      'a member of the court',
+      'a concealed weapon',
+      'a disgruntled janitor',
+    );
+    text(' ');
+    t.clan = either(
+      'House Cyker',
+      'House Carozza',
+      'House Bellemme',
+      'a shady merchant family',
+      'a prominent Academy family',
+      'The Aesir tribes',
+    );
+    text(' ');
+    t.where = either(
+      'Prometheus region',
+      'The Hakusan Empire',
+      'New Paris',
+      'Lake City',
+      'Kingsport',
+      'Sanguine',
+      'New Paris',
+      'Lake City',
+    );
+    text(' ');
+    if (t.ran === 1) {
+      text(
+        'Your shift at Crystal Heights Hospital finally comes to an end. You finish the remaining paperwork, exchange a few words with your colleagues and prepare to leave for the day.',
+      );
+    }
+    text(' ');
+    if (t.ran === 2) {
+      text(
+        "With your final patient taken care of, you decide to call it a day. You leave the medical wards behind and make your way toward the hospital's main entrance.",
+      );
+    }
+    text(' ');
+    if (t.ran === 3) {
+      text(
+        'Another day of medical duties comes to an end. You hand over your remaining responsibilities to the evening staff and prepare to head home.',
+      );
+    }
+    text(' ');
+    if (t.ran === 4) {
+      text(
+        "You finish your shift and spend a few minutes reviewing the day's medical reports. Satisfied with your work, you gather your belongings and leave the Doctor's Hall.",
+      );
+    }
+    text(' ');
+    if (t.ran === 5) {
+      text(
+        'The afternoon has passed surprisingly quickly and your shift is now over. You exchange a few parting words with the nurses before heading toward the elevators.',
+      );
+    }
+    text(' ');
+    if (t.ran === 6) {
+      text('You complete your final duties and officially sign off for the day.');
+    }
+    text(' ');
+    if (t.ran === 7) {
+      text(
+        'With no further patients requiring your attention, you decide to end your shift. You return your equipment, tidy up your workspace and make your way out of the hospital.',
+      );
+    }
+    text(' ');
+    if (t.ran === 8) {
+      text(
+        'Your working day concludes with a final round of paperwork and "administrative formalities" and you leave any remaining cases in the capable hands of the evening nurses.',
+      );
+    }
+    text(' ');
+    if (t.ran === 9) {
+      text(
+        'You finish attending to your patients and prepare to leave the hospital. A few nurses acknowledge your departure as you make your way through the busy corridors.',
+      );
+    }
+    text(' ');
+    if (t.ran === 10) {
+      text(
+        'Another demanding shift at Crystal Heights Hospital is finally behind you. You take a moment to collect your thoughts before heading toward the staff exit.',
+      );
+    }
+    text(' ');
+    if (t.ran === 11) {
+      text(
+        "The hospital's evening personnel begin arriving as your shift draws to a close. You briefly discuss a few outstanding matters with your replacement before leaving the medical wards behind.",
+      );
+    }
+    text(' ');
+    if (t.ran === 12) {
+      text(
+        "You conclude your duties and make your way back to the Doctor's Hall. After completing the necessary paperwork, you're free to leave for the day.",
+      );
+    }
+    text(' ');
+    if (t.ran === 13) {
+      text(
+        'Your final consultation is complete, bringing another day of medical work to an end. You exchange a few pleasantries with your colleagues before departing.',
+      );
+    }
+    text(' ');
+    if (t.ran === 14) {
+      text(
+        "With the afternoon drawing to a close, you decide it's time to finish your shift. You review the remaining patient records and hand over any unfinished business to the next team.",
+      );
+    }
+    text(' ');
+    if (t.ran === 15) {
+      text(
+        "You spend the last few minutes of your shift organizing your notes and putting away your medical instruments. With everything in order, you leave the hospital's clinical wing behind and step out into the busy streets of Crystal Heights.",
+      );
+    }
+    text(' ');
+    if (t.ran === 16) {
+      text(
+        'Another shift comes to an end amid the usual commotion of Crystal Heights Hospital. You bid farewell to a few familiar faces and head toward the main staircase.',
+      );
+    }
+    text(' ');
+    if (t.ran === 17) {
+      text(
+        'You finish your remaining work and officially conclude your shift. The hospital continues its relentless activity around you as you prepare to enjoy the rest of your day.',
+      );
+    }
+    text(' ');
+    if (t.ran === 18) {
+      text(
+        "The day's medical responsibilities are finally complete. You gather your personal belongings and make your way out through the hospital's crowded corridors.",
+      );
+    }
+    text(' ');
+    if (t.ran === 19) {
+      text(
+        'You conclude your afternoon by reviewing a handful of patient records and updating various medical charts. Once the formalities are complete, you sign out and leave the CHH.',
+      );
+    }
+    text(' ');
+    if (t.ran === 20) {
+      text(
+        'Your shift at the CHH draws to a close without further interruptions. You leave your patients in the care of the incoming staff and head out, ready to put another working day behind you.',
+      );
+    }
+    html('<br><br> Your <strong>Medical Faculty Reputation (+1)</strong> has increased! ');
+    s.docrep += 1;
+    text(' ');
+    s.docdays += 1;
+    text('  ');
+    t.medinc = random(1, 10);
+    text(' ');
+    t.intinc = random(1, 10);
+    text(' ');
+    t.techinc = random(1, 10);
+    text(' ');
+    if (t.medinc <= 3 && s.medicine <= 119) {
+      html('<br> Your <strong>Medicine skill (+1)</strong> has increased! ');
+      s.medicine += 1;
+      text(' ');
+    }
+    text(' ');
+    if (t.intinc <= 2 && s.masterint <= 119) {
+      html('<br> Your <strong>INTELLIGENCE (+1)</strong> has increased! ');
+      s.masterint += 1;
+      text(' ');
+    }
+    t.docpay = 175;
+    if (s.docrep >= 20) {
+      t.docpay += 25;
+    }
+    if (s.docrep >= 50) {
+      t.docpay += 25;
+    }
+    if (s.docrep >= 100) {
+      t.docpay += 25;
+    }
+    if (s.docrep >= 250) {
+      t.docpay += 25;
+    }
+    if (s.docrep >= 400) {
+      t.docpay += 25;
+    }
+    if (s.docrep >= 500) {
+      t.docpay += 25;
+    }
+    if (s.docrep >= 750) {
+      t.docpay += 50;
+    }
+    if (s.docrep >= 1000) {
+      t.docpay += 50;
+    }
+    if (s.docrep >= 2000) {
+      t.docpay += 100;
+    }
+    if (s.docrep >= 3000) {
+      t.docpay += 250;
+    }
+    if (s.docdays >= 50 && s.docrep >= 50) {
+      text(' ');
+      t.docpay2 = s.docdays / 10;
+      text(' ');
+      t.docpay2 = Math.round(t.docpay2);
+      text(' ');
+      t.docpay += t.docpay2;
+      text(' ');
+    }
+    if (s.resetotsuccess >= 50) {
+      t.docpay += 25;
+    }
+    if (s.resetotsuccess >= 150) {
+      t.docpay += 25;
+    }
+    if (s.resetotsuccess >= 250) {
+      t.docpay += 25;
+    }
+    if (s.resetotsuccess >= 500) {
+      t.docpay += 25;
+    }
+    if (t.docpay >= 1) {
+      s.cash += t.docpay;
+      s.doccash -= t.docpay;
+    }
+    html('<br><br> • <strong>Total shifts:</strong> ');
+    print(setup.formatNumber(s.docdays));
+    html('.<br> • <strong>Earnings:</strong>');
+    el('div', { class: 'green' }, () => {
+      text('+$');
+      print(setup.formatNumber(t.docpay));
+      text('.');
+    });
+    if (t.ranun <= 1) {
+      html('<br><br><div class="green">UNIQUE EVENT!</div><br>');
+      if (t.ran2 === 1) {
+        text(
+          'During the day, you became unintentionally involved in an attempt to repair a surgical bot that malfunctioned during the worst possible moment. ',
+        );
+        if (s.tech <= 99) {
+          html(
+            '<br><br> Your <strong>Science skill (+1)</strong> and <strong>CHH Astrah Bot (-2) Condition</strong>' +
+              ' have been modified!  ',
+          );
+          s.docward2 -= 2;
+          text(' ');
+          s.tech += 1;
+          text(' ');
+        } else {
+          text(' ');
+          t.no = true;
+          text(' ');
+        }
+        text(' ');
+      }
+      text(' ');
+      if (t.ran2 === 2) {
+        text(
+          'Earlier during the day, a senior physician asked you to help organize a collection of old pre-Severance medical records. You discovered several fascinating accounts of forgotten scientific discoveries. ',
+        );
+        if (s.aca <= 99) {
+          html('<br><br> Your <strong>Academic skill (+1)</strong> has increased! ');
+          s.aca += 1;
+          text(' ');
+        } else {
+          text(' ');
+          t.no = true;
+          text(' ');
+        }
+        text(' ');
+      }
+      text(' ');
+      if (t.ran2 === 3) {
+        text(' ');
+        include('RanMale2');
+        text(' ');
+        t.ages = random(25, 70);
+        text(' You spend your final hour helping a group of nurses calm down an unusually aggressive patient (Mr. ');
+        show(t.surname2, '_surname2');
+        text(', aged ');
+        show(t.ages, '_ages');
+        text(', ');
+        show(t.case, '_case');
+        text(
+          "). Unfortunately, the patient goes berserk and you're forced to subdue him physically before the hospital security arrives. ",
+        );
+        if (s.melee <= 69) {
+          html('<br><br> Your <strong>Melee skill (+1)</strong> has increased! ');
+          s.melee += 1;
+          text(' ');
+        } else {
+          text(' ');
+          t.no = true;
+          text(' ');
+        }
+        text(' ');
+        if (s.bondskill <= 69 && t.case === 'sex-crazed') {
+          html('<br><br> Before you manage to subdue the man, you witness him subjecting one of the nurses, ');
+          show(t.nursename, '_nursename');
+          html(
+            ', to highly inappropriate and sexually perverted behavior. <br><br> Your <strong>' +
+              'Bondage skill (+1)</strong> has increased! ',
+          );
+          s.bondskill += 1;
+          text(' ');
+        }
+        text(' ');
+      }
+      text(' ');
+      if (t.ran2 === 4) {
+        text(
+          'An hour before leaving, a young, female colleague invited you to assist with a small research project involving pre-Severance pharmaceuticals. Not wanting to let the 20-something and unimaginably beautiful girl down, you spend some time studying the chemical properties of several unusual compounds. ',
+        );
+        if (s.tech <= 89) {
+          html('<br><br> Your <strong>Science skill (+1)</strong> has increased! ');
+          s.tech += 1;
+          text(' ');
+        } else {
+          text(' ');
+          t.no = true;
+          text(' ');
+        }
+        text(' ');
+      }
+      text(' ');
+      if (t.ran2 === 5) {
+        text(
+          "Earlier during the day, you're asked by a group of young nurses to carry several heavy crates of medical equipment to a storage facility. The unexpected physical labor leaves you exhausted but provides a decent workout. ",
+        );
+        if (s.masterstrength <= 79) {
+          html('<br><br> Your <strong>STRENGTH (+1)</strong> has increased! ');
+          s.masterstrength += 1;
+          text(' ');
+          s.stampoints -= 5;
+          text(' ');
+        } else {
+          text(' ');
+          t.no = true;
+          text(' ');
+        }
+        text(' ');
+      }
+      text(' ');
+      if (t.ran2 === 6) {
+        text(' CHH received a distinguished visitor earlier today. A renowned scholar from ');
+        show(t.where, '_where');
+        text(
+          " has arrived to study the hospital's history and invites everyone of prominence to join him for a discussion. The conversation offers some fascinating insights into Ikaanos' medical institutions and their development over the centuries. ",
+        );
+        if (s.aca <= 69) {
+          html('<br><br> Your <strong>Academics skill (+1)</strong> has increased! ');
+          s.aca += 1;
+          text(' ');
+        } else {
+          text(' ');
+          t.no = true;
+          text(' ');
+        }
+        text(' ');
+      }
+      text(' ');
+      if (t.ran2 === 7) {
+        text(
+          'Earlier during the day, you assisted a younger technician in recalibrating a complex diagnostic scanner that has been producing inaccurate readings. ',
+        );
+        if (s.tech <= 69) {
+          html('<br><br> Your <strong>Science (+1)</strong> has increased! ');
+          s.tech += 1;
+          text(' ');
+        } else {
+          text(' ');
+          t.no = true;
+          text(' ');
+        }
+        text(' ');
+      }
+      text(' ');
+      if (t.ran2 === 8) {
+        text(
+          'Earlier during the day, you found yourself mediating a heated disagreement between two members of the hospital staff. After some careful diplomacy, you manage to calm the situation down. ',
+        );
+        if (s.manipulate <= 79) {
+          html('<br><br> Your <strong>Manipulation skill (+1)</strong> has increased! ');
+          s.manipulate += 1;
+          text(' ');
+        } else {
+          text(' ');
+          t.no = true;
+          text(' ');
+        }
+        text(' ');
+      }
+      text(' ');
+      if (t.ran2 === 9) {
+        text(
+          ' Unfortunately, just as your shift is coming to an end, you get caught up in a minor accident involving ',
+        );
+        show(t.what, '_what');
+        text(' and ');
+        show(t.what2, '_what2');
+        html(
+          ', which leaves you bruised and in considerable discomfort. <br><br> Your <strong>' +
+            'HEALTH (-5)</strong> and <strong>Stamina Points (-5)</strong> have decreased! ',
+        );
+        s.masterhealth -= 5;
+        text(' ');
+        s.stampoints -= 5;
+        text(' ');
+      }
+      text(' ');
+      if (t.ran2 === 10) {
+        text(
+          " Earlier in the day, you had to step in and settle a dispute between the hospital's poorly equipped security guards and a large group of angry people from ",
+        );
+        show(t.clan, '_clan');
+        text(', who had come to visit one of their members being treated here. ');
+        if (s.masterwill <= 89) {
+          html('<br><br> Your <strong>WILLPOWER (+1)</strong> has increased! ');
+          s.willpower += 1;
+          text(' ');
+        } else {
+          text(' ');
+          t.no = true;
+          text(' ');
+        }
+        text(' ');
+      }
+      text(' ');
+      if (t.ran2 === 11) {
+        html(
+          ' Unfortunately, parts of the hospital have fallen into disrepair, affecting both working conditions and the quality of patient care. <br>' +
+            '<br>',
+        );
+        if (s.lossroll === 1) {
+          text('     ');
+          s.docward1 = Math.max(0, s.docward1 - 1);
+          text('     ');
+          t.wardname = 'Psychiatric Care';
+          text(' ');
+        } else if (s.lossroll === 2) {
+          text('     ');
+          s.docward2 = Math.max(0, s.docward2 - 1);
+          text('     ');
+          t.wardname = 'Astrah Bots';
+          text(' ');
+        } else if (s.lossroll === 3) {
+          text('     ');
+          s.docward3 = Math.max(0, s.docward3 - 1);
+          text('     ');
+          t.wardname = 'Surgical Ward';
+          text(' ');
+        } else if (s.lossroll === 4) {
+          text('     ');
+          s.docward4 = Math.max(0, s.docward4 - 1);
+          text('     ');
+          t.wardname = 'Emergency Ward';
+          text(' ');
+        } else if (s.lossroll === 5) {
+          text('     ');
+          s.docward5 = Math.max(0, s.docward5 - 1);
+          text('     ');
+          t.wardname = 'Medicine';
+          text(' ');
+        } else if (s.lossroll === 6) {
+          text('     ');
+          s.docward6 = Math.max(0, s.docward6 - 1);
+          text('     ');
+          t.wardname = 'Intensive Care';
+          text(' ');
+        }
+        el('strong', {}, () => {
+          show(t.wardname, '_wardname');
+          text(' (Condition):');
+        });
+        html('<div class="red">-1.</div>');
+      }
+      text(' ');
+      if (t.ran2 === 12) {
+        text(' ');
+        include('RanMale2');
+        t.howm = either(100000, 50000, 25000, 25000, 10000, 12000, 15000, 60000, 20000);
+        html(
+          ' Crystal Heights Hospital received a substantial donation earlier today, providing a welcome boost to its treasury. <br>' +
+            '<br><strong>Donator:</strong> ',
+        );
+        show(t.name2, '_name2');
+        text(' ');
+        show(t.surname2, '_surname2');
+        html('.<br><strong>Reason:</strong> ');
+        t.wt = either(
+          'saved daughter',
+          'saved son',
+          'saved relative',
+          'former patient',
+          'saved wife',
+          'made an exceptional slave inspection',
+          'unknown',
+          'nurse admirer',
+          'saved favorite slave from death',
+          'cured a serious disease',
+        );
+        show(t.wt, '_wt');
+        html('.<br><strong>Amount:</strong> $');
+        print(setup.formatNumber(t.howm));
+        text('. ');
+        if (t.howm >= 1) {
+          s.doccash += t.howm;
+        }
+        text(' ');
+      }
+      text(' ');
+      if (t.ran2 === 13) {
+        text(
+          'During your final hour at the hospital, a senior surgeon invites you to observe an unusually complicated operation. You assist with several delicate procedures and pick up a few valuable techniques that could prove useful during future treatments. ',
+        );
+        if (s.medicine <= 89) {
+          html('<br><br> Your <strong>Medicine skill (+1)</strong> has increased! ');
+          s.medicine += 1;
+          text(' ');
+        } else {
+          text(' ');
+          t.no = true;
+          text(' ');
+        }
+        text(' ');
+      }
+      text(' ');
+      if (t.ran2 === 14) {
+        text(
+          'Earlier today, a wealthy patient became furious after receiving an unexpectedly large medical bill. You spend nearly half an hour negotiating with the patient and the hospital administration, eventually reaching an agreement that leaves both parties reasonably satisfied. ',
+        );
+        if (s.manipulate <= 79) {
+          html('<br><br> Your <strong>Manipulation skill (+1)</strong> has increased! ');
+          s.manipulate += 1;
+          text(' ');
+        } else {
+          text(' ');
+          t.no = true;
+          text(' ');
+        }
+        text(' ');
+      }
+      text(' ');
+      if (t.ran2 === 15) {
+        text(
+          "Just before the end of your shift, a malfunctioning ventilation system fills part of the surgical department with an unpleasant chemical odor – and it's far from the first time this has happened. You are more or less forced to assist the maintenance staff in identifying the source of the problem, learning a few things about the hospital's aging environmental control systems. ",
+        );
+        if (s.tech <= 79) {
+          html('<br><br> Your <strong>Science skill (+1)</strong> has increased! ');
+          s.tech += 1;
+          text(' ');
+        } else {
+          text(' ');
+          t.no = true;
+          text(' ');
+        }
+        text(' ');
+      }
+      text(' ');
+      if (t.ran2 === 16) {
+        text(
+          'Earlier during the day, you were invited to attend a small gathering of senior physicians discussing medical ethics and the responsibilities of hospital administrators. The conversation gradually develops into a lively debate about everything from the rights of patients to the history of the',
+        );
+        if (s.faction.ikaanos.state === 2) {
+          text(' Bianchi');
+        }
+        text(' Republic. ');
+        if (s.aca <= 79) {
+          html('<br><br> Your <strong>Academics skill (+1)</strong> has increased! ');
+          s.aca += 1;
+          text(' ');
+        } else {
+          text(' ');
+          t.no = true;
+          text(' ');
+        }
+        text(' ');
+      }
+      text(' ');
+      if (t.ran2 === 17) {
+        text(' ');
+        t.ran3 = random(1, 8);
+        text(' ');
+        if (t.ran3 === 1) {
+          text(
+            "As your shift comes to an end, you discover that a junior nurse has accidentally misplaced several important patient records. Rather than reporting the mistake, you help search through the hospital's archives until the documents are recovered. The grateful nurse promises to remember your kindness.",
+          );
+        }
+        text(' ');
+        if (t.ran3 === 2) {
+          text(
+            'Shortly before leaving, a young nurse approaches you in distress and with tears streaming down her face after accidentally administering the wrong medication to a patient. You help her assess the situation and correct the mistake before any serious complications develop. She thanks you repeatedly for your discretion and assistance.',
+          );
+        }
+        text(' ');
+        if (t.ran3 === 3) {
+          text(
+            "Earlier today, a nurse found herself struggling with an unusually demanding noble patient who threatened to have her dismissed over a minor misunderstanding. You intervene and calmly settle the dispute, saving her from a potentially serious complaint. She's visibly relieved and grateful for your support.",
+          );
+        }
+        text(' ');
+        if (t.ran3 === 4) {
+          text(
+            'As your shift draws to a close, you notice a young nurse sitting alone in the staff lounge, visibly upset after receiving harsh criticism from a senior physician. You spend some time reassuring her and offering a few words of encouragement. By the time you leave, her mood has improved considerably.',
+          );
+        }
+        text(' ');
+        if (t.ran3 === 5) {
+          text(
+            'During the afternoon, a nurse accidentally damages an expensive piece of monitoring equipment while moving it between wards. Fearing disciplinary action, she asks for your help. You manage to repair the minor damage and test the device before returning it to service, earning her sincere gratitude.',
+          );
+        }
+        text(' ');
+        if (t.ran3 === 6) {
+          text(
+            'Just before the end of your shift, a nurse asks you to assist with an elderly patient who has repeatedly refused treatment and become increasingly hostile toward the staff. You take a few minutes to speak with the patient and eventually convince them to cooperate. The exhausted nurse thanks you for making her job considerably easier.',
+          );
+        }
+        text(' ');
+        if (t.ran3 === 7) {
+          text(
+            "Earlier today, a junior nurse was assigned an overwhelming amount of paperwork after several colleagues reported in sick. Seeing her struggle to keep up, you offer to help organize the patient reports and complete some of the administrative tasks. She's pleasantly surprised that a physician would take the time to assist her.",
+          );
+        }
+        text(' ');
+        if (t.ran3 === 8) {
+          text(
+            "As you're preparing to leave, a nervous nurse approaches you about a mistake she made while preparing a surgical instrument tray. She fears the missing equipment will be discovered during the next inspection. You help her locate the misplaced instruments and restore the tray to its proper condition, earning a grateful smile.",
+          );
+        }
+        text(' ');
+        addmins(12);
+        text(' ');
+        s.daycount += 2;
+        text(' ');
+        if (s.docnurserep <= 94) {
+          html("<br><br> The Nurses' <strong>Affection (+3)</strong> toward you has increased! ");
+          s.docnurserep = Math.min(100, s.docnurserep + 3);
+          text(' ');
+        }
+        text(' ');
+      }
+      text(' ');
+      if (t.ran2 === 18) {
+        text(
+          'A malfunctioning medical transport trolley causes a minor accident in one of the hospital corridors. You help several attendants move a heavy piece of equipment out of the way before anyone else gets hurt. The unexpected exertion leaves your muscles aching. ',
+        );
+        if (s.masterstrength <= 89) {
+          html('<br><br> Your <strong>STRENGTH (+1)</strong> has increased! ');
+          s.masterstrength += 1;
+          text(' ');
+          s.stampoints -= 5;
+          text(' ');
+        } else {
+          text(' ');
+          t.no = true;
+          text(' ');
+        }
+        text(' ');
+      }
+      text(' ');
+      if (t.ran2 === 19) {
+        text(
+          "Earlier today, you assisted a physician from the Psychiatric Ward who was struggling to communicate with an elderly patient suffering from severe confusion and paranoia. After a lengthy conversation, you manage to gain the patient's trust and help the attending staff complete their examination. ",
+        );
+        if (s.mastercharm <= 89) {
+          html('<br><br> Your <strong>CHARISMA (+1)</strong> has increased! ');
+          s.mastercharm += 1;
+          text(' ');
+        } else {
+          text(' ');
+          t.no = true;
+          text(' ');
+        }
+        text(' ');
+      }
+      text(' ');
+      if (t.ran2 === 20) {
+        html(
+          'Unfortunately, a careless hospital employee accidentally damages an expensive diagnostic instrument while transporting it between departments. The equipment is eventually repaired, but the incident leaves the Internal Medicine Ward with additional maintenance expenses. <br>' +
+            "<br> CHH's Medicine <strong>Condition (-3)</strong> has decreased! ",
+        );
+        s.docward5 = Math.max(0, s.docward5 - 3);
+        text(' ');
+      }
+      text(' ');
+      if (t.ran2 === 98) {
+        html(
+          " Just as you're about to leave the hospital, Chief Medical Officer Safranek emerges from a nearby alcove. He glances around the entrance hall before approaching you with a sly smile. <br>" +
+            '<br><strong>Safranek:</strong> ',
+        );
+        el('em', {}, () => {
+          text('Ah, Doctor ');
+          show(s.pcLastName, '$pcLastName');
+          text(
+            ". Just the man I was hoping to find. Tell me, do you have a little time to spare? There's something rather... interesting I'd like to discuss with you.",
+          );
+        });
+        text(' ');
+      }
+      text(' ');
+    }
+    text('  ');
+    if (t.no === true) {
+      html('<br><br> It was an interesting experience but not enough to increase any skills or attributes. ');
+      if (t.ran2 === 3) {
+        text('The guy was obviously no match for your combat prowess.');
+      }
+      text(' ');
+    }
+    text('  ');
+    if (s.doccouncil === undefined) {
+      s.doccouncil = 6;
+    }
+    text(' ');
+    s.doccouncil -= 1;
+    text(' ');
+    if (s.doccouncil === 0) {
+      html(
+        '<br><br><div class="green">MEDICAL COUNCIL CONVENING!</div><br> A mandatory <strong>' +
+          'Medical Council</strong>' +
+          ' meeting is about to begin in the old Physician Strategy &amp; Evaluation room. Your attendance is required. ',
+      );
+    }
+    text(' ');
+    delete s.docsev;
+    text(' ');
+    delete s.femevent;
+    text(' ');
+    delete s.docevent1;
+    text(' ');
+    delete s.docevent2;
+    text(' ');
+    delete s.docevent3;
+    text(' ');
+    delete s.patname;
+    text(' ');
+    delete s.patname2;
+    text(' ');
+    delete s.patage;
+    text(' ');
+    delete s.sevdisp;
+    text(' ');
+    delete s.mcdocs;
+    text(' ');
+    delete s.skypat;
+    text(' ');
+  }
+  // (the mod's source has a stray `<</if>>` here; SugarCube ignores it, so it is dropped rather than printed)
+  text('  ');
+  if (s.m4scaving === 34) {
+    text(' ');
+    if (s.adpos === 0) {
+      text(' ');
+      t.ran = random(1, 10);
+      html(
+        " After completing your shift, you head to the hospital's council chamber for the Medical Council meeting that is scheduled for today.  <br>" +
+          '<br>' +
+          " The Council, which dates back to the pre-Severance era, is chaired by Medical Director Dr. Edmund Voss and allows the hospital's physicians to discuss and vote on matters concerning departmental budgets, equipment purchases and other administrative decisions. <br>" +
+          '<br>',
+      );
+      if (t.ran === 1) {
+        text(
+          'The chamber is already filling with physicians when you arrive. Dr. Voss sits at the head of the long conference table, reviewing a stack of financial reports while the others exchange quiet remarks.',
+        );
+      }
+      text(' ');
+      if (t.ran === 2) {
+        text(
+          'You find the council chamber unusually crowded. Several senior physicians are engaged in a heated argument over departmental spending, while Dr. Voss waits impatiently for everyone to take their seats.',
+        );
+      }
+      text(' ');
+      if (t.ran === 3) {
+        text(
+          "The meeting begins with Dr. Voss reviewing the hospital's latest financial figures. His expression suggests that the numbers are considerably less encouraging than he had hoped.",
+        );
+      }
+      text(' ');
+      if (t.ran === 4) {
+        text(
+          'You enter the chamber just as Dr. Voss calls the meeting to order. A number of proposals have already been placed before the council, ranging from equipment purchases to changes in hospital staffing.',
+        );
+      }
+      text(' ');
+      if (t.ran === 5) {
+        text(
+          'Several exhausted physicians are already seated around the conference table. Dr. Voss reminds everyone that attendance is mandatory, regardless of how demanding their shifts may have been.',
+        );
+      }
+      text(' ');
+      if (t.ran === 6) {
+        text(
+          "The chamber is filled with the low murmur of conversation. A dispute over the allocation of hospital resources has apparently been brewing for days and tonight's meeting promises to settle the matter through a formal vote.",
+        );
+      }
+      text(' ');
+      if (t.ran === 7) {
+        text(
+          "Dr. Voss greets the assembled physicians with a polite nod before distributing the day's agenda. Expenses, supply shortages and several proposed investments are scheduled for discussion.",
+        );
+      }
+      text(' ');
+      if (t.ran === 8) {
+        text(
+          'You arrive to find Dr. Voss engaged in a tense conversation with two senior surgeons. The discussion ends abruptly when he notices the remaining physicians entering the chamber.',
+        );
+      }
+      text(' ');
+      if (t.ran === 9) {
+        text(
+          "The meeting is already running behind schedule. Dr. Voss appears visibly irritated as he attempts to bring order to a room full of tired physicians, each with their own opinions about the hospital's priorities.",
+        );
+      }
+      text(' ');
+      if (t.ran === 10) {
+        text(
+          "Dr. Voss stands at the head of the table, reviewing several proposals submitted by the hospital's departments. Once everyone is seated, he begins outlining the matters that will be put to a vote.",
+        );
+      }
+      html(
+        '<br><br>' +
+          " After a round of discussions, you move on to the financial spending vote, which'll set CHH's focus for the next couple of weeks. ",
+      );
+      if (s.docmctitle === undefined) {
+        s.docmctitle = 1;
+      }
+      text(' ');
+      if (s.docmctitle === 1 && s.docrep >= 150 && s.docrep <= 299) {
+        text(' ');
+        s.docmctitle = 2;
+        text(' ');
+        t.newtitle = 'Doctor';
+        text(' ');
+      }
+      text(' ');
+      if (s.docmctitle === 2 && s.docrep >= 300 && s.docrep <= 999) {
+        text(' ');
+        s.docmctitle = 3;
+        text(' ');
+        t.newtitle = 'Senior Physician';
+        text(' ');
+      }
+      text(' ');
+      if (s.docmctitle === 3 && s.docrep >= 1000) {
+        text(' ');
+        s.docmctitle = 4;
+        text(' ');
+        t.newtitle = 'Chief Medical Officer';
+        text(' ');
+      }
+      text(' ');
+      if (t.newtitle !== undefined) {
+        html(
+          '<br><br>' +
+            ' In recognition of your contributions to Crystal Hills Hospital, The Council has awarded you a new medical title! <br>' +
+            '<br>',
+        );
+        el('center', {}, () => {
+          html('<strong>NEW TITLE GAINED</strong><br>');
+          el('div', { class: 'tex17px' }, () => {
+            el('strong', {}, () => {
+              show(t.newtitle, '_newtitle');
+            });
+          });
+        });
+        html('<br> Your <strong>Influence (+500)</strong> has increased! ');
+        s.credit += 500;
+        text(' ');
+        s.missiontake = true;
+        text(' ');
+      }
+      text(' ');
+      addhours(1);
+      text(' ');
+      s.daycount += 10;
+      text(' ');
+    }
+    text(' ');
+    if (s.adpos === 1) {
+      s.vote1 = random(0, 14);
+      s.vote2 = random(0, 14);
+      s.vote3 = random(0, 14);
+      s.vote4 = random(0, 14);
+      s.vote5 = random(0, 14);
+      s.vote6 = random(0, 14);
+      if (s.docward1 <= 49) {
+        s.vote1 += 2;
+      }
+      if (s.docward2 <= 49) {
+        s.vote2 += 2;
+      }
+      if (s.docward3 <= 49) {
+        s.vote3 += 2;
+      }
+      if (s.docward4 <= 49) {
+        s.vote4 += 2;
+      }
+      if (s.docward5 <= 49) {
+        s.vote5 += 2;
+      }
+      if (s.docward6 <= 49) {
+        s.vote6 += 2;
+      }
+      if (s.docward1 >= 75) {
+        s.vote1 -= 2;
+      }
+      if (s.docward2 >= 75) {
+        s.vote2 -= 2;
+      }
+      if (s.docward3 >= 75) {
+        s.vote3 -= 2;
+      }
+      if (s.docward4 >= 75) {
+        s.vote4 -= 2;
+      }
+      if (s.docward5 >= 75) {
+        s.vote5 -= 2;
+      }
+      if (s.docward6 >= 75) {
+        s.vote6 -= 2;
+      }
+      if (s.docward1 >= 100) {
+        s.vote1 = 0;
+      }
+      if (s.docward2 >= 100) {
+        s.vote2 = 0;
+      }
+      if (s.docward3 >= 100) {
+        s.vote3 = 0;
+      }
+      if (s.docward4 >= 100) {
+        s.vote4 = 0;
+      }
+      if (s.docward5 >= 100) {
+        s.vote5 = 0;
+      }
+      if (s.docward6 >= 100) {
+        s.vote6 = 0;
+      }
+      t.votepoints = s.docmctitle;
+      t.votepoints *= 2;
+      el('center', {}, () => {
+        el('div', { class: 'tex15px' }, () => {
+          html('<strong>Voting power (you):</strong> ');
+          show(t.votepoints, '_votepoints');
+          text('.');
+        });
+      });
+      html('<br><br>');
+      el('div', { class: 'row' }, () => {
+        el('div', { class: 'resholderbig ulsmall' }, () => {
+          el('center', {}, () => {
+            html('<div class="tex15px uppernocut"><strong>Psychiatric care</strong></div>');
+            if (s.docward1 <= 99) {
+              link('vote', 'M4Scaving', () => {
+                s.vote1 += t.votepoints;
+                s.adpos = 2;
+              });
+            } else {
+              html('<p class="ulsmallused">vote</p>');
+            }
+            html(' <strong>Condition:</strong> ');
+            show(s.docward1, '$docward1');
+            html('/100.<br><strong>Bonus:</strong> ');
+            if (t.caremental >= 1) {
+              el('div', { class: 'green' }, () => {
+                text('+');
+                show(t.caremental, '_caremental');
+                text('.');
+              });
+            } else {
+              text('+0.');
+            }
+            html('<br>');
+          });
+        });
+        el('div', { class: 'resholderbig ulsmall' }, () => {
+          el('center', {}, () => {
+            html('<div class="tex15px uppernocut"><strong>Astrah bots</strong></div>');
+            if (s.docward2 <= 99) {
+              link('vote', 'M4Scaving', () => {
+                s.vote2 += t.votepoints;
+                s.adpos = 2;
+              });
+            } else {
+              html('<p class="ulsmallused">vote</p>');
+            }
+            html(' <strong>Condition:</strong> ');
+            show(s.docward2, '$docward2');
+            html('/100.<br><strong>Bonus:</strong> ');
+            if (t.careastrah >= 1) {
+              el('div', { class: 'green' }, () => {
+                text('+');
+                show(t.careastrah, '_careastrah');
+                text('.');
+              });
+            } else {
+              text('+0.');
+            }
+            html('<br>');
+          });
+        });
+        el('div', { class: 'resholderbig ulsmall' }, () => {
+          el('center', {}, () => {
+            html('<div class="tex15px uppernocut"><strong>surgical ward</strong></div>');
+            if (s.docward3 <= 99) {
+              link('vote', 'M4Scaving', () => {
+                s.vote3 += t.votepoints;
+                s.adpos = 2;
+              });
+            } else {
+              html('<p class="ulsmallused">vote</p>');
+            }
+            html(' <strong>Condition:</strong> ');
+            show(s.docward3, '$docward3');
+            html('/100.<br><strong>Bonus:</strong> ');
+            if (t.caresurg >= 1) {
+              el('div', { class: 'green' }, () => {
+                text('+');
+                show(t.caresurg, '_caresurg');
+                text('.');
+              });
+            } else {
+              text('+0.');
+            }
+            html('<br>');
+          });
+        });
+      });
+      html('<br><br><br>');
+      el('div', { class: 'row' }, () => {
+        el('div', { class: 'resholderbig ulsmall' }, () => {
+          el('center', {}, () => {
+            html('<div class="tex15px uppernocut"><strong>emergency ward</strong></div>');
+            if (s.docward4 <= 99) {
+              link('vote', 'M4Scaving', () => {
+                s.vote4 += t.votepoints;
+                s.adpos = 2;
+              });
+            } else {
+              html('<p class="ulsmallused">vote</p>');
+            }
+            html(' <strong>Condition:</strong> ');
+            show(s.docward4, '$docward4');
+            html('/100.<br><strong>Bonus:</strong> ');
+            if (t.careemerg >= 1) {
+              el('div', { class: 'green' }, () => {
+                text('+');
+                show(t.careemerg, '_careemerg');
+                text('.');
+              });
+            } else {
+              text('+0.');
+            }
+            html('<br>');
+          });
+        });
+        el('div', { class: 'resholderbig ulsmall' }, () => {
+          el('center', {}, () => {
+            html('<div class="tex15px uppernocut"><strong>medicine</strong></div>');
+            if (s.docward5 <= 99) {
+              link('vote', 'M4Scaving', () => {
+                s.vote5 += t.votepoints;
+                s.adpos = 2;
+              });
+            } else {
+              html('<p class="ulsmallused">vote</p>');
+            }
+            html(' <strong>Condition:</strong> ');
+            show(s.docward5, '$docward5');
+            html('/100.<br><strong>Bonus:</strong> ');
+            if (t.caremed >= 1) {
+              el('div', { class: 'green' }, () => {
+                text('+');
+                show(t.caremed, '_caremed');
+                text('.');
+              });
+            } else {
+              text('+0.');
+            }
+            html('<br>');
+          });
+        });
+        el('div', { class: 'resholderbig ulsmall' }, () => {
+          el('center', {}, () => {
+            html('<div class="tex15px uppernocut"><strong>intensive care</strong></div>');
+            if (s.docward6 <= 99) {
+              link('vote', 'M4Scaving', () => {
+                s.vote6 += t.votepoints;
+                s.adpos = 2;
+              });
+            } else {
+              html('<p class="ulsmallused">vote</p>');
+            }
+            html(' <strong>Condition:</strong> ');
+            show(s.docward6, '$docward6');
+            html('/100.<br><strong>Bonus:</strong> ');
+            if (t.careint >= 1) {
+              el('div', { class: 'green' }, () => {
+                text('+');
+                show(t.careint, '_careint');
+                text('.');
+              });
+            } else {
+              text('+0.');
+            }
+            html('<br>');
+          });
+        });
+      });
+    }
+    text(' ');
+    if (s.adpos === 2) {
+      text('  ');
+      addhours(1);
+      text(' ');
+      s.daycount += 10;
+      text(' ');
+      t.ran = random(1, 10);
+      text(' ');
+      if (t.ran === 1) {
+        text(
+          'With the voting concluded, Dr. Voss rises from his chair and presents the final results to the assembled physicians.',
+        );
+      }
+      text(' ');
+      if (t.ran === 2) {
+        text('Dr. Voss reviews the final results before announcing the outcome of the vote to the council.');
+      }
+      text(' ');
+      if (t.ran === 3) {
+        text(
+          "Once all votes have been counted, Dr. Voss steps forward to present the results and confirm the council's decision.",
+        );
+      }
+      text(' ');
+      if (t.ran === 4) {
+        text(
+          'Dr. Voss studies the voting figures for a moment before revealing the results to the gathered physicians.',
+        );
+      }
+      text(' ');
+      if (t.ran === 5) {
+        text(
+          "The voting comes to an end and Dr. Voss proceeds to summarize the outcome and the hospital's new priorities.",
+        );
+      }
+      text(' ');
+      if (t.ran === 6) {
+        text(
+          'As the final votes are registered, Dr. Voss stands and presents the results, presenting which proposal has received the most support.',
+        );
+      }
+      text(' ');
+      if (t.ran === 7) {
+        text(
+          "Dr. Voss collects the voting records and announces the results, bringing the council's lengthy discussion to a close.",
+        );
+      }
+      text(' ');
+      if (t.ran === 8) {
+        text(
+          "The chamber grows quiet as Dr. Voss prepares to present the final tally and the council's chosen investment.",
+        );
+      }
+      text(' ');
+      if (t.ran === 9) {
+        text(
+          'With the votes counted and verified, Dr. Voss formally presents the outcome to the Medical Council of Ikaanos.',
+        );
+      }
+      text(' ');
+      if (t.ran === 10) {
+        text(
+          'Dr. Voss concludes the meeting by presenting the voting results and confirming which hospital department will receive additional resources.',
+        );
+      }
+      html('<br><br>');
+      t.votes = [
+        { id: 1, name: 'Psychiatric Care', votes: s.vote1 },
+        { id: 2, name: 'Astrah Bots', votes: s.vote2 },
+        { id: 3, name: 'Surgical Ward', votes: s.vote3 },
+        { id: 4, name: 'Emergency Ward', votes: s.vote4 },
+        { id: 5, name: 'Internal Medicine', votes: s.vote5 },
+        { id: 6, name: 'Intensive Care', votes: s.vote6 },
+      ];
+      t.votes.sort((a, b) => b.votes - a.votes);
+      t.winner = t.votes[0].id;
+      t.winnername = t.votes[0].name;
+      t.maxvotes = t.votes[0].votes;
+      if (t.winner === 1) {
+        text('     ');
+        s.docward1 = Math.min(100, s.docward1 + 3);
+        text(' ');
+      } else if (t.winner === 2) {
+        text('     ');
+        s.docward2 = Math.min(100, s.docward2 + 3);
+        text(' ');
+      } else if (t.winner === 3) {
+        text('     ');
+        s.docward3 = Math.min(100, s.docward3 + 3);
+        text(' ');
+      } else if (t.winner === 4) {
+        text('     ');
+        s.docward4 = Math.min(100, s.docward4 + 3);
+        text(' ');
+      } else if (t.winner === 5) {
+        text('     ');
+        s.docward5 = Math.min(100, s.docward5 + 3);
+        text(' ');
+      } else if (t.winner === 6) {
+        text('     ');
+        s.docward6 = Math.min(100, s.docward6 + 3);
+        text(' ');
+      }
+      for (t.i = 0; t.i < t.votes.length; t.i++) {
+        t.v = t.votes[t.i];
+        el('div', {}, () => {
+          el('strong', {}, () => {
+            show(t.v.name, '_v.name');
+            text(':');
+          });
+          text(' ');
+          show(t.v.votes, '_v.votes');
+          text(' votes');
+          if (t.i === 0) {
+            html(' <span class="green">(Condition: +3)</span>');
+          }
+        });
+      }
+      html('<br>');
+      t.costi = either(25000, 50000, 65000, 55000, 45000, 60000, 70000);
+      if (t.winner === 2) {
+        t.costi += 15000;
+      }
+      html('<strong>Money (CHH):</strong>');
+      el('div', { class: 'red' }, () => {
+        text('-$');
+        print(setup.formatNumber(t.costi));
+        text('.');
+      });
+      if (t.costi >= 1) {
+        s.doccash -= t.costi;
+      }
+      html('<br><br>');
+      t.ran2 = random(1, 20);
+      s.missiontake = true;
+      s.applaud = true;
+      html('<strong>Dr. Voss:</strong> ');
+      el('em', {}, () => {
+        text(' ');
+        if (t.ran2 === 1) {
+          text("Thank you for attending, colleagues. I believe we've made some progress today.");
+        }
+        text(' ');
+        if (t.ran2 === 2) {
+          text("Very well. That concludes today's meeting. Thank you all for your participation.");
+        }
+        text(' ');
+        if (t.ran2 === 3) {
+          text('The council has made its decision. Let us hope it serves the hospital well.');
+        }
+        text(' ');
+        if (t.ran2 === 4) {
+          text('Thank you, everyone. I trust we can now return our attention to more pressing matters.');
+        }
+        text(' ');
+        if (t.ran2 === 5) {
+          text('A productive meeting, I would say. Your participation is appreciated.');
+        }
+        text(' ');
+        if (t.ran2 === 6) {
+          text("Well, that's another matter settled. Thank you for your time, colleagues.");
+        }
+        text(' ');
+        if (t.ran2 === 7) {
+          text('The administration will take matters from here. You may return to your duties.');
+        }
+        text(' ');
+        if (t.ran2 === 8) {
+          text('I appreciate your cooperation. These decisions are rarely as simple as they appear.');
+        }
+        text(' ');
+        if (t.ran2 === 9) {
+          text("Very good. I believe we've accomplished what we set out to do today.");
+        }
+        text(' ');
+        if (t.ran2 === 10) {
+          text("Thank you for your attendance. I expect we'll have plenty more to discuss next time.");
+        }
+        text(' ');
+        if (t.ran2 === 11) {
+          text("That will be all for today. I appreciate everyone's patience.");
+        }
+        text(' ');
+        if (t.ran2 === 12) {
+          text('Some interesting opinions were raised today. Thank you for your contributions.');
+        }
+        text(' ');
+        if (t.ran2 === 13) {
+          text("The matter is settled, then. Let's hope our judgment proves sound.");
+        }
+        text(' ');
+        if (t.ran2 === 14) {
+          text('Excellent. I see no reason to keep you here any longer. Meeting adjourned.');
+        }
+        text(' ');
+        if (t.ran2 === 15) {
+          text('Thank you, colleagues. Your continued commitment to this institution is appreciated.');
+        }
+        text(' ');
+        if (t.ran2 === 16) {
+          text("Well, we can't please everyone. Nevertheless, I appreciate your participation.");
+        }
+        text(' ');
+        if (t.ran2 === 17) {
+          text('That concludes our business. I wish you all a pleasant remainder of the day.');
+        }
+        text(' ');
+        if (t.ran2 === 18) {
+          text("Good. Another decision behind us. Let's get back to running this hospital.");
+        }
+        text(' ');
+        if (t.ran2 === 19) {
+          text('I trust everyone understands the importance of these meetings. Thank you for attending.');
+        }
+        text(' ');
+        if (t.ran2 === 20) {
+          text("Very well, gentlemen. We've taken enough of each other's time for one day.");
+        }
+        text(' ');
+      });
+      text(' ');
+      s.doccouncil = random(15, 18);
+      text(' ');
+      delete s.vote1;
+      text(' ');
+      delete s.vote2;
+      text(' ');
+      delete s.vote3;
+      text(' ');
+      delete s.vote4;
+      text(' ');
+      delete s.vote5;
+      text(' ');
+      delete s.vote6;
+      text(' ');
+    }
+    text(' ');
+  }
+  text(' ');
+  if (s.m4scaving === 35) {
+    text(' ');
+    if (s.adpos === 0) {
+      text(' ');
+      s.dooropen2 = true;
+      html(
+        " After entering the main building, Dr. Safranek leads you away from the hospital's large corridors and down a narrow service passage. After making sure nobody is following, he unlocks an unmarked door and gestures for you to enter. <br>" +
+          '<br>' +
+          ' Beyond it, a steep staircase descends into a poorly lit tunnel beneath the hospital. The air grows noticeably cooler as you follow him through the underground passage, your footsteps echoing against the concrete walls. <br>' +
+          '<br><strong>Dr. Safranek:</strong> ',
+      );
+      el('em', {}, () => {
+        text('Not many people know about this place, Doctor ');
+        show(s.pcLastName, '$pcLastName');
+        text(". I prefer to keep it that way. It's where I… conduct most of my research.");
+      });
+      html(
+        '<br><br>' +
+          ' After a short walk, you arrive at a surprisingly comfortable underground chamber. The room is furnished with several leather sofas; a large wooden desk and a cabinet stocked with expensive liquor. <br>' +
+          '<br>' +
+          ' What catches your attention, however, is a heavy metal door occupying the far wall. A large circular wheel is mounted at its center, resembling the pressure doors found aboard old naval vessels. There are no windows - and the thick steel frame suggests that whatever lies beyond is meant to remain securely locked away. <br>' +
+          '<br> Dr. Safranek notices your interest but offers no explanation. <br><br><strong>' +
+          'Dr. Safranek:</strong> <em>Please, have a seat. Make yourself comfortable.</em><br><br>' +
+          ' He gestures toward one of the sofas before crossing to the liquor cabinet, where he takes out an amber-colored bottle of whiskey. <br>' +
+          '<br><strong>Safranek:</strong> <em>' +
+          'Good stuff, this. Cost me a small fortune. Not something I usually share with my colleagues. 30 years old. Crafted in a small hamlet outside Lake City.</em>' +
+          '<br><br>' +
+          ' He hands you a glass before settling into the sofa opposite yours. For a moment, he simply studies you while taking a slow sip of his drink. <br>' +
+          '<br><strong>Safranek:</strong> <em>' +
+          "You know, Doctor, I've been watching your progress at Crystal Heights Hospital. Interesting career you've made for yourself.</em>" +
+          '<br><br> He leans back, resting his glass against the armrest. <br><br><strong>Safranek:</strong> ',
+      );
+      el('em', {}, () => {
+        text('Tell me something, Dr. ');
+        show(s.pcLastName, '$pcLastName');
+        text(
+          '. What do you actually think of your work here? The patients, the operations, the endless demands... all of it. Are you enjoying yourself?',
+        );
+      });
+      text(' ');
+    }
+    text(' ');
+    if (s.adpos === 1) {
+      html(
+        " You take a sip of your whiskey before answering Safranek's question. <br><br><strong>You:</strong>" +
+          ' <em>' +
+          "I actually enjoy it. The work is interesting and there's always something new to deal with. I feel like I'm making a difference here.</em>" +
+          '<br><br> Safranek nods and smiles. <br><br><strong>Safranek:</strong> <em>' +
+          "Good, good. That's what I like to hear, Doctor. A man who takes pleasure in his profession. Very important.</em>" +
+          '<br><br> Dr. Safranek takes another sip of his whiskey before leaning forward. <br><br><strong>' +
+          'Dr. Safranek:</strong> <em>' +
+          'And what about research? Have you made any noteworthy contributions to medical science during your time here?</em>' +
+          '<br><br>',
+      );
+      if (s.resetot <= 2 || s.resetot === undefined) {
+        html(
+          ' <strong>You:</strong> <em>' +
+            "Nothing particularly important so far. I've looked into a few things, but I haven't produced much worth mentioning.</em>" +
+            '<br><br><strong>Dr. Safranek:</strong> <em>' +
+            "Ah, well. Research isn't for everyone. Some physicians are better suited to practical work.</em> ",
+        );
+      } else if (s.resetot >= 3 && s.resetot <= 5) {
+        html(
+          ' <strong>You:</strong> <em>' +
+            "I've conducted a few research projects, actually. Some of them have produced rather promising results.</em>" +
+            '<br><br><strong>Dr. Safranek:</strong> <em>' +
+            "Indeed? Good to hear. It's always encouraging to see physicians taking an interest in advancing our knowledge.</em>" +
+            ' ',
+        );
+      } else if (s.resetot >= 6) {
+        html(
+          ' <strong>You:</strong> <em>' +
+            "Quite a lot, actually. I've completed several research projects and made some important discoveries along the way.</em>" +
+            '<br><br><strong>Dr. Safranek:</strong> <em>' +
+            "Yes, I've heard about your work. Quite impressive, Doctor. You seem to have a talent for pushing the boundaries of medical science.</em>" +
+            ' ',
+        );
+      }
+      text(' ');
+    }
+    text(' ');
+    if (s.adpos === 2) {
+      html(
+        ' <strong>You:</strong> <em>' +
+          'Not particularly. The hours are long, the patients never stop coming and half the hospital seems to be falling apart.</em>' +
+          '<br><br> Dr. Safranek takes a sip of his whiskey. <br><br><strong>Dr. Safranek:</strong> <em>' +
+          'Perhaps research would suit you better, then? Have you tried your hand at that? Would get you far away from the deplorable corridors of the CHH.</em>' +
+          '<br><br><strong>You:</strong> <em>' +
+          "I have, but research isn't going to fix this hospital. We need better equipment, more staff and proper funding.</em>" +
+          '<br><br><strong>Dr. Safranek:</strong> <em>' +
+          'Heh. You certainly have a point there, Doctor. Unfortunately, those things are easier said than done.</em>' +
+          ' ',
+      );
+    }
+    text(' ');
+    if (s.adpos === 3) {
+      html(
+        ' Dr. Safranek takes another sip of his whiskey, studying you for a moment before continuing. <br>' +
+          '<br><strong>Dr. Safranek:</strong> <em>' +
+          "As it happens, I've been conducting some research of my own. A rather interesting project involving patients from our psychiatric ward. I've reached a point where I need to expand my test group, and you came to mind.</em>" +
+          '<br><br> He sets his glass down before continuing. <br><br><strong>Dr. Safranek:</strong> <em>' +
+          '(Faint smile) Given the nature of your household, and certain... tastes of yours, I believe you might be particularly well suited to assist me.</em>' +
+          '<br><br><strong>You:</strong> <em>Tastes? What exactly are you implying, Doctor?</em><br><br>' +
+          ' Dr. Safranek chuckles quietly. <br><br><strong>Dr. Safranek:</strong> ',
+      );
+      el('em', {}, () => {
+        text('Oh, come now, ');
+        show(s.pcLastName, '$pcLastName');
+        text(
+          ". We've both spent time at The Velvet Room. And from what I understand, you've made quite a name for yourself there.",
+        );
+      });
+      html(
+        '<br><br> He takes another sip of his whiskey, looking rather pleased with himself. <br><br><strong>' +
+          'Dr. Safranek:</strong> <em>' +
+          "Don't look so surprised. I have my connections. And I assure you, I'm not one to judge a man's private interests. I've been there for completely different reasons, however, but that's another story.</em>" +
+          '<br><br><em>Mind if I show you?</em><br><br>' +
+          ' Dr. Safranek rises from the sofa and gestures toward the heavy metal door behind him. ',
+      );
+    }
+    text(' ');
+    if (s.adpos === 4) {
+      text(' ');
+      s.manhole = true;
+      text(' ');
+      s.music = 15;
+      text(' ');
+      s.break = true;
+      html(
+        ' Dr. Safranek approaches the heavy metal door at the far end of the chamber. He brings out a key, unlocks the mechanism and turns the large steel wheel several times before pulling the door open. <br>' +
+          '<br><strong>Dr. Safranek:</strong> <em>Come along, Doctor.</em><br><br>' +
+          " You follow him into another underground chamber that's very similar to the one you came from - but there's one big difference. <br>" +
+          '<br>' +
+          ' Four naked girls are tied up in constraints attached to a large metal bar that runs through the room. The women are blindfolded and seem to be completely unaware of their surroundings. Some of them are awake, however, judging from their faint motions and mumblings. <br>' +
+          '<br><strong>Dr. Safranek:</strong> <em>' +
+          'These four ladies are part of my research. All suffered from serious psychiatric conditions. Severe depression, mental instability, and, in some cases, outright insanity.</em>' +
+          '<br><br>' +
+          " He approaches one of the girls and briefly examines some sort of device attached to a sturdy metal hook that's inserted into her anus. <br>" +
+          '<br><strong>Dr. Safranek:</strong> <em>' +
+          "They all consented to participate in an experimental treatment program I've been developing. Rather unconventional methods, I admit, but the results have been promising.</em>" +
+          '<br><br><em>' +
+          'The treatment combines carefully administered electrical stimulation with certain native Raanic drugs. After much trial and error, these methods have shown remarkable effects on the human nervous system, particularly when used together. <br>' +
+          '<br>' +
+          " Just a few months ago, I stumbled upon something rather extraordinary. During a routine experiment, my equipment began registering unusual patterns of neural activity. Signals that shouldn't have been possible, at least according to our current understanding of the human brain. This led me to begin experimenting with different combinations of native drugs, including several compounds that have never been properly studied. And that's when things became truly interesting. <br>" +
+          '<br>' +
+          ' Some patients started displaying remarkable improvements in memory, awareness and cognitive ability. Others developed... rather unusual changes in personality and behavior. One woman even appeared to lose her sense of fear entirely. <br>' +
+          '<br>' +
+          " The strangest part, however, was that these changes sometimes persisted long after the drugs had left their systems. Whatever I had discovered, it wasn't simply a temporary chemical reaction. I'm still trying to understand exactly what's happening but I believe I've stumbled upon something far more significant than a treatment for psychiatric disorders. <br>" +
+          '<br>' +
+          " One of the subjects, a young woman named Jolene, has also developed persistent auditory hallucinations since undergoing treatment. Even more fascinating are the abnormalities in her blood chemistry, which have remained UNCHANGED despite several weeks without medication. I have yet to determine what caused these effects, or whether they are permanent. But it's astonishing… We're not merely observing changes in psychological behavior. We're seeing measurable, lasting changes to the human body itself!</em>" +
+          '<br><br> He turns toward you with a small smile. <br><br><strong>Dr. Safranek:</strong> <em>' +
+          "Naturally, the Medical Council would have a few objections to my methods. That's why I prefer to conduct these experiments somewhere a little more private.</em>" +
+          ' ',
+      );
+    }
+    text(' ');
+    if (s.adpos === 5) {
+      html(
+        ' Dr. Safranek gestures for you to follow him as he places himself directly behind one of the other girls. <br>' +
+          '<br><strong>Dr. Safranek:</strong> <em>' +
+          "Don't worry, they can't hear us. Their ears are plugged and they're all under the influence of sedative drugs. </em>" +
+          '<br><br>' +
+          " He points to the anal hook that's deeply inserted into the girl's rectum. You notice how there's a small, rectangular gadget attached to the top of the hook. <br>" +
+          '<br><strong>Dr. Safranek:</strong> <em>' +
+          "I'm using targeted electrical stimulation of the supralevator space and levator ani muscle. These parts are subjected to carefully tuned and controlled alternating-current waveforms. This, combined with administered sedatives and other Raanic compounds, has produced these astonishing neurological and behavioral results.</em>" +
+          '<br><br><em>' +
+          'All girls undergo treatment sessions lasting between 24 and 36 hours, depending on their physical condition and tolerance. Throughout each session, they receive continuous electrical stimulation alongside carefully regulated doses of sedatives or stimulants. Once a session is completed, they are given an extended recovery period before the next session starts.</em>' +
+          '  ',
+      );
+    }
+    text(' ');
+    if (s.adpos === 6) {
+      html(
+        ' <strong>You:</strong> <em>' +
+          "All right, Doctor. I'm interested. I have a few… people in my household who might be suitable for your experiments.</em>" +
+          '<br><br> Dr. Safranek smiles and walks over to a nearby cabinet, retrieving a small metal case. <br>' +
+          '<br><strong>Dr. Safranek:</strong> <em>' +
+          "Excellent, Doctor. I had a feeling you'd appreciate the possibilities. Here, take this. It's a portable electro-stimulation device I've modified specifically for my research.</em>" +
+          '<br><br>' +
+          ' He opens the case, revealing a compact instrument fitted with several electrodes, adjustable controls and a small, monochrome monitoring display. <br>' +
+          '<br><strong>Dr. Safranek:</strong> <em>' +
+          "It isn't quite as sophisticated as the equipment I have here, but it'll serve our purposes. You'll also find a set of instructions and a recording module. I want you to document any unusual responses during the trials. The actual data is stored in the device so your main focus should be on actually using it. It's also powered by a small energy cell so you don't have to plug it into the electrical grid.</em>" +
+          '<br><br><strong>You:</strong> <em>And what exactly are you expecting me to discover?</em><br><br>' +
+          '<strong>Dr. Safranek:</strong> <em>' +
+          "That's precisely what we're trying to establish, Doctor. Changes in behavior, emotional responses, unusual neurological activity... Anything that falls outside the expected results.</em>" +
+          '<br><br>' +
+          " You examine the device for a moment before closing the case. Dr. Safranek nods and walks over to one of the younger-looking women and removes a rope that's been firmly tied around her crotch.   <br>" +
+          '<br><strong>Dr. Safranek:</strong> <em>' +
+          "This is Jolene, the girl I was talking about. It's time to hook her. Hold on a minute.</em><br><br>" +
+          '<strong>You:</strong> <em>' +
+          "(Smile and faint laugh) There's something else I've been wondering about. You have four women down here, completely isolated from the rest of the hospital, naked and tied up. Aren't you ever tempted to get... personally involved with your patients?</em>" +
+          '<br><br>' +
+          " Dr. Safranek raises an eyebrow as he slides a lubricated hook into Jolene's anus, looking almost offended by the suggestion. <br>" +
+          '<br><strong>Dr. Safranek:</strong> ',
+      );
+      el('em', {}, () => {
+        text("Sexually, you mean? Good Moons, no. I don't touch these women in that manner, ");
+        show(s.pcLastName, '$pcLastName');
+        html(
+          ". That would be highly unprofessional. They're my patients and research subjects, nothing more. <br>" +
+            '<br>' +
+            ' Whatever my private interests may be, I know perfectly well where to draw the line in my professional work. I expect you to exercise the same restraint during your own trials. ',
+        );
+      });
+      html(
+        '<br><br> He gestures toward the metal case in your hands. <br><br><strong>Dr. Safranek:</strong>' +
+          ' <em>' +
+          'Now then, keep me informed of your findings. If my suspicions are correct, we may be looking at something quite extraordinary.  <br>' +
+          '<br>' +
+          " Return here once the device's memory is full. Depending on how frequently you conduct your experiments, that could take anywhere from a few days to several weeks. I'll compensate you generously for the data you collect and once our research is complete, the device is yours to keep.</em>" +
+          '<br><br><strong>Electro-Neural Stimulator Module added to Inventory!</strong><br><br>',
+      );
+      t.questname = 'The Experiment';
+      include('QuestStart');
+      text(' ');
+      if (s.ownelstim === undefined) {
+        s.ownelstim = 0;
+      }
+      text(' ');
+      s.ownelstim += 1;
+      text(' ');
+      s.quest_safranek = 2;
+      text(' ');
+    }
+    text(' ');
+    if (s.adpos === 7) {
+      html(
+        ' You shake your head, looking around the chamber and its four helpless occupants with growing disgust. <br>' +
+          '<br><strong>You:</strong> <em>' +
+          "No. I'm not getting involved in this, Doctor. Whatever you call it, this research is perverted and wrong. These women need proper medical care, not your twisted experiments.</em>" +
+          "<br><br> Dr. Safranek's smile slowly fades. <br><br><strong>Dr. Safranek:</strong> ",
+      );
+      el('em', {}, () => {
+        text('Now, now, Doctor ');
+        show(s.pcLastName, '$pcLastName');
+        text(
+          " There's no need to become emotional. These women volunteered for treatment with signed documents - and I assure you that everything I've done has been in the interest of medical science.",
+        );
+      });
+      html(
+        '<br><br><strong>You:</strong> <em>' +
+          "I don't care what excuses you have. I'm seriously considering reporting this entire operation to the Medical Council.</em>" +
+          '<br><br><strong>Dr. Safranek:</strong> <em>' +
+          "(Angry stare) I'd advise you to think very carefully before making such accusations, Doctor. I've spent decades building my reputation at this hospital. Do you really want to start a war against a Chief Medical Officer? I am also very well aware of what you and the Velvet Room's proprietor did to that poor, young girl in the basement. Several members of our faculty would never turn a blind eye to that.</em>" +
+          '<br><br> He walks toward the heavy metal door and begins turning its wheel. <br><br><strong>' +
+          'Dr. Safranek:</strong> <em>' +
+          "Clearly, I misjudged you. A pity. I thought you were a man capable of appreciating unconventional research. Now, if you'll excuse me, I believe our conversation is finished.</em>" +
+          '<br><br>' +
+          ' You follow him out of the chamber, leaving the four women behind. Dr. Safranek says nothing further as he escorts you back through the underground tunnel. <br>' +
+          '<br><strong>CITY EFFECT!</strong><br><strong>Corruption:</strong><div class="red">-1.</div>',
+      );
+      s.faction.ikaanos.corruption -= 1;
+      s.missiontake = true;
+      s.quest_safranek = 99;
+    }
+    text(' ');
+  }
+  text(' ');
+  if (s.m4scaving === 36) {
+    text(' ');
+    if (s.adpos === 0) {
+      html(
+        " With the memory of Dr. Safranek's experimental device finally full, you decide it's time to deliver the collected research data. <br>" +
+          '<br>',
+      );
+      t.ran = random(1, 5);
+      if (t.ran === 1) {
+        text(
+          'You spend several minutes searching the hospital corridors before finally finding Dr. Safranek in his office, reviewing a stack of medical reports. He looks up as you enter, immediately noticing the familiar device in your possession.',
+        );
+      }
+      text(' ');
+      if (t.ran === 2) {
+        text(
+          'After asking a few nurses about his whereabouts, you eventually locate Dr. Safranek in the surgical department. He finishes a brief conversation with a colleague before turning his attention to you.',
+        );
+      }
+      text(' ');
+      if (t.ran === 3) {
+        text(
+          "You find Dr. Safranek in the Doctor's lounge upstairs, where he's enjoying a cup of coffee while reading through some paperwork. His expression brightens when he notices the metal case you're carrying.",
+        );
+      }
+      text(' ');
+      if (t.ran === 4) {
+        text(
+          "It takes some searching, but you eventually spot Dr. Safranek leaving one of the hospital's examination rooms. He recognizes you immediately and approaches with a curious expression.",
+        );
+      }
+      text(' ');
+      if (t.ran === 5) {
+        text(
+          'You locate Dr. Safranek in a quiet administrative office, discussing departmental expenses with another senior physician. Once the conversation ends, he invites you inside.',
+        );
+      }
+      html('<br><br><strong>Dr. Safranek:</strong> ');
+      el('em', {}, () => {
+        text('Ah, Doctor ');
+        show(s.pcLastName, '$pcLastName');
+        text(
+          "! Back already? I take it you've made some progress with our…(lowers his voice) little research project?",
+        );
+      });
+      html(
+        '<br><br><strong>You:</strong> <em>' +
+          "I've filled the device's memory, just as you requested. I thought you'd want to examine the results.</em>" +
+          "<br><br> Dr. Safranek's face lights up with interest. <br><br><strong>Dr. Safranek:</strong> <em>" +
+          "Excellent! Most excellent. I've been quite eager to see what you've managed to collect. Come along, we'll discuss this down in my own research room.</em>" +
+          '<br><br> He glances around before gesturing for you to follow him. <br><br>' +
+          ' Dr. Safranek leads you away from the busier hospital corridors and toward the same secluded passage you visited earlier. He unlocks the unmarked service door, and the two of you descend the familiar staircase into the underground tunnel. <br>' +
+          '<br><strong>Dr. Safranek:</strong> <em>' +
+          "I trust you've kept our arrangement to yourself? Some of our colleagues have rather narrow views when it comes to experimental medicine.</em>" +
+          '<br><br><strong>You:</strong> <em>Nobody knows about our arrangement, Doctor.</em><br><br><strong>' +
+          'Dr. Safranek:</strong> <em>Good, good. Discretion is terribly important in these matters.</em><br>' +
+          '<br>' +
+          ' After a short walk, you arrive at the underground chamber. Everything appears much as you remember it: the leather armchairs, expensive liquor cabinet, and the imposing steel door at the far end, complete with its large circular locking wheel. <br>' +
+          "<br><strong>Dr. Safranek:</strong> <em>Let's step inside.</em> ",
+      );
+    }
+    text(' ');
+    if (s.adpos === 1) {
+      text(' ');
+      s.dooropen2 = true;
+      html(
+        ' Dr. Safranek unlocks the heavy metal door and turns its large steel wheel before pushing it open. You follow him into the familiar research chamber, immediately noticing that several things have changed since your last visit. <br>' +
+          '<br>' +
+          ' Two young women are currently suspended from the ceiling. Both appear surprisingly content, judging from their pleasant moans and churning bodies.  <br>' +
+          '<br>' +
+          ' Further down the chamber, a third woman sits quietly on the edge of a bed, looking around with a peaceful, somewhat absent expression. <br>' +
+          '<br>' +
+          ' Dr. Safranek approaches one of the suspended women, a petite Japanese woman with delicate features and straight black hair. <br>' +
+          '<br><strong>Dr. Safranek:</strong> <em>' +
+          "Let me introduce you to Yui Nakamura. A rather remarkable case. The girl's father brought her here just over a week ago, practically begging me to help his daughter.</em>" +
+          '<br><br> He gestures toward the young woman, who seems completely absent and unaware that two ',
+      );
+      if (s.masterage >= 40) {
+        text('elderly');
+      }
+      html(
+        ' men are currently observing her helpless, naked body. <br><br><strong>Dr. Safranek:</strong> <em>' +
+          "Severe depression, accompanied by almost complete social withdrawal. She had barely left her bedroom in years. There's an old Hakusani term for this particular pattern of behavior... hikikomori.</em>" +
+          ' ',
+      );
+    }
+    text(' ');
+    if (s.adpos === 2) {
+      text(' ');
+      if (s.effect === true) {
+        text(' ');
+        s.goodhack = true;
+        text(' ');
+        audio('femaleorg2', 'play');
+        text(' ');
+      }
+      html(
+        " The Doctor adjusts the controls on the device attached to the girl's anal hook, dialing it up a notch. <br>" +
+          '<br>' +
+          " You immediately hear the all-too-familiar hum of the ENS Module's strongest setting. After a couple of seconds, the girl responds to the sudden change of stimuli by churning her body and moving her hips from side to side. <br>" +
+          '<br><strong>Dr. Safranek:</strong> <em>' +
+          "Yui's father had spent a considerable fortune on conventional treatments, none of which produced any lasting improvement. When she arrived here, she could hardly maintain a conversation, let alone look another person in the eye. <br>" +
+          '<br>' +
+          " Now, she's eating properly, sleeping soundly and even expressing an interest in social interaction when not subjected to the ENS. Quite extraordinary, considering she's only undergone a handful of sessions. <br>" +
+          '<br>' +
+          " Of course, there are a few peculiarities. Her neurological readings remain highly unusual, and she's developed a rather persistent sense of euphoria. Whether that's a temporary effect of the treatment or something more permanent remains to be seen. <br>" +
+          '<br> Anyway… About that data.</em> ',
+      );
+    }
+    text(' ');
+    if (s.adpos === 3) {
+      html(
+        " You retrieve Dr. Safranek's experimental device from the metal case and hand it over to him. <br>" +
+          '<br><strong>You:</strong> <em>There you go, Doctor. I hope you find something useful in there.</em>' +
+          "<br><br><strong>Dr. Safranek:</strong> <em>Excellent. Let's have a quick look, shall we?</em><br>" +
+          '<br>' +
+          ' Dr. Safranek connects the device to a sturdy, portable computer resting on a nearby desk. A series of readings and diagrams appear on the screen as the collected data is transferred. <br>' +
+          '<br> He spends a minute scrolling through the results, occasionally nodding to himself. <br><br>' +
+          '<strong>Dr. Safranek:</strong> <em>' +
+          "Very good. The recordings appear complete and the neurological readings are certainly interesting. I'll need to examine everything in greater detail later, of course, but you've done precisely what I asked.</em>" +
+          '<br><br>' +
+          ' He disconnects the device and places it beside the computer before opening a small drawer. <br><br>' +
+          '<strong>Dr. Safranek:</strong> <em>' +
+          "Now, about your compensation. A deal is a deal, Doctor. You've earned every dollar.</em><br><br>" +
+          ' The Doctor moves over to a nearby cabinet and retrieves a bundle of papers. <br><br><strong>' +
+          'Dr. Safranek:</strong> <em>' +
+          'Here\'s a bunch of old, but still valid bank cheques. A pleasure doing business with you, Doctor, if "business" is the right word for it (smiles). Oh, and as I mentioned earlier, feel free to keep the device. Let me know if you make any interesting observations.</em>' +
+          '<br><br><strong>$15,000 added to Inventory!</strong><br><br><div class="green">' +
+          "NEW EFFECT: DR. SAFRANEK'S FRIEND!</div><br> Your <strong>Medical Faculty Reputation (+75)</strong>" +
+          ' has increased! <br><br><br>',
+      );
+      include('MissionComp');
+      text(' ');
+      s.cash += 15000;
+      text(' ');
+      s.docrep += 75;
+      text(' ');
+      s.quest_safranek = 21;
+      text(' ');
+    }
+    text(' ');
+    if (s.adpos === 4) {
+      html(
+        ' You glance toward the young woman sitting quietly on the bed at the far end of the chamber. <br>' +
+          '<br><strong>You:</strong> <em>Doctor, would you mind if I had a word with that girl over there?</em>' +
+          '<br><br> Dr. Safranek follows your gaze and gives a casual shrug. <br><br><strong>' +
+          'Dr. Safranek:</strong> <em>' +
+          "Oh, Jolene? By all means, go ahead. She's preparing for another 24-hour treatment session, but I'm sure she can spare a few minutes for a conversation.</em>" +
+          '<br><br>' +
+          ' You approach Jolene, who is sitting on the edge of her bed with her hands resting loosely in her lap. She looks up at you with tired eyes and a faint, almost euphoric smile. <br>' +
+          '<br><strong>You:</strong> ',
+      );
+      el('em', {}, () => {
+        text("Hello, Jolene. I'm Doctor ");
+        show(s.pcLastName, '$pcLastName');
+        text(". Dr. Safranek tells me you've been undergoing some unusual treatments. How are you feeling?");
+      });
+      html(
+        '<br><br><strong>Jolene:</strong> <em>' +
+          "(Smiles faintly)… Oh… Hello, Doctor. I'm… I'm good. So good… (Long pause)… Everything's beautiful now.</em>" +
+          '<br><br><strong>You:</strong> <em>' +
+          'Beautiful? What do you mean? Does the electrical stimulation ever make you uncomfortable? Do you feel exposed or… abused during these sessions?</em>' +
+          '<br><br><strong>Jolene:</strong> <em>' +
+          "(Shakes her head slowly)… No… No, no… It's heaven… Mmm… Warm… So warm… (Closes her eyes)… I don't want it to stop. It has shown me so much.</em>" +
+          '<br><br> Doctor Safranek throws the two of you a gaze and says: <br><br><em>' +
+          "She's still under the influence of strong hallucinogenic drugs. She might be a bit incoherent.</em>" +
+          '<br><br><strong>You:</strong> <em>' +
+          '(Nod at Dr. Safranek, short pause) What exactly do you experience when the treatment begins?</em>' +
+          '<br><br><strong>Jolene:</strong> <em>' +
+          "(Whispers and smiles)… The walls, they go away… And I'm… swimming… (Long pause)… Through the black waters… Cities underneath… So many towers… It's beautiful, Doctor.</em>" +
+          '<br><br><strong>You:</strong> <em>Cities? Underwater?</em><br><br><strong>Jolene:</strong> <em>' +
+          '(Nods slowly)… Yes… Stone towers… No people… Only… (Long pause)… Something moving… Between them… Big… So big… So beautiful.</em>' +
+          '<br><br> She stares at the floor, her lips moving silently for several seconds. <br><br><strong>' +
+          "Jolene:</strong> <em>(Whispers)… The windows… They're watching… Mmm… No… Not windows… Eyes…</em><br>" +
+          '<br><strong>You:</strong> <em>' +
+          'Are these hallucinations? Do you see them only during treatment, or afterward as well?</em><br><br>' +
+          '<strong>Jolene:</strong> <em>' +
+          'After… Sometimes… (Rubs her forehead)… They whisper… Beneath the stone… Beyond the great doors.</em>' +
+          '<br><br><strong>You:</strong> <em>Who whispers, Jolene? Can you describe the voices?</em><br><br>' +
+          '<strong>Jolene:</strong> <em>' +
+          "(Long pause)… I don't… know… Not people… Not words… (Whispers)… It's more like singing. Like singing sirens.</em>" +
+          '<br><br> She suddenly smiles, seemingly forgetting what she was trying to explain. <br><br><strong>' +
+          'Jolene:</strong> <em>' +
+          'And the stars, Doctor… Ohhh… (Closes her eyes)… I fly… So far away sometimes… Past the moons… Past and sometimes through the broken ring…</em>' +
+          '<br><br><strong>You:</strong> <em>' +
+          'You travel through space in these visions? What do you see out there?</em><br><br><strong>' +
+          'Jolene:</strong> <em>' +
+          '(Breathes slowly)… Cities… Again… Old… So old… (Long pause)… Something sleeping… Inside… Waiting… Blinking lights, control boards… Electricity running through me…</em>' +
+          "<br><br><strong>You:</strong> <em>They're waiting for what?</em><br><br>" +
+          ' Jolene raises her head and stares at you with an oddly vacant expression. <br><br><strong>' +
+          "Jolene:</strong> <em>(Whispers)… Us… Maybe… (Long pause)… Or… We're waiting for them…</em><br><br>" +
+          '<strong>You:</strong> <em>Who are "them"?</em><br><br><strong>Jolene:</strong> <em>' +
+          "(Confused)… Who…? I… (Shakes her head)… Don't know… So many voices and so much singing… Mmm… All together…</em>" +
+          '<br><br><strong>You:</strong> <em>' +
+          "Doesn't any of this frighten you? Dr. Safranek mentioned that you started hearing voices after the treatments began.</em>" +
+          '<br><br><strong>Jolene:</strong> <em>' +
+          "(Smiles dreamily)… No, I don't have any fear… Not anymore… No sadness… (Long pause)… I used to cry… Every day… Now… Nothing hurts… Especially not after I go under (nods at the two hanging girls).</em>" +
+          '<br><br><strong>You:</strong> <em>' +
+          "But do you actually want to continue? You're free to refuse these treatments, Jolene.</em><br><br>" +
+          '<strong>Jolene:</strong> <em>' +
+          "(Nods eagerly)… Yes… (Looks at Dr. Safranek) Please… I want to go back… (Whispers)… The deep places… The stars… It's all… connected… To me…</em>" +
+          '<br><br> She lowers her voice until you can barely hear her. <br><br>',
+      );
+      if (s.mcjew === 'necklace5') {
+        html(
+          ' Then, suddenly, her eyes focus on your embryl necklace. Her dreamy smile disappears, replaced by an expression of unmistakable disgust. <br>' +
+            '<br><strong>Jolene:</strong> <em>' +
+            '(Recoils slightly)… No… That… (Whispers)… Red… The chains… No… No…</em><br><br>' +
+            ' She turns her head away, her face twisting with revulsion. When you attempt to speak to the young girl again, she refuses to answer, sitting perfectly still with her eyes fixed on the floor. ',
+        );
+      } else {
+        html(
+          ' <strong>Jolene:</strong> <em>' +
+            "The stone… Under the sea… (Long pause)… It's cracking… Something… Something remembers…</em><br><br>" +
+            '<strong>You:</strong> <em>What remembers?</em><br><br><strong>Jolene:</strong> <em>' +
+            '(Stares blankly)… Mmm… (Long pause)… I forgot…</em><br><br>' +
+            ' She begins quietly humming before looking up with another faint smile, almost completely lost in herself. ',
+        );
+      }
+      html(
+        '<br><br>' +
+          ' You thank Jolene for speaking with you. She barely acknowledges your departure, remaining seated on the bed with her eyes half-closed, whispering something you cannot quite make out. <br>' +
+          '<br>' +
+          ' As you walk away, you find yourself wondering whether her strange experiences are merely drug-induced hallucinations or something far more troubling. <br>' +
+          '<br> Your <strong>Occult skill (+1)</strong> has increased! ',
+      );
+      s.occult += 1;
+      text(' ');
+      s.quest_safranek = 22;
+      text(' ');
+    }
+    text(' ');
+  }
+  text(' ');
+  if (s.m4scaving === 37) {
+    text(' ');
+    t.ran = random(1, 10);
+    text(' ');
+    t.ran2 = random(1, 10);
+    text(' ');
+    if (s.docrep === undefined) {
+      t.title = 'Adventurer';
+    }
+    text(' ');
+    if (s.credit >= 25000) {
+      t.title = s.mctitle;
+    }
+    text(' ');
+    if (s.docrep >= 10) {
+      t.title = 'Doctor';
+    }
+    text(' ');
+    if (s.adpos === 0) {
+      text(' ');
+      if (s.docscavreward === undefined) {
+        text(' ');
+        s.docscavreward = either(25000, 20000, 18000, 28000, 22000);
+        text(' ');
+        if (s.docward5 >= 60) {
+          s.docscavreward += 7000;
+        }
+        text(' ');
+        s.docscavamount = Math.floor(s.docscavreward / 1000);
+        text(' ');
+      }
+      text(' ');
+      if (s.docscavcomp === undefined) {
+        s.docscavcomp = 0;
+      }
+      text(' ');
+      if (t.ran === 1) {
+        html(
+          'You enter the Medicine Ward and make your way toward its main laboratory. The staff appear unusually busy, with several technicians discussing a shortage of important medical supplies. <br>' +
+            '<br>' +
+            ' You soon learn that the laboratory is looking for someone willing to gather a rare medicinal plant from the remote canyons of the Celior jungles.',
+        );
+      }
+      text(' ');
+      if (t.ran === 2) {
+        html(
+          "While visiting the Medicine Ward, you happen to overhear a conversation about the laboratory's difficulties obtaining certain medicinal ingredients. <br>" +
+            '<br>' +
+            " Apparently, they're willing to pay a considerable sum to anyone capable of bringing back a particular plant found near Gritter's Cove.",
+        );
+      }
+      text(' ');
+      if (t.ran === 3) {
+        html(
+          "You make your way into the Medicine Ward's laboratory, where several members of the medical staff are discussing their current supply situation. <br>" +
+            '<br>' +
+            ' One particular medicinal plant seems to be in short supply and the hospital has apparently decided to offer a reward to anyone willing to collect it.',
+        );
+      }
+      text(' ');
+      if (t.ran === 4) {
+        html(
+          "During a visit to the Medicine Ward, you notice a procurement notice concerning the laboratory's need for certain medicinal plants. <br>" +
+            '<br>' +
+            ' The notice mentions a generous reward for anyone willing to travel into the Celior jungles and gather the required specimens.',
+        );
+      }
+      text(' ');
+      if (t.ran === 5) {
+        html(
+          'You enter the Medicine Ward, passing several busy nurses and laboratory assistants on your way toward the main laboratory. <br>' +
+            '<br>' +
+            ' It seems the hospital is experiencing a shortage of an important natural remedy and the staff are actively looking for someone who can help replenish their supplies.',
+        );
+      }
+      text(' ');
+      if (t.ran === 6) {
+        html(
+          'A conversation between two hospital employees catches your attention as you pass through the Medicine Ward. <br>' +
+            '<br>' +
+            " They mention an ongoing effort to secure a fresh supply of medicinal plants from the jungle canyons near Gritter's Cove. Apparently, there's good money to be made for anyone prepared to undertake the journey.",
+        );
+      }
+      text(' ');
+      if (t.ran === 7) {
+        html(
+          "You stop by the Medicine Ward's laboratory, where the staff are dealing with a number of supply-related problems. <br>" +
+            '<br>' +
+            ' Among their more pressing concerns is a shortage of a rare medicinal plant used in specialized wound treatments. The hospital is offering payment for fresh supplies.',
+        );
+      }
+      text(' ');
+      if (t.ran === 8) {
+        html(
+          'The Medicine Ward is bustling with activity when you arrive. Somewhere in the laboratory section, a disagreement over delayed deliveries has attracted the attention of several employees. <br>' +
+            '<br>' +
+            " You discover that the hospital has been waiting for a shipment of medicinal plants that never arrived. They're now looking for independent collectors.",
+        );
+      }
+      text(' ');
+      if (t.ran === 9) {
+        html(
+          "You enter the Medicine Ward and approach the laboratory's reception desk, where a notice concerning external supply contracts catches your attention. <br>" +
+            '<br>' +
+            ' The laboratory is apparently offering a reward for a rare medicinal plant growing in the remote parts of the Celior jungles.',
+        );
+      }
+      text(' ');
+      if (t.ran === 10) {
+        html(
+          'During your visit to the Medicine Ward, you learn that the laboratory is having trouble obtaining sufficient quantities of an important medicinal ingredient. <br>' +
+            '<br>' +
+            ' Rather than continue waiting for unreliable traders, the hospital has decided to offer a reward to anyone willing to gather the plant directly from its natural habitat.',
+        );
+      }
+      html(
+        '<br><br>' +
+          " After investigating the issue further, you're soon directed to Chief Medical Officer Commodore, the head of the Medicine Ward. <br>" +
+          '<br><strong>Dr. Commodore:</strong> ',
+      );
+      el('em', {}, () => {
+        text(' ');
+        if (s.docscavcomp <= 3) {
+          text(' ');
+          if (t.ran2 === 1) {
+            text('Ah, perhaps you can help us with something, ');
+            show(t.title, '_title');
+            text(
+              ". We're running short on Celior Silkleaf, a rather valuable medicinal plant. We use it for treating wounds and preparing specialized bandages, particularly for patients allergic to Tendstim. It grows in the canyons around Gritter's Cove. If you could bring us some, you'd be well compensated.",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 2) {
+            text('(Smiles) Ah, ');
+            show(t.title, '_title');
+            text(
+              ". We've got a bit of a supply problem here. Our laboratory needs fresh Celior Silkleaf and our usual suppliers have been less than reliable lately. You can find it in the remote canyons near Gritter's Cove. We're offering a reward for any useful quantities brought back to the hospital.",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 3) {
+            text('Interested in earning some extra money, ');
+            show(t.title, '_title');
+            text('? ');
+            if (s.courtlevel >= 4) {
+              text('(Chuckles) Although I guess a Senator is pretty-well compensated already.');
+            }
+            text(" We're looking for someone who can gather a batch of Silkleaf from the Celior jungles. ");
+            if (s.docscavcomp >= 1) {
+              text("You've helped us before so I reckon you might be interested in another mission.");
+            } else {
+              text(
+                "It's an important ingredient in several of our wound treatments, especially for people who can't tolerate Tendstims.",
+              );
+            }
+            text(' We pay quite well for it, I assure you. ');
+            if (s.docscavcomp >= 2) {
+              text(' (Smiles) Of course, you know that already.');
+            }
+          }
+          text(' ');
+          if (t.ran2 === 4) {
+            text(
+              "Ah, yes. We're currently trying to replenish our supply of Celior Silkleaf. Rather useful stuff, particularly when dealing with those allergic to tendstims. Unfortunately, it only grows in certain remote jungle canyons. If you're planning a trip toward Gritter's Cove, you might consider gathering some for us.",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 5) {
+            text(
+              "I could use some help with a little procurement matter. We need a medicinal plant called Celior Silkleaf. Nothing terribly complicated, except that the damned thing grows rather far from civilization. Gritter's Cove, more specifically. Bring back a decent quantity and I'll arrange a suitable payment.",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 6) {
+            text('Ah, welcome, ');
+            show(t.title, '_title');
+            text(
+              ". (Short pause) Our laboratory is having difficulty maintaining its supply of Celior Silkleaf. It's used in medicinal wraps and other treatments, particularly for patients with severe Tendstim allergies. We're prepared to pay independent collectors who can bring us fresh specimens from the canyons near Gritter's Cove.",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 7) {
+            text("You wouldn't happen to be heading into the Celior jungles anytime soon, would you, ");
+            show(t.title, '_title');
+            text(
+              "? We're looking for someone to collect a certain medicinal plant. Celior Silkleaf, it's called. Quite valuable to our laboratory. If you can bring us some from the Gritter's Cove region, there's a nice reward in it for you.",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 8) {
+            text(
+              "We've been trying to secure another shipment of Celior Silkleaf for weeks now. The merchants keep making excuses, and frankly, I'm getting tired of hearing them. The plant grows in the canyons near Gritter's Cove. Find us some and we'll pay you directly. Simple enough, wouldn't you agree?",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 9) {
+            text("Perhaps you'd be interested in a small gathering assignment, ");
+            show(t.title, '_title');
+            text(
+              "? We require Celior Silkleaf for our wound treatments here at the CHH. It's especially useful when tendstims cause allergic complications. The plant grows in remote parts of the Celior jungles, around Gritter's Cove. We're offering a reasonable reward for anyone willing to collect the required amount.",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 10) {
+            text('Ah, ');
+            show(t.title, '_title');
+            text(
+              ". A pleasure. You up for a nice sightseeing tour? The laboratory needs more Celior Silkleaf, and sooner rather than later. Unfortunately, our suppliers have been unable to meet demand. If you're willing to travel to the canyons near Gritter's Cove and gather some, we'll make it worth your trouble.",
+            );
+          }
+          text(' ');
+        } else {
+          text(' ');
+          if (t.ran2 === 1) {
+            text(
+              "Ah, back for another expedition, are we? There's still plenty of work for you, if you're interested.",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 2) {
+            text('Well, well! Our trusted gatherer returns. Fancy another trip into the jungle?');
+          }
+          text(' ');
+          if (t.ran2 === 3) {
+            text("Up for another adventure? We're always happy to pay for more Silkleaf, you know.");
+          }
+          text(' ');
+          if (t.ran2 === 4) {
+            text(
+              "Ah, excellent timing! I was just wondering when you'd be heading out again. Interested in another assignment?",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 5) {
+            text('Back for more, eh? Good! The laboratory could certainly use another delivery.');
+          }
+          text(' ');
+          if (t.ran2 === 6) {
+            text(
+              "You're becoming quite the expert at this, aren't you? How about another little gathering expedition?",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 7) {
+            text(
+              "Ah, my favorite supplier! I trust those jungle canyons haven't frightened you away just yet? Up for another adventure?",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 8) {
+            text(
+              "Care to earn yourself another reward? You know the destination, and you certainly know what we're looking for.",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 9) {
+            text(
+              "Ready for another trip to Gritter's Cove? I'll have your payment arranged as soon as you return with the goods.",
+            );
+          }
+          text(' ');
+          if (t.ran2 === 10) {
+            text(
+              "Ah, there you are! I was hoping you'd come back. What do you say, one more expedition for the good of medical science? And your purse, naturally.",
+            );
+          }
+          text(' ');
+        }
+        text(' ');
+      });
+      html('<br><br><strong>Amount requested:</strong> ');
+      show(s.docscavamount, '$docscavamount');
+      html('.<br><strong>Payment:</strong> $');
+      print(setup.formatNumber(s.docscavreward));
+      text('. ');
+    }
+    text(' ');
+    if (s.adpos === 1) {
+      text(' ');
+      s.quest_docscav = 1;
+      text(' You agree to undertake ');
+      if (s.docscavcomp <= 0) {
+        text('another');
+      } else {
+        text('the dangerous');
+      }
+      html(
+        ' gathering expedition for the Medicinal laboratory. Commodore seems pleased with your decision and makes a brief note in his records. <br>' +
+          '<br><strong>Commodore:</strong> ',
+      );
+      el('em', {}, () => {
+        text(' ');
+        t.ran2 = random(1, 10);
+        text(' ');
+        if (t.ran2 === 1) {
+          text('Excellent! I knew I could count on you. Good luck out there, and do try to return in one piece.');
+        }
+        text(' ');
+        if (t.ran2 === 2) {
+          text("Splendid! I'll make sure the laboratory is ready to receive your delivery. Safe travels!");
+        }
+        text(' ');
+        if (t.ran2 === 3) {
+          text(
+            "Much appreciated! You're doing us a valuable service. Just don't take any unnecessary risks out there.",
+          );
+        }
+        text(' ');
+        if (t.ran2 === 4) {
+          text('Wonderful! Another problem taken off my desk. I do enjoy it when things work out this smoothly.');
+        }
+        text(' ');
+        if (t.ran2 === 5) {
+          text("Good, good! I'll leave the details to you, then. ");
+          if (s.docscavcomp >= 3) {
+            text('You know the area better than most of our suppliers by now.');
+          } else {
+            text("It's a dangerous trip and a dangerous place, so be careful, ");
+            show(t.title, '_title');
+            text('.');
+          }
+        }
+        text(' ');
+        if (t.ran2 === 6) {
+          text('Ah, excellent! Your assistance is greatly appreciated, ');
+          show(t.title, '_title');
+          text(". I'll see to it that you're properly compensated upon your return.");
+        }
+        text(' ');
+        if (t.ran2 === 7) {
+          text("That's the spirit! Now, don't go getting yourself eaten by something unpleasant. ");
+          if (s.doscavcomp >= 3) {
+            text("I'd hate to lose such a reliable supplier.");
+          }
+        }
+        text(' ');
+        if (t.ran2 === 8) {
+          text(
+            "Thank you! I wish more people around here showed your initiative. We'd have far fewer supply problems, I assure you.",
+          );
+        }
+        text(' ');
+        if (t.ran2 === 9) {
+          text(
+            "Very good! I'll consider the matter settled for now. Come back with a decent harvest and we'll take care of the rest.",
+          );
+        }
+        text(' ');
+        if (t.ran2 === 10) {
+          text(
+            "Marvelous! Another expedition underway. May the Moons favor you, and may the jungle's inhabitants be otherwise occupied.",
+          );
+        }
+        text(' ');
+      });
+      html('<br><br>');
+      include('Journal');
+      text(' ');
+      s.missiontake = true;
+      text(' ');
+    }
+    text('  ');
+    if (s.adpos === 3) {
+      text(' ');
+      if (t.ran === 1) {
+        html(
+          "You return to the Medicine Ward's laboratory with your latest harvest of Celior Silkleaf. A laboratory assistant helps you unload the plants before informing Commodore of your arrival. <br>" +
+            '<br> The Chief Medical Officer soon appears to inspect your delivery.',
+        );
+      }
+      text(' ');
+      if (t.ran === 2) {
+        html(
+          "You make your way into the medical laboratory, carrying the Silkleaf you've gathered during your latest expedition. <br>" +
+            '<br>' +
+            ' Several assistants help you sort the harvest onto a workbench. Commodore soon joins you, looking rather pleased with your return.',
+        );
+      }
+      text(' ');
+      if (t.ran === 3) {
+        text(
+          "Back at the Medicine Ward, you approach the laboratory's reception desk and announce that you've brought ",
+        );
+        if (s.docscavcomp >= 2) {
+          text('another');
+        } else {
+          text('a fresh');
+        }
+        html(
+          ' supply of Celior Silkleaf. <br><br>' +
+            ' The staff quickly arrange for your harvest to be taken into storage, while someone goes to fetch Commodore.',
+        );
+      }
+      text(' ');
+      if (t.ran === 4) {
+        html(
+          'You arrive at the Medicine Ward and deliver your freshly gathered Silkleaf to the laboratory. <br>' +
+            '<br>' +
+            ' A pair of technicians begin checking the shipment while Commodore approaches to oversee the transaction personally.',
+        );
+      }
+      text(' ');
+      if (t.ran === 5) {
+        html(
+          "After returning from the Celior jungles, you head straight to the Medicine Ward's laboratory to hand over your harvest. <br>" +
+            '<br>' +
+            ' The attending staff seem happy to receive another delivery. Commodore soon arrives, carrying a small ledger in which he records the incoming supplies.',
+        );
+      }
+      text(' ');
+      if (t.ran === 6) {
+        html(
+          'You enter the laboratory and place your latest collection of Celior Silkleaf on an available workbench. <br>' +
+            '<br>' +
+            ' An assistant begins sorting the plants while Commodore looks over your delivery with obvious satisfaction.',
+        );
+      }
+      text(' ');
+      if (t.ran === 7) {
+        html(
+          'Your arrival at the Medicine Ward causes a little excitement among the laboratory staff. Word quickly spreads that another shipment of Silkleaf has arrived. <br>' +
+            '<br> You hand over the gathered plants and wait while Commodore is summoned to approve the delivery.',
+        );
+      }
+      text(' ');
+      if (t.ran === 8) {
+        html(
+          'You return to the familiar surroundings of the medical laboratory, bringing another batch of Celior Silkleaf with you. <br>' +
+            '<br>' +
+            ' A technician accepts your harvest and begins registering the delivery. Commodore joins you shortly afterward to settle the matter.',
+        );
+      }
+      text(' ');
+      if (t.ran === 9) {
+        html(
+          'The laboratory is busy when you arrive with your latest Silkleaf harvest. One of the assistants directs you toward a storage counter reserved for incoming medical supplies. <br>' +
+            '<br>' +
+            ' After handing over the plants, you find Commodore waiting nearby, ready to discuss your payment.',
+        );
+      }
+      text(' ');
+      if (t.ran === 10) {
+        html(
+          "You make your way through the Medicine Ward and into the main laboratory, where you deliver the Silkleaf you've collected. <br>" +
+            '<br> The staff take charge of your harvest without delay.  <br><br>' +
+            ' Commodore soon emerges from his office, apparently having been informed of your successful expedition.',
+        );
+      }
+      html('<br><br><strong>Dr. Commodore:</strong> ');
+      el('em', {}, () => {
+        text(' ');
+        if (t.ran2 === 1) {
+          text(
+            "Ah, excellent work! A successful expedition, I hope. I'll have your payment arranged immediately. Much appreciated!",
+          );
+        }
+        text(' ');
+        if (t.ran2 === 2) {
+          text('Splendid! Just what we needed. ');
+          if (s.docscavcomp >= 3) {
+            text("I must say, you're proving to be a remarkably reliable supplier.");
+          } else {
+            text("I'm impressed!");
+          }
+          text(" Here's your payment.");
+        }
+        text(' ');
+        if (t.ran2 === 3) {
+          text(
+            "Well done! I trust the journey wasn't too troublesome? Never mind, you're back in one piece, and that's what matters. Now, about your reward...",
+          );
+        }
+        text(' ');
+        if (t.ran2 === 4) {
+          text(
+            "Ah, our gatherer returns! And with a fine delivery, no less. Excellent! Let's get you paid for your trouble, ",
+          );
+          show(t.title, '_title');
+          text('.');
+        }
+        text(' ');
+        if (t.ran2 === 5) {
+          text(
+            "Good, good! The laboratory staff will be delighted. They're always complaining about shortages. Perhaps this will keep them quiet for a few days. Here's your reward!",
+          );
+        }
+        text(' ');
+        if (t.ran2 === 6) {
+          if (s.docscavcomp >= 3) {
+            text('Another');
+          } else {
+            text('A');
+          }
+          text(' job well done, ');
+          show(t.title, '_title');
+          text(
+            "! I appreciate your efforts, truly. Finding dependable people willing to venture into those jungles isn't easy. You've certainly earned your payment.",
+          );
+        }
+        text(' ');
+        if (t.ran2 === 7) {
+          text("Marvelous! I see the jungle hasn't claimed you yet. ");
+          if (s.docscavcomp >= 3) {
+            text("That's reassuring, considering how much we've come to depend on your deliveries.");
+          }
+          text(" Here's what we owe you.");
+        }
+        text(' ');
+        if (t.ran2 === 8) {
+          text(
+            "Ah, there you are! I was beginning to wonder when we'd see you again. Excellent harvest, by the looks of it. I'll authorize your payment right away.",
+          );
+        }
+        text(' ');
+        if (t.ran2 === 9) {
+          text(
+            "Very good! You've saved us another headache with the procurement department. I'll make sure the appropriate funds are transferred to you. Thank you for your assistance!",
+          );
+        }
+        text(' ');
+        if (t.ran2 === 10) {
+          text('Splendid work, ');
+          if (s.docscavcomp >= 3) {
+            text('as always');
+          } else {
+            show(t.title, '_title');
+          }
+          text(
+            "! I rather wish all our suppliers were as dependable as you. Now, let's settle your payment before someone finds another task for me to deal with.",
+          );
+        }
+        html('<br><br> Check back in a couple of weeks, there might be more work for you then. ');
+      });
+      html('<br><br>');
+      s.docscavcomp += 1;
+      html('<strong>Reward:</strong>');
+      el('div', { class: 'green' }, () => {
+        text('+$');
+        print(setup.formatNumber(s.docscavreward));
+        text('.');
+      });
+      html('<br><strong>Completed runs:</strong> ');
+      print(setup.formatNumber(s.docscavcomp));
+      text('. ');
+      if (s.docscavreward >= 25000) {
+        html('<br><br> Your <strong>Influence (+150)</strong> has increased! ');
+        s.credit += 150;
+        text(' ');
+      }
+      if (s.docscavreward >= 1) {
+        s.cash += s.docscavreward;
+      }
+      html('<br><br>');
+      include('MissionComp');
+      text('  ');
+      s.quest_docscav = random(72, 86);
+      text(' ');
+      delete s.docscavreward;
+      text(' ');
+      delete s.docscavamount;
+      text(' ');
+    }
+    text(' ');
+  }
+  text(' ');
+  if (s.m4scaving === 38) {
+    text(' ');
+    t.valley = either(
+      "Medusa's Folly",
+      "Rime's Canyon",
+      'the Bog-Strider Crevasse',
+      "Sultan's Grave",
+      "Bogrov's Canyon",
+    );
+    text(' ');
+    if (s.adpos === 0) {
+      text(' ');
+      include('WeatherTimeEffect');
+      text(' ');
+      t.ran = random(1, 10);
+      text(' ');
+      if (t.ran === 1) {
+        text('After consulting your map, you make your way into ');
+        show(t.valley, '_valley');
+        text(
+          ', where you meticulously begin searching for Silkleaf. The dense jungle forces you to climb over fallen trees and cross a rushing stream before reaching the canyon floor.',
+        );
+      }
+      text(' ');
+      if (t.ran === 2) {
+        text('You study your map before setting off toward ');
+        show(t.valley, '_valley');
+        text(
+          ', hoping to find a decent supply of Silkleaf. Thick vegetation and uneven terrain make progress slow, but you eventually reach a promising stretch of wilderness.',
+        );
+      }
+      text(' ');
+      if (t.ran === 3) {
+        text('With your map as a guide, you venture deep into ');
+        show(t.valley, '_valley');
+        text(
+          ' in search of the precious herb. The humid air is almost suffocating, and clouds of insects follow you as you push through the undergrowth.',
+        );
+      }
+      text(' ');
+      if (t.ran === 4) {
+        text('You decide to explore ');
+        show(t.valley, '_valley');
+        text(
+          ', following an old trail marked on your map. The path soon disappears beneath tangled vegetation, forcing you to pick your way through the jungle on your own.',
+        );
+      }
+      text(' ');
+      if (t.ran === 5) {
+        text('After examining your map, you head toward ');
+        show(t.valley, '_valley');
+        text(' to begin ');
+        if (s.docscavcomp >= 1) {
+          text('another');
+        } else {
+          text('your first');
+        }
+        text(
+          ' Silkleaf expedition. A steep descent takes you between towering cliffs, where the jungle grows increasingly dense and difficult to navigate.',
+        );
+      }
+      text(' ');
+      if (t.ran === 6) {
+        text('You decide to set your course for ');
+        show(t.valley, '_valley');
+        text(
+          ', carefully following the directions on your old map. Along the way, you wade through muddy streams and scramble over slippery rocks before finding a suitable place to begin searching.',
+        );
+      }
+      text(' ');
+      if (t.ran === 7) {
+        text('You decide to head into ');
+        show(t.valley, '_valley');
+        text(
+          ', a remote canyon surrounded by thick jungle. You spend some time navigating the difficult terrain, occasionally stopping to check your bearings before beginning your search for the precious herbs.',
+        );
+      }
+      text(' ');
+      if (t.ran === 8) {
+        text('You choose ');
+        show(t.valley, '_valley');
+        text(
+          " as your next gathering destination and set off into the wilderness, leaving the smells and sounds of Gritter's Cove behind. The journey takes you and your party through dense thickets and across a narrow ravine before you finally reach the area marked on your map.",
+        );
+      }
+      text(' ');
+      if (t.ran === 9) {
+        text('After a quick look at your map, you decide to search the remote reaches of ');
+        show(t.valley, '_valley');
+        text(
+          ' today. The ground is damp and treacherous and you frequently have to duck beneath hanging vines or climb over massive roots in order to push forward.',
+        );
+      }
+      text(' ');
+      if (t.ran === 10) {
+        text('You make your way toward ');
+        show(t.valley, '_valley');
+        text(
+          ', following a winding route through the Celior jungle. After crossing several shallow streams and navigating a maze of rocky passages, you arrive at a secluded area suitable for gathering Silkleaf.',
+        );
+      }
+      text(' ');
+      if (t.genmerc !== undefined) {
+        t.ran2 = random(1, 30);
+        html('<br><br>');
+        el('strong', {}, () => {
+          show(t.genmerc, '_genmerc');
+          text(':');
+        });
+        text(' ');
+        el('em', {}, () => {
+          text(' ');
+          if (t.ran2 === 1) {
+            text("Phew... Alright. Let's gather some herbs. Should we split up?");
+          }
+          text(' ');
+          if (t.ran2 === 2) {
+            text("Quite a place, huh? Let's see what we can find.");
+          }
+          text(' ');
+          if (t.ran2 === 3) {
+            text('Watch your footing. These rocks are slippery as hell.');
+          }
+          text(' ');
+          if (t.ran2 === 4) {
+            if (t.genmerc === 'Bud') {
+              text("Bro. This place's pretty cool. See that tree over there? Looks like a pussy, yo.");
+            } else {
+              text('So... Any idea where we should start looking?');
+            }
+          }
+          text(' ');
+          if (t.ran2 === 5) {
+            text("Ugh, these damned insects! They're eating me alive.");
+          }
+          text(' ');
+          if (t.ran2 === 6) {
+            text("Alright, let's get to work");
+            if (t.genmerc === 'Bud') {
+              text(', bro');
+            }
+            text(". We've got plenty of ground to cover.");
+          }
+          text(' ');
+          if (t.ran2 === 7) {
+            text("You hear that? Something's moving out there. (Long pause) Probably just an animal.");
+          }
+          text(' ');
+          if (t.ran2 === 8) {
+            text('I could use a drink already. This humidity is killing me.');
+          }
+          text(' ');
+          if (t.ran2 === 9) {
+            text('Well, here we are. Lead the way, boss.');
+          }
+          text(' ');
+          if (t.ran2 === 10) {
+            text("Let's try to finish before it gets dark, alright?");
+          }
+          text(' ');
+          if (t.ran2 === 11) {
+            text('(Exhausted smile) Not exactly a pleasant stroll through the park, is it?');
+          }
+          text(' ');
+          if (t.ran2 === 12) {
+            text("I'll keep an eye on our surroundings. You focus on the plants.");
+          }
+          text(' ');
+          if (t.ran2 === 13) {
+            text("Hope you brought enough supplies. We're pretty far from civilization now.");
+          }
+          text(' ');
+          if (t.ran2 === 14) {
+            text('Hmm... Maybe we should try searching closer to the water?');
+          }
+          text(' ');
+          if (t.ran2 === 15) {
+            text('Alright, another day in the wilderness. Could be worse, I suppose.');
+          }
+          text(' ');
+          if (t.ran2 === 16) {
+            text('Careful where you put your hands. Who knows what lives in these bushes?');
+          }
+          text(' ');
+          if (t.ran2 === 17) {
+            text('Heh, reminds me of a place I visited once. Long story, though.');
+          }
+          text(' ');
+          if (t.ran2 === 18) {
+            text('(Drinks from canteen) Mmh… So much life out here… Crawling everywhere…');
+          }
+          text(' ');
+          if (t.ran2 === 19) {
+            text("You know, I wouldn't mind a nice, comfortable chair right about now.");
+          }
+          text(' ');
+          if (t.ran2 === 20) {
+            text("Let's stick together for now. These canyons are easy to get lost in.");
+          }
+          text(' ');
+          if (t.ran2 === 21) {
+            text('I think I saw something growing back there. Might be worth checking.');
+          }
+          text(' ');
+          if (t.ran2 === 22) {
+            text('Phew! Give me a moment to catch my breath, will you?');
+          }
+          text(' ');
+          if (t.ran2 === 23) {
+            text('Well, at least the scenery is nice. When you can actually see through the trees.');
+          }
+          text(' ');
+          if (t.ran2 === 24) {
+            text("Alright, what's the plan? Search this area or keep moving?");
+          }
+          text(' ');
+          if (t.ran2 === 25) {
+            text('I hope all this walking pays off. My feet are already complaining.');
+          }
+          text(' ');
+          if (t.ran2 === 26) {
+            text("Did you bring an updated map? I haven't got a clue where we are anymore.");
+          }
+          text(' ');
+          if (t.ran2 === 27) {
+            text("Let's make this quick. I don't particularly fancy spending the night out here.");
+          }
+          text(' ');
+          if (t.ran2 === 28) {
+            text("Hmm... Quiet out here, isn't it? Almost too quiet.");
+          }
+          text(' ');
+          if (t.ran2 === 29) {
+            text("Right, let's see if we can make ourselves useful. Where do you want me?");
+          }
+          text(' ');
+          if (t.ran2 === 30) {
+            text("Well, we've come this far. Might as well make the most of it.");
+          }
+          text(' ');
+        });
+        text(' ');
+      }
+      text(' ');
+      addhours(1);
+      text(' ');
+      s.daycount += 10;
+      text(' ');
+      s.stampoints -= 2;
+      text(' ');
+    }
+    text(' ');
+    if (s.adpos === 1) {
+      text(' ');
+      delete s.silkleafchecker;
+      text('  ');
+      s.event = random(1, 85);
+      text(' ');
+      if (s.state === 0) {
+        s.event = random(9, 9);
+      }
+      text(' ');
+      if (s.eventblock === true) {
+        s.event = 100;
+        delete s.eventblock;
+      }
+      text(' ');
+      include('WeatherTimeEffect');
+      text(' ');
+      t.ran = random(1, 20);
+      text(' ');
+      if (s.comesfromraid === true) {
+        text(' ');
+        t.ran = random(1, 10);
+        text(' ');
+        if (t.ran === 1) {
+          text(
+            'You take a moment to catch your breath and recover from the confrontation. With the raiders defeated, you gather your belongings and may resume searching for Silkleaf.',
+          );
+        }
+        text(' ');
+        if (t.ran === 2) {
+          text(
+            "After making sure the immediate area is safe, you turn your attention back to your original assignment. There's still plenty of ground to cover, and you have no intention of abandoning your expedition now.",
+          );
+        }
+        text(' ');
+        if (t.ran === 3) {
+          text(
+            "You spend a few minutes recovering from the fight, wiping the sweat from your forehead and checking your equipment. Once satisfied that everything is in order, you're able to continue your search through the jungle.",
+          );
+        }
+        text(' ');
+        if (t.ran === 4) {
+          text(
+            "The fighting has left you somewhat exhausted but there's little reason to linger at the scene. You leave the defeated raiders behind and make your way toward another promising gathering spot.",
+          );
+        }
+        text(' ');
+        if (t.ran === 5) {
+          text(
+            'You collect yourself after the violent encounter and take a moment to survey your surroundings. The jungle gradually returns to its usual tranquility as you resume searching for Silkleaf.',
+          );
+        }
+        text(' ');
+        if (t.ran === 6) {
+          text(
+            "After checking yourself for injuries, you decide that you're still in good enough shape to continue. You retrieve your gathering equipment and head deeper into the surrounding vegetation.",
+          );
+        }
+        text(' ');
+        if (t.ran === 7) {
+          text(
+            "You put some distance between yourself and the site of the ambush before stopping to rest. Once you've caught your breath, you return to the task of locating more Silkleaf.",
+          );
+        }
+        text(' ');
+        if (t.ran === 8) {
+          text(
+            'The raiders have certainly made your expedition more troublesome than anticipated. Nevertheless, you gather your equipment, regain your composure, and continue searching the nearby canyon slopes.',
+          );
+        }
+        text(' ');
+        if (t.ran === 9) {
+          text(
+            "You take a short break to recover from the excitement, keeping an occasional eye on the surrounding jungle. When you're ready, you resume your search, hoping the rest of the expedition will be considerably less eventful.",
+          );
+        }
+        text(' ');
+        if (t.ran === 10) {
+          text(
+            'With the immediate threat eliminated, you finally have an opportunity to concentrate on your gathering assignment again. You leave the battlefield behind and continue exploring the canyon in search of Silkleaf.',
+          );
+        }
+        text(' ');
+        t.ran = 0;
+        text(' ');
+        delete s.comesfromraid;
+        text(' ');
+      }
+      text(' ');
+      if (t.ran === 1) {
+        text(
+          'You continue searching through the dense vegetation, carefully examining the ground for signs of thickets of Silkleaf. The dense undergrowth makes progress slow, forcing you to clear a path through tangled vines and bushes.',
+        );
+      }
+      text(' ');
+      if (t.ran === 2) {
+        if (s.followers >= 2) {
+          text(
+            'You and your followers spread out along a narrow stretch of the canyon, searching for promising gathering spots.',
+          );
+        } else {
+          text('You follow a narrow stretch of the canyon, searching for promising gathering spots.');
+        }
+        text(
+          ' The terrain becomes increasingly rocky, however, with several small streams cutting through the jungle floor.',
+        );
+      }
+      text(' ');
+      if (t.ran === 3) {
+        text(
+          'You push deeper into the wilderness, occasionally stopping to inspect patches of vegetation growing between the rocks. A distant animal cry echoes through the canyon, briefly interrupting your concentration.',
+        );
+      }
+      text(' ');
+      if (t.ran === 4) {
+        if (s.followers >= 2) {
+          text('Your followers help you investigate a series of overgrown terraces along the canyon wall.');
+        } else {
+          text('You investigate a series of overgrown terraces along the canyon wall.');
+        }
+        text(' The search requires some careful climbing, but the area looks promising.');
+      }
+      text(' ');
+      if (t.ran === 5) {
+        text(
+          'A thick curtain of hanging vines blocks your path as you continue deeper into the canyon, forcing you to find another way forward. After a short detour, you reach a shaded clearing and resume your search.',
+        );
+      }
+      text(' ');
+      if (t.ran === 6) {
+        if (s.followers <= 0) {
+          text('Traveling alone, you take extra care to remember your route through the jungle.');
+        } else {
+          text('You occasionally stop to check that everyone is keeping up as you navigate the jungle.');
+        }
+        text(' The winding canyon passages make it surprisingly easy to lose your bearings.');
+      }
+      text(' ');
+      if (t.ran === 7) {
+        text(
+          'You continue along a shallow stream running through the canyon, inspecting the vegetation growing along its banks. The constant buzzing of insects and the sound of rushing water accompany your search, adding a surprisingly tranquil atmosphere around you.',
+        );
+      }
+      text(' ');
+      if (t.ran === 8) {
+        if (s.followers >= 2) {
+          text('You and your followers spend some time searching beneath the towering jungle trees.');
+        } else {
+          text('You spend some time searching beneath the towering jungle trees.');
+        }
+        text(' The ground is covered in thick vegetation, making it difficult to distinguish one plant from another.');
+      }
+      text(' ');
+      if (t.ran === 9) {
+        text(
+          'You climb over a series of fallen trees and make your way toward a narrow opening between two cliffs. Beyond it lies another secluded section of the jungle, offering fresh ground to explore.',
+        );
+      }
+      text(' ');
+      if (t.ran === 10) {
+        if (s.followers <= 0) {
+          text('With nobody around to assist you, the search becomes a rather tedious undertaking.');
+        } else {
+          text('The search is a slow undertaking, even with your companions helping out.');
+        }
+        text(
+          ' You spend a considerable amount of time examining the surrounding vegetation before moving farther into the canyon.',
+        );
+      }
+      text(' ');
+      if (t.ran === 11) {
+        text(
+          'A sudden rustling in the undergrowth causes you to pause and look around. After seeing nothing particularly threatening, you continue searching the nearby slopes for Silkleaf.',
+        );
+      }
+      text(' ');
+      if (t.ran === 12) {
+        if (s.followers >= 2) {
+          text(
+            'Your group follows a winding trail through a particularly dense section of jungle, occasionally stopping to examine the surrounding plants.',
+          );
+        } else {
+          text(
+            'You follow a winding trail through a particularly dense section of jungle, occasionally stopping to examine the surrounding plants.',
+          );
+        }
+        text(' The humid air makes the work increasingly uncomfortable.');
+      }
+      text(' ');
+      if (t.ran === 13) {
+        text(
+          'You discover a small ravine cutting across your intended route and spend some time finding a safe place to cross. Once on the other side, you resume your search among the thick vegetation covering the canyon floor.',
+        );
+      }
+      text(' ');
+      if (t.ran === 14) {
+        text(
+          'The jungle canopy grows particularly dense as you venture farther into the wilderness. You carefully inspect several promising locations, brushing aside leaves and branches to examine the ground beneath them.',
+        );
+      }
+      text(' ');
+      if (t.ran === 15) {
+        if (s.followers >= 2) {
+          text(
+            'You ask your followers to search the nearby slopes while you investigate the vegetation closer to the canyon floor.',
+          );
+        } else {
+          text(
+            'You decide to investigate the vegetation along the canyon floor before moving toward the nearby slopes.',
+          );
+        }
+        text(' The search continues at a steady pace despite the difficult terrain.');
+      }
+      text(' ');
+      if (t.ran === 16) {
+        text(
+          'You follow a series of natural ledges along the canyon wall, occasionally stopping to examine patches of vegetation growing in the shade. A few loose stones tumble down the slope beneath your feet, reminding you to watch your step.',
+        );
+      }
+      text(' ');
+      if (t.ran === 17) {
+        if (s.followers <= 0) {
+          text('The silence of the jungle feels almost oppressive as you continue your solitary search.');
+        } else {
+          text(
+            'You and your companions continue searching in relative silence, concentrating on the surrounding vegetation.',
+          );
+        }
+        text(' Somewhere in the distance, the distinctive calls of jungle birds echo between the cliffs.');
+      }
+      text(' ');
+      if (t.ran === 18) {
+        text(
+          'You make your way through a muddy section of the canyon, carefully stepping around pools of stagnant water. The surrounding vegetation appears particularly thick, encouraging you to spend some extra time searching the area.',
+        );
+      }
+      text(' ');
+      if (t.ran === 19) {
+        if (s.followers >= 2) {
+          text(
+            'You and your followers gradually work your way across a broad section of the canyon, checking suitable spots along the route.',
+          );
+        } else {
+          text(
+            'You gradually work your way across a broad section of the canyon, checking suitable spots along the route.',
+          );
+        }
+        text(' The uneven terrain and dense jungle make the entire process rather time-consuming.');
+      }
+      text(' ');
+      if (t.ran === 20) {
+        text(
+          'After another lengthy stretch of searching, you stop briefly to examine your surroundings and check your position on the map. There are still plenty of secluded corners and overgrown passages worth investigating before calling it a day.',
+        );
+      }
+      text(' ');
+      if (s.event <= 9) {
+        html('<br><br><div class="green">UNEXPECTED ENCOUNTER!</div><br>');
+        s.missiontake = true;
+        if (s.event === 1) {
+          html(
+            ' While searching through the dense undergrowth, you notice a <strong>narrow opening</strong>' +
+              ' in the canyon wall, partially concealed by vines and thick vegetation. ',
+          );
+        }
+        text(' ');
+        if (s.event === 2) {
+          html(
+            ' While making your way through the dense jungle, you stumble upon the <strong>' +
+              'overgrown remains of an old outpost</strong>' +
+              ', almost entirely concealed beneath centuries of vegetation and debris. ',
+          );
+        }
+        text(' ');
+        if (s.event === 3) {
+          html(
+            ' While making your way through the dense jungle, you stumble upon an <strong>' +
+              'abandoned campsite</strong>' +
+              ' tucked away in a secluded clearing. Several weathered shelters and scattered belongings suggest that its former occupants left some time ago. ',
+          );
+        }
+        text('  ');
+        if (s.event === 4) {
+          text(' ');
+          if (s.effect === true) {
+            audio('riflefiremiss', 'play');
+          }
+          text(' ');
+          t.ran = random(1, 10);
+          html(
+            ' Before you can react, several <strong>armed raiders emerge from the surrounding vegetation</strong>' +
+              ', blocking your path forward.  <br><br>',
+          );
+          if (t.ran === 1) {
+            text(
+              'The raiders wear mismatched leather armor and carry an assortment of battered firearms, with faded gang insignias painted across their equipment.',
+            );
+          }
+          text(' ');
+          if (t.ran === 2) {
+            text(
+              'Three rough-looking men emerge from behind a cluster of boulders, their faces partially concealed beneath dirty scarves and improvised masks.',
+            );
+          }
+          text(' ');
+          if (t.ran === 3) {
+            text(
+              "The gang appears poorly equipped, although the confidence with which they handle their weapons suggests this isn't their first ambush.",
+            );
+          }
+          text(' ');
+          if (t.ran === 4) {
+            text(
+              'Several armed figures step out from the undergrowth, accompanied by a heavily scarred brute carrying an old military shotgun.',
+            );
+          }
+          text(' ');
+          if (t.ran === 5) {
+            text(
+              "The raiders have apparently been watching you for some time, judging by the carefully chosen positions they've taken along the narrow trail.",
+            );
+          }
+          text(' ');
+          if (t.ran === 6) {
+            text(
+              'Their leader wears a collection of stolen military equipment, while the others carry an assortment of hunting rifles, clubs and long knives.',
+            );
+          }
+          text(' ');
+          if (t.ran === 7) {
+            text(
+              'You notice several crude traps and concealed ropes along the trail, suggesting the gang has prepared this location specifically for waylaying travelers.',
+            );
+          }
+          text(' ');
+          if (t.ran === 8) {
+            text(
+              "The raiders appear dirty and exhausted, with patched clothing and worn equipment indicating that life in the wilderness hasn't been particularly kind to them.",
+            );
+          }
+          text(' ');
+          if (t.ran === 9) {
+            text(
+              'A pair of armed lookouts occupy the higher ground, keeping their weapons trained on you while the rest of the gang approaches from the jungle.',
+            );
+          }
+          text(' ');
+          if (t.ran === 10) {
+            text(
+              "The gang's leader grins beneath a thick beard, casually resting a battered shotgun against his shoulder while his companions close in around you.",
+            );
+          }
+          html('<br><br><strong>Raider chief:</strong> ');
+          el('em', {}, () => {
+            text(' ');
+            t.ran2 = random(1, 20);
+            text(' ');
+            if (t.ran2 === 1) {
+              text('There they are! ');
+              if (s.followers >= 1) {
+                text('Get them');
+              } else {
+                text('Get him');
+              }
+              text(', boys! Kill the bastards!');
+            }
+            text(' ');
+            if (t.ran2 === 2) {
+              text('You picked the wrong fucking trail! Come on, boys! Take ');
+              if (s.followers >= 1) {
+                text('them');
+              } else {
+                text('him');
+              }
+              text(' down!');
+            }
+            text(' ');
+            if (t.ran2 === 3) {
+              text("There! Open fire! Don't let ");
+              if (s.followers >= 1) {
+                text('them');
+              } else {
+                text('him');
+              }
+              text(' get away!');
+            }
+            text(' ');
+            if (t.ran2 === 4) {
+              text("Ha! Fresh meat! Let's cut ");
+              if (s.followers >= 1) {
+                text('them');
+              } else {
+                text('him');
+              }
+              text(' to pieces, boys!');
+            }
+            text(' ');
+            if (t.ran2 === 5) {
+              text('Kill ');
+              if (s.followers >= 1) {
+                text('them all');
+              } else {
+                text('the bastard');
+              }
+              text("! And watch where you're shooting, you idiots!");
+            }
+            text(' ');
+            if (t.ran2 === 6) {
+              text("We've got company! Come on, let's give ");
+              if (s.followers >= 1) {
+                text('them');
+              } else {
+                text('him');
+              }
+              text(' a proper fucking welcome!');
+            }
+            text(' ');
+            if (t.ran2 === 7) {
+              text('Surprise, assholes! ');
+              if (s.followers >= 1) {
+                text('None of you are');
+              } else {
+                text("You're not");
+              }
+              text(' leaving this canyon alive!');
+            }
+            text(' ');
+            if (t.ran2 === 8) {
+              text('Get ');
+              if (s.followers >= 1) {
+                text('those fuckers');
+              } else {
+                text('that fucker');
+              }
+              text("! Don't let anyone reach the rocks!");
+            }
+            text(' ');
+            if (t.ran2 === 9) {
+              text('Come on, boys! First one to drop ');
+              if (s.followers >= 1) {
+                text('one of them');
+              } else {
+                text('him');
+              }
+              text(' gets the best loot!');
+            }
+            text(' ');
+            if (t.ran2 === 10) {
+              text('There! Right in front of us! Shoot ');
+              if (s.followers >= 1) {
+                text('them');
+              } else {
+                text('him');
+              }
+              text(', you morons!');
+            }
+            text(' ');
+            if (t.ran2 === 11) {
+              text('(Laughs) Look at ');
+              if (s.followers >= 1) {
+                text('these unlucky bastards');
+              } else {
+                text('this unlucky bastard');
+              }
+              text("! Let's tear ");
+              if (s.followers >= 1) {
+                text('them');
+              } else {
+                text('him');
+              }
+              text(' apart!');
+            }
+            text(' ');
+            if (t.ran2 === 12) {
+              text('I thought I smelled city around here… ');
+              if (s.followers >= 1) {
+                text('Kill every last one of them');
+              } else {
+                text('Put him down');
+              }
+              text('!');
+            }
+            text(' ');
+            if (t.ran2 === 13) {
+              text('Charge! ');
+              if (s.followers >= 1) {
+                text('Spread out and cut off their escape');
+              } else {
+                text("He's ours! Spread out and cut off his escape");
+              }
+              text('!');
+            }
+            text(' ');
+            if (t.ran2 === 14) {
+              text('Fuck yeah! Finally, something to shoot at! ');
+              if (s.followers >= 1) {
+                text('Get them');
+              } else {
+                text('Get him');
+              }
+              text('!');
+            }
+            text(' ');
+            if (t.ran2 === 15) {
+              text("Don't just stand there scratching your balls! ");
+              if (s.followers >= 1) {
+                text('KILL THEM ALL');
+              } else {
+                text('KILL HIM');
+              }
+              text('!');
+            }
+            text(' ');
+            if (t.ran2 === 16) {
+              text('There! ');
+              if (s.followers >= 1) {
+                text('Take those bastards down');
+              } else {
+                text('Take that bastard down');
+              }
+              text('! I want blood!');
+            }
+            text(' ');
+            if (t.ran2 === 17) {
+              text("Let's paint these rocks red, boys! ");
+              if (s.followers >= 1) {
+                text('Slaughter them');
+              } else {
+                text('Slaughter him');
+              }
+              text('!');
+            }
+            text(' ');
+            if (t.ran2 === 18) {
+              text('Shoot ');
+              if (s.followers >= 1) {
+                text('them');
+              } else {
+                text('him');
+              }
+              text("! SHOOT! Ah, fuck it, I'll do it myself!");
+            }
+            text(' ');
+            if (t.ran2 === 19) {
+              text('Heh! ');
+              if (s.followers >= 1) {
+                text('More fools wandering');
+              } else {
+                text('Another fool wandering');
+              }
+              text(' into our hunting grounds! Waste ');
+              if (s.followers >= 1) {
+                text('them');
+              } else {
+                text('him');
+              }
+              text('!');
+            }
+            text(' ');
+            if (t.ran2 === 20) {
+              text("Enough sneaking around in our turf! Let's kill ");
+              if (s.followers >= 1) {
+                text('these bastards');
+              } else {
+                text('this bastard');
+              }
+              text(' and get back to camp!');
+            }
+          });
+          text(' ');
+          t.raiders = true;
+          text(' ');
+        }
+        text('   ');
+        if (s.event === 5) {
+          text(' ');
+          t.ran = random(1, 10);
+          text(' ');
+          if (t.ran === 1) {
+            text(
+              'While climbing over a fallen tree, you lose your footing and tumble down a muddy slope. You land awkwardly among the rocks, suffering several painful bruises and scrapes.',
+            );
+          }
+          text(' ');
+          if (t.ran === 2) {
+            text(
+              'A loose stone gives way beneath your foot as you make your way along a narrow canyon ledge. You manage to avoid a serious fall but slam your knee painfully against the rock face.',
+            );
+          }
+          text(' ');
+          if (t.ran === 3) {
+            text(
+              'While pushing through a particularly dense thicket, you fail to notice a sharp, thorn-covered branch. It tears across your arm, leaving a long and rather painful cut.',
+            );
+          }
+          text(' ');
+          if (t.ran === 4) {
+            text(
+              'You disturb a nest of aggressive jungle insects while searching beneath a fallen log. Several of the little bastards manage to sting you before you can retreat to a safer distance.',
+            );
+          }
+          text(' ');
+          if (t.ran === 5) {
+            text(
+              'While crossing a shallow stream, you slip on a moss-covered rock and fall heavily into the water. Your shoulder takes most of the impact, leaving you aching and thoroughly irritated.',
+            );
+          }
+          text(' ');
+          if (t.ran === 6) {
+            text(
+              'A rotten branch suddenly snaps overhead, sending a shower of wood and debris crashing down around you. One particularly heavy piece strikes the top of your head before you can get out of the way.',
+            );
+          }
+          text(' ');
+          if (t.ran === 7) {
+            text(
+              'You accidentally place your hand on a small, venomous creature hiding beneath a cluster of leaves. It delivers a painful bite before disappearing into the undergrowth, leaving your hand swollen and throbbing.',
+            );
+          }
+          text(' ');
+          if (t.ran === 8) {
+            text(
+              'While scrambling across a rocky incline, you grab hold of a seemingly sturdy root that promptly tears free from the ground. You tumble several feet before coming to an undignified stop against a large boulder.',
+            );
+          }
+          text(' ');
+          if (t.ran === 9) {
+            text(
+              'A patch of seemingly solid ground gives way beneath you, sending one leg plunging into a concealed hole. You manage to pull yourself free, but not before twisting your ankle rather painfully.',
+            );
+          }
+          text(' ');
+          if (t.ran === 10) {
+            text(
+              'As you squeeze through a narrow passage between two rock formations, a sudden movement causes you to strike your head against a low overhang. You stagger backward, momentarily dizzy and cursing your carelessness.',
+            );
+          }
+          html('<br><br> Your <strong>HEALTH (-4)</strong> has decreased! ');
+          s.masterhealth -= 4;
+          text(' ');
+        }
+        text('  ');
+        if (s.event === 6) {
+          html(
+            ' While exploring a secluded stretch of the canyon, you notice a series of unusual markings on several nearby rocks. Following them leads you to a <strong>' +
+              "concealed smuggler's cache</strong>, hidden beneath a thick layer of vegetation and loose stones. ",
+          );
+        }
+        text(' ');
+        if (s.event === 7) {
+          html(
+            ' While searching along the canyon walls, you discover a series of <strong>' +
+              'mysterious carvings</strong>' +
+              " etched into an enormous stone formation. The markings appear ancient, and their unusual shapes bear little resemblance to any writing you've encountered before. ",
+          );
+          if (t.staceyhere === true) {
+            html(
+              '<br><br><strong>Stacey:</strong> <em>' +
+                "What the Devil's that? (Excited voice) We must study these carvings immediately.</em> ",
+            );
+          }
+          text(' ');
+        }
+        text(' ');
+        if (s.event === 8) {
+          html(
+            ' While exploring a relatively open section of the jungle, you stumble upon a <strong>' +
+              'large patch of tobacco plants</strong>' +
+              ' growing among the surrounding vegetation. Whether the plants spread here naturally or were deliberately cultivated by someone remains unclear. ',
+          );
+        }
+        text('  ');
+        if (s.event === 9) {
+          text(' ');
+          t.lost = true;
+          text(' ');
+          t.ran = random(1, 15);
+          text(' ');
+          if (s.state === 0) {
+            t.ran = 13;
+          }
+          text(' ');
+          if (t.ran === 1) {
+            text(
+              "You gradually realize that the surrounding jungle looks disturbingly familiar. After passing the same enormous tree for the third time, you finally admit that you've been walking in circles.",
+            );
+          }
+          text(' ');
+          if (t.ran === 2) {
+            text(
+              "The narrow trail you've been following suddenly disappears beneath a thick carpet of vegetation. You attempt to retrace your steps, only to discover that every direction looks almost identical.",
+            );
+          }
+          text(' ');
+          if (t.ran === 3) {
+            text(
+              "An eerie silence settles over the jungle as you realize you've wandered far from your intended route and lost track of the patch of Silkleaf you found earlier. Even the birds have stopped calling, leaving you with nothing but the rustling of leaves to accompany your search for familiar ground.",
+            );
+          }
+          text(' ');
+          if (t.ran === 4) {
+            text(
+              "You follow what appears to be a familiar path between two towering cliffs, only to emerge into a completely unfamiliar clearing filled with dungah moss. The realization that you've lost your bearings sends an unpleasant chill down your spine.",
+            );
+          }
+          text(' ');
+          if (t.ran === 5) {
+            text(
+              'After crossing a shallow stream, you discover that your map no longer corresponds with the surrounding terrain. You spend a considerable amount of time searching for recognizable landmarks, occasionally hearing strange movements somewhere beyond the trees.',
+            );
+          }
+          text(' ');
+          if (t.ran === 6) {
+            text(
+              "A thick mist begins creeping through the canyon, gradually obscuring the surrounding cliffs and vegetation. By the time it starts clearing, you've completely lost track of which direction you came from.",
+            );
+          }
+          text(' ');
+          if (t.ran === 7) {
+            text(
+              "You notice a peculiar rock formation and stop to examine it, suddenly remembering that you passed the exact same place some time ago. Somehow, despite maintaining what you believed was a straight course, you've managed to return to your starting point.",
+            );
+          }
+          text(' ');
+          if (t.ran === 8) {
+            text(
+              "The jungle grows increasingly dense, forcing you to make several detours around impassable thickets. Before long, you've completely lost your sense of direction, with nothing but unfamiliar trees and dark ravines stretching in every direction.",
+            );
+          }
+          text(' ');
+          if (t.ran === 9) {
+            text(
+              'You descend into a narrow canyon, expecting to find a familiar trail along its floor. Instead, you encounter a maze of branching passages, each looking more foreboding than the last.',
+            );
+          }
+          text(' ');
+          if (t.ran === 10) {
+            text(
+              "A distant cry from a fenner beast distracts you while navigating a particularly confusing stretch of jungle. When you finally stop to check your surroundings, you discover that you've wandered into an unfamiliar part of the wilderness.",
+            );
+          }
+          text(' ');
+          if (t.ran === 11) {
+            text(
+              'You stumble upon an old trail marker almost completely hidden beneath moss and vines. Unfortunately, its markings are illegible, and following the nearby path only leads you deeper into an increasingly unfamiliar landscape.',
+            );
+          }
+          text(' ');
+          if (t.ran === 12) {
+            text(
+              "The vegetation gradually becomes so dense that you can barely see more than a few yards ahead. An uneasy feeling grows as you realize you haven't encountered a single recognizable landmark for quite some time.",
+            );
+          }
+          text(' ');
+          if (t.ran === 13) {
+            html(
+              "You follow the distant sound of running water, hoping it will lead you toward a familiar stream. Instead, you arrive at a secluded ravine that isn't even marked on your map, leaving you wondering just how far you've strayed. <br>" +
+                '<br>' +
+                ' Beyond the dense undergrowth, you notice the remains of several ancient buildings, their crumbling walls almost completely swallowed by the jungle. Whatever settlement once stood here has clearly been abandoned for centuries. ',
+            );
+            t.losttown = true;
+            text(' ');
+            if (s.aca >= 90) {
+              html(
+                '<br><br><div class="green">INSIGHT REACHED (Academics 90+)!</div><br>' +
+                  ' You recognize the ruins as the lost town of Elswick, a pre-Severance settlement that disappeared from colonial records centuries ago. The town was built by members of <strong>' +
+                  'The Candor Church</strong>' +
+                  '; an old-world sect that was outlawed on Raana in the 2480s. Its exact location has long been a subject of speculation among historians. ',
+              );
+            }
+            html(
+              '<br><br>' +
+                ' You spend some time exploring the overgrown streets and admiring the eerie beauty of the forgotten settlement. Unfortunately, centuries of decay and exposure have left nothing of value to recover, but the discovery itself is quite a remarkable sight. ',
+            );
+          }
+          text(' ');
+          if (t.ran === 14) {
+            text(
+              "Something about the surrounding jungle feels strangely wrong, although you can't quite explain why. The shadows seem unfamiliar, the paths lead nowhere, and every attempt to regain your bearings only makes matters worse.",
+            );
+          }
+          text(' ');
+          if (t.ran === 15) {
+            text(
+              "You discover a set of footprints in the muddy ground and briefly consider following them. A closer inspection reveals that they're your own, confirming the unpleasant suspicion that you've been wandering in circles for quite some time.",
+            );
+          }
+          html('<br><br>');
+          if (s.survival <= 69) {
+            html(
+              '<div class="red">Failed Survival checker (&lt;70)!</div><br>' +
+                ' After nearly two hours of frustrating trekking, you finally manage to find your way back to familiar territory. The experience has cost you valuable time, however. ',
+            );
+            addhours(2);
+            text(' ');
+            s.daycount += 20;
+            text(' ');
+          } else {
+            html(
+              '<div class="green">Survival checker passed (70+)!</div><br>' +
+                ' Drawing on your wilderness experience, you manage to identify several familiar landmarks and work out a route back through the jungle. Although the detour still costs you some time, you avoid wandering in circles and eventually find your way back to familiar territory. ',
+            );
+            addhours(1);
+            text(' ');
+            s.daycount += 10;
+            text(' ');
+          }
+          text(' ');
+          if (t.genmerc !== undefined) {
+            html('<br><br>');
+            t.ran2 = random(1, 20);
+            el('strong', {}, () => {
+              show(t.genmerc, '_genmerc');
+              text(':');
+            });
+            text(' ');
+            el('em', {}, () => {
+              text(' ');
+              if (t.ran2 === 1) {
+                text("Phew... Finally! I was beginning to think we'd never find our way back.");
+              }
+              text(' ');
+              if (t.ran2 === 2) {
+                text("Well, that was a lovely waste, wasn't it?");
+              }
+              text(' ');
+              if (t.ran2 === 3) {
+                text('Thank the Moons! I was getting pretty tired of seeing the same damned trees.');
+              }
+              text(' ');
+              if (t.ran2 === 4) {
+                text("Next time, let's stick to the map, alright?");
+              }
+              text(' ');
+              if (t.ran2 === 5) {
+                text("Ha! I knew we'd find our way eventually. Never doubted it for a second!");
+              }
+              text(' ');
+              if (t.ran2 === 6) {
+                text("These jungles are a bloody maze. One wrong turn and you're completely lost.");
+              }
+              text(' ');
+              if (t.ran2 === 7) {
+                text("Alright, we're back on track. Can we please avoid doing that again?");
+              }
+              text(' ');
+              if (t.ran2 === 8) {
+                text("Shit… We're finally back. I was getting worried.");
+              }
+              text(' ');
+              if (t.ran2 === 9) {
+                text('Well, at least we got some exercise. Not that we needed any more.');
+              }
+              text(' ');
+              if (t.ran2 === 10) {
+                text("You know, I was starting to wonder if we'd have to spend the night out here without our gear.");
+              }
+              text(' ');
+              if (t.ran2 === 11) {
+                text("Finally, something familiar! Let's try to stay on course this time.");
+              }
+              text(' ');
+              if (t.ran2 === 12) {
+                text('My feet are killing me. All that walking…');
+              }
+              text(' ');
+              if (t.ran2 === 13) {
+                text("That was a little unsettling, wasn't it? Everything looks the same out here.");
+              }
+              text(' ');
+              if (t.ran2 === 14) {
+                text("Next expedition, I'm bringing a compass. A proper one.");
+              }
+              text(' ');
+              if (t.ran2 === 15) {
+                text('(Laughs) remind me never to hire us as professional jungle guides.');
+              }
+              text(' ');
+              if (t.ran2 === 16) {
+                text("Did you hear those strange noises back there? Glad we're out of that place.");
+              }
+              text(' ');
+              if (t.ran2 === 17) {
+                text('Hours wandering around in circles... Brilliant work, all of us.');
+              }
+              text(' ');
+              if (t.ran2 === 18) {
+                text("Could've been worse, I suppose. At least nothing tried to eat us.");
+              }
+              text(' ');
+              if (t.ran2 === 19) {
+                text("Right, let's get back to business before we lose the rest of the day.");
+              }
+              text(' ');
+              if (t.ran2 === 20) {
+                text("Phew! Well, we're alive, we know where we are, and that's good enough for me.");
+              }
+              text(' ');
+            });
+            text(' ');
+          }
+          text(' ');
+          t.ran = 0;
+          text(' ');
+        }
+        text('  ');
+        if (s.event !== 5) {
+          t.block = true;
+        }
+        text(' ');
+      }
+      text(' ');
+      if (t.ran !== 0) {
+        text(' ');
+        addhours(2);
+        text(' ');
+        s.daycount += 20;
+        text(' ');
+        s.stampoints -= 3;
+        text(' ');
+      }
+      text(' ');
+    }
+    text('  ');
+    if (s.adpos >= 0 && s.adpos <= 2 && t.ran !== 0 && t.raiders !== true) {
+      text(' ');
+      include('DiceRolls');
+      text(' ');
+      t.fobonus = 0;
+      text(' ');
+      t.exploit = 0;
+      text(' ');
+      t.tired = 0;
+      text(' ');
+      t.darkness = 0;
+      text(' ');
+      s.chance = s.survival;
+      text(' ');
+      s.chance -= s.skillroll;
+      text(' ');
+      if (s.masterint >= 100) {
+        s.chance += 10;
+        t.int = 10;
+      }
+      text(' ');
+      if (s.mctraitwild >= 100) {
+        s.chance += 15;
+        t.mctraitwild = 15;
+      }
+      text(' ');
+      if (s.docscavcomp >= 15) {
+        s.chance -= 10;
+        t.exploit += 10;
+      }
+      text(' ');
+      if (s.docscavcomp >= 50) {
+        s.chance -= 10;
+        t.exploit += 10;
+      }
+      text(' ');
+      if (s.docscavcomp >= 75) {
+        s.chance -= 10;
+        t.exploit += 10;
+      }
+      text(' ');
+      if (s.docscavcomp >= 100) {
+        s.chance -= 10;
+        t.exploit += 10;
+      }
+      text(' ');
+      if (s.cs1_survival >= 40) {
+        s.chance += 15;
+        text(' ');
+        t.fobonus += 15;
+        text(' ');
+      }
+      text(' ');
+      if (s.cs2_survival >= 40) {
+        s.chance += 15;
+        t.fobonus += 15;
+        text(' ');
+      }
+      text(' ');
+      if (s.cs3_survival >= 40) {
+        s.chance += 15;
+        t.fobonus += 15;
+        text(' ');
+      }
+      text(' ');
+      if (s.cs4_survival >= 40) {
+        s.chance += 15;
+        t.fobonus += 15;
+        text(' ');
+      }
+      text(' ');
+      if (s.daycount >= 190 || s.daycount <= 59) {
+        s.chance -= 30;
+        t.darkness = 30;
+        text(' ');
+      }
+      text(' ');
+      if (s.tired === true) {
+        s.chance -= 30;
+        t.tired = 30;
+        text(' ');
+      }
+      text(' ');
+      t.amount = 1;
+      text('  ');
+      if (s.chance >= 1) {
+        t.amount += 1;
+      }
+      text(' ');
+      if (s.chance >= 30) {
+        t.amount += 1;
+      }
+      text(' ');
+      if (s.chance >= 60) {
+        t.amount += 1;
+      }
+      text(' ');
+      if (s.chance >= 90) {
+        t.amount += 1;
+      }
+      text(' ');
+      if (s.chance >= 120) {
+        t.amount += 1;
+      }
+      text(' ');
+      if (s.skillroll <= 4 || s.skillroll === 69 || s.skillroll === 55) {
+        t.amount += 1;
+      }
+      text(' ');
+      s.docscavamount -= t.amount;
+      text(' ');
+      s.cut = true;
+      text(' ');
+      if (s.docscavamount <= 0) {
+        s.docscavamount = 0;
+        t.finished = true;
+        s.quest_docscav = 50;
+      }
+      text(' ');
+      if (s.stampoints <= 3) {
+        html(
+          '<br><br><center> <div class="red">EXHAUSTED!</div><br> <strong>STAMINA POINTS DEPLETED!</strong><br>' +
+            '<br> </center>',
+        );
+        t.stamlow = true;
+      }
+      text(' ');
+      if (t.stamlow === undefined) {
+        html('<br>');
+      }
+      html('<br><strong>Follower bonus:</strong> ');
+      if (t.fobonus >= 1) {
+        el('div', { class: 'green' }, () => {
+          text('+');
+          show(t.fobonus, '_fobonus');
+          text('.');
+        });
+      } else {
+        text('+0.');
+      }
+      html('<br><strong>INTELLIGENCE bonus:</strong> ');
+      if (t.int >= 1) {
+        el('div', { class: 'green' }, () => {
+          text('+');
+          show(t.int, '_int');
+          text('.');
+        });
+      } else {
+        text('+0.');
+      }
+      html('<br><strong>Wildborn Trait:</strong> ');
+      if (t.mctraitwild >= 1) {
+        el('div', { class: 'green' }, () => {
+          text('+');
+          show(t.mctraitwild, '_mctraitwild');
+          text('.');
+        });
+      } else {
+        text('+0.');
+      }
+      html('<br><strong>Ecological degradation:</strong> ');
+      if (t.exploit >= 1) {
+        el('div', { class: 'red' }, () => {
+          text('-');
+          show(t.exploit, '_exploit');
+          text('.');
+        });
+      } else {
+        text('-0.');
+      }
+      html('<br><strong>Exhaustion:</strong> ');
+      if (t.tired >= 1) {
+        el('div', { class: 'red' }, () => {
+          text('-');
+          show(t.tired, '_tired');
+          text('.');
+        });
+      } else {
+        text('-0.');
+      }
+      html('<br><strong>Darkness penalty:</strong> ');
+      if (t.darkness >= 1) {
+        el('div', { class: 'red' }, () => {
+          text('-');
+          show(t.darkness, '_darkness');
+          text('.');
+        });
+      } else {
+        text('-0.');
+      }
+      html('<br><br>');
+      if (t.finished === true) {
+        html('<br><center><strong>REQUESTED AMOUNT REACHED!</strong></center><br>');
+        include('Journal');
+        text(' ');
+      } else {
+        html(' <strong>Amount collected:</strong>');
+        el('div', { class: 'green' }, () => {
+          text('+');
+          show(t.amount, '_amount');
+          text('.');
+        });
+        html('<br><strong>Amount left to collect:</strong> ');
+        show(s.docscavamount, '$docscavamount');
+        text('. ');
+      }
+      text(' ');
+    }
+    text('   ');
+    if (s.adpos === 3) {
+      text(' ');
+      t.ran = random(1, 10);
+      text(' ');
+      t.lootroll = random(1, 100);
+      text(' ');
+      addmins(18);
+      text(' ');
+      s.daycount += 3;
+      text('  ');
+      if (s.event === 1) {
+        text(' ');
+        t.cave = true;
+        html(
+          ' You step into a natural cave, carefully making your way through the narrow entrance before emerging into a larger chamber deep within the canyon wall. <br>' +
+            '<br>',
+        );
+        if (t.ran === 1) {
+          text(
+            'The cave is filled with towering stalagmites and hanging stalactites, some of which have merged into enormous stone pillars.',
+          );
+        }
+        text(' ');
+        if (t.ran === 2) {
+          text(
+            'A shallow underground stream runs through the cavern, its gentle trickling echoing against the damp stone walls.',
+          );
+        }
+        text(' ');
+        if (t.ran === 3) {
+          text(
+            'The floor is covered in loose rocks and ancient debris, making it difficult to move around without stumbling.',
+          );
+        }
+        text(' ');
+        if (t.ran === 4) {
+          text(
+            'Thick roots have forced their way through cracks in the ceiling, hanging down like strange, twisted ropes.',
+          );
+        }
+        text(' ');
+        if (t.ran === 5) {
+          text(
+            'A colony of small cave-dwelling creatures occupies the ceiling, occasionally producing faint squeaks and rustling noises.',
+          );
+        }
+        text(' ');
+        if (t.ran === 6) {
+          text(
+            "The walls are covered in pale mineral deposits that reflect the faint light entering through the cave's opening.",
+          );
+        }
+        text(' ');
+        if (t.ran === 7) {
+          text(
+            'Several narrow passages branch off from the main chamber, disappearing into darkness beneath the surrounding cliffs.',
+          );
+        }
+        text(' ');
+        if (t.ran === 8) {
+          text(
+            'A deep pool of surprisingly clear water occupies much of the cavern floor, with droplets steadily falling from the ceiling above.',
+          );
+        }
+        text(' ');
+        if (t.ran === 9) {
+          text(
+            'The cave smells strongly of damp earth and decaying vegetation, with patches of dungah moss and fungi covering the surrounding rocks.',
+          );
+        }
+        text(' ');
+        if (t.ran === 10) {
+          text(
+            'A large crack in the ceiling allows a narrow beam of sunlight to illuminate the cavern, revealing clouds of dust drifting through the air.',
+          );
+        }
+        html('<br><br>');
+        if (t.lootroll >= 75) {
+          text(' Despite a thorough search of the cave, you find nothing of value among the rocks and debris. ');
+          t.blocktake = true;
+          text(' ');
+        } else if (t.lootroll >= 60) {
+          html(
+            " You discover a small collection of supplies apparently left behind by gatherers or tribalists. Judging by their condition, they can't have been abandoned very long ago. <br>" +
+              '<br><strong>Merchandise (x5) added to Inventory!</strong> ',
+          );
+          s.swag += 5;
+          text(' ');
+        } else if (t.lootroll >= 40) {
+          html(
+            " You stumble upon the remains of an old adventurer's camp, with several forgotten belongings scattered among the rocks. Judging by their deteriorated condition, they must have been lying here for well over a century. <br>" +
+              '<br><strong>Merchandise (x10) added to Inventory!</strong> ',
+          );
+          s.swag += 10;
+          text(' ');
+        } else if (t.lootroll >= 20) {
+          html(
+            ' While examining the cave walls, you discover a small vein of copper ore embedded in the rock. You manage to extract several useful chunks. <br>' +
+              '<br><strong>Copper Ore (x12) added to Inventory!</strong> ',
+          );
+          s.copperore += 12;
+          text(' ');
+        } else if (t.lootroll >= 10) {
+          html(
+            ' A faint metallic glimmer catches your attention as you inspect a rocky formation. After some effort, you manage to extract several pieces of valuable gold ore. <br>' +
+              '<br><strong>Gold Ore (x5) added to Inventory!</strong> ',
+          );
+          s.goldore += 5;
+          text(' ');
+        } else {
+          html(
+            ' While examining a cluster of quartz crystals, you notice something unusual embedded deep within the rock. After carefully breaking away the surrounding stone, you uncover a precious <strong>' +
+              'Embryl stone</strong>! <br><br><strong>Embryl Stone (x1) added to Inventory!</strong> ',
+          );
+          s.embryl += 1;
+          text(' ');
+        }
+        text(' ');
+      }
+      text('   ');
+      if (s.event === 2) {
+        text(' ');
+        t.outpost = true;
+        html(
+          ' The old, possibly pre-Severance outpost, is almost completely swallowed by the surrounding jungle. After clearing some vegetation from its entrance, you manage to force your way inside the abandoned structure, which appears to have stood untouched for several centuries. <br>' +
+            '<br>',
+        );
+        if (t.ran === 1) {
+          text(
+            'The interior consists of several cramped rooms connected by narrow corridors, with rusted equipment and overturned furniture scattered across the floors.',
+          );
+        }
+        text(' ');
+        if (t.ran === 2) {
+          text(
+            'Much of the outpost has collapsed, leaving exposed support beams, broken ceiling panels and piles of rubble blocking several passages.',
+          );
+        }
+        text(' ');
+        if (t.ran === 3) {
+          text(
+            'A faded Ikaanos Colony insignia is still visible above the main entrance, while several old warning signs hang crookedly from the walls.',
+          );
+        }
+        text(' ');
+        if (t.ran === 4) {
+          text(
+            'The outpost appears to have served as a small research station, with abandoned workbenches, specimen containers and laboratory equipment occupying most of the rooms.',
+          );
+        }
+        text(' ');
+        if (t.ran === 5) {
+          text(
+            'Thick roots have penetrated the walls and ceiling, twisting around old machinery and spreading across the cracked concrete floors.',
+          );
+        }
+        text(' ');
+        if (t.ran === 6) {
+          text(
+            'You discover what believe was once a military observation post, complete with reinforced doors, empty weapon racks and a small communications room.',
+          );
+        }
+        text(' ');
+        if (t.ran === 7) {
+          text(
+            'The building is surprisingly well preserved, with several intact rooms and corridors that still bear the familiar markings of pre-Severance Ikaanos architecture.',
+          );
+        }
+        text(' ');
+        if (t.ran === 8) {
+          text(
+            'Evidence of an ancient struggle is visible throughout the outpost, including bullet holes, scorched walls and a barricaded doorway that was apparently never reopened.',
+          );
+        }
+        text(' ');
+        if (t.ran === 9) {
+          text(
+            'A thick layer of dust covers everything inside, while the remains of several ancient computer terminals suggest that the facility once served an important administrative purpose.',
+          );
+        }
+        text(' ');
+        if (t.ran === 10) {
+          text(
+            "The main chamber contains a large, long-dead generator surrounded by maintenance equipment, with several dark corridors leading toward the outpost's deeper sections.",
+          );
+        }
+        html('<br><br>');
+        if (t.lootroll >= 75) {
+          text(
+            ' You spend a considerable amount of time searching the abandoned facility, opening cabinets and examining old storage compartments. Unfortunately, nearly everything has deteriorated beyond use, and you leave empty-handed. ',
+          );
+          t.blocktake = true;
+          text(' ');
+        } else if (t.lootroll >= 60) {
+          html(
+            ' You discover a small storage compartment containing several preserved packages of miscellaneous equipment. Most of the contents are ordinary household and maintenance supplies, but they should still fetch a decent price. <br>' +
+              '<br><strong>Merchandise (x8) added to Inventory!</strong> ',
+          );
+          s.swag += 8;
+          text(' ');
+        } else if (t.lootroll >= 40) {
+          html(
+            ' Behind a collapsed partition, you uncover an old maintenance locker containing tools, spare components and several pieces of salvageable machinery. Despite their age, much of the equipment appears to be in reasonably good condition. <br>' +
+              '<br><strong>Merchandise (x20) added to Inventory!</strong> ',
+          );
+          s.swag += 20;
+          text(' ');
+        } else if (t.lootroll >= 20) {
+          html(
+            ' You manage to force open a reinforced storage cabinet marked with an old Ikaanos military identification code. Inside, you discover several sealed containers of e-cell ammunition, apparently forgotten when the outpost was abandoned. <br>' +
+              '<br><strong>Energy cells (x10) added to Inventory!</strong> ',
+          );
+          s.aenergy += 10;
+          text(' ');
+        } else if (t.lootroll >= 10) {
+          html(
+            ' While searching one of the inner rooms, you discover a sealed medical cabinet containing several packages of pre-Severance pharmaceuticals. Most are useless after centuries of neglect, but a few remain preserved in their original airtight containers. <br>' +
+              '<br><strong>Combat injectors (x3) added to Inventory!</strong> ',
+          );
+          s.ownstima += 3;
+          text(' ');
+        } else {
+          html(
+            ' Your search eventually leads you to a small security room concealed behind a reinforced door. Inside, you discover an intact pre-Severance data module, still housed in its original protective casing and bearing the insignia of the Ikaanos Colonial Administration. <br>' +
+              '<br>' +
+              ' Such devices are exceptionally rare, and a working specimen could be worth a considerable fortune to the right collector. <br>' +
+              '<br><strong>Unique artifacts (x3) added to Inventory!</strong> ',
+          );
+          s.ownartifact3 += 3;
+          text(' ');
+        }
+        text(' ');
+      }
+      text('   ');
+      if (s.event === 3) {
+        html(
+          " You make your way into the abandoned campsite, carefully inspecting the remains of its makeshift shelters and scattered equipment. There's no immediate sign of its former occupants, although it's difficult to tell how long the place has been deserted. <br>" +
+            '<br>',
+        );
+        if (t.ran === 1) {
+          text(
+            'Several torn tents surround an old firepit, with cooking utensils and broken crates scattered across the muddy ground.',
+          );
+        }
+        text(' ');
+        if (t.ran === 2) {
+          text(
+            'The camp appears to have belonged to a small group of hunters, judging by the crude animal traps and discarded bones lying nearby.',
+          );
+        }
+        text(' ');
+        if (t.ran === 3) {
+          text(
+            'Most of the campsite has been reclaimed by the jungle, with thick vines covering the shelters and roots growing through the abandoned equipment.',
+          );
+        }
+        text(' ');
+        if (t.ran === 4) {
+          text(
+            'Several bedrolls and personal belongings remain neatly arranged beneath a large canvas shelter, suggesting the occupants left rather suddenly.',
+          );
+        }
+        text(' ');
+        if (t.ran === 5) {
+          text(
+            'You discover the remains of a small trading camp, complete with collapsed stalls, empty storage containers and a few weathered signposts.',
+          );
+        }
+        text(' ');
+        if (t.ran === 6) {
+          text(
+            'The campsite shows signs of a violent confrontation, with overturned supplies, damaged shelters and several dark stains marking the ground.',
+          );
+        }
+        text(' ');
+        if (t.ran === 7) {
+          text(
+            'A collection of crude wooden huts stands beneath the jungle canopy, their roofs partially collapsed after years of exposure to the elements.',
+          );
+        }
+        text(' ');
+        if (t.ran === 8) {
+          text(
+            'The camp occupies a sheltered clearing beside a small stream, with several abandoned cooking stations and makeshift drying racks still standing.',
+          );
+        }
+        text(' ');
+        if (t.ran === 9) {
+          text(
+            'You notice several old expedition markers surrounding the campsite, suggesting it once served as a resting place for travelers exploring the deeper canyons.',
+          );
+        }
+        text(' ');
+        if (t.ran === 10) {
+          text(
+            'The camp is surprisingly intact, with several sturdy tents and a covered supply area that appear to have been abandoned only recently.',
+          );
+        }
+        html('<br><br>');
+        if (t.lootroll >= 75) {
+          text(
+            ' You search the tents and surrounding shelters, but find little beyond spoiled provisions, damaged equipment and worthless personal belongings. Whatever valuables the occupants possessed have either been taken or ruined by the elements. ',
+          );
+          t.blocktake = true;
+          text(' ');
+        } else if (t.lootroll >= 60) {
+          html(
+            ' Beneath a collapsed tent, you discover a small collection of everyday supplies, including cooking utensils, spare clothing and a few useful tools. Most of the items are still in reasonable condition. <br>' +
+              '<br><strong>Merchandise (x5) added to Inventory!</strong> ',
+          );
+          s.swag += 5;
+          text(' ');
+        } else if (t.lootroll >= 40) {
+          html(
+            ' You uncover several abandoned supply crates containing preserved food, travel equipment and miscellaneous trading goods. While nothing particularly valuable, the contents should fetch a respectable price back in civilization. <br>' +
+              '<br><strong>Merchandise (x12) added to Inventory!</strong><br><strong>' +
+              'Food rations (x6) added to Inventory!</strong><br>',
+          );
+          s.foodstuff += 6;
+          s.swag += 12;
+        } else if (t.lootroll >= 20) {
+          html(
+            ' While searching one of the larger shelters, you discover a concealed compartment beneath a wooden floorboard. Inside is a small pouch containing an assortment of raanic coins and other valuables. <br>' +
+              '<br>',
+          );
+          t.cashy = random(400, 1100);
+          el('strong', {}, () => {
+            text('$');
+            print(setup.formatNumber(t.cashy));
+            text(' added to Inventory!');
+          });
+          text(' ');
+          s.cash += t.cashy;
+          text(' ');
+        } else if (t.lootroll >= 10) {
+          html(
+            " You discover a locked metal case hidden beneath a pile of old blankets. After forcing it open, you find several sealed packages of ammunition, apparently left behind by the camp's former occupants. <br>" +
+              '<br><strong>30-06 (x25) ammunition added to Inventory!</strong> ',
+          );
+          s.a306 += 25;
+          text(' ');
+        } else {
+          html(
+            ' Your search eventually leads you to a partially buried storage chest concealed behind one of the shelters. Inside, you discover a carefully wrapped collection of precious stones, apparently hidden here by someone who never returned to retrieve them. <br>' +
+              '<br><strong>Diamonds (x3) added to Inventory!</strong> ',
+          );
+          s.diamond += 3;
+          text(' ');
+        }
+        text(' ');
+      }
+      text('   ');
+      if (s.event === 6) {
+        text(' ');
+        t.smugglercache = true;
+        html(
+          ' You carefully remove the vegetation and debris concealing the cache, revealing a collection of containers hidden in a shallow recess between the rocks. Someone has clearly gone to considerable trouble to keep this little storage site away from curious eyes. <br>' +
+            '<br>',
+        );
+        if (t.ran === 1) {
+          text(
+            'Several reinforced crates have been stacked beneath a waterproof canvas, with faded shipping labels suggesting their contents originated in Ikaanos.',
+          );
+        }
+        text(' ');
+        if (t.ran === 2) {
+          text(
+            'The cache consists of several metal storage boxes chained together, presumably to prevent thieves from carrying them away too easily.',
+          );
+        }
+        text(' ');
+        if (t.ran === 3) {
+          text(
+            "A crude wooden platform conceals a narrow pit containing several sealed containers, all carefully protected from the jungle's moisture.",
+          );
+        }
+        text(' ');
+        if (t.ran === 4) {
+          text(
+            'You discover a collection of military-style supply crates, their identification numbers scratched away and replaced with strange symbols.',
+          );
+        }
+        text(' ');
+        if (t.ran === 5) {
+          text(
+            'The containers appear surprisingly new, suggesting that whoever established this hiding place may still be operating in the surrounding area. You also notice a familiar insignia stamped on several crates – the unmistakable mark of the rebels. ',
+          );
+        }
+        text(' ');
+        if (t.ran === 6) {
+          text(
+            'Several heavy barrels and supply boxes are concealed behind a false wall of stones, with a narrow trail leading away into the undergrowth.',
+          );
+        }
+        text(' ');
+        if (t.ran === 7) {
+          text(
+            'The cache is protected by an old locking mechanism, although corrosion and years of neglect have rendered it almost completely useless.',
+          );
+        }
+        text(' ');
+        if (t.ran === 8) {
+          text(
+            'A collection of battered cargo containers occupies the recess, with several empty bottles and discarded food wrappers suggesting that smugglers have visited recently.',
+          );
+        }
+        text(' ');
+        if (t.ran === 9) {
+          text(
+            'Most of the containers bear unfamiliar merchant insignias, while a few display the faded markings of old Ikaanos military suppliers.',
+          );
+        }
+        text(' ');
+        if (t.ran === 10) {
+          text(
+            'The cache appears to have been hastily concealed, with several crates left partially exposed and signs of recent activity scattered across the surrounding ground.',
+          );
+        }
+        html('<br><br>');
+        if (t.lootroll >= 75) {
+          text(
+            ' Unfortunately, your search reveals that the cache has already been emptied. Several broken containers and discarded packing materials suggest that its owners, or perhaps another scavenger, arrived before you. ',
+          );
+          t.blocktake = true;
+          text(' ');
+        } else if (t.lootroll >= 60) {
+          html(
+            ' You manage to force open several storage boxes containing an assortment of smuggled merchandise. Much of it consists of everyday supplies, but several packages contain preserved food, valuable spices and other goods that should sell rather well. <br>' +
+              '<br><strong>Merchandise (x25) added to Inventory!</strong><br><strong>' +
+              'Food Rations (x15) added to Inventory!</strong><br><strong>' +
+              'Uncommon artifacts (x5) added to Inventory!</strong><br>',
+          );
+          s.swag += 25;
+          s.food += 15;
+          s.ownartifact2 += 5;
+        } else if (t.lootroll >= 40) {
+          html(
+            ' You discover several crates filled with stolen industrial equipment and valuable mechanical components. Judging by the scratched identification markings, the shipment was probably diverted from a legitimate merchant convoy. <br>' +
+              '<br><strong>Merchandise (x50) added to Inventory!</strong><br>',
+          );
+          t.cashy = random(400, 1100);
+          el('strong', {}, () => {
+            text('$');
+            print(setup.formatNumber(t.cashy));
+            text(' added to Inventory!');
+          });
+          text(' ');
+          s.cash += t.cashy;
+          text(' ');
+          s.swag += 50;
+          text(' ');
+        } else if (t.lootroll >= 20) {
+          html(
+            ' Behind a reinforced metal panel, you uncover a collection of military contraband, including sealed ammunition crates, combat equipment and a small reserve of emergency medical supplies. <br>' +
+              '<br><strong>7.62 Ammunition (x70) added to Inventory!</strong><br><strong>' +
+              'Tendtims (x10) added to Inventory!</strong> ',
+          );
+          s.a556 += 70;
+          text(' ');
+          s.ownstimb += 10;
+          text(' ');
+        } else if (t.lootroll >= 10) {
+          html(
+            " After breaking open a particularly well-secured container, you discover what appears to be a shipment intended for one of Ikaanos' wealthier criminal organizations. Inside are several valuable gemstones, luxury goods and bundles of credits, carefully concealed beneath ordinary merchandise. <br>" +
+              '<br><strong>Emeralds (x6) added to Inventory!</strong><br><strong>' +
+              'Common artifacts (x15) added to Inventory!</strong><br><strong>' +
+              'Gold (x8) added to Inventory!</strong> ',
+          );
+          s.emerald += 6;
+          text(' ');
+          s.ownartifact += 15;
+          text(' ');
+          s.gold += 8;
+          text(' ');
+        } else {
+          html(
+            ' Your search eventually reveals a concealed compartment beneath one of the larger containers. Inside, protected by several layers of insulating material, you discover an extraordinary collection of contraband: rare pre-Severance technology, precious gemstones and a substantial reserve of credits. <br>' +
+              "<br> Whoever owns this cache is going to be very unhappy when they discover what's missing. <br><br>" +
+              '<strong>Embryl Stones (x2) added to Inventory!</strong><br><strong>' +
+              'Circuit boards (x20) added to Inventory!</strong><br><strong>' +
+              'Emeralds (x10) added to Inventory!</strong><br>',
+          );
+          t.cashy = random(1000, 3000);
+          el('strong', {}, () => {
+            text('$');
+            print(setup.formatNumber(t.cashy));
+            text(' added to Inventory!');
+          });
+          text(' ');
+          s.cash += t.cashy;
+          text(' ');
+          s.embryl += 2;
+          text(' ');
+          s.cboards += 20;
+          text(' ');
+          s.emerald += 10;
+          text(' ');
+        }
+        text(' ');
+      }
+      text('   ');
+      if (s.event === 7) {
+        text(' ');
+        t.carvings = true;
+        html(
+          ' You approach the ancient stone formation and begin examining the strange markings covering its surface. The carvings appear to have been made deliberately, although their age, purpose and origin remain uncertain. <br>' +
+            '<br>',
+        );
+        if (t.ran === 1) {
+          text(
+            'The carvings depict strange geometric patterns arranged in concentric circles, surrounding a central symbol that resembles a human eye.',
+          );
+        }
+        text(' ');
+        if (t.ran === 2) {
+          text(
+            'Several crude humanoid figures are etched into the stone, their elongated limbs and distorted proportions giving them an unsettling appearance.',
+          );
+        }
+        text(' ');
+        if (t.ran === 3) {
+          text(
+            'The markings resemble an ancient form of writing, with hundreds of small symbols arranged in remarkably precise rows.',
+          );
+        }
+        text(' ');
+        if (t.ran === 4) {
+          text(
+            'A series of spirals and intersecting lines covers the rock face, forming what might be a map of some long-forgotten location.',
+          );
+        }
+        text(' ');
+        if (t.ran === 5) {
+          text(
+            "The stone depicts several enormous celestial bodies surrounded by smaller circles, suggesting some kind of primitive astronomical chart. You're able to make out the two moons and a third celestial body between them.",
+          );
+        }
+        text(' ');
+        if (t.ran === 6) {
+          text(
+            'You notice a collection of disturbing figures carved into the rock, apparently depicting a group of people kneeling before an enormous, vaguely humanoid creature.',
+          );
+        }
+        text(' ');
+        if (t.ran === 7) {
+          text(
+            'The markings consist of dozens of symbols resembling those used in certain obscure occult traditions, although several appear entirely unfamiliar.',
+          );
+        }
+        text(' ');
+        if (t.ran === 8) {
+          text(
+            'Several layers of carvings overlap one another, suggesting that different people may have visited this location and added their own markings over a considerable period.',
+          );
+        }
+        text(' ');
+        if (t.ran === 9) {
+          text(
+            'A large circular symbol dominates the stone formation, surrounded by smaller carvings depicting animals, plants and strangely proportioned human figures.',
+          );
+        }
+        text(' ');
+        if (t.ran === 10) {
+          text(
+            'The carvings appear unusually precise, with perfectly straight lines and intricate details that seem difficult to produce using primitive tools.',
+          );
+        }
+        html('<br><br>');
+        if (t.lootroll >= 75) {
+          text(
+            ' Despite spending considerable time studying the carvings, you struggle to make sense of their meaning. Whatever knowledge their creators intended to preserve remains a mystery. ',
+          );
+          t.blocktake = true;
+          text(' ');
+        } else if (t.lootroll >= 40) {
+          html(
+            ' You begin comparing the carvings with what you know about ancient cultures, symbolic writing and pre-Severance archaeological discoveries. <br>' +
+              '<br>' +
+              ' After studying the patterns more carefully, you manage to identify several recurring structures and possible relationships between the symbols. Although their true meaning remains uncertain, the investigation provides some valuable academic insight. <br>' +
+              '<br>',
+          );
+          if (s.aca <= 89) {
+            html(' Your <strong>Academic skill (+1)</strong> has increased! ');
+            s.aca += 1;
+            text(' ');
+            s.missiontake = true;
+            text(' ');
+          } else {
+            text(" Unfortunately, it's not enough to raise any skills or ATTRIBUTES this time. ");
+          }
+          text(' ');
+        } else {
+          html(
+            ' As you examine the carvings, you begin noticing certain similarities to symbols associated with ancient religious ceremonies and obscure occult traditions. <br>' +
+              '<br>' +
+              ' Some of the arrangements seem almost ritualistic, particularly the repeated use of circular patterns and distorted humanoid figures. You spend some time contemplating their possible significance, gaining a little more understanding of the strange beliefs that may have inspired them. <br>' +
+              '<br>',
+          );
+          if (s.occult <= 49) {
+            html(' Your <strong>Occult skill (+1)</strong> has increased! ');
+            s.occult += 1;
+            text(' ');
+            s.missiontake = true;
+            text(' ');
+          } else {
+            text(" Unfortunately, it's not enough to raise any skills or ATTRIBUTES this time. ");
+          }
+          text(' ');
+        }
+        text(' ');
+      }
+      text('   ');
+      if (s.event === 8) {
+        text(' ');
+        t.tobaccofield = true;
+        html(
+          ' You approach the tobacco field and begin examining the surrounding plants. The location appears suitable for harvesting, although the quality and quantity of usable tobacco remain to be determined. <br>' +
+            '<br>',
+        );
+        if (t.ran === 1) {
+          text(
+            'The tobacco grows in long, remarkably straight rows, suggesting that someone deliberately planted the field many years ago.',
+          );
+        }
+        text(' ');
+        if (t.ran === 2) {
+          text(
+            'The plants are scattered across a sunny clearing, growing naturally among tall grass and other jungle vegetation.',
+          );
+        }
+        text(' ');
+        if (t.ran === 3) {
+          text(
+            'Several crude irrigation channels run between the plants, suggesting that this was once a carefully maintained plantation.',
+          );
+        }
+        text(' ');
+        if (t.ran === 4) {
+          text(
+            'The field occupies a sheltered stretch of fertile ground beside a shallow stream, where the tobacco appears to thrive.',
+          );
+        }
+        text(' ');
+        if (t.ran === 5) {
+          text(
+            'Much of the field has been overrun by weeds and vines, although several healthy clusters of tobacco remain scattered throughout the area.',
+          );
+        }
+        text(' ');
+        if (t.ran === 6) {
+          text(
+            'You notice several old wooden posts and the remains of a collapsed fence surrounding the field, suggesting that someone once claimed this land for cultivation.',
+          );
+        }
+        text(' ');
+        if (t.ran === 7) {
+          text(
+            'The tobacco plants grow densely across a gently sloping hillside, with some specimens reaching an impressive height.',
+          );
+        }
+        text(' ');
+        if (t.ran === 8) {
+          text(
+            "A small, abandoned drying shed stands near the edge of the field, its deteriorated condition suggesting that the plantation hasn't been maintained for decades.",
+          );
+        }
+        text(' ');
+        if (t.ran === 9) {
+          text(
+            'The plants appear to have spread far beyond their original growing area, forming irregular patches throughout the surrounding clearing.',
+          );
+        }
+        text(' ');
+        if (t.ran === 10) {
+          text(
+            'You discover several generations of tobacco plants growing together, from young sprouts to mature specimens ready for harvesting.',
+          );
+        }
+        html('<br><br>');
+        if (t.lootroll >= 75) {
+          html(
+            ' Unfortunately, most of the plants are either immature, damaged or unsuitable for harvesting. After searching the field, you manage to gather only a small quantity of usable tobacco. <br>' +
+              '<br>',
+          );
+          t.amount = random(10, 20);
+          html('<strong>Tobacco (x_amount) added to Inventory!</strong> ');
+          s.tobacco += t.amount;
+          text(' ');
+        } else if (t.lootroll >= 60) {
+          html(
+            ' You locate several healthy tobacco plants growing along the edge of the field. After carefully collecting their usable leaves, you manage to assemble a modest harvest. <br>' +
+              '<br>',
+          );
+          t.amount = random(21, 40);
+          html('<strong>Tobacco (x_amount) added to Inventory!</strong> ');
+          s.tobacco += t.amount;
+          text(' ');
+        } else if (t.lootroll >= 40) {
+          html(
+            ' A more thorough search reveals several productive patches of mature tobacco. You spend some time harvesting the best specimens, gradually assembling a respectable quantity. <br>' +
+              '<br>',
+          );
+          t.amount = random(41, 70);
+          html('<strong>Tobacco (x_amount) added to Inventory!</strong> ');
+          s.tobacco += t.amount;
+          text(' ');
+        } else if (t.lootroll >= 20) {
+          html(
+            ' You discover a particularly healthy section of the field, where dozens of mature tobacco plants have escaped damage from insects and competing vegetation. The harvest proves considerably more productive than anticipated. <br>' +
+              '<br>',
+          );
+          t.amount = random(71, 110);
+          html('<strong>Tobacco (x_amount) added to Inventory!</strong> ');
+          s.tobacco += t.amount;
+          text(' ');
+        } else if (t.lootroll >= 10) {
+          html(
+            ' Further exploration reveals that the field extends into a secluded clearing beyond the nearby trees. Here, the tobacco grows in remarkable abundance, allowing you to gather a substantial harvest. <br>' +
+              '<br>',
+          );
+          t.amount = random(111, 150);
+          html('<strong>Tobacco (x_amount) added to Inventory!</strong> ');
+          s.tobacco += t.amount;
+          text(' ');
+        } else {
+          html(
+            ' You stumble upon what appears to be the heart of an old tobacco plantation, hidden behind a dense wall of vegetation. The fertile ground supports an extraordinary number of healthy plants, many of which are ready for harvesting. <br>' +
+              '<br>' +
+              ' You spend several hours collecting as much tobacco as you can reasonably carry, eventually assembling an exceptionally valuable harvest. <br>' +
+              '<br>',
+          );
+          t.amount = random(151, 200);
+          html('<strong>Tobacco (x_amount) added to Inventory!</strong> ');
+          s.tobacco += t.amount;
+          text(' ');
+        }
+        text(' ');
+      }
+      text('  ');
+      if (t.blocktake === undefined) {
+        text(' ');
+        s.take = 1;
+        text(' ');
+      }
+      text(' ');
+    }
+    text('  ');
   }
 }

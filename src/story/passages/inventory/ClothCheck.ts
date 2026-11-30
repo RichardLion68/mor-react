@@ -1,5 +1,5 @@
 // Migrated from Twine passage "ClothCheck".
-import { include, s, t, text } from '../../api';
+import { include, s, setup, t, text } from '../../api';
 
 export const meta = { name: 'ClothCheck', tags: [] };
 
@@ -74,7 +74,12 @@ export default function p_ClothCheck() {
       text(' ');
       if (s.av_wear !== s.av_cloth && s.avatars >= 1 && s.girlid >= 1) {
         text(' ');
-        if (s.willpower <= 9 || s.likesadist >= 40 || s.traitperv >= 100 || s.masterlove >= 80) {
+        if (
+          s.willpower <= 9 ||
+          setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40 ||
+          s.traitperv >= 100 ||
+          s.masterlove >= 80
+        ) {
           t.harok1 = true;
         } else {
           t.harok1 = false;

@@ -1,11 +1,16 @@
 // Migrated from Twine passage "Religion" (tags: nobr no-transition gray).
-import { action, el, goto, html, image, include, link, popup, s, show, t, text } from '../../api';
+import { action, el, goto, html, image, include, link, popup, s, setup, show, t, text } from '../../api';
 
 export const meta = { name: 'Religion', tags: ['nobr', 'no-transition', 'gray'] };
 
 export default function p_Religion() {
   el('div', { id: 'borderwrapeco' }, () => {
     el('div', { id: 'wrapper' }, () => {
+      setup.raanaEnsureMaster();
+      if (setup.raanaMasterReligionLock() !== null) {
+        t.nocon = true;
+      }
+      setup.raanaEnsureLoyalty();
       if (
         s.mctraitgod === 100 ||
         s.mctraitviking === 100 ||

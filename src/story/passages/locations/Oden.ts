@@ -1582,7 +1582,7 @@ export default function p_Oden() {
               t.ran2 = random(1, 5);
               text(' ');
               if (t.ran2 <= 1 && s.fuckskill <= 99) {
-                html('<br><br> Your <strong>Couplation skill (+1)</strong> has increased! ');
+                html('<br><br> Your <strong>Copulation skill (+1)</strong> has increased! ');
                 s.fuckskill += 1;
                 text(' ');
               }

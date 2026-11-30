@@ -21,10 +21,16 @@ export default function p_MasterMidnight() {
     t.roommates[10 + t.i] = [];
     text(' ');
   }
+  text('  ');
+  t.roommates[70] = [];
   text(' ');
   for (t.npc of values(s.npc)) {
     text(' \t');
-    if (t.npc.sleep in t.roommates) {
+    if (t.npc.dayblock === 703) {
+      text('         ');
+      t.roommates[70].push(t.npc);
+      text('     ');
+    } else if (t.npc.sleep in t.roommates) {
       text('     \t');
       t.roommates[t.npc.sleep].push(t.npc);
       text('        \t     ');

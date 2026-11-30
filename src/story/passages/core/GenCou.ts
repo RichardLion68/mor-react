@@ -80,6 +80,61 @@ export default function p_GenCou() {
             }
             text(' ');
           }
+          if (s.coursenr === 2) {
+            text(' ');
+            t.coursename = 'CLINICAL MEDICINE';
+            text(' ');
+            t.coursenameshort = 'CLINICAL MEDICINE';
+            text(' ');
+            if (s.aca_med1 === undefined) {
+              s.aca_med1 = 0;
+            }
+            text(' ');
+            t.proname = 'Dr. Kodra';
+            text('  ');
+            t.techgainmax = 4;
+            text(' ');
+            t.medgainmax = 12;
+            text(' ');
+            t.intgainmax = 3;
+            text(' ');
+            if (s.masterint >= 75) {
+              text(' ');
+              t.techgain = 4;
+              text(' ');
+              t.medgain = 12;
+              text(' ');
+              t.intgain = 3;
+              text(' ');
+            } else {
+              text(' ');
+              t.techgain = 3;
+              text(' ');
+              t.medgain = 9;
+              text(' ');
+              t.intgain = 1;
+              text(' ');
+            }
+            text('  ');
+            t.maxint = 75;
+            text(' ');
+            t.coumax = 4;
+            text('  ');
+            t.couprice = 5000;
+            text('  ');
+            t.lecturenr = s.aca_med1;
+            text('  ');
+            if (s.couini === true) {
+              text(' ');
+              s.aca_med1 = 1;
+              text(' ');
+              delete s.couini;
+              text(' ');
+              s.couadvance = 0;
+              text(' ');
+            }
+            text(' ');
+          }
           el('div', { class: 'headsign' }, () => {
             if (t.coursenameshort !== undefined) {
               show(t.coursenameshort, '_coursenameshort');
@@ -119,6 +174,14 @@ export default function p_GenCou() {
                         text(' Science');
                       });
                     }
+                    text(' ');
+                    if (t.medgain >= 1) {
+                      el('li', {}, () => {
+                        text('+');
+                        show(t.medgain, '_medgain');
+                        text(' Medicine');
+                      });
+                    }
                   });
                   html('<br>');
                 });
@@ -156,6 +219,14 @@ export default function p_GenCou() {
                         text(' Science');
                       });
                     }
+                    text(' ');
+                    if (t.medgainmax >= 1) {
+                      el('li', {}, () => {
+                        text('+');
+                        show(t.medgainmax, '_medgainmax');
+                        text(' Medicine');
+                      });
+                    }
                   });
                   html('<br>');
                 });
@@ -172,6 +243,12 @@ export default function p_GenCou() {
                     } else if (s.wopos === 35) {
                       text(' ');
                       link('Back', 'Academy', () => {
+                        s.action4 = false;
+                      });
+                      text(' ');
+                    } else if (s.wopos === 94) {
+                      text(' ');
+                      link('Back', 'Doctors', () => {
                         s.action4 = false;
                       });
                       text(' ');
@@ -215,35 +292,37 @@ export default function p_GenCou() {
               show(t.coursename, '_coursename');
               text(':');
             });
-            el('ul', {}, () => {
-              if (t.intgain >= 1) {
-                el('li', {}, () => {
-                  text('+');
-                  show(t.intgain, '_intgain');
-                  text(' INTELLIGENCE');
-                });
-                s.masterint += t.intgain;
-              }
-              text(' ');
-              if (t.acagain >= 1) {
-                el('li', {}, () => {
-                  text('+');
-                  show(t.acagain, '_acagain');
-                  text(' Academics');
-                });
-                s.aca += t.acagain;
-              }
-              text(' ');
-              if (t.techgain >= 1) {
-                el('li', {}, () => {
-                  text('+');
-                  show(t.techgain, '_techgain');
-                  text(' Science');
-                });
-                s.tech += t.techgain;
-              }
-            });
+            html('<br><div class="tex7px"><br></div>');
+            if (t.intgain >= 1) {
+              text('• +');
+              show(t.intgain, '_intgain');
+              html(' INTELLIGENCE.<br>');
+              s.masterint += t.intgain;
+            }
+            text(' ');
+            if (t.acagain >= 1) {
+              text('• +');
+              show(t.acagain, '_acagain');
+              html(' Academics.<br>');
+              s.aca += t.acagain;
+            }
+            text(' ');
+            if (t.techgain >= 1) {
+              text('• +');
+              show(t.techgain, '_techgain');
+              html(' Science.<br>');
+              s.tech += t.techgain;
+            }
+            text(' ');
+            if (t.medgain >= 1) {
+              text('• +');
+              show(t.medgain, '_medgain');
+              html(' Medicine.<br>');
+              s.medicine += t.medgain;
+            }
+            text(' ');
             s.complete = true;
+            text(' ');
           }
           text(' ');
           if (s.couadvance === 2) {
@@ -312,6 +391,32 @@ export default function p_GenCou() {
             }
             text(' ');
           }
+          text(' ');
+          if (s.coursenr === 2) {
+            text(' ');
+            if (s.aca_hem2 === 0) {
+              text(' ');
+              image(s.imgpath + 'Interiors/teach_doctor.jpg');
+              text(' ');
+            } else if (t.showastra === true) {
+              text(' ');
+              image(s.imgpath + 'Interiors/teach_doctor3.jpg');
+              text(' ');
+            } else if (t.showpod === true) {
+              text(' ');
+              image(s.imgpath + 'Interiors/teach_doctor4.jpg');
+              text(' ');
+            } else if (t.showfinal === true) {
+              text(' ');
+              image(s.imgpath + 'Interiors/teach_doctor5.jpg');
+              text(' ');
+            } else {
+              text(' ');
+              image(s.imgpath + 'Interiors/teach_doctor2.jpg');
+              text(' ');
+            }
+            text(' ');
+          }
         });
       });
       el('div', { class: 'row' }, () => {
@@ -347,6 +452,18 @@ export default function p_GenCou() {
               if (s.couadvance >= 2) {
                 text(' ');
                 link('Back', 'Academy', () => {
+                  s.couadvance = 0;
+                });
+                text(' ');
+              }
+              text(' ');
+            }
+            text('  ');
+            if (s.wopos === 94) {
+              text(' ');
+              if (s.couadvance >= 2) {
+                text(' ');
+                link('Back', 'Doctors', () => {
                   s.couadvance = 0;
                 });
                 text(' ');

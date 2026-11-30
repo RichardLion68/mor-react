@@ -1192,16 +1192,22 @@ export default function p_JuiceText() {
           html(
             " hardon, which she gulps immediately all the way down to her throat. The girl's so experienced in the oral arts that your shaft slides as easily as a foot going into a boot. <br>" +
               '<br>' +
-              " And she doesn’t disappoint you with her skills. It's over in less than three minutes, as no man can withstand a double-pierced tongue and a flapping epiglottis that milks your cock like a cowherder's hand. <br>" +
+              " And she doesn’t disappoint you with her skills. It's over in less than three minutes, as no man can withstand a double-pierced tongue and a flapping epiglottis that milk your cock like a cowherder's hand. <br>" +
               '<br>',
           );
           if (s.load >= 3) {
-            text(
-              'But not even Hope Laurel can withstand the massive explosion you dump in her throat, in eleven consecutive squirts. The oozing mess finds its way up again and extrudes along the sides of your throbbing shaft, and even summons a cough as she tries to swallow what remains in her mouth.',
+            html(
+              'But not even Hope Laurel can deal with the massive explosion you dump in her throat, in eleven consecutive squirts. The oozing mess finds its way up again and extrudes along the sides of your throbbing shaft, and even summons a cough as she tries to swallow what remains in her mouth. <br>' +
+                '<br><strong>Hope:</strong> <em>' +
+                "(Coughs) By… By the Moons… You're one of the cursed ones… (Smiles) This will be a mess to clean up. (Long pause) Anyway… Need anything else?</em>" +
+                ' ',
             );
           } else {
-            text(
-              "You spray your sticky load right down her gullet in five large squirts. But it's nothing that upsets Hope at all. A faint flicker of disgust in her eyes is all you can notice as she swallows the sludge and looks up at you, smiling.",
+            html(
+              "You spray your sticky load right down her gullet in five large squirts. But it's nothing that upsets Hope at all. A faint flicker of disgust in her eyes is all you can notice as she swallows the sludge and looks up at you, smiling. <br>" +
+                '<br><strong>Hope:</strong> <em>' +
+                '(Fake smile) You taste really good… Thank you for using my mouth, Sir. (Long pause) Need anything else?</em>' +
+                ' ',
             );
           }
           text(' ');
@@ -1818,7 +1824,9 @@ export default function p_JuiceText() {
         );
         if (s.wateryspec4 === undefined) {
           s.wateryspec4 = 1;
-          html('<br><br><strong>Journal updated!</strong>');
+          html('<br><br>');
+          include('Journal');
+          text(' ');
         }
         text(' ');
         s.action9 = false;

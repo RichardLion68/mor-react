@@ -1,5 +1,22 @@
 // Migrated from Twine passage "Interact" (tags: gray no-transition).
-import { action, el, goto, hovertip, html, image, imageLink, include, link, random, s, show, t, text } from '../../api';
+import {
+  StateApi,
+  action,
+  el,
+  goto,
+  hovertip,
+  html,
+  image,
+  imageLink,
+  include,
+  link,
+  random,
+  s,
+  setup,
+  show,
+  t,
+  text,
+} from '../../api';
 import { addmins } from '../../widgets';
 
 export const meta = { name: 'Interact', tags: ['gray', 'no-transition'] };
@@ -47,6 +64,8 @@ export default function p_Interact() {
           }
           text(' ');
           delete s.managearslave;
+          text(' ');
+          delete s.pussynoted;
           text(' ');
           if (s.traitrel === 1) {
             s.traitrel = 0;
@@ -286,6 +305,8 @@ export default function p_Interact() {
             text(' ');
             t.hideopaq = true;
             text(' ');
+            t.nospells = true;
+            text(' ');
           }
           text('  ');
           if (
@@ -312,6 +333,8 @@ export default function p_Interact() {
             text(' ');
             t.nointer = true;
             text(' ');
+            t.nospells = true;
+            text(' ');
             t.hideopaq = true;
             text(' ');
           }
@@ -319,6 +342,8 @@ export default function p_Interact() {
           if (t.npc.girlid === 11 && s.quest_aria >= 99 && s.smrariasay1 === 1 && t.stopall !== true) {
             text(' ');
             t.genevent = 13;
+            text(' ');
+            t.nospells = true;
             text(' ');
           }
           text('  ');
@@ -340,6 +365,8 @@ export default function p_Interact() {
             text(' ');
             s.bratevent = 1;
             text(' ');
+            t.nospells = true;
+            text(' ');
           }
           text('  ');
           if (
@@ -359,6 +386,8 @@ export default function p_Interact() {
             t.genevent = 12;
             text(' ');
             s.skyevent = 1;
+            text(' ');
+            t.nospells = true;
             text(' ');
           }
           text('  ');
@@ -393,6 +422,8 @@ export default function p_Interact() {
             text(' ');
             t.genquestion = true;
             text(' ');
+            t.nospells = true;
+            text(' ');
           }
           text('  ');
           if (t.npc.girlid === 45 && s.quest_bro2 === 5) {
@@ -406,6 +437,56 @@ export default function p_Interact() {
             t.hideopaq = true;
             text(' ');
             t.genquestion = true;
+            text(' ');
+            t.nospells = true;
+            text(' ');
+          }
+          text('  ');
+          if (t.npc.girlid === 4 && s.junosay1 >= 1 && s.junosay1 <= 4) {
+            text(' ');
+            t.genevent = 20;
+            text(' ');
+            t.stopall = true;
+            text(' ');
+            t.nointer = true;
+            text(' ');
+            t.hideopaq = true;
+            text(' ');
+            t.genquestion = true;
+            text(' ');
+            t.nospells = true;
+            text(' ');
+          }
+          text('  ');
+          if (t.npc.girlid === 219 && s.rosenasay >= 1 && s.rosenasay <= 4) {
+            text(' ');
+            t.genevent = 21;
+            text(' ');
+            t.stopall = true;
+            text(' ');
+            t.nointer = true;
+            text(' ');
+            t.hideopaq = true;
+            text(' ');
+            t.genquestion = true;
+            text(' ');
+            t.nospells = true;
+            text(' ');
+          }
+          text('  ');
+          if (t.npc.girlid === 138 && s.maesay1 >= 1 && s.maesay1 <= 4) {
+            text(' ');
+            t.genevent = 22;
+            text(' ');
+            t.stopall = true;
+            text(' ');
+            t.nointer = true;
+            text(' ');
+            t.hideopaq = true;
+            text(' ');
+            t.genquestion = true;
+            text(' ');
+            t.nospells = true;
             text(' ');
           }
           text('  ');
@@ -902,6 +983,9 @@ export default function p_Interact() {
               text('Chancellor ');
             }
             show(s.girlname, '$girlname');
+            if (setup.raanaUniqueNpcRememberV16136(t.npc)) {
+              html('<span class="raana-unique-star-v16136" title="Unique NPC" aria-label="Unique NPC">★</span>');
+            }
           });
           if (t.npc.girlid === 49) {
             text(' ');
@@ -1092,7 +1176,7 @@ export default function p_Interact() {
                 text(' ');
                 if (s.ver >= 10830) {
                   text(' ');
-                  if (t.npc.status <= 2 || (t.npc.title === 5 && t.npc.status === 9)) {
+                  if (t.npc.status <= 2 || (t.npc.title === 5 && (t.npc.status === 9 || t.npc.status === 10))) {
                     text('  ');
                     if (t.npc.title === 5 && t.npc.status === 9) {
                       t.block59 = true;
@@ -1454,7 +1538,23 @@ export default function p_Interact() {
           s.returned = 0;
         });
         el('div', { class: 'pic' }, () => {
-          include('TalkTraits');
+          if (t.intimg >= 1) {
+            text(' ');
+            if (t.npc.girlid >= 100) {
+              text(' ');
+              image(s.imgpath + 'AvRan/Av' + s.girlid + '/interact' + t.intimg + '.jpg');
+              text(' ');
+            } else {
+              text(' ');
+              image(s.imgpath + 'Av' + s.girlid + '/interact' + t.intimg + '.jpg');
+              text(' ');
+            }
+            text(' ');
+          } else {
+            text(' ');
+            include('TalkTraits');
+            text(' ');
+          }
         });
       });
       el('div', { class: 'row' }, () => {
@@ -1601,6 +1701,54 @@ export default function p_Interact() {
               text(' ');
             }
             text(' ');
+            if (t.genevent === 20 && s.junosay1 === 1) {
+              text(' ');
+              link('A friend', 'Interact', () => {
+                s.junosay1 = 2;
+              });
+              text(' ');
+              link('A slave-servant', 'Interact', () => {
+                s.junosay1 = 3;
+              });
+              text(' ');
+              link('A concubine', 'Interact', () => {
+                s.junosay1 = 4;
+              });
+              text(' ');
+            }
+            text(' ');
+            if (t.genevent === 21 && s.rosenasay === 1) {
+              text(' ');
+              link('A friend', 'Interact', () => {
+                s.rosenasay = 2;
+              });
+              text(' ');
+              link('A slave-servant', 'Interact', () => {
+                s.rosenasay = 3;
+              });
+              text(' ');
+              link('A concubine', 'Interact', () => {
+                s.rosenasay = 4;
+              });
+              text(' ');
+            }
+            text(' ');
+            if (t.genevent === 22 && s.maesay1 === 1) {
+              text(' ');
+              link('a clean slate', 'Interact', () => {
+                s.maesay1 = 2;
+              });
+              text(' ');
+              link('A slave-servant', 'Interact', () => {
+                s.maesay1 = 3;
+              });
+              text(' ');
+              link('A floor crawler', 'Interact', () => {
+                s.maesay1 = 4;
+              });
+              text(' ');
+            }
+            text(' ');
             if (s.bondage >= 1 && s.bondage <= 9) {
               text(' ');
               link('Bondage', 'Bondagemaster');
@@ -1650,7 +1798,12 @@ export default function p_Interact() {
                   link('Bondage', 'Bondagemaster');
                 }
                 text(' ');
-                if (t.status <= 3 || t.npc.willpower <= 9 || t.npc.likesadist >= 40 || t.npc.masterlove >= 75) {
+                if (
+                  t.status <= 3 ||
+                  t.npc.willpower <= 9 ||
+                  setup.raanaEffectiveCorruptionV16109(t.npc, t.npc.likesadist) >= 40 ||
+                  t.npc.masterlove >= 75
+                ) {
                   text(' ');
                   link('Spanking', 'SpankEngine', () => {
                     s.action = 0;
@@ -1950,12 +2103,25 @@ export default function p_Interact() {
                   if (t.bathgood === true && t.bld !== true) {
                     text(' ');
                     if (t.npc.refuseshower !== true && t.bld !== true && t.blss === undefined) {
-                      link('take a bath', 'Bathroom', () => {
-                        s.gonnashower = true;
-                        s.action = 2;
-                        s.comesfromintera = true;
-                        s.dids = 2;
-                      });
+                      if (setup.raanaLaraBathInvitationV16130(StateApi.variables, t.npc)) {
+                        link('take a bath', 'RaanaLaraBathV16130_1', () => {
+                          s.gonnashower = true;
+                          s.action = 4;
+                          s.action10 = false;
+                          s.comesfromintera = true;
+                          s.dids = 2;
+                          s.bathroom = s.mch.bathroom.level2 >= 2 ? 4 : 3;
+                          s.refuseshower = false;
+                          s.raanaLaraBathInviteKeyV16130 = s.c_npc;
+                        });
+                      } else {
+                        link('take a bath', 'Bathroom', () => {
+                          s.gonnashower = true;
+                          s.action = 2;
+                          s.comesfromintera = true;
+                          s.dids = 2;
+                        });
+                      }
                     } else {
                       html('<p class="usedpass">take a bath</p>');
                     }
@@ -2033,6 +2199,7 @@ export default function p_Interact() {
                 s.uncheck = true;
                 s.groperound = 0;
                 s.bdsmfree = s.bondage;
+                s.checkelstimmed = true;
               });
               text(' ');
               if (s.foodstuff >= 1 && s.hunger <= 34) {
@@ -2088,6 +2255,30 @@ export default function p_Interact() {
               text(' ');
               link('leave', 'Home', () => {
                 s.katsay1 = 99;
+              });
+              text(' ');
+            }
+            text(' ');
+            if (t.genevent === 20 && s.junosay1 >= 2) {
+              text(' ');
+              link('leave', 'Home', () => {
+                s.junosay1 = 99;
+              });
+              text(' ');
+            }
+            text(' ');
+            if (t.genevent === 21 && s.rosenasay >= 2) {
+              text(' ');
+              link('leave', 'Home', () => {
+                s.rosenasay = s.rosenasay += 10;
+              });
+              text(' ');
+            }
+            text(' ');
+            if (t.genevent === 22 && s.maesay1 >= 2) {
+              text(' ');
+              link('leave', 'Home', () => {
+                s.maesay1 = s.maesay1 += 10;
               });
               text(' ');
             }

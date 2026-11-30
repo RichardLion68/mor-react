@@ -250,11 +250,20 @@ export default function p_ScavEngineTexts() {
       if (s.adpos2 === 4) {
         text(' ');
         if (s.action10 === true) {
+          text(' ');
+          s.junosay1 = true;
           html(
-            ' <b>You:</b> <em>' +
-              "That sounds awful! Hey, you need a place to stay? You could come and live with me! I'll take good care of you.</em>" +
-              '<br><br> The girl looks up, with a glimmer of hope in her eyes: <br><br><em>' +
-              "Are you for real? I have nowhere else to go, after they killed my uncle. I'll do anything. Just help me get away from this awful bondage I'm trapped in right now! </em>" +
+            ' <strong>You:</strong> <em>' +
+              "That's terrible! Listen, if you need somewhere to stay, you're welcome to come live with me. I've got room for another person in my household, and I can promise you'll be treated well.</em>" +
+              '<br><br>' +
+              ' The girl looks up at you, her expression shifting from surprise to cautious excitement. For a moment, she seems unsure whether to take your offer seriously. <br>' +
+              "<br><strong>Girl:</strong> <em>Wait... Are you serious? You'd really let me stay with you?</em><br>" +
+              '<br> She glances down at her restraints before looking back at you. <br><br><strong>Girl:</strong>' +
+              ' <em>' +
+              "Ever since those bastards killed my last relative here in the city, I've had nowhere to go. No family, no home... Nothing. And now I'm stuck here, tied up like some animal.</em>" +
+              '<br><br> She hesitates, studying your face as if trying to decide whether she can trust you. <br>' +
+              '<br><strong>Girl:</strong> <em>' +
+              "Look, I don't expect anything for free. I can cook, clean, help around the house... Whatever you need. Just get me out of these damn ropes and away from this place. Please!</em>" +
               ' ',
           );
         }
@@ -294,10 +303,13 @@ export default function p_ScavEngineTexts() {
         text(' ');
         if (s.action10 === true) {
           html(
-            ' <b>You:</b> <em>' +
-              'Sure, someone as cute as you shouldn’t be treated like this. Let’s go, follow me, and I’ll keep you safe!</em>' +
-              '<br><br>' +
-              ' You untie the girl from her bonds and help her up on her feet. She brushes her clothes off and inspects her bruised wrists with a sigh. <br>' +
+            ' <strong>You:</strong> <em>' +
+              "Sure. Someone as fine as you doesn't deserve to be treated like this. You should come with me if you want to live.</em>",
+          );
+          s.junosay1 = 1;
+          html(
+            '<br><br>' +
+              ' You untie the girl and help her to her feet. She brushes the dust off her clothes and inspects her bruised wrists with a sigh. <br>' +
               '<br>',
           );
           el('b', {}, () => {
@@ -309,9 +321,9 @@ export default function p_ScavEngineTexts() {
           });
           text(' ');
           el('em', {}, () => {
-            text('I’m soo… I’m so grateful. Thanks! ');
+            text("I'm so... I'm so grateful. Thank you! ");
             if (s.talk2 === false) {
-              text('I’m Juno, by the way!');
+              text("I'm Juno, by the way.");
             }
           });
           text(' ');
@@ -354,7 +366,12 @@ export default function p_ScavEngineTexts() {
             el('em', {}, () => {
               text(' ');
               if (s.descroll === 1) {
-                text("Are we all set? I'm ready when you are.");
+                text("Are we all set? I'm ready when you are. ");
+                if (s.stokkeen2 >= 1) {
+                  text(
+                    "I want to leave this place quickly… That monk across the street... He just stands there, staring at me for hours on end. It's creepy.",
+                  );
+                }
               }
               text(' ');
               if (s.descroll === 2) {
@@ -421,13 +438,13 @@ export default function p_ScavEngineTexts() {
       text(' ');
       if (s.adpos2 === 6) {
         html(
-          ' <b>You:</b> <em>' +
-            'This is just terrible… I’ll cut you loose. Hurry! I’ll deal with them if they follow you. Run as fast as you can!</em>' +
+          ' <strong>You:</strong> <em>' +
+            "This is horrible... I'll cut you loose. Hurry! I'll deal with them if they come after you. Just run as fast as you can!</em>" +
             '<br><br>' +
-            ' You untie the girl from her bonds and shove her out on the street. She’s both confused and exalted over her sudden and unexpected freedom. <br>' +
+            " You quickly untie the girl and shove her out onto the street. She looks bewildered at first, struggling to grasp that she's actually free. <br>" +
             '<br>',
         );
-        el('b', {}, () => {
+        el('strong', {}, () => {
           if (s.talk2 === false) {
             text('Girl:');
           } else {
@@ -436,10 +453,27 @@ export default function p_ScavEngineTexts() {
         });
         html(
           ' <em>' +
-            "I’m… I don’t know what to say? Thanks! I owe you one. By the way, if you… if you'd need a servant… Anything… I'm in need of a place to stay. I'll be around here if you got the space and decide to take me in.</em>" +
-            '<br><br>' +
-            " The girl runs over to the other side of the street and disappears into the crumbling ruins of Stokke Hills. She'll be easy to track if you'd call in your debt and add her to your household later. ",
+            "I... Thanks. Really. I won't forget this. (Pauses) Listen, I know my way around household work. Cleaning, cooking… janitorial work. If you ever need an extra pair of hands, I wouldn't mind working for you. Could use a place to stay, anyway. This are… complicated at the moment.</em>" +
+            '<br><br> She gives you a faint smile before glancing nervously down the street. <br><br>',
         );
+        el('strong', {}, () => {
+          if (s.talk2 === false) {
+            text('Girl:');
+          } else {
+            text('Juno:');
+          }
+        });
+        html(
+          ' <em>' +
+            'Anyway, I should get moving before those bastards come looking for me. Take care of yourself, alright?</em>' +
+            '<br><br>' +
+            " The girl hurries across the street and disappears among the crumbling ruins of Stokke Hills. She seems determined to make the most of her newfound freedom, but you get the impression she'd be willing to join your household if you ever decided to seek her out. <br>" +
+            "<br> She'll be easy to track if you'd call in your debt and add her to your household later. ",
+        );
+        s.missiontake = true;
+        text(' ');
+        s.junosay1 = 1;
+        text(' ');
         s.stokkespec3 = 1;
         text(' ');
       }
@@ -473,6 +507,15 @@ export default function p_ScavEngineTexts() {
           );
           if (s.stokkespec4 === 1) {
             text(' You notice a faint, repetitive sound of metal hitting rock coming from the stairway. ');
+            if (t.genmerc !== undefined) {
+              html('<br><br>');
+              el('strong', {}, () => {
+                show(t.genmerc, '_genmerc');
+                text(':');
+              });
+              html(" <em>What's that sound? Somethin's going on down in the basement.</em> ");
+            }
+            text(' ');
           }
           text(' ');
         } else {
@@ -5230,7 +5273,7 @@ export default function p_ScavEngineTexts() {
           ' <em>' +
             '“It is a privilege to stand before you here today, and to be recognized for this achievement. However, you must know that I did not achieve it alone… Indeed, most of the work that has made this moment possible is owed to a member of my household: Caitlin Tensor.”</em>' +
             '<br><br>' +
-            ' You beckon your slave to come join you on stage, her face burning bright red with embarrassment. She vigorously shakes her head, <em>' +
+            ' You beckon Caitlin to come join you on stage, her face burning bright red with embarrassment. She vigorously shakes her head, <em>' +
             '“No!”</em> However, you keep gesturing to her and soon the crowd is cheering, as well. <br><br>' +
             ' Dressed for the jungle instead of a formal academic ceremony, she meekly joins you at the lectern, offering a small wave to the packed auditorium. The cheers grow louder and the two of you bask together in the crowd’s adulation. <br>' +
             "<br> Caitlin's <strong>Affection (+20)</strong> toward you has increased! ",
@@ -5283,7 +5326,9 @@ export default function p_ScavEngineTexts() {
           ' <em>' +
             ' “It is a privilege to stand before you here today, and to be recognized for this achievement. However, you must know that I did not achieve it alone… Indeed, most of the work that has made this moment possible is owed to a member of my household: Caitlin Tensor.” </em>' +
             '<br><br>' +
-            ' You beckon your slave to come join you on stage, her face burning bright red with embarrassment. She vigorously shakes her head, “No!” However, keep gesturing to her and soon the crowd is cheering, as well. Dressed for the jungle instead of a formal academic ceremony, she meekly joins you at the lectern, offering a small wave to the packed auditorium. The cheers grow louder and the two of you bask together in the crowd’s adulation. ',
+            ' You beckon Caitlin to come join you on stage, her face burning bright red with embarrassment. She vigorously shakes her head, “No!” However, keep gesturing to her and soon the crowd is cheering, as well. <br>' +
+            '<br>' +
+            ' Dressed for the jungle instead of a formal academic ceremony, she meekly joins you at the lectern, offering a small wave to the packed auditorium. The cheers grow louder and the two of you bask together in the crowd’s adulation. ',
         );
         s.quest_cat = 25;
         html("<br><br> Caitlin's <strong>Affection (+20)</strong> toward you has increased! ");
@@ -6235,10 +6280,11 @@ export default function p_ScavEngineTexts() {
       html(
         ' You approach the gang of raiders known as "Red Devils", currently housing an abandoned shack in the water-infested areas close to Marston Swamps. One of them, a man in his 50s, gets up first, smiling dominantly as he notices Ansel. <br>' +
           '<br><strong>Thug:</strong> <em>' +
-          "Hey everybody, it's Ansie-boy. He's back. Haha. And you brought reinforcements this time. How nice.</em>" +
+          "Hey everybody, it's Ansie-boy. (Laughs) He's back. And you brought reinforcements this time. How nice.</em>" +
           '<br><br><strong>Ansel:</strong> <em>' +
           "Yeah, that's right. I'm back. And you're gonna give me what's mine. With interest. I'm with the big boys now, got it, punk?</em>" +
-          '<br><br><strong>Thug:</strong> <em>Haha! Are you, Ansie? Moons! </em><br><br>' +
+          '<br><br><strong>Thug:</strong> <em>' +
+          '(Laughs) Are you, Ansie? By the Moons! What have you been taking? </em><br><br>' +
           'The old man looks at his crew and gestures toward Ansel while saying: <br><br>',
       );
       el('em', {}, () => {
@@ -6247,7 +6293,7 @@ export default function p_ScavEngineTexts() {
           text("I can't say I'm that impressed by this youngster you're danglin' with. ");
         }
         if (s.masterage >= 45) {
-          text("Haha, and that geezer you're riding with looks older than I do!");
+          text("(Looks at you with a wry smile) and that geezer you're riding with looks older than I do!");
         }
         if (s.masterage >= 25 && s.masterage <= 34) {
           text(
@@ -6262,7 +6308,7 @@ export default function p_ScavEngineTexts() {
     if (s.adpos === 1) {
       html(
         '  <strong>You:</strong> <em>' +
-          "Hey, calm down everybody. I think there's a way we can solve this, okay? There's no need for bloodshed or wasted ammunition. Let's act civilized. That young girl over there robbed Mr. Motte, if my suspicions are correct. She's a nice-looking piece of ass. Happens easily. But he's under my wings now, so I need you to respect my household by giving all his shit back.</em>" +
+          "Hey, calm down everybody. I think there's a way we can solve this, okay? There's no need for bloodshed or wasted ammunition. Let's act civilized. That young girl over there robbed Mr. Motte, if my suspicions are correct. She's a nice-looking piece of ass and my guess she was able to easily trick him. Shit happens. But Ansel's under my wings now, so I need you to respect my household by giving all his shit back.</em>" +
           '<br><br>',
       );
       if (s.chance >= 1) {
@@ -6323,9 +6369,7 @@ export default function p_ScavEngineTexts() {
           '<br><br><strong>Mae:</strong> ',
       );
       el('em', {}, () => {
-        text(
-          "(Smiles back) Oh, I'd love to, boss. I haven’t tasted cock since earlier this morning. I'm getting' hungry here. ",
-        );
+        text("(Smiles back) Oh, I'd love to, boss. I haven’t tasted cock in a while. I'm getting' hungry here. ");
         if (s.masterage >= 40) {
           text('And I love older guys.');
         }
@@ -6357,9 +6401,11 @@ export default function p_ScavEngineTexts() {
           '<br><strong>Mae:</strong> ',
       );
       el('em', {}, () => {
-        text("This is gonna be so nice. For the both of us. I've had such a strange craving all day (smile). ");
+        text("This is gonna be so nice - for the both of us. I've had such a strange craving all day (smile). ");
         if (s.cock >= 2) {
-          text("And you're really, really big down there (excited voice). This'll put little me on the test. Haha. ");
+          text(
+            "(Eyes your crotch) And you look like a really, really big man. (Faint smile) This'll put 'little me' to the test. ",
+          );
         }
         text(' ');
         if (s.masterage >= 40) {
@@ -6449,9 +6495,9 @@ export default function p_ScavEngineTexts() {
       html(
         '<br><br><strong>Ansel:</strong> <em>' +
           'Hey, what the hell? She said I could do anything to her! I just wanted some fun!</em><br><br>' +
-          '<strong>Thug:</strong> <em>' +
-          "Haha. Ansie, Ansie, you never learn. … You're all gonna leave this place naked like the Moons created you, if you survive! Get em!</em>" +
-          ' ',
+          "<strong>Thug:</strong> <em>(Laughs) Ansie... Ansie, you never learn, do you? ...Guys! Get 'em!</em>" +
+          '<br><br>' +
+          " You're caught completely off guard as the raiders suddenly spring into action. Before you can even think of a response, several of them draw their weapons and charge toward you, shouting threats and obscenities. ",
       );
     }
     text(' ');
@@ -6461,13 +6507,20 @@ export default function p_ScavEngineTexts() {
       html(
         ' You have defeated the raiders after a vicious fight that might pull the attention of other nearby gangs. <br>' +
           '<br><strong>Ansel:</strong> <em>' +
-          "Thanks, buddy. We did it! And I got my stuff back. You can keep the rest of what you looted. Free of charge. Haha. Come on, we need to split before all of Marston Swamp wakes up. Also, take my ammo. We might need it further down the road now that we're cruising' together again. <br>" +
+          'Thanks, brother. We did it! And I got my stuff back. You can keep the rest of what you looted. (Laughs) Free of charge.  <br>' +
+          '<br>' +
+          " Alright, I think we need to split before all of Marston Swamp wakes up. Also, take my ammo. We might need it further down the road now that we're cruising' together again. <br>" +
           '<br>' +
           " I got another assignment for us once we're back. Just speak to me when you're ready and I'll fill you in.</em>" +
-          '<br><br><strong>31 bullets (9mm) added to Inventory.</strong>',
+          '<br><br><em>' +
+          " Oh, and did we manage to knock that bitch out without killing her? I'd love to see her as a floor crawler back at our place. She deserves it. If she's dead, fine. Ikaanos has plenty of young, good-lookin' girls. </em>" +
+          '<br><br><strong>31 bullets (9mm) added to Inventory!</strong>',
       );
+      s.take = 1;
       s.a9mm += 31;
-      html('<br><br><div class="blink_me"> <center> <strong>Journal updated!</strong> </center> </div>');
+      html('<br><br>');
+      include('Journal');
+      text(' ');
     }
     text(' ');
     if (s.quest_tut === 7) {
@@ -6677,6 +6730,302 @@ export default function p_ScavEngineTexts() {
       text(
         " The tribalist woman, covered in lubricants from head to toe, throws her body with a determination that clearly shows her rage; she looks like a caged tiger trying to escape from her prison. It would be all in vain, however, as Furry's powerful goons have their eyes fixed on every one of their Master's valuable possessions. ",
       );
+      if (t.anselhere === true && t.budhere === true) {
+        html(
+          '<br><br>' +
+            " You notice Ansel and Bud Walton hanging out near the bar, enjoying the lively atmosphere of Furry's Tavern while looking at Valery Borsow's shimmering body. Both men seem to have settled comfortably into their new lives as your followers. They're laughing, exchanging insults and occasionally commenting on the women passing by. <br>" +
+            '<br>',
+        );
+        t.ran = random(1, 10);
+        html('<strong>Ansel:</strong> ');
+        el('em', {}, () => {
+          text(' ');
+          if (t.ran === 1) {
+            text("(Grins) You know, brother, I never thought we'd end up working for the same guy. Guess ");
+            show(s.pcFirstName, '$pcFirstName');
+            text(' has a soft spot for useless bastards.');
+          }
+          text(' ');
+          if (t.ran === 2) {
+            html(
+              "(Friendly elbow) Hey, Bud! See that girl over there? Been smiling at you all evening. Either she likes you or she's never seen a face that ugly before. I could do her. She's young enough. Yeah, I like em <em>" +
+                'really</em> young, if you know what I mean.',
+            );
+          }
+          text(' ');
+          if (t.ran === 3) {
+            text(
+              "(Laughs) Furry's Tavern, brother! Good beer, pretty girls and enough drunk idiots in here to make both o' us to look respectable. Fucking paradise!",
+            );
+          }
+          text(' ');
+          if (t.ran === 4) {
+            text('You know what I like about working for ');
+            show(s.pcFirstName, '$pcFirstName');
+            text(
+              ', brother? Got a roof over my head, food in my belly… and most importantly… cash, so I can score more girls.',
+            );
+          }
+          text(' ');
+          if (t.ran === 5) {
+            text(
+              "(Nods toward a passing waitress) Damn, brother. Look at that one. Think she'd come over if I offered to buy her a drink? Can't be a month above 18. Damn, look at that tight ass…",
+            );
+          }
+          text(' ');
+          if (t.ran === 6) {
+            text(
+              "(Chuckles) Remember when we used to scrape together enough rannics for one lousy bottle? Now look at us, brother. Two respectable gentlemen drinking at Furry's!",
+            );
+          }
+          text(' ');
+          if (t.ran === 7) {
+            text(
+              'Hey, Budmeister! You ever notice how the girls here always seem to disappear whenever you start talking? Must be some kinda Dagosa magic.',
+            );
+          }
+          text(' ');
+          if (t.ran === 8) {
+            text(
+              "(Raises his mug) Here's to our boss, brother. May he keep paying us enough to drink ourselves stupid - and never find out how much time we spend doing it!",
+            );
+          }
+          text(' ');
+          if (t.ran === 9) {
+            text(
+              '(Grins) I tell you, Bud, this place would be perfect if the beer was free and the girls were a little less picky. Especially when it comes to ugly bastards like us.',
+            );
+          }
+          text(' ');
+          if (t.ran === 10) {
+            text(
+              "(Laughs) You know, brother, I think Furry should hire you to clean the floors. You've already got the face of a fucking broomstick.",
+            );
+          }
+          text(' ');
+        });
+        html('<br><br><strong>Bud:</strong> ');
+        el('em', {}, () => {
+          text(' ');
+          if (t.ran === 1) {
+            text(
+              "(Bursts out laughing) HA! Speak for yourself, bro! The Budmeister's a valuable fuckin' asset. You're just here 'cause the boss felt sorry for some homeless caveman.",
+            );
+          }
+          text(' ');
+          if (t.ran === 2) {
+            text(
+              "(Looks over his shoulder) Where, bro? Which one? Shit, don't mess with me, yo! I been working on my charm all night. This could be my lucky break.",
+            );
+          }
+          text(' ');
+          if (t.ran === 3) {
+            text(
+              "(Raises his mug) Hell yeah, bro! Furry's is the place to be. Even the beer tastes better when you're surrounded by fine ladies.",
+            );
+          }
+          text(' ');
+          if (t.ran === 4) {
+            text(
+              "(Grins) Damn right, bro! Bossman's got a good thing goin'. Better than livin' in that shitty tent of yours, huh? (Laughs) Although bet you still miss the rats keeping your feet warm.",
+            );
+          }
+          text(' ');
+          if (t.ran === 5) {
+            text(
+              "(Snickers) Her? Bro, she wouldn't touch you with a ten-foot pole. But hey, buy her a drink anyway. Maybe she'll bring a friend for the Budmeister.",
+            );
+          }
+          text(' ');
+          if (t.ran === 6) {
+            text(
+              "(Laughs) Respectable? Shit, bro, speak for yourself. I'm a goddamn legend around here. You're just some old scavver who got lucky and found himself a proper job. I'm a member of House Walton. Rmember who you're fucking talking to, man.",
+            );
+          }
+          text(' ');
+          if (t.ran === 7) {
+            text(
+              "(Waves dismissively) Nah, bro, that's strategy! Gotta let 'em play hard to get, yo. You wouldn't understand. You're not like ",
+            );
+            show(s.pcFirstName, '$pcFirstName');
+            text(' and me.');
+          }
+          text(' ');
+          if (t.ran === 8) {
+            text('(Lifts his mug) To ');
+            show(s.pcFirstName, '$pcFirstName');
+            text(', yo. ');
+            if (s.npc.av30.masterlove >= 50) {
+              text('Best damn boss in Ikaanos!');
+            } else {
+              text("A good boss, even if he's a bit too occupied with himself.");
+            }
+          }
+          text(' ');
+          if (t.ran === 9) {
+            text(
+              '(Laughs) Picky? Nah, bro… You just gotta have the right moves. Watch the Budmeister work his magic tonight. Might even teach your ugly ass a trick or two, yo.',
+            );
+          }
+          text(' ');
+          if (t.ran === 10) {
+            text(
+              "HA! That's rich comin' from you, bro. Furry could hang your face over the entrance and scare away half the customers. Shit, he'd probably have to pay people to come in!",
+            );
+          }
+          text(' ');
+        });
+        html(
+          '<br><br>' +
+            " The two men burst into another round of laughter, clinking their mugs together before returning to their drinks. Whatever insults they throw at each other, it's obvious that Ansel and Bud enjoy each other's company. Their occasional glances toward the tavern's female patrons also suggest that the evening's 'entertainment' is far from over. ",
+        );
+      }
+      text(' ');
+      if (t.anselhere === true && s.npc.av30.state === 0) {
+        html(
+          '<br><br>' +
+            " You also notice how Ansel is hanging around with Bud Walton, another familiar face who's come to watch Valerie. They know each other well, trading insults, laughing and occasionally shoving each other like old drinking buddies. <br>" +
+            '<br>',
+        );
+        t.ran = random(1, 10);
+        html('<strong>Ansel:</strong> ');
+        el('em', {}, () => {
+          text(' ');
+          if (t.ran === 1) {
+            text(
+              "(Laughs) Never thought I'd see an ugly bastard like you here, brother. They letting anyone through the doors these days?",
+            );
+          }
+          text(' ');
+          if (t.ran === 2) {
+            text(
+              "(Friendly elbow) You're usually up this early, you lazy fucker? Thought you slept until noon and spent the rest of the day scratching your balls.",
+            );
+          }
+          text(' ');
+          if (t.ran === 3) {
+            text(
+              "(Grins) This girl's WILD, brother. Damn, I wish I had more money. I'd be throwing dollars around like some fucking Em city nobleman.",
+            );
+          }
+          text(' ');
+          if (t.ran === 4) {
+            text(
+              "(Slaps Bud's shoulder) Bud Walton! The biggest bullshitter in all of Ikaanos! Still telling people you're some famous ladies' man?",
+            );
+          }
+          text(' ');
+          if (t.ran === 5) {
+            text(
+              "Hey, brother! You still owe me twenty raanics from that dice game. Don't think I've forgotten just because your ugly face makes me laugh.",
+            );
+          }
+          text(' ');
+          if (t.ran === 6) {
+            text(
+              '(Chuckles) Look at you, brother. All dressed up for the occasion. Did you steal those clothes from some dead drunk?',
+            );
+          }
+          text(' ');
+          if (t.ran === 7) {
+            text(
+              "I swear, Bud, if staring at pretty girls paid raanics, you'd be the richest fucker in Crystal Heights by now.",
+            );
+          }
+          text(' ');
+          if (t.ran === 8) {
+            text(
+              "(Grins) You know, brother, there's something about this place that makes me feel young again. Too bad looking at you makes me feel fucking ancient.",
+            );
+          }
+          text(' ');
+          if (t.ran === 9) {
+            text(
+              'Hey, Budmeister! You ever actually talked to one of these girls, or do you just stand around drooling until someone kicks you out?',
+            );
+          }
+          text(' ');
+          if (t.ran === 10) {
+            text('(Laughs) There he is! I could smell your cheap booze from across the room, brother.');
+          }
+          text(' ');
+        });
+        html('<br><br><strong>Bud:</strong> ');
+        el('em', {}, () => {
+          text(' ');
+          if (t.ran === 1) {
+            text("(Laughs loudly) HA! Budmeister's always here, yo. This is my place!");
+            if (s.npc.av30.daysa >= 5) {
+              text(" Well, unless I'm hangin' with ");
+              show(s.pcFirstName, '$pcFirstName');
+              text(' over at his crib.');
+            }
+            text(" You just jealous 'cause the ladies like me better!");
+          }
+          text(' ');
+          if (t.ran === 2) {
+            text(
+              "(Grins) Well, at least I ain't livin' in some stupid fucking tent, yo! Bet the rats charge you rent and shit!",
+            );
+          }
+          text(' ');
+          if (t.ran === 3) {
+            text("Hell yeah, bro! Valerie's somethin' else, yo. Place gets ten times more rad when she's around.");
+          }
+          text(' ');
+          if (t.ran === 4) {
+            text(
+              "(Spreads his arms) Famous? Nah, bro. LEGENDARY! The Budmeister's got a reputation to maintain, yo. Not my fault you got the charm of a dead wrool cat.",
+            );
+          }
+          text(' ');
+          if (t.ran === 5) {
+            text(
+              "(Laughs) Twenty dollars? Shit, bro, I thought that was a donation to the Budmeister's Emergency Beer Fund. (Laughs) You some kinda charity hater now?",
+            );
+          }
+          text(' ');
+          if (t.ran === 6) {
+            text(
+              "(Looks down at his clothes) Hey, this is premium shit, yo! Real classy from Amber Mall! Wouldn't expect some tent-dwelling caveman like you to understand fashion.",
+            );
+          }
+          text(' ');
+          if (t.ran === 7) {
+            text(
+              "(Snickers) HA. Well, at least I appreciate a young, beautiful girl. (Claps Ansel's shoulder) I'm no wrool fucker like you, bro.",
+            );
+          }
+          text(' ');
+          if (t.ran === 8) {
+            text(
+              "(Laughs) Ancient? Bro, you already look like some old scavver who crawled outta a pipe in Stokke Hills. I'm surprised they even let you in with that ugly face of yours. ",
+            );
+          }
+          text(' ');
+          if (t.ran === 9) {
+            text(
+              "(Grins) Hey, don't underestimate the Budmeister, yo. I'm just waitin' for the right moment. It's called strategy, bro. Look it up sometime!",
+            );
+          }
+          text(' ');
+          if (t.ran === 10) {
+            text(
+              "(Raises an imaginary glass) That's the sweet smell of success, bro. You wouldn't recognize it, livin' out there in the dirt and all. Besides, cheap booze tastes just as good when you're drunk! (Whispers) Oh, wait, you're back with Mr. ",
+            );
+            show(s.pcLastName, '$pcLastName');
+            text("? How's things there? ");
+          }
+          text(' ');
+        });
+        html(
+          '<br><br>' +
+            " Their exchange ends in another round of laughter, with Ansel shaking his head and Bud grinning proudly at his own jokes. Despite the constant insults, there's an obvious warmth between the two men. <br>" +
+            '<br><strong>Bud Walton</strong>' +
+            " is currently available for hire over at Walton's Gunstore here in Redhaven.  ",
+        );
+      }
+      text(' ');
     }
     text(' ');
     if (s.furryday === 2) {
@@ -12322,6 +12671,46 @@ export default function p_ScavEngineTexts() {
       text(' ');
       s.chance -= t.defense;
       text(' ');
+      if (t.npc.traitwarrior >= 51) {
+        s.chance += 25;
+      }
+      text(' ');
+      if (t.npc.traitbrawler >= 51) {
+        s.chance += 25;
+      }
+      text(' ');
+      t.firstchance = s.chance;
+      text(' ');
+      if (
+        t.npc.ranged >= 40 &&
+        (t.weapon === 'plasma' ||
+          t.weapon === 'coil' ||
+          t.meleeweapon === 'gsword' ||
+          t.meleeweapon === 'gaxe' ||
+          t.weapon === 'r55' ||
+          t.weapon === 'rifle50' ||
+          t.weapon === 'automaticrifle')
+      ) {
+        text(' ');
+        s.chance += t.npc.ranged / 2;
+        text(' ');
+        t.test = t.npc.ranged / 2;
+        text(' ');
+      }
+      text(' ');
+      if (
+        t.npc.melee >= 40 &&
+        (t.meleeweapon === 'gsword' || t.meleeweapon === 'gaxe' || t.meleeweapon === 'powerkatana')
+      ) {
+        text(' ');
+        s.chance += t.npc.melee / 2;
+        text(' ');
+        t.test2 = t.npc.melee / 2;
+        text(' ');
+      }
+      text(' ');
+      t.firstchance2 = s.chance;
+      text(' ');
       if (s.chance >= 1) {
         el('div', { class: 'red' }, () => {
           text('Successful ESCAPE roll (Dice: ');
@@ -12681,17 +13070,25 @@ export default function p_ScavEngineTexts() {
       }
       text(' ');
       if (t.av_str >= 40 && t.av_melee >= 40) {
-        t.randey2 = random(1, 15);
+        t.randey2 = random(1, 2);
         if (t.av_melee >= 70) {
           text(' ');
-          t.randey2 -= 3;
+          t.randey2 += 1;
           text(' ');
           t.mel = 1;
           text(' ');
         }
-        if (t.weapon === 'plasma' || t.weapon === 'coil' || t.meleeweapon === 'gsword') {
+        if (
+          t.weapon === 'plasma' ||
+          t.weapon === 'coil' ||
+          t.meleeweapon === 'gsword' ||
+          t.meleeweapon === 'gaxe' ||
+          t.weapon === 'r55' ||
+          t.weapon === 'rifle50' ||
+          t.weapon === 'automaticrifle'
+        ) {
           text(' ');
-          t.randey2 -= 3;
+          t.randey2 += 1;
           text(' ');
           t.plas = 1;
           text(' ');
@@ -12720,10 +13117,22 @@ export default function p_ScavEngineTexts() {
             t.bguard += 7;
           }
           text(' ');
-          if (t.guard.dayblock === 16 || t.guard.dayblock === 17) {
+          if (t.randey2 >= 1 && (t.guard.dayblock === 16 || t.guard.dayblock === 17)) {
             text(' ');
             if (t.randey1 <= 9) {
-              text('Your guard ');
+              text(' ');
+              if (t.guard.armorwear === 'hulc' || t.guard.armorwear === 'duraplate' || t.guard.armorwear === 'wega') {
+                t.bguard -= 10;
+              }
+              text(' ');
+              if (t.guard.armorwear === 'combat' || t.guard.armorwear === 'weave' || t.guard.armorwear === 'stealth') {
+                t.bguard -= 5;
+              }
+              text(' ');
+              if (t.bguard < 1) {
+                t.bguard = 1;
+              }
+              text(' Your guard ');
               show(t.guard.girlnames, '_guard.girlnames');
               text(' ');
               el('strong', {}, () => {
@@ -12734,6 +13143,7 @@ export default function p_ScavEngineTexts() {
               text(' has decreased!');
               t.guard.health -= t.bguard;
               html('<br>');
+              t.randey2 -= 1;
             }
             text(' ');
           }

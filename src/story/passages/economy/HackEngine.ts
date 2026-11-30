@@ -61,6 +61,11 @@ export default function p_HackEngine() {
           if (s.complevel >= 3) {
             s.chance += 15;
           }
+          if (s.mcsynth >= 50) {
+            text(' ');
+            s.chance += 20;
+            text(' ');
+          }
           for (t.tech of values(s.npc)) {
             text(' ');
             if (t.tech.state >= 1 && t.tech.health >= 5 && t.tech.dayblock === 999) {

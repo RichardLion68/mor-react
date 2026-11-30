@@ -256,7 +256,7 @@ export default function p_OptionsMenu2() {
                 html('<div class="resholderbig"></div><div class="resholderbig"></div>');
                 el('div', { class: 'resholder left' }, () => {
                   html('<div class="tex5px"><br></div>');
-                  if (s.optionspage <= 3) {
+                  if (s.optionspage <= 4) {
                     el('div', { class: 'lighthover' }, () => {
                       imageLink(s.imgpath + 'Butt/carrowright.png', 'OptionsMenu2', () => {
                         s.optionspage += 1;
@@ -626,6 +626,16 @@ export default function p_OptionsMenu2() {
                   html('<p class="ulvsmallselect">x10</p>');
                 }
               });
+              el('div', { class: 'resholder' }, () => {
+                if (s.pregage !== 100) {
+                  text(' ');
+                  link('x100', 'OptionsMenu2', () => {
+                    s.pregage = 100;
+                  });
+                } else {
+                  html('<p class="ulvsmallselect">x100</p>');
+                }
+              });
             });
             el('div', { class: 'row ulvsmall padd70right' }, () => {
               html(
@@ -899,6 +909,70 @@ export default function p_OptionsMenu2() {
                 el('div', { class: 'left' }, () => {
                   html('<div class="tex4px"><br></div>');
                   el('strong', {}, () => {
+                    hovertip('x30 aging speed up until the age of 18 (all NPCs).', () => {
+                      text('KIDS AGE x30');
+                    });
+                  });
+                });
+              });
+              el('div', { class: 'resholder' }, () => {
+                if (s.speedkids === 2) {
+                  link('off', 'OptionsMenu2', () => {
+                    s.speedkids = 0;
+                  });
+                } else {
+                  html('<p class="ulvsmallselect">off</p>');
+                }
+              });
+              el('div', { class: 'resholder' }, () => {
+                if (s.speedkids !== 2) {
+                  text(' ');
+                  link('On', 'OptionsMenu2', () => {
+                    s.speedkids = 2;
+                  });
+                } else {
+                  html('<p class="ulvsmallselect">on</p>');
+                }
+              });
+            });
+            el('div', { class: 'row ulvsmall padd70right' }, () => {
+              el('div', { class: 'resholderbig tex16px future padd10left' }, () => {
+                el('div', { class: 'left' }, () => {
+                  html('<div class="tex4px"><br></div>');
+                  el('strong', {}, () => {
+                    hovertip(
+                      'Temporary test mode: x100 aging until age 18. Normal birthday checks are preserved.',
+                      () => {
+                        text('KIDS AGE x100 (TEST)');
+                      },
+                    );
+                  });
+                });
+              });
+              el('div', { class: 'resholder' }, () => {
+                if (s.speedkids === 3) {
+                  link('off', 'OptionsMenu2', () => {
+                    s.speedkids = 0;
+                  });
+                } else {
+                  html('<p class="ulvsmallselect">off</p>');
+                }
+              });
+              el('div', { class: 'resholder' }, () => {
+                if (s.speedkids !== 3) {
+                  link('On', 'OptionsMenu2', () => {
+                    s.speedkids = 3;
+                  });
+                } else {
+                  html('<p class="ulvsmallselect">on</p>');
+                }
+              });
+            });
+            el('div', { class: 'row ulvsmall padd70right' }, () => {
+              el('div', { class: 'resholderbig tex16px future padd10left' }, () => {
+                el('div', { class: 'left' }, () => {
+                  html('<div class="tex4px"><br></div>');
+                  el('strong', {}, () => {
                     hovertip('Auto-unassign followers at Conclude day.', () => {
                       text('DISMISSED!');
                     });
@@ -1148,6 +1222,305 @@ export default function p_OptionsMenu2() {
                 text(' ');
               }
             });
+          }
+          text('  ');
+          if (s.optionspage === 5) {
+            el('div', { class: 'headsign' }, () => {
+              html('HOUSE WARS<br><div class="tex5px"><br></div>');
+              el('div', { class: 'tex15px' }, () => {
+                html('<strong>PAGE</strong> ');
+                show(s.optionspage, '$optionspage');
+              });
+            });
+            html(
+              '<br><div class="tex12px" style="margin:0 24px 16px 24px">' +
+                'Choose which additions to include in this game. Settings are saved with your playthrough.</div>',
+            );
+            el('div', { class: 'row ulvsmall padd70right raana-expanded-row-v1679' }, () => {
+              el('div', { class: 'resholderbig tex16px future padd10left' }, () => {
+                el('div', { class: 'left raana-expanded-label-v1679' }, () => {
+                  html('<div class="tex4px"><br></div><strong>MANHUNTER OUTPOST</strong> ');
+                  el('span', { class: 'raana-expanded-help-v1679' }, () => {
+                    action(
+                      () => {
+                        image(s.imgpath + 'Butt/question.png');
+                      },
+                      () => {
+                        popup('RaanaExpandedHelpManhunterV1677');
+                      },
+                    );
+                  });
+                });
+              });
+              el('div', { class: 'resholder' }, () => {
+                if (setup.raanaExpandedEnabledV1677('manhunter')) {
+                  html('<p class="ulvsmallused">off</p>');
+                } else {
+                  html('<p class="ulvsmallselect">off</p>');
+                }
+              });
+              el('div', { class: 'resholder' }, () => {
+                if (setup.raanaExpandedEnabledV1677('manhunter')) {
+                  html('<p class="ulvsmallselect">on</p>');
+                } else {
+                  action('on', () => {
+                    setup.raanaExpandedSetV1677('manhunter', true);
+                    goto('OptionsMenu2');
+                  });
+                }
+              });
+            });
+            el('div', { class: 'row ulvsmall padd70right raana-expanded-row-v1679' }, () => {
+              el('div', { class: 'resholderbig tex16px future padd10left' }, () => {
+                el('div', { class: 'left raana-expanded-label-v1679' }, () => {
+                  html('<div class="tex4px"><br></div><strong>GARRISON</strong> ');
+                  el('span', { class: 'raana-expanded-help-v1679' }, () => {
+                    action(
+                      () => {
+                        image(s.imgpath + 'Butt/question.png');
+                      },
+                      () => {
+                        popup('RaanaExpandedHelpGarrisonV1677');
+                      },
+                    );
+                  });
+                });
+              });
+              el('div', { class: 'resholder' }, () => {
+                if (setup.raanaExpandedEnabledV1677('garrison')) {
+                  html('<p class="ulvsmallused">off</p>');
+                } else {
+                  html('<p class="ulvsmallselect">off</p>');
+                }
+              });
+              el('div', { class: 'resholder' }, () => {
+                if (setup.raanaExpandedEnabledV1677('garrison')) {
+                  html('<p class="ulvsmallselect">on</p>');
+                } else {
+                  action('on', () => {
+                    setup.raanaExpandedSetV1677('garrison', true);
+                    goto('OptionsMenu2');
+                  });
+                }
+              });
+            });
+            el('div', { class: 'row ulvsmall padd70right raana-expanded-row-v1679' }, () => {
+              el('div', { class: 'resholderbig tex16px future padd10left' }, () => {
+                el('div', { class: 'left raana-expanded-label-v1679' }, () => {
+                  html('<div class="tex4px"><br></div><strong>CHILDREN &amp; GENETICS</strong> ');
+                  el('span', { class: 'raana-expanded-help-v1679' }, () => {
+                    action(
+                      () => {
+                        image(s.imgpath + 'Butt/question.png');
+                      },
+                      () => {
+                        popup('RaanaExpandedHelpChildrenV1677');
+                      },
+                    );
+                  });
+                });
+              });
+              el('div', { class: 'resholder' }, () => {
+                if (setup.raanaExpandedEnabledV1677('children')) {
+                  html('<p class="ulvsmallused">off</p>');
+                } else {
+                  html('<p class="ulvsmallselect">off</p>');
+                }
+              });
+              el('div', { class: 'resholder' }, () => {
+                if (setup.raanaExpandedEnabledV1677('children')) {
+                  html('<p class="ulvsmallselect">on</p>');
+                } else {
+                  action('on', () => {
+                    setup.raanaExpandedSetV1677('children', true);
+                    goto('OptionsMenu2');
+                  });
+                }
+              });
+            });
+            el('div', { class: 'row ulvsmall padd70right raana-expanded-row-v1679' }, () => {
+              el('div', { class: 'resholderbig tex16px future padd10left' }, () => {
+                el('div', { class: 'left raana-expanded-label-v1679' }, () => {
+                  html('<div class="tex4px"><br></div><strong>DUAL POWER KATANA</strong> ');
+                  el('span', { class: 'raana-expanded-help-v1679' }, () => {
+                    action(
+                      () => {
+                        image(s.imgpath + 'Butt/question.png');
+                      },
+                      () => {
+                        popup('RaanaExpandedHelpKatanaV1677');
+                      },
+                    );
+                  });
+                });
+              });
+              el('div', { class: 'resholder' }, () => {
+                if (setup.raanaExpandedEnabledV1677('katana')) {
+                  html('<p class="ulvsmallused">off</p>');
+                } else {
+                  html('<p class="ulvsmallselect">off</p>');
+                }
+              });
+              el('div', { class: 'resholder' }, () => {
+                if (setup.raanaExpandedEnabledV1677('katana')) {
+                  html('<p class="ulvsmallselect">on</p>');
+                } else {
+                  action('on', () => {
+                    setup.raanaExpandedSetV1677('katana', true);
+                    goto('OptionsMenu2');
+                  });
+                }
+              });
+            });
+            el('div', { class: 'row ulvsmall padd70right raana-expanded-row-v1679' }, () => {
+              el('div', { class: 'resholderbig tex16px future padd10left' }, () => {
+                el('div', { class: 'left raana-expanded-label-v1679' }, () => {
+                  html('<div class="tex4px"><br></div><strong>URBAN TITANS</strong> ');
+                  el('span', { class: 'raana-expanded-help-v1679' }, () => {
+                    action(
+                      () => {
+                        image(s.imgpath + 'Butt/question.png');
+                      },
+                      () => {
+                        popup('RaanaExpandedHelpUrbanWarningV1677');
+                      },
+                    );
+                  });
+                });
+              });
+              el('div', { class: 'resholder' }, () => {
+                if (setup.raanaExpandedEnabledV1677('urban')) {
+                  html('<p class="ulvsmallused">off</p>');
+                } else {
+                  html('<p class="ulvsmallselect">off</p>');
+                }
+              });
+              el('div', { class: 'resholder' }, () => {
+                if (setup.raanaExpandedEnabledV1677('urban')) {
+                  html('<p class="ulvsmallselect">on</p>');
+                } else {
+                  action('on', () => {
+                    setup.raanaExpandedSetV1677('urban', true);
+                    goto('OptionsMenu2');
+                  });
+                }
+              });
+            });
+            el('div', { class: 'row ulvsmall padd70right raana-expanded-row-v1679' }, () => {
+              el('div', { class: 'resholderbig tex16px future padd10left' }, () => {
+                el('div', { class: 'left raana-expanded-label-v1679' }, () => {
+                  html('<div class="tex4px"><br></div><strong>TRAVEL AMBUSH</strong> ');
+                  el('span', { class: 'raana-expanded-help-v1679' }, () => {
+                    action(
+                      () => {
+                        image(s.imgpath + 'Butt/question.png');
+                      },
+                      () => {
+                        popup('RaanaExpandedHelpAmbushV1677');
+                      },
+                    );
+                  });
+                });
+              });
+              el('div', { class: 'resholder' }, () => {
+                if (setup.raanaExpandedEnabledV1677('ambush')) {
+                  action('off', () => {
+                    setup.raanaExpandedSetV1677('ambush', false);
+                    goto('OptionsMenu2');
+                  });
+                } else {
+                  html('<p class="ulvsmallselect">off</p>');
+                }
+              });
+              el('div', { class: 'resholder' }, () => {
+                if (setup.raanaExpandedEnabledV1677('ambush')) {
+                  html('<p class="ulvsmallselect">on</p>');
+                } else {
+                  action('on', () => {
+                    setup.raanaExpandedSetV1677('ambush', true);
+                    goto('OptionsMenu2');
+                  });
+                }
+              });
+            });
+            el('div', { class: 'row ulvsmall padd70right raana-expanded-row-v1679' }, () => {
+              el('div', { class: 'resholderbig tex16px future padd10left' }, () => {
+                el('div', { class: 'left raana-expanded-label-v1679' }, () => {
+                  html('<div class="tex4px"><br></div><strong>HOUSE WARS</strong> ');
+                  el('span', { class: 'raana-expanded-help-v1679' }, () => {
+                    action(
+                      () => {
+                        image(s.imgpath + 'Butt/question.png');
+                      },
+                      () => {
+                        popup('RaanaExpandedHelpWarsV1677');
+                      },
+                    );
+                  });
+                });
+              });
+              el('div', { class: 'resholder' }, () => {
+                if (setup.raanaExpandedEnabledV1677('wars')) {
+                  action('off', () => {
+                    setup.raanaExpandedSetV1677('wars', false);
+                    goto('OptionsMenu2');
+                  });
+                } else {
+                  html('<p class="ulvsmallselect">off</p>');
+                }
+              });
+              el('div', { class: 'resholder' }, () => {
+                if (setup.raanaExpandedEnabledV1677('wars')) {
+                  html('<p class="ulvsmallselect">on</p>');
+                } else {
+                  action('on', () => {
+                    setup.raanaExpandedSetV1677('wars', true);
+                    goto('OptionsMenu2');
+                  });
+                }
+              });
+            });
+            el('div', { class: 'row ulvsmall padd70right raana-expanded-row-v1679' }, () => {
+              el('div', { class: 'resholderbig tex16px future padd10left' }, () => {
+                el('div', { class: 'left raana-expanded-label-v1679' }, () => {
+                  html('<div class="tex4px"><br></div><strong>MINE EXPANSIONS</strong> ');
+                  el('span', { class: 'raana-expanded-help-v1679' }, () => {
+                    action(
+                      () => {
+                        image(s.imgpath + 'Butt/question.png');
+                      },
+                      () => {
+                        popup('RaanaExpandedHelpMinesV1677');
+                      },
+                    );
+                  });
+                });
+              });
+              el('div', { class: 'resholder' }, () => {
+                if (setup.raanaExpandedEnabledV1677('mines')) {
+                  action('off', () => {
+                    setup.raanaExpandedSetV1677('mines', false);
+                    goto('OptionsMenu2');
+                  });
+                } else {
+                  html('<p class="ulvsmallselect">off</p>');
+                }
+              });
+              el('div', { class: 'resholder' }, () => {
+                if (setup.raanaExpandedEnabledV1677('mines')) {
+                  html('<p class="ulvsmallselect">on</p>');
+                } else {
+                  action('on', () => {
+                    setup.raanaExpandedSetV1677('mines', true);
+                    goto('OptionsMenu2');
+                  });
+                }
+              });
+            });
+            html(
+              '<div style="margin:8px 30px;font-size:13px">' +
+                'Structural expansions remain ON once enabled. Ambushes, House Wars and Mine Expansions can be switched at any time.</div>',
+            );
           }
           if (s.vol === 1) {
             text(' ');

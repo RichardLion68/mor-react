@@ -1,5 +1,5 @@
 // Migrated from Twine passage "HouseSlot" (tags: nobr).
-import { action, el, goto, html, include, random, replace, s, show, t, text, textbox, values } from '../../api';
+import { action, el, goto, html, include, popup, random, replace, s, show, t, text, textbox, values } from '../../api';
 import { addhours } from '../../widgets';
 
 export const meta = { name: 'HouseSlot', tags: ['nobr'] };
@@ -125,8 +125,17 @@ export default function p_HouseSlot() {
           text(' ');
           if (t.active.level >= 1) {
             text(
-              ' A decorated office worthy of a true gentleman. The blend between modern and pre-severance/Dark Age retro materials create a fresh mix of sumptuousness and history.',
+              ' A decorated office worthy of a true gentleman. The blend between modern and pre-severance/Dark Age retro materials creates a fresh mix of sumptuousness and history. ',
             );
+          }
+          text(' ');
+          if (s.pastres !== undefined) {
+            html('<br><br> Copies of your completed medical research projects can be found ');
+            action('HERE.', () => {
+              s.tutorial = 403;
+              popup('QuestTexts');
+            });
+            text(' ');
           }
           text(' ');
         }
@@ -715,6 +724,32 @@ export default function p_HouseSlot() {
             }
             text('.');
           });
+        }
+        text(' ');
+      }
+      text('   ');
+      if (t.active.type === 46) {
+        text(' ');
+        if (t.active.level === 0) {
+          html(
+            ' This forgotten basement room has been left unused for years. Dust, old storage crates and broken furniture make it unsuitable for lessons in its current state. <br>' +
+              '<br> It could be converted into a proper household classroom. ',
+          );
+        }
+        text(' ');
+        if (t.active.level === 1) {
+          html(
+            ' The old basement room has been renovated into a functional classroom with desks, shelves and a dedicated teaching area. <br>' +
+              '<br>' +
+              ' The basic Classroom can accommodate up to four students. It provides no bonus to learning rolls. ',
+          );
+        }
+        text(' ');
+        if (t.active.level >= 2) {
+          html(
+            ' The Classroom has been expanded and improved into a well-equipped private learning hall. <br><br>' +
+              ' The improved Classroom can accommodate up to eight students and grants +5 to learning rolls. This bonus does not increase teaching caps. ',
+          );
         }
         text(' ');
       }

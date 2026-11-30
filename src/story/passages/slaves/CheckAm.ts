@@ -52,6 +52,30 @@ export default function p_CheckAm() {
     html('<br>');
   }
   text(' ');
+  if (t.mcw === 'shotgun') {
+    el('div', { class: 'row' }, () => {
+      el('div', { class: 'resholderbig0h' }, () => {
+        el('strong', {}, () => {
+          text('YOU (Slot ');
+          show(t.slot, '_slot');
+          text(': 12g Shotgun):');
+        });
+      });
+      el('div', { class: 'resholder0h left' }, () => {
+        if (s.a12g <= 9) {
+          el('div', { class: 'red' }, () => {
+            show(s.a12g, '$a12g');
+            text(' (low)!');
+          });
+        } else {
+          print(setup.formatNumber(s.a12g));
+          text('.');
+        }
+      });
+    });
+    html('<br>');
+  }
+  text(' ');
   if (t.mcw === 'pistol') {
     el('div', { class: 'row' }, () => {
       el('div', { class: 'resholderbig0h' }, () => {

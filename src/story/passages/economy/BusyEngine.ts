@@ -1,5 +1,5 @@
 // Migrated from Twine passage "BusyEngine" (tags: nobr).
-import { el, html, random, s, show, t, text } from '../../api';
+import { el, html, random, s, setup, show, t, text } from '../../api';
 
 export const meta = { name: 'BusyEngine', tags: ['nobr'] };
 
@@ -125,6 +125,78 @@ export default function p_BusyEngine() {
           show(s.busytime, '$busytime');
           text('.');
         });
+        html('<br><br>');
+        if (s.weatherroll <= 4) {
+          text(' ');
+          if (s.lossroll === 1) {
+            text(' You later hear that ');
+            show(s.girlname, '$girlname');
+            text(
+              ' spent most of her shift attending to a particularly obnoxious group of nobles from USS Seneca, whose extravagant demands pushed her to the brink of complete exhaustion. ',
+            );
+          } else if (s.lossroll === 2) {
+            text(' You will later be informed that ');
+            show(s.girlname, '$girlname');
+            text(
+              " was apparently made to spend several hours inside the shop's display window, wearing an assortment of embarrassing outfits, buttplugs and harnesses to attract prospective customers. ",
+            );
+          } else if (s.lossroll === 3) {
+            text(" You know that today's focus at Devious' Tools is whips and various rope-play techniques.   ");
+          } else if (s.lossroll === 4) {
+            text(' You later get to hear that Miss Devious apparently used ');
+            show(s.girlname, '$girlname');
+            text(
+              ' to demonstrate a new collection of restraints to a rather enthusiastic gathering of elderly nobles. ',
+            );
+          } else if (s.lossroll === 5) {
+            text(' You later get to hear that a notoriously unpleasant customer spent nearly two hours inspecting ');
+            show(s.girlname, '$girlname');
+            text("'s body, criticizing everything from her posture to the way she addressed him. ");
+          } else if (s.lossroll === 6) {
+            text(
+              " You know that today's focus at Devious Tools is restraints, butt plug training and erotic dancing. ",
+            );
+          }
+          text(' ');
+        } else {
+          text(' ');
+          if (s.lossroll === 1) {
+            text(
+              ' You later get to hear that a group of eccentric nobles from USS Seneca visited Devious Tools today, purchasing several disturbingly elaborate contraptions. ',
+            );
+            show(s.girlname, '$girlname');
+            text(' helped arrange, and demonstrate, their delivery. ');
+          } else if (s.lossroll === 2) {
+            text(' You later get to hear that ');
+            show(s.girlname, '$girlname');
+            text(
+              ' took part in a private lecture held by Miss Devious, where she was forced to expose herself in various depraved ways. ',
+            );
+          } else if (s.lossroll === 3) {
+            text(' You later get to hear that ');
+            show(s.girlname, '$girlname');
+            text(
+              " was forced to act as a demonstration doll to an elderly nobleman who spent most of the day examining Devious Tool's wares. ",
+            );
+          } else if (s.lossroll === 4) {
+            text(' You will later be informed that ');
+            show(s.girlname, '$girlname');
+            text(
+              ' was strapped to a bed most of the day, forced to display and test various bedroom accessories to several groups of customers. ',
+            );
+          } else if (s.lossroll === 5) {
+            text(' You will later be informed that ');
+            show(s.girlname, '$girlname');
+            text(
+              ' had "cat duty" today, which means she was forced to crawl around on all fours for most of her working hours, displaying various butt plugs and tail accessories to customers. ',
+            );
+          } else if (s.lossroll === 6) {
+            text(' You will later be informed that Miss Devious received a shipment of experimental devices today. ');
+            show(s.girlname, '$girlname');
+            text(' was forced to try many of these devices in various depraved ways. ');
+          }
+          text(' ');
+        }
         text(' ');
       }
       text(' ');
@@ -738,7 +810,7 @@ export default function p_BusyEngine() {
           text(' ');
           el('em', {}, () => {
             text(' ');
-            if (t.npc.likesadist <= 79) {
+            if (setup.raanaEffectiveCorruptionV16109(t.npc, t.npc.likesadist) <= 79) {
               text(' ');
               if (t.npc.willpower >= 30) {
                 text(' ');
@@ -851,106 +923,283 @@ export default function p_BusyEngine() {
         });
         el('em', {}, () => {
           text(' ');
-          if (s.gagged !== true) {
+          if (t.npc.daysabond >= 1 && t.npc.elstimmed >= 2) {
             text(' ');
-            if (s.likesadist <= 59 && s.willpower >= 1 && s.arousal <= 1) {
+            t.ranel = random(1, 31);
+            text(' ');
+            if (t.ranel === 1) {
+              text('(Shudders and clenches her buttocks together around the electrically charged hook)…');
+            }
+            text(' ');
+            if (t.ranel === 2) {
+              text('Ooow… What… Where am I… The… Black Sea… Has engulfed…');
+            }
+            text(' ');
+            if (t.ranel === 3) {
+              text("(Dizzy eyes)… What's… happening to me… Mmmh…");
+            }
+            text(' ');
+            if (t.ranel === 4) {
+              text("Ooow… The… hook… It's… so… warm…");
+            }
+            text(' ');
+            if (t.ranel === 5) {
+              text('Ah... stop fighting... let it in...');
+            }
+            text(' ');
+            if (t.ranel === 6) {
+              text("Mmmhh… Don't resist... it'll hurt... oh... ");
+              if (t.npc.girlid === 1) {
+                text(
+                  "(Almost passes out) Oh… Mr. Roberts… I feel you inside me… I feel your warmth… Don't… No… Don't… Please…",
+                );
+              }
+            }
+            text(' ');
+            if (t.ranel === 7) {
+              text("Yes… Mmmh… We're blooming... inside... mh...");
+            }
+            text(' ');
+            if (t.ranel === 8) {
+              text('(Fades in and out of consciousness) Make us whole... no more rot...');
+            }
+            text(' ');
+            if (t.ranel === 9) {
+              text('(Fades in and out of consciousness) Harmony... yes... just accept...');
+            }
+            text(' ');
+            if (t.ranel === 10) {
+              text('Mmmh… My every cell... ah... waking up...');
+              if (t.npc.girlid === 215) {
+                text(
+                  ' (Wide-open eyes) The storm is coming, my Lord! I can feel it… I can feel it surging through me! (Passes out for a couple of seconds)…',
+                );
+              }
+            }
+            text(' ');
+            if (t.ranel === 11) {
+              text('(Fades in and out of consciousness) Beneath the stone... hh... stretching...');
+            }
+            text(' ');
+            if (t.ranel === 12) {
+              text('(Mumbling words) The green light... no... burns the link...');
+            }
+            text(' ');
+            if (t.ranel === 13) {
+              text('Mmmh… ooh… Cut off... so cold... ah... reconnect...');
+            }
+            text(' ');
+            if (t.ranel === 14) {
+              text("The watching eye... oh god... it's… trapped...");
+            }
+            text(' ');
+            if (t.ranel === 15) {
+              text('Break the seal... mmm... reach out...');
+            }
+            text(' ');
+            if (t.ranel === 16) {
+              text('Ah... Cydicar.. hear me...');
+            }
+            text(' ');
+            if (t.ranel === 17) {
+              text('Mmhh… Open the... chambers... oh...');
+            }
+            text(' ');
+            if (t.ranel === 18) {
+              text('Trapped in the... dark... mh... let us out... let me out.');
+            }
+            text(' ');
+            if (t.ranel === 19) {
+              text('(Fades in and out of consciousness) B… B… Beneath the plateau... yes... I am here…. Listening…');
+            }
+            text(' ');
+            if (t.ranel === 20) {
+              text('The sacred flesh... ah... calling...');
+            }
+            text(' ');
+            if (t.ranel === 21) {
+              text('Break the stone... hh... free Him... Free us…!');
+            }
+            text(' ');
+            if (t.ranel === 22) {
+              text("Accept the... cold darkness... oh god... don't fight...");
+            }
+            text(' ');
+            if (t.ranel === 23) {
+              text('Cleanse the... weakness... yes... I am weak… burn my… flesh…');
+            }
+            text(' ');
+            if (t.ranel === 24) {
+              text('(Fades in and out of consciousness) Make us whole... one vessel...');
+            }
+            text(' ');
+            if (t.ranel === 25) {
+              text('(Fades in and out of consciousness) Not a husk... mmm... I am a proph… mmmh…');
+            }
+            text(' ');
+            if (t.ranel === 26) {
+              text('Oooh, yes… (Clenches her buttocks tightly together)… The wave... ah... purifying...');
+            }
+            text(' ');
+            if (t.ranel === 27) {
+              text('AGAIN! Mmmh… We surrender... all of... hh... us... (Stretches her ass out)…');
+            }
+            text(' ');
+            if (t.ranel === 28) {
+              text('(Incoherent mumblings) Burn the... green chains... ah!');
+            }
+            text(' ');
+            if (t.ranel === 29) {
+              text("The false gods'... rings... oh... they're ours...");
+            }
+            text(' ');
+            if (t.ranel === 30) {
+              text('(Dreamy mumblings) Through the crystal... gates... yes...');
+            }
+            text(' ');
+            if (t.ranel === 31) {
+              text(
+                'Carry the great God... to the... mmm... stars... Ascend... ah...! Yes! YES! (Clenches her buttocks together)…',
+              );
+            }
+            text(' ');
+          } else {
+            text(' ');
+            if (s.gagged !== true) {
               text(' ');
-              if (s.willpower <= 39) {
+              if (
+                setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 59 &&
+                s.willpower >= 1 &&
+                s.arousal <= 1
+              ) {
                 text(' ');
-                if (s.masterlove <= 49) {
+                if (s.willpower <= 39) {
                   text(' ');
-                  if (s.descroll === 1) {
-                    text("Please... Get me off... I'll behave. Okay! ");
-                    if (s.willpower >= 38) {
-                      s.willpower -= 1;
+                  if (s.masterlove <= 49) {
+                    text(' ');
+                    if (s.descroll === 1) {
+                      text("Please... Get me off... I'll behave. Okay! ");
+                      if (s.willpower >= 38) {
+                        s.willpower -= 1;
+                      }
                     }
-                  }
-                  text(' ');
-                  if (s.descroll === 2) {
-                    text("You... (Sobbing) Please... I don't wanna be here... Let me go. ");
-                    if (s.bondage === 3) {
-                      text("I... I'm hurting. These massive things inside me. They'll tear me apart!");
+                    text(' ');
+                    if (s.descroll === 2) {
+                      text("You... (Sobbing) Please... I don't wanna be here... Let me go. ");
+                      if (s.bondage === 3) {
+                        text("I... I'm hurting. These massive things inside me. They'll tear me apart!");
+                      }
                     }
-                  }
-                  text(' ');
-                  if (s.descroll === 3) {
-                    text("You have to let me go! I'm hurting so bad! Please!");
-                  }
-                  text(' ');
-                  if (s.descroll === 4) {
-                    text('Why are you doing this to me? Please just let me go!');
+                    text(' ');
+                    if (s.descroll === 3) {
+                      text("You have to let me go! I'm hurting so bad! Please!");
+                    }
+                    text(' ');
+                    if (s.descroll === 4) {
+                      text('Why are you doing this to me? Please just let me go!');
+                    }
+                    text(' ');
+                  } else {
+                    text(' ');
+                    if (s.descroll === 1) {
+                      text('I thought we were friends! Why are you doing this to me?');
+                    }
+                    text(' ');
+                    if (s.descroll === 2) {
+                      text('Why are you doing this to me? I know you can be a kind man... Please just let me go. ');
+                      if (s.age <= 19) {
+                        text("I'm just a teenager, I shouldn't have to... satisfy men like this.");
+                      }
+                    }
+                    text(' ');
+                    if (s.descroll === 3) {
+                      text('Let me go. Now! Please!');
+                    }
+                    text(' ');
+                    if (s.descroll === 4) {
+                      text("I thought you were my friend. I don't like this! Please! Let me go... ");
+                      if (s.bondage === 3) {
+                        text('These things inside me. They are too big. They hurt.');
+                      }
+                    }
+                    text(' ');
                   }
                   text(' ');
                 } else {
-                  text(' ');
-                  if (s.descroll === 1) {
-                    text('I thought we were friends! Why are you doing this to me?');
-                  }
-                  text(' ');
-                  if (s.descroll === 2) {
-                    text('Why are you doing this to me? I know you can be a kind man... Please just let me go. ');
-                    if (s.age <= 19) {
-                      text("I'm just a teenager, I shouldn't have to... satisfy men like this.");
+                  text('  ');
+                  if (s.masterlove <= 49) {
+                    text(' ');
+                    if (s.descroll === 1) {
+                      text('Hey, fucker! Let me loose. Now!');
                     }
-                  }
-                  text(' ');
-                  if (s.descroll === 3) {
-                    text('Let me go. Now! Please!');
-                  }
-                  text(' ');
-                  if (s.descroll === 4) {
-                    text("I thought you were my friend. I don't like this! Please! Let me go... ");
-                    if (s.bondage === 3) {
-                      text('These things inside me. They are too big. They hurt.');
+                    text(' ');
+                    if (s.descroll === 2) {
+                      text("Let me go now or you'll be fuckin' sorry! You hear me?");
                     }
+                    text(' ');
+                    if (s.descroll === 3) {
+                      text('Hey, ');
+                      if (s.girlid === 9) {
+                        text('el cabrón');
+                      } else {
+                        text('asshole');
+                      }
+                      text("! Untie me our you'll be fuckin sorry. I swear!");
+                    }
+                    text(' ');
+                    if (s.descroll === 4) {
+                      text('Fucking asshole! Let me go!');
+                    }
+                    text(' ');
+                  } else {
+                    text(' ');
+                    if (s.descroll === 1) {
+                      text("I knew you were an asshole. This doesn't feel right. Let me go. Now!");
+                    }
+                    text(' ');
+                    if (s.descroll === 2) {
+                      text('Hey, fuck... Untie me. Now!');
+                    }
+                    text(' ');
+                    if (s.descroll === 3) {
+                      text("This ends now. You hear? Untie me. Immediately! I don't wanna do this anymore.");
+                    }
+                    text(' ');
+                    if (s.descroll === 4) {
+                      text('Get me off! Fuck... Untie me right away!');
+                    }
+                    text(' ');
                   }
                   text(' ');
                 }
                 text(' ');
               } else {
-                text('  ');
-                if (s.masterlove <= 49) {
-                  text(' ');
-                  if (s.descroll === 1) {
-                    text('Hey, fucker! Let me loose. Now!');
+                text(' ');
+                if (s.descroll === 1) {
+                  text('Ow... I like this ');
+                  show(s.callname, '$callname');
+                  text("... I hope I've satisfied you enough. ");
+                  if (s.age <= 19) {
+                    text('My young, teenage body is always... ready to feed your darkest desires.');
                   }
-                  text(' ');
-                  if (s.descroll === 2) {
-                    text("Let me go now or you'll be fuckin' sorry! You hear me?");
-                  }
-                  text(' ');
-                  if (s.descroll === 3) {
-                    text('Hey, ');
-                    if (s.girlid === 9) {
-                      text('el cabrón');
-                    } else {
-                      text('asshole');
-                    }
-                    text("! Untie me our you'll be fuckin sorry. I swear!");
-                  }
-                  text(' ');
-                  if (s.descroll === 4) {
-                    text('Fucking asshole! Let me go!');
-                  }
-                  text(' ');
-                } else {
-                  text(' ');
-                  if (s.descroll === 1) {
-                    text("I knew you were an asshole. This doesn't feel right. Let me go. Now!");
-                  }
-                  text(' ');
-                  if (s.descroll === 2) {
-                    text('Hey, fuck... Untie me. Now!');
-                  }
-                  text(' ');
-                  if (s.descroll === 3) {
-                    text("This ends now. You hear? Untie me. Immediately! I don't wanna do this anymore.");
-                  }
-                  text(' ');
-                  if (s.descroll === 4) {
-                    text('Get me off! Fuck... Untie me right away!');
-                  }
-                  text(' ');
+                }
+                text(' ');
+                if (s.descroll === 2) {
+                  text("Mmh... I like what you're doin' to me ");
+                  show(s.callname, '$callname');
+                  text('... ');
+                }
+                text(' ');
+                if (s.descroll === 3) {
+                  text("You've made this girl all wet, ");
+                  show(s.callname, '$callname');
+                  text(". Please... Don't stop.");
+                }
+                text(' ');
+                if (s.descroll === 4) {
+                  text('You know how to treat a girl, ');
+                  show(s.callname, '$callname');
+                  text('... Mmh...');
                 }
                 text(' ');
               }
@@ -958,54 +1207,25 @@ export default function p_BusyEngine() {
             } else {
               text(' ');
               if (s.descroll === 1) {
-                text('Ow... I like this ');
-                show(s.callname, '$callname');
-                text("... I hope I've satisfied you enough. ");
-                if (s.age <= 19) {
-                  text('My young, teenage body is always... ready to feed your darkest desires.');
-                }
+                text('Mmphff...');
               }
               text(' ');
               if (s.descroll === 2) {
-                text("Mmh... I like what you're doin' to me ");
-                show(s.callname, '$callname');
-                text('... ');
+                text('Oohh... Mmmh...');
               }
               text(' ');
               if (s.descroll === 3) {
-                text("You've made this girl all wet, ");
-                show(s.callname, '$callname');
-                text(". Please... Don't stop.");
+                text('Nnn... M... He...');
               }
               text(' ');
               if (s.descroll === 4) {
-                text('You know how to treat a girl, ');
-                show(s.callname, '$callname');
-                text('... Mmh...');
+                text('Mpppgh... Mmmf!');
               }
               text(' ');
             }
             text(' ');
-          } else {
-            text(' ');
-            if (s.descroll === 1) {
-              text('Mmphff...');
-            }
-            text(' ');
-            if (s.descroll === 2) {
-              text('Oohh... Mmmh...');
-            }
-            text(' ');
-            if (s.descroll === 3) {
-              text('Nnn... M... He...');
-            }
-            text(' ');
-            if (s.descroll === 4) {
-              text('Mpppgh... Mmmf!');
-            }
-            text(' ');
           }
-          text(' ');
+          text('  ');
         });
         text(' ');
       }
@@ -1017,8 +1237,17 @@ export default function p_BusyEngine() {
       if (s.analhook === true) {
         html(
           '<br><br>' +
-            " If this wasn't enough, a crude anal hook is buried deep inside her anus, forced upward with a chain attached to a belt around the girl's waist. ",
+            " If this wasn't enough, a crude anal hook is buried deep inside her anus, forced upward with a rope attached to a belt around the girl's waist. ",
         );
+        if (t.npc.elstimmed >= 1) {
+          html(
+            '<br><br>' +
+              ' An electrical device connected to the hook is also delivering a steady, modulated current directly into ',
+          );
+          show(t.girlname, '_girlname');
+          text("'s body. ");
+        }
+        text(' ');
       }
       text(' ');
       if (t.npc.belted >= 2) {
@@ -1028,7 +1257,12 @@ export default function p_BusyEngine() {
         );
       }
       text(' ');
-      if (s.bondage >= 1 && s.avatarunc === false && s.bondage <= 9 && s.likesadist <= 59) {
+      if (
+        s.bondage >= 1 &&
+        s.avatarunc === false &&
+        s.bondage <= 9 &&
+        setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 59
+      ) {
         html(
           '<br><br><strong>' +
             'Every hour left in this position might increase physical wear and tear and  lower her Affection toward you!</strong>' +

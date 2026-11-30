@@ -1,5 +1,5 @@
 // Migrated from Twine passage "TavEff" (tags: nobr).
-import { either, random, s, t, text, values } from '../../api';
+import { either, random, s, setup, t, text, values } from '../../api';
 
 export const meta = { name: 'TavEff', tags: ['nobr'] };
 
@@ -92,11 +92,29 @@ export default function p_TavEff() {
             t.ch -= 3;
           }
           text('     ');
-          if (t.taviroll === 1 && t.tavi.melee <= 79) {
+          if (
+            setup.raanaTeenGrowthAttemptV1608(
+              t.tavi,
+              'melee',
+              t.taviroll === 1 && t.tavi.melee < 80,
+              true,
+              t.tavi.melee,
+              80,
+            )
+          ) {
             t.tavi.melee += 1;
           }
           text('    ');
-          if (t.taviroll === 2 && t.tavi.discipline <= 59) {
+          if (
+            setup.raanaTeenGrowthAttemptV1608(
+              t.tavi,
+              'discipline',
+              t.taviroll === 2 && t.tavi.discipline <= 59,
+              true,
+              t.tavi.discipline,
+              60,
+            )
+          ) {
             t.tavi.discipline += 1;
           }
           text('  ');
@@ -172,11 +190,29 @@ export default function p_TavEff() {
             t.tavscore += 5;
           }
           text('              ');
-          if (t.taviroll === 1 && t.tavi.domestic <= 79) {
+          if (
+            setup.raanaTeenGrowthAttemptV1608(
+              t.tavi,
+              'domestic',
+              t.taviroll === 1 && t.tavi.domestic < 80,
+              true,
+              t.tavi.domestic,
+              80,
+            )
+          ) {
             t.tavi.domestic += 1;
           }
           text('    ');
-          if (t.taviroll === 2 && t.tavi.discipline <= 59) {
+          if (
+            setup.raanaTeenGrowthAttemptV1608(
+              t.tavi,
+              'discipline',
+              t.taviroll === 2 && t.tavi.discipline <= 59,
+              true,
+              t.tavi.discipline,
+              60,
+            )
+          ) {
             t.tavi.discipline += 1;
           }
           text(' ');
@@ -230,16 +266,36 @@ export default function p_TavEff() {
           if (t.tavi.traitnobi >= 100) {
             t.tavscore += 15;
           }
+          text('  ');
+          t.tavscore += setup.raanaTeenNewLifePerformanceBonusV1608(t.tavi);
           text('     ');
           if (t.taviroll === 2 && t.tavi.traitextro <= 99) {
             t.tavi.traitextro += 1;
           }
           text('     ');
-          if (t.taviroll === 1 && t.tavi.per <= 99) {
+          if (
+            setup.raanaTeenGrowthAttemptV1608(
+              t.tavi,
+              'per',
+              t.taviroll === 1 && t.tavi.per < 100,
+              true,
+              t.tavi.per,
+              100,
+            )
+          ) {
             t.tavi.per += 1;
           }
           text('    ');
-          if (t.taviroll === 3 && t.tavi.prest <= 499 && t.tavi.per >= 75) {
+          if (
+            setup.raanaTeenGrowthAttemptV1608(
+              t.tavi,
+              'prest',
+              t.taviroll === 3 && t.tavi.prest <= 499 && t.tavi.per >= 75,
+              t.tavi.per >= 75,
+              t.tavi.prest,
+              500,
+            )
+          ) {
             t.tavi.prest += 1;
           }
           text(' ');
@@ -262,11 +318,15 @@ export default function p_TavEff() {
       text('   ');
       if (t.tavi.dayblock === t.barkeepday && t.tavi.health >= 1 && t.tavi.bondage <= 0) {
         text(' ');
+        t.taviroll = random(1, 6);
+        text(' ');
         t.spool += t.tavi.charisma;
         text(' ');
         t.spool += t.tavi.int;
         text(' ');
         t.spool += t.tavi.traitextro;
+        text('  ');
+        t.spool += setup.raanaTeenMerchantBarkeeperBonusV1608(t.tavi);
         text(' ');
         if (t.tavi.girlid === 29) {
           t.spool += 35;
@@ -324,11 +384,29 @@ export default function p_TavEff() {
           t.spool += 15;
         }
         text('    ');
-        if (t.taviroll === 2 && t.tavi.discipline <= 99) {
+        if (
+          setup.raanaTeenGrowthAttemptV1608(
+            t.tavi,
+            'discipline',
+            t.taviroll === 2 && t.tavi.discipline <= 99,
+            true,
+            t.tavi.discipline,
+            100,
+          )
+        ) {
           t.tavi.discipline += 1;
         }
         text('    ');
-        if (t.taviroll === 1 && t.tavi.charisma <= 89) {
+        if (
+          setup.raanaTeenGrowthAttemptV1608(
+            t.tavi,
+            'charisma',
+            t.taviroll === 1 && t.tavi.charisma <= 89,
+            true,
+            t.tavi.charisma,
+            90,
+          )
+        ) {
           t.tavi.charisma += 1;
         }
         text('  ');
@@ -347,6 +425,8 @@ export default function p_TavEff() {
       if (t.taviprost.dayblock === 20 && t.taviprost.health >= 1 && t.taviprost.bondage <= 0) {
         text(' ');
         t.taviprosti += 1;
+        text('  ');
+        t.raanaTeenTavProstBefore = t.taviscore;
         text(' ');
         t.taviscore += t.taviprost.charisma;
         text(' ');
@@ -404,16 +484,20 @@ export default function p_TavEff() {
           t.taviscore += 20;
         }
         text(' ');
-        if (t.tavi.traitnobi >= 50) {
+        if (t.taviprost.traitnobi >= 50) {
           t.taviscore += 15;
         }
         text(' ');
-        if (t.tavi.traitnobi >= 100) {
+        if (t.taviprost.traitnobi >= 100) {
           t.taviscore += 15;
         }
         text(' ');
         if (t.taviprost.girlid === 198 || t.taviprost.age >= 40) {
           t.taviscore -= 20;
+        }
+        text(' ');
+        if (setup.raanaTeenSubmissiveIncomeMultiplierV1608(t.taviprost) === 2) {
+          t.taviscore += t.taviscore - t.raanaTeenTavProstBefore;
         }
         text(' ');
       }

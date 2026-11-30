@@ -1,5 +1,5 @@
 // Migrated from Twine passage "ServiceEngine" (tags: nobr).
-import { goto, include, random, s, t, text } from '../../api';
+import { goto, include, random, s, setup, t, text } from '../../api';
 
 export const meta = { name: 'ServiceEngine', tags: ['nobr'] };
 
@@ -54,7 +54,13 @@ export default function p_ServiceEngine() {
     text(' ');
     if (s.morningblow === true && s.avatarunc !== true && s.bondage <= 0 && s.busy !== 55 && s.busy !== 56) {
       text(' ');
-      if (s.willpower <= 19 || s.likesadist >= 50 || s.likeoral >= 75 || t.catspec1 === true || s.afraid >= 20) {
+      if (
+        s.willpower <= 19 ||
+        setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 50 ||
+        s.likeoral >= 75 ||
+        t.catspec1 === true ||
+        s.afraid >= 20
+      ) {
         s.blowgirl = 1;
         s.blowngirl = 1;
       }
@@ -63,7 +69,12 @@ export default function p_ServiceEngine() {
         s.blowgirl = 0;
       }
       text(' ');
-      if (s.willpower >= 20 && s.masterlove >= 75 && s.likesadist <= 49 && s.likeoral <= 74) {
+      if (
+        s.willpower >= 20 &&
+        s.masterlove >= 75 &&
+        setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 49 &&
+        s.likeoral <= 74
+      ) {
         s.blowgirl = 1;
       }
       text(' ');
@@ -86,11 +97,87 @@ export default function p_ServiceEngine() {
     text(' ');
     if (s.blowgirl >= 1) {
       text(' ');
-      s.action1 = true;
+      if (s.quickmbj !== true) {
+        text(' ');
+        s.action1 = true;
+        text(' ');
+        goto('Service');
+        text(' ');
+        t.gombj = true;
+        text('  ');
+      } else {
+        text(' ');
+        if (t.npc.oralxp <= 79) {
+          t.npc.oralxp += 1;
+          s.mbjoral = 1;
+        }
+        text(' ');
+        s.mbjgo = true;
+        text(' ');
+        if (setup.raanaEffectiveCorruptionV16109(t.npc, t.npc.likesadist) <= 39 && t.npc.masterlove <= 59) {
+          text(' ');
+          t.npc.masterlove -= 2;
+          s.mbjbad = 2;
+          text(' ');
+          if (t.npc.willpower >= 1 || t.npc.scarefactor <= 2) {
+            t.npc.scarefactor += 1;
+            s.mbjbad2 = 1;
+          }
+          text(' ');
+        }
+        text(' ');
+        if (setup.raanaEffectiveCorruptionV16109(t.npc, t.npc.likesadist) >= 75 || t.npc.likeoral >= 100) {
+          text(' ');
+          t.npc.happiness += 2;
+          s.mbjhapp = 2;
+          text(' ');
+        }
+        text(' ');
+        t.npc.oralwear += 1;
+        text(' ');
+        if (s.cock >= 3) {
+          t.npc.oralwear += 1;
+        }
+        text(' ');
+        if (s.load >= 3 && t.npc.oralxp >= 40) {
+          t.npc.semenswallowed += 70;
+          t.npc.cummouth += 1;
+        }
+        text(' ');
+        if (s.load <= 2 && t.npc.oralxp >= 10) {
+          t.npc.semenswallowed += 3;
+          t.npc.cummouth += 1;
+        }
+        text(' ');
+        s.comesfromservice = true;
+        text(' ');
+        delete s.iscleaning;
+        text(' ');
+        delete s.isblowing;
+        text(' ');
+        delete s.blowgirl;
+        text(' ');
+        delete s.avIn_blowgirl;
+        text(' ');
+        delete s.av1;
+        text(' ');
+        delete s.av2;
+        text(' ');
+        delete s.top;
+        text(' ');
+        delete s.cums;
+        text(' ');
+        delete s.goodjob;
+        text(' ');
+        delete s.like;
+        text(' ');
+        delete s.like2;
+        text(' ');
+        s.interacting = false;
+        text(' ');
+      }
       text(' ');
-      goto('Service');
-      text(' ');
-      t.gombj = true;
+      s.mbjav = s.girlid;
       text(' ');
     }
     text(' ');

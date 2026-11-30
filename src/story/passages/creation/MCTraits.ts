@@ -4,6 +4,14 @@ import { s, t, text } from '../../api';
 export const meta = { name: 'MCTraits', tags: ['nobr'] };
 
 export default function p_MCTraits() {
+  if (s.raanaLaraFirstDuelReward === true) {
+    text(' ');
+    s.traitsList.push({
+      name: 'First Titan',
+      tip: 'Defeated Lara Veyr in a duel. Permanent +5 Bondage, +5 Willpower.',
+    });
+    text(' ');
+  }
   if (s.mctraitrepublic === 1) {
     s.traitsList.push({
       name: 'Ammo Pack',
@@ -57,6 +65,12 @@ export default function p_MCTraits() {
   }
   if (s.ironcrusades >= 5 && s.mcrel.faith === 5) {
     s.traitsList.push({ name: 'Crusader', tip: '+2 Devotion (Christian) per day.' });
+  }
+  if (s.aca_daria >= 7 && s.masterint >= 70) {
+    s.traitsList.push({
+      name: "Daria's Gift",
+      tip: "+30 persuade bonus if npc intelligence is <br>15 points lower than the mc's.",
+    });
   }
   if (s.mctraitdead >= 75) {
     s.traitsList.push({ name: 'Deadly Strike', tip: 'Increased critical success <br>chance (Melee combat).' });
@@ -165,6 +179,12 @@ export default function p_MCTraits() {
     });
     text(' ');
   }
+  if (s.mcsynth >= 5) {
+    s.traitsList.push({
+      name: 'Synthetic Load',
+      tip: " <center>''- Cybernetic Augmentation -''<br> <<if $mcsynth lte 9>>Very low<<elseif $mcsynth lte 19>>Baseline<<elseif $mcsynth lte 39>>Altered<<elseif $mcsynth lte 59>>Integrated<<elseif $mcsynth lte 99>>Post-organic<<else>>synthetic entity<</if>> ($mcsynth/100).</center> <br> <<if $mcsynth gte 10>> EFFECTS:<br> <<if $mcsynth lte 19>> • Charm penalty (-5).<br> <<elseif $mcsynth lte 39>> • Charm penalty (-20).<br> <<elseif $mcsynth lte 59>> • Charm penalty (-30).<br> <<elseif $mcsynth lte 99>> • Charm penalty (-30).<br> • CHARISMA capped at 70.<br> • BEAUTY capped at 70.<br> <<else>> • Charm penalty (-30).<br> • CHARISMA capped at 50.<br> • BEAUTY capped at 50.<br> <</if>> <</if>> ",
+    });
+  }
   if (s.mctraittask >= 1) {
     s.traitsList.push({ name: 'Taskmaster', tip: 'Homeschooling increases<br> Perf. and Sub. traits.' });
   }
@@ -173,6 +193,12 @@ export default function p_MCTraits() {
   }
   if (s.teeny >= 1) {
     s.traitsList.push({ name: 'Teen Subduer', tip: '+25 success chance when interacting <br> with teenagers.' });
+  }
+  if (s.plimp[5] >= 1) {
+    s.traitsList.push({
+      name: 'Touch of Adonis',
+      tip: '+50 bondage/flagellation bonus if <br> NPC Corruption is below 20.<br>orgasms always decrease the vanilla<br> trait (-1/orgasm).',
+    });
   }
   if (s.mctraittough >= 75) {
     s.traitsList.push({ name: 'Tough', tip: '8% natural damage Soak.' });
@@ -198,7 +224,7 @@ export default function p_MCTraits() {
     text('   ');
     s.traitsList.push({
       name: 'Well-hung',
-      tip: 'Large penis size (diameter: <<if $cock is 3>><<if $measure is 1>>6.5 cm<<else>>2.5 inches<</if>><</if>><<if $cock is 4>><<if $measure is 1>>7.8 cm<<else>>3.1 inches<</if>><</if>>).',
+      tip: 'Large penis size (diameter: <<if $cock is 3>><<if $measure is 1>>6.2 cm<<else>>2.4 inches<</if>><</if>><<if $cock is 4>><<if $measure is 1>>7 cm<<else>>2.8 inches<</if>><</if>>).',
     });
     text(' ');
   }

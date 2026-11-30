@@ -1,5 +1,5 @@
 // Migrated from Twine passage "MCPower".
-import { s, t, text, values } from '../../api';
+import { s, setup, t, text, values } from '../../api';
 
 export const meta = { name: 'MCPower', tags: [] };
 
@@ -39,6 +39,8 @@ export default function p_MCPower() {
   t.fromreg = 0;
   text(' ');
   t.fromfac = 0;
+  text(' ');
+  t.fromms = 0;
   text('  ');
   if (s.ranged >= 50 || s.melee >= 50) {
     t.sold += 1;
@@ -290,6 +292,26 @@ export default function p_MCPower() {
     t.fromeq += 2;
   }
   text('  ');
+  if (s.mcms >= 5) {
+    t.fromms += 1;
+    s.mcpower += 1;
+  }
+  text(' ');
+  if (s.mcms >= 15) {
+    t.fromms += 2;
+    s.mcpower += 2;
+  }
+  text(' ');
+  if (s.mcms >= 25) {
+    t.fromms += 4;
+    s.mcpower += 4;
+  }
+  text(' ');
+  if (s.mcms >= 100) {
+    t.fromms += 8;
+    s.mcpower += 8;
+  }
+  text('  ');
   if (s.courtlevel >= 3) {
     s.mcpower += 2;
     t.fromtitles += 2;
@@ -423,12 +445,14 @@ export default function p_MCPower() {
   }
   text(' ');
   s.mcpower = Math.round(s.mcpower);
-  text('   ');
+  text('    ');
+  setup.raanaEnsureMaster();
+  text(' ');
   if (s.faction !== undefined) {
     text(' ');
     t.facpower = 0;
     text('  ');
-    if (s.faction.viking.state >= 1) {
+    if (s.faction.viking.state >= 1 && setup.raanaMasterOwned('aesir') === false) {
       text(' ');
       if (s.quest_aeslevel === 1) {
         text(' ');
@@ -515,7 +539,12 @@ export default function p_MCPower() {
       text(' ');
     }
     text('  ');
-    if (s.faction.christian.standing >= 25 && s.mcrel.faith === 5 && s.faction.christian.power >= 25) {
+    if (
+      s.faction.christian.standing >= 25 &&
+      s.mcrel.faith === 5 &&
+      s.faction.christian.power >= 25 &&
+      setup.raanaMasterOwned('catholic') === false
+    ) {
       text(' ');
       t.tempadder = s.faction.christian.power * 0.05;
       text(' ');
@@ -545,19 +574,23 @@ export default function p_MCPower() {
     text('  ');
     s.mcpower += t.fromcath;
     text('  ');
-    if (s.faction.muslim.standing >= 100 && s.mcrel.faith === 8) {
+    if (s.faction.muslim.standing >= 100 && s.mcrel.faith === 8 && setup.raanaMasterOwned('caliphate') === false) {
       t.facpower += s.faction.muslim.power;
     }
     text(' ');
-    if (s.faction.preacher.standing >= 100) {
+    if (s.faction.preacher.standing >= 100 && setup.raanaMasterOwned('preacher') === false) {
       t.facpower += s.faction.preacher.power;
     }
     text(' ');
-    if (s.faction.kymanto.standing >= 100) {
+    if (s.faction.kymanto.standing >= 100 && setup.raanaMasterOwned('kymanto') === false) {
       t.facpower += s.faction.kymanto.power;
     }
     text(' ');
-    if (s.faction.bandit.standing >= 100 && s.faction.ikaanos.control <= 89) {
+    if (
+      s.faction.bandit.standing >= 100 &&
+      s.faction.ikaanos.control <= 89 &&
+      setup.raanaMasterOwned('underworld') === false
+    ) {
       t.facpower += s.faction.bandit.power;
     }
     text(' ');
@@ -576,6 +609,20 @@ export default function p_MCPower() {
     t.fromfac += t.fromsera;
     text(' ');
     t.fromfac += t.facpower;
+    text('  ');
+    t.raanaWarMCDamage = setup.raanaWarMCPowerDamage();
+    text(' ');
+    s.mcpower -= t.raanaWarMCDamage;
+    text(' ');
+    if (s.mcpower < 0) {
+      s.mcpower = 0;
+    }
+    text('  ');
+    t.raanaOwnedPower = setup.raanaMasterOwnedPower();
+    text(' ');
+    s.mcpower += t.raanaOwnedPower;
+    text(' ');
+    t.fromfac += t.raanaOwnedPower;
     text('  ');
     s.faction.mc.power = s.mcpower;
     text(' ');

@@ -1,5 +1,5 @@
 // Migrated from Twine passage "Actives".
-import { el, html, image, include, random, s, show, t, text, video } from '../../api';
+import { el, html, image, include, random, s, setup, show, t, text, video } from '../../api';
 
 export const meta = { name: 'Actives', tags: [] };
 
@@ -34,10 +34,12 @@ export default function p_Actives() {
     text(' ');
   }
   text('  ');
-  if (t.npc.girlid === 1 || t.npc.girlid === 11 || t.npc.girlid === 45 || t.npc.girlid === 52) {
-    if (s.oralgag === true) {
-      t.oralgagse = true;
-    }
+  if (t.npc.raanaFirstTitan === true) {
+    t.fullbathroom = true;
+  }
+  text('  ');
+  if (s.oralgag === true && (t.npc.girlid === 1 || t.npc.girlid === 11 || t.npc.girlid === 45 || t.npc.girlid === 52)) {
+    t.oralgagse = true;
   }
   text('  ');
   if (t.npc.belted >= 1 && t.npc.girlid === 1) {
@@ -45,7 +47,7 @@ export default function p_Actives() {
     t.hasbelt = true;
     text('  ');
   }
-  text('  ');
+  text('   ');
   if (t.npc.girlid === 50) {
     t.oraldis = true;
   }
@@ -72,7 +74,7 @@ export default function p_Actives() {
     t.rananalvirgin = true;
   }
   text('  ');
-  if (t.girlid === 35 || t.girlid === 50 || t.girlid === 204) {
+  if (t.girlid === 18 || t.girlid === 35 || t.girlid === 50 || t.girlid === 55 || t.girlid === 204) {
     t.randeep = true;
   }
   text('   ');
@@ -80,7 +82,7 @@ export default function p_Actives() {
     t.ranridingin = true;
   }
   text('   ');
-  if (t.girlid === 204) {
+  if (t.girlid === 138 || t.girlid === 204) {
     t.ranbondoral = true;
   }
   text('   ');
@@ -94,6 +96,14 @@ export default function p_Actives() {
   text('  ');
   if (t.npc.girlid === 204) {
     t.washcock = true;
+  }
+  text('  ');
+  if (s.weatherroll <= 5) {
+    text(' ');
+    if (t.npc.girlid === 1) {
+      t.analnormal2 = true;
+    }
+    text(' ');
   }
   text('  ');
   if (t.npc.girlid === 11 && (t.npc.likesadist >= 60 || t.npc.masterlove >= 75)) {
@@ -128,8 +138,12 @@ export default function p_Actives() {
       text(' ');
     }
     include('RanCheck');
+    text('   ');
+    if (t.inshower !== true && t.npc.girlid === 13) {
+      t.caitbloc = true;
+    }
     text(' ');
-    if (s.macevid >= 1) {
+    if (s.macevid >= 1 && t.npc.girlid !== 6 && t.npc.girlid !== 8 && t.caitbloc !== true) {
       text(' ');
       if (s.state === 0) {
         t.img3 = 'C:/Telsior/Mods/Animations/Pics/' + 'Av' + s.girlid + '/';
@@ -151,53 +165,22 @@ export default function p_Actives() {
         text(' ');
       }
       text('  ');
-      if (t.npc.girlid === 118) {
-        text(' ');
-        t.gensexani = true;
-        text(' ');
-        t.gensexanis = t.img3 + 'gensex_ani.mp4';
-        text(' ');
-      }
-      text('  ');
-      if (t.npc.girlid === 1 || t.npc.girlid === 18 || t.npc.girlid === 42) {
-        text(' ');
-        t.oralnoarousedani = true;
-        text(' ');
-        t.oralnoarousedanis = t.img3 + 'oralnoaroused_ani.mp4';
-        text(' ');
-      }
-      text('  ');
       if (
-        t.npc.girlid === 7 ||
-        t.npc.girlid === 9 ||
-        t.npc.girlid === 11 ||
-        t.npc.girlid === 15 ||
-        t.npc.girlid === 18 ||
-        t.npc.girlid === 20 ||
-        t.npc.girlid === 28 ||
-        t.npc.girlid === 32 ||
-        t.npc.girlid === 35 ||
-        t.npc.girlid === 39 ||
-        t.npc.girlid === 42 ||
-        t.npc.girlid === 51 ||
-        t.npc.girlid === 52 ||
-        t.npc.girlid === 54 ||
-        t.npc.girlid === 55 ||
+        t.npc.girlid <= 56 ||
         t.npc.girlid === 100 ||
         t.npc.girlid === 101 ||
         t.npc.girlid === 102 ||
         t.npc.girlid === 103 ||
         t.npc.girlid === 104 ||
-        t.npc.girlid === 106 ||
+        t.npc.girlid === 105 ||
         t.npc.girlid === 107 ||
-        t.npc.girlid === 108 ||
         t.npc.girlid === 109 ||
         t.npc.girlid === 111 ||
         t.npc.girlid === 113 ||
         t.npc.girlid === 116 ||
+        t.npc.girlid === 117 ||
         t.npc.girlid === 118 ||
         t.npc.girlid === 126 ||
-        t.npc.girlid === 134 ||
         t.npc.girlid === 135 ||
         t.npc.girlid === 136 ||
         t.npc.girlid === 179 ||
@@ -209,71 +192,97 @@ export default function p_Actives() {
         t.npc.girlid === 206 ||
         t.npc.girlid === 207 ||
         t.npc.girlid === 208 ||
+        t.npc.girlid === 209 ||
         t.npc.girlid === 211 ||
+        t.npc.girlid === 212 ||
         t.npc.girlid === 215 ||
         t.npc.girlid === 218
       ) {
         text(' ');
-        t.oralarousedani = true;
+        t.analani = true;
         text(' ');
-        t.oralarousedanis = t.img3 + 'oralaroused_ani.mp4';
-        text(' ');
-      }
-      text('  ');
-      if (
-        t.npc.girlid === 2 ||
-        t.npc.girlid === 4 ||
-        t.npc.girlid === 10 ||
-        t.npc.girlid === 14 ||
-        t.npc.girlid === 15 ||
-        t.npc.girlid === 17 ||
-        t.npc.girlid === 35 ||
-        t.npc.girlid === 42 ||
-        t.npc.girlid === 179
-      ) {
-        text(' ');
-        t.deepthroatani = true;
-        text(' ');
-        t.deepthroatanis = t.img3 + 'deepthroat_ani.mp4';
+        t.analanis = t.img3 + 'anal_ani.mp4';
         text(' ');
       }
       text('  ');
       if (t.npc.girlid === 1) {
         text(' ');
-        t.oralwashani = true;
-        text(' ');
-        t.oralwashanis = t.img3 + 'oralwash_ani.mp4';
-        text(' ');
-      }
-      text('  ');
-      if (t.npc.girlid === 1) {
-        text(' ');
-        t.oralfrontani = true;
-        text(' ');
-        t.oralfrontanis = t.img3 + 'oralfront_ani.mp4';
+        if (t.analnormal2 === true) {
+          text(' ');
+          delete t.analani;
+          text(' ');
+          delete t.analanis;
+          text(' ');
+          t.analani2 = true;
+          text(' ');
+          t.analanis2 = t.img3 + 'anal2_ani.mp4';
+          text(' ');
+        }
         text(' ');
       }
       text('  ');
       if (
-        t.npc.girlid === 2 ||
-        t.npc.girlid === 3 ||
-        t.npc.girlid === 4 ||
-        t.npc.girlid === 5 ||
-        t.npc.girlid === 7 ||
-        t.npc.girlid === 9 ||
-        t.npc.girlid === 10 ||
-        t.npc.girlid === 12 ||
-        t.npc.girlid === 14 ||
-        t.npc.girlid === 15 ||
-        t.npc.girlid === 16 ||
-        t.npc.girlid === 17 ||
-        t.npc.girlid === 18 ||
-        t.npc.girlid === 39 ||
+        t.npc.girlid <= 17 ||
+        t.npc.girlid === 28 ||
+        t.npc.girlid === 32 ||
         t.npc.girlid === 42 ||
         t.npc.girlid === 45 ||
+        t.npc.girlid === 52 ||
+        t.npc.girlid === 56
+      ) {
+        text(' ');
+        t.analwildani = true;
+        text(' ');
+        t.analwildanis = t.img3 + 'analwild_ani.mp4';
+        text(' ');
+      }
+      text('  ');
+      if (
+        t.npc.girlid !== 2 &&
+        (t.npc.girlid <= 9 ||
+          t.npc.girlid === 11 ||
+          t.npc.girlid === 12 ||
+          t.npc.girlid === 14 ||
+          t.npc.girlid === 15 ||
+          t.npc.girlid === 16 ||
+          t.npc.girlid === 20 ||
+          t.npc.girlid === 42 ||
+          t.npc.girlid === 45 ||
+          t.npc.girlid === 52 ||
+          t.npc.girlid === 56)
+      ) {
+        text(' ');
+        t.cumassani = true;
+        text(' ');
+        t.cumassanis = t.img3 + 'cumass_ani.mp4';
+        text(' ');
+      }
+      text('  ');
+      if (t.npc.girlid === 1) {
+        text(' ');
+        t.cumfaceani = true;
+        text(' ');
+        t.cumfaceanis = t.img3 + 'cumface_ani.mp4';
+        text(' ');
+      }
+      text('  ');
+      if (
+        t.npc.girlid <= 20 ||
+        t.npc.girlid === 32 ||
+        t.npc.girlid === 35 ||
+        t.npc.girlid === 39 ||
+        t.npc.girlid === 40 ||
+        t.npc.girlid === 41 ||
+        t.npc.girlid === 42 ||
+        t.npc.girlid === 43 ||
+        t.npc.girlid === 44 ||
+        t.npc.girlid === 45 ||
+        t.npc.girlid === 47 ||
         t.npc.girlid === 50 ||
+        t.npc.girlid === 51 ||
         t.npc.girlid === 52 ||
         t.npc.girlid === 54 ||
+        t.npc.girlid === 56 ||
         t.npc.girlid === 102 ||
         t.npc.girlid === 105 ||
         t.npc.girlid === 106 ||
@@ -304,12 +313,37 @@ export default function p_Actives() {
       }
       text('  ');
       if (
-        t.npc.girlid === 9 ||
+        t.npc.girlid <= 7 ||
         t.npc.girlid === 10 ||
+        t.npc.girlid === 12 ||
+        t.npc.girlid === 14 ||
         t.npc.girlid === 15 ||
+        t.npc.girlid === 16 ||
         t.npc.girlid === 17 ||
         t.npc.girlid === 42 ||
-        t.npc.girlid === 45
+        t.npc.girlid === 45 ||
+        t.npc.girlid === 52 ||
+        t.npc.girlid === 56
+      ) {
+        text(' ');
+        t.cumpussani = true;
+        text(' ');
+        t.cumpussanis = t.img3 + 'cumpuss_ani.mp4';
+        text(' ');
+      }
+      text('  ');
+      if (t.npc.girlid <= 17 || t.npc.girlid === 45 || t.npc.girlid === 52 || t.npc.girlid === 56) {
+        text(' ');
+        t.cumrideani = true;
+        text(' ');
+        t.cumrideanis = t.img3 + 'cumride_ani.mp4';
+        text(' ');
+      }
+      text('  ');
+      if (
+        t.npc.girlid !== 1 &&
+        t.npc.girlid !== 3 &&
+        (t.npc.girlid <= 17 || t.npc.girlid === 42 || t.npc.girlid === 45 || t.npc.girlid === 52 || t.npc.girlid === 56)
       ) {
         text(' ');
         t.cumthroatani = true;
@@ -319,101 +353,29 @@ export default function p_Actives() {
       }
       text('  ');
       if (
-        t.npc.girlid === 1 ||
-        t.npc.girlid === 3 ||
-        t.npc.girlid === 5 ||
-        t.npc.girlid === 7 ||
-        t.npc.girlid === 9 ||
-        t.npc.girlid === 45
-      ) {
-        text(' ');
-        t.cumassani = true;
-        text(' ');
-        t.cumassanis = t.img3 + 'cumass_ani.mp4';
-        text(' ');
-      }
-      text('  ');
-      if (t.npc.girlid === 1) {
-        text(' ');
-        t.cumfaceani = true;
-        text(' ');
-        t.cumfaceanis = t.img3 + 'cumface_ani.mp4';
-        text(' ');
-      }
-      text('  ');
-      if (
-        t.npc.girlid === 2 ||
-        t.npc.girlid === 3 ||
-        t.npc.girlid === 7 ||
+        t.npc.girlid <= 7 ||
         t.npc.girlid === 10 ||
+        t.npc.girlid === 11 ||
         t.npc.girlid === 14 ||
-        t.npc.girlid === 42 ||
-        t.npc.girlid === 45
-      ) {
-        text(' ');
-        t.cumpussani = true;
-        text(' ');
-        t.cumpussanis = t.img3 + 'cumpuss_ani.mp4';
-        text(' ');
-      }
-      text('  ');
-      if (t.npc.girlid === 7 || t.npc.girlid === 9 || t.npc.girlid === 17 || t.npc.girlid === 52) {
-        text(' ');
-        t.cumrideani = true;
-        text(' ');
-        t.cumrideanis = t.img3 + 'cumride_ani.mp4';
-        text(' ');
-      }
-      text('  ');
-      if (
-        t.npc.girlid === 1 ||
-        t.npc.girlid === 3 ||
-        t.npc.girlid === 4 ||
-        t.npc.girlid === 7 ||
-        t.npc.girlid === 9 ||
-        t.npc.girlid === 10 ||
-        t.npc.girlid === 14 ||
-        t.npc.girlid === 16 ||
+        t.npc.girlid === 15 ||
         t.npc.girlid === 17 ||
         t.npc.girlid === 18 ||
         t.npc.girlid === 35 ||
-        t.npc.girlid === 41 ||
         t.npc.girlid === 42 ||
-        t.npc.girlid === 45 ||
         t.npc.girlid === 50 ||
-        t.npc.girlid === 52 ||
-        t.npc.girlid === 210
+        t.npc.girlid === 55 ||
+        t.npc.girlid === 56 ||
+        t.npc.girlid === 179
       ) {
         text(' ');
-        t.doggywildani = true;
+        t.deepthroatani = true;
         text(' ');
-        t.doggywildanis = t.img3 + 'doggywild_ani.mp4';
+        t.deepthroatanis = t.img3 + 'deepthroat_ani.mp4';
         text(' ');
       }
       text('  ');
       if (
-        t.npc.girlid === 2 ||
-        t.npc.girlid === 5 ||
-        t.npc.girlid === 7 ||
-        t.npc.girlid === 9 ||
-        t.npc.girlid === 10 ||
-        t.npc.girlid === 12 ||
-        t.npc.girlid === 14 ||
-        t.npc.girlid === 15 ||
-        t.npc.girlid === 16 ||
-        t.npc.girlid === 18 ||
-        t.npc.girlid === 20 ||
-        t.npc.girlid === 22 ||
-        t.npc.girlid === 28 ||
-        t.npc.girlid === 32 ||
-        t.npc.girlid === 35 ||
-        t.npc.girlid === 39 ||
-        t.npc.girlid === 41 ||
-        t.npc.girlid === 42 ||
-        t.npc.girlid === 50 ||
-        t.npc.girlid === 51 ||
-        t.npc.girlid === 54 ||
-        t.npc.girlid === 55 ||
+        t.npc.girlid <= 56 ||
         t.npc.girlid === 100 ||
         t.npc.girlid === 101 ||
         t.npc.girlid === 102 ||
@@ -453,40 +415,151 @@ export default function p_Actives() {
       }
       text('  ');
       if (
-        t.npc.girlid === 1 ||
-        t.npc.girlid === 5 ||
+        t.npc.girlid <= 18 ||
+        t.npc.girlid === 35 ||
+        t.npc.girlid === 41 ||
+        t.npc.girlid === 42 ||
+        t.npc.girlid === 45 ||
+        t.npc.girlid === 50 ||
+        t.npc.girlid === 52 ||
+        t.npc.girlid === 56 ||
+        t.npc.girlid === 210
+      ) {
+        text(' ');
+        t.doggywildani = true;
+        text(' ');
+        t.doggywildanis = t.img3 + 'doggywild_ani.mp4';
+        text(' ');
+      }
+      text('  ');
+      if (t.npc.girlid === 11 || t.npc.girlid === 17) {
+        text(' ');
+        t.kissingani = true;
+        text(' ');
+        t.kissinganis = t.img3 + 'kissing_ani.mp4';
+        text(' ');
+      }
+      text('  ');
+      if (
+        t.npc.girlid <= 4 ||
         t.npc.girlid === 7 ||
-        t.npc.girlid === 9 ||
         t.npc.girlid === 10 ||
+        t.npc.girlid === 11 ||
+        t.npc.girlid === 12 ||
         t.npc.girlid === 14 ||
         t.npc.girlid === 15 ||
         t.npc.girlid === 16 ||
         t.npc.girlid === 17 ||
-        t.npc.girlid === 18 ||
-        t.npc.girlid === 20 ||
-        t.npc.girlid === 22 ||
         t.npc.girlid === 28 ||
         t.npc.girlid === 32 ||
         t.npc.girlid === 35 ||
         t.npc.girlid === 39 ||
+        t.npc.girlid === 40 ||
         t.npc.girlid === 42 ||
+        t.npc.girlid === 45 ||
         t.npc.girlid === 50 ||
+        t.npc.girlid === 51 ||
         t.npc.girlid === 52 ||
         t.npc.girlid === 54 ||
+        t.npc.girlid === 55 ||
+        t.npc.girlid === 56 ||
         t.npc.girlid === 100 ||
         t.npc.girlid === 101 ||
         t.npc.girlid === 102 ||
         t.npc.girlid === 103 ||
         t.npc.girlid === 104 ||
-        t.npc.girlid === 105 ||
         t.npc.girlid === 107 ||
+        t.npc.girlid === 109 ||
+        t.npc.girlid === 116 ||
+        t.npc.girlid === 117 ||
+        t.npc.girlid === 118 ||
+        t.npc.girlid === 134 ||
+        t.npc.girlid === 136 ||
+        t.npc.girlid === 179 ||
+        t.npc.girlid === 180 ||
+        t.npc.girlid === 182 ||
+        t.npc.girlid === 199 ||
+        t.npc.girlid === 201 ||
+        t.npc.girlid === 204 ||
+        t.npc.girlid === 206 ||
+        t.npc.girlid === 207 ||
+        t.npc.girlid === 209 ||
+        t.npc.girlid === 211 ||
+        t.npc.girlid === 212 ||
+        t.npc.girlid === 215 ||
+        t.npc.girlid === 218
+      ) {
+        text(' ');
+        t.missionani = true;
+        text(' ');
+        t.missionanis = t.img3 + 'mission_ani.mp4';
+        text(' ');
+      }
+      text('  ');
+      if (
+        t.npc.girlid === 1 ||
+        t.npc.girlid === 10 ||
+        t.npc.girlid === 11 ||
+        t.npc.girlid === 18 ||
+        t.npc.girlid === 20 ||
+        t.npc.girlid === 41 ||
+        t.npc.girlid === 42 ||
+        t.npc.girlid === 47 ||
+        t.npc.girlid === 56
+      ) {
+        text(' ');
+        t.missioninani = true;
+        text(' ');
+        t.missioninanis = t.img3 + 'missionin_ani.mp4';
+        text(' ');
+      }
+      text('  ');
+      if (
+        t.npc.girlid <= 4 ||
+        t.npc.girlid === 10 ||
+        t.npc.girlid === 11 ||
+        t.npc.girlid === 12 ||
+        t.npc.girlid === 14 ||
+        t.npc.girlid === 15 ||
+        t.npc.girlid === 16 ||
+        t.npc.girlid === 17 ||
+        t.npc.girlid === 42 ||
+        t.npc.girlid === 45 ||
+        t.npc.girlid === 52 ||
+        t.npc.girlid === 56
+      ) {
+        text(' ');
+        t.missionwildani = true;
+        text(' ');
+        t.missionwildanis = t.img3 + 'missionwild_ani.mp4';
+        text(' ');
+      }
+      text('  ');
+      if (t.npc.girlid === 118) {
+        text(' ');
+        t.gensexani = true;
+        text(' ');
+        t.gensexanis = t.img3 + 'gensex_ani.mp4';
+        text(' ');
+      }
+      text('  ');
+      if (
+        t.npc.girlid <= 56 ||
+        t.npc.girlid === 100 ||
+        t.npc.girlid === 101 ||
+        t.npc.girlid === 102 ||
+        t.npc.girlid === 103 ||
+        t.npc.girlid === 104 ||
+        t.npc.girlid === 106 ||
+        t.npc.girlid === 107 ||
+        t.npc.girlid === 108 ||
         t.npc.girlid === 109 ||
         t.npc.girlid === 111 ||
         t.npc.girlid === 113 ||
         t.npc.girlid === 116 ||
-        t.npc.girlid === 117 ||
         t.npc.girlid === 118 ||
         t.npc.girlid === 126 ||
+        t.npc.girlid === 134 ||
         t.npc.girlid === 135 ||
         t.npc.girlid === 136 ||
         t.npc.girlid === 179 ||
@@ -498,49 +571,37 @@ export default function p_Actives() {
         t.npc.girlid === 206 ||
         t.npc.girlid === 207 ||
         t.npc.girlid === 208 ||
-        t.npc.girlid === 209 ||
         t.npc.girlid === 211 ||
-        t.npc.girlid === 212 ||
         t.npc.girlid === 215 ||
         t.npc.girlid === 218
       ) {
         text(' ');
-        t.analani = true;
+        t.oralarousedani = true;
         text(' ');
-        t.analanis = t.img3 + 'anal_ani.mp4';
+        t.oralarousedanis = t.img3 + 'oralaroused_ani.mp4';
         text(' ');
       }
       text('  ');
       if (
-        t.npc.girlid === 1 ||
-        t.npc.girlid === 3 ||
-        t.npc.girlid === 4 ||
+        t.npc.girlid <= 2 ||
         t.npc.girlid === 7 ||
         t.npc.girlid === 9 ||
         t.npc.girlid === 10 ||
-        t.npc.girlid === 12 ||
-        t.npc.girlid === 14 ||
         t.npc.girlid === 15 ||
-        t.npc.girlid === 16 ||
         t.npc.girlid === 17 ||
-        t.npc.girlid === 28 ||
         t.npc.girlid === 32 ||
         t.npc.girlid === 42 ||
-        t.npc.girlid === 45 ||
-        t.npc.girlid === 52
+        t.npc.girlid === 56
       ) {
         text(' ');
-        t.analwildani = true;
+        t.oralfrontani = true;
         text(' ');
-        t.analwildanis = t.img3 + 'analwild_ani.mp4';
+        t.oralfrontanis = t.img3 + 'oralfront_ani.mp4';
         text(' ');
       }
       text('  ');
       if (
-        t.npc.girlid === 1 ||
-        t.npc.girlid === 2 ||
-        t.npc.girlid === 5 ||
-        t.npc.girlid === 7 ||
+        t.npc.girlid <= 7 ||
         t.npc.girlid === 9 ||
         t.npc.girlid === 12 ||
         t.npc.girlid === 14 ||
@@ -548,17 +609,109 @@ export default function p_Actives() {
         t.npc.girlid === 16 ||
         t.npc.girlid === 17 ||
         t.npc.girlid === 18 ||
-        t.npc.girlid === 22 ||
-        t.npc.girlid === 28 ||
-        t.npc.girlid === 32 ||
-        t.npc.girlid === 35 ||
-        t.npc.girlid === 39 ||
         t.npc.girlid === 42 ||
         t.npc.girlid === 45 ||
-        t.npc.girlid === 50 ||
-        t.npc.girlid === 51 ||
         t.npc.girlid === 52 ||
-        t.npc.girlid === 55 ||
+        t.npc.girlid === 56
+      ) {
+        text(' ');
+        t.oralnoarousedani = true;
+        text(' ');
+        t.oralnoarousedanis = t.img3 + 'oralnoaroused_ani.mp4';
+        text(' ');
+      }
+      text('  ');
+      if (t.npc.girlid === 1 || t.npc.girlid === 5 || t.npc.girlid === 7 || t.npc.girlid === 9 || t.npc.girlid === 10) {
+        text(' ');
+        t.oralwashani = true;
+        text(' ');
+        t.oralwashanis = t.img3 + 'oralwash_ani.mp4';
+        text(' ');
+      }
+      text('  ');
+      if (
+        t.npc.girlid <= 17 ||
+        t.npc.girlid === 42 ||
+        t.npc.girlid === 45 ||
+        t.npc.girlid === 52 ||
+        t.npc.girlid === 56
+      ) {
+        text(' ');
+        t.rackanalani = true;
+        text(' ');
+        t.rackanalanis = t.img3 + 'rackanal_ani.mp4';
+        text(' ');
+      }
+      text('  ');
+      if (
+        t.npc.girlid <= 17 ||
+        t.npc.girlid === 42 ||
+        t.npc.girlid === 45 ||
+        t.npc.girlid === 52 ||
+        t.npc.girlid === 56 ||
+        t.npc.girlid === 204
+      ) {
+        text(' ');
+        t.rackdeepani = true;
+        text(' ');
+        t.rackdeepanis = t.img3 + 'rackdeep_ani.mp4';
+        text(' ');
+      }
+      text('  ');
+      if (
+        t.npc.girlid <= 17 ||
+        t.npc.girlid === 42 ||
+        t.npc.girlid === 45 ||
+        t.npc.girlid === 52 ||
+        t.npc.girlid === 56 ||
+        t.npc.girlid === 204
+      ) {
+        text(' ');
+        t.rackoralani = true;
+        text(' ');
+        t.rackoralanis = t.img3 + 'rackoral_ani.mp4';
+        text(' ');
+      }
+      text('  ');
+      if (t.npc.girlid === 1 || t.npc.girlid === 11 || t.npc.girlid === 45 || t.npc.girlid === 52) {
+        text(' ');
+        t.rackoralgagani = true;
+        text(' ');
+        t.rackoralgaganis = t.img3 + 'rackoralgag_ani.mp4';
+        text(' ');
+      }
+      text('  ');
+      if (t.npc.girlid === 1 || t.npc.girlid === 11 || t.npc.girlid === 45 || t.npc.girlid === 52) {
+        text(' ');
+        t.rackdeepgagani = true;
+        text(' ');
+        t.rackdeepgaganis = t.img3 + 'rackdeepgag_ani.mp4';
+        text(' ');
+      }
+      text('  ');
+      if (
+        t.npc.girlid <= 2 ||
+        t.npc.girlid === 4 ||
+        t.npc.girlid === 5 ||
+        t.npc.girlid === 9 ||
+        t.npc.girlid === 10 ||
+        t.npc.girlid === 12 ||
+        t.npc.girlid === 14 ||
+        t.npc.girlid === 15 ||
+        t.npc.girlid === 16 ||
+        t.npc.girlid === 17 ||
+        t.npc.girlid === 45 ||
+        t.npc.girlid === 56
+      ) {
+        text(' ');
+        t.rackpussyani = true;
+        text(' ');
+        t.rackpussyanis = t.img3 + 'rackpussy_ani.mp4';
+        text(' ');
+      }
+      text('  ');
+      if (
+        t.npc.girlid <= 56 ||
         t.npc.girlid === 100 ||
         t.npc.girlid === 101 ||
         t.npc.girlid === 102 ||
@@ -601,10 +754,19 @@ export default function p_Actives() {
       }
       text('  ');
       if (
+        t.npc.girlid <= 2 ||
         t.npc.girlid === 5 ||
         t.npc.girlid === 7 ||
         t.npc.girlid === 9 ||
+        t.npc.girlid === 10 ||
+        t.npc.girlid === 11 ||
+        t.npc.girlid === 12 ||
+        t.npc.girlid === 14 ||
+        t.npc.girlid === 15 ||
+        t.npc.girlid === 16 ||
+        t.npc.girlid === 17 ||
         t.npc.girlid === 42 ||
+        t.npc.girlid === 45 ||
         t.npc.girlid === 52
       ) {
         text(' ');
@@ -614,166 +776,15 @@ export default function p_Actives() {
         text(' ');
       }
       text('  ');
-      if (t.npc.girlid === 42) {
+      if (t.npc.girlid === 1 || t.npc.girlid === 17 || t.npc.girlid === 56) {
         text(' ');
-        t.missioninani = true;
+        t.virginpussyani = true;
         text(' ');
-        t.missioninanis = t.img3 + 'missionin_ani.mp4';
-        text(' ');
-      }
-      text('  ');
-      if (
-        t.npc.girlid === 7 ||
-        t.npc.girlid === 10 ||
-        t.npc.girlid === 15 ||
-        t.npc.girlid === 16 ||
-        t.npc.girlid === 17 ||
-        t.npc.girlid === 35 ||
-        t.npc.girlid === 39 ||
-        t.npc.girlid === 42 ||
-        t.npc.girlid === 50 ||
-        t.npc.girlid === 51 ||
-        t.npc.girlid === 52 ||
-        t.npc.girlid === 54 ||
-        t.npc.girlid === 55 ||
-        t.npc.girlid === 100 ||
-        t.npc.girlid === 101 ||
-        t.npc.girlid === 102 ||
-        t.npc.girlid === 103 ||
-        t.npc.girlid === 104 ||
-        t.npc.girlid === 107 ||
-        t.npc.girlid === 109 ||
-        t.npc.girlid === 116 ||
-        t.npc.girlid === 117 ||
-        t.npc.girlid === 118 ||
-        t.npc.girlid === 134 ||
-        t.npc.girlid === 136 ||
-        t.npc.girlid === 179 ||
-        t.npc.girlid === 180 ||
-        t.npc.girlid === 182 ||
-        t.npc.girlid === 199 ||
-        t.npc.girlid === 201 ||
-        t.npc.girlid === 204 ||
-        t.npc.girlid === 206 ||
-        t.npc.girlid === 207 ||
-        t.npc.girlid === 209 ||
-        t.npc.girlid === 211 ||
-        t.npc.girlid === 212 ||
-        t.npc.girlid === 215 ||
-        t.npc.girlid === 218
-      ) {
-        text(' ');
-        t.missionani = true;
-        text(' ');
-        t.missionanis = t.img3 + 'mission_ani.mp4';
+        t.virginpussyanis = t.img3 + 'virginpussy_ani.mp4';
         text(' ');
       }
       text('  ');
-      if (
-        t.npc.girlid === 1 ||
-        t.npc.girlid === 3 ||
-        t.npc.girlid === 4 ||
-        t.npc.girlid === 10 ||
-        t.npc.girlid === 17 ||
-        t.npc.girlid === 42 ||
-        t.npc.girlid === 45 ||
-        t.npc.girlid === 52
-      ) {
-        text(' ');
-        t.missionwildani = true;
-        text(' ');
-        t.missionwildanis = t.img3 + 'missionwild_ani.mp4';
-        text(' ');
-      }
-      text('  ');
-      if (
-        t.npc.girlid === 1 ||
-        t.npc.girlid === 2 ||
-        t.npc.girlid === 5 ||
-        t.npc.girlid === 9 ||
-        t.npc.girlid === 14 ||
-        t.npc.girlid === 15 ||
-        t.npc.girlid === 16 ||
-        t.npc.girlid === 17 ||
-        t.npc.girlid === 45
-      ) {
-        text(' ');
-        t.rackpussyani = true;
-        text(' ');
-        t.rackpussyanis = t.img3 + 'rackpussy_ani.mp4';
-        text(' ');
-      }
-      text('  ');
-      if (
-        t.npc.girlid === 1 ||
-        t.npc.girlid === 2 ||
-        t.npc.girlid === 5 ||
-        t.npc.girlid === 7 ||
-        t.npc.girlid === 9 ||
-        t.npc.girlid === 14 ||
-        t.npc.girlid === 15 ||
-        t.npc.girlid === 16 ||
-        t.npc.girlid === 17 ||
-        t.npc.girlid === 42 ||
-        t.npc.girlid === 45 ||
-        t.npc.girlid === 52
-      ) {
-        text(' ');
-        t.rackanalani = true;
-        text(' ');
-        t.rackanalanis = t.img3 + 'rackanal_ani.mp4';
-        text(' ');
-      }
-      text('  ');
-      if (
-        t.npc.girlid === 1 ||
-        t.npc.girlid === 2 ||
-        t.npc.girlid === 5 ||
-        t.npc.girlid === 7 ||
-        t.npc.girlid === 12 ||
-        t.npc.girlid === 14 ||
-        t.npc.girlid === 16 ||
-        t.npc.girlid === 17 ||
-        t.npc.girlid === 42 ||
-        t.npc.girlid === 204
-      ) {
-        text(' ');
-        t.rackoralani = true;
-        text(' ');
-        t.rackoralanis = t.img3 + 'rackoral_ani.mp4';
-        text(' ');
-      }
-      text('  ');
-      if (
-        t.npc.girlid === 1 ||
-        t.npc.girlid === 2 ||
-        t.npc.girlid === 5 ||
-        t.npc.girlid === 7 ||
-        t.npc.girlid === 9 ||
-        t.npc.girlid === 14 ||
-        t.npc.girlid === 16 ||
-        t.npc.girlid === 17 ||
-        t.npc.girlid === 42 ||
-        t.npc.girlid === 45 ||
-        t.npc.girlid === 52 ||
-        t.npc.girlid === 204
-      ) {
-        text(' ');
-        t.rackdeepani = true;
-        text(' ');
-        t.rackdeepanis = t.img3 + 'rackdeep_ani.mp4';
-        text(' ');
-      }
-      text('  ');
-      if (t.npc.girlid === 1 || t.npc.girlid === 45 || t.npc.girlid === 52) {
-        text(' ');
-        t.rackdeepgagani = true;
-        text(' ');
-        t.rackdeepgaganis = t.img3 + 'rackdeepgag_ani.mp4';
-        text(' ');
-      }
-      text('  ');
-      if (t.npc.girlid === 1) {
+      if (t.npc.girlid === 1 || t.npc.girlid === 17 || t.npc.girlid === 56) {
         text(' ');
         t.virginpussyhani = true;
         text(' ');
@@ -781,7 +792,14 @@ export default function p_Actives() {
         text(' ');
       }
       text('  ');
-      if (t.npc.girlid === 17 || t.npc.girlid === 42) {
+      if (
+        t.npc.girlid <= 1 ||
+        t.npc.girlid === 16 ||
+        t.npc.girlid === 17 ||
+        t.npc.girlid === 42 ||
+        t.npc.girlid === 50 ||
+        t.npc.girlid === 56
+      ) {
         text(' ');
         t.virginanalani = true;
         text(' ');
@@ -789,7 +807,14 @@ export default function p_Actives() {
         text(' ');
       }
       text('  ');
-      if (t.npc.girlid === 1 || t.npc.girlid === 17 || t.npc.girlid === 42 || t.npc.girlid === 50) {
+      if (
+        t.npc.girlid === 1 ||
+        t.npc.girlid === 16 ||
+        t.npc.girlid === 17 ||
+        t.npc.girlid === 42 ||
+        t.npc.girlid === 50 ||
+        t.npc.girlid === 56
+      ) {
         text(' ');
         t.virginanalhani = true;
         text(' ');
@@ -798,26 +823,16 @@ export default function p_Actives() {
       }
       text('  ');
       if (
-        t.npc.girlid === 1 ||
-        t.npc.girlid === 2 ||
-        t.npc.girlid === 5 ||
-        t.npc.girlid === 7 ||
-        t.npc.girlid === 9 ||
-        t.npc.girlid === 10 ||
-        t.npc.girlid === 11 ||
-        t.npc.girlid === 13 ||
-        t.npc.girlid === 14 ||
-        t.npc.girlid === 15 ||
-        t.npc.girlid === 16 ||
-        t.npc.girlid === 17 ||
-        t.npc.girlid === 18 ||
-        t.npc.girlid === 20 ||
-        t.npc.girlid === 22 ||
-        t.npc.girlid === 32 ||
+        t.npc.girlid <= 32 ||
+        t.npc.girlid === 41 ||
         t.npc.girlid === 42 ||
+        t.npc.girlid === 45 ||
         t.npc.girlid === 50 ||
+        t.npc.girlid === 51 ||
         t.npc.girlid === 52 ||
+        t.npc.girlid === 54 ||
         t.npc.girlid === 55 ||
+        t.npc.girlid === 56 ||
         t.npc.girlid === 100
       ) {
         text(' ');
@@ -828,26 +843,16 @@ export default function p_Actives() {
       }
       text('  ');
       if (
-        t.npc.girlid === 1 ||
-        t.npc.girlid === 2 ||
-        t.npc.girlid === 3 ||
-        t.npc.girlid === 4 ||
-        t.npc.girlid === 5 ||
-        t.npc.girlid === 7 ||
-        t.npc.girlid === 9 ||
-        t.npc.girlid === 10 ||
-        t.npc.girlid === 11 ||
-        t.npc.girlid === 12 ||
-        t.npc.girlid === 14 ||
-        t.npc.girlid === 15 ||
-        t.npc.girlid === 17 ||
-        t.npc.girlid === 18 ||
-        t.npc.girlid === 20 ||
-        t.npc.girlid === 22 ||
-        t.npc.girlid === 32 ||
+        t.npc.girlid <= 32 ||
+        t.npc.girlid === 41 ||
         t.npc.girlid === 42 ||
+        t.npc.girlid === 45 ||
+        t.npc.girlid === 50 ||
+        t.npc.girlid === 51 ||
         t.npc.girlid === 52 ||
+        t.npc.girlid === 54 ||
         t.npc.girlid === 55 ||
+        t.npc.girlid === 56 ||
         t.npc.girlid === 100
       ) {
         text(' ');
@@ -858,11 +863,28 @@ export default function p_Actives() {
       }
       text('  ');
       if (
+        t.npc.girlid === 1 ||
+        t.npc.girlid === 9 ||
+        t.npc.girlid === 10 ||
+        t.npc.girlid === 11 ||
+        t.npc.girlid === 14 ||
+        t.npc.girlid === 15 ||
         t.npc.girlid === 16 ||
+        t.npc.girlid === 17 ||
+        t.npc.girlid === 18 ||
         t.npc.girlid === 20 ||
         t.npc.girlid === 22 ||
+        t.npc.girlid === 28 ||
         t.npc.girlid === 32 ||
-        t.npc.girlid === 50
+        t.npc.girlid === 41 ||
+        t.npc.girlid === 42 ||
+        t.npc.girlid === 45 ||
+        t.npc.girlid === 50 ||
+        t.npc.girlid === 51 ||
+        t.npc.girlid === 52 ||
+        t.npc.girlid === 54 ||
+        t.npc.girlid === 55 ||
+        t.npc.girlid === 56
       ) {
         text(' ');
         t.bathcumani = true;
@@ -879,7 +901,7 @@ export default function p_Actives() {
         text(' ');
         if (t.npc.girlid === 358) {
           text(' ');
-          image(t.img + 'interro.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'interro.jpg', t.npc));
           text(' ');
         } else {
           text(' ');
@@ -895,7 +917,7 @@ export default function p_Actives() {
           text(' ');
         } else {
           text(' ');
-          image(t.img + 'gensex.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'gensex.jpg', t.npc));
           text(' ');
         }
         text(' ');
@@ -907,17 +929,17 @@ export default function p_Actives() {
       text('  ');
       if (t.respic === 1) {
         text(' ');
-        image(t.img + 'gensex.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'gensex.jpg', t.npc));
         text(' ');
       } else {
         text(' ');
         if (t.npc.girlid === 1 && t.npc.willpower <= 14 && t.npc.masterlove <= 49) {
           text(' ');
-          image(t.img + 'happy2.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'happy2.jpg', t.npc));
           text(' ');
         } else {
           text(' ');
-          image(t.img + 'happy.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'happy.jpg', t.npc));
           text(' ');
         }
         text(' ');
@@ -929,11 +951,11 @@ export default function p_Actives() {
       text('  ');
       if (t.respic === 1) {
         text(' ');
-        image(t.img + 'gensex.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'gensex.jpg', t.npc));
         text(' ');
       } else {
         text(' ');
-        image(t.img + 'refuse.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'refuse.jpg', t.npc));
         text(' ');
       }
       text(' ');
@@ -943,17 +965,17 @@ export default function p_Actives() {
       text(' ');
       if (t.varwalkto === true) {
         text(' ');
-        image(t.img + 'walktosexb.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'walktosexb.jpg', t.npc));
         text(' ');
       } else {
         text(' ');
         if (t.hasbelt === true) {
           text(' ');
-          image(t.img + 'walktosexbelt.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'walktosexbelt.jpg', t.npc));
           text(' ');
         } else {
           text(' ');
-          image(t.img + 'walktosex.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'walktosex.jpg', t.npc));
           text(' ');
         }
         text(' ');
@@ -975,23 +997,31 @@ export default function p_Actives() {
       text('  ');
       if (t.respic === 1) {
         text(' ');
-        image(t.img + 'walktosex.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'walktosex.jpg', t.npc));
         text(' ');
       } else {
         text(' ');
         if (t.varundress === true) {
           text(' ');
-          image(t.img + 'undressb.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'undressb.jpg', t.npc));
           text(' ');
         } else {
           text(' ');
           if (t.hasbelt === true) {
             text(' ');
-            image(t.img + 'undressbelt.jpg');
+            image(setup.raanaLaraAvAPicV1690(t.img, 'undressbelt.jpg', t.npc));
             text(' ');
           } else {
             text(' ');
-            image(t.img + 'undress.jpg');
+            if (t.fearcockimg === true) {
+              text(' ');
+              image(setup.raanaLaraAvAPicV1690(t.img, 'fearcock.jpg', t.npc));
+              text(' ');
+            } else {
+              text(' ');
+              image(setup.raanaLaraAvAPicV1690(t.img, 'undress.jpg', t.npc));
+              text(' ');
+            }
             text(' ');
           }
           text(' ');
@@ -1009,17 +1039,17 @@ export default function p_Actives() {
         text(' ');
       } else if (t.respic === 1) {
         text(' ');
-        image(t.img + 'oral.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'oral.jpg', t.npc));
         text(' ');
       } else {
         text(' ');
         if (t.hasbelt === true) {
           text(' ');
-          image(t.img + 'oralfrontbelt.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'oralfrontbelt.jpg', t.npc));
           text(' ');
         } else {
           text(' ');
-          image(t.img + 'oralfront.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'oralfront.jpg', t.npc));
           text(' ');
         }
         text(' ');
@@ -1037,7 +1067,7 @@ export default function p_Actives() {
       text('  ');
       if (t.respic === 1 && t.washcock === undefined) {
         text(' ');
-        image(t.img + 'oral.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'oral.jpg', t.npc));
         text(' ');
       } else {
         text(' ');
@@ -1045,11 +1075,11 @@ export default function p_Actives() {
           text(' ');
           if (t.hasbelt === true) {
             text(' ');
-            image(t.img + 'oralwashbelt.jpg');
+            image(setup.raanaLaraAvAPicV1690(t.img, 'oralwashbelt.jpg', t.npc));
             text(' ');
           } else {
             text(' ');
-            image(t.img + 'oralwash2.jpg');
+            image(setup.raanaLaraAvAPicV1690(t.img, 'oralwash2.jpg', t.npc));
             text(' ');
           }
           text(' ');
@@ -1063,11 +1093,11 @@ export default function p_Actives() {
             text(' ');
             if (t.hasbelt === true) {
               text(' ');
-              image(t.img + 'oralwashbelt.jpg');
+              image(setup.raanaLaraAvAPicV1690(t.img, 'oralwashbelt.jpg', t.npc));
               text(' ');
             } else {
               text(' ');
-              image(t.img + 'oralwash.jpg');
+              image(setup.raanaLaraAvAPicV1690(t.img, 'oralwash.jpg', t.npc));
               text(' ');
             }
             text(' ');
@@ -1083,11 +1113,11 @@ export default function p_Actives() {
       text('  ');
       if (t.respic === 1) {
         text(' ');
-        image(t.img + 'gensex.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'gensex.jpg', t.npc));
         text(' ');
       } else {
         text(' ');
-        image(t.img + 'cun.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'cun.jpg', t.npc));
         text(' ');
       }
       text(' ');
@@ -1101,11 +1131,11 @@ export default function p_Actives() {
       text('  ');
       if (t.respic === 1 && t.ranmissionready === undefined) {
         text(' ');
-        image(t.img + 'mission.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'mission.jpg', t.npc));
         text(' ');
       } else {
         text(' ');
-        image(t.img + 'missionready.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'missionready.jpg', t.npc));
         text(' ');
       }
       text(' ');
@@ -1119,11 +1149,11 @@ export default function p_Actives() {
         text(' ');
       } else if (t.respic === 1) {
         text(' ');
-        image(t.img + 'mission.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'mission.jpg', t.npc));
         text(' ');
       } else {
         text(' ');
-        image(t.img + 'missionin.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'missionin.jpg', t.npc));
         text(' ');
       }
       text(' ');
@@ -1133,19 +1163,19 @@ export default function p_Actives() {
       text(' ');
       if (s.event === 0) {
         text(' SPANKREADY ');
-        image(t.img + 'spankready.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'spankready.jpg', t.npc));
         text(' ');
       }
       text(' ');
       if (s.event === 1 || s.event === 2) {
         text(' SPANKHIT ');
-        image(t.img + 'spankhit.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'spankhit.jpg', t.npc));
         text(' ');
       }
       text(' ');
       if (s.event === 3) {
         text(' SPANKGROPE ');
-        image(t.img + 'spankgrope.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'spankgrope.jpg', t.npc));
         text(' ');
       }
       text(' ');
@@ -1155,11 +1185,11 @@ export default function p_Actives() {
       text('  ');
       if (t.respic === 1 && t.ranridingin === undefined) {
         text(' ');
-        image(t.img + 'riding.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'riding.jpg', t.npc));
         text(' ');
       } else {
         text(' ');
-        image(t.img + 'ridingin.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'ridingin.jpg', t.npc));
         text(' ');
       }
       text(' ');
@@ -1173,17 +1203,17 @@ export default function p_Actives() {
         text(' ');
       } else if (t.respic === 1) {
         text(' ');
-        image(t.img + 'oral.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'oral.jpg', t.npc));
         text(' ');
       } else {
         text(' ');
         if (t.hasbelt === true) {
           text(' ');
-          image(t.img + 'oralarousedbelt.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'oralarousedbelt.jpg', t.npc));
           text(' ');
         } else {
           text(' ');
-          image(t.img + 'oralaroused.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'oralaroused.jpg', t.npc));
           text(' ');
         }
         text(' ');
@@ -1195,7 +1225,7 @@ export default function p_Actives() {
       text('  ');
       if (t.respic === 1) {
         text(' ');
-        image(t.img + 'oral.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'oral.jpg', t.npc));
         text(' ');
       } else if (t.oralnoarousedani === true) {
         text(' ');
@@ -1205,11 +1235,11 @@ export default function p_Actives() {
         text(' ');
         if (t.hasbelt === true) {
           text(' ');
-          image(t.img + 'oralnoarousedbelt.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'oralnoarousedbelt.jpg', t.npc));
           text(' ');
         } else {
           text(' ');
-          image(t.img + 'oralnoaroused.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'oralnoaroused.jpg', t.npc));
           text(' ');
         }
         text(' ');
@@ -1221,17 +1251,17 @@ export default function p_Actives() {
       text('  ');
       if (t.respic === 1 && t.oraldis === undefined) {
         text(' ');
-        image(t.img + 'oral.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'oral.jpg', t.npc));
         text(' ');
       } else {
         text(' ');
         if (t.hasbelt === true) {
           text(' ');
-          image(t.img + 'oraldisbelt.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'oraldisbelt.jpg', t.npc));
           text(' ');
         } else {
           text(' ');
-          image(t.img + 'oraldis.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'oraldis.jpg', t.npc));
           text(' ');
         }
         text(' ');
@@ -1243,7 +1273,7 @@ export default function p_Actives() {
       text('  ');
       if (t.respic === 1 && t.randeep === undefined) {
         text(' ');
-        image(t.img + 'oral.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'oral.jpg', t.npc));
         text(' ');
       } else {
         text(' ');
@@ -1255,11 +1285,11 @@ export default function p_Actives() {
           text(' ');
           if (t.hasbelt === true) {
             text(' ');
-            image(t.img + 'deepthroatbelt.jpg');
+            image(setup.raanaLaraAvAPicV1690(t.img, 'deepthroatbelt.jpg', t.npc));
             text(' ');
           } else {
             text(' ');
-            image(t.img + 'deepthroat.jpg');
+            image(setup.raanaLaraAvAPicV1690(t.img, 'deepthroat.jpg', t.npc));
             text(' ');
           }
           text(' ');
@@ -1277,17 +1307,17 @@ export default function p_Actives() {
       text(' ');
       if (t.respic === 1 && t.randeep === undefined) {
         text(' ');
-        image(t.img + 'oral.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'oral.jpg', t.npc));
         text(' ');
       } else {
         text(' ');
         if (t.hasbelt === true) {
           text(' ');
-          image(t.img + 'deepoutbelt.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'deepoutbelt.jpg', t.npc));
           text(' ');
         } else {
           text(' ');
-          image(t.img + 'deepout.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'deepout.jpg', t.npc));
           text(' ');
         }
         text(' ');
@@ -1297,23 +1327,27 @@ export default function p_Actives() {
     text(' ');
     if (s.pic === 234) {
       text('  ');
-      image(t.img + 'blowfinger.jpg');
+      image(setup.raanaLaraAvAPicV1690(t.img, 'blowfinger.jpg', t.npc));
       text(' ');
     }
     text(' ');
     if (s.pic === 24) {
       text('  ');
-      if (t.npc.girlid === 1 && s.weatherroll <= 5) {
+      if (t.analani2 === true) {
         text(' ');
-        image(t.img + 'analnormal2.jpg');
+        video(t.analanis2);
         text(' ');
       } else if (t.analani === true) {
         text(' ');
         video(t.analanis);
         text(' ');
+      } else if (t.analnormal2 === true) {
+        text(' ');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'analnormal2.jpg', t.npc));
+        text(' ');
       } else {
         text(' ');
-        image(t.img + 'analnormal.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'analnormal.jpg', t.npc));
         text(' ');
       }
       text(' ');
@@ -1329,11 +1363,11 @@ export default function p_Actives() {
         text(' ');
         if (t.respic === 1 && t.analhard === undefined) {
           text(' ');
-          image(t.img + 'analnormal.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'analnormal.jpg', t.npc));
           text(' ');
         } else {
           text(' ');
-          image(t.img + 'analwild.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'analwild.jpg', t.npc));
           text(' ');
         }
         text(' ');
@@ -1355,7 +1389,7 @@ export default function p_Actives() {
         text(' ');
       } else {
         text(' ');
-        image(t.img + 'mission.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'mission.jpg', t.npc));
         text(' ');
       }
       text(' ');
@@ -1369,7 +1403,7 @@ export default function p_Actives() {
         text(' ');
       } else {
         text(' ');
-        image(t.img + 'doggysex.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'doggysex.jpg', t.npc));
         text(' ');
       }
       text(' ');
@@ -1379,7 +1413,7 @@ export default function p_Actives() {
       text('  ');
       if (t.respic === 1) {
         text(' ');
-        image(t.img + 'mission.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'mission.jpg', t.npc));
         text(' ');
       } else if (t.missionwildani === true) {
         text(' ');
@@ -1387,7 +1421,7 @@ export default function p_Actives() {
         text(' ');
       } else {
         text(' ');
-        image(t.img + 'missionwild.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'missionwild.jpg', t.npc));
         text(' ');
       }
       text(' ');
@@ -1401,11 +1435,11 @@ export default function p_Actives() {
         text(' ');
       } else if (t.respic === 1) {
         text(' ');
-        image(t.img + 'doggysex.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'doggysex.jpg', t.npc));
         text(' ');
       } else {
         text(' ');
-        image(t.img + 'doggywild.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'doggywild.jpg', t.npc));
         text(' ');
       }
       text(' ');
@@ -1419,7 +1453,7 @@ export default function p_Actives() {
         text(' ');
       } else {
         text(' ');
-        image(t.img + 'riding.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'riding.jpg', t.npc));
         text(' ');
       }
       text(' ');
@@ -1437,11 +1471,11 @@ export default function p_Actives() {
         text(' ');
       } else if (t.respic === 1) {
         text(' ');
-        image(t.img + 'riding.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'riding.jpg', t.npc));
         text(' ');
       } else {
         text(' ');
-        image(t.img + 'riding2.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'riding2.jpg', t.npc));
         text(' ');
       }
       text(' ');
@@ -1449,13 +1483,21 @@ export default function p_Actives() {
     text(' ');
     if (s.pic === 35) {
       text('  ');
-      image(t.img + 'kissing.jpg');
+      if (t.kissingani === true) {
+        text(' ');
+        video(t.kissinganis);
+        text(' ');
+      } else {
+        text(' ');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'kissing.jpg', t.npc));
+        text(' ');
+      }
       text(' ');
     }
     text('  ');
     if (t.hasbelt === true && s.pic >= 40 && s.pic <= 42) {
       text(' ');
-      image(t.img + 'beltend.jpg');
+      image(setup.raanaLaraAvAPicV1690(t.img, 'beltend.jpg', t.npc));
       text(' ');
     } else {
       text(' ');
@@ -1463,11 +1505,11 @@ export default function p_Actives() {
         text('  ');
         if (t.respic === 1) {
           text(' ');
-          image(t.img + 'normalend.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'normalend.jpg', t.npc));
           text(' ');
         } else {
           text(' ');
-          image(t.img + 'happyend.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'happyend.jpg', t.npc));
           text(' ');
         }
         text(' ');
@@ -1475,7 +1517,7 @@ export default function p_Actives() {
       text(' ');
       if (s.pic === 41) {
         text('  ');
-        image(t.img + 'normalend.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'normalend.jpg', t.npc));
         text(' ');
       }
       text(' ');
@@ -1483,11 +1525,11 @@ export default function p_Actives() {
         text('  ');
         if (t.respic === 1) {
           text(' ');
-          image(t.img + 'normalend.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'normalend.jpg', t.npc));
           text(' ');
         } else {
           text(' ');
-          image(t.img + 'badend.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'badend.jpg', t.npc));
           text(' ');
         }
         text(' ');
@@ -1497,7 +1539,7 @@ export default function p_Actives() {
     text('  ');
     if (s.pic === 45) {
       text('  ');
-      image(t.img + 'pleading.jpg');
+      image(setup.raanaLaraAvAPicV1690(t.img, 'pleading.jpg', t.npc));
       text(' ');
     }
     text(' ');
@@ -1509,11 +1551,11 @@ export default function p_Actives() {
         text(' ');
       } else if (t.respic === 1) {
         text(' ');
-        image(t.img + 'cummouth.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'cummouth.jpg', t.npc));
         text(' ');
       } else {
         text(' ');
-        image(t.img + 'cumface.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'cumface.jpg', t.npc));
         text(' ');
       }
       text(' ');
@@ -1523,7 +1565,7 @@ export default function p_Actives() {
       text('  ');
       if (t.respic === 1) {
         text(' ');
-        image(t.img + 'cummouth.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'cummouth.jpg', t.npc));
         text(' ');
       } else {
         text(' ');
@@ -1535,11 +1577,11 @@ export default function p_Actives() {
           text(' ');
           if (t.hasbelt === true) {
             text(' ');
-            image(t.img + 'cumthroatbelt.jpg');
+            image(setup.raanaLaraAvAPicV1690(t.img, 'cumthroatbelt.jpg', t.npc));
             text(' ');
           } else {
             text(' ');
-            image(t.img + 'cumthroat.jpg');
+            image(setup.raanaLaraAvAPicV1690(t.img, 'cumthroat.jpg', t.npc));
             text(' ');
           }
           text(' ');
@@ -1553,7 +1595,7 @@ export default function p_Actives() {
       text('  ');
       if (s.girlid === 16 && s.nightblock >= 1) {
         text(' ');
-        image(t.img + 'cummouth_bp.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'cummouth_bp.jpg', t.npc));
         text(' ');
       } else if (t.cummouthani === true) {
         text(' ');
@@ -1563,11 +1605,11 @@ export default function p_Actives() {
         text(' ');
         if (t.hasbelt === true) {
           text(' ');
-          image(t.img + 'cummouthbelt.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'cummouthbelt.jpg', t.npc));
           text(' ');
         } else {
           text(' ');
-          image(t.img + 'cummouth.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'cummouth.jpg', t.npc));
           text(' ');
         }
         text(' ');
@@ -1587,7 +1629,7 @@ export default function p_Actives() {
       text('  ');
       if (s.pussyscene2 === true && (t.girlid === 39 || t.girlid === 40 || t.girlid === 208)) {
         text(' ');
-        image(t.img + 'doggysex.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'doggysex.jpg', t.npc));
         text(' ');
       } else {
         text(' ');
@@ -1597,11 +1639,11 @@ export default function p_Actives() {
           text(' ');
         } else if (t.respic === 1) {
           text(' ');
-          image(t.img + 'analnormal.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'analnormal.jpg', t.npc));
           text(' ');
         } else {
           text(' ');
-          image(t.img + 'cumass.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'cumass.jpg', t.npc));
           text(' ');
         }
         text(' ');
@@ -1621,11 +1663,11 @@ export default function p_Actives() {
         text(' ');
       } else if (t.respic === 1) {
         text(' ');
-        image(t.img + 'mission.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'mission.jpg', t.npc));
         text(' ');
       } else {
         text(' ');
-        image(t.img + 'cumpuss.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'cumpuss.jpg', t.npc));
         text(' ');
       }
       text(' ');
@@ -1639,11 +1681,11 @@ export default function p_Actives() {
         text(' ');
       } else if (t.respic === 1) {
         text(' ');
-        image(t.img + 'riding.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'riding.jpg', t.npc));
         text(' ');
       } else {
         text(' ');
-        image(t.img + 'cumride.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'cumride.jpg', t.npc));
         text(' ');
       }
       text(' ');
@@ -1657,7 +1699,7 @@ export default function p_Actives() {
       text(' ');
       if (t.respic === 1) {
         text(' ');
-        image(t.img + 'oral.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'oral.jpg', t.npc));
         text(' ');
       } else {
         text(' ');
@@ -1665,19 +1707,19 @@ export default function p_Actives() {
           text(' ');
           if (s.timeheld <= 4 || s.timeheld === undefined) {
             text(' ');
-            image(t.img + 'holdcum.jpg');
+            image(setup.raanaLaraAvAPicV1690(t.img, 'holdcum.jpg', t.npc));
             text(' ');
           } else if (s.timeheld <= 14) {
             text(' ');
-            image(t.img + 'holdcum2.jpg');
+            image(setup.raanaLaraAvAPicV1690(t.img, 'holdcum2.jpg', t.npc));
             text(' ');
           } else if (s.timeheld <= 20) {
             text(' ');
-            image(t.img + 'holdcum3.jpg');
+            image(setup.raanaLaraAvAPicV1690(t.img, 'holdcum3.jpg', t.npc));
             text(' ');
           } else {
             text(' ');
-            image(t.img + 'holdcum4.jpg');
+            image(setup.raanaLaraAvAPicV1690(t.img, 'holdcum4.jpg', t.npc));
             text(' ');
           }
           text(' ');
@@ -1685,11 +1727,11 @@ export default function p_Actives() {
           text(' ');
           if (t.hasbelt === true) {
             text(' ');
-            image(t.img + 'holdcumbelt.jpg');
+            image(setup.raanaLaraAvAPicV1690(t.img, 'holdcumbelt.jpg', t.npc));
             text(' ');
           } else {
             text(' ');
-            image(t.img + 'holdcum.jpg');
+            image(setup.raanaLaraAvAPicV1690(t.img, 'holdcum.jpg', t.npc));
             text(' ');
           }
           text(' ');
@@ -1703,11 +1745,11 @@ export default function p_Actives() {
       text('  ');
       if (t.respic === 1) {
         text(' ');
-        image(t.img + 'oral.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'oral.jpg', t.npc));
         text(' ');
       } else {
         text(' ');
-        image(t.img + 'swallow.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'swallow.jpg', t.npc));
         text(' ');
       }
       text(' ');
@@ -1717,11 +1759,11 @@ export default function p_Actives() {
       text('  ');
       if (t.respic === 1) {
         text(' ');
-        image(t.img + 'gensex.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'gensex.jpg', t.npc));
         text(' ');
       } else {
         text(' ');
-        image(t.img + 'sednorm.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'sednorm.jpg', t.npc));
         text(' ');
       }
       text(' ');
@@ -1731,11 +1773,11 @@ export default function p_Actives() {
       text('  ');
       if (t.respic === 1) {
         text(' ');
-        image(t.img + 'gensex.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'gensex.jpg', t.npc));
         text(' ');
       } else {
         text(' ');
-        image(t.img + 'sedbad.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'sedbad.jpg', t.npc));
         text(' ');
       }
       text(' ');
@@ -1745,11 +1787,11 @@ export default function p_Actives() {
       text('  ');
       if (t.respic === 1) {
         text(' ');
-        image(t.img + 'gensex.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'gensex.jpg', t.npc));
         text(' ');
       } else {
         text(' ');
-        image(t.img + 'sedgood.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'sedgood.jpg', t.npc));
         text(' ');
       }
       text(' ');
@@ -1761,17 +1803,17 @@ export default function p_Actives() {
         text(' ');
         if (t.respic === 1 && t.bdsmfo === undefined) {
           text(' ');
-          image(t.img + 'gensex.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'gensex.jpg', t.npc));
           text(' ');
         } else {
           text(' ');
           if (t.hasbelt === true) {
             text(' ');
-            image(t.img + 'bdsmforcedbelt.jpg');
+            image(setup.raanaLaraAvAPicV1690(t.img, 'bdsmforcedbelt.jpg', t.npc));
             text(' ');
           } else {
             text(' ');
-            image(t.img + 'bdsmforced.jpg');
+            image(setup.raanaLaraAvAPicV1690(t.img, 'bdsmforced.jpg', t.npc));
             text(' ');
           }
           text(' ');
@@ -1781,17 +1823,17 @@ export default function p_Actives() {
         text(' ');
         if (s.refuse1 !== true && s.refuse2 !== true) {
           text(' ');
-          image(t.img + 'gensex.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'gensex.jpg', t.npc));
           text(' ');
         } else {
           text(' ');
           if (t.respic === 1) {
             text(' ');
-            image(t.img + 'gensex.jpg');
+            image(setup.raanaLaraAvAPicV1690(t.img, 'gensex.jpg', t.npc));
             text(' ');
           } else {
             text(' ');
-            image(t.img + 'refuse.jpg');
+            image(setup.raanaLaraAvAPicV1690(t.img, 'refuse.jpg', t.npc));
             text(' ');
           }
           text(' ');
@@ -1844,13 +1886,13 @@ export default function p_Actives() {
     text(' ');
     if (s.pic === 590) {
       text(' ');
-      image(t.img + 'rackgen.jpg');
+      image(setup.raanaLaraAvAPicV1690(t.img, 'rackgen.jpg', t.npc));
       text(' ');
     }
     text(' ');
     if (s.pic === 600) {
       text(' ');
-      image(t.img + 'stoolgen.jpg');
+      image(setup.raanaLaraAvAPicV1690(t.img, 'stoolgen.jpg', t.npc));
       text(' ');
     }
     text(' ');
@@ -1858,11 +1900,11 @@ export default function p_Actives() {
       text(' ');
       if (s.whipmarks <= 8) {
         text(' ');
-        image(t.img + 'buttready.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'buttready.jpg', t.npc));
         text(' ');
       } else {
         text(' ');
-        image(t.img + 'buttready2.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'buttready2.jpg', t.npc));
         text(' ');
       }
       text(' ');
@@ -1878,17 +1920,17 @@ export default function p_Actives() {
         text(' ');
         if (t.hasbelt === true) {
           text(' ');
-          image(t.img + 'bondrackbelt.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'bondrackbelt.jpg', t.npc));
           text(' ');
         } else {
           text(' ');
           if (s.arousal <= 1) {
             text(' ');
-            image(t.img + 'bondrack.jpg');
+            image(setup.raanaLaraAvAPicV1690(t.img, 'bondrack.jpg', t.npc));
             text(' ');
           } else {
             text(' ');
-            image(t.img + 'bondrackgood.jpg');
+            image(setup.raanaLaraAvAPicV1690(t.img, 'bondrackgood.jpg', t.npc));
             text(' ');
           }
           text(' ');
@@ -1898,67 +1940,67 @@ export default function p_Actives() {
       text(' ');
       if (s.oralgag === true && s.clamped !== true && s.analhook !== true) {
         text(' ');
-        image(t.img + 'rackbond200.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'rackbond200.jpg', t.npc));
         text(' ');
       }
       text(' ');
       if (s.oralgag === true && s.clamped === true && s.analhook !== true) {
         text(' ');
-        image(t.img + 'rackbond210.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'rackbond210.jpg', t.npc));
         text(' ');
       }
       text(' ');
       if (s.ballgag === true && s.clamped !== true && s.analhook !== true) {
         text(' ');
-        image(t.img + 'rackbond100.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'rackbond100.jpg', t.npc));
         text(' ');
       }
       text(' ');
       if (s.ballgag === true && s.clamped === true && s.analhook !== true) {
         text(' ');
-        image(t.img + 'rackbond110.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'rackbond110.jpg', t.npc));
         text(' ');
       }
       text(' ');
       if (s.gagged !== true && s.clamped === true && s.analhook !== true) {
         text(' ');
-        image(t.img + 'rackbond010.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'rackbond010.jpg', t.npc));
         text(' ');
       }
       text(' ');
       if (s.oralgag === true && s.clamped !== true && s.analhook === true) {
         text(' ');
-        image(t.img + 'rackbond201.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'rackbond201.jpg', t.npc));
         text(' ');
       }
       text(' ');
       if (s.oralgag === true && s.clamped === true && s.analhook === true) {
         text(' ');
-        image(t.img + 'rackbond211.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'rackbond211.jpg', t.npc));
         text(' ');
       }
       text(' ');
       if (s.ballgag === true && s.clamped !== true && s.analhook === true) {
         text(' ');
-        image(t.img + 'rackbond101.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'rackbond101.jpg', t.npc));
         text(' ');
       }
       text(' ');
       if (s.ballgag === true && s.clamped === true && s.analhook === true) {
         text(' ');
-        image(t.img + 'rackbond111.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'rackbond111.jpg', t.npc));
         text(' ');
       }
       text(' ');
       if (s.gagged !== true && s.clamped === true && s.analhook === true) {
         text(' ');
-        image(t.img + 'rackbond011.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'rackbond011.jpg', t.npc));
         text(' ');
       }
       text(' ');
       if (s.gagged !== true && s.clamped !== true && s.analhook === true) {
         text(' ');
-        image(t.img + 'rackbond001.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'rackbond001.jpg', t.npc));
         text(' ');
       }
       text(' ');
@@ -1970,11 +2012,11 @@ export default function p_Actives() {
         text(' ');
         if (s.arousal <= 1) {
           text(' ');
-          image(t.img + 'stoolbond000bad.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'stoolbond000bad.jpg', t.npc));
           text(' ');
         } else {
           text(' ');
-          image(t.img + 'stoolbond000good.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'stoolbond000good.jpg', t.npc));
           text(' ');
         }
         text(' ');
@@ -1982,31 +2024,31 @@ export default function p_Actives() {
       text(' ');
       if (s.oralgag === true && s.clamped !== true) {
         text(' ');
-        image(t.img + 'stoolbond200.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'stoolbond200.jpg', t.npc));
         text(' ');
       }
       text(' ');
       if (s.oralgag === true && s.clamped === true) {
         text(' ');
-        image(t.img + 'stoolbond210.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'stoolbond210.jpg', t.npc));
         text(' ');
       }
       text(' ');
       if (s.ballgag === true && s.clamped !== true) {
         text(' ');
-        image(t.img + 'stoolbond100.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'stoolbond100.jpg', t.npc));
         text(' ');
       }
       text(' ');
       if (s.ballgag === true && s.clamped === true) {
         text(' ');
-        image(t.img + 'stoolbond110.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'stoolbond110.jpg', t.npc));
         text(' ');
       }
       text(' ');
       if (s.gagged !== true && s.clamped === true) {
         text(' ');
-        image(t.img + 'stoolbond010.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'stoolbond010.jpg', t.npc));
         text(' ');
       }
       text(' ');
@@ -2018,13 +2060,13 @@ export default function p_Actives() {
         text(' ');
         if (s.adildoing >= 1) {
           text(' ');
-          image(t.img + 'bondanaldildo1.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'bondanaldildo1.jpg', t.npc));
           text(' ');
         }
         text(' ');
         if (s.dildoing >= 1) {
           text(' ');
-          image(t.img + 'bondpussydildo1.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'bondpussydildo1.jpg', t.npc));
           text(' ');
         }
         text(' ');
@@ -2034,13 +2076,13 @@ export default function p_Actives() {
         text(' ');
         if (s.adildoing >= 1) {
           text(' ');
-          image(t.img + 'bondanaldildo2.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'bondanaldildo2.jpg', t.npc));
           text(' ');
         }
         text(' ');
         if (s.dildoing >= 1) {
           text(' ');
-          image(t.img + 'bondpussydildo2.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'bondpussydildo2.jpg', t.npc));
           text(' ');
         }
         text(' ');
@@ -2056,7 +2098,15 @@ export default function p_Actives() {
           text(' ');
           if (t.oralgagse === true) {
             text(' ');
-            image(t.img + 'rackoralgag.jpg');
+            if (t.rackoralgagani === true) {
+              text(' ');
+              video(t.rackoralgaganis);
+              text(' ');
+            } else {
+              text(' ');
+              image(setup.raanaLaraAvAPicV1690(t.img, 'rackoralgag.jpg', t.npc));
+              text(' ');
+            }
             text(' ');
           } else {
             text(' ');
@@ -2066,7 +2116,7 @@ export default function p_Actives() {
               text(' ');
             } else {
               text(' ');
-              image(t.img + 'rackoral.jpg');
+              image(setup.raanaLaraAvAPicV1690(t.img, 'rackoral.jpg', t.npc));
               text(' ');
             }
             text(' ');
@@ -2082,7 +2132,7 @@ export default function p_Actives() {
               text(' ');
             } else {
               text(' ');
-              image(t.img + 'rackdeepgag.jpg');
+              image(setup.raanaLaraAvAPicV1690(t.img, 'rackdeepgag.jpg', t.npc));
               text(' ');
             }
             text(' ');
@@ -2094,7 +2144,7 @@ export default function p_Actives() {
               text(' ');
             } else {
               text(' ');
-              image(t.img + 'rackdeep.jpg');
+              image(setup.raanaLaraAvAPicV1690(t.img, 'rackdeep.jpg', t.npc));
               text(' ');
             }
             text(' ');
@@ -2106,7 +2156,7 @@ export default function p_Actives() {
       text(' ');
       if (s.bondage === 3) {
         text(' ');
-        image(t.img + 'stooloral.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'stooloral.jpg', t.npc));
         text(' ');
       }
       text(' ');
@@ -2122,7 +2172,7 @@ export default function p_Actives() {
           text(' ');
         } else {
           text(' ');
-          image(t.img + 'rackpussy.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'rackpussy.jpg', t.npc));
           text(' ');
         }
         text(' ');
@@ -2140,7 +2190,7 @@ export default function p_Actives() {
           text(' ');
         } else {
           text(' ');
-          image(t.img + 'rackanal.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'rackanal.jpg', t.npc));
           text(' ');
         }
         text(' ');
@@ -2154,13 +2204,13 @@ export default function p_Actives() {
         text('  ');
         if (s.bondage === 1) {
           text(' ');
-          image(t.img + 'rackgrope.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'rackgrope.jpg', t.npc));
           text(' ');
         }
         text(' ');
         if (s.bondage === 3) {
           text(' ');
-          image(t.img + 'stoolgrope.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'stoolgrope.jpg', t.npc));
           text(' ');
         }
         text(' ');
@@ -2176,13 +2226,13 @@ export default function p_Actives() {
         text(' ');
         if (s.bondage === 1) {
           text(' ');
-          image(t.img + 'rackslap.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'rackslap.jpg', t.npc));
           text(' ');
         }
         text(' ');
         if (s.bondage === 3) {
           text(' ');
-          image(t.img + 'stoolslap.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'stoolslap.jpg', t.npc));
           text(' ');
         }
         text(' ');
@@ -2190,7 +2240,7 @@ export default function p_Actives() {
       text(' ');
       if (s.slapping === 2) {
         text('  ');
-        image(t.img + 'buttwhip.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'buttwhip.jpg', t.npc));
         text(' ');
         s.readybutt = true;
         text(' ');
@@ -2200,11 +2250,11 @@ export default function p_Actives() {
         text('  ');
         if (s.whipmarks <= 8) {
           text(' ');
-          image(t.img + 'buttwhip.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'buttwhip.jpg', t.npc));
           text(' ');
         } else {
           text(' ');
-          image(t.img + 'buttwhip2.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'buttwhip2.jpg', t.npc));
           text(' ');
         }
         text(' ');
@@ -2230,17 +2280,25 @@ export default function p_Actives() {
       text('  ');
       if (t.respic === 1) {
         text(' ');
-        image(t.img + 'walktosex.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'walktosex.jpg', t.npc));
         text(' ');
       } else {
         text(' ');
-        if (s.analnow !== true && t.doggyin === true) {
+        if (t.fearcockimg === true && s.analnow === true) {
           text(' ');
-          image(t.img + 'assready_doggy.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'fearcock.jpg', t.npc));
           text(' ');
         } else {
           text(' ');
-          image(t.img + 'assready.jpg');
+          if (s.analnow !== true && t.doggyin === true) {
+            text(' ');
+            image(setup.raanaLaraAvAPicV1690(t.img, 'assready_doggy.jpg', t.npc));
+            text(' ');
+          } else {
+            text(' ');
+            image(setup.raanaLaraAvAPicV1690(t.img, 'assready.jpg', t.npc));
+            text(' ');
+          }
           text(' ');
         }
         text(' ');
@@ -2256,7 +2314,7 @@ export default function p_Actives() {
         text(' ');
       } else {
         text(' ');
-        image(t.img + 'shower.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'shower.jpg', t.npc));
         text(' ');
       }
       text(' ');
@@ -2270,7 +2328,7 @@ export default function p_Actives() {
         text(' ');
       } else {
         text(' ');
-        image(t.img + 'bath.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'bath.jpg', t.npc));
         text(' ');
       }
       text(' ');
@@ -2284,7 +2342,7 @@ export default function p_Actives() {
         text(' ');
       } else {
         text(' ');
-        image(t.img + 'shower_cleaning.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'shower_cleaning.jpg', t.npc));
         text(' ');
       }
       text(' ');
@@ -2298,7 +2356,7 @@ export default function p_Actives() {
         text(' ');
       } else {
         text(' ');
-        image(t.img + 'bath_cleaning.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'bath_cleaning.jpg', t.npc));
         text(' ');
       }
       text(' ');
@@ -2316,7 +2374,7 @@ export default function p_Actives() {
         text(' ');
       } else {
         text(' ');
-        image(t.img + 'shower_blow.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'shower_blow.jpg', t.npc));
         text(' ');
       }
       text(' ');
@@ -2338,7 +2396,7 @@ export default function p_Actives() {
             text(' ');
           } else {
             text(' ');
-            image(t.img + 'bath_blowcum.jpg');
+            image(setup.raanaLaraAvAPicV1690(t.img, 'bath_blowcum.jpg', t.npc));
             text(' ');
           }
           text(' ');
@@ -2350,7 +2408,7 @@ export default function p_Actives() {
             text(' ');
           } else {
             text(' ');
-            image(t.img + 'bath_blow.jpg');
+            image(setup.raanaLaraAvAPicV1690(t.img, 'bath_blow.jpg', t.npc));
             text(' ');
           }
           text(' ');
@@ -2370,11 +2428,11 @@ export default function p_Actives() {
       text(' ');
       if (t.respic === 1) {
         text(' ');
-        image(t.img + 'gensex.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'gensex.jpg', t.npc));
         text(' ');
       } else {
         text(' ');
-        image(t.img + 'virgintalk.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'virgintalk.jpg', t.npc));
         text(' ');
       }
       text(' ');
@@ -2384,17 +2442,17 @@ export default function p_Actives() {
       text('  ');
       if (t.respic === 1) {
         text(' ');
-        image(t.img + 'doggysex.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'doggysex.jpg', t.npc));
         text(' ');
       } else {
         text(' ');
         if (t.anal === true) {
           text(' ');
-          image(t.img + 'virginpen.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'virginpen.jpg', t.npc));
           text(' ');
         } else {
           text(' ');
-          image(t.img + 'virginpen2.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'virginpen2.jpg', t.npc));
           text(' ');
         }
         text(' ');
@@ -2406,7 +2464,7 @@ export default function p_Actives() {
       text('  ');
       if (t.respic === 1 && t.rananalvirgin === undefined) {
         text(' ');
-        image(t.img + 'analnormal.jpg');
+        image(setup.raanaLaraAvAPicV1690(t.img, 'analnormal.jpg', t.npc));
         text(' ');
       } else {
         text(' ');
@@ -2418,13 +2476,21 @@ export default function p_Actives() {
             text(' ');
           } else {
             text(' ');
-            image(t.img + 'virginanal.jpg');
+            image(setup.raanaLaraAvAPicV1690(t.img, 'virginanal.jpg', t.npc));
             text(' ');
           }
           text(' ');
         } else {
           text(' ');
-          image(t.img + 'virginpussy.jpg');
+          if (t.virginpussyani === true) {
+            text(' ');
+            video(t.virginpussyanis);
+            text(' ');
+          } else {
+            text(' ');
+            image(setup.raanaLaraAvAPicV1690(t.img, 'virginpussy.jpg', t.npc));
+            text(' ');
+          }
           text(' ');
         }
         text(' ');
@@ -2438,7 +2504,7 @@ export default function p_Actives() {
         text(' ');
         if (s.pic === 104 && s.asscum === true) {
           text(' ');
-          image(t.img + 'virginanalhcum.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'virginanalhcum.jpg', t.npc));
           text(' ');
           t.stopbelow = true;
           text(' ');
@@ -2450,7 +2516,7 @@ export default function p_Actives() {
         text(' ');
         if (t.respic === 1) {
           text(' ');
-          image(t.img + 'analnormal.jpg');
+          image(setup.raanaLaraAvAPicV1690(t.img, 'analnormal.jpg', t.npc));
           text(' ');
         } else {
           text(' ');
@@ -2462,7 +2528,7 @@ export default function p_Actives() {
               text(' ');
             } else {
               text(' ');
-              image(t.img + 'virginanalh.jpg');
+              image(setup.raanaLaraAvAPicV1690(t.img, 'virginanalh.jpg', t.npc));
               text(' ');
             }
             text(' ');
@@ -2474,7 +2540,7 @@ export default function p_Actives() {
               text(' ');
             } else {
               text(' ');
-              image(t.img + 'virginpussyh.jpg');
+              image(setup.raanaLaraAvAPicV1690(t.img, 'virginpussyh.jpg', t.npc));
               text(' ');
             }
             text(' ');

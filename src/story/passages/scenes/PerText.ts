@@ -1617,6 +1617,37 @@ export default function p_PerText() {
             text(' ');
             t.blockbelow = true;
             text(' ');
+          } else if (t.npc.afraid >= 10) {
+            text(' ');
+            el('strong', {}, () => {
+              show(t.girlname, '_girlname');
+              text(':');
+            });
+            text(' ');
+            el('em', {}, () => {
+              text(' ');
+              if (s.descroll2 === 1) {
+                text("Okay… Okay, please, just don’t hurt me… I'll do it.");
+              }
+              text(' ');
+              if (s.descroll2 === 2) {
+                text('(Long pause) Of… Of course… Just please promise to stop acting like this.');
+              }
+              text(' ');
+              if (s.descroll2 === 3) {
+                text("Alright, I will, but please, don't hurt me.");
+              }
+              text(' ');
+              if (s.descroll2 === 4) {
+                text(
+                  "(Shivering voice) Alright, I'll do it… I'll offer you my body… Please, just don't hurt me, okay?",
+                );
+              }
+              text(' ');
+            });
+            text(' ');
+            t.blockbelow = true;
+            text(' ');
           } else {
             text(' ');
             if (s.descroll3 === 1) {
@@ -1914,7 +1945,7 @@ export default function p_PerText() {
                 if (s.body <= 2) {
                   text('little');
                 }
-                text(' pussy is still sore since last time we fucked.');
+                text(' pussy is still sore since last time...');
               }
               text(' ');
             });
@@ -3071,22 +3102,22 @@ export default function p_PerText() {
             el('em', {}, () => {
               text(' ');
               if (s.descroll2 === 1) {
-                text('Besides, my jaws are still cramping since last time we did oral.');
+                text('Besides, my jaws are still cramping since last time...');
               }
               text(' ');
               if (s.descroll2 === 2) {
-                text('Besides, my throat is still sore since last time I had a cock down there.');
+                text('Besides, my throat is still sore...');
               }
               text(' ');
               if (s.descroll2 === 3) {
                 text(
-                  'Besides, there’s no way my jaws could handle oral sex right now. They’re still aching since last time I had a cock in my mouth.',
+                  'Besides, there’s no way my jaws could handle oral sex right now. They’re still aching since last time.',
                 );
               }
               text(' ');
               if (s.descroll2 === 4) {
                 text(
-                  'And… And I think it’s physically impossible for me to do it right now. My throat hurts and my jaws are still cramping since last time.',
+                  'And… And I think it’s physically impossible for me to do it right now. My throat hurts and my jaws are still cramping.',
                 );
               }
               text(' ');
@@ -3864,9 +3895,16 @@ export default function p_PerText() {
             }
             text(' ');
             if (s.descroll2 === 3) {
-              text(' Your vulgarity has upset ');
+              text(' Your vulgarity has clearly upset ');
               show(s.girlname, '$girlname');
-              text('. Her eyes quickly fill up with tears, expressing both disgust and anger:');
+              text('. ');
+              if (t.npc.girlid === 138) {
+                text(
+                  'But despite your dominant and degrading command, the girl musters all her confidence and responds:',
+                );
+              } else {
+                text('Her eyes quickly fill up with tears, expressing both disgust and anger:');
+              }
             }
             text(' ');
             if (s.descroll2 === 4) {
@@ -3877,46 +3915,74 @@ export default function p_PerText() {
             html('<br><br>');
             el('em', {}, () => {
               text(' ');
-              if (s.descroll === 1) {
-                text('Stop speaking like that. You can’t scare me into doing something I don’t want to! ');
-                if (s.scarefactor >= 3) {
-                  text("And I fucking hate you. I'd never do something like that. ");
-                  t.def = true;
-                  text(' ');
-                }
+              if (t.npc.girlid === 138) {
                 text(' ');
-              }
-              text(' ');
-              if (s.descroll === 2) {
-                text('Why do you have to be so ');
-                if (s.masterlove <= 29 || s.scarefactor >= 2) {
-                  text('fucking');
-                }
-                text(' rude? Stop speaking like that. My answer is no! ');
-              }
-              text('  ');
-              if (s.descroll === 3) {
-                text('No fucking way. And don’t speak to me like that. I’m a person. Not a sex-toy! ');
-                if (s.scarefactor >= 3) {
-                  text('Just… Just leave me alone, asshole.');
-                }
-                text(' ');
-                t.def = true;
-                text('  ');
-                if (s.respect >= 8) {
+                if (s.descroll === 1) {
                   text(
-                    "I know you're a powerful man, a good fighter, but I just won't, no matter how brutal you can be!",
+                    "(Laughs) You sound like that baldie Ansel. You know, your best friend. Why don't you go sleep with him instead?",
                   );
                 }
                 text(' ');
+                if (s.descroll === 2) {
+                  text(
+                    "(Laugs) Fuck you, okay. Even if you caught me, I'm still a Red Devil. And devils fucking sting. Remember that, asshole.",
+                  );
+                }
+                text(' ');
+                if (s.descroll === 3) {
+                  text("No fucking way… (Wry smile) And don't think that attitude can curb a Red Devil.");
+                }
+                text(' ');
+                if (s.descroll === 4) {
+                  text('Are you serious? Get lost, asshole.');
+                }
+                text(' ');
+              } else {
+                text(' ');
+                if (s.descroll === 1) {
+                  text('Stop speaking like that. You can’t scare me into doing something I don’t want to! ');
+                  if (s.scarefactor >= 3) {
+                    text("And I fucking hate you. I'd never do something like that. ");
+                    t.def = true;
+                    text(' ');
+                  }
+                  text(' ');
+                }
+                text(' ');
+                if (s.descroll === 2) {
+                  text('Why do you have to be so ');
+                  if (s.masterlove <= 29 || s.scarefactor >= 2) {
+                    text('fucking');
+                  }
+                  text(' rude? Stop speaking like that. My answer is no! ');
+                }
+                text('  ');
+                if (s.descroll === 3) {
+                  text('No fucking way. And don’t speak to me like that. I’m a person. Not a sex-toy! ');
+                  if (s.scarefactor >= 3) {
+                    text('Just… Just leave me alone, asshole.');
+                  }
+                  text(' ');
+                  t.def = true;
+                  text('  ');
+                  if (s.respect >= 8) {
+                    text(
+                      "I know you're a powerful man, a good fighter, but I just won't, no matter how brutal you can be!",
+                    );
+                  }
+                  text(' ');
+                }
+                text('  ');
+                if (s.descroll === 4) {
+                  text('I’m not your whore! Please respect that. ');
+                  if (t.npc.status <= 2) {
+                    text("Even if you own me on a paper, I'm still a person.");
+                  }
+                  text(' ');
+                }
+                text('    ');
               }
-              text('  ');
-              if (s.descroll === 4) {
-                text(
-                  "I’m your maid. Not your whore! Please respect that. Even if you own me on a paper, I'm still a person. ",
-                );
-              }
-              text('     ');
+              text(' ');
             });
             text(' ');
           }

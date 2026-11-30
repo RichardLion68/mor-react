@@ -2337,10 +2337,12 @@ export default function p_EventStories() {
     }
     text(' ');
     if (t.event0 === 38) {
-      text(' ');
+      text('  ');
       if (s.event0done !== 1) {
         text(' ');
         delete s.raiderwon;
+        text(' ');
+        s.raanaKahillRaidWorkerLoss = 0;
         text(' ');
         s.event0roll = random(1, 10);
         text(' ');
@@ -2353,6 +2355,12 @@ export default function p_EventStories() {
           s.mch.yardslot10.other8 = 0;
           text(' ');
           s.raiderwon = true;
+          text(' ');
+          s.raanaKahillRaidWorkerLoss = Math.min(20, Math.max(0, s.mch.yardslot10.other5));
+          text(' ');
+          if (setup.raanaExpandedEnabledV1677('mines')) {
+            s.mch.yardslot10.other5 -= s.raanaKahillRaidWorkerLoss;
+          }
           text(' ');
           if (s.mch.yardslot10.silver >= 35) {
             s.mch.yardslot10.silver -= 35;
@@ -2367,9 +2375,26 @@ export default function p_EventStories() {
       }
       html(' <strong>RAIDER ATTACK (KAHILL MINE)!</strong><br>');
       if (s.raiderwon === true) {
-        text(
-          ' A group of forest raiders attacked your mine (Kahill) earlier today, killing any remaining guards and taking all the gold and silver they were able to carry. ',
-        );
+        text(' ');
+        if (setup.raanaExpandedEnabledV1677('mines')) {
+          text(
+            'A group of forest raiders attacked your mine (Kahill) earlier today, killing any remaining guards, killing or driving off mine workers, and taking all the gold and silver they were able to carry.',
+          );
+        } else {
+          text(
+            'A group of forest raiders attacked your mine (Kahill) earlier today, killing any remaining guards and taking all the gold and silver they were able to carry.',
+          );
+        }
+        html('<br><br>');
+        if (setup.raanaExpandedEnabledV1677('mines')) {
+          html('<strong>Workers (Kahill):</strong>');
+          el('div', { class: 'red' }, () => {
+            text('-');
+            show(s.raanaKahillRaidWorkerLoss, '$raanaKahillRaidWorkerLoss');
+          });
+          text('.');
+        }
+        text(' ');
         t.golddec = 35;
         text(' ');
         t.silverdec = 35;
@@ -2389,10 +2414,12 @@ export default function p_EventStories() {
     }
     text(' ');
     if (t.event0 === 39) {
-      text(' ');
+      text('  ');
       if (s.event0done !== 1) {
         text(' ');
         delete s.raiderwon;
+        text(' ');
+        s.raanaSilfrenRaidWorkerLoss = 0;
         text(' ');
         s.event0roll = random(1, 10);
         text(' ');
@@ -2405,6 +2432,12 @@ export default function p_EventStories() {
           s.mch.yardslot11.other8 = 0;
           text(' ');
           s.raiderwon = true;
+          text(' ');
+          s.raanaSilfrenRaidWorkerLoss = Math.min(20, Math.max(0, s.mch.yardslot11.other5));
+          text(' ');
+          if (setup.raanaExpandedEnabledV1677('mines')) {
+            s.mch.yardslot11.other5 -= s.raanaSilfrenRaidWorkerLoss;
+          }
           text(' ');
           if (s.mch.yardslot11.copper >= 350) {
             s.mch.yardslot11.copper -= 350;
@@ -2419,9 +2452,26 @@ export default function p_EventStories() {
       }
       html(' <strong>RAIDER ATTACK (SILFREN MINE)!</strong><br>');
       if (s.raiderwon === true) {
-        text(
-          ' A group of forest raiders attacked your mine (Silfren) earlier today, killing any remaining guards and taking all the steel and copper they were able to carry. ',
-        );
+        text(' ');
+        if (setup.raanaExpandedEnabledV1677('mines')) {
+          text(
+            'A group of forest raiders attacked your mine (Silfren) earlier today, killing any remaining guards, killing or driving off mine workers, and taking all the steel and copper they were able to carry.',
+          );
+        } else {
+          text(
+            'A group of forest raiders attacked your mine (Silfren) earlier today, killing any remaining guards and taking all the steel and copper they were able to carry.',
+          );
+        }
+        html('<br><br>');
+        if (setup.raanaExpandedEnabledV1677('mines')) {
+          html('<strong>Workers (Silfren):</strong>');
+          el('div', { class: 'red' }, () => {
+            text('-');
+            show(s.raanaSilfrenRaidWorkerLoss, '$raanaSilfrenRaidWorkerLoss');
+          });
+          text('.');
+        }
+        text(' ');
         t.steeldec = 350;
         text(' ');
         t.copperdec = 350;
@@ -2457,12 +2507,21 @@ export default function p_EventStories() {
       if (s.mch.yardslot6.level2 >= 3) {
         t.def += 10;
       }
+      t.def += setup.raanaGarrisonWallsBonusV1651();
       t.totdef = s.guardpool;
       t.totdef += t.def;
       t.totdef += t.mcstr;
       if (s.event0done !== 1) {
-        text(' ');
-        s.raiderstr = random(5, 100);
+        text('  ');
+        if (setup.raanaGarrisonAvailableV1643() === true) {
+          text(' ');
+          s.raiderstr = random(300, 500);
+          text(' ');
+        } else {
+          text(' ');
+          s.raiderstr = random(5, 100);
+          text(' ');
+        }
         text(' ');
         if (t.ika.control <= 0) {
           s.raiderstr += 5;
@@ -2514,6 +2573,12 @@ export default function p_EventStories() {
         text(' ');
         if (s.raiderstr <= 4) {
           s.raiderstr = 5;
+        }
+        text('  ');
+        if (setup.raanaGarrisonAvailableV1643() === true) {
+          text(' ');
+          s.raiderstr = Math.max(300, Math.min(500, s.raiderstr));
+          text(' ');
         }
         text('  ');
         s.payraid = Math.round((s.raiderstr * 100) / 1000) * 1000;
@@ -6713,7 +6778,14 @@ export default function p_EventStories() {
   }
   text('  ');
   if (t.callplace2 === 1) {
-    if (s.pollapp === undefined) {
+    setup.raanaTitanReportLifecycleV1687();
+    setup.raanaGlobalEventPrepare();
+    if (setup.raanaGlobalEventHasActive() !== true && (s.pollroll === undefined || s.pollroll <= 0)) {
+      text(' ');
+      s.pollroll = 199;
+      text(' ');
+    }
+    if (s.pollapp === undefined && setup.raanaGlobalEventHasActive() !== true) {
       text(' ');
       if (t.ika.control >= 20 && t.stop !== true && s.pollroll === 2) {
         s.pollroll = random(3, 100);
@@ -7886,15 +7958,354 @@ export default function p_EventStories() {
         image(s.imgpath + 'Exterior/poll81.jpg');
         text(' ');
       }
+      text('  ');
+      if (setup.raanaGlobalEventHasActive() !== true) {
+        text('     ');
+        if (s.pollroll === undefined || s.pollroll <= 0) {
+          text('         ');
+          s.pollroll = 199;
+          text('     ');
+        }
+        text('     ');
+        if (s.pollroll === 105 && s.nsfw !== undefined) {
+          text('         ');
+          s.pollroll = 199;
+          text('     ');
+        }
+        text(' ');
+      }
+      text(' ');
+      if (s.pollroll === -909) {
+        text('     ');
+        s.pollroll = 199;
+        text(' ');
+      }
+      text('  ');
+      if (s.pollapp === undefined && s.pollroll >= 106 && setup.raanaGlobalEventHasActive() !== true) {
+        text(' ');
+        t.raanaWarFallback = setup.raanaWarTryDailyEvent();
+        text(' ');
+        if (t.raanaWarFallback !== null) {
+          text(' ');
+          setup.raanaGlobalEventPrepare();
+          text(' ');
+        }
+        text(' ');
+      }
       text(' ');
       if (s.pollroll >= 106) {
         text('  ');
         image(s.imgpath + 'Exterior/poll1b.jpg');
         text(' ');
       }
+      text('  ');
+      if (s.pollroll === -901) {
+        text(' ');
+        t.raanaGlobalEvent = setup.raanaGlobalEventActive();
+        text(' ');
+        if (t.raanaGlobalEvent !== null && t.raanaGlobalEvent.image !== null) {
+          el('style', {}, () => {
+            text('.raana-master-event-image img{width:550px;height:auto;position:relative;left:-15px;top:-10px;}');
+          });
+          el('span', { class: 'raana-master-event-image' }, () => {
+            image(t.raanaGlobalEvent.image);
+          });
+          text(' ');
+        }
+        text(' ');
+      }
+      text(' ');
+      if (s.pollroll === -902) {
+        el('style', {}, () => {
+          text('.raana-global-event-image img{width:550px;height:auto;position:relative;left:-15px;top:-10px;}');
+        });
+        html('<span class="raana-global-event-image"><img src="Mods/HouseWars/Fight.png"></span> ');
+      }
+      text(' ');
+      if (s.pollroll === -903) {
+        t.raanaGlobalEvent = setup.raanaGlobalEventActive();
+        el('style', {}, () => {
+          text('.raana-global-event-image img{width:550px;height:auto;position:relative;left:-15px;top:-10px;}');
+        });
+        if (t.raanaGlobalEvent !== null && t.raanaGlobalEvent.image !== null) {
+          text(' ');
+          el('span', { class: 'raana-global-event-image' }, () => {
+            image(t.raanaGlobalEvent.image);
+          });
+          text(' ');
+        } else {
+          html(' <span class="raana-global-event-image"><img src="Mods/HouseWars/House_attack.png"></span> ');
+        }
+        text(' ');
+      }
     });
     html('<div class="tex10px"><br></div>');
     el('div', { class: 'tex14px' }, () => {
+      if (setup.raanaGlobalEventHasActive() !== true && (s.pollroll === undefined || s.pollroll <= 0)) {
+        text(' ');
+        s.pollroll = 199;
+        text(' ');
+      }
+      if (s.pollroll === -909) {
+        s.pollroll = 199;
+      }
+      if (s.pollroll === -901) {
+        t.raanaGlobalEvent = setup.raanaGlobalEventActive();
+        html(
+          '<center><div class="tex18px"><strong>- A NEW MASTER -</strong></div></center><div class="tex10px">' +
+            '<br></div> During the night, ',
+        );
+        el('strong', {}, () => {
+          print(t.raanaGlobalEvent.houseName);
+        });
+        text(' used its strength and influence to seize control of ');
+        el('strong', {}, () => {
+          print(t.raanaGlobalEvent.name);
+        });
+        html('. The faction now recognizes your House as its political master.<br>');
+        if (t.raanaGlobalEvent.firstMaster === true) {
+          html(
+            '<br>' +
+              "The balance that held the Republic together has been broken. Ikaanos' political stability is now at risk, and the Great Houses have begun mobilizing against one another.<br>",
+          );
+        }
+        html('<br>');
+        s.pollapp = 1;
+      }
+      text(' ');
+      if (s.pollroll === -902) {
+        t.raanaGlobalEvent = setup.raanaGlobalEventActive();
+        html(
+          '<center><div class="tex18px"><strong>- HOUSE WAR -</strong></div></center><div class="tex10px"><br>' +
+            '</div>',
+        );
+        el('strong', {}, () => {
+          print(t.raanaGlobalEvent.attackerName);
+        });
+        text(' launched an attack against ');
+        el('strong', {}, () => {
+          print(t.raanaGlobalEvent.defenderName);
+        });
+        html(". The fighting caused permanent losses to the defender's Power.<br><br><strong>EFFECTS:</strong><br>");
+        el('li', {}, () => {
+          el('strong', {}, () => {
+            text('Power (');
+            print(t.raanaGlobalEvent.defenderName);
+            text('):');
+          });
+          el('div', { class: 'red' }, () => {
+            text('-');
+            print(setup.formatNumber(t.raanaGlobalEvent.damage));
+          });
+        });
+        el('li', {}, () => {
+          html('<strong>Remaining Power:</strong> ');
+          print(setup.formatNumber(t.raanaGlobalEvent.before));
+          text(' → ');
+          print(setup.formatNumber(t.raanaGlobalEvent.after));
+        });
+        html('<br>');
+        s.pollapp = 1;
+      }
+      text('   ');
+      if (s.pollroll === -903) {
+        text(' ');
+        t.raanaGlobalEvent = setup.raanaGlobalEventActive();
+        text(' ');
+        if (t.raanaGlobalEvent.neighborRaid === true) {
+          setup.raanaTitanReportMarkDisplayedV1687();
+          html(
+            '<center><div class="tex18px"><strong>- URBAN TITANS: ATTACK ON REDHAVEN NORTH -</strong></div>' +
+              '</center><div class="tex10px"><br></div>',
+          );
+          el('div', { class: 'raana-urban-titan-power-comparison-v1667' }, () => {
+            html('<strong>YOUR DEFENCE POWER:</strong> ');
+            print(setup.formatNumber(t.raanaGlobalEvent.defence.total));
+            text(' (Guards ');
+            print(setup.formatNumber(t.raanaGlobalEvent.defence.guards));
+            text(' + Walls ');
+            print(setup.formatNumber(t.raanaGlobalEvent.defence.walls));
+            html(')<br><strong>ATTACKER POWER:</strong> ');
+            print(setup.formatNumber(t.raanaGlobalEvent.raidStrength));
+            html('<br>');
+            if (t.raanaGlobalEvent.repelled === true) {
+              text(' ');
+              el('span', { class: 'green' }, () => {
+                html('<strong>DEFENCE ADVANTAGE:</strong> +');
+                print(
+                  setup.formatNumber(
+                    Math.max(0, Number(t.raanaGlobalEvent.defence.total) - Number(t.raanaGlobalEvent.raidStrength)),
+                  ),
+                );
+              });
+              text(' ');
+            } else {
+              text(' ');
+              el('span', { class: 'red' }, () => {
+                html('<strong>DEFENCE SHORTFALL:</strong> -');
+                print(
+                  setup.formatNumber(
+                    Math.max(0, Number(t.raanaGlobalEvent.raidStrength) - Number(t.raanaGlobalEvent.defence.total)),
+                  ),
+                );
+              });
+              text(' ');
+            }
+          });
+          html('<br>');
+          if (t.raanaGlobalEvent.raidKind === 'initial') {
+            html(
+              ' The Urban Titans were believed defeated. They were not.<br><br>' +
+                ' During the night, a force far larger than the gang previously encountered descends upon Redhaven North. Armed groups spread through the district before the authorities can organize an effective response. Numerous homes and businesses are broken into and looted, several buildings are set ablaze, and survivors flee south through streets filled with smoke and gunfire.<br>' +
+                '<br>' +
+                ' The building directly beside your House is seized during the fighting. Its occupants disappear and Urban Titan forces barricade themselves inside. The assault then reaches your own walls as a large force moves against your Household. ',
+            );
+          } else if (t.raanaGlobalEvent.raidKind === 'occupation') {
+            text(
+              ' The occupied building beside your House remains in Urban Titan hands. Another force emerges from their foothold in Redhaven North and launches a stronger assault against your Household. ',
+            );
+          } else {
+            text(
+              ' Fourteen days after the previous defeat, the Urban Titans strike your House again. Their hold over the neighboring building remains unbroken, and another force advances through Redhaven North toward your walls. ',
+            );
+          }
+          html('<br><br>');
+          if (t.raanaGlobalEvent.repelled === true) {
+            html(
+              '<div class="green">Your Household repels the Urban Titan assault.</div><br>' +
+                ' The surviving attackers withdraw into Redhaven North. The neighboring building remains occupied.<br>',
+            );
+          } else {
+            html(
+              '<div class="red">The Urban Titans break through your Household defences.</div><br><strong>' +
+                'LOSSES:</strong><br>',
+            );
+            el('li', {}, () => {
+              html('<strong>Cash:</strong>');
+              el('div', { class: 'red' }, () => {
+                text('-');
+                print(setup.formatNumber(t.raanaGlobalEvent.cashLost));
+              });
+              text(' (');
+              print(setup.formatNumber(t.raanaGlobalEvent.cashBefore));
+              text(' → ');
+              print(setup.formatNumber(t.raanaGlobalEvent.cashAfter));
+              text(')');
+            });
+            el('li', {}, () => {
+              html('<strong>Gold:</strong>');
+              el('div', { class: 'red' }, () => {
+                text('-');
+                print(setup.formatNumber(t.raanaGlobalEvent.goldLost));
+              });
+              text(' (');
+              print(setup.formatNumber(t.raanaGlobalEvent.goldBefore));
+              text(' → ');
+              print(setup.formatNumber(t.raanaGlobalEvent.goldAfter));
+              text(')');
+            });
+            if (t.raanaGlobalEvent.kidnapped !== null) {
+              el('li', {}, () => {
+                html('<strong>Kidnapped:</strong> ');
+                print(t.raanaGlobalEvent.kidnapped.name);
+              });
+            } else {
+              html('<li><strong>Kidnapped:</strong> none — no eligible female slave was available.</li>');
+            }
+            html('<br> The Titans remain entrenched next door. ');
+          }
+          html('<br>');
+          s.pollapp = 1;
+        } else {
+          html(
+            '<center><div class="tex18px"><strong>- HOUSE UNDER ATTACK -</strong></div></center>' +
+              '<div class="tex10px"><br></div>',
+          );
+          el('strong', {}, () => {
+            print(t.raanaGlobalEvent.attackerName);
+          });
+          html(' launched a major attack against your House.<br><br><strong>Attack Power:</strong> ');
+          print(setup.formatNumber(t.raanaGlobalEvent.raidStrength));
+          html('.<br><strong>Household Defence:</strong> ');
+          print(setup.formatNumber(t.raanaGlobalEvent.defence.total));
+          text(' (Guards ');
+          print(setup.formatNumber(t.raanaGlobalEvent.defence.guards));
+          text(' + Walls ');
+          print(setup.formatNumber(t.raanaGlobalEvent.defence.walls));
+          html(').<br><br>');
+          if (t.raanaGlobalEvent.repelled === true) {
+            html('<div class="green">The attack was repelled.</div><br><strong>LOOT:</strong><br>');
+            if (t.raanaGlobalEvent.loot !== null) {
+              el('li', {}, () => {
+                html('<strong>Merchandise:</strong> +');
+                print(setup.formatNumber(t.raanaGlobalEvent.loot.merchandise));
+              });
+              if (t.raanaGlobalEvent.loot.tendstims >= 1) {
+                el('li', {}, () => {
+                  html('<strong>Tendstims:</strong> +');
+                  print(t.raanaGlobalEvent.loot.tendstims);
+                });
+              }
+              text(' ');
+              if (t.raanaGlobalEvent.loot.artifactCommon >= 1) {
+                el('li', {}, () => {
+                  html('<strong>Common Artifact:</strong> +');
+                  print(t.raanaGlobalEvent.loot.artifactCommon);
+                });
+              }
+              text(' ');
+              if (t.raanaGlobalEvent.loot.artifactUncommon >= 1) {
+                el('li', {}, () => {
+                  html('<strong>Uncommon Artifact:</strong> +');
+                  print(t.raanaGlobalEvent.loot.artifactUncommon);
+                });
+              }
+              text(' ');
+              if (t.raanaGlobalEvent.loot.weapon !== null) {
+                el('li', {}, () => {
+                  html('<strong>Weapon:</strong> +1 ');
+                  print(t.raanaGlobalEvent.loot.weapon);
+                });
+              }
+              text(' ');
+            }
+            text(' ');
+          } else {
+            html(
+              '<div class="red">The attackers broke through your household defences.</div><br><strong>' +
+                'LOSSES:</strong><br>',
+            );
+            el('li', {}, () => {
+              html('<strong>Cash:</strong>');
+              el('div', { class: 'red' }, () => {
+                text('-');
+                print(setup.formatNumber(t.raanaGlobalEvent.cashLost));
+              });
+              text(' (');
+              print(setup.formatNumber(t.raanaGlobalEvent.cashBefore));
+              text(' → ');
+              print(setup.formatNumber(t.raanaGlobalEvent.cashAfter));
+              text(')');
+            });
+            el('li', {}, () => {
+              html('<strong>Fort Sera Power:</strong>');
+              el('div', { class: 'red' }, () => {
+                text('-');
+                print(setup.formatNumber(t.raanaGlobalEvent.seraDamage));
+              });
+              text(' (');
+              print(setup.formatNumber(t.raanaGlobalEvent.seraBefore));
+              text(' → ');
+              print(setup.formatNumber(t.raanaGlobalEvent.seraAfter));
+              text(')');
+            });
+          }
+          html('<br>');
+          s.pollapp = 1;
+        }
+        text(' ');
+      }
+      text(' ');
       if (s.pollroll === 1) {
         html(
           '<center><div class="tex18px"><strong>- RAIDER SWARM! -</strong></div></center><div class="tex10px">' +

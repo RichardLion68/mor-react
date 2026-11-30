@@ -161,7 +161,7 @@ export default function p_Crows() {
             });
           }
           text(' ');
-          if (s.quest_nic === undefined && s.ownnicole >= 0 && s.ver >= 10830) {
+          if (s.quest_nic === undefined && s.ownnicole >= 0) {
             text(' ');
             if (s.npc.av7.state === 0 && s.npc.av7.age <= 70) {
               el('div', { class: 'nicole lighthover' }, () => {
@@ -228,7 +228,7 @@ export default function p_Crows() {
             });
           }
           text(' ');
-          if (s.ver >= 10830 && s.owneli >= 1) {
+          if (s.owneli >= 1) {
             text(' ');
             if (s.npc.av15.masterlove >= 40 && s.npc.av15.state === 0 && s.npc.av15.age <= 50) {
               el('div', { class: 'abandswamp lighthover' }, () => {

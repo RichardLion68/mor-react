@@ -1,5 +1,5 @@
 // Migrated from Twine passage "Suggest".
-import { el, html, random, s, show, t, text } from '../../api';
+import { el, html, random, s, setup, show, t, text } from '../../api';
 
 export const meta = { name: 'Suggest', tags: [] };
 
@@ -256,7 +256,12 @@ export default function p_Suggest() {
             text('Hey, ');
             show(s.girlname, '$girlname');
             text(", how about hitting the bed with me? I promise you'll enjoy it. ");
-            if (s.masterage >= 46 && s.age <= 19 && s.masterlove <= 49 && s.likesadist <= 19) {
+            if (
+              s.masterage >= 46 &&
+              s.age <= 19 &&
+              s.masterlove <= 49 &&
+              setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 19
+            ) {
               text('This old coot would really appreciate the warmth of a fresh, teenage body right now. ');
               if (s.wsex >= 1) {
                 text('You have chosen to become my wife after all!');

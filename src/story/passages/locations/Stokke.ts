@@ -1,5 +1,5 @@
 // Migrated from Twine passage "Stokke" (tags: gray).
-import { el, goto, hovertip, html, image, imageLink, include, random, s, t, text } from '../../api';
+import { el, goto, hovertip, html, image, imageLink, include, random, s, setup, t, text } from '../../api';
 import { addmins } from '../../widgets';
 
 export const meta = { name: 'Stokke', tags: ['gray'] };
@@ -92,6 +92,36 @@ export default function p_Stokke() {
             text(' ');
             image(s.imgpath + 'Maps/stokke_night.jpg');
             text(' ');
+          }
+          text(' ');
+          if (setup.raanaExpandedEnabledV1677('manhunter')) {
+            text('  ');
+            include('RaanaManhunterInit');
+            el('div', { class: 'lighthover', style: 'position:absolute; left:120px; top:100px; z-index:10;' }, () => {
+              if (s.manout.built === 1) {
+                text(' ');
+                hovertip('Manhunter Outpost', () => {
+                  text(' ');
+                  el('span', { class: 'raana-mh-mapicon' }, () => {
+                    text(' ');
+                    image(s.imgpath + 'Maps/buildsmall.png');
+                    text(' ');
+                    el('span', { class: 'raana-mh-mapicon-art' }, () => {
+                      imageLink('Mods/HouseWars/Man.out/Manhunter_outpost.map.png', 'ManhunterOutpost');
+                    });
+                    text(' ');
+                  });
+                  text(' ');
+                });
+                text(' ');
+              } else {
+                text(' ');
+                hovertip('Empty lot', () => {
+                  imageLink(s.imgpath + 'Maps/buildsmall.png', 'TestLotStokke');
+                });
+                text(' ');
+              }
+            });
           }
           text(' ');
           if (s.quest_smr !== 55) {

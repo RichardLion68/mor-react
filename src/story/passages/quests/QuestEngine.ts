@@ -11,6 +11,7 @@ import {
   popup,
   random,
   s,
+  setup,
   show,
   t,
   text,
@@ -158,6 +159,15 @@ export default function p_QuestEngine() {
             });
           }
           text(' ');
+          if (t.genmerc !== undefined) {
+            html('<br><br>');
+            el('strong', {}, () => {
+              show(t.genmerc, '_genmerc');
+              text(':');
+            });
+            html(" <em>This doesn't feel right, boss.</em> ");
+          }
+          text(' ');
         }
         text(' ');
         if (s.action4b === true && s.action4 === false) {
@@ -261,12 +271,12 @@ export default function p_QuestEngine() {
         text(' ');
         if (s.action7b === false && s.action5b === true && s.action8b === true) {
           text(' ');
-          if (s.merc1state >= 1) {
-            el('b', {}, () => {
-              show(s.merc1, '$merc1');
+          if (t.genmerc !== undefined) {
+            el('strong', {}, () => {
+              show(t.genmerc, '_genmerc');
               text(':');
             });
-            html(" <em>Hey, if you're not taking this shit, I could make some use of it, boss!</em>");
+            html(" <em>Hey, if you're not taking this, I could make some use of it, boss.</em>");
           }
           text(' ');
         }
@@ -390,17 +400,28 @@ export default function p_QuestEngine() {
           s.crash = true;
           html(
             '<div class="red">' +
-              'Suddenly, a group of men storm up from behind the cellar door and kick it open, almost knocking you over by the force.</div>' +
+              'Suddenly, the cellar door bursts open with a violent crash as a group of men storms through, nearly knocking you off your feet.</div>' +
               '<br><br>' +
-              'You feel the rush of adrenaline seeing one of them pointing a 9mm pistol at you. The soldier shouts out: <br>' +
-              '<br>',
+              ' A surge of adrenaline shoots through your body as one of the intruders aims a 9mm pistol directly at you. His companions spread out behind him, their expressions leaving little doubt about their intentions. <br>' +
+              '<br><strong>Armed man:</strong> ',
           );
           el('em', {}, () => {
-            text('Throw your weapons, and hand over that bag! ');
+            text('Drop your weapons! NOW! And hand over that fucking bag! ');
             if (t.gengirl !== undefined) {
-              text('That goes for you too, little lady!');
+              text("You too, sweetheart! Don't even think about trying anything!");
             }
           });
+          text(' ');
+          if (t.anselhere === true) {
+            html(
+              '<br><br>' +
+                ' Ansel freezes for a second, his eyes darting between the pistol and the other men. He slowly raises his hands, forcing a crooked grin. <br>' +
+                '<br><strong>Ansel:</strong> <em>' +
+                "Whoa, easy there, brother. No need to get all worked up! We're just making a delivery, for fuck's sake. You want the bag? Fine! Just keep that fucking thing pointed somewhere else, yeah?</em>" +
+                '<br><br> He glances at you, his grin slowly fading away. <br><br><strong>Ansel:</strong> <em>' +
+                'Shit, brother. I knew this job sounded too fucking easy.</em> ',
+            );
+          }
           text(' ');
           s.action1 = false;
           text(' ');
@@ -643,43 +664,48 @@ export default function p_QuestEngine() {
         text(' ');
         t.surr = true;
         html(
-          ' <b>You:</b> <em>' +
-            "Alright, I surrender! I don’t want any trouble, okay? I'm just Mr. Kiduro's envoy. I have a delivery to Mr. Grandwell.</em>" +
-            '<br><div class="tex10px"><br></div><b>Guardsman:</b> <em>' +
-            "Haha, you're actually the one we're looking for. I'm glad you spared us a lengthy… interrogation.</em>" +
-            '<br><div class="tex10px"><br></div>' +
-            ' After ripping the satchel away from you, the guardsman shouts to his friends: <br>' +
-            '<div class="tex10px"><br></div>',
+          ' <strong>You:</strong> <em>' +
+            "Alright, I surrender! I don't want any trouble, okay? I'm just an envoy for Mr. Kiduro. I'm supposed to deliver this bag to Mr. Grandwell. That's all!</em>" +
+            '<br><br><strong>Guardsman:</strong> <em>' +
+            "(Laughs) Well, ain't that convenient! You're exactly the bastard we've been waiting for. And here I thought we'd have to beat a few answers out of you. Thanks for saving us the trouble!</em>" +
+            '<br><br>' +
+            ' The guardsman roughly snatches the leather satchel from your hands, giving it a quick inspection before turning toward his companions. <br>' +
+            '<br>',
         );
         el('em', {}, () => {
-          text("Alright, let's put ");
+          text("Alright, we've got what we came for! Now let's throw ");
           if (s.crew >= 1) {
-            text('them');
+            text('these fools');
           } else {
-            text('him');
+            text('this fool');
           }
-          text(' in the cell. Move!');
+          text(' in the cell. Move it!');
         });
-        html('<br><div class="tex10px"><br></div>');
+        html('<br><br>');
         if (s.crew <= 0) {
           text("You're");
         } else {
           show(s.crewword, '$crewword');
           text(' are');
         }
-        text(' disarmed, humiliated, and forced ');
+        text(
+          ' swiftly disarmed, stripped of any chance to resist, and subjected to a humiliating search before being forced ',
+        );
         if (s.adpos === 3) {
           html(
-            'into an adjacent basement chamber. One of the guards slams the door behind you and locks it with an outside hatch.<br>' +
+            'into an adjoining basement chamber. One of the guards gives you a final shove before slamming the heavy door shut. A metallic clank follows as the lock slides into place from the outside. <br>' +
               '<br>',
           );
         } else {
-          text('toward the cellar door, with a scary-looking pistol pipe pointed at your back');
+          text('toward the cellar entrance, with the cold barrel of a pistol pressed threateningly against your ');
           if (s.crew >= 1) {
-            text('s');
+            text('backs');
+          } else {
+            text('back');
           }
-          text(
-            '. After getting pushed down a stairway, shoved through a metal door, and jostled through a long corridor, the gauntlet ends after one of the guards throws you into a dark stone chamber.',
+          html(
+            '. Any hesitation earns a rough shove or an angry command to keep moving. <br><br>' +
+              " You're marched down a narrow stairway, pushed through a reinforced metal door, and hurried along a dimly lit corridor. The ordeal finally ends when one of the guards throws you into a gloomy stone chamber, its heavy door slamming shut behind you.",
           );
         }
         text(' ');
@@ -806,30 +832,15 @@ export default function p_QuestEngine() {
         html(
           " just a foot underneath the ceiling. There's also a large window, barred with metal rods, leading out to a blocked service tunnel of some sort. <br>" +
             '<br>' +
-            " You can hear a man snarling and coughing outside the door. They've obviously left a guard, making all attempts at breaking out unnoticed impossible.  <br>" +
-            '<br>',
+            " You can hear a man snarling and coughing outside the door. They've obviously left a guard, making all attempts at breaking out unnoticed impossible.  ",
         );
-        t.say = 1;
-        include('CrewSay');
-        text(' ');
-        if (t.ok === 1) {
-          t.slavesay = true;
-          html("<em>Fuck. What's gonna happen to us? What's gonna happen to me?</em>");
-        }
-        text(' ');
-        if (t.slavesay === true) {
-          t.say = 2;
+        if (t.genmerc !== undefined) {
           html('<br><br>');
-          include('CrewSay');
-          text(' ');
-          if (t.slavesay === true && t.ok === 2) {
-            el('em', {}, () => {
-              text('Yeah ');
-              show(s.girlname, '$girlname');
-              text("… It's not a good day to be a young female…");
-            });
-          }
-          text(' ');
+          el('strong', {}, () => {
+            show(t.genmerc, '_genmerc');
+            text(':');
+          });
+          html(" <em>Aww… Damn. We're gonna rot in here if we don't do anything.</em> ");
         }
         text(' ');
         s.action5b = true;
@@ -840,47 +851,38 @@ export default function p_QuestEngine() {
         text(' ');
         if (s.action11b === false) {
           html(
-            " You decide to get the guard's attention, with the hopes of fishing some useful information about your current situation. <br>" +
-              '<br><b>You:</b> ',
+            " You decide to get the guard's attention, hoping to coax some useful information out of him about your predicament and why you're being held prisoner. <br>" +
+              '<br><strong>You:</strong> ',
           );
           el('em', {}, () => {
-            text("Hey, you! Outside! I'm innocent. Why don’t you let ");
+            text("Hey! You out there! Listen, I'm innocent! I haven't done anything wrong. Why don't you just let ");
             if (s.crew >= 1) {
               text('us');
             } else {
               text('me');
             }
-            text(' go, please? Why are you keeping ');
+            text(" go? What's the point of keeping ");
             if (s.crew >= 1) {
               text('us');
             } else {
               text('me');
             }
-            text(' here?');
+            text(' locked up in here?');
           });
           html(
             '<br><br>' +
-              " The guard responds with a scornful laugh. You can hear that he's an old man, obviously used for more peaceful situations like watching prisoners. <br>" +
-              '<br><b>Guard:</b> ',
+              ' A dry, scornful chuckle echoes from the other side of the door. Judging by his raspy voice, the guard sounds like an older man, probably someone assigned to the relatively undemanding task of watching over prisoners rather than getting his hands dirty elsewhere. <br>' +
+              '<br><strong>Guard:</strong> <em>' +
+              "(Chuckles) Innocent, eh? That's what they all say, son. Hate to break it to you, but I reckon you're in for a mighty long stay. Can't say I envy your situation, either. Now, if you behave yourself and keep that mouth shut, I might even see about getting you fed more than once a day. How's that sound? So do us both a favor and quit your yapping, alright?</em>" +
+              ' ',
           );
-          el('em', {}, () => {
+          if (t.lovhere === true || t.rebhere === true || t.amelhere === true || t.junohere === true) {
             html(
-              "Haha, you're on for a long wait, son. I can't say I envy you. But if you're kind, I might give you food more than just once a day. But then you'll have to shut up, okay? <br>" +
-                '<br>',
+              '<br><br>' +
+                " (Points toward one of your Followers) By the way, that girl of yours? Boss's coming to fetch her soon. It'll be in a couple of days, but we've searched long and hard for some real entertainment, and that's a fine price. Yes indeed!<em>" +
+                '</em>',
             );
-            if (s.crew >= 1 && t.gengirl !== undefined) {
-              text('By the way, that girl of yours? ');
-              el('em', {}, () => {
-                text(' The guard points at ');
-                show(t.gengirl, '_gengirl');
-                text(' with a hungry smile. ');
-              });
-              text(
-                " Boss's coming to fetch her soon. It'll be in a couple of days, but we've searched long and hard for some real entertainment, and that's a fine price. Yes indeed!",
-              );
-            }
-            text(' ');
-          });
+          }
           text(' ');
         } else {
           html(
@@ -929,11 +931,17 @@ export default function p_QuestEngine() {
         include('Success');
         html(
           '<br><div class="tex10px"><br></div>' +
-            " You manage to launch forward and snatch the guard's pistol right out of his hand.  <br>" +
-            '<div class="tex10px"><br></div>' +
+            " You manage to launch forward and snatch the guard's pistol right out of his hand.  ",
+        );
+        s.take = 1;
+        html(
+          '<br><div class="tex10px"><br></div>' +
             ' The old coot looks surprised but quickly regains his ability to act as he pulls a combat knife out of his boot, ready to defend the last years of his life with all means possible. ',
         );
+        t.showpist = true;
+        text(' ');
         s.ownpistol += 1;
+        s.a9mm += 8;
         text(' ');
       }
       text(' ');
@@ -971,7 +979,7 @@ export default function p_QuestEngine() {
         include('Fail');
         html(
           '<br><br><b>Guard:</b> <em>' +
-            "I bet you've got nothing else on you than what we've taken already. Don’t sweat it! You're in here for a very, very long time. Your disobedience just cost you your meal for today! Haha!</em>" +
+            "I bet you've got nothing else on you than what we've taken already. Don’t sweat it! You're in here for a very, very long time. (Laughs) Your disobedience just cost you your meal for today!</em>" +
             '   ',
         );
       }
@@ -1514,21 +1522,23 @@ export default function p_QuestEngine() {
         }
         html(
           '<br><br><em>' +
-            " Crystal Height's slave market will soon offer a very special girl for sale. In about three weeks' time. Did you hear about the coup attempt up at the Mastersphere a year ago? It failed, and everyone involved was either killed or jailed.  <br>" +
+            " Crystal Heights' slave market will soon have a very special girl up for sale. In about three weeks, to be precise. Remember that attempted coup up at the Mastersphere about a year ago? Well, it failed miserably, and everyone involved was either killed or thrown into prison. <br>" +
             '<br>' +
-            ' A young woman was responsible for this uprising. Aria Bianchi. She survived, but the Spheremasters sentenced her to a life of slavery for her crimes. You know where this is leading to, right? A very interesting… opportunity? (smile) <br>' +
+            " The young woman behind the whole uprising was Aria Bianchi. She survived, but the Adler judges sentenced her to a lifetime of slavery for her crimes. You can probably guess where this is going, right? (Wicked smile) A rather interesting... opportunity, wouldn't you say? <br>" +
             '<br>' +
-            " But it's not just any slave master who can purchase her. No, they don’t want some crazy philanthropist, or even her old friends to walk in and pay for the girl's ass. You have to have a license and belong to a pro-sphere Great House if you want to get within even 30 yards of that bitch.</em>" +
+            " But there's a catch. Not just any slave master will be allowed to buy her. the noble houses aren't about to let some bleeding-heart philanthropist, or one of her old friends, stroll in and buy the girl's freedom. No, you'll need a proper license and membership in a pro-nobility Great House just to get within thirty yards of her.</em>" +
             ' ',
         );
       }
       text(' ');
       if (s.action === 8) {
         html(
-          ' <strong>You: </strong> <em>Interesting story… Go on.</em><br><br><strong>Derwin: </strong><em>' +
-            " Isn't it? Procuring this... unique girl and molding her into an obedient slave before selling her back to the Mastersphere would cement Kymanto's position as the ultimate Slavemasters of Raana. I believe in you. I think you got what it takes to pull this off. <br>" +
+          ' <strong>You:</strong> <em>Interesting story... Go on.</em><br><br><strong>Derwin:</strong> <em>' +
+            "Isn't it? Just imagine getting your hands on this... rather unique girl. Breaking her rebellious spirit, turning her into a perfectly obedient slave and then presenting her to Chancellor Adler. It would cement Kymanto's reputation as the greatest Slavemasters on Raana. And you know what? I believe you have what it takes to pull it off. <br>" +
             '<br>' +
-            " Anything could happen, she might have her friends trying to rescue her, or she might even try to kill you! Who knows? Haha! But! And listen carefully now. If you get your hands on the bitch, turn her into a cock-worshipping slut and then give her to our leader when she's ready, you'll be rewarded with enough dollars and enough prestige to live out the rest of your life as a king. I promise you.  </em>" +
+            " Of course, there are risks! Her old friends might come looking for her. She might try to escape, or even put a knife between your ribs while you're sleeping! (Laughs) Who knows? <br>" +
+            '<br>' +
+            " But listen carefully now. If you manage to acquire Aria Bianchi, turn that rebellious little troublemaker into a submissive, cock-worshipping servant, and deliver her to our leader once she's ready... You'll be rewarded beyond your wildest dreams. Enough dollars and prestige to live like a king for the rest of your days. You have my word on that.</em>" +
             ' ',
         );
       }
@@ -3287,7 +3297,7 @@ export default function p_QuestEngine() {
           html(
             " You're standing inside a small earth cellar, stuffed with garden equipment, an old bicycle, glass jars with pickled food, and three empty barrels. <br>" +
               '<br>' +
-              " There's a strange hole in one of the walls. It's about 15 inches in diameter, and leads further into the ground, like a tunnel of some sort. The crevasse looks like it's been dug by a large animal. ",
+              " There's a strange hole in one of the walls. It's about 15 inches in diameter, and leads further into the ground, like a tunnel of some sort. The opening looks like it's been dug by a large animal. ",
           );
           if (s.weatherroll <= 3) {
             html('<br><br> Heavy rain seeps into the cellar from several half-open windows. ');
@@ -4107,8 +4117,8 @@ export default function p_QuestEngine() {
           text('yourself');
         }
         html(
-          ' behind some old barrels and observe the guard as he strolls by.  <br><br>' +
-            " It's a veteran crossbowman wearing leather armor and a trusty combat dagger. It looks like he could handle himself in a fight. ",
+          ' behind an old carriage and observe the guard as he walks by.  <br><br>' +
+            ' The man looks like a seasoned soldier, equipped with a shotgun, leather armor and a well-worn combat dagger. Judging by his appearance, he knows how to handle himself in a fight. ',
         );
         if (s.cykerguard === 2) {
           html(
@@ -4123,13 +4133,13 @@ export default function p_QuestEngine() {
         text(' ');
         t.stealth = true;
         text(' ');
-        s.skillroll = random(1, 110);
+        s.skillroll = random(1, 100);
         text(' ');
         s.chance = s.masterstealth;
         text(' ');
         s.chance -= s.skillroll;
         text(' ');
-        if (s.build === 3) {
+        if (s.mctraitmountain >= 100) {
           s.chance -= 10;
         }
         text(' ');
@@ -4141,7 +4151,7 @@ export default function p_QuestEngine() {
           text(' to wait in an adjacent alley before moving toward the grate with a small knife.');
         }
         html(
-          " It's a dexterous task trying to peel it away from the ventilation hole without raising any suspicion. <br>" +
+          " It's a dexterous task trying to peel it away from the ventilation hole without making any sound. <br>" +
             '<br>',
         );
         if (s.cykerguard >= 1) {
@@ -4151,7 +4161,7 @@ export default function p_QuestEngine() {
             include('Success');
             html(
               '<br><br>' +
-                " It's done in a matter of seconds. You remove the obstacle, climb into the vent, and pull back the grate into position before moving deeper into the shadowy hole. <br>" +
+                " It's done in a matter of seconds. You remove the obstacle, climb into the vent and pull back the grate into position before moving deeper into the shadowy hole. <br>" +
                 '<br>',
             );
             t.notyet = true;
@@ -4170,22 +4180,28 @@ export default function p_QuestEngine() {
             html(
               '<br><br>' +
                 " You're too slow. The grate has just begun to slide off when the guard shows up around the corner. <br>" +
-                "<br><strong>Guard: </strong><em>You there! Stay where you are! You're coming with me!</em><br><br>",
+                '<br><strong>Guard: </strong><em>' +
+                'Hey! What the fuck are you doing? Get away from that grate before I put a second hole in your stupid ass!</em>' +
+                '<br><br>',
             );
             if (s.crew === 1) {
-              text('Your follower startles the old man when ');
-              if (s.merc1state <= 0 && s.merc2state <= 0) {
-                text('she');
-              } else {
-                text('he');
-              }
-              text(' appears behind him, rushing to your rescue.');
+              text(' Your follower startles the old man by suddenly appearing behind him, rushing to your rescue.');
             }
             text(' ');
             if (s.crew >= 2) {
               text('Your followers startle the old man when they appear behind him, coming to your rescue.');
             }
             text(' ');
+            if (t.anselhere === true) {
+              html(
+                '<br><br><strong>Ansel:</strong> <em>' +
+                  "Hey, fuckface! That's no way to speak to my brother. I'm gonna make you pay for it.</em> ",
+              );
+            }
+            html(
+              '<br><br>' +
+                ' You must neutralize the guard while hoping that nobody notices the commotion caused by the fight. ',
+            );
             t.fighttime = true;
             text(' ');
           }
@@ -4194,7 +4210,7 @@ export default function p_QuestEngine() {
         text(' ');
         if (s.cykerguard <= 0) {
           text(
-            " As you've killed the guard, there's no problem using the vent this time. But you'll probably sustain some type of injury crawling through that black, debris-infested hole. ",
+            " With the guard dead, there's nothing stopping you from using the vent this time. However, crawling through that dark, debris-filled passage will likely leave you with a few injuries. ",
           );
           t.notyet = true;
           text(' ');
@@ -4222,18 +4238,18 @@ export default function p_QuestEngine() {
         text(' ');
         s.event = 0;
         html(
-          " You begin shuffling your body through a narrow steel pipe that hasn’t been cleaned for at least a century. It's crammed with animal skeletons and debris that paint your arms and legs in dust as you try to crawl as discretely as you possibly can. <br>" +
-            '<div class="tex10px"><br></div>' +
-            ' Unfortunately, a sharp iron rod slashes a nasty wound over you knee, which permanently lowers your <strong>' +
-            'DEXTERITY</strong> by one point! ',
+          " You begin crawling through a narrow steel ventilation shaft that hasn't been cleaned in at least a century. The cramped passage is littered with animal skeletons and decades of accumulated debris, coating your arms and legs in thick dust as you struggle to move forward as quietly as possible. <br>" +
+            '<br> Unfortunately, a sharp iron rod slashes a nasty wound across your knee. <br><br> Your <strong>' +
+            'DEXTERITY (-1)</strong> has decreased! ',
         );
         if (s.masterhealth >= 10) {
-          html("You've also lost <strong>5 Health points</strong>!");
+          html('<br>Your <strong>HEALTH (-5)</strong> has also decreased! ');
           s.masterhealth -= 5;
+          text(' ');
         }
         s.masterdex -= 1;
         html(
-          '<br><div class="tex10px"><br></div>' +
+          '<br><br>' +
             " After crawling for almost 20 yards, you find a hole that leads out to small bathroom. It's in a deplorable state and you avoid stepping on piles of brownish goo that looks nauseatingly familiar. <br>" +
             '<div class="tex10px"><br></div>',
         );
@@ -4418,9 +4434,11 @@ export default function p_QuestEngine() {
           text(' ');
           if (s.tookledger !== true) {
             html(
-              " The ledger is indeed interesting. It's a diary for a man calling himself Frederik Amber, but also a book detailing exports and imports, business strategies, and other interesting stuff. Mr. Derwin would love taking a look at this! <br>" +
-                '<br><strong>Journal updated!</strong> ',
+              " The ledger is indeed interesting. It's a diary for a man calling himself Frederik Amber, but also a book detailing exports and imports, business strategies, and other interesting stuff. Mr. Derwin would love taking a look at this. <br>" +
+                '<br>',
             );
+            include('Journal');
+            text(' ');
             s.tookledger = true;
             text(' ');
             s.disp_kym = 13;
@@ -4481,14 +4499,16 @@ export default function p_QuestEngine() {
         text(' ');
         t.isinbig = true;
         html(
-          " You place yourself at some comfortable chairs in the corner of the room and wait for Mr. Derwin to return. Kymanto's liquor cabinet is pleasantly equipped with everything from tonic water to Prometheus Whiskey, providing you with some well-deserved drinks. <br>" +
+          " You settle into one of the comfortable chairs in the corner of the room and wait for Mr. Derwin to return. Kymanto's liquor cabinet is generously stocked with everything from tonic water to Prometheus Whiskey, allowing you to enjoy a few well-deserved drinks while you wait. <br>" +
             '<br>' +
-            ' It takes almost three hours before your contact returns. He walks straight up toward you, looking notably troubled: <br>' +
-            '<br><em>' +
-            "We've gone through the ledger you gave us, and… It doesn’t look good. It's way worse than we thought. All our remaining soldiers are either guarding Kymanto Hall or out patrolling our farmlands.  <br>" +
+            ' Almost three hours pass before your contact finally returns. He walks straight toward you, looking noticeably troubled. <br>' +
+            '<br><strong>Mr. Derwin:</strong> <em>' +
+            "We've finished going through the ledger you brought us, and... Well, it doesn't look good. It's much worse than we initially thought. Every soldier we have left is either guarding Kymanto Hall or patrolling our farmlands. We simply don't have enough men to deal with this ourselves. <br>" +
             '<br>' +
-            " That's why I need you… for a rather dangerous mission. This marks the turning point in your association with House Kymanto. Can we count on you?</em>" +
-            ' ',
+            " That's why I need you to take on a rather dangerous mission. I won't pretend it's going to be easy, but we're running out of options. <br>" +
+            '<br>' +
+            " This could mark a turning point in your relationship with House Kymanto. You've already proven yourself useful to us, but what I'm about to ask will take things to an entirely different level. <br>" +
+            '<br> Can we count on you?</em> ',
         );
         addhours(3);
         text(' ');
@@ -4500,35 +4520,42 @@ export default function p_QuestEngine() {
         text(' ');
         t.isinbig = true;
         html(
-          ' <strong>You: </strong><em>' +
-            "Mr. Derwin. You had my brother's allegiance. And you have mine. Of course. Count me in.</em><br><br>" +
-            ' Mr. Derwin smiles and responds: <br><br><em>' +
-            'Excellent. I knew we could trust on you. Okay. This is the situation. <br><br>' +
-            ' House Cyker has set plans in motion to destroy us. They dominate all trade in Ikaanos except the slave market. And they want it. Badly.  <br>' +
+          ' <strong>You:</strong> <em>' +
+            "Mr. Derwin, you had my brother's loyalty. And you have mine as well. Of course you can count on me. I'm in.</em>" +
+            '<br><br> Mr. Derwin smiles, clearly relieved by your response. <br><br><strong>Mr. Derwin:</strong>' +
+            ' <em>Excellent. I knew we could count on you. Now, let me explain the situation. <br><br>' +
+            ' House Cyker has set a plan in motion to destroy us. They already control nearly every major trade in Ikaanos, with one notable exception: the slave market. And they want that too. Desperately. <br>' +
             '<br>' +
-            " In a few days, or maybe a week, half a dozen stationed groups of soldiers will strike our buildings, outposts, and warehouses throughout Ikaanos. This will leave us with a fatal wound that we'll not be able to recover from. We need to stop this before they attack. </em>" +
-            ' ',
+            " According to the information you've brought us, they're preparing a coordinated attack against our holdings. Within a few days, perhaps a week at most, half a dozen groups of soldiers stationed throughout Ikaanos will strike our buildings, outposts and warehouses simultaneously. <br>" +
+            '<br>' +
+            " If they succeed, the damage will be devastating. We'll lose much of our infrastructure in a single night, and House Kymanto may never recover from such a blow. <br>" +
+            '<br>' +
+            " That's why we need to act now. We have to stop them before they get the chance to launch their attack.</em>",
         );
       }
       text(' ');
       if (s.action === 3 && s.event7b === true) {
         text(' ');
         t.isinbig = true;
-        text(' ');
-        el('em', {}, () => {
-          html(
-            ' Mr. Kiduro has ordered our remaining captains to strike against these outposts, but we need you to lead one of the assaults. We don’t have enough men to spare.  <br>' +
-              '<br>' +
-              " They're probably well-armed, carrying heavy armor. It's not gonna be easy. And you have defeat them if this war's gonna end well. <br>" +
-              '<br>' +
-              " I need you to hire some mercenaries and equip yourself with armor and a good rifle, if you're not carrying this already. I'll give you 1500 silver dollars. It should be sufficient. Keep whatever remains as an extra bonus. <br>" +
-              '<br>' +
-              " Attack when you're ready. I've marked the location on your map. It's in the Docks. And again, if you lose, it might not mean the end of us, but it'll certainly not be to our advantage. Good luck! <br>" +
-              '<br><strong>1500 dollars added to Inventory! Journal updated!</strong> ',
-          );
-          s.cash += 1500;
-          text(' ');
-        });
+        html(
+          ' <em>' +
+            " Mr. Kiduro has ordered our remaining captains to launch coordinated attacks against these outposts, but we need you to lead one of the assaults. We're already stretched thin, and we simply don't have enough men to spare. <br>" +
+            '<br>' +
+            " You should expect heavy resistance. Cyker's soldiers are likely to be well-armed and equipped with heavy armor. This won't be an easy fight, but defeating them is essential if we're going to have any chance of winning this war. <br>" +
+            '<br>' +
+            " I suggest you hire a few mercenaries and make sure you're properly equipped with good armor and a reliable rifle, assuming you don't already have those. I'll provide you with 3,500 silver dollars to cover the expenses. That should be enough to get you started. Whatever you don't spend is yours to keep as an additional reward. <br>" +
+            '<br>' +
+            " Launch the assault whenever you're ready. I've marked the location on your map. It's down in the Docks. <br>" +
+            '<br>' +
+            " And remember, failure won't necessarily mean the end of House Kymanto, but it'll certainly put us in a much worse position. We can't afford too many setbacks at this stage. <br>" +
+            "<br> Good luck out there. We're counting on you.</em><br><br><strong>" +
+            '$3,500 added to Inventory!</strong>',
+        );
+        s.cash += 3500;
+        html('<br><br> Your <strong>Influence (+250)</strong> has increased! ');
+        s.credit += 250;
+        html('<br><br>');
+        include('Journal');
         text(' ');
         t.soldiers = true;
         text(' ');
@@ -4571,12 +4598,19 @@ export default function p_QuestEngine() {
       text(' ');
       if (s.action === 0) {
         html(
-          ' After passing a group of heavily armed security guards, a receptionist motions you into the fireplace-crested grand hall, where two other soldiers currently occupy a spot in front of the burning fire. One of them has a bullet wound right through his biceps, which the other soldier tries to stop from bleeding. <br>' +
-            '<br> Mr. Derwin walks out hastily from a passageway a minute later and says to the two guards: <br>' +
-            "<br><em>I've made a spot for him downstairs. Go.</em><br><br><strong>Uninjured guard: </strong><em>" +
-            'Thanks, sir. Okay Phillip, come. Let’s go.</em><br><br>' +
-            ' Darwin looks at you with weary eyes and says: <br><br><em>' +
-            'I can smell the gunpowder around you. Did you prevail?</em> ',
+          " After passing a group of heavily armed security guards, you're directed by a receptionist into the grand hall, where the large fireplace casts a warm glow across the room. Two soldiers are sitting near the crackling fire. One of them has a bullet wound through his biceps, while the other is struggling to wrap a bandage around his injured arm. <br>" +
+            '<br><strong>Soldier:</strong> <em>' +
+            "Damn it, Frankie. Of all the professions you could've chosen, you had to become a soldier. With your tendstim allergy, no less.</em>" +
+            '<br><br><strong>Frankie:</strong> <em>' +
+            "Shut up, Jerry. I've... I've always managed to get by on luck.</em><br><br>" +
+            ' About a minute later, Mr. Derwin emerges from a nearby passageway, walking briskly toward the two soldiers. <br>' +
+            '<br><strong>Mr. Derwin:</strong> <em>' +
+            "Jerry! I've arranged a place for Franklin downstairs. Get him there.</em><br><br><strong>" +
+            "Jerry:</strong> <em>Thank you, sir. Come on, Frankie. Let's get you patched up properly.</em><br>" +
+            '<br>' +
+            ' As the two soldiers leave, Mr. Derwin turns his attention to you. His face looks tired, with dark circles beneath his eyes. He studies you for a moment before speaking. <br>' +
+            '<br><strong>Mr. Derwin:</strong> <em>' +
+            'I can practically smell the gunpowder on you. Tell me, did you succeed?</em> ',
         );
       }
       text(' ');
@@ -4600,15 +4634,18 @@ export default function p_QuestEngine() {
       text(' ');
       if (s.action === 0) {
         html(
-          ' After passing a group of heavily armed security guards, a receptionist motions you into the fireplace-crested grand hall, where two other soldiers currently occupy a spot in front of the burning fire. One of them has a bullet wound right through his thigh, which the other soldier desperately tries to stop from bleeding. <br>' +
-            '<div class="tex10px"><br></div>' +
-            ' Mr. Derwin suddenly walks out from a passageway, looking tired and stressed. He looks at the uninjured guard and says: <br>' +
-            '<div class="tex10px"><br></div><em>' +
-            "Our doctor can take a look at him. He's down in the basement. We only got two stims left and they're reserved for more serious injuries.</em>" +
-            '<br><div class="tex10px"><br></div><strong>Guard: </strong><em>' +
-            'Thank you, sir. Alright Phil, let\'s go. On your feet.</em><br><div class="tex10px"><br></div>' +
-            ' Mr. Derwin pats the injured guard on his shoulder and then turns to you: <br><div class="tex10px">' +
-            "<br></div><em>You're the last one in. Report.</em> ",
+          " After passing a group of heavily armed security guards, you're directed by a receptionist into the grand hall, where the large fireplace casts a warm glow across the room. Two soldiers are sitting near the crackling fire. One of them has a bullet wound through his biceps, while the other is struggling to wrap a bandage around his injured arm. <br>" +
+            '<br><strong>Soldier:</strong> <em>' +
+            "Damn it, Frankie. Of all the professions you could've chosen, you had to become a soldier. With your tendstim allergy, no less.</em>" +
+            '<br><br><strong>Frankie:</strong> <em>' +
+            "Shut up, Jerry. I've... I've always managed to get by on luck.</em><br><br>" +
+            ' About a minute later, Mr. Derwin emerges from a nearby passageway, walking briskly toward the two soldiers. <br>' +
+            '<br><strong>Mr. Derwin:</strong> <em>' +
+            "Jerry! I've arranged a place for Franklin downstairs. Get him there.</em><br><br><strong>" +
+            "Jerry:</strong> <em>Thank you, sir. Come on, Frankie. Let's get you patched up properly.</em><br>" +
+            '<br>' +
+            ' As the two soldiers leave, Mr. Derwin turns his attention to you. His face looks tired, with dark circles beneath his eyes. He studies you for a moment before speaking: <br>' +
+            "<br><em>You're the last one in. Report.</em> ",
         );
       }
       text(' ');
@@ -7054,7 +7091,11 @@ export default function p_QuestEngine() {
     text(' ');
   }
   text(' ');
-  if (s.questgo === 19) {
+  if (s.questgo === 19 && setup.raanaLaraPendingV1699(s.npc[s.c_npc])) {
+    text('Lara refuses to marry before settling her own affairs.');
+  }
+  text(' ');
+  if (s.questgo === 19 && !setup.raanaLaraPendingV1699(s.npc[s.c_npc])) {
     text(' ');
     t.ran = random(1, 4);
     text(' ');

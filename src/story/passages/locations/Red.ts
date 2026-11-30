@@ -1,5 +1,5 @@
 // Migrated from Twine passage "Red" (tags: gray).
-import { el, goto, hovertip, html, image, imageLink, include, link, random, s, show, t, text } from '../../api';
+import { el, goto, hovertip, html, image, imageLink, include, link, random, s, setup, show, t, text } from '../../api';
 import { addmins } from '../../widgets';
 
 export const meta = { name: 'Red', tags: ['gray'] };
@@ -141,6 +141,20 @@ export default function p_Red() {
           }
           text(' ');
           delete s.wasino;
+          text('  ');
+          setup.raanaNeighborEnsureV1600();
+          text(' ');
+          if (s.raanaNeighbor.ambushPending === true && s.comesfromhouse2 === true && t.stoppe === undefined) {
+            text(' ');
+            s.combat = 48;
+            text(' ');
+            goto('RaanaTitanAmbushIntroV1680');
+            text(' ');
+            delete s.comesfromhouse2;
+            text(' ');
+            t.stoppe = true;
+            text(' ');
+          }
           text(' ');
           if (s.delivery1 === 2 && s.crew <= 2) {
             text(' ');
@@ -466,6 +480,92 @@ export default function p_Red() {
               text(' ');
             }
           });
+          setup.raanaNeighborEnsureV1600();
+          if (s.raanaNeighbor.assaultActive === true) {
+            el('style', {}, () => {
+              text(
+                ' .raana-neighbor-wall{position:absolute;left:765px;top:45px} .raana-neighbor-inner1{position:absolute;left:790px;top:75px} .raana-neighbor-inner2{position:absolute;left:790px;top:115px} .raana-neighbor-house{position:absolute;left:660px;top:30px} ',
+              );
+            });
+            if (s.raanaNeighbor.wall === 1) {
+              el('div', { class: 'raana-neighbor-wall lighthover' }, () => {
+                hovertip('Urban Titans - outer defenses', () => {
+                  imageLink(s.imgpath + 'Maps/enemywall.png', 'CombatRoom', () => {
+                    s.combat = 44;
+                  });
+                });
+              });
+            }
+            text(' ');
+            if (s.raanaNeighbor.inner1 === 1) {
+              text(' ');
+              if (s.raanaNeighbor.wall === 0) {
+                el('div', { class: 'raana-neighbor-inner1 lighthover' }, () => {
+                  hovertip('Urban Titans', () => {
+                    imageLink(s.imgpath + 'Maps/enemy.png', 'CombatRoom', () => {
+                      s.combat = 45;
+                    });
+                  });
+                });
+              } else {
+                el('div', { class: 'raana-neighbor-inner1 opac' }, () => {
+                  image(s.imgpath + 'Maps/enemy.png');
+                });
+              }
+              text(' ');
+            }
+            text(' ');
+            if (s.raanaNeighbor.inner2 === 1) {
+              text(' ');
+              if (s.raanaNeighbor.wall === 0) {
+                el('div', { class: 'raana-neighbor-inner2 lighthover' }, () => {
+                  hovertip('Urban Titans', () => {
+                    imageLink(s.imgpath + 'Maps/enemy.png', 'CombatRoom', () => {
+                      s.combat = 46;
+                    });
+                  });
+                });
+              } else {
+                el('div', { class: 'raana-neighbor-inner2 opac' }, () => {
+                  image(s.imgpath + 'Maps/enemy.png');
+                });
+              }
+              text(' ');
+            }
+            text(' ');
+            if (
+              s.raanaNeighbor.wall === 0 &&
+              s.raanaNeighbor.inner1 === 0 &&
+              s.raanaNeighbor.inner2 === 0 &&
+              s.raanaNeighbor.boss === 1
+            ) {
+              el('div', { class: 'raana-neighbor-house lighthover' }, () => {
+                hovertip('Occupied merchant house', () => {
+                  imageLink('Mods/HouseWars/titan/casa_di_fianco.png', 'RaanaOccupiedHouse');
+                });
+              });
+            } else if (s.raanaNeighbor.houseUnlocked === true) {
+              el('div', { class: 'raana-neighbor-house lighthover' }, () => {
+                hovertip('Redhaven Garrison', () => {
+                  imageLink('Mods/HouseWars/titan/casa_di_fianco.png', 'RaanaGarrison', () => {
+                    s.raanaGarrisonReturn = 'Red';
+                  });
+                });
+              });
+            }
+            text('  ');
+            if (s.raanaNeighbor.houseUnlocked === true && s.raanaNeighbor.boss === 0 && !s.raanaNeighbor.ninaChoice) {
+              el('div', { style: 'position:absolute;left:790px;top:86px', class: 'lighthover' }, () => {
+                hovertip("Nina - merchant's daughter", () => {
+                  text(' ');
+                  imageLink(s.imgpath + 'Maps/mercicon.png', 'RaanaNinaRoom');
+                  text(' ');
+                });
+              });
+            }
+            text(' ');
+          }
+          text('   ');
           if (s.mcsenateask >= 1 && s.mcsenateask2 === undefined) {
             el('div', { class: 'kelly lighthover' }, () => {
               el('div', { class: 'nudge40right' }, () => {

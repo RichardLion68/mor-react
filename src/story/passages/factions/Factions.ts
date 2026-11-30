@@ -54,11 +54,6 @@ export default function p_Factions() {
         text(' ');
         t.dona = 1;
         text(' ');
-        if (t.fac.standing >= 70) {
-          t.fac.standing = 70;
-          t.capr = true;
-        }
-        text(' ');
       }
       text(' ');
       if (s.activefac === 3) {
@@ -66,11 +61,8 @@ export default function p_Factions() {
         t.fac = s.faction.cyker;
         text(' ');
         t.facname = 'HOUSE CYKER';
-        text(' ');
-        if (t.fac.standing >= 70) {
-          t.fac.standing = 70;
-          t.capr = true;
-        }
+        text('  ');
+        t.dona = 1;
         text(' ');
       }
       text(' ');
@@ -79,6 +71,8 @@ export default function p_Factions() {
         t.fac = s.faction.bel;
         text(' ');
         t.facname = 'HOUSE BELLEMME';
+        text('  ');
+        t.dona = 1;
         text(' ');
       }
       text(' ');
@@ -87,6 +81,8 @@ export default function p_Factions() {
         t.fac = s.faction.ter;
         text(' ');
         t.facname = 'HOUSE TERESTO';
+        text('  ');
+        t.dona = 1;
         text(' ');
       }
       text(' ');
@@ -98,11 +94,6 @@ export default function p_Factions() {
         text(' ');
         if (s.quest_miche >= 14) {
           t.dona = 1;
-        }
-        text(' ');
-        if (t.fac.standing >= 70) {
-          t.fac.standing = 70;
-          t.capr = true;
         }
         text(' ');
       }
@@ -124,11 +115,6 @@ export default function p_Factions() {
         t.facname = 'THE REPUBLIC';
         text(' ');
         if (s.faction.ikaanos.state === 1) {
-          text(' ');
-          if (t.fac.standing >= 70) {
-            t.fac.standing = 70;
-            t.capr = true;
-          }
           text(' ');
         }
         text(' ');
@@ -185,11 +171,6 @@ export default function p_Factions() {
           t.dona = 0;
         }
         text(' ');
-        if (t.fac.standing >= 70) {
-          t.fac.standing = 70;
-          t.capr = true;
-        }
-        text(' ');
       }
       text(' ');
       if (s.activefac === 12) {
@@ -240,11 +221,6 @@ export default function p_Factions() {
           t.dona = 1;
         }
         text(' ');
-        if (t.fac.standing >= 70) {
-          t.fac.standing = 70;
-          t.capr = true;
-        }
-        text(' ');
       }
       text(' ');
       if (s.activefac === 15) {
@@ -281,9 +257,14 @@ export default function p_Factions() {
           t.dona = 1;
         }
         text(' ');
-        if (t.fac.standing >= 70) {
-          t.fac.standing = 70;
+        if (setup.raanaHeirStandingCeilingV16143(t.fac, 70) > 70 && t.fac.standing >= 70) {
           t.capr = true;
+          t.fac.standing = Math.min(t.fac.standing, setup.raanaHeirStandingCeilingV16143(t.fac, 70));
+        } else {
+          if (t.fac.standing >= 70) {
+            t.fac.standing = 70;
+            t.capr = true;
+          }
         }
         text(' ');
         if (s.mctraitlaw >= 1) {
@@ -321,11 +302,6 @@ export default function p_Factions() {
         text(' ');
         if (s.faction.ikaanos.state === 1) {
           text(' ');
-          if (t.fac.standing >= 70) {
-            t.fac.standing = 70;
-            t.capr = true;
-          }
-          text(' ');
         }
         text(' ');
         if (s.quest_aria >= 20 && s.faction.ikaanos.state === 2) {
@@ -350,11 +326,6 @@ export default function p_Factions() {
         text(' ');
         t.dona = 1;
         text(' ');
-        if (t.fac.standing >= 70) {
-          t.fac.standing = 70;
-          t.capr = true;
-        }
-        text(' ');
       }
       text(' ');
       if (s.activefac === 19) {
@@ -364,11 +335,6 @@ export default function p_Factions() {
         t.facname = 'REDHAVEN DISTRICT';
         text(' ');
         t.dona = 0;
-        text(' ');
-        if (t.fac.standing >= 70) {
-          t.fac.standing = 70;
-          t.capr = true;
-        }
         text(' ');
       }
       text(' ');
@@ -482,9 +448,14 @@ export default function p_Factions() {
         t.fac.standfill += 100;
       }
       text(' ');
-      if (s.activefac >= 1 && t.fac.standing >= 150) {
+      if (setup.raanaHeirStandingCeilingV16143(t.fac, 150) > 150 && t.fac.standing >= 150) {
         t.capr = true;
-        t.fac.standing = 150;
+        t.fac.standing = Math.min(t.fac.standing, setup.raanaHeirStandingCeilingV16143(t.fac, 150));
+      } else {
+        if (s.activefac >= 1 && t.fac.standing >= 150) {
+          t.capr = true;
+          t.fac.standing = 150;
+        }
       }
       text('  ');
       if (s.standing <= 3) {
@@ -607,6 +578,61 @@ export default function p_Factions() {
             });
           });
           html('<br><br>');
+          setup.raanaEnsureLoyalty();
+          t.raanaLoyaltyKey = null;
+          t.raanaLoyaltyName = '';
+          if (s.activefac === 1) {
+            t.raanaLoyaltyKey = 'aesir';
+            t.raanaLoyaltyName = 'AESIR';
+          }
+          if (s.activefac === 2) {
+            t.raanaLoyaltyKey = 'kymanto';
+            t.raanaLoyaltyName = 'KYMANTO';
+          }
+          if (s.activefac === 3) {
+            t.raanaLoyaltyKey = 'cyker';
+            t.raanaLoyaltyName = 'CYKER';
+          }
+          if (s.activefac === 6) {
+            t.raanaLoyaltyKey = 'preacher';
+            t.raanaLoyaltyName = 'PREACHER';
+          }
+          if (s.activefac === 7) {
+            t.raanaLoyaltyKey = 'underworld';
+            t.raanaLoyaltyName = 'UNDERWORLD';
+          }
+          if (s.activefac === 12) {
+            t.raanaLoyaltyKey = 'catholic';
+            t.raanaLoyaltyName = 'CATHOLIC';
+          }
+          if (s.activefac === 14) {
+            t.raanaLoyaltyKey = 'whitehaven';
+            t.raanaLoyaltyName = 'WHITEHAVEN';
+          }
+          if (s.activefac === 16) {
+            t.raanaLoyaltyKey = 'carozza';
+            t.raanaLoyaltyName = 'CAROZZA';
+          }
+          if (s.activefac === 18) {
+            t.raanaLoyaltyKey = 'caliphate';
+            t.raanaLoyaltyName = 'CALIPHATE';
+          }
+          if (t.raanaLoyaltyKey !== null) {
+            el('center', {}, () => {
+              el('div', { class: 'tex16px' }, () => {
+                el('strong', {}, () => {
+                  show(t.raanaLoyaltyName, '_raanaLoyaltyName');
+                  text(' LOYALTY:');
+                });
+                text(' ');
+                print(setup.raanaLoyaltyGet(t.raanaLoyaltyKey));
+                html('/200 &nbsp; | &nbsp; <strong>Faction income:</strong> ');
+                print(setup.raanaLoyaltyIncomePercent(t.raanaLoyaltyKey));
+                text('%');
+              });
+            });
+            html('<div class="tex8px"><br></div>');
+          }
           el('div', { class: 'row' }, () => {
             el('div', { class: 'resholderbig3 center' }, () => {
               el('strong', {}, () => {
@@ -773,6 +799,72 @@ export default function p_Factions() {
             });
           });
           html('<br>');
+          setup.raanaEnsureWar();
+          setup.raanaWarEnforceDomainRestrictions();
+          t.raanaDiplomacyKey = setup.raanaMasterTargetFromActive(s.activefac);
+          if (s.activefac === 13) {
+            el('center', {}, () => {
+              action('HOUSE POLITICS', () => {
+                s.raanaFactionExit = s.return;
+                goto('RaanaPolitics');
+              });
+              text('     ');
+              action('DIPLOMACY', () => {
+                s.raanaFactionExit = s.return;
+                s.raanaDiplomacyActor = 'mc';
+                delete s.raanaDiplomacyResult;
+                goto('RaanaDiplomacy');
+              });
+              text('  ');
+              if (setup.raanaGarrisonRenovatedV1643() === true) {
+                text('     ');
+                action('GARRISON', () => {
+                  s.raanaGarrisonReturn = 'Factions';
+                  goto('RaanaGarrison');
+                });
+                text(' ');
+              }
+            });
+            html('<div class="tex7px"><br></div>');
+          } else if (
+            setup.raanaWarUnlocked() === true &&
+            t.raanaDiplomacyKey !== null &&
+            setup.raanaMasterOwned(t.raanaDiplomacyKey) === true
+          ) {
+            el('center', {}, () => {
+              action('DIPLOMACY', () => {
+                s.raanaFactionExit = s.return;
+                s.raanaDiplomacyActor = t.raanaDiplomacyKey;
+                delete s.raanaDiplomacyResult;
+                goto('RaanaDiplomacy');
+              });
+            });
+            html('<div class="tex7px"><br></div>');
+          }
+          text('  ');
+          setup.raanaEnsureMaster();
+          text(' ');
+          t.raanaMasterKey = setup.raanaMasterTargetFromActive(s.activefac);
+          text(' ');
+          if (t.raanaMasterKey !== null) {
+            html('<div class="tex7px"><br></div>');
+            el('center', {}, () => {
+              if (setup.raanaMasterOwned(t.raanaMasterKey)) {
+                html('<div class="green tex18px"><strong>UNDER YOUR CONTROL</strong></div>');
+              } else {
+                text(' ');
+                action('DECLARE MASTER', () => {
+                  s.raanaFactionExit = s.return;
+                  s.raanaMasterTarget = t.raanaMasterKey;
+                  delete s.raanaMasterResult;
+                  goto('RaanaDeclareMaster');
+                });
+                text(' ');
+              }
+            });
+            html('<div class="tex7px"><br></div>');
+          }
+          text(' ');
           if (s.activefac !== 13 && s.activefac !== 12 && t.facover === undefined) {
             el('div', { class: 'tex18px center' }, () => {
               el('strong', {}, () => {
@@ -1227,13 +1319,28 @@ export default function p_Factions() {
                   delete s.noclick;
                 });
                 text(' ');
-                action(
-                  'Return',
-                  () => {
-                    delete s.noclick;
-                  },
-                  s.return,
-                );
+                if (s.raanaFactionExit !== undefined) {
+                  text(' ');
+                  action(
+                    'Return',
+                    () => {
+                      delete s.noclick;
+                      delete s.raanaFactionExit;
+                    },
+                    s.raanaFactionExit,
+                  );
+                  text(' ');
+                } else {
+                  text(' ');
+                  action(
+                    'Return',
+                    () => {
+                      delete s.noclick;
+                    },
+                    s.return,
+                  );
+                  text(' ');
+                }
                 html('<p class="ulsmallused"> Vassals </p>');
               });
             } else {

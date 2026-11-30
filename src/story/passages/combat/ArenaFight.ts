@@ -1,9 +1,10 @@
 // Migrated from Twine passage "ArenaFight".
-import { el, html, image, include, link, random, s, show, t, text } from '../../api';
+import { el, html, image, include, link, random, s, setup, show, t, text } from '../../api';
 
 export const meta = { name: 'ArenaFight', tags: [] };
 
 export default function p_ArenaFight() {
+  html('<br>');
   if (t.slavefight === true) {
     text(' ');
     t.nogo = true;
@@ -708,6 +709,10 @@ export default function p_ArenaFight() {
       t.ran2 = random(1, 9);
       text(' ');
       t.npc.battles += 1;
+      text('  ');
+      if (setup.raanaExpandedEnabledV1677('children')) {
+        setup.raanaChildSpecArenaCombat(t.npc);
+      }
       text(' ');
       if (t.ran === 1) {
         show(t.opname, '_opname');
@@ -1131,10 +1136,21 @@ export default function p_ArenaFight() {
             s.slwon += 1;
             s.justfight = 1;
             t.ran = random(1, 5);
-            if (t.npc.willpower <= 69 && t.ran >= 4) {
+            if (
+              setup.raanaTeenGrowthAttemptV1608(
+                t.npc,
+                'willpower',
+                t.npc.willpower <= 69 && t.ran >= 4,
+                true,
+                t.npc.willpower,
+                70,
+              )
+            ) {
               t.npc.willpower += 1;
             }
-            if (t.npc.melee <= 89 && t.ran === 1) {
+            if (
+              setup.raanaTeenGrowthAttemptV1608(t.npc, 'melee', t.npc.melee < 90 && t.ran === 1, true, t.npc.melee, 90)
+            ) {
               html('<br><br>');
               show(t.npc.girlnames, '_npc.girlnames');
               text(' Melee skill has increased (+1)!');
@@ -1280,7 +1296,9 @@ export default function p_ArenaFight() {
           text(' ');
           t.ran = random(1, 5);
           text(' ');
-          if (t.npc.melee <= 69 && t.ran === 1) {
+          if (
+            setup.raanaTeenGrowthAttemptV1608(t.npc, 'melee', t.npc.melee < 70 && t.ran === 1, true, t.npc.melee, 70)
+          ) {
             html('<br>');
             show(t.npc.girlnames, '_npc.girlnames');
             html(' <strong>Melee skill</strong> has increased by one point, however!');

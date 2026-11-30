@@ -1,5 +1,5 @@
 // Migrated from Twine passage "NewTrainTexts" (tags: nobr).
-import { el, html, include, random, s, show, t, text, values } from '../../api';
+import { el, html, include, random, s, setup, show, t, text, values } from '../../api';
 import { addhours } from '../../widgets';
 
 export const meta = { name: 'NewTrainTexts', tags: ['nobr'] };
@@ -101,158 +101,22 @@ export default function p_NewTrainTexts() {
       t.randy4 += 10;
     }
     text(' ');
-  }
-  text('  ');
-  if (t.randy >= 1 && s.cslot1 >= 1 && t.hok === true) {
-    text(' ');
-    s.cs1_build += 5;
-    text(' ');
-    if (s.cs1_maxhealth >= 60 && s.cs1_body <= 1) {
-      s.cs1_build = 0;
+    if (s.cs1_age >= 90) {
+      t.randy += 30;
     }
     text(' ');
-    if (s.cs1_maxhealth >= 75 && s.cs1_body <= 2) {
-      s.cs1_build = 0;
+    if (s.cs2_age >= 90) {
+      t.randy2 += 30;
     }
     text(' ');
-    if (s.cs1_maxhealth >= 100 && s.cs1_body <= 3) {
-      s.cs1_build = 0;
+    if (s.cs3_age >= 90) {
+      t.randy3 += 30;
     }
     text(' ');
-    if (s.cs1_maxhealth >= 120 && s.cs1_body <= 4) {
-      s.cs1_build = 0;
+    if (s.cs4_age >= 90) {
+      t.randy4 += 30;
     }
     text(' ');
-    if (s.cs1_maxhealth >= 140 && s.cs1_body <= 5) {
-      s.cs1_build = 0;
-    }
-    text(' ');
-    if (s.cs1_maxhealth >= 130 && s.cs1_body <= 6) {
-      s.cs1_build = 0;
-    }
-    text(' ');
-    if (s.cs1_maxhealth >= 160 && s.cs1_body <= 7) {
-      s.cs1_build = 0;
-    }
-    text(' ');
-    if (s.cs1_maxhealth >= 180 && s.cs1_body <= 8) {
-      s.cs1_build = 0;
-    }
-    text('  ');
-  }
-  text(' ');
-  if (t.randy2 >= 1 && s.cslot2 >= 1 && t.hok === true) {
-    text(' ');
-    s.cs2_build += 5;
-    text(' ');
-    if (s.cs2_maxhealth >= 60 && s.cs2_body <= 1) {
-      s.cs2_build = 0;
-    }
-    text(' ');
-    if (s.cs2_maxhealth >= 75 && s.cs2_body <= 2) {
-      s.cs2_build = 0;
-    }
-    text(' ');
-    if (s.cs2_maxhealth >= 100 && s.cs2_body <= 3) {
-      s.cs2_build = 0;
-    }
-    text(' ');
-    if (s.cs2_maxhealth >= 120 && s.cs2_body <= 4) {
-      s.cs2_build = 0;
-    }
-    text(' ');
-    if (s.cs2_maxhealth >= 140 && s.cs2_body <= 5) {
-      s.cs2_build = 0;
-    }
-    text(' ');
-    if (s.cs2_maxhealth >= 130 && s.cs2_body <= 6) {
-      s.cs2_build = 0;
-    }
-    text(' ');
-    if (s.cs2_maxhealth >= 160 && s.cs2_body <= 7) {
-      s.cs2_build = 0;
-    }
-    text(' ');
-    if (s.cs2_maxhealth >= 180 && s.cs2_body <= 8) {
-      s.cs2_build = 0;
-    }
-    text('  ');
-  }
-  text(' ');
-  if (t.randy3 >= 1 && s.cslot3 >= 1 && t.hok === true) {
-    text(' ');
-    s.cs3_build += 5;
-    text(' ');
-    if (s.cs3_maxhealth >= 60 && s.cs3_body <= 1) {
-      s.cs3_build = 0;
-    }
-    text(' ');
-    if (s.cs3_maxhealth >= 75 && s.cs3_body <= 2) {
-      s.cs3_build = 0;
-    }
-    text(' ');
-    if (s.cs3_maxhealth >= 100 && s.cs3_body <= 3) {
-      s.cs3_build = 0;
-    }
-    text(' ');
-    if (s.cs3_maxhealth >= 120 && s.cs3_body <= 4) {
-      s.cs3_build = 0;
-    }
-    text(' ');
-    if (s.cs3_maxhealth >= 140 && s.cs3_body <= 5) {
-      s.cs3_build = 0;
-    }
-    text(' ');
-    if (s.cs3_maxhealth >= 130 && s.cs3_body <= 6) {
-      s.cs3_build = 0;
-    }
-    text(' ');
-    if (s.cs3_maxhealth >= 160 && s.cs3_body <= 7) {
-      s.cs3_build = 0;
-    }
-    text(' ');
-    if (s.cs3_maxhealth >= 180 && s.cs3_body <= 8) {
-      s.cs3_build = 0;
-    }
-    text('  ');
-  }
-  text(' ');
-  if (t.randy4 >= 1 && s.cslot4 >= 1 && t.hok === true) {
-    text(' ');
-    s.cs4_build += 5;
-    text(' ');
-    if (s.cs4_maxhealth >= 60 && s.cs4_body <= 1) {
-      s.cs4_build = 0;
-    }
-    text(' ');
-    if (s.cs4_maxhealth >= 75 && s.cs4_body <= 2) {
-      s.cs4_build = 0;
-    }
-    text(' ');
-    if (s.cs4_maxhealth >= 100 && s.cs4_body <= 3) {
-      s.cs4_build = 0;
-    }
-    text(' ');
-    if (s.cs4_maxhealth >= 120 && s.cs4_body <= 4) {
-      s.cs4_build = 0;
-    }
-    text(' ');
-    if (s.cs4_maxhealth >= 140 && s.cs4_body <= 5) {
-      s.cs4_build = 0;
-    }
-    text(' ');
-    if (s.cs4_maxhealth >= 130 && s.cs4_body <= 6) {
-      s.cs4_build = 0;
-    }
-    text(' ');
-    if (s.cs4_maxhealth >= 160 && s.cs4_body <= 7) {
-      s.cs4_build = 0;
-    }
-    text(' ');
-    if (s.cs4_maxhealth >= 180 && s.cs4_body <= 8) {
-      s.cs4_build = 0;
-    }
-    text('  ');
   }
   text(' ');
   if (s.trainboost >= 1) {
@@ -427,12 +291,24 @@ export default function p_NewTrainTexts() {
       }
     }
     text(' ');
+    if (s.masterage >= 45) {
+      s.chance -= 5;
+    }
+    text(' ');
     if (s.masterage >= 50) {
       s.chance -= 10;
     }
     text(' ');
     if (s.masterage >= 60) {
       s.chance -= 10;
+    }
+    text(' ');
+    if (s.masterage >= 80) {
+      s.chance -= 10;
+    }
+    text(' ');
+    if (s.masterage >= 90) {
+      s.chance -= 30;
     }
     text(' ');
     if (s.adpos3 >= 1) {
@@ -1147,12 +1023,24 @@ export default function p_NewTrainTexts() {
       }
     }
     text(' ');
+    if (s.masterage >= 45) {
+      s.chance -= 5;
+    }
+    text(' ');
     if (s.masterage >= 50) {
       s.chance -= 10;
     }
     text(' ');
     if (s.masterage >= 60) {
       s.chance -= 10;
+    }
+    text(' ');
+    if (s.masterage >= 80) {
+      s.chance -= 10;
+    }
+    text(' ');
+    if (s.masterage >= 90) {
+      s.chance -= 40;
     }
     text(' ');
     if (s.adpos3 >= 1) {
@@ -1258,7 +1146,7 @@ export default function p_NewTrainTexts() {
       if (s.cs1_stamina >= 130) {
         s.chance -= 120;
       }
-      text(' ');
+      text('  ');
       if (s.cs1_aff >= 60) {
         s.chance += 10;
       }
@@ -1664,7 +1552,11 @@ export default function p_NewTrainTexts() {
       s.chance -= 20;
     }
     text(' ');
-    if (s.masterdex >= 130) {
+    if (s.masterdex >= 130 && s.plimp[6] !== 1) {
+      s.chance -= 120;
+    }
+    text(' ');
+    if (s.masterdex >= 150 && s.plimp[6] === 1) {
       s.chance -= 120;
     }
     text(' ');
@@ -1712,12 +1604,24 @@ export default function p_NewTrainTexts() {
       }
     }
     text(' ');
+    if (s.masterage >= 45) {
+      s.chance -= 5;
+    }
+    text(' ');
     if (s.masterage >= 50) {
       s.chance -= 10;
     }
     text(' ');
     if (s.masterage >= 60) {
       s.chance -= 10;
+    }
+    text(' ');
+    if (s.masterage >= 80) {
+      s.chance -= 10;
+    }
+    text(' ');
+    if (s.masterage >= 90) {
+      s.chance -= 50;
     }
     text(' ');
     if (s.adpos3 >= 1) {
@@ -1819,16 +1723,30 @@ export default function p_NewTrainTexts() {
         s.chance -= 30;
       }
       text(' ');
-      if (s.cs1_dex >= 120 && s.cs1_body >= 3 && s.cs1_sex === 0) {
-        s.chance -= 130;
-      }
-      text(' ');
-      if (s.cs1_dex >= 120 && s.cs1_body >= 7 && s.cs1_sex === 1) {
-        s.chance -= 130;
-      }
-      text(' ');
-      if (s.cs1_dex >= 130) {
-        s.chance -= 130;
+      if (s.cs1_legimp !== 1) {
+        text(' ');
+        if (s.cs1_dex >= 120 && s.cs1_body >= 3 && s.cs1_sex === 0) {
+          s.chance -= 130;
+        }
+        text(' ');
+        if (s.cs1_dex >= 120 && s.cs1_body >= 7 && s.cs1_sex === 1) {
+          s.chance -= 130;
+        }
+        text(' ');
+        if (s.cs1_dex >= 130) {
+          s.chance -= 130;
+        }
+        text(' ');
+      } else {
+        text(' ');
+        if (s.cs1_dex >= 150 && s.cs1_body <= 7) {
+          s.chance -= 130;
+        }
+        text(' ');
+        if (s.cs1_dex >= 130 && s.cs1_body >= 8) {
+          s.chance -= 130;
+        }
+        text(' ');
       }
       text(' ');
       if (s.cs1_aff >= 60) {
@@ -1945,16 +1863,30 @@ export default function p_NewTrainTexts() {
         s.chance -= 30;
       }
       text(' ');
-      if (s.cs2_dex >= 120 && s.cs2_body >= 3 && s.cs2_sex === 0) {
-        s.chance -= 130;
-      }
-      text(' ');
-      if (s.cs2_dex >= 120 && s.cs2_body >= 7 && s.cs2_sex === 1) {
-        s.chance -= 130;
-      }
-      text(' ');
-      if (s.cs2_dex >= 130) {
-        s.chance -= 130;
+      if (s.cs2_legimp !== 1) {
+        text(' ');
+        if (s.cs2_dex >= 120 && s.cs2_body >= 3 && s.cs2_sex === 0) {
+          s.chance -= 130;
+        }
+        text(' ');
+        if (s.cs2_dex >= 120 && s.cs2_body >= 7 && s.cs2_sex === 1) {
+          s.chance -= 130;
+        }
+        text(' ');
+        if (s.cs2_dex >= 130) {
+          s.chance -= 130;
+        }
+        text(' ');
+      } else {
+        text(' ');
+        if (s.cs2_dex >= 150 && s.cs2_body <= 7) {
+          s.chance -= 130;
+        }
+        text(' ');
+        if (s.cs2_dex >= 130 && s.cs2_body >= 8) {
+          s.chance -= 130;
+        }
+        text(' ');
       }
       text(' ');
       if (s.cs2_aff >= 60) {
@@ -2071,16 +2003,30 @@ export default function p_NewTrainTexts() {
         s.chance -= 30;
       }
       text(' ');
-      if (s.cs3_dex >= 120 && s.cs3_body >= 3 && s.cs3_sex === 0) {
-        s.chance -= 130;
-      }
-      text(' ');
-      if (s.cs3_dex >= 120 && s.cs3_body >= 7 && s.cs3_sex === 1) {
-        s.chance -= 130;
-      }
-      text(' ');
-      if (s.cs3_dex >= 130) {
-        s.chance -= 130;
+      if (s.cs3_legimp !== 1) {
+        text(' ');
+        if (s.cs3_dex >= 120 && s.cs3_body >= 3 && s.cs3_sex === 0) {
+          s.chance -= 130;
+        }
+        text(' ');
+        if (s.cs3_dex >= 120 && s.cs3_body >= 7 && s.cs3_sex === 1) {
+          s.chance -= 130;
+        }
+        text(' ');
+        if (s.cs3_dex >= 130) {
+          s.chance -= 130;
+        }
+        text(' ');
+      } else {
+        text(' ');
+        if (s.cs3_dex >= 150 && s.cs3_body <= 7) {
+          s.chance -= 130;
+        }
+        text(' ');
+        if (s.cs3_dex >= 130 && s.cs3_body >= 8) {
+          s.chance -= 130;
+        }
+        text(' ');
       }
       text(' ');
       if (s.cs3_aff >= 60) {
@@ -2197,16 +2143,30 @@ export default function p_NewTrainTexts() {
         s.chance -= 30;
       }
       text(' ');
-      if (s.cs4_dex >= 120 && s.cs4_body >= 3 && s.cs4_sex === 0) {
-        s.chance -= 130;
-      }
-      text(' ');
-      if (s.cs4_dex >= 120 && s.cs4_body >= 7 && s.cs4_sex === 1) {
-        s.chance -= 130;
-      }
-      text(' ');
-      if (s.cs4_dex >= 130) {
-        s.chance -= 130;
+      if (s.cs4_legimp !== 1) {
+        text(' ');
+        if (s.cs4_dex >= 120 && s.cs4_body >= 3 && s.cs3_sex === 0) {
+          s.chance -= 130;
+        }
+        text(' ');
+        if (s.cs4_dex >= 120 && s.cs4_body >= 7 && s.cs3_sex === 1) {
+          s.chance -= 130;
+        }
+        text(' ');
+        if (s.cs4_dex >= 130) {
+          s.chance -= 130;
+        }
+        text(' ');
+      } else {
+        text(' ');
+        if (s.cs4_dex >= 150 && s.cs4_body <= 7) {
+          s.chance -= 130;
+        }
+        text(' ');
+        if (s.cs4_dex >= 130 && s.cs4_body >= 8) {
+          s.chance -= 130;
+        }
+        text(' ');
       }
       text(' ');
       if (s.cs4_aff >= 60) {
@@ -2283,6 +2243,23 @@ export default function p_NewTrainTexts() {
   }
   text('  ');
   if (s.adpos2 === 4) {
+    text('  ');
+    for (t.raanaChildTrain of values(s.npc)) {
+      text(' ');
+      if (
+        (t.raanaChildTrain.actnpc === s.cs1_actnpc && s.cslot1 >= 1) ||
+        (t.raanaChildTrain.actnpc === s.cs2_actnpc && s.cslot2 >= 1) ||
+        (t.raanaChildTrain.actnpc === s.cs3_actnpc && s.cslot3 >= 1) ||
+        (t.raanaChildTrain.actnpc === s.cs4_actnpc && s.cslot4 >= 1)
+      ) {
+        text(' ');
+        if (setup.raanaExpandedEnabledV1677('children')) {
+          setup.raanaChildSpecTraining(t.raanaChildTrain, 'melee');
+        }
+        text(' ');
+      }
+      text(' ');
+    }
     text(' ');
     s.chance -= s.melee;
     text(' ');
@@ -2348,12 +2325,24 @@ export default function p_NewTrainTexts() {
       }
     }
     text(' ');
+    if (s.masterage >= 45) {
+      s.chance -= 5;
+    }
+    text(' ');
     if (s.masterage >= 50) {
       s.chance -= 10;
     }
     text(' ');
     if (s.masterage >= 60) {
       s.chance -= 10;
+    }
+    text(' ');
+    if (s.masterage >= 80) {
+      s.chance -= 10;
+    }
+    text(' ');
+    if (s.masterage >= 90) {
+      s.chance -= 30;
     }
     text(' ');
     if (s.adpos3 >= 1) {
@@ -2872,6 +2861,23 @@ export default function p_NewTrainTexts() {
   }
   text('  ');
   if (s.adpos2 === 5) {
+    text('  ');
+    for (t.raanaChildTrain of values(s.npc)) {
+      text(' ');
+      if (
+        (t.raanaChildTrain.actnpc === s.cs1_actnpc && s.cslot1 >= 1) ||
+        (t.raanaChildTrain.actnpc === s.cs2_actnpc && s.cslot2 >= 1) ||
+        (t.raanaChildTrain.actnpc === s.cs3_actnpc && s.cslot3 >= 1) ||
+        (t.raanaChildTrain.actnpc === s.cs4_actnpc && s.cslot4 >= 1)
+      ) {
+        text(' ');
+        if (setup.raanaExpandedEnabledV1677('children')) {
+          setup.raanaChildSpecTraining(t.raanaChildTrain, 'ranged');
+        }
+        text(' ');
+      }
+      text(' ');
+    }
     text(' ');
     s.chance -= s.ranged;
     text(' ');

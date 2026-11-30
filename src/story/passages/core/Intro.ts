@@ -29,40 +29,41 @@ export default function p_Intro() {
           delete s.break;
           el('div', { class: 'bottomtext' }, () => {
             html('<div class="tex7px"><br></div><center><h3>- INTRODUCTION - </h3></center>');
-            el('div', { class: 'padd10side' }, () => {
+            el('div', { class: 'padd100side' }, () => {
               el('b', {}, () => {
                 text(' ');
                 fadeIn('2s', () => {
                   text(
-                    " Three centuries ago, the planet of Raana harbored one of humanity's greatest hopes - the prosperous ",
+                    " Three centuries ago, the planet of Raana represented one of humanity's greatest hopes - the prosperous ",
                   );
                   action('Ikaanos Colony', () => {
                     s.history = 26;
                     popup('History');
                   });
-                  text(' - a long-sought solution to the soaring overpopulation of ');
+                  text(' - founded as a long-awaited solution to the crippling overpopulation of ');
                   action('Earth', () => {
                     s.history = 19;
                     popup('History');
                   });
                   html(
-                    ". But an incident abruptly severed the gateway into Raana's solar system after a few decades, forcing the colony to fend for itself, oblivious to what caused the separation from its home planet. <br>" +
-                      '<div class="smalltex"><br></div> Despite Ikaanos\' ability to construct a ',
+                    ". But after only a few decades, a mysterious incident severed the gateway to Raana's solar system, leaving the colony isolated and forced to survive on its own, unaware of what had caused its sudden separation from the homeworld. <br>" +
+                      '<div class="smalltex"><br></div> Despite Ikaanos\' success in building a ',
                   );
                   action('glorious city', () => {
                     s.history = 1;
                     popup('History');
                   });
-                  text(' and populate a large area, ');
+                  text(' and settling vast stretches of land, ');
                   action('The Severance', () => {
                     s.history = 2;
                     popup('History');
                   });
                   html(
-                    " from Earth was nothing but a cataclysmic catastrophe that spiraled Raana's promising civilization into violence and poverty. Of course, humanity, as it always does, eventually adapted to the new ways and transformed chaos into a working feudal-like society over the following decades. But the new world was nothing like the prosperous planet from where the Ikaanians hailed. Gone were the times of quantum space travel and equality; Raana's new warlords now counted their might in slaves, loyal mercenaries and firepower. <br>" +
+                    " proved catastrophic, plunging Raana's once-promising civilization into violence, poverty and despair. Yet humanity, as it so often does, eventually adapted. Over the following decades, the chaos gradually gave way to a functioning, feudal-like society. But this new world bore little resemblance to the prosperous civilization from which the Ikaanians had come. The age of quantum space travel and equality was gone, replaced by ruthless warlords who measured their power in slaves, loyal mercenaries and firepower. <br>" +
                       '<div class="smalltex"><br></div>',
                   );
                   el('div', { class: 'lowbottom4' }, () => {
+                    html('<br>');
                     el('div', { class: 'ulsmall' }, () => {
                       link('Continue', 'Creation1', () => {
                         s.pic = 1;

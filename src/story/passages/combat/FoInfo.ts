@@ -91,6 +91,9 @@ export default function p_FoInfo() {
   if (t.show1 === 'powerkatana') {
     t.show11 = 'Power Katana';
   }
+  if (t.show1 === 'dualpowerkatana') {
+    t.show11 = 'Dual Power Katana';
+  }
   if (t.show1 === 'gsword') {
     t.show11 = 'Great sword';
   }

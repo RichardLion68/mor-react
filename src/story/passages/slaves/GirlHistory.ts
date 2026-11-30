@@ -1696,7 +1696,7 @@ export default function p_GirlHistory() {
       text('       ');
       if (t.masterlove >= 30 && s.action1 === true) {
         html(
-          " Aria was on of the few survivors and the Chancellor made sure that she wouldn't face something as easy as the death sentence. And you remember hearing about it on the news, almost a year ago, how the Chancellor declared that Aria Bianchi should be sold on the slave market, like any other bitch, to the highest bidder. No one that had any earlier dealings with the girl, or who was under suspicion of having an anti-sphere mindset, was eligible to participate in the bidding. This should guarantee that young Miss Bianchi would face a grueling life as someone's fuck toy, or work her last 40 years as a gritter slave on a far-away ranch somewhere. <br>" +
+          " Aria was one of the few survivors and the Chancellor made sure that she wouldn't face something as easy as the death sentence. And you remember hearing about it on the news, almost a year ago, how the Chancellor declared that Aria Bianchi should be sold on the slave market, like any other bitch, to the highest bidder. No one that had any earlier dealings with the girl, or who was under suspicion of having an anti-sphere mindset, was eligible to participate in the bidding. This should guarantee that young Miss Bianchi would face a grueling life as someone's fuck toy, or work her last 40 years as a gritter slave on a far-away ranch somewhere. <br>" +
             '<br>' +
             ' Aria spent eight months in a sealed-off room aboard the Mastersphere, awaiting her fate at the slave auctions in Crystal Heights. <br>' +
             '<br>',

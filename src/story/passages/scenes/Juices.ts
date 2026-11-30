@@ -1,5 +1,5 @@
 // Migrated from Twine passage "Juices" (tags: gray no-transition).
-import { el, html, image, include, link, s, t, text } from '../../api';
+import { el, html, image, include, link, random, s, show, t, text } from '../../api';
 
 export const meta = { name: 'Juices', tags: ['gray', 'no-transition'] };
 
@@ -10,6 +10,7 @@ export default function p_Juices() {
         el('div', { class: 'story' }, () => {
           s.wopos = 61;
           s.inside = true;
+          include('GirlCheck');
           html('<div class="headsign">DIVINE JUICES</div>');
           if (s.action === 0) {
             html(
@@ -18,6 +19,126 @@ export default function p_Juices() {
             );
             if (s.daycount <= 180 && s.daycount >= 70) {
               text(" It's still daytime, so the hall is only half full with guests right now. ");
+            }
+            html('<br><br>');
+            t.ran = random(1, 10);
+            t.ran = random(1, 10);
+            if (t.anselhere === true) {
+              html(' <strong>Ansel:</strong> ');
+              el('em', {}, () => {
+                text(' ');
+                if (t.ran === 1) {
+                  text(
+                    'Now THIS is my kinda place, brother! Smells like shit, cheap beer and... probably some VERY young ladies around somewhere? (looks around)',
+                  );
+                }
+                text(' ');
+                if (t.ran === 2) {
+                  text("Hey, brother! First round's on you, right? (Laughs) Just kidding, man. Well... sort of.");
+                }
+                text(' ');
+                if (t.ran === 3) {
+                  text(
+                    'Ahh, brings back memories, brother. Used to spend half my damn evenings in places like this. When I had the money, anyway.',
+                  );
+                }
+                text(' ');
+                if (t.ran === 4) {
+                  text(
+                    "Look at that bunch over there. Bet those guys have some stories to tell, huh? Probably half of 'em are bullshit, though.",
+                  );
+                }
+                text(' ');
+                if (t.ran === 5) {
+                  text('You know what this place needs, brother? A couple of pretty girls and a whole lot more beer!');
+                }
+                text(' ');
+                if (t.ran === 6) {
+                  text(
+                    '(Laughs) Man, I love these old taverns. Nobody gives a shit who you are, long as you got a few dollars to spend.',
+                  );
+                }
+                text(' ');
+                if (t.ran === 7) {
+                  text(
+                    "Careful with your pockets, brother. Some of these bastards look like they'd steal the teeth right outta your mouth.",
+                  );
+                }
+                text(' ');
+                if (t.ran === 8) {
+                  text(
+                    "Let's grab a table, brother. Somewhere close to the bar. (Laughs) My legs are already getting thirsty!",
+                  );
+                }
+                text(' ');
+                if (t.ran === 9) {
+                  text(
+                    'See that old drunk over there? (Laughs) Reminds me of a guy I used to know. Owed me twenty raanics. Never saw the bastard again.',
+                  );
+                }
+                text(' ');
+                if (t.ran === 10) {
+                  text(
+                    'Ahh, nothing like a good old tavern, brother. Beer, noise and hopefully some young girls later tonight. What more could a man ask for?',
+                  );
+                }
+                text(' ');
+              });
+              text(' ');
+            } else if (t.genmerc !== undefined) {
+              text(' ');
+              el('strong', {}, () => {
+                show(t.genmerc, '_genmerc');
+                text(':');
+              });
+              text(' ');
+              el('em', {}, () => {
+                if (t.genmerc === 'Bud') {
+                  text('Rad! ');
+                }
+                text(' ');
+                if (t.ran === 1) {
+                  text('Looks like a decent place to stop for a drink.');
+                }
+                text(' ');
+                if (t.ran === 2) {
+                  text('Quite a crowd in here. Shall we find somewhere to sit?');
+                }
+                text(' ');
+                if (t.ran === 3) {
+                  text("I'll keep an eye on things while we're here.");
+                }
+                text(' ');
+                if (t.ran === 4) {
+                  text("Not the cleanest place I've seen, but it'll do.");
+                }
+                text(' ');
+                if (t.ran === 5) {
+                  text('Let me know if you need anything, boss.');
+                }
+                text(' ');
+                if (t.ran === 6) {
+                  text("There's a table over there. Should we sit down?");
+                }
+                text(' ');
+                if (t.ran === 7) {
+                  text('Seems peaceful enough. For now, anyway.');
+                }
+                text(' ');
+                if (t.ran === 8) {
+                  text("I wonder what they're serving here.");
+                }
+                text(' ');
+                if (t.ran === 9) {
+                  text("I'll stay close. Places like this can attract trouble.");
+                }
+                text(' ');
+                if (t.ran === 10) {
+                  text("Well, we're here. What's the plan?");
+                }
+                text(' ');
+              });
+              text(' ');
             }
             text(' ');
             s.action = 1;

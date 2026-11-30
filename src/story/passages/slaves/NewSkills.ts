@@ -591,12 +591,6 @@ export default function p_NewSkills() {
     t.npc.devotion = 65;
   }
   text(' ');
-  if (t.npc.girlid === 138) {
-    t.npc.traitscav = 100;
-    t.npc.girlname = 'Mae';
-    t.npc.girlnames = "Mae's";
-  }
-  text(' ');
   if (s.ran_devotion !== undefined && s.newrandie !== true) {
     text(' ');
     t.npc.devotion += s.ran_devotion;
@@ -948,6 +942,10 @@ export default function p_NewSkills() {
     text(' ');
     t.npc.traitshame = 50;
     text(' ');
+    t.npc.legimp = 1;
+    text(' ');
+    t.npc.himp = 1;
+    text(' ');
   }
   text('  ');
   if (t.npc.girlid === 211) {
@@ -1028,6 +1026,10 @@ export default function p_NewSkills() {
     text(' ');
     t.npc.mother = 'Hope';
     text(' ');
+    t.npc.girlname = 'Mae';
+    text(' ');
+    t.npc.girlnames = "Mae's";
+    text(' ');
     t.npc.age = 18;
     text(' ');
     t.npc.agedays = 100;
@@ -1094,6 +1096,18 @@ export default function p_NewSkills() {
     text('  ');
     t.npc.scarefactor = 4;
     text(' ');
+    if (s.maecum === true) {
+      text(' ');
+      t.npc.cummouth += 1;
+      text(' ');
+      if (s.load === 3) {
+        t.npc.semenswallowed = 40;
+      } else {
+        t.npc.semenswallowed = 3;
+      }
+      text(' ');
+    }
+    text(' ');
     t.npc.traitperf = 50;
     text(' ');
     t.npc.traittech = 0;
@@ -1102,11 +1116,9 @@ export default function p_NewSkills() {
     text(' ');
     t.npc.traitdaddy = 100;
     text(' ');
-    t.npc.traitperv = 0;
-    text(' ');
     t.npc.traitvanilla = 0;
     text(' ');
-    t.npc.traitperv = 100;
+    t.npc.traitperv = 0;
     text(' ');
     t.npc.traitdom = 0;
     text(' ');
@@ -1153,6 +1165,8 @@ export default function p_NewSkills() {
     t.npc.fertility = 50;
     text(' ');
     t.npc.taint = 0;
+    text(' ');
+    s.maesay1 = 1;
     text(' ');
   }
   text('  ');
@@ -2809,6 +2823,8 @@ export default function p_NewSkills() {
     text(' ');
     t.npc.analxp = 120;
     text(' ');
+    t.npc.deepxp = 100;
+    text(' ');
     t.npc.likepussy = 20;
     text(' ');
     t.npc.likeoral = 6;
@@ -2816,6 +2832,8 @@ export default function p_NewSkills() {
     t.npc.likeanal = 0;
     text(' ');
     t.npc.pussywear = 70;
+    text(' ');
+    s.rosenasay = 1;
     text(' ');
     t.npc.lesbian = 10;
     text(' ');
@@ -3976,6 +3994,10 @@ export default function p_NewSkills() {
       t.npc.traitweapon = 0;
     }
     text(' ');
+    if (s.ran_traitber >= 1) {
+      t.npc.traitber = s.ran_traitber;
+    }
+    text(' ');
     if (s.ran_traitextro >= 0) {
       t.npc.traitextro = s.ran_traitextro;
     } else {
@@ -4281,6 +4303,34 @@ export default function p_NewSkills() {
     if (s.ran_devotion >= 1) {
       t.npc.devotion = s.ran_devotion;
     }
+    text(' ');
+    if (s.ran_himp >= 1) {
+      t.npc.himp = s.ran_himp;
+    }
+    text(' ');
+    if (s.ran_headimp >= 1) {
+      t.npc.headimp = s.ran_headimp;
+    }
+    text(' ');
+    if (s.ran_healimp >= 1) {
+      t.npc.healimp = s.ran_healimp;
+    }
+    text(' ');
+    if (s.ran_legimp >= 1) {
+      t.npc.legimp = s.ran_legimp;
+    }
+    text(' ');
+    if (s.ran_armimp >= 1) {
+      t.npc.armimp = s.ran_armimp;
+    }
+    text(' ');
+    if (s.ran_seximp >= 1) {
+      t.npc.seximp = s.ran_seximp;
+    }
+    text(' ');
+    if (s.ran_eyeimp >= 1) {
+      t.npc.eyeimp = s.ran_eyeimp;
+    }
     text('  ');
     if (s.wopos === 93 || s.wopos === 63) {
       text(' ');
@@ -4555,5 +4605,5 @@ export default function p_NewSkills() {
   }
   text('  ');
   include('TraitEffe');
-  t.testagedays = t.npc.agedays;
+  delete s.mother;
 }

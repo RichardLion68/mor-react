@@ -1,5 +1,5 @@
 // Migrated from Twine passage "SlHolder2" (tags: nobr).
-import { capture, el, hovertip, html, image, imageLink, include, s, show, t, text, values } from '../../api';
+import { capture, el, hovertip, html, image, imageLink, include, link, s, setup, show, t, text, values } from '../../api';
 
 export const meta = { name: 'SlHolder2', tags: ['nobr'] };
 
@@ -207,7 +207,11 @@ export default function p_SlHolder2() {
   }
   text(' ');
   if (t.title === 4) {
-    t.title = 'Nanny';
+    if (t.npc2.sex === 1) {
+      t.title = 'Manny';
+    } else {
+      t.title = 'Nanny';
+    }
   }
   text(' ');
   if (t.title === 5) {
@@ -226,7 +230,41 @@ export default function p_SlHolder2() {
     t.title = 'nurse';
   }
   text(' ');
-  if (t.vac !== true) {
+  if (t.title === 901) {
+    t.title = 'Heir';
+  }
+  text(' ');
+  if (t.vac !== true && t.npc2.raanaTitanKidnapped === true) {
+    el('div', { class: 'slaveholder opac' }, () => {
+      el('div', { class: 'row' }, () => {
+        el('div', { class: 'slholderpic' }, () => {
+          html('<div class="tex7px"><br></div>');
+          el('div', { class: 'uppernocut' }, () => {
+            el('strong', {}, () => {
+              show(t.girlname, '_girlname');
+            });
+          });
+          html('<br><div class="tex7px"><br></div>');
+          t.raanaLaraCallPicOwner = t.npc2;
+          include('CallPic');
+          delete t.raanaLaraCallPicOwner;
+        });
+        el('div', { class: 'slholderbody' }, () => {
+          html(
+            '<center><div class="paddslnik"><div class="slnick"><div class="padd10top tex13px">Kidnapped</div>' +
+              '</div></div></center><div class="tex8px"><br></div><center>Urban Titans</center><div class="tex8px">' +
+              '<br></div>',
+          );
+          el('div', { class: 'ulsmall lighthover' }, () => {
+            link('Tasks & locations', 'RaanaTitanKidnapped', () => {
+              s.raanaKidnapNpcKey = s.c2_npc;
+              s.raanaKidnapSlot = t.call;
+            });
+          });
+        });
+      });
+    });
+  } else if (t.vac !== true) {
     el('div', { class: 'slaveholder' }, () => {
       el('div', { class: 'row' }, () => {
         el('div', { class: 'slholderpic' }, () => {
@@ -295,7 +333,9 @@ export default function p_SlHolder2() {
             );
           });
           html('<br><div class="tex7px"><br></div>');
+          t.raanaLaraCallPicOwner = t.npc2;
           include('CallPic');
+          delete t.raanaLaraCallPicOwner;
           el('div', { class: 'lighthover' }, () => {
             if (s.state === 0) {
               text(' ');
@@ -328,7 +368,7 @@ export default function p_SlHolder2() {
                 text(' ');
                 if (t.age >= 15) {
                   text(' ');
-                  imageLink(t.img + 'edu_goodsmall.png', 'SMenu2', () => {
+                  imageLink(setup.raanaLaraPortraitV1691(t.img + 'edu_goodsmall.png', t.npc2), 'SMenu2', () => {
                     s.activenpc = t.actnpc;
                     s.activeslot = t.call;
                     s.pnewnpc = true;
@@ -575,6 +615,22 @@ export default function p_SlHolder2() {
                 });
                 text(' ');
               }
+              text('  ');
+              if (t.day === 200) {
+                text(' ');
+                hovertip('Student', () => {
+                  html(' <img src="Mods/HouseWars/student.png"> ');
+                });
+                text(' ');
+              }
+              text(' ');
+              if (t.day === 201) {
+                text(' ');
+                hovertip('Teacher', () => {
+                  html(' <img src="Mods/HouseWars/Teacher.png"> ');
+                });
+                text(' ');
+              }
               text(' ');
               if (t.day >= 21 && t.day <= 28 && t.day !== 25 && t.day !== 26) {
                 text(' ');
@@ -616,6 +672,16 @@ export default function p_SlHolder2() {
                 text(' ');
               }
               text(' ');
+              if (t.day === 29) {
+                text(' ');
+                hovertip('Nurse', () => {
+                  text(' ');
+                  image(s.imgpath + 'Butt/slbutt59.png');
+                  text(' ');
+                });
+                text(' ');
+              }
+              text(' ');
               if (t.day === 30) {
                 text(' ');
                 hovertip("Carpenter's helper", () => {
@@ -641,6 +707,16 @@ export default function p_SlHolder2() {
                 hovertip('Relic hunter', () => {
                   text(' ');
                   image(s.imgpath + 'Butt/slbutt51.png');
+                  text(' ');
+                });
+                text(' ');
+              }
+              text(' ');
+              if (t.day === 33) {
+                text(' ');
+                hovertip('Doctor', () => {
+                  text(' ');
+                  image(s.imgpath + 'Butt/slbutt58.png');
                   text(' ');
                 });
                 text(' ');
@@ -724,6 +800,60 @@ export default function p_SlHolder2() {
                   text(' ');
                 });
                 text(' ');
+              }
+              text('  ');
+              if (t.day === 705) {
+                hovertip('Outpost Nurse - Stokke Hills Outpost', () => {
+                  html('<img src="Mods/HouseWars/Man.out/nurse_icon.png">');
+                });
+              }
+              text('   ');
+              if (t.day === 812) {
+                el('span', { class: 'raana-garrison-cardjob-v1682' }, () => {
+                  hovertip('Training Yard Instructor', () => {
+                    html('<img src="Mods/HouseWars/titan/instructor.png">');
+                  });
+                });
+              }
+              text(' ');
+              if (t.day === 813) {
+                el('span', { class: 'raana-garrison-cardjob-v1682' }, () => {
+                  hovertip('Training Yard Trainee', () => {
+                    html('<img src="Mods/HouseWars/titan/Trainee.png">');
+                  });
+                });
+              }
+              text(' ');
+              if (t.day === 814) {
+                el('span', { class: 'raana-garrison-cardjob-v1682' }, () => {
+                  hovertip('Infirmary Medic', () => {
+                    html('<img src="Mods/HouseWars/titan/doctor.png">');
+                  });
+                });
+              }
+              text('  ');
+              if (t.day === 811) {
+                hovertip('Garrison Commander', () => {
+                  html('<img src="Mods/HouseWars/titan/commander_job_icon.png">');
+                });
+              }
+              text('  ');
+              if (t.day === 706) {
+                hovertip('Street Criminal - works 20:00-24:00', () => {
+                  html('<img src="Mods/HouseWars/thief_icon.png">');
+                });
+              }
+              text('  ');
+              if (t.day === 703) {
+                hovertip('Manhunter - Stokke Hills Outpost', () => {
+                  html('<img src="Mods/HouseWars/Man.out/Mh.png">');
+                });
+              }
+              text(' ');
+              if (t.day === 704) {
+                hovertip('Manhunter Leader - Stokke Hills Outpost', () => {
+                  html('<img src="Mods/HouseWars/Man.out/MhL.png">');
+                });
               }
               text(' ');
               if (t.day === 610) {
@@ -1038,21 +1168,40 @@ export default function p_SlHolder2() {
                 );
                 text(' ');
               }
-              text(' ');
+              text('  ');
               if (t.traitrel === 66) {
                 text(' ');
-                hovertip(
-                  () => {
-                    text('Unknown (');
-                    show(t.devotion, '_devotion');
-                    text(')');
-                  },
-                  () => {
-                    text(' ');
-                    image(s.imgpath + 'Butt/slbutt56.png');
-                    text(' ');
-                  },
-                );
+                if (t.npc2.raanaFirstTitan === true && t.npc2.masterlove >= 20) {
+                  text(' ');
+                  hovertip(
+                    () => {
+                      text('The Yellow Queen (');
+                      show(t.devotion, '_devotion');
+                      text(')');
+                    },
+                    () => {
+                      text(' ');
+                      image(s.imgpath + 'Butt/slbutt56.png');
+                      text(' ');
+                    },
+                  );
+                  text(' ');
+                } else {
+                  text(' ');
+                  hovertip(
+                    () => {
+                      text('Unknown (');
+                      show(t.devotion, '_devotion');
+                      text(')');
+                    },
+                    () => {
+                      text(' ');
+                      image(s.imgpath + 'Butt/slbutt56.png');
+                      text(' ');
+                    },
+                  );
+                  text(' ');
+                }
                 text(' ');
               }
             });
@@ -1119,8 +1268,10 @@ export default function p_SlHolder2() {
                         t.day === 11 ||
                         t.day === 13 ||
                         t.day === 18 ||
+                        t.day === 29 ||
                         t.day === 30 ||
                         t.day === 31 ||
+                        t.day === 33 ||
                         t.day === 34 ||
                         t.day === 36 ||
                         (t.day >= 37 && t.day <= 380)
@@ -1142,6 +1293,8 @@ export default function p_SlHolder2() {
                       t.day !== 414 &&
                       t.day !== 415 &&
                       t.day !== 600 &&
+                      t.day !== 703 &&
+                      t.day !== 704 &&
                       t.affblock === undefined &&
                       t.dayblocked === undefined &&
                       t.offblocked === undefined &&
@@ -1238,53 +1391,63 @@ export default function p_SlHolder2() {
             if (s.comesfromcity !== true) {
               text(' ');
               capture(['actnpc _call3 _busy'], () => {
-                el('div', { class: 'homebutt padd5left lighthover' }, () => {
-                  if (t.baaaaaa === true) {
-                    text(' ');
-                    hovertip(
-                      () => {
-                        el('center', {}, () => {
-                          html('Interact <br>(');
-                          if (t.busy === 2) {
-                            text('At Stables');
-                          } else {
-                            text('Away');
-                          }
-                          text(' - home after ');
-                          if (t.busy === 2) {
-                            text('8');
-                          } else {
-                            text('4');
-                          }
-                          text('pm!)');
-                        });
-                      },
-                      () => {},
-                    );
-                    text(' ');
-                  } else {
-                    text(' ');
-                    hovertip(
-                      () => {
-                        el('center', {}, () => {
-                          text('Interact ');
-                          if (t.dayoff >= 1) {
-                            html('<br>Unavailable! <br>(Day off)');
-                          }
-                        });
-                      },
-                      () => {
-                        text(' ');
-                        imageLink(s.imgpath + 'Butt/slbutt30.png', 'Interact', () => {
-                          s.nodel = true;
-                          s.c_npc = t.skeys[t.actnpc];
-                          s.activeslot = t.call3;
-                        });
-                      },
-                    );
-                    text(' ');
-                  }
-                });
+                text(' ');
+                if (t.day === 703 || t.day === 704) {
+                  el('div', { class: 'homebutt padd5left opac' }, () => {
+                    hovertip('Stationed at the Manhunter Outpost', () => {
+                      image(s.imgpath + 'Butt/slbutt30.png');
+                    });
+                  });
+                } else {
+                  el('div', { class: 'homebutt padd5left lighthover' }, () => {
+                    if (t.baaaaaa === true) {
+                      text(' ');
+                      hovertip(
+                        () => {
+                          el('center', {}, () => {
+                            html('Interact <br>(');
+                            if (t.busy === 2) {
+                              text('At Stables');
+                            } else {
+                              text('Away');
+                            }
+                            text(' - home after ');
+                            if (t.busy === 2) {
+                              text('8');
+                            } else {
+                              text('4');
+                            }
+                            text('pm!)');
+                          });
+                        },
+                        () => {},
+                      );
+                      text(' ');
+                    } else {
+                      text(' ');
+                      hovertip(
+                        () => {
+                          el('center', {}, () => {
+                            text('Interact ');
+                            if (t.dayoff >= 1) {
+                              html('<br>Unavailable! <br>(Day off)');
+                            }
+                          });
+                        },
+                        () => {
+                          text(' ');
+                          imageLink(s.imgpath + 'Butt/slbutt30.png', 'Interact', () => {
+                            s.nodel = true;
+                            s.c_npc = t.skeys[t.actnpc];
+                            s.activeslot = t.call3;
+                          });
+                        },
+                      );
+                      text(' ');
+                    }
+                  });
+                }
+                text(' ');
               });
               text(' ');
             } else {
@@ -1323,6 +1486,7 @@ export default function p_SlHolder2() {
             '<div class="tex7px"><br></div><div class="uppernocut"><strong>VACANT</strong></div><br>' +
               '<div class="tex7px"><br></div>',
           );
+          delete t.raanaLaraCallPicOwner;
           include('CallPic');
           html('<div class="tex4px"><br></div>');
         });

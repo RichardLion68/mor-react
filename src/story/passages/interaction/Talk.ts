@@ -1,5 +1,5 @@
 // Migrated from Twine passage "Talk" (tags: no-transition gray).
-import { el, html, image, include, link, s, show, t, text } from '../../api';
+import { el, html, image, include, link, s, setup, show, t, text } from '../../api';
 
 export const meta = { name: 'Talk', tags: ['no-transition', 'gray'] };
 
@@ -738,7 +738,16 @@ export default function p_Talk() {
                 t.blockenslave = true;
               }
               text(' ');
-              if (t.npc.status === 3 && t.npc.enslave !== true && t.blockenslave !== true) {
+              if (setup.raanaLaraCannotDemoteV1699(t.npc)) {
+                t.blockenslave = true;
+              }
+              text(' ');
+              if (
+                t.npc.status === 3 &&
+                t.npc.enslave !== true &&
+                t.blockenslave !== true &&
+                !setup.raanaLaraCannotDemoteV1699(t.npc)
+              ) {
                 link('Enslave', 'Talk', () => {
                   s.action = 13;
                 });
@@ -748,7 +757,11 @@ export default function p_Talk() {
                 t.parok = true;
               }
               text(' ');
-              if (t.npc.enslave !== true && (t.npc.status === 4 || t.parok === true)) {
+              if (
+                t.npc.enslave !== true &&
+                (t.npc.status === 4 || t.parok === true) &&
+                !setup.raanaLaraCannotDemoteV1699(t.npc)
+              ) {
                 text(' ');
                 link('Enslave', 'Talk', () => {
                   s.action = 16;
@@ -800,7 +813,7 @@ export default function p_Talk() {
                 text(' ');
               }
               text(' ');
-              if (s.action === 13) {
+              if (s.action === 13 && !setup.raanaLaraCannotDemoteV1699(t.npc)) {
                 text(' ');
                 link('Normal', 'Talk', () => {
                   s.action = 14;
@@ -812,7 +825,7 @@ export default function p_Talk() {
                 text(' ');
               }
               text(' ');
-              if (s.action === 16) {
+              if (s.action === 16 && !setup.raanaLaraCannotDemoteV1699(t.npc)) {
                 text(' ');
                 link('Signing a slave contract?', 'Talk', () => {
                   s.action = 17;

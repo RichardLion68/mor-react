@@ -362,6 +362,18 @@ export default function p_ChrSheet() {
           el('div', { class: 'journalholder' }, () => {
             if (s.tutorial === 0) {
               el('div', { class: 'written' }, () => {
+                if (setup.raanaLaraJournalV16102() !== '') {
+                  html('<div class="invholder">THE BLADE\'S LEGACY</div>');
+                  el('div', { class: 'invitem' }, () => {
+                    action("THE BLADE'S LEGACY", () => {
+                      s.tutorial = 16102;
+                      popup('ChrSheet');
+                    });
+                    html('<br><div class="smalltex"><br></div>');
+                  });
+                  html('<br>');
+                }
+                text(' ');
                 if (s.disp_kym === 1) {
                   html('<div class="invholder">A NEW START</div>');
                   el('div', { class: 'invitem' }, () => {
@@ -1231,6 +1243,32 @@ export default function p_ChrSheet() {
                   });
                   html('<br>');
                 }
+                text(' ');
+                if (s.quest_safranek >= 2 && s.quest_safranek <= 20) {
+                  html('<div class="invholder">THE EXPERIMENT</div>');
+                  el('div', { class: 'invitem' }, () => {
+                    action('THE EXPERIMENT', () => {
+                      s.tutorial = 404;
+                      text(' ');
+                      popup('ChrSheet');
+                    });
+                    html('<br><div class="smalltex"><br></div>');
+                  });
+                  html('<br>');
+                }
+                text(' ');
+                if (s.quest_docscav >= 1) {
+                  html('<div class="invholder">SILKLEAF HARVEST </div>');
+                  el('div', { class: 'invitem' }, () => {
+                    action('SILKLEAF HARVEST', () => {
+                      s.tutorial = 405;
+                      text(' ');
+                      popup('ChrSheet');
+                    });
+                    html('<br><div class="smalltex"><br></div>');
+                  });
+                  html('<br>');
+                }
               });
               html('<div class="journalback"> Close </div>');
               el('div', { class: 'journalbacklink' }, () => {
@@ -2003,6 +2041,50 @@ export default function p_ChrSheet() {
               s.invside = 1;
             }
             if (s.invshow === 1) {
+              text(' ');
+              if (s.ownpistol >= 1 && t.showpist === true) {
+                text(' ');
+                if (s.activeweapon !== 'pistol' || s.newweapons === true) {
+                  el('div', { class: 'invholder' }, () => {
+                    text('9MM PISTOL [');
+                    show(s.a9mm, '$a9mm');
+                    text('] ');
+                    if (s.ownpistol >= 2) {
+                      text('x');
+                      show(s.ownpistol, '$ownpistol');
+                    }
+                  });
+                  el('div', { class: 'invitem' }, () => {
+                    action(
+                      () => {
+                        text('9MM PISTOL [');
+                        show(s.a9mm, '$a9mm');
+                        text('] ');
+                        if (s.ownpistol >= 2) {
+                          text('x');
+                          show(s.ownpistol, '$ownpistol');
+                        }
+                      },
+                      () => {
+                        s.activeweapon = 'pistol';
+                        s.rangedequip = true;
+                        s.meleeequip = false;
+                        s.take = 1;
+                        popup('ChrSheet');
+                      },
+                    );
+                  });
+                } else {
+                  text('9MM PISTOL [');
+                  show(s.a9mm, '$a9mm');
+                  text('] ');
+                  if (s.ownpistol >= 2) {
+                    text('x');
+                    show(s.ownpistol, '$ownpistol');
+                  }
+                }
+                html('<br>');
+              }
               text(' ');
               if (s.specom !== 1 && s.specom !== 3) {
                 text('  ');
@@ -3254,6 +3336,7 @@ export default function p_ChrSheet() {
                       action('LEATHER ARMOR', () => {
                         s.armorwear = 'leather';
                         s.armorsoak = s.leathersoak;
+                        s.equip = true;
                         popup('ChrSheet');
                       });
                     });
@@ -3271,6 +3354,7 @@ export default function p_ChrSheet() {
                       action('COMBAT ARMOR', () => {
                         s.armorwear = 'combat';
                         s.armorsoak = s.combatsoak;
+                        s.equip = true;
                         popup('ChrSheet');
                       });
                     });
@@ -3288,6 +3372,7 @@ export default function p_ChrSheet() {
                       action('HEAVY LEATHER ARMOR', () => {
                         s.armorwear = 'hleather';
                         s.armorsoak = s.hleathersoak;
+                        s.equip = true;
                         popup('ChrSheet');
                       });
                     });
@@ -3305,6 +3390,7 @@ export default function p_ChrSheet() {
                       action('PADDED ARMOR', () => {
                         s.armorwear = 'padded';
                         s.armorsoak = s.paddedsoak;
+                        s.equip = true;
                         popup('ChrSheet');
                       });
                     });
@@ -3322,6 +3408,7 @@ export default function p_ChrSheet() {
                       action('DURAPLATE', () => {
                         s.armorwear = 'duraplate';
                         s.armorsoak = s.durasoak;
+                        s.equip = true;
                         popup('ChrSheet');
                       });
                     });
@@ -3339,6 +3426,7 @@ export default function p_ChrSheet() {
                       action('COMBAT WEAVE', () => {
                         s.armorwear = 'weave';
                         s.armorsoak = s.weavesoak;
+                        s.equip = true;
                         popup('ChrSheet');
                       });
                     });
@@ -3356,6 +3444,7 @@ export default function p_ChrSheet() {
                       action('STEALTH ARMOR', () => {
                         s.armorwear = 'weave';
                         s.armorsoak = s.stealthsoak;
+                        s.equip = true;
                         popup('ChrSheet');
                       });
                     });
@@ -3373,6 +3462,7 @@ export default function p_ChrSheet() {
                       action('W.E.G.A. ARMOR', () => {
                         s.armorwear = 'wega';
                         s.armorsoak = s.wegasoak;
+                        s.equip = true;
                         popup('ChrSheet');
                       });
                     });
@@ -3390,6 +3480,7 @@ export default function p_ChrSheet() {
                       action('H.U.L.C. ARMOR', () => {
                         s.armorwear = 'hulc';
                         s.armorsoak = s.hulcsoak;
+                        s.equip = true;
                         popup('ChrSheet');
                       });
                     });
@@ -3792,6 +3883,16 @@ export default function p_ChrSheet() {
                     if (s.ownfishstick >= 2) {
                       text('(x');
                       show(s.ownfishstick, '$ownfishstick');
+                      text(')');
+                    }
+                    html('<br>');
+                  }
+                  text(' ');
+                  if (s.ownelstim >= 1) {
+                    text('ENS Module ');
+                    if (s.ownelstim >= 2) {
+                      text('(x');
+                      show(s.ownelstim, '$ownelstim');
                       text(')');
                     }
                     html('<br>');
@@ -5083,6 +5184,13 @@ export default function p_ChrSheet() {
     audio('gunready', 'volume', 1.5, 'play');
     text(' ');
     delete s.take;
+    text(' ');
+  }
+  if (s.equip === true) {
+    text(' ');
+    audio('equip', 'volume', 1.5, 'play');
+    text(' ');
+    delete s.equip;
     text(' ');
   }
 }

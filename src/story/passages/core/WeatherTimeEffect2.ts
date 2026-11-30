@@ -10,6 +10,7 @@ import {
   loop,
   random,
   s,
+  setup,
   show,
   t,
   text,
@@ -21,7 +22,110 @@ import { adddays, addmins } from '../../widgets';
 export const meta = { name: 'WeatherTimeEffect2', tags: ['nobr'] };
 
 export default function p_WeatherTimeEffect2() {
+  t.raanaPurchaseDayBefore130 = s.days;
   s.lossroll = random(1, 6);
+  if (
+    setup.raanaExpandedEnabledV1677('manhunter') &&
+    s.manout !== undefined &&
+    s.manout.built === 1 &&
+    (s.daycount >= 120 || s.dayend === true)
+  ) {
+    text(' ');
+    if (s.manout.captureday !== s.days) {
+      setup.raanaManhunterResolveCapture();
+    }
+    text(' ');
+  }
+  if (
+    setup.raanaExpandedEnabledV1677('manhunter') &&
+    s.manout !== undefined &&
+    s.manout.built === 1 &&
+    (s.daycount >= 150 || s.dayend === true)
+  ) {
+    text(' ');
+    if (s.manout.trainingday !== s.days) {
+      setup.raanaManhunterResolveTraining();
+    }
+    text(' ');
+  }
+  if (s.dayend === true) {
+    setup.raanaCompactLegacyChildSpecState();
+  }
+  if (
+    setup.raanaExpandedEnabledV1677('manhunter') &&
+    s.manout !== undefined &&
+    s.manout.built === 1 &&
+    s.dayend === true
+  ) {
+    text(' ');
+    if (s.manout.leadereventday !== s.days) {
+      setup.raanaManhunterResolveLeaderRoomEvent();
+    }
+    text(' ');
+  }
+  if (
+    setup.raanaExpandedEnabledV1677('manhunter') &&
+    s.manout !== undefined &&
+    s.manout.built === 1 &&
+    s.dayend === true
+  ) {
+    text(' ');
+    if (s.manout.damageday !== s.days) {
+      setup.raanaManhunterResolveDailyDamage();
+    }
+    text(' ');
+  }
+  if (
+    setup.raanaExpandedEnabledV1677('manhunter') &&
+    s.manout !== undefined &&
+    s.manout.built === 1 &&
+    s.manout.infirmary === 1 &&
+    s.dayend === true
+  ) {
+    text(' ');
+    if (s.manout.nurseday !== s.days) {
+      setup.raanaManhunterResolveNurse();
+    }
+    text(' ');
+  }
+  if (
+    setup.raanaExpandedEnabledV1677('manhunter') &&
+    s.manout !== undefined &&
+    s.manout.built === 1 &&
+    s.dayend === true
+  ) {
+    text(' ');
+    if (s.manout.dormcrawlerday !== s.days) {
+      setup.raanaManhunterResolveDormFloorCrawlers();
+    }
+    text(' ');
+  }
+  if (
+    setup.raanaExpandedEnabledV1677('manhunter') &&
+    s.manout !== undefined &&
+    s.manout.built === 1 &&
+    s.dayend === true
+  ) {
+    text(' ');
+    if (s.manout.raidday !== s.days) {
+      setup.raanaManhunterResolveRaid();
+    }
+    text(' ');
+  }
+  if (s.mch !== undefined) {
+    text(' ');
+    if (
+      s.mch.classroom !== undefined &&
+      s.mch.classroom.level >= 1 &&
+      s.mch.classroom.lessonday !== s.days &&
+      (s.daycount >= 150 || s.dayend === true)
+    ) {
+      text(' ');
+      setup.raanaClassroomResolveDay();
+      text(' ');
+    }
+    text(' ');
+  }
   include('TellCrew');
   text(' ');
   if ((s.daycount >= 220 || s.dayend === true) && s.jobtitlecheck === undefined) {
@@ -36,10 +140,11 @@ export default function p_WeatherTimeEffect2() {
   text('     ');
   s.jobsettings = [
     [80, 150, 'earlyjobs', [6, 7, 31]],
-    [90, 160, 'regularjobs', [1, 2, 3, 4, 9, 13, 21, 22, 23, 24, 27, 28, 30, 34, 35, 36]],
+    [90, 160, 'regularjobs', [1, 2, 3, 4, 9, 13, 21, 22, 23, 24, 27, 28, 29, 30, 33, 34, 35, 36]],
     [80, 180, 'housejobs', [8, 12, 14, 15, 18, 32]],
     [80, 200, 'latehousejobs', [5, 16, 17, 19]],
     [180, 230, 'latejobs', [10, 11, 20, 25, 26, 35, 37, 370, 38, 380, 409]],
+    [200, 240, 'raanaStreetJobs', [706]],
   ];
   text(' ');
   t.joblist = [];
@@ -67,7 +172,7 @@ export default function p_WeatherTimeEffect2() {
     text('          ');
     if (s.npc_am === undefined) {
       text('\t     \t     \t');
-      s.npc_am = clone(s.npc);
+      s.npc_am = setup.raanaReportSnapshotV16125(s.npc);
       text('   \t');
     }
     text('          ');
@@ -223,9 +328,16 @@ export default function p_WeatherTimeEffect2() {
       include('OtherStuff');
       text('  ');
       include('Todays');
+      text('   ');
+      setup.raanaGarrisonYardTrainingTickV1647();
       text('  ');
-      include('MasterMidnight');
-      text('  ');
+      setup.raanaGarrisonInfirmaryDailyV1648();
+      text(' ');
+      if (!setup.raanaLaraGameOverCheckV1699()) {
+        include('MasterMidnight');
+        text(' ');
+      }
+      text(' ');
       include('MidRes');
       text('   ');
       include('SaveReport');
@@ -238,7 +350,7 @@ export default function p_WeatherTimeEffect2() {
       text(' ');
       if (s.nathen === true) {
         text('  ');
-        s.npc_am = clone(s.npc);
+        s.npc_am = setup.raanaReportSnapshotV16125(s.npc);
         text('  ');
       }
       text('  ');
@@ -349,6 +461,24 @@ export default function p_WeatherTimeEffect2() {
       if (s.dayend !== true) {
         text(' ');
         s.days += 1;
+        text('  ');
+        setup.raanaLaraControlDayTickV1661();
+        text('  ');
+        setup.raanaNeighborRaidDailyTickV1607();
+        text(' ');
+        setup.raanaHeirDailyV16143();
+        text(' ');
+        if (setup.raanaDailyPoliticsActive() === true) {
+          include('MCPower');
+          setup.raanaWarDailyTick();
+          if (setup.raanaFactionAttackPending() === true) {
+            include('GuardPool');
+            setup.raanaFactionAttackResolvePending();
+          }
+        }
+        setup.raanaStreetCriminalApplyControl();
+        text(' ');
+        include('RaanaUrbanTitanDailyResolveV1663');
         text(' ');
       }
       text('  ');
@@ -365,10 +495,33 @@ export default function p_WeatherTimeEffect2() {
     if (t.savecount >= 70) {
       s.days += 1;
       adddays(1);
+      text('  ');
+      setup.raanaLaraControlDayTickV1661();
+      text('  ');
+      setup.raanaNeighborRaidDailyTickV1607();
+      text(' ');
+      setup.raanaHeirDailyV16143();
+      text(' ');
+      if (setup.raanaDailyPoliticsActive() === true) {
+        include('MCPower');
+        setup.raanaWarDailyTick();
+        if (setup.raanaFactionAttackPending() === true) {
+          include('GuardPool');
+          setup.raanaFactionAttackResolvePending();
+        }
+      }
+      text(' ');
+      include('RaanaUrbanTitanDailyResolveV1663');
+      text(' ');
+      setup.raanaStreetCriminalApplyControl();
     }
     text(' ');
     s.daycount = 80;
     text(' ');
+  }
+  text(' ');
+  if (s.days !== t.raanaPurchaseDayBefore130) {
+    setup.raanaLaraPurchaseNewDayV16130(StateApi.variables);
   }
   text('  ');
   if (s.dayend === true) {
@@ -431,6 +584,18 @@ export default function p_WeatherTimeEffect2() {
         }
         text(' ');
         if (t.npccheck.busy !== 5 && t.npccheck.busy !== 10) {
+          text('  ');
+          if (t.npccheck.dayblock === 200) {
+            text(' ');
+            t.npccheck.tempstamina -= 10;
+            text(' ');
+          }
+          text(' ');
+          if (t.npccheck.dayblock === 201) {
+            text(' ');
+            t.npccheck.tempstamina -= 12;
+            text(' ');
+          }
           text(' \t');
           if (t.npccheck.program >= 1 && t.npccheck.program <= 3) {
             text(' \t');

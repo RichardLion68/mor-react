@@ -296,8 +296,18 @@ export default function p_Home() {
             s.daycount += 5;
             text(' ');
           }
+          text('  ');
+          if (s.wopos === 92 || s.wopos === 94) {
+            text(' ');
+            addmins(30);
+            text(' ');
+            s.daycount += 5;
+            text(' ');
+            t.blocktime = true;
+            text(' ');
+          }
           text(' ');
-          if (s.wopos >= 60 && s.wopos !== 99 && s.wopos !== 86 && s.wopos !== 89) {
+          if (s.wopos >= 60 && s.wopos !== 99 && s.wopos !== 86 && s.wopos !== 89 && t.blocktime !== true) {
             text(' ');
             addhours(1);
             text(' ');
@@ -422,6 +432,115 @@ export default function p_Home() {
             if (s.gotofac !== true && s.gotoother !== true) {
               text(' ');
               include('WeatherTimeEffect');
+              text(' ');
+              if (s.tavernroom === undefined) {
+                include('RaanaLaraPurchaseV16130');
+              }
+              text(' ');
+              if (s.mbjgo === true) {
+                text(' ');
+                t.ranor = random(1, 5);
+                text(' ');
+                if (t.ranor === 1) {
+                  text('You wake up to find ');
+                  show(s.girlname, '$girlname');
+                  text(
+                    ' beneath the sheets, giving you the intimate morning attention you requested the night before.',
+                  );
+                }
+                text(' ');
+                if (t.ranor === 2) {
+                  show(s.girlname, '$girlname');
+                  text(
+                    ' gives you a very pleasant start to the day, waking you with some intimate attention before you get out of bed.',
+                  );
+                }
+                text(' ');
+                if (t.ranor === 3) {
+                  text("You're still half-asleep when ");
+                  show(s.girlname, '$girlname');
+                  text(
+                    " begins attending to you beneath the sheets, making sure you're fully awake and emptied before breakfast.",
+                  );
+                }
+                text(' ');
+                if (t.ranor === 4) {
+                  show(s.girlname, '$girlname');
+                  text(
+                    " is already awake when you open your eyes. She's decided to start the morning by giving you some oral attention, just as instructed.",
+                  );
+                }
+                text(' ');
+                if (t.ranor === 5) {
+                  text('Your morning begins with ');
+                  show(s.girlname, '$girlname');
+                  text(' tending to your intimate needs with her mouth.');
+                }
+                html('<br>');
+                if (s.mbjbad >= 1) {
+                  html('<br>Her ');
+                  el('strong', {}, () => {
+                    text('Affection (-');
+                    show(s.mbjbad, '$mbjbad');
+                    text(')');
+                  });
+                  text(' toward you has decreased!');
+                }
+                text(' ');
+                if (s.mbjbad2 >= 1) {
+                  html('<br>Her ');
+                  el('strong', {}, () => {
+                    text('Anger (+');
+                    show(s.mbjbad2, '$mbjbad2');
+                    text(')');
+                  });
+                  text(' has increased!');
+                }
+                text(' ');
+                if (s.mbjhapp >= 1) {
+                  html('<br>Her ');
+                  el('strong', {}, () => {
+                    text('Happiness (+');
+                    show(s.mbjhapp, '$mbjhapp');
+                    text(')');
+                  });
+                  text(' has increased!');
+                }
+                text(' ');
+                if (s.mbjoral >= 1) {
+                  html('<br>Her ');
+                  el('strong', {}, () => {
+                    text('Oral skill (+');
+                    show(s.mbjoral, '$mbjoral');
+                    text(')');
+                  });
+                  text(' has increased!');
+                }
+                text(' ');
+                if (t.ranor === 5 && s.masterwill <= 49) {
+                  html('<br>Your <strong>WILLPOWER (+1)</strong> has increased!');
+                  s.masterwill += 1;
+                }
+                text(' ');
+                s.hascummed = true;
+                text(' ');
+                s.cumbuild = 0;
+                text(' ');
+                addmins(12);
+                text(' ');
+                s.daycount += 2;
+                text(' ');
+              }
+              text(' ');
+              delete s.mbjgo;
+              text(' ');
+              delete s.mbjbad;
+              text(' ');
+              delete s.mbjoral;
+              text(' ');
+              delete s.mbjbad2;
+              text(' ');
+              delete s.mbjhapp;
               text(' ');
               if (s.foodget <= 0 && s.foodstuff <= 0 && s.noshow !== true) {
                 html(
@@ -1774,12 +1893,12 @@ export default function p_Home() {
               text(' ');
               link('Combat', 'CombatRoom', () => {
                 s.combat = 199;
-                s.neen = 9999;
+                s.neen = 56;
               });
               text(' ');
               link('Conclude cheat', 'Autosave2', () => {
-                s.eventroll66 = 30;
-                s.rannpc = 25;
+                s.eventroll66 = 11;
+                s.rannpc = 1;
                 s.eventroll0 = 30;
                 s.eventroll1 = random(91, 91);
                 s.pollroll = either(105, 105);

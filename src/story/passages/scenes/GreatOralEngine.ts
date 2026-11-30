@@ -11,6 +11,19 @@ export default function p_GreatOralEngine() {
   t.ran = random(1, 4);
   s.chance = s.likeoral;
   s.chance -= s.skillroll;
+  if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+    text(' ');
+    if (s.masterwill < t.npc.willpower) {
+      text(' ');
+      s.chance -= 100;
+      text(' ');
+    } else if (s.masterwill < t.npc.willpower + 40) {
+      text(' ');
+      s.chance -= 30;
+      text(' ');
+    }
+    text(' ');
+  }
   if (s.mastercharm <= 20) {
     s.chance -= 10;
   }
@@ -1338,6 +1351,84 @@ export default function p_GreatOralEngine() {
       text(' ');
     }
     text(' ');
+    if (s.arousal >= -7 && s.descroll <= 2) {
+      text(' ');
+      if (t.npc.willpower <= 0) {
+        t.ran = random(1, 12);
+        html('<br><br>');
+        el('strong', {}, () => {
+          show(t.girlname, '_girlname');
+          text(':');
+        });
+        text(' ');
+        el('em', {}, () => {
+          text(' ');
+          if (t.ran === 1) {
+            text('(Forced smile) Mmph... I... I… love blowing your cock, ');
+            show(s.callname, '$callname');
+            text('.');
+          }
+          text(' ');
+          if (t.ran === 2) {
+            text('(Shivering voice) Mmm... So wonderful... Slurp… Slurp…');
+          }
+          text(' ');
+          if (t.ran === 3) {
+            text("(Fake smile) Mmph... I'm so… happy when you use me as your cum-bucket, ");
+            show(s.callname, '$callname');
+            text('.');
+          }
+          text(' ');
+          if (t.ran === 4) {
+            text('(Fake enthusiasm) Ohh... Mmm... I love pleasing you…. (Slurps)…');
+          }
+          text(' ');
+          if (t.ran === 5) {
+            text('(Trembling voice) Mmh... Oooh… I… I love your cock, ');
+            show(s.callname, '$callname');
+            text('.');
+          }
+          text(' ');
+          if (t.ran === 6) {
+            text('(Trembling smile) Mmm... Y-yes! (Slurps)… I love doing this…');
+          }
+          text(' ');
+          if (t.ran === 7) {
+            text('(Nervous smile) Mmph... Oh, ');
+            show(s.callname, '$callname');
+            text('... You… taste… so good…');
+          }
+          text(' ');
+          if (t.ran === 8) {
+            text('(Forced smile) Mmm... (Slurps)…');
+          }
+          text(' ');
+          if (t.ran === 9) {
+            text("(Fake smile) Mmph... I'd do… Anything for you…");
+          }
+          text(' ');
+          if (t.ran === 10) {
+            text('(Slurps and moands) Mmm... So nice, ');
+            show(s.callname, '$callname');
+            text('...');
+          }
+          text(' ');
+          if (t.ran === 11) {
+            text('(Slurps and shivers) Mmh… I... I could… please you all day…');
+          }
+          text(' ');
+          if (t.ran === 12) {
+            text('(Forced smile) Mmph... Thank you, ');
+            show(s.callname, '$callname');
+            text('... (Slurps)… For using my mouth…');
+          }
+          text(' ');
+        });
+        text(' ');
+      }
+      text(' ');
+    }
+    text(' ');
     if (s.arousal >= -3 && s.arousal <= -1) {
       text(' ');
       if (s.descroll2 <= 1) {
@@ -1377,6 +1468,12 @@ export default function p_GreatOralEngine() {
         text(
           " pubes, make her revulsion pretty apparent, however, as if the tremor running through her body wasn't enough of a sign. ",
         );
+        if (t.cumaddict === true) {
+          text(
+            "Despite this, she's working your cock with an unexpected hunger, craving what it'll eventually produce. ",
+          );
+        }
+        text(' ');
       }
       text(' ');
       if (s.descroll2 === 3) {

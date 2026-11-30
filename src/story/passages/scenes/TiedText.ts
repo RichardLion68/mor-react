@@ -1,5 +1,5 @@
 // Migrated from Twine passage "TiedText".
-import { el, html, include, random, s, show, t, text } from '../../api';
+import { el, html, include, random, s, setup, show, t, text } from '../../api';
 
 export const meta = { name: 'TiedText', tags: [] };
 
@@ -12,13 +12,21 @@ export default function p_TiedText() {
   text(' ');
   include('BondRules');
   text('  ');
-  if (t.npc.status === 5 && t.npc.willpower >= 5 && t.npc.likesadist <= 39) {
+  if (
+    t.npc.status === 5 &&
+    t.npc.willpower >= 5 &&
+    setup.raanaEffectiveCorruptionV16109(t.npc, t.npc.likesadist) <= 39
+  ) {
     text(' ');
     s.chance -= 50;
     text(' ');
   }
   text(' ');
-  if (t.npc.status === 5 && t.npc.willpower >= 5 && t.npc.likesadist <= 49) {
+  if (
+    t.npc.status === 5 &&
+    t.npc.willpower >= 5 &&
+    setup.raanaEffectiveCorruptionV16109(t.npc, t.npc.likesadist) <= 49
+  ) {
     text(' ');
     s.chance -= 10;
     text(' ');
@@ -311,7 +319,7 @@ export default function p_TiedText() {
         html('<br><br> You grab the naked girl and begin to push her toward the training room.  ');
       }
       html('<br><br>');
-      if (s.willpower <= 0 && s.likesadist <= 39) {
+      if (s.willpower <= 0 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
         text(' ');
         if (s.descroll2 === 1) {
           text(
@@ -376,7 +384,7 @@ export default function p_TiedText() {
         text(' ');
       }
       text(' ');
-      if (s.willpower >= 1 && s.willpower <= 39 && s.likesadist <= 39) {
+      if (s.willpower >= 1 && s.willpower <= 39 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
         text(' ');
         if (s.descroll2 === 1) {
           text(
@@ -417,7 +425,12 @@ export default function p_TiedText() {
             text('you pull her toward your demonic chamber');
           }
           text(", where she's about to get racked up and left to her Master's mercy. ");
-          if (s.likesadist >= 15 && s.likesadist <= 29) {
+          if (
+            setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 15 &&
+            setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29
+          ) {
+            t.raanaRealCorrGuard109_5 =
+              !setup.raanaLaraPendingV1699(t.npc) || (s.likesadist >= 15 && s.likesadist <= 29);
             html(
               '<br><br>' +
                 " However, the girl’s shivers turn into passionate tremors after a couple of seconds. You've successfully turned ",
@@ -427,7 +440,9 @@ export default function p_TiedText() {
               ' on by being dominant! <br><br> Her <strong>Corruption (+2)</strong> and <strong>' +
                 'Affection (+4)</strong> toward you have increased! ',
             );
-            s.likesadist += 2;
+            if (t.raanaRealCorrGuard109_5) {
+              s.likesadist += 2;
+            }
             text(' ');
             s.masterlove += 4;
             text(' ');
@@ -483,7 +498,12 @@ export default function p_TiedText() {
         text(' ');
         s.getnaked = true;
         text(' ');
-        if (t.bday === true && s.descroll2 !== 3 && s.likesadist <= 29 && s.failedbirth !== true) {
+        if (
+          t.bday === true &&
+          s.descroll2 !== 3 &&
+          setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29 &&
+          s.failedbirth !== true
+        ) {
           html(
             '<br><br>' +
               ' The fact that you use this occasion to celebrate her birthday has further instilled her with <strong>' +
@@ -504,7 +524,7 @@ export default function p_TiedText() {
         text(' ');
       }
       text(' ');
-      if (s.willpower >= 40 && s.likesadist <= 39) {
+      if (s.willpower >= 40 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
         text(' ');
         if (s.descroll2 === 1) {
           text('At first, ');
@@ -691,7 +711,7 @@ export default function p_TiedText() {
         text(' ');
         s.getnaked = true;
         text(' ');
-        if (t.bday === true && s.likesadist <= 29) {
+        if (t.bday === true && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29) {
           html(
             '<br><br>' +
               ' The fact that you use this occasion to celebrate her birthday has further instilled her with <strong>' +
@@ -712,7 +732,8 @@ export default function p_TiedText() {
         text(' ');
       }
       text(' ');
-      if (s.likesadist >= 40) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
+        t.raanaRealCorrGuard109_6 = !setup.raanaLaraPendingV1699(t.npc) || s.likesadist >= 40;
         text(' ');
         if (s.descroll2 === 1) {
           show(s.girlname, '$girlname');
@@ -818,7 +839,9 @@ export default function p_TiedText() {
           text(
             " the girl in any way you want and your rough treatment only excites her more. She's shivering from aroused nervousness after getting inside the chamber and can’t seem to wait for you to continue her punishment.",
           );
-          s.likesadist += 1;
+          if (t.raanaRealCorrGuard109_6) {
+            s.likesadist += 1;
+          }
         }
         text(' ');
         if (s.descroll2 === 5) {
@@ -1048,7 +1071,7 @@ export default function p_TiedText() {
         text(' ');
       });
       html('<br><br>');
-      if (s.willpower <= 0 || s.likesadist >= 40) {
+      if (s.willpower <= 0 || setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
         text(' ');
         s.descroll3 = random(1, 4);
         text(' ');
@@ -1139,7 +1162,7 @@ export default function p_TiedText() {
             text(
               'The girl slides her clothes off while sticking her ass out and moving her body suggestively, attempting to entice you even further. ',
             );
-            if (s.likesadist <= 29) {
+            if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29) {
               text('A slight tremor reveals a palpable sense of uneasiness running through ');
               show(s.girlname, '$girlname');
               text(', however. Her act is probably fake.');
@@ -1188,7 +1211,12 @@ export default function p_TiedText() {
         text(' ');
       }
       text(' ');
-      if (s.willpower >= 1 && s.willpower <= 24 && s.likesadist <= 39 && s.chance <= 0) {
+      if (
+        s.willpower >= 1 &&
+        s.willpower <= 24 &&
+        setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39 &&
+        s.chance <= 0
+      ) {
         text(' ');
         if (s.descroll2 === 1) {
           el('strong', {}, () => {
@@ -1299,7 +1327,7 @@ export default function p_TiedText() {
         text(' ');
       }
       text(' ');
-      if (s.willpower >= 25 && s.likesadist <= 39 && s.chance <= 0) {
+      if (s.willpower >= 25 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39 && s.chance <= 0) {
         text(' ');
         t.mani = true;
         text(' ');
@@ -1405,7 +1433,7 @@ export default function p_TiedText() {
         });
       }
       text(' ');
-      if (s.chance >= 1 && s.likesadist <= 39 && s.willpower >= 1) {
+      if (s.chance >= 1 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39 && s.willpower >= 1) {
         text(' ');
         t.bond = true;
         text(' ');
@@ -1508,7 +1536,7 @@ export default function p_TiedText() {
         text(' ');
       }
       text(' ');
-      if (t.bday === true && s.likesadist <= 29) {
+      if (t.bday === true && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29) {
         html(
           '<br><br>' +
             ' The fact that you use this occasion to celebrate her birthday has instilled her with <strong>' +
@@ -1619,7 +1647,7 @@ export default function p_TiedText() {
               text('wonderful');
             }
             text(' body? ');
-            if (s.masterage >= 40 && s.age <= 19 && s.likesadist <= 39) {
+            if (s.masterage >= 40 && s.age <= 19 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
               text('I know I could be your father and all that but… I wanna taste your youth in so many ways.');
             }
           }
@@ -1642,7 +1670,7 @@ export default function p_TiedText() {
         text(' ');
       });
       html('<br><br>');
-      if (s.chance >= 1 && s.willpower >= 5 && s.likesadist <= 39) {
+      if (s.chance >= 1 && s.willpower >= 5 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
         text(' ');
         t.forceun = true;
         text(' ');
@@ -1804,7 +1832,7 @@ export default function p_TiedText() {
         text(' ');
       }
       text(' ');
-      if (s.chance <= 0 && s.willpower >= 5 && s.likesadist <= 39) {
+      if (s.chance <= 0 && s.willpower >= 5 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
         text(' ');
         s.refuse2 = true;
         text(' ');
@@ -1939,7 +1967,7 @@ export default function p_TiedText() {
         text(' ');
       }
       text(' ');
-      if (s.willpower <= 4 || s.likesadist >= 40) {
+      if (s.willpower <= 4 || setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
         text(' ');
         s.bondready = 1;
         text(' ');
@@ -2074,7 +2102,7 @@ export default function p_TiedText() {
     text('  ');
     s.pic = 59;
     text(' ');
-    if (s.willpower <= 5 && s.likesadist <= 39) {
+    if (s.willpower <= 5 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
       text(' ');
       if (s.descroll === 1) {
         text('The obedient girl accepts her fate with a noticeable tremor and holds out her arms toward you. ');
@@ -2138,7 +2166,7 @@ export default function p_TiedText() {
       text(' ');
     }
     text(' ');
-    if (s.willpower >= 5 && s.willpower <= 24 && s.likesadist <= 39) {
+    if (s.willpower >= 5 && s.willpower <= 24 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
       text(' ');
       if (s.badaccept === true) {
         text(' ');
@@ -2204,7 +2232,7 @@ export default function p_TiedText() {
       text(' ');
     }
     text(' ');
-    if (s.willpower >= 25 && s.willpower <= 39 && s.likesadist <= 39) {
+    if (s.willpower >= 25 && s.willpower <= 39 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
       text(' ');
       if (s.badaccept === true) {
         text(' ');
@@ -2270,7 +2298,7 @@ export default function p_TiedText() {
       text(' ');
     }
     text(' ');
-    if (s.willpower >= 40 && s.likesadist <= 39) {
+    if (s.willpower >= 40 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
       text(' ');
       if (s.badaccept === true) {
         text(' ');
@@ -2336,7 +2364,7 @@ export default function p_TiedText() {
       text(' ');
     }
     text(' ');
-    if (s.likesadist >= 40) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
       text(' ');
       if (s.descroll === 1) {
         text(
@@ -2471,7 +2499,7 @@ export default function p_TiedText() {
     text(' ');
     s.pic = 60;
     text('  ');
-    if (s.willpower <= 4 && s.likesadist <= 39) {
+    if (s.willpower <= 4 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
       text(' ');
       if (s.descroll === 1) {
         show(s.girlname, '$girlname');
@@ -2653,7 +2681,7 @@ export default function p_TiedText() {
       text(' ');
     }
     text(' ');
-    if (s.willpower >= 5 && s.willpower <= 24 && s.likesadist <= 39) {
+    if (s.willpower >= 5 && s.willpower <= 24 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
       text(' ');
       if (s.descroll === 1) {
         text(
@@ -2772,7 +2800,7 @@ export default function p_TiedText() {
         );
       }
       text(' ');
-      if (s.likesadist <= 39) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
         s.scarefactor += 3;
       }
       text(' ');
@@ -2810,7 +2838,7 @@ export default function p_TiedText() {
       text(' ');
     }
     text(' ');
-    if (s.willpower >= 25 && s.likesadist <= 39) {
+    if (s.willpower >= 25 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
       text(' ');
       if (s.badaccept === true) {
         text('  ');
@@ -3110,7 +3138,7 @@ export default function p_TiedText() {
       text('  ');
     }
     text(' ');
-    if (s.likesadist >= 40) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
       text(' ');
       if (s.descroll === 1) {
         text(
@@ -3698,12 +3726,17 @@ export default function p_TiedText() {
       text(' is ready to receive her punishment at the rack. ');
       t.rando = random(1, 3);
       text(' ');
-      if (s.willpower >= 60 && s.likesadist <= 29 && t.rando === 1) {
+      if (s.willpower >= 60 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29 && t.rando === 1) {
         s.willpower -= 2;
         s.scarefactor += 1;
       }
       text(' ');
-      if (s.willpower >= 30 && s.willpower <= 59 && s.likesadist <= 29 && t.rando === 1) {
+      if (
+        s.willpower >= 30 &&
+        s.willpower <= 59 &&
+        setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29 &&
+        t.rando === 1
+      ) {
         s.willpower -= 2;
       }
       text(' ');

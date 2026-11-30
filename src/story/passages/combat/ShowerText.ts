@@ -1,16 +1,13 @@
-// Migrated from Twine passage "ShowerText".
-import { el, html, include, random, s, show, t, text } from '../../api';
+// Migrated from Twine passage "ShowerText" (tags: nobr).
+import { el, html, include, random, s, setup, show, t, text } from '../../api';
 import { addmins } from '../../widgets';
 
-export const meta = { name: 'ShowerText', tags: [] };
+export const meta = { name: 'ShowerText', tags: ['nobr'] };
 
 export default function p_ShowerText() {
   s.descroll = random(1, 3);
-  text(' ');
   s.descroll2 = random(1, 5);
-  text(' ');
   s.descroll3 = random(1, 5);
-  text(' ');
   if (s.action10 === true) {
     include('MainThreatEngine');
   }
@@ -79,7 +76,7 @@ export default function p_ShowerText() {
     s.masterlove >= 20 &&
     s.girlid === 13 &&
     s.scarefactor <= 2 &&
-    s.likesadist <= 29 &&
+    setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29 &&
     s.action >= 3 &&
     s.masterlove <= 74 &&
     s.action10 === false
@@ -602,7 +599,7 @@ export default function p_ShowerText() {
       text(' ');
     }
     html('<br><br>');
-    if (s.willpower <= 0 || s.likesadist >= 40) {
+    if (s.willpower <= 0 || setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
       text(' ');
       if (s.slavehere !== true) {
         text(' ');
@@ -636,7 +633,7 @@ export default function p_ShowerText() {
       if (s.bathroom >= 3) {
         s.pic = 83;
       }
-      if (s.action === 3 && s.likesadist >= 40) {
+      if (s.action === 3 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
         text(' ');
         if (s.descroll === 1) {
           text('Your dominating personality turns the girl on and she utters submissively:');
@@ -701,7 +698,7 @@ export default function p_ShowerText() {
         text(' ');
       }
       text(' ');
-      if (s.action === 3 && s.likesadist <= 39) {
+      if (s.action === 3 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
         text(' ');
         el('b', {}, () => {
           show(s.girlname, '$girlname');
@@ -849,7 +846,7 @@ export default function p_ShowerText() {
       html('<br><br>');
     }
     text(' ');
-    if (s.chance >= 1 && s.willpower >= 1 && s.likesadist <= 39) {
+    if (s.chance >= 1 && s.willpower >= 1 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
       text('  ');
       if (s.bathroom === 1) {
         s.pic = 80;
@@ -866,7 +863,7 @@ export default function p_ShowerText() {
       text(' ');
       s.sorry = true;
       text(' ');
-      if (s.action === 3 && s.likesadist <= 39) {
+      if (s.action === 3 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
         text(' ');
         s.humiliation += 1;
         text(' ');
@@ -910,6 +907,9 @@ export default function p_ShowerText() {
           el('em', {}, () => {
             text(' ');
             if (s.descroll3 === 1) {
+              if (t.npc.afraid >= 8) {
+                text('(Terrified voice) ');
+              }
               text('Yeah, okay. ');
               if (s.willpower >= 10) {
                 text('But you don’t have to sound so rude.');
@@ -919,12 +919,18 @@ export default function p_ShowerText() {
             }
             text(' ');
             if (s.descroll3 === 2) {
-              text('Well… if you say so…');
+              if (t.npc.afraid >= 8) {
+                text('(Trembling voice) ');
+              }
+              text(' Well… if you say so…');
             }
             text(' ');
             if (s.descroll3 === 3) {
-              text('Okay, okay. ');
-              if (s.willpower >= 10) {
+              if (t.npc.afraid >= 8) {
+                text('(Shaky voice) ');
+              }
+              text(' Okay, okay. ');
+              if (s.willpower >= 10 && t.npc.afraid <= 7) {
                 text('Just take it easy. You don’t have to sound so dominant.');
               } else {
                 text("I'll do it.");
@@ -932,11 +938,15 @@ export default function p_ShowerText() {
             }
             text(' ');
             if (s.descroll3 === 4) {
-              text('Alright (long sigh)… Sure.');
+              if (t.npc.afraid >= 8) {
+                text("(Shivering voice) I will do it! Please, just don't hurt me.");
+              } else {
+                text('Alright (long sigh)… Sure.');
+              }
             }
             text(' ');
             if (s.descroll3 === 5) {
-              if (s.willpower >= 10) {
+              if (s.willpower >= 10 && t.npc.afraid <= 7) {
                 text('Take it easy, man! I’ll do it. Just… just don’t command me like that, please.');
               } else {
                 text("Please, don't hurt me. I'll do as you say, ");
@@ -1201,7 +1211,7 @@ export default function p_ShowerText() {
       text(' ');
     }
     text(' ');
-    if (s.chance <= 0 && s.willpower >= 1 && s.likesadist <= 39) {
+    if (s.chance <= 0 && s.willpower >= 1 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
       text(' ');
       s.arousal -= 1;
       text(' ');
@@ -1519,6 +1529,12 @@ export default function p_ShowerText() {
       s.action5 === false &&
       s.action6 === false
     ) {
+      text('  ');
+      if (s.bathroom >= 3) {
+        s.pic = 83;
+      } else {
+        s.pic = 80;
+      }
       text(' ');
       addmins(30);
       text(' ');
@@ -1657,7 +1673,7 @@ export default function p_ShowerText() {
       text(' ');
       if (s.action10 === true) {
         text(' ');
-        if (s.likesadist <= 29 && s.willpower >= 40) {
+        if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29 && s.willpower >= 40) {
           s.scarefactor += 1;
         }
         html(' <b>You:</b> ');
@@ -1693,7 +1709,7 @@ export default function p_ShowerText() {
         });
         html('<br><br>');
         s.chance += 20;
-        if (s.chance >= 1 && s.willpower >= 1 && s.likesadist <= 14) {
+        if (s.chance >= 1 && s.willpower >= 1 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 14) {
           text(' ');
           if (s.descroll === 1) {
             html(
@@ -1825,7 +1841,12 @@ export default function p_ShowerText() {
           text(' ');
         }
         text(' ');
-        if (s.chance >= 1 && s.willpower >= 1 && s.likesadist <= 39 && s.likesadist >= 15) {
+        if (
+          s.chance >= 1 &&
+          s.willpower >= 1 &&
+          setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39 &&
+          setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 15
+        ) {
           text(' ');
           if (s.descroll === 1) {
             text(
@@ -1904,7 +1925,7 @@ export default function p_ShowerText() {
           text(' ');
         }
         text(' ');
-        if (s.chance <= 0 && s.willpower >= 1 && s.likesadist <= 39) {
+        if (s.chance <= 0 && s.willpower >= 1 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
           text(' ');
           if (s.descroll === 1) {
             text(
@@ -2053,7 +2074,7 @@ export default function p_ShowerText() {
         });
         html('<br><br>');
         s.chance += 20;
-        if (s.chance >= 1 && s.willpower >= 1 && s.likesadist <= 49) {
+        if (s.chance >= 1 && s.willpower >= 1 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 49) {
           text(' ');
           if (t.catspec !== true) {
             text(' ');
@@ -2144,7 +2165,7 @@ export default function p_ShowerText() {
           text(' ');
         }
         text(' ');
-        if (s.chance <= 0 && s.willpower >= 1 && s.likesadist <= 39) {
+        if (s.chance <= 0 && s.willpower >= 1 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
           text(' ');
           if (s.descroll === 1) {
             text('The girl squints her eyes and looks at you with an awkward uneasiness.');
@@ -2206,7 +2227,7 @@ export default function p_ShowerText() {
         text(' ');
       }
       text(' ');
-      if (s.willpower <= 0 || s.likesadist >= 40) {
+      if (s.willpower <= 0 || setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
         text(' ');
         if (s.descroll === 1) {
           show(s.girlname, '$girlname');
@@ -2383,7 +2404,7 @@ export default function p_ShowerText() {
           text(' ');
         }
         html('<br><br>');
-        if (s.chance <= 0 && s.willpower >= 1 && s.likesadist <= 39) {
+        if (s.chance <= 0 && s.willpower >= 1 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
           text(' ');
           if (s.willpower >= 30) {
             text(' ');
@@ -2567,7 +2588,7 @@ export default function p_ShowerText() {
           text(' ');
         }
         text(' ');
-        if (s.chance >= 1 && s.willpower >= 1 && s.likesadist <= 39) {
+        if (s.chance >= 1 && s.willpower >= 1 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
           text(' ');
           if (s.descroll2 === 1) {
             text(
@@ -2646,11 +2667,11 @@ export default function p_ShowerText() {
         text(' ');
         if (t.justlow !== true) {
           text(' ');
-          if (s.willpower <= 0 || s.likesadist >= 40) {
+          if (s.willpower <= 0 || setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
             text(' ');
             if (s.descroll2 === 1) {
               text(
-                'Your actions face no resistance– and she lets you freely wallow yourself in her feminine features as you move the sponge all over her body.',
+                'Your actions face no resistance – she lets you freely wallow yourself in her feminine features as you move the sponge all over her body.',
               );
             }
             text(' ');
@@ -2677,7 +2698,7 @@ export default function p_ShowerText() {
               s.pain += 1;
             }
             text(' ');
-            if (s.likesadist <= 39) {
+            if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
               text(' ');
               s.masterlove -= 1;
               text(' ');
@@ -2790,7 +2811,7 @@ export default function p_ShowerText() {
         });
         html('<br><br>');
         s.chance += 20;
-        if (s.chance <= 0 && s.willpower >= 1 && s.likesadist <= 39) {
+        if (s.chance <= 0 && s.willpower >= 1 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
           text(' ');
           if (s.descroll === 1) {
             text('At first, ');
@@ -2904,7 +2925,7 @@ export default function p_ShowerText() {
           );
         }
         text(' ');
-        if (s.chance >= 1 && s.willpower >= 1 && s.likesadist <= 39) {
+        if (s.chance >= 1 && s.willpower >= 1 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
           text(' ');
           if (t.catspec !== true) {
             text(' ');
@@ -2995,7 +3016,7 @@ export default function p_ShowerText() {
           text(' ');
         }
         text(' ');
-        if (s.willpower <= 0 || s.likesadist >= 40) {
+        if (s.willpower <= 0 || setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
           text(' ');
           if (s.descroll2 === 1) {
             text(
@@ -3084,7 +3105,7 @@ export default function p_ShowerText() {
             );
             show(s.girlnames, '$girlnames');
             text(' obviously ');
-            if (s.likesadist <= 29) {
+            if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29) {
               text('accepting whatever act you want to perform on her');
             } else {
               text(' excited about someone taking their liberties with her like this');
@@ -3165,7 +3186,12 @@ export default function p_ShowerText() {
             text(' ');
           });
           html('<br><br>');
-          if (s.chance <= 0 && s.willpower >= 1 && s.likesadist <= 59 && s.happiness >= 10) {
+          if (
+            s.chance <= 0 &&
+            s.willpower >= 1 &&
+            setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 59 &&
+            s.happiness >= 10
+          ) {
             text(' ');
             if (s.descroll === 1) {
               text('You appall ');
@@ -3263,7 +3289,12 @@ export default function p_ShowerText() {
             text(' ');
           }
           text(' ');
-          if (s.chance >= 1 && s.willpower >= 1 && s.likesadist <= 39 && s.happiness >= 10) {
+          if (
+            s.chance >= 1 &&
+            s.willpower >= 1 &&
+            setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39 &&
+            s.happiness >= 10
+          ) {
             text(' ');
             if (s.descroll === 1) {
               show(s.girlname, '$girlname');
@@ -3360,7 +3391,7 @@ export default function p_ShowerText() {
             text(' ');
           }
           text(' ');
-          if (s.willpower <= 0 || s.likesadist >= 60) {
+          if (s.willpower <= 0 || setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 60) {
             text(' ');
             show(s.girlname, '$girlname');
             html(' is an obedient sex slave and responds in just the way you thought she would: <br><br>');
@@ -3395,7 +3426,7 @@ export default function p_ShowerText() {
                   text('I hope you think that I’m a good little cunt, ');
                   show(s.callname, '$callname');
                   text(". I'd be happy to be on a cum diet. ");
-                  if (s.likesadist <= 39) {
+                  if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
                     text('It… would… be… an honor…');
                   }
                 } else {
@@ -3415,7 +3446,7 @@ export default function p_ShowerText() {
             text(' ');
           }
           text(' ');
-          if (s.happiness <= 9 && s.likesadist <= 59 && s.willpower >= 1) {
+          if (s.happiness <= 9 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 59 && s.willpower >= 1) {
             html(
               ' <b><em>' +
                 'The girl is too depressed to give you any comments or even respond to the conversation. She remains catatonic during your demeaning stream of words.</em>' +
@@ -3576,7 +3607,7 @@ export default function p_ShowerText() {
               text(
                 ' laughs and answers back with an intensiveness that’s almost too much. It’s obvious that she’s not genuinely taken by your conversation; instead just responding like an obedient ',
               );
-              if (s.body === 1) {
+              if (s.age <= 19) {
                 text('little');
               }
               text(' girl should do to socially please her master.');
@@ -3617,7 +3648,7 @@ export default function p_ShowerText() {
       s.action3 = false;
       text(' ');
     }
-    text(' ');
+    text('  ');
     if (s.action4 === true) {
       text(' ');
       s.skillroll = random(1, 100);
@@ -3625,8 +3656,30 @@ export default function p_ShowerText() {
       s.chance = s.likeoral;
       text(' ');
       s.chance -= s.skillroll;
+      text('  ');
+      if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+        text(' ');
+        if (s.masterwill < t.npc.willpower) {
+          text(' ');
+          s.chance -= 100;
+          text(' ');
+        } else if (s.masterwill < t.npc.willpower + 40) {
+          text(' ');
+          s.chance -= 30;
+          text(' ');
+        }
+        text(' ');
+      }
       text(' ');
+      t.oral = true;
+      text('  ');
       if (s.action10 === true) {
+        text(' ');
+        t.mani = true;
+        text(' ');
+        delete t.oral;
+        text(' ');
+        include('MainThreatEngine');
         text(' ');
         if (s.manipulate >= 60) {
           s.chance += 10;
@@ -3634,6 +3687,24 @@ export default function p_ShowerText() {
         text(' ');
         if (s.manipulate >= 80) {
           s.chance += 15;
+        }
+        text(' ');
+        s.chance += s.afraid;
+        text(' ');
+        if (s.afraid >= 10) {
+          s.chance += 20;
+        }
+        text(' ');
+        if (s.afraid >= 10 && s.willpower <= 19) {
+          s.chance += 40;
+        }
+        text(' ');
+        if (s.afraid >= 20) {
+          s.chance += 20;
+        }
+        text(' ');
+        if (s.afraid >= 30) {
+          s.chance += 50;
         }
         text(' ');
       }
@@ -3666,15 +3737,15 @@ export default function p_ShowerText() {
         s.chance += 25;
       }
       text(' ');
-      if (s.likesadist >= 10) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 10) {
         s.chance += 15;
       }
       text(' ');
-      if (s.likesadist >= 30) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 30) {
         s.chance += 25;
       }
       text(' ');
-      if (s.likesadist >= 50) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 50) {
         s.chance += 65;
       }
       text(' ');
@@ -3724,7 +3795,7 @@ export default function p_ShowerText() {
         s.masterlove >= 20 &&
         s.girlid === 13 &&
         s.scarefactor <= 2 &&
-        s.likesadist <= 29 &&
+        setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29 &&
         s.action >= 3 &&
         s.masterlove <= 74 &&
         s.action10 === false
@@ -3772,10 +3843,12 @@ export default function p_ShowerText() {
         } else {
           s.pic = 81;
         }
-        if (s.chance >= 1 && s.willpower >= 1 && s.likesadist <= 29) {
+        if (s.chance >= 1 && s.willpower >= 1 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29) {
           text(' ');
           s.action5b = true;
           text(' ');
+          include('Success');
+          html('<br><br>');
           el('b', {}, () => {
             show(s.girlname, '$girlname');
             text(':');
@@ -3961,8 +4034,10 @@ export default function p_ShowerText() {
           text(' ');
         }
         text(' ');
-        if (s.chance <= 0 && s.willpower >= 10 && s.likesadist <= 29) {
+        if (s.chance <= 0 && s.willpower >= 10 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29) {
           text(' ');
+          include('Fail');
+          html('<br><br>');
           if (s.descroll === 1) {
             show(s.girlname, '$girlname');
             text(
@@ -4108,11 +4183,14 @@ export default function p_ShowerText() {
         if (s.chance >= 1) {
           s.pic = 84;
         }
-        if (s.chance >= 1 && s.willpower >= 1 && s.likesadist <= 29) {
+        if (s.chance >= 1 && s.willpower >= 10 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29) {
           text(' ');
           s.action5b = true;
+          text(' ');
+          include('Success');
           html(
-            " Your dominance is too much for the girl to handle. She turns stiff and uneasy but realizes that she's under your control. <br>" +
+            '<br><br>' +
+              " Your dominance is too much for the girl to handle. She turns stiff and uneasy but realizes that she's under your control. <br>" +
               '<br>',
           );
           if (s.bathroom <= 2) {
@@ -4277,8 +4355,10 @@ export default function p_ShowerText() {
           text(' ');
         }
         text(' ');
-        if (s.chance <= 0 && s.willpower >= 10 && s.likesadist <= 29) {
+        if (s.chance <= 0 && s.willpower >= 10 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29) {
           text(' ');
+          include('Fail');
+          html('<br><br>');
           if (s.descroll === 1) {
             text(
               'You fail to affect the girl with your domination attempt and realize that insisting would probably result in a painful bite.',
@@ -4360,7 +4440,7 @@ export default function p_ShowerText() {
         text('  ');
       }
       text(' ');
-      if (s.willpower <= 9 || s.likesadist >= 30) {
+      if (s.willpower <= 9 || setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 30) {
         text(' ');
         s.action5b = true;
         text(' ');
@@ -4437,7 +4517,7 @@ export default function p_ShowerText() {
             text(' ');
           } else {
             text(' ');
-            if (s.willpower <= 3 || s.likesadist >= 40) {
+            if (s.willpower <= 3 || setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
               text(' ');
               if (s.descroll === 1) {
                 text('Of course, ');
@@ -4685,7 +4765,7 @@ export default function p_ShowerText() {
           text(' You pull out from ');
           show(s.girlnames, '$girlnames');
           html(' mouth and dump your load over her face in a splattering display of humiliation. <br><br>');
-          if (s.willpower <= 5 || s.likesadist >= 30 || s.likeoral >= 60) {
+          if (s.willpower <= 5 || setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 30 || s.likeoral >= 60) {
             text(' ');
             if (s.descroll === 1) {
               text(
@@ -4880,12 +4960,23 @@ export default function p_ShowerText() {
             text('six');
           }
           html(' consecutive squirts. <br><br>');
-          if (s.likeoral >= 50 || s.masterlove >= 60 || s.likesadist >= 30 || s.willpower <= 5) {
+          if (
+            s.likeoral >= 50 ||
+            s.masterlove >= 60 ||
+            setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 30 ||
+            s.willpower <= 5
+          ) {
             text(' ');
             if (s.descroll === 1) {
               text(
                 'She swallows your load without hesitation and licks her lips suggestively at you while standing up. ',
               );
+              if (s.load >= 3) {
+                text(
+                  "The unnatural amount of fluid you're able to produce causes some of it to trail down her chin, however.",
+                );
+              }
+              text(' ');
               if (t.cumaddict === true) {
                 show(s.girlname, '$girlname');
                 text(
@@ -4900,8 +4991,12 @@ export default function p_ShowerText() {
                 'The girl takes your load and maintains your cock over her tongue for a good 15 seconds before you pull it out yourself. ',
               );
               show(s.girlname, '$girlname');
-              text(' swallows the oozing sludge in one gulp after displaying it ');
-              if (s.likesadist >= 30 || s.willpower <= 10) {
+              text(' swallows the ');
+              if (s.load >= 3) {
+                text('massive amount of ');
+              }
+              text('oozing sludge in one gulp after displaying it ');
+              if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 30 || s.willpower <= 10) {
                 text('obediently');
               }
               text(' in her wide-open mouth. ');
@@ -4918,7 +5013,13 @@ export default function p_ShowerText() {
             if (s.descroll === 3) {
               text('Despite a couple of muffled coughs, ');
               show(s.girlname, '$girlname');
-              text(' manages to swallow your entire load. ');
+              text(' manages to swallow your entire load');
+              if (s.load >= 3) {
+                text(
+                  ' - a surprisingly diligent feat, considering the unnatural amount of ejaculatory fluid your prostate produces',
+                );
+              }
+              text('. ');
               if (t.cumaddict !== true && (s.arousal <= 0 || s.likeoral <= 9)) {
                 text('She’s noticeably nauseous but holds back the urge to puke.');
               }
@@ -4930,7 +5031,7 @@ export default function p_ShowerText() {
               s.oralxp += 1;
               html('<br><br>');
               show(s.girlnames, '$girlnames');
-              html(' <strong>Oral experience</strong> has increased! ');
+              html(' <strong>Oral experience (+1)</strong> has increased! ');
             }
             text(' ');
           } else {
@@ -4939,6 +5040,9 @@ export default function p_ShowerText() {
               text(
                 "The girl becomes nauseous as the taste of semen embraces her tongue with a saltiness that she's unable to handle. She spits it out almost immediately and hurries to wipe her mouth from the last remaining drops. ",
               );
+              if (s.load >= 3) {
+                text('The massive amount of semen probably had something to do with her failed attempt.');
+              }
             }
             text(' ');
             if (s.descroll === 2) {
@@ -4963,7 +5067,7 @@ export default function p_ShowerText() {
               s.oralxp += 1;
               html('<br><br>');
               show(s.girlnames, '$girlnames');
-              html(' <strong>Oral experience</strong> has increased! ');
+              html(' <strong>Oral experience (+1)</strong> has increased! ');
             }
             text(' ');
             s.arousal -= 1;

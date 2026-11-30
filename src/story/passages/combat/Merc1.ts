@@ -30,10 +30,13 @@ export default function p_Merc1() {
     html('<div class="combattex"><br><br><br><br></div>');
     el('div', { class: 'cpic' }, () => {
       t.ko = true;
+      t.cposi = 3;
       t.sloty = s.cslot3;
       t.girlid = s.cs3_girlid;
       t.age = s.cs3_age;
       t.sex = s.cs3_sex;
+      t.show1 = s.cs3_mweapon;
+      t.show3 = s.cs3_armor;
       t.trans = s.cs3_transformed;
       t.curhp = s.cs3_health;
       include('FoPic');

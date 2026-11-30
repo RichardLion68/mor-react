@@ -70,7 +70,65 @@ export default function p_Checker() {
     }
     text(' ');
   }
-  text('  ');
+  text(' ');
+  if (s.plimp !== undefined) {
+    text(' ');
+    s.mcsynth = 0;
+    text('  ');
+    if (s.plimp[0] === 1) {
+      s.mcsynth += 3;
+    }
+    text(' ');
+    if (s.plimp[0] === 2) {
+      s.mcsynth += 6;
+    }
+    text(' ');
+    if (s.plimp[0] === 3) {
+      s.mcsynth += 12;
+    }
+    text('  ');
+    if (s.plimp[1] === 1) {
+      s.mcsynth += 4;
+    }
+    text(' ');
+    if (s.plimp[1] === 2) {
+      s.mcsynth += 8;
+    }
+    text(' ');
+    if (s.plimp[1] === 3) {
+      s.mcsynth += 16;
+    }
+    text('  ');
+    if (s.plimp[2] >= 1) {
+      s.mcsynth += 2;
+    }
+    text('  ');
+    if (s.plimp[4] >= 1) {
+      s.mcsynth += 1;
+    }
+    text('  ');
+    if (s.plimp[3] >= 1) {
+      s.mcsynth += 3;
+    }
+    text('  ');
+    if (s.plimp[6] === 1) {
+      s.mcsynth += 8;
+    }
+    text('  ');
+    if (s.plimp[6] === 2) {
+      s.mcsynth += 4;
+    }
+    text('  ');
+    if (s.s3 === 1) {
+      s.mcsynth += 10;
+    }
+    text('  ');
+    if (s.plimp[7] === 1) {
+      s.mcsynth += 18;
+    }
+    text(' ');
+  }
+  text('   ');
   if (s.shamefixer === undefined) {
     text(' ');
     for (t.shame of values(s.npc)) {
@@ -813,6 +871,10 @@ export default function p_Checker() {
     s.ownslaet = 0;
     text(' ');
   }
+  text('  ');
+  if (s.owndualpowerkatana === undefined) {
+    s.owndualpowerkatana = 0;
+  }
   text(' ');
   if (s.nomcap === undefined) {
     text(' ');
@@ -1061,6 +1123,14 @@ export default function p_Checker() {
   text(' ');
   if (s.plimp[1] >= 3) {
     s.mastermaxhealth += 50;
+  }
+  text(' ');
+  if (s.plimp[6] === 2) {
+    s.mastermaxhealth += 15;
+  }
+  text(' ');
+  if (s.mcsynth >= 60) {
+    s.mastermaxhealth += 5;
   }
   text(' ');
   if (s.mctraitmountain >= 100) {

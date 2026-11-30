@@ -1,9 +1,13 @@
 // Migrated from Twine passage "CallPic".
-import { el, hovertip, image, imageLink, s, show, t, text } from '../../api';
+import { el, hovertip, image, imageLink, s, setup, show, t, text } from '../../api';
 
 export const meta = { name: 'CallPic', tags: [] };
 
 export default function p_CallPic() {
+  text('  ');
+  if (t.raanaLaraCallPicOwner === undefined) {
+    t.raanaLaraCallPicOwner = null;
+  }
   text(' ');
   if (t.call === 1) {
     text(' ');
@@ -15,7 +19,7 @@ export default function p_CallPic() {
     text(' ');
     delete s.girlids;
     text(' ');
-    image(s.imgpath + 'AvGen/edu_goodsmall.png');
+    image(setup.raanaLaraPortraitV1691(s.imgpath + 'AvGen/edu_goodsmall.png', t.raanaLaraCallPicOwner));
     text(' ');
   }
   text(' ');
@@ -249,7 +253,7 @@ export default function p_CallPic() {
   text(' ');
   if (t.smallcall !== true && t.vac !== true && t.showsmall !== true && t.smallcall2 !== true) {
     text(' ');
-    image(t.img + 'edu_good.png');
+    image(setup.raanaLaraPortraitV1691(t.img + 'edu_good.png', t.raanaLaraCallPicOwner));
     text(' ');
   }
   text('  ');
@@ -272,10 +276,17 @@ export default function p_CallPic() {
                 text(' ');
               } else {
                 text(' ');
-                imageLink(s.imgpath + '/Av' + t.callid2 + '/edu_goodsmall.png', 'Interact', () => {
-                  s.c_npc = 'av' + t.callid;
-                  s.nodel = true;
-                });
+                imageLink(
+                  setup.raanaLaraPortraitV1691(
+                    s.imgpath + '/Av' + t.callid2 + '/edu_goodsmall.png',
+                    t.raanaLaraCallPicOwner,
+                  ),
+                  'Interact',
+                  () => {
+                    s.c_npc = 'av' + t.callid;
+                    s.nodel = true;
+                  },
+                );
                 text(' ');
               }
             });
@@ -290,7 +301,12 @@ export default function p_CallPic() {
             text(' ');
           } else {
             text(' ');
-            image(s.imgpath + '/Av' + t.callid2 + '/edu_goodsmall.png');
+            image(
+              setup.raanaLaraPortraitV1691(
+                s.imgpath + '/Av' + t.callid2 + '/edu_goodsmall.png',
+                t.raanaLaraCallPicOwner,
+              ),
+            );
             text(' ');
           }
         });
@@ -315,10 +331,17 @@ export default function p_CallPic() {
                 text(' ');
               } else {
                 text(' ');
-                imageLink(s.imgpath + 'AvRan/Av' + t.callid2 + '/edu_goodsmall.png', 'Interact', () => {
-                  s.c_npc = 'av' + t.callid;
-                  s.nodel = true;
-                });
+                imageLink(
+                  setup.raanaLaraPortraitV1691(
+                    s.imgpath + 'AvRan/Av' + t.callid2 + '/edu_goodsmall.png',
+                    t.raanaLaraCallPicOwner,
+                  ),
+                  'Interact',
+                  () => {
+                    s.c_npc = 'av' + t.callid;
+                    s.nodel = true;
+                  },
+                );
                 text(' ');
               }
             });
@@ -333,7 +356,12 @@ export default function p_CallPic() {
             text(' ');
           } else {
             text(' ');
-            image(s.imgpath + 'AvRan/Av' + t.callid2 + '/edu_goodsmall.png');
+            image(
+              setup.raanaLaraPortraitV1691(
+                s.imgpath + 'AvRan/Av' + t.callid2 + '/edu_goodsmall.png',
+                t.raanaLaraCallPicOwner,
+              ),
+            );
             text(' ');
           }
         });
@@ -353,7 +381,9 @@ export default function p_CallPic() {
         text(' ');
       } else {
         text(' ');
-        image(s.imgpath + '/Av' + t.callid + '/edu_goodsmall.png');
+        image(
+          setup.raanaLaraPortraitV1691(s.imgpath + '/Av' + t.callid + '/edu_goodsmall.png', t.raanaLaraCallPicOwner),
+        );
         text(' ');
       }
       text(' ');
@@ -367,7 +397,12 @@ export default function p_CallPic() {
         text(' ');
       } else {
         text(' ');
-        image(s.imgpath + 'AvRan/Av' + t.callid + '/edu_goodsmall.png');
+        image(
+          setup.raanaLaraPortraitV1691(
+            s.imgpath + 'AvRan/Av' + t.callid + '/edu_goodsmall.png',
+            t.raanaLaraCallPicOwner,
+          ),
+        );
         text(' ');
       }
       text(' ');

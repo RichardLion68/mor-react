@@ -1,5 +1,5 @@
 // Migrated from Twine passage "Rooms" (tags: nobr).
-import { continueLoop, either, loop, random, s, t, text, values } from '../../api';
+import { continueLoop, either, loop, random, s, setup, t, text, values } from '../../api';
 
 export const meta = { name: 'Rooms', tags: ['nobr'] };
 
@@ -11,8 +11,11 @@ export default function p_Rooms() {
   }
   delete t.room;
   delete t.roomsexok;
+  delete t.raanaMhDormRelations;
+  t.raanaRelationKey = t.npc.sleep;
   if (t.npc.sleep === 1) {
     s.bedgirls += 1;
+    s.bedgirlav = t.npc.girlid;
   }
   if (t.npc.sleep >= 11 && t.npc.sleep <= 19) {
     text(' ');
@@ -50,6 +53,17 @@ export default function p_Rooms() {
   if (t.npc.sleep === 19) {
     t.room = s.mch.room9;
   }
+  if (t.npc.dayblock === 703 && s.manout !== undefined && s.manout.built === 1 && s.manout.dormrelations === 1) {
+    text(' ');
+    t.raanaMhDormRelations = true;
+    text(' ');
+    t.raanaRelationKey = 70;
+    text(' ');
+    t.roomsexok = true;
+    text(' ');
+    t.room = { setting2: 1, level: 0, furn2: 0, furn4: 0, occ: 99 };
+    text(' ');
+  }
   if (t.npc.status === 5 && t.npc.traitnobi >= 75 && t.indorms === true) {
     text(' ');
     if (t.npc.masterlove >= 24) {
@@ -62,34 +76,20 @@ export default function p_Rooms() {
     text(' ');
   }
   if (t.room !== undefined && t.npc.bondage <= 0 && t.npc.state >= 1) {
-    text('  ');
-    if (t.npc.status === 5 && t.npc.traitnobi >= 75) {
-      text(' ');
-      if (t.room.level <= 1 && t.npc.masterlove >= 23) {
+    text(' ');
+    if (t.raanaMhDormRelations !== true) {
+      text('  ');
+      if (t.npc.status === 5 && t.npc.traitnobi >= 75) {
         text(' ');
-        t.npc.masterlove -= 2;
-        text(' ');
-      }
-      text(' ');
-    } else {
-      text(' ');
-      if (s.diff <= 2) {
-        text(' ');
-        if (t.room.level >= 1) {
-          t.npc.happiness += 1;
-        }
-        text(' ');
-        if (t.room.level >= 2) {
-          t.npc.happiness += 1;
-        }
-        text(' ');
-        if (t.room.furn2 >= 1) {
-          t.npc.happiness += 1;
+        if (t.room.level <= 1 && t.npc.masterlove >= 23) {
+          text(' ');
+          t.npc.masterlove -= 2;
+          text(' ');
         }
         text(' ');
       } else {
         text(' ');
-        if (t.npc.happiness <= 59) {
+        if (s.diff <= 2) {
           text(' ');
           if (t.room.level >= 1) {
             t.npc.happiness += 1;
@@ -103,60 +103,93 @@ export default function p_Rooms() {
             t.npc.happiness += 1;
           }
           text(' ');
+        } else {
+          text(' ');
+          if (t.npc.happiness <= 59) {
+            text(' ');
+            if (t.room.level >= 1) {
+              t.npc.happiness += 1;
+            }
+            text(' ');
+            if (t.room.level >= 2) {
+              t.npc.happiness += 1;
+            }
+            text(' ');
+            if (t.room.furn2 >= 1) {
+              t.npc.happiness += 1;
+            }
+            text(' ');
+          }
+          text(' ');
         }
         text(' ');
+      }
+      text('   ');
+      if (t.room.furn4 >= 1) {
+        text(' ');
+        if (t.room.furn4 >= 2) {
+          t.wisroll /= 2;
+        }
+        text(' ');
+        if (t.npc.traittrad >= 51) {
+          t.wisroll /= 5;
+        }
+        text(' ');
+        if (t.wisroll <= 1) {
+          text(' ');
+          t.eduroll = random(1, 4);
+          text(' ');
+          if (
+            setup.raanaTeenGrowthAttemptV1608(t.npc, 'int', t.eduroll === 1 && t.npc.int <= 99, true, t.npc.int, 100)
+          ) {
+            t.npc.int += 1;
+          }
+          text(' ');
+          if (
+            setup.raanaTeenGrowthAttemptV1608(t.npc, 'aca', t.eduroll === 2 && t.npc.aca < 100, true, t.npc.aca, 100)
+          ) {
+            t.npc.aca += 1;
+          }
+          text(' ');
+          if (
+            setup.raanaTeenGrowthAttemptV1608(t.npc, 'tech', t.eduroll === 3 && t.npc.tech < 100, true, t.npc.tech, 100)
+          ) {
+            t.npc.tech += 1;
+          }
+          text(' ');
+          if (
+            setup.raanaTeenGrowthAttemptV1608(
+              t.npc,
+              'admin',
+              t.eduroll === 4 && t.npc.admin < 100,
+              true,
+              t.npc.admin,
+              100,
+            )
+          ) {
+            t.npc.admin += 1;
+          }
+          text(' ');
+        }
+        text(' ');
+      }
+      text('    ');
+      if (
+        t.room.level >= 1 &&
+        t.npc.status <= 3 &&
+        t.npc.masterlove <= 49 &&
+        t.npc.scarefactor <= 1 &&
+        t.room.occ <= 4 &&
+        t.npc.ostatus !== 5 &&
+        t.npc.traitnobility !== 100 &&
+        t.npc.dayblock !== 25 &&
+        t.npc.dayblock !== 26
+      ) {
+        t.npc.masterlove += 1;
       }
       text(' ');
     }
     text('   ');
-    if (t.room.furn4 >= 1) {
-      text(' ');
-      if (t.room.furn4 >= 2) {
-        t.wisroll /= 2;
-      }
-      text(' ');
-      if (t.npc.traittrad >= 51) {
-        t.wisroll /= 5;
-      }
-      text(' ');
-      if (t.wisroll <= 1) {
-        text(' ');
-        t.eduroll = random(1, 4);
-        text(' ');
-        if (t.eduroll === 1 && t.npc.int <= 99) {
-          t.npc.int += 1;
-        }
-        text(' ');
-        if (t.eduroll === 2 && t.npc.aca <= 99) {
-          t.npc.aca += 1;
-        }
-        text(' ');
-        if (t.eduroll === 3 && t.npc.tech <= 99) {
-          t.npc.tech += 1;
-        }
-        text(' ');
-        if (t.eduroll === 4 && t.npc.admin <= 99) {
-          t.npc.admin += 1;
-        }
-        text(' ');
-      }
-      text(' ');
-    }
-    text('    ');
-    if (
-      t.room.level >= 1 &&
-      t.npc.status <= 3 &&
-      t.npc.masterlove <= 49 &&
-      t.npc.scarefactor <= 1 &&
-      t.room.occ <= 4 &&
-      t.npc.ostatus !== 5 &&
-      t.npc.traitnobility !== 100 &&
-      t.npc.dayblock !== 25 &&
-      t.npc.dayblock !== 26
-    ) {
-      t.npc.masterlove += 1;
-    }
-    text('  ');
     delete s.useonce;
     text(' ');
     delete t.inisex;
@@ -179,9 +212,9 @@ export default function p_Rooms() {
       t.chhh = t.npc.girlname;
     }
     text('  ');
-    if (t.room.setting2 >= 1 && t.npc.sleep in t.roommates) {
+    if (t.room.setting2 >= 1 && t.raanaRelationKey in t.roommates) {
       text(' ');
-      loop(values(t.roommates[t.npc.sleep]), (v) => {
+      loop(values(t.roommates[t.raanaRelationKey]), (v) => {
         t.roomsex = v;
         text('  ');
         if (t.roomsex.girlid == t.npc.girlid) {
@@ -189,44 +222,48 @@ export default function p_Rooms() {
           continueLoop();
           text(' ');
         }
-        text('   ');
-        if (t.npc.girlid === 17) {
-          text(' ');
-          if (t.roomsex.sleep === t.npc.sleep && t.roomsex.girlid === 209) {
-            text(' ');
-            t.roomsex.happiness += 1;
-            text(' ');
-            t.npc.happiness += 1;
-            text(' ');
-            if (t.roomsex.masterlove > t.npc.masterlove + 20) {
-              t.npc.masterlove += 1;
-            }
-            text(' ');
-            if (t.npc.masterlove > t.roomsex.masterlove + 20) {
-              t.roomsex.masterlove += 1;
-            }
-            text(' ');
-          }
-          text(' ');
-        }
         text('  ');
-        if (
-          t.npc.traitbrat >= 51 &&
-          t.roomsex.traitbrat >= 1 &&
-          t.npc.sleep === t.roomsex.sleep &&
-          t.npc.actnpc !== t.roomsex.actnpc
-        ) {
-          text(' ');
-          t.testy1 = t.npc.girlname;
-          text(' ');
-          t.testy2 = t.roomsex.girlname;
-          text(' ');
-          if (t.npc.tempstamina >= 5) {
-            t.npc.tempstamina -= 2;
+        if (t.raanaMhDormRelations !== true) {
+          text('  ');
+          if (t.npc.girlid === 17) {
+            text(' ');
+            if (t.roomsex.sleep === t.npc.sleep && t.roomsex.girlid === 209) {
+              text(' ');
+              t.roomsex.happiness += 1;
+              text(' ');
+              t.npc.happiness += 1;
+              text(' ');
+              if (t.roomsex.masterlove > t.npc.masterlove + 20) {
+                t.npc.masterlove += 1;
+              }
+              text(' ');
+              if (t.npc.masterlove > t.roomsex.masterlove + 20) {
+                t.roomsex.masterlove += 1;
+              }
+              text(' ');
+            }
+            text(' ');
           }
-          text(' ');
-          if (t.roomsex.tempstamina >= 5) {
-            t.roomsex.tempstamina -= 2;
+          text('  ');
+          if (
+            t.npc.traitbrat >= 51 &&
+            t.roomsex.traitbrat >= 1 &&
+            t.npc.sleep === t.roomsex.sleep &&
+            t.npc.actnpc !== t.roomsex.actnpc
+          ) {
+            text(' ');
+            t.testy1 = t.npc.girlname;
+            text(' ');
+            t.testy2 = t.roomsex.girlname;
+            text(' ');
+            if (t.npc.tempstamina >= 5) {
+              t.npc.tempstamina -= 2;
+            }
+            text(' ');
+            if (t.roomsex.tempstamina >= 5) {
+              t.roomsex.tempstamina -= 2;
+            }
+            text(' ');
           }
           text(' ');
         }
@@ -234,7 +271,7 @@ export default function p_Rooms() {
         if (
           t.inisex === true &&
           t.roomsexok === true &&
-          t.npc.sleep === t.roomsex.sleep &&
+          (t.raanaMhDormRelations === true || t.npc.sleep === t.roomsex.sleep) &&
           t.roomsex.sex === 0 &&
           s.useonce === undefined &&
           t.roomsex.beauty >= 30 &&
@@ -343,6 +380,16 @@ export default function p_Rooms() {
           text(' ');
           if (t.roomsex.girlid === 100) {
             t.checc2 = t.goodsex;
+          }
+          text('  ');
+          if (t.roomsex.girlid === 138 && t.npc.girlid === 26 && t.roomsex.willpower >= 30) {
+            t.checkmaians = true;
+            t.sexgo -= 15;
+          }
+          text('  ');
+          if (t.roomsex.girlid === 138 && t.npc.girlid === 26 && t.roomsex.willpower <= 29 && t.npc.kind <= 59) {
+            t.checkmaians2 = true;
+            t.goodsex -= 15;
           }
           text(' ');
           if (t.roomsex.age >= t.npc.age - 10 && t.roomsex.age <= t.npc.age + 10 && t.roomsex.traitdaddy <= 0) {
@@ -572,8 +619,8 @@ export default function p_Rooms() {
           if (t.npc.girlid === 218 && t.roomsex.girlid === 217) {
             t.sexgo -= 9999;
           }
-          text(' ');
-          if (t.npc.mychild === true && t.roomsex.mychild === true) {
+          text('  ');
+          if (setup.raanaDirectParentPairV14(t.npc, t.roomsex)) {
             t.sexgo -= 9999;
           }
           text('  ');
@@ -611,7 +658,58 @@ export default function p_Rooms() {
           }
           text('  ');
           if (t.sexgo >= 1) {
+            text('  ');
+            t.raanaVeraRoomLead = null;
             text(' ');
+            t.raanaVeraRoomOther = null;
+            text(' ');
+            if (t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+              text('     ');
+              t.raanaVeraRoomLead = t.npc;
+              text('     ');
+              t.raanaVeraRoomOther = t.roomsex;
+              text(' ');
+            } else if (t.roomsex.raanaVeraKestrel === true && t.roomsex.raanaEvilBitch === true) {
+              text('     ');
+              t.raanaVeraRoomLead = t.roomsex;
+              text('     ');
+              t.raanaVeraRoomOther = t.npc;
+              text(' ');
+            }
+            text(' ');
+            if (
+              t.raanaVeraRoomLead !== null &&
+              t.raanaVeraRoomOther !== null &&
+              t.raanaVeraRoomLead.sleep >= 11 &&
+              t.raanaVeraRoomLead.sleep <= 19 &&
+              t.raanaVeraRoomOther.sleep === t.raanaVeraRoomLead.sleep
+            ) {
+              text('     ');
+              if (
+                t.raanaVeraRoomLead.age >= 18 &&
+                t.raanaVeraRoomOther.age >= 18 &&
+                t.raanaVeraRoomOther.willpower < t.raanaVeraRoomLead.willpower
+              ) {
+                text('         ');
+                if (
+                  t.raanaVeraRoomOther.likesadist <= 50 ||
+                  !(t.raanaVeraRoomOther.traitsub >= 50 || t.raanaVeraRoomOther.traitpain >= 75)
+                ) {
+                  text('             ');
+                  if (random(1, 100) <= 20) {
+                    t.raanaVeraRoomOther.happiness = Math.max(-15, t.raanaVeraRoomOther.happiness - 1);
+                  }
+                  text('             ');
+                  if (random(1, 100) <= 20) {
+                    t.raanaVeraRoomOther.masterlove = Math.max(-15, t.raanaVeraRoomOther.masterlove - 1);
+                  }
+                  text('         ');
+                }
+                text('     ');
+              }
+              text(' ');
+            }
+            text('  ');
             t.roomsex.relonce = true;
             text('   ');
             if (t.npc.beauty <= 29) {
@@ -691,7 +789,16 @@ export default function p_Rooms() {
                 t.roomsex.lesbian += 1;
               }
               text(' ');
-              if (t.lossroll >= 5 && t.goodsex >= 4 && t.npc.lesbian <= 69) {
+              if (
+                setup.raanaTeenGrowthAttemptV1608(
+                  t.npc,
+                  'lesbian',
+                  t.lossroll >= 5 && t.goodsex >= 4 && t.npc.lesbian <= 69,
+                  t.goodsex >= 4,
+                  t.npc.lesbian,
+                  70,
+                )
+              ) {
                 t.npc.lesbian += 1;
               }
               text(' ');
@@ -707,7 +814,16 @@ export default function p_Rooms() {
                 text(' ');
               }
               text('  ');
-              if (t.lossroll <= 1 && s.weatherroll <= 1 && t.roomsex.lesbian <= 29) {
+              if (
+                setup.raanaTeenGrowthAttemptV1608(
+                  t.roomsex,
+                  'lesbian',
+                  t.lossroll <= 1 && s.weatherroll <= 1 && t.roomsex.lesbian <= 29,
+                  true,
+                  t.roomsex.lesbian,
+                  30,
+                )
+              ) {
                 t.roomsex.lesbian += 1;
               }
               text(' ');
@@ -725,7 +841,16 @@ export default function p_Rooms() {
                 }
               }
               text(' ');
-              if (s.lossroll >= 4 && (t.roomsex.belted <= 0 || t.roomsex.belted === undefined)) {
+              if (
+                setup.raanaTeenGrowthAttemptV1608(
+                  t.roomsex,
+                  'pussyxp',
+                  s.lossroll >= 4 && (t.roomsex.belted <= 0 || t.roomsex.belted === undefined),
+                  t.roomsex.belted <= 0 || t.roomsex.belted === undefined,
+                  t.roomsex.pussyxp,
+                  1000000,
+                )
+              ) {
                 t.roomsex.pussywear += random(1, 14);
                 t.roomsex.virgin = false;
                 if (t.roomsex.pussyxp <= 79) {
@@ -734,6 +859,47 @@ export default function p_Rooms() {
                 if (t.roomsex.stamina >= 10) {
                   t.roomsex.tempstamina -= random(1, 8);
                 }
+              }
+              text('   ');
+              if (
+                s.lossroll >= 4 &&
+                (t.roomsex.belted <= 0 || t.roomsex.belted === undefined) &&
+                t.lesbsex === undefined &&
+                t.npc.sex === 1 &&
+                t.roomsex.sex === 0 &&
+                t.npc.age >= 18 &&
+                t.roomsex.age >= 18 &&
+                t.roomsex.pregnant <= 0 &&
+                t.roomsex.lube !== true &&
+                setup.raanaExpandedEnabledV1677('children')
+              ) {
+                text(' ');
+                t.raanaConceptionChanceV16141 = setup.raanaNpcConceptionChanceV16141(t.roomsex);
+                text(' ');
+                if (t.raanaConceptionChanceV16141 > 0 && random(1, 10000) <= t.raanaConceptionChanceV16141 * 100) {
+                  text(' ');
+                  t.roomsex.raanaPregnancyFatherLockedRef = setup.raanaNpcRefV14(t.npc);
+                  text(' ');
+                  t.roomsex.raanaPregnancyFatherLockedName = t.npc.girlname;
+                  text(' ');
+                  t.roomsex.raanaPregnancyFatherLockedSnapshot = setup.raanaSnapshotParentV14(t.npc);
+                  text(' ');
+                  t.roomsex.raanaPregnancyFatherLockedSnapshot.raanaLineageId = t.roomsex.raanaPregnancyFatherLockedRef;
+                  text(' ');
+                  t.roomsex.raanaPregnancyFatherRef = undefined;
+                  text(' ');
+                  t.roomsex.raanaPregnancyFatherName = undefined;
+                  text(' ');
+                  t.roomsex.raanaPregnancyFatherSnapshot = undefined;
+                  text(' ');
+                  t.roomsex.pregnant = 1;
+                  text(' ');
+                  t.roomsex.raanaNpcConceptionDayV16141 = s.days;
+                  text(' ');
+                  s.childevent = t.roomsex.girlname;
+                  text(' ');
+                }
+                text(' ');
               }
               text(' ');
               if (t.npc.traitpure <= 24 && t.roomsex.willpower < t.npc.willpower) {
@@ -782,10 +948,17 @@ export default function p_Rooms() {
             }
             text('  ');
             if (
-              t.goodsex >= 3 &&
-              s.lossroll <= 3 &&
-              t.roomsex.likesadist <= 79 &&
-              (t.npc.likesadist >= 60 || t.npc.traitperv >= 51)
+              setup.raanaTeenGrowthAttemptV1608(
+                t.roomsex,
+                'likesadist',
+                t.goodsex >= 3 &&
+                  s.lossroll <= 3 &&
+                  t.roomsex.likesadist <= 79 &&
+                  (t.npc.likesadist >= 60 || t.npc.traitperv >= 51),
+                t.goodsex >= 3 && (t.npc.likesadist >= 60 || t.npc.traitperv >= 51),
+                t.roomsex.likesadist,
+                80,
+              )
             ) {
               t.roomsex.likesadist += 1;
             }
@@ -1090,15 +1263,42 @@ export default function p_Rooms() {
       t.npc.happiness += 1;
     }
     text(' ');
-    if (s.mch.dorms.furn4 >= 3 && t.npc.tech <= 59 && t.wisroll === 1) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'tech',
+        s.mch.dorms.furn4 >= 3 && t.npc.tech < 60 && t.wisroll === 1,
+        s.mch.dorms.furn4 >= 3,
+        t.npc.tech,
+        60,
+      )
+    ) {
       t.npc.tech += 1;
     }
     text(' ');
-    if (s.mch.dorms.furn4 >= 3 && t.npc.aca <= 59 && t.wisroll === 2) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'aca',
+        s.mch.dorms.furn4 >= 3 && t.npc.aca < 60 && t.wisroll === 2,
+        s.mch.dorms.furn4 >= 3,
+        t.npc.aca,
+        60,
+      )
+    ) {
       t.npc.aca += 1;
     }
     text(' ');
-    if (s.mch.dorms.furn4 >= 3 && t.npc.int <= 59 && t.wisroll === 3) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'int',
+        s.mch.dorms.furn4 >= 3 && t.npc.int <= 59 && t.wisroll === 3,
+        s.mch.dorms.furn4 >= 3,
+        t.npc.int,
+        60,
+      )
+    ) {
       t.npc.int += 1;
     }
     text(' ');
@@ -1267,11 +1467,22 @@ export default function p_Rooms() {
       t.wisroll2 += 100;
     }
     text(' ');
-    if (t.npc.aca <= 99 && t.acalib >= t.wisroll2) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(t.npc, 'aca', t.npc.aca < 100 && t.acalib >= t.wisroll2, true, t.npc.aca, 100)
+    ) {
       t.npc.aca += 1;
     }
     text(' ');
-    if (t.npc.tech <= 99 && t.techlib >= t.wisroll2) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'tech',
+        t.npc.tech < 100 && t.techlib >= t.wisroll2,
+        true,
+        t.npc.tech,
+        100,
+      )
+    ) {
       t.npc.tech += 1;
     }
     text(' ');
@@ -1304,13 +1515,24 @@ export default function p_Rooms() {
   if (t.npc.traitmental >= 60) {
     t.wisroll2 += 100;
   }
-  if (t.npc.aca <= 99 && t.edu >= t.wisroll2) {
+  if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'aca', t.npc.aca < 100 && t.edu >= t.wisroll2, true, t.npc.aca, 100)) {
     t.npc.aca += 1;
   }
-  if (t.npc.tech <= 99 && t.edu >= t.wisroll2) {
+  if (
+    setup.raanaTeenGrowthAttemptV1608(t.npc, 'tech', t.npc.tech < 100 && t.edu >= t.wisroll2, true, t.npc.tech, 100)
+  ) {
     t.npc.tech += 1;
   }
-  if (t.npc.admin <= 99 && t.edu >= t.wisroll2) {
+  if (
+    setup.raanaTeenGrowthAttemptV1608(
+      t.npc,
+      'admin',
+      t.npc.admin < 100 && t.edu + setup.raanaNinaRoleBonusV1638(t.npc, 'admin') >= t.wisroll2,
+      true,
+      t.npc.admin,
+      100,
+    )
+  ) {
     t.npc.admin += 1;
   }
   if (t.npc.bondage >= 10) {

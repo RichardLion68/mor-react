@@ -43,6 +43,24 @@ export default function p_CombatRoom() {
           }
           text(' ');
           include('LoadFollow');
+          if (s.combat === 49) {
+            text(' ');
+            s.cslot1 = -1;
+            s.cslot2 = -1;
+            s.cslot3 = -1;
+            s.cslot4 = -1;
+            text(' ');
+            s.cs1_state = 0;
+            s.cs2_state = 0;
+            s.cs3_state = 0;
+            s.cs4_state = 0;
+            text('  ');
+            s.cs1_pos = 0;
+            s.cs2_pos = 0;
+            s.cs3_pos = 0;
+            s.cs4_pos = 0;
+            text(' ');
+          }
           if (s.comcho === undefined) {
             s.comcho = 1;
           }
@@ -55,7 +73,7 @@ export default function p_CombatRoom() {
               s.cs1_posb = 1;
             }
             text(' ');
-          } else {
+          } else if (s.combat !== 49) {
             text(' ');
             s.cs1_posb = 0;
             text(' ');
@@ -69,7 +87,7 @@ export default function p_CombatRoom() {
               s.cs2_posb = 1;
             }
             text(' ');
-          } else {
+          } else if (s.combat !== 49) {
             text(' ');
             s.cs2_posb = 0;
             text(' ');
@@ -83,7 +101,7 @@ export default function p_CombatRoom() {
               s.cs3_posb = 1;
             }
             text(' ');
-          } else {
+          } else if (s.combat !== 49) {
             text(' ');
             s.cs3_posb = 0;
             text(' ');
@@ -97,7 +115,7 @@ export default function p_CombatRoom() {
               s.cs4_posb = 1;
             }
             text(' ');
-          } else {
+          } else if (s.combat !== 49) {
             text(' ');
             s.cs4_posb = 0;
             text(' ');
@@ -162,6 +180,12 @@ export default function p_CombatRoom() {
           if (s.combat === 41) {
             s.HEAD = 'THE WAREHOUSE';
           }
+          if (s.combat >= 44 && s.combat <= 49) {
+            s.HEAD = 'REDHAVEN';
+          }
+          if (s.combat === 43) {
+            s.HEAD = 'AMBUSH!';
+          }
           if (s.combat >= 51 && s.combat <= 54) {
             s.HEAD = 'A STARRY FIGHT-NIGHT';
           }
@@ -186,7 +210,7 @@ export default function p_CombatRoom() {
           if (s.combat >= 80 && s.combat <= 89) {
             s.HEAD = 'WATERY EYES';
           }
-          if (s.combat >= 90 && s.combat <= 94) {
+          if (s.combat >= 90 && s.combat <= 91) {
             s.HEAD = 'THE DOCKS';
           }
           if (s.combat >= 95 && s.combat <= 104) {
@@ -273,6 +297,9 @@ export default function p_CombatRoom() {
           el('div', { class: 'headsign' }, () => {
             show(s.HEAD, '$HEAD');
           });
+          if (s.combat >= 92 && s.combat <= 94) {
+            s.HEAD = 'URBAN TITAN HIDEOUT';
+          }
           include('CombatDefine');
           text(' ');
           if (s.amb === true) {
@@ -741,7 +768,7 @@ export default function p_CombatRoom() {
                       text(' ');
                     } else {
                       text(' ');
-                      image(s.imgpath + '' + t.dir + '/troop.png');
+                      image(setup.raanaLaraTroopV16102(s.imgpath + '' + t.dir + '/troop.png', s.cs1_actnpc));
                       text(' ');
                     }
                     text(' ');
@@ -781,7 +808,7 @@ export default function p_CombatRoom() {
                       text(' ');
                     } else {
                       text(' ');
-                      image(s.imgpath + '' + t.dir + '/troop.png');
+                      image(setup.raanaLaraTroopV16102(s.imgpath + '' + t.dir + '/troop.png', s.cs2_actnpc));
                       text(' ');
                     }
                     text(' ');
@@ -821,7 +848,7 @@ export default function p_CombatRoom() {
                       text(' ');
                     } else {
                       text(' ');
-                      image(s.imgpath + '' + t.dir + '/troop.png');
+                      image(setup.raanaLaraTroopV16102(s.imgpath + '' + t.dir + '/troop.png', s.cs3_actnpc));
                       text(' ');
                     }
                     text(' ');
@@ -861,7 +888,7 @@ export default function p_CombatRoom() {
                       text(' ');
                     } else {
                       text(' ');
-                      image(s.imgpath + '' + t.dir + '/troop.png');
+                      image(setup.raanaLaraTroopV16102(s.imgpath + '' + t.dir + '/troop.png', s.cs4_actnpc));
                       text(' ');
                     }
                     text(' ');
@@ -1000,7 +1027,37 @@ export default function p_CombatRoom() {
           });
           el('div', { class: 'alt2' }, () => {
             include('OptionsOther');
-            text('  ');
+            text('   ');
+            if (s.combat === 43 && s.raanaAmbushStealthSuccess === true) {
+              text(' ');
+              action('Withdraw', () => {
+                text(' ');
+                t.raanaOrigin = s.raanaAmbushOrigin;
+                text(' ');
+                if (t.raanaOrigin === undefined) {
+                  t.raanaOrigin = s.raanaAmbushDestination;
+                }
+                text(' ');
+                s.wopos = s.raanaAmbushOriginWopos;
+                text(' ');
+                s.raanaAmbushBypass = true;
+                text(' ');
+                delete s.raanaAmbushActive;
+                text(' ');
+                delete s.amb;
+                text(' ');
+                s.combat = 0;
+                text(' ');
+                s.music = 1;
+                text(' ');
+                s.break = true;
+                text(' ');
+                goto(t.raanaOrigin);
+                text(' ');
+              });
+              text(' ');
+            }
+            text(' ');
             if (s.combat === 5 || s.combat === 18 || s.combat === 13 || s.combat === 19) {
               link('Withdraw', 'Red');
             }
@@ -1059,8 +1116,12 @@ export default function p_CombatRoom() {
               });
             }
             text(' ');
-            if (s.combat >= 90 && s.combat <= 94) {
+            if (s.combat >= 90 && s.combat <= 91) {
               link('Pull back', 'Docks');
+            }
+            text(' ');
+            if (s.combat >= 92 && s.combat <= 94) {
+              link('Pull back', 'RaanaLaraRedhavenV1697');
             }
             text(' ');
             if (s.combat >= 95 && s.combat <= 104 && s.combat !== 101) {
@@ -1399,6 +1460,29 @@ export default function p_CombatRoom() {
                             });
                           } else {
                             print(setup.formatNumber(s.a9mm));
+                            text('.');
+                          }
+                        });
+                      });
+                      html('<br>');
+                    }
+                    text(' ');
+                    if (t.am.weapon === 'shotgun') {
+                      el('div', { class: 'row' }, () => {
+                        el('div', { class: 'resholderbig0h' }, () => {
+                          el('strong', {}, () => {
+                            show(t.am.girlname, '_am.girlname');
+                            text(' (12g Shotgun):');
+                          });
+                        });
+                        el('div', { class: 'resholder0h left' }, () => {
+                          if (s.a12g <= 9) {
+                            el('div', { class: 'red' }, () => {
+                              show(s.a12g, '$a12g');
+                              text(' (low)!');
+                            });
+                          } else {
+                            print(setup.formatNumber(s.a12g));
                             text('.');
                           }
                         });

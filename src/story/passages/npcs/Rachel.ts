@@ -60,7 +60,7 @@ export default function p_Rachel() {
   text(' ');
   s.health = 40;
   text(' ');
-  s.beauty = 60;
+  s.beauty = 70;
   text(' ');
   s.charisma = 70;
   text(' ');

@@ -42,6 +42,11 @@ export default function p_Conclude() {
       s.rannpc = random(100, 212);
     }
     text(' ');
+    if (s.state === 0) {
+      s.rannpc = 0;
+      s.eventroll66 = 11;
+    }
+    text(' ');
     s.pollroll = random(1, 120);
     text(' ');
     s.randesc = random(1, 4);

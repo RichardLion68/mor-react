@@ -251,6 +251,10 @@ export default function p_AnalVirginEngine() {
       text(' ');
       s.analwear += 2;
       text(' ');
+      if (s.cock >= 4) {
+        s.analwear += 3;
+      }
+      text(' ');
     }
     text(' ');
   }
@@ -268,6 +272,17 @@ export default function p_AnalVirginEngine() {
     s.chance = s.fuckskill;
     text(' ');
     s.chance -= s.skillroll;
+    text('  ');
+    if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+      text(' ');
+      if (s.masterwill < t.npc.willpower) {
+        s.chance -= 100;
+        text(' ');
+      } else if (s.masterwill < t.npc.willpower + 40) {
+        s.chance -= 30;
+        text(' ');
+      }
+    }
     text(' ');
     if (s.mastercharm <= 20) {
       s.chance -= 10;
@@ -384,6 +399,10 @@ export default function p_AnalVirginEngine() {
     if (s.skillroll === 120) {
       s.chance -= 60;
     }
+    text(' ');
+    if (s.cock >= 4) {
+      s.chance -= 25;
+    }
     text('  ');
     if (s.action2 !== true || s.likesadist >= 60) {
       text(' ');
@@ -426,6 +445,10 @@ export default function p_AnalVirginEngine() {
       s.arousal += 1;
       text(' ');
       s.descroll2 += 1;
+      text(' ');
+      if (s.cock >= 4) {
+        s.arousal += 1;
+      }
       text(' ');
     }
     text(' ');
@@ -734,6 +757,10 @@ export default function p_AnalVirginEngine() {
       text(' ');
       s.happiness -= 1;
       text(' ');
+      if (s.cock >= 4) {
+        s.analwear += 3;
+      }
+      text(' ');
     }
     text(' ');
     if (s.arousal >= -7 && s.arousal <= -4) {
@@ -857,6 +884,10 @@ export default function p_AnalVirginEngine() {
       s.likeanal -= 2;
       text(' ');
       s.happiness -= 1;
+      text(' ');
+      if (s.cock >= 3) {
+        s.analwear += 2;
+      }
       text(' ');
     }
     text(' ');

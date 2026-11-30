@@ -1,5 +1,5 @@
 // Migrated from Twine passage "SeduceText2".
-import { el, html, include, s, show, t, text } from '../../api';
+import { el, html, include, s, setup, show, t, text } from '../../api';
 
 export const meta = { name: 'SeduceText2', tags: [] };
 
@@ -88,7 +88,7 @@ export default function p_SeduceText2() {
       text(' legs and give her buttocks some much-needed stimulation. ');
     }
     html('<br><br>');
-    if (s.willpower <= 0 || s.likesadist >= 40) {
+    if (s.willpower <= 0 || setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
       text(' ');
       if (s.massageround === 0) {
         text(' ');
@@ -174,7 +174,7 @@ export default function p_SeduceText2() {
           text(' ');
           el('em', {}, () => {
             text(' ');
-            if (s.likesadist <= 39) {
+            if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
               text(' ');
               if (s.descroll2 === 1) {
                 text('M… Master, I… Maybe I should do something for you instead?');
@@ -210,7 +210,7 @@ export default function p_SeduceText2() {
               text(' ');
             }
             text(' ');
-            if (s.likesadist >= 40) {
+            if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
               text(' ');
               if (s.descroll2 === 1) {
                 text(
@@ -258,7 +258,7 @@ export default function p_SeduceText2() {
       text(' ');
     }
     text(' ');
-    if (s.chance <= 0 && s.willpower >= 1 && s.likesadist <= 39) {
+    if (s.chance <= 0 && s.willpower >= 1 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
       text(' ');
       if (s.willpower <= 39 || s.masterlove >= 40) {
         text(' ');
@@ -387,7 +387,12 @@ export default function p_SeduceText2() {
       text(' ');
     }
     text(' ');
-    if (s.chance <= 0 && s.willpower >= 40 && s.masterlove <= 39 && s.likesadist <= 39) {
+    if (
+      s.chance <= 0 &&
+      s.willpower >= 40 &&
+      s.masterlove <= 39 &&
+      setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39
+    ) {
       text(' ');
       if (s.massageround === 0) {
         text(' ');
@@ -474,7 +479,7 @@ export default function p_SeduceText2() {
       text(' ');
     }
     text(' ');
-    if (s.chance >= 1 && s.willpower >= 1 && s.likesadist <= 39) {
+    if (s.chance >= 1 && s.willpower >= 1 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
       text(' ');
       if (s.massageround === 0) {
         text(' ');
@@ -789,7 +794,7 @@ export default function p_SeduceText2() {
       text('. ');
     }
     html('<br><br>');
-    if (s.willpower <= 0 || s.likesadist >= 40) {
+    if (s.willpower <= 0 || setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
       text(' ');
       if (s.descroll <= 2) {
         text('You have no trouble making the girl comply. She even helps you undressing herself.');
@@ -861,7 +866,12 @@ export default function p_SeduceText2() {
       text(' ');
     }
     text(' ');
-    if (s.chance <= 0 && s.willpower >= 1 && s.willpower <= 29 && s.likesadist <= 39) {
+    if (
+      s.chance <= 0 &&
+      s.willpower >= 1 &&
+      s.willpower <= 29 &&
+      setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39
+    ) {
       text(' ');
       if (s.descroll <= 2) {
         text(
@@ -896,7 +906,7 @@ export default function p_SeduceText2() {
       text(' ');
     }
     text(' ');
-    if (s.chance <= 0 && s.willpower >= 30 && s.likesadist <= 39) {
+    if (s.chance <= 0 && s.willpower >= 30 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
       text(' ');
       if (s.descroll <= 2) {
         text('The girl refuses!');
@@ -991,7 +1001,7 @@ export default function p_SeduceText2() {
       text(' ');
     }
     text(' ');
-    if (s.chance >= 1 && s.willpower >= 1 && s.likesadist <= 39) {
+    if (s.chance >= 1 && s.willpower >= 1 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
       text(' ');
       if (s.descroll <= 2) {
         text(
@@ -1139,7 +1149,7 @@ export default function p_SeduceText2() {
       );
     }
     html('<br><br>');
-    if (s.willpower <= 0 || s.likesadist >= 40) {
+    if (s.willpower <= 0 || setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
       text(' ');
       if (s.descroll <= 2) {
         text(
@@ -1149,7 +1159,7 @@ export default function p_SeduceText2() {
       text(' ');
       if (s.descroll === 3) {
         text(' The girl smiles at you all the time, ');
-        if (s.likesadist >= 40) {
+        if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
           text('probably eager to see what nastiness you might try next');
         } else {
           text(
@@ -1185,7 +1195,7 @@ export default function p_SeduceText2() {
           text(' ');
           if (s.descroll2 === 3) {
             text('You want to bite my nipples? Pin them? I’m ready to be tied up if you want to… abuse me… ');
-            if (s.likesadist <= 29) {
+            if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29) {
               text('(faint sobbing)');
               s.willpower -= 1;
             }
@@ -1207,7 +1217,7 @@ export default function p_SeduceText2() {
         text(' ');
       }
       text(' ');
-      if (s.likesadist >= 60 && s.arousal <= 9) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 60 && s.arousal <= 9) {
         s.arousal += 1;
       }
       text(' ');
@@ -1215,7 +1225,12 @@ export default function p_SeduceText2() {
       text(' ');
     }
     text(' ');
-    if (s.chance <= 0 && s.willpower >= 1 && s.willpower <= 24 && s.likesadist <= 39) {
+    if (
+      s.chance <= 0 &&
+      s.willpower >= 1 &&
+      s.willpower <= 24 &&
+      setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39
+    ) {
       text(' ');
       if (s.descroll <= 2) {
         text(
@@ -1247,7 +1262,7 @@ export default function p_SeduceText2() {
       text(' ');
     }
     text(' ');
-    if (s.chance <= 0 && s.willpower >= 25 && s.likesadist <= 39) {
+    if (s.chance <= 0 && s.willpower >= 25 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
       text(' ');
       if (s.descroll <= 2) {
         text("You're instantly pushed away by the girl! She refuses to let you take off her bra, at least for now. ");
@@ -1331,7 +1346,7 @@ export default function p_SeduceText2() {
       text(' ');
     }
     text(' ');
-    if (s.chance >= 1 && s.willpower >= 1 && s.likesadist <= 39) {
+    if (s.chance >= 1 && s.willpower >= 1 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
       text(' ');
       if (s.descroll <= 2) {
         text(' The girl smiles as you start to undress her. After less than 15 seconds, a pair of  ');
@@ -1430,13 +1445,13 @@ export default function p_SeduceText2() {
       s.action15 = true;
     }
     html('<br><br>');
-    if (s.willpower <= 0 || s.likesadist >= 40) {
+    if (s.willpower <= 0 || setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
       text(' ');
       if (s.descroll <= 2) {
         text(' The girl smiles submissively as you strip her lower body and expose her ');
         show(s.pussypart, '$pussypart');
         text('. ');
-        if (s.likesadist <= 29) {
+        if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29) {
           text(
             "Her smile looks very artificial, however, and you suspect that she's complying only out of fear of what you might do if she objects.",
           );
@@ -1449,7 +1464,7 @@ export default function p_SeduceText2() {
         text(
           " The girl complies and even helps you with the undressing. She doesn't object at all, and even smiles up at you when you throw the garment away. ",
         );
-        if (s.likesadist <= 34) {
+        if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 34) {
           text('However, the smile holds as much fear as it does obedience and tells you pretty much about ');
           show(s.girlnames, '$girlnames');
           text(' real emotions right now.');
@@ -1458,7 +1473,7 @@ export default function p_SeduceText2() {
       text(' ');
       if (s.descroll >= 4) {
         text(' ');
-        if (s.likesadist <= 39) {
+        if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
           text(
             "The girl looks the other way with her eyes closed. She doesn't resist you while undressing her, but it's obvious that she's not particularly fond of being your sex-toy right now. However, the",
           );
@@ -1472,20 +1487,25 @@ export default function p_SeduceText2() {
         );
       }
       text(' ');
-      if (s.likesadist <= 49 && s.chance <= 0) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 49 && s.chance <= 0) {
         s.arousal -= 2;
         s.humiliation += 2;
       }
       text(' ');
       s.pants = 0;
       text(' ');
-      if (s.likesadist >= 50 && s.arousal <= 10) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 50 && s.arousal <= 10) {
         s.arousal += 2;
       }
       text(' ');
     }
     text(' ');
-    if (s.chance <= 0 && s.willpower >= 1 && s.willpower <= 29 && s.likesadist <= 39) {
+    if (
+      s.chance <= 0 &&
+      s.willpower >= 1 &&
+      s.willpower <= 29 &&
+      setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39
+    ) {
       text(' ');
       if (s.descroll <= 2) {
         if (s.age <= 19) {
@@ -1523,7 +1543,7 @@ export default function p_SeduceText2() {
       text(' ');
     }
     text(' ');
-    if (s.chance <= 0 && s.willpower >= 30 && s.likesadist <= 39) {
+    if (s.chance <= 0 && s.willpower >= 30 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
       text(' ');
       if (s.descroll <= 2) {
         text(
@@ -1608,7 +1628,7 @@ export default function p_SeduceText2() {
       text(' ');
     }
     text(' ');
-    if (s.chance >= 1 && s.willpower >= 1 && s.likesadist <= 39) {
+    if (s.chance >= 1 && s.willpower >= 1 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
       text(' ');
       if (s.descroll <= 2) {
         text(
@@ -1700,7 +1720,7 @@ export default function p_SeduceText2() {
       s.action15 = true;
     }
     html('<br><br>');
-    if (s.willpower <= 0 || s.likesadist >= 40) {
+    if (s.willpower <= 0 || setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
       text(' ');
       if (s.descroll <= 2) {
         text(
@@ -1712,7 +1732,7 @@ export default function p_SeduceText2() {
         text(
           'Undressing the girl is like taking off clothes from a doll – she’s totally unresponsive and allows you to jerk, snap, and pull at her body in any way you want. ',
         );
-        if (s.likesadist <= 39 && s.arousal <= 0) {
+        if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39 && s.arousal <= 0) {
           text(
             'She feels distant, however, making you suspect that her hidden emotions don’t think too highly about getting her pussy exposed like this.',
           );
@@ -1725,7 +1745,7 @@ export default function p_SeduceText2() {
         );
       }
       text(' ');
-      if (s.likesadist >= 40 && s.arousal <= 9) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40 && s.arousal <= 9) {
         s.arousal += 1;
       }
       text(' ');
@@ -1735,7 +1755,12 @@ export default function p_SeduceText2() {
       text(' ');
     }
     text(' ');
-    if (s.chance <= 0 && s.willpower >= 1 && s.willpower <= 24 && s.likesadist <= 39) {
+    if (
+      s.chance <= 0 &&
+      s.willpower >= 1 &&
+      s.willpower <= 24 &&
+      setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39
+    ) {
       text(' ');
       if (s.descroll <= 2) {
         text(
@@ -1810,7 +1835,7 @@ export default function p_SeduceText2() {
       text(' ');
     }
     text(' ');
-    if (s.chance <= 0 && s.willpower >= 25 && s.likesadist <= 39) {
+    if (s.chance <= 0 && s.willpower >= 25 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
       text(' ');
       if (s.descroll <= 2) {
         text(
@@ -1909,7 +1934,7 @@ export default function p_SeduceText2() {
       text(' ');
     }
     text(' ');
-    if (s.chance >= 1 && s.willpower >= 1 && s.likesadist <= 39) {
+    if (s.chance >= 1 && s.willpower >= 1 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
       text(' ');
       if (s.descroll <= 2) {
         text(
@@ -2064,7 +2089,7 @@ export default function p_SeduceText2() {
       html('. <br><br>');
     }
     text(' ');
-    if (s.likesadist >= 40 || s.willpower <= 0) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40 || s.willpower <= 0) {
       text(' ');
       if (s.boobfondleround === 0) {
         text(' ');
@@ -2094,7 +2119,7 @@ export default function p_SeduceText2() {
           text("Even as they're turning reddish and sore, ");
           show(s.girlname, '$girlname');
           text(' endures your protracted feast on her bosom and still gives you full access to her upper body. ');
-          if (s.likesadist <= 39) {
+          if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
             text("However, it's hard to tell if she actually likes it.");
           } else {
             text(
@@ -2126,7 +2151,12 @@ export default function p_SeduceText2() {
       text(' ');
     }
     text(' ');
-    if (s.chance <= 0 && s.willpower >= 1 && s.willpower <= 29 && s.likesadist <= 39) {
+    if (
+      s.chance <= 0 &&
+      s.willpower >= 1 &&
+      s.willpower <= 29 &&
+      setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39
+    ) {
       text(' ');
       if (s.boobfondleround === 0) {
         text(' ');
@@ -2340,7 +2370,7 @@ export default function p_SeduceText2() {
       text(' ');
     }
     text(' ');
-    if (s.chance <= 0 && s.willpower >= 30 && s.likesadist <= 39) {
+    if (s.chance <= 0 && s.willpower >= 30 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
       text(' ');
       if (s.boobfondleround === 0) {
         text(' ');
@@ -2489,7 +2519,7 @@ export default function p_SeduceText2() {
       text(' ');
     }
     text(' ');
-    if (s.chance >= 1 && s.willpower >= 1 && s.likesadist <= 39) {
+    if (s.chance >= 1 && s.willpower >= 1 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
       text(' ');
       if (s.boobfondleround === 0) {
         text(' ');
@@ -2732,9 +2762,9 @@ export default function p_SeduceText2() {
       html('<br><br>');
     }
     text(' ');
-    if (s.likesadist >= 40 || s.willpower <= 0) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40 || s.willpower <= 0) {
       text(' ');
-      if (s.likesadist <= 39) {
+      if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
         s.humiliation += 2;
       }
       text(' ');
@@ -2824,7 +2854,12 @@ export default function p_SeduceText2() {
       text(' ');
     }
     text(' ');
-    if (s.chance <= 0 && s.willpower >= 1 && s.willpower <= 19 && s.likesadist <= 39) {
+    if (
+      s.chance <= 0 &&
+      s.willpower >= 1 &&
+      s.willpower <= 19 &&
+      setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39
+    ) {
       text(' ');
       if (s.lickround === 0) {
         text(' ');
@@ -2966,7 +3001,7 @@ export default function p_SeduceText2() {
       text(' ');
     }
     text(' ');
-    if (s.chance <= 0 && s.willpower >= 20 && s.likesadist <= 39) {
+    if (s.chance <= 0 && s.willpower >= 20 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
       text(' ');
       if (s.lickround === 0) {
         text(' ');
@@ -3118,7 +3153,7 @@ export default function p_SeduceText2() {
       text(' ');
     }
     text(' ');
-    if (s.chance >= 1 && s.willpower >= 1 && s.likesadist <= 39) {
+    if (s.chance >= 1 && s.willpower >= 1 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
       text(' ');
       if (s.lickround === 0) {
         text(' ');

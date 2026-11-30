@@ -1,5 +1,5 @@
 // Migrated from Twine passage "StoryInit".
-import { cacheAudio, createPlaylist, html, newMeter } from '../../api';
+import { cacheAudio, createPlaylist, html, newMeter, s } from '../../api';
 
 export const meta = { name: 'StoryInit', tags: [] };
 
@@ -543,5 +543,16 @@ export default function p_StoryInit() {
     sizing: ['width:', '5px', 'length:', '5px'],
     colors: ['#8B0000', 'yellow', 'black'],
   });
-  html('<br><br><br>');
+  html('<br><br><br><br><br>');
+  s.raanaExpandedModulesV1677 = {
+    manhunter: false,
+    garrison: false,
+    children: false,
+    katana: false,
+    urban: false,
+    ambush: false,
+    wars: false,
+    mines: false,
+  };
+  html('<br>');
 }

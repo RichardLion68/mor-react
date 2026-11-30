@@ -1,9 +1,15 @@
 // Migrated from Twine passage "SpeLoot".
-import { action, el, goto, html, image, s, text } from '../../api';
+import { action, el, goto, html, image, s, setup, text } from '../../api';
 
 export const meta = { name: 'SpeLoot', tags: [] };
 
 export default function p_SpeLoot() {
+  if (!setup.raanaExpandedEnabledV1677('katana') && s.speloot === 35) {
+    html('<br>');
+    s.speloot = 0;
+    html('<br>');
+  }
+  html('<br>');
   el('div', { class: 'resholder center' }, () => {
     if (s.speloot === 1) {
       el('div', { class: 'lighthover' }, () => {
@@ -847,6 +853,24 @@ export default function p_SpeLoot() {
             s.take = 3;
             text(' ');
             s.tookmarsc = 1;
+            text(' ');
+          },
+        );
+      });
+    }
+    text('  ');
+    if (s.speloot === 35) {
+      el('div', { class: 'lighthover raana-dual-katana-loot-v1671' }, () => {
+        action(
+          () => {
+            html('<img src="Mods/HouseWars/Dual-Katana_slot.png">');
+          },
+          () => {
+            text(' ');
+            goto('LootRoom');
+            s.owndualpowerkatana += 1;
+            s.speloot = 0;
+            s.take = 3;
             text(' ');
           },
         );

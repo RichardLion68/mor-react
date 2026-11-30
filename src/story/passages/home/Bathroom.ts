@@ -29,6 +29,7 @@ export default function p_Bathroom() {
               s.bathroom = 4;
             }
           }
+          t.inshower = true;
           if (s.gonnashower === true) {
             text(' ');
             include('NewLoad');
@@ -50,6 +51,9 @@ export default function p_Bathroom() {
             text(' ');
           }
           html('<div class="headsign">BATHROOM</div>');
+          if (s.action === 2) {
+            delete s.raanaLaraBathInviteKeyV16130;
+          }
           include('ShowerText');
           text(' ');
           if (s.exitshower === true && s.masterhealth <= 19) {

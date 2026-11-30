@@ -1115,6 +1115,19 @@ export default function p_ServiceText() {
       s.skillroll = random(1, 100);
       s.chance = s.mastercharm;
       s.chance -= s.skillroll;
+      if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+        text(' ');
+        if (s.masterwill < t.npc.willpower) {
+          text(' ');
+          s.chance -= 100;
+          text(' ');
+        } else if (s.masterwill < t.npc.willpower + 40) {
+          text(' ');
+          s.chance -= 30;
+          text(' ');
+        }
+        text(' ');
+      }
       html('<br><br>');
       if (s.chance >= 1) {
         text(' ');
@@ -1424,6 +1437,19 @@ export default function p_ServiceText() {
       include('DiceRolls');
       s.chance = s.mastercharm;
       s.chance -= s.skillroll;
+      if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+        text(' ');
+        if (s.masterwill < t.npc.willpower) {
+          text(' ');
+          s.chance -= 100;
+          text(' ');
+        } else if (s.masterwill < t.npc.willpower + 40) {
+          text(' ');
+          s.chance -= 30;
+          text(' ');
+        }
+        text(' ');
+      }
       if (s.willpower <= 19) {
         s.chance -= 15;
       }
@@ -1571,12 +1597,43 @@ export default function p_ServiceText() {
       s.action1b = true;
       text(' ');
     }
+    text('  ');
+    if (
+      t.npc !== undefined &&
+      t.npc.raanaFirstTitan === true &&
+      s.action1 === true &&
+      s.action <= 2 &&
+      s.arousal >= 15 &&
+      t.call === 1 &&
+      s.blowgirl >= 1 &&
+      s.avIn_blowgirl !== 1 &&
+      s.event1 !== true &&
+      s.raanaLaraTitfuckV16120 !== true
+    ) {
+      html(
+        '<br><br><strong>Lara: </strong> <em>' +
+          'Good morning, Master, what if I please you with something different today? *she squeezes her boobs together while watching you*</em>' +
+          ' ',
+      );
+    }
     text(' ');
     if (s.action10 !== true && s.action11 !== true) {
       text(' ');
       if (s.event1 !== true) {
         text(' ');
-        if (s.action === 3) {
+        if (s.raanaLaraTitfuckV16120 === true && s.action === 3) {
+          html(
+            ' Lara is on her back beneath you, both hands pressed into the sides of her breasts, holding them tight around your cock. The flesh gives and closes every time you push forward, soft and hot, and the head of your cock keeps breaking out between them, wet with her spit. She watches it happen with her mouth open and her eyes half-lidded, a filthy little smile on her face.<br>' +
+              '<br>' +
+              'She does not wait to be told. Her tongue comes out and drags over the glans whenever it rises to her lips, slow and greedy, tasting you before you sink back into her cleavage. Her thumbs dig in. She squeezes harder, offering her tits up to you, begging with her whole body.<br>' +
+              '<br>Lara:  <em>' +
+              "Please, Master… fuck them. They're yours. Use my tits. I want to feel your cock between them.</em> ",
+          );
+          addmins(18);
+          text(' ');
+          s.daycount += 3;
+          text(' ');
+        } else if (s.action === 3) {
           text(' ');
           if (s.event2 === true) {
             text(' ');
@@ -2153,7 +2210,30 @@ export default function p_ServiceText() {
           text(' ');
         }
         text(' ');
-        if (s.action === 4) {
+        if (s.raanaLaraTitfuckV16120 === true && s.action === 4) {
+          html(
+            " Your cock slides through the tight channel of Lara's breasts, slick with spit, and she keeps them crushed together so you never lose that soft grip. Every stroke makes her chest jump. She looks wrecked already: flushed cheeks, wet mouth, green eyes fixed on what you are doing to her, like nothing else in the bed matters.<br>" +
+              '<br>' +
+              'She licks her lips and lets out a shaky moan, then presses her tits even higher, pleading without shame. The head of your cock bumps her chin. She chases it with her tongue, eyes closing for a second at the taste, then opening again so you can see exactly how much she wants this.<br>' +
+              '<br>Lara:  <em>' +
+              "Mmh, Master… yes. Just like that. Fuck my tits. Don't stop, please. I love having your cock right here.</em>" +
+              ' ',
+          );
+          s.tempstamina -= 5;
+          text(' ');
+          if (s.oralxp <= 49 && s.weatherroll <= 5) {
+            s.oralxp += 1;
+          }
+          text(' ');
+          addmins(18);
+          text(' ');
+          s.daycount += 3;
+          text(' ');
+          if (s.blowgirl === 1) {
+            s.oralwear += 1;
+          }
+          text(' ');
+        } else if (s.action === 4) {
           text(' ');
           if (t.call === 1) {
             text(' ');
@@ -2398,7 +2478,24 @@ export default function p_ServiceText() {
           text(' ');
         }
         text(' ');
-        if (s.action === 5) {
+        if (s.raanaLaraTitfuckV16120 === true && s.action === 5) {
+          html(
+            ' Lara holds her breasts locked around your shaft and works them with you, lifting, squeezing, guiding every thrust into the heat of her cleavage. Spit shines on her skin. Your cock disappears between her tits and comes back out against her tongue, and she meets it every time, licking the head, kissing it, moaning into it like she cannot get enough.<br>' +
+              '<br>' +
+              'Her face is pure need. Brows drawn, mouth open, a desperate little smile breaking through whenever you push deep enough to reach her lips. She looks up at you and begs, voice thin, tits offered, body laid out for you to use.<br>' +
+              '<br>Lara:  <em>' +
+              "Master… please. Harder. Fuck them. I woke up wanting this. I want your cock between my tits until you can't take it anymore.</em>" +
+              ' ',
+          );
+          addmins(12);
+          text(' ');
+          s.daycount += 2;
+          text(' ');
+          if (s.cums !== 0 && s.cums !== 1) {
+            s.cums = 1;
+          }
+          text(' ');
+        } else if (s.action === 5) {
           text(' ');
           if (t.call === 1) {
             text(' ');
@@ -2546,7 +2643,17 @@ export default function p_ServiceText() {
           text(' ');
         }
         text(' ');
-        if (s.action === 6 && s.goodjob !== true) {
+        if (s.raanaLaraTitfuckV16120 === true && s.action === 6 && s.goodjob !== true) {
+          text(' ');
+          t.npc.cumface += 1;
+          html(
+            " You bury your cock between Lara's tits and cum. It hits hard, thick ropes spilling over the top of her breasts, striping her throat, her chin, her open mouth. She does not let go. She keeps her tits squeezed tight around you while you keep coming, and the next pulses land higher: across her cheek, over her nose, into her hair, a heavy white mess painted through the hairs and down one side of her face.<br>" +
+              '<br>' +
+              'She gasps, then laughs, wrecked and shining, tongue out to catch what she can. Cum drips from her lower lip onto the slick valley of her breasts. She smears nothing away. She holds herself there, covered, looking up at you like this is exactly what she asked for.<br>' +
+              '<br>Lara:  <em>' +
+              "Yes, Master… all of it. Cover me. My tits, my face… gods, there's so much. Thank you.</em> ",
+          );
+        } else if (s.action === 6 && s.goodjob !== true) {
           text(' ');
           if (s.cums === 1) {
             text('  ');
@@ -4148,6 +4255,19 @@ export default function p_ServiceText() {
       s.skillroll = random(1, 100);
       s.chance = s.mastercharm;
       s.chance -= s.skillroll;
+      if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+        text(' ');
+        if (s.masterwill < t.npc.willpower) {
+          text(' ');
+          s.chance -= 100;
+          text(' ');
+        } else if (s.masterwill < t.npc.willpower + 40) {
+          text(' ');
+          s.chance -= 30;
+          text(' ');
+        }
+        text(' ');
+      }
       if (s.masterlove <= 19) {
         s.chance -= 10;
       }
@@ -4927,7 +5047,7 @@ export default function p_ServiceText() {
           text(' ');
         });
         html('<br><br>');
-        if (s.traitpure >= 80 && s.age <= 19) {
+        if (t.npc.traitpure >= 75 && s.age <= 19) {
           text(' ');
           show(s.girlname, '$girlname');
           html(' responds in an almost frightened tone:  <br><br>');
@@ -6068,6 +6188,20 @@ export default function p_ServiceText() {
           s.chance = s.mastercharm;
           text(' ');
           s.chance -= s.skillroll;
+          text('  ');
+          if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+            text(' ');
+            if (s.masterwill < t.npc.willpower) {
+              text(' ');
+              s.chance -= 100;
+              text(' ');
+            } else if (s.masterwill < t.npc.willpower + 40) {
+              text(' ');
+              s.chance -= 30;
+              text(' ');
+            }
+            text(' ');
+          }
           text(' ');
           if (s.masterlove <= 19 || s.scarefactor >= 2) {
             s.chance -= 15;
@@ -6235,6 +6369,20 @@ export default function p_ServiceText() {
           s.chance = s.mastercharm;
           text(' ');
           s.chance -= s.skillroll;
+          text('  ');
+          if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+            text(' ');
+            if (s.masterwill < t.npc.willpower) {
+              text(' ');
+              s.chance -= 100;
+              text(' ');
+            } else if (s.masterwill < t.npc.willpower + 40) {
+              text(' ');
+              s.chance -= 30;
+              text(' ');
+            }
+            text(' ');
+          }
           text(' ');
           if (s.avIn_masterlove <= 19 || s.avIn_scarefactor >= 2) {
             s.chance -= 15;
@@ -6409,6 +6557,20 @@ export default function p_ServiceText() {
           s.chance = s.mastercharm;
           text(' ');
           s.chance -= s.skillroll;
+          text('  ');
+          if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+            text(' ');
+            if (s.masterwill < t.npc.willpower) {
+              text(' ');
+              s.chance -= 100;
+              text(' ');
+            } else if (s.masterwill < t.npc.willpower + 40) {
+              text(' ');
+              s.chance -= 30;
+              text(' ');
+            }
+            text(' ');
+          }
           text(' ');
           if (s.avIn_masterlove <= 19 || s.avIn_scarefactor >= 2) {
             s.chance -= 15;
@@ -6501,6 +6663,20 @@ export default function p_ServiceText() {
           s.chance = s.mastercharm;
           text(' ');
           s.chance -= s.skillroll;
+          text('  ');
+          if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+            text(' ');
+            if (s.masterwill < t.npc.willpower) {
+              text(' ');
+              s.chance -= 100;
+              text(' ');
+            } else if (s.masterwill < t.npc.willpower + 40) {
+              text(' ');
+              s.chance -= 30;
+              text(' ');
+            }
+            text(' ');
+          }
           text(' ');
           if (s.masterlove <= 19 || s.scarefactor >= 2) {
             s.chance -= 15;
@@ -6684,6 +6860,20 @@ export default function p_ServiceText() {
           s.chance = s.mastercharm;
           text(' ');
           s.chance -= s.skillroll;
+          text('  ');
+          if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+            text(' ');
+            if (s.masterwill < t.npc.willpower) {
+              text(' ');
+              s.chance -= 100;
+              text(' ');
+            } else if (s.masterwill < t.npc.willpower + 40) {
+              text(' ');
+              s.chance -= 30;
+              text(' ');
+            }
+            text(' ');
+          }
           text(' ');
           if (s.avIn_masterlove <= 9) {
             s.chance -= 10;
@@ -6838,6 +7028,20 @@ export default function p_ServiceText() {
           s.chance = s.mastercharm;
           text(' ');
           s.chance -= s.skillroll;
+          text('  ');
+          if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+            text(' ');
+            if (s.masterwill < t.npc.willpower) {
+              text(' ');
+              s.chance -= 100;
+              text(' ');
+            } else if (s.masterwill < t.npc.willpower + 40) {
+              text(' ');
+              s.chance -= 30;
+              text(' ');
+            }
+            text(' ');
+          }
           text(' ');
           if (s.avIn_masterlove <= 19 || s.avIn_scarefactor >= 2) {
             s.chance -= 15;
@@ -6928,6 +7132,20 @@ export default function p_ServiceText() {
           s.chance = s.manipulate;
           text(' ');
           s.chance -= s.skillroll;
+          text('  ');
+          if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+            text(' ');
+            if (s.masterwill < t.npc.willpower) {
+              text(' ');
+              s.chance -= 100;
+              text(' ');
+            } else if (s.masterwill < t.npc.willpower + 40) {
+              text(' ');
+              s.chance -= 30;
+              text(' ');
+            }
+            text(' ');
+          }
           text(' ');
           if (s.respect >= 10) {
             s.chance += 15;
@@ -7106,6 +7324,20 @@ export default function p_ServiceText() {
           s.chance = s.manipulate;
           text(' ');
           s.chance -= s.skillroll;
+          text('  ');
+          if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+            text(' ');
+            if (s.masterwill < t.npc.willpower) {
+              text(' ');
+              s.chance -= 100;
+              text(' ');
+            } else if (s.masterwill < t.npc.willpower + 40) {
+              text(' ');
+              s.chance -= 30;
+              text(' ');
+            }
+            text(' ');
+          }
           text(' ');
           if (s.avIn_respect >= 10) {
             s.chance += 15;
@@ -7288,6 +7520,20 @@ export default function p_ServiceText() {
           s.chance = s.mastercharm;
           text(' ');
           s.chance -= s.skillroll;
+          text('  ');
+          if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+            text(' ');
+            if (s.masterwill < t.npc.willpower) {
+              text(' ');
+              s.chance -= 100;
+              text(' ');
+            } else if (s.masterwill < t.npc.willpower + 40) {
+              text(' ');
+              s.chance -= 30;
+              text(' ');
+            }
+            text(' ');
+          }
           text(' ');
           if (s.willpower <= 19) {
             s.chance -= 15;
@@ -7419,6 +7665,20 @@ export default function p_ServiceText() {
           s.chance = s.manipulate;
           text(' ');
           s.chance -= s.skillroll;
+          text('  ');
+          if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+            text(' ');
+            if (s.masterwill < t.npc.willpower) {
+              text(' ');
+              s.chance -= 100;
+              text(' ');
+            } else if (s.masterwill < t.npc.willpower + 40) {
+              text(' ');
+              s.chance -= 30;
+              text(' ');
+            }
+            text(' ');
+          }
           text(' ');
           if (s.respect >= 10) {
             s.chance += 15;
@@ -7619,6 +7879,20 @@ export default function p_ServiceText() {
           s.chance = s.manipulate;
           text(' ');
           s.chance -= s.skillroll;
+          text('  ');
+          if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+            text(' ');
+            if (s.masterwill < t.npc.willpower) {
+              text(' ');
+              s.chance -= 100;
+              text(' ');
+            } else if (s.masterwill < t.npc.willpower + 40) {
+              text(' ');
+              s.chance -= 30;
+              text(' ');
+            }
+            text(' ');
+          }
           text(' ');
           if (s.avIn_respect >= 10) {
             s.chance += 15;
@@ -7831,6 +8105,20 @@ export default function p_ServiceText() {
           s.chance = s.manipulate;
           text(' ');
           s.chance -= s.skillroll;
+          text('  ');
+          if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+            text(' ');
+            if (s.masterwill < t.npc.willpower) {
+              text(' ');
+              s.chance -= 100;
+              text(' ');
+            } else if (s.masterwill < t.npc.willpower + 40) {
+              text(' ');
+              s.chance -= 30;
+              text(' ');
+            }
+            text(' ');
+          }
           text(' ');
           if (s.respect >= 10) {
             s.chance += 15;

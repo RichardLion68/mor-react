@@ -1,5 +1,5 @@
 // Migrated from Twine passage "TutorText" (tags: nobr).
-import { el, html, include, random, s, show, t, text } from '../../api';
+import { el, html, include, random, s, setup, show, t, text } from '../../api';
 
 export const meta = { name: 'TutorText', tags: ['nobr'] };
 
@@ -159,10 +159,93 @@ export default function p_TutorText() {
     text(' ');
     s.chance -= s.skillroll;
     text('  ');
+    if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+      text(' ');
+      if (s.masterwill < t.npc.willpower) {
+        text(' ');
+        s.chance -= 100;
+        text(' ');
+      } else if (s.masterwill < t.npc.willpower + 40) {
+        text(' ');
+        s.chance -= 30;
+        text(' ');
+      }
+      text(' ');
+    }
+    text('  ');
     if (s.skillroll <= 5) {
       text(' ');
       s.chance += 30;
       text(' ');
+    }
+    text(' ');
+  }
+  text('  ');
+  if (s.action7 === true && s.event >= 1 && s.event <= 8) {
+    text(' ');
+    if (s.event === 1) {
+      t.raanaTutorKeyV1564 = 'aca';
+      t.raanaTutorValueV1564 = s.av_aca;
+      t.raanaTutorCapV1564 = 130;
+    }
+    text(' ');
+    if (s.event === 2) {
+      t.raanaTutorKeyV1564 = 'med';
+      t.raanaTutorValueV1564 = s.av_med;
+      t.raanaTutorCapV1564 = 130;
+    }
+    text(' ');
+    if (s.event === 3) {
+      t.raanaTutorKeyV1564 = 'tech';
+      t.raanaTutorValueV1564 = s.av_tech;
+      t.raanaTutorCapV1564 = 130;
+    }
+    text(' ');
+    if (s.event === 4) {
+      t.raanaTutorKeyV1564 = 'domestic';
+      t.raanaTutorValueV1564 = s.av_domestic;
+      t.raanaTutorCapV1564 = 130;
+    }
+    text(' ');
+    if (s.event === 5) {
+      t.raanaTutorKeyV1564 = 'acro';
+      t.raanaTutorValueV1564 = s.av_acro;
+      t.raanaTutorCapV1564 = 130;
+    }
+    text(' ');
+    if (s.event === 6) {
+      t.raanaTutorKeyV1564 = 'dancing';
+      t.raanaTutorValueV1564 = s.av_dancing;
+      t.raanaTutorCapV1564 = 130;
+    }
+    text(' ');
+    if (s.event === 7) {
+      t.raanaTutorKeyV1564 = 'admin';
+      t.raanaTutorValueV1564 = t.npc.admin;
+      t.raanaTutorCapV1564 = 130;
+    }
+    text(' ');
+    if (s.event === 8) {
+      t.raanaTutorKeyV1564 = 'occult';
+      t.raanaTutorValueV1564 = t.npc.occult;
+      t.raanaTutorCapV1564 = 100;
+    }
+    text(' ');
+    t.raanaTutorBeforeV1564 = t.raanaTutorValueV1564;
+    text(' ');
+    t.raanaTutorAttemptV1564 = setup.raanaInheritedTrainingAttemptV1564(
+      t.npc,
+      t.raanaTutorKeyV1564,
+      t.raanaTutorValueV1564,
+      t.raanaTutorCapV1564,
+      s.chance >= 1,
+      'mc',
+    );
+    text(' ');
+    if (t.raanaTutorAttemptV1564.success === true) {
+      s.chance = 1;
+    } else {
+      s.chance = 0;
     }
     text(' ');
   }
@@ -509,6 +592,20 @@ export default function p_TutorText() {
     }
     text(' ');
     s.chance -= s.skillroll;
+    text('  ');
+    if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+      text(' ');
+      if (s.masterwill < t.npc.willpower) {
+        text(' ');
+        s.chance -= 100;
+        text(' ');
+      } else if (s.masterwill < t.npc.willpower + 40) {
+        text(' ');
+        s.chance -= 30;
+        text(' ');
+      }
+      text(' ');
+    }
     html(' <b>You: </b> ');
     el('em', {}, () => {
       text(' ');
@@ -631,7 +728,7 @@ export default function p_TutorText() {
         } else {
           text('man');
         }
-        text('doesn’t hesitate. ');
+        text(' doesn’t hesitate. ');
         if (t.sex === 0) {
           text('She');
         } else {
@@ -720,26 +817,112 @@ export default function p_TutorText() {
         html('<br><br>');
         el('em', {}, () => {
           text(' ');
-          if (s.descroll3 === 1) {
-            text("I… I'm ready whenever you are… ");
+          t.ran = random(1, 20);
+          text(' ');
+          if (t.ran === 1) {
+            text("I… I'm ready whenever you are, ");
             show(s.callname, '$callname');
             text('.');
           }
           text(' ');
-          if (s.descroll3 === 2) {
-            text('There… are you satisfied with this, ');
+          if (t.ran === 2) {
+            text('There… Is this how you wanted me, ');
             show(s.callname, '$callname');
             text('?');
           }
           text(' ');
-          if (s.descroll3 === 3) {
-            text('There, ');
+          if (t.ran === 3) {
+            text('My mind and body are yours to command, ');
             show(s.callname, '$callname');
-            text(". My body's ready to serve you…");
+            text('…');
           }
           text(' ');
-          if (s.descroll3 === 4) {
-            text("There. I'm naked and ready. ");
+          if (t.ran === 4) {
+            text("I'm naked and ready… Just tell me what you want me to do.");
+          }
+          text(' ');
+          if (t.ran === 5) {
+            text("All right… I've done as you asked. What happens next, ");
+            show(s.callname, '$callname');
+            text('?');
+          }
+          text(' ');
+          if (t.ran === 6) {
+            text('I hope this pleases you, ');
+            show(s.callname, '$callname');
+            text(". I'm ready for whatever comes next.");
+          }
+          text(' ');
+          if (t.ran === 7) {
+            text("There… I've prepared myself, just like you instructed. I'm naked and ready.");
+          }
+          text(' ');
+          if (t.ran === 8) {
+            text("(Touches inner thighs) I'm a little nervous, ");
+            show(s.callname, '$callname');
+            text("… But I'll do my best.");
+          }
+          text(' ');
+          if (t.ran === 9) {
+            text('You have my full attention, ');
+            show(s.callname, '$callname');
+            text('. What would you like me to do? Get down on all fours?');
+          }
+          text(' ');
+          if (t.ran === 10) {
+            text("I… I think I'm ready now. You can begin whenever you wish.");
+          }
+          text(' ');
+          if (t.ran === 11) {
+            text('Is this position all right, ');
+            show(s.callname, '$callname');
+            text('? I can adjust if you want.');
+          }
+          text(' ');
+          if (t.ran === 12) {
+            text("There you go… Nothing left to hide. I hope you're satisfied.");
+          }
+          text(' ');
+          if (t.ran === 13) {
+            text("I've followed your instructions, ");
+            show(s.callname, '$callname');
+            text(". I'm waiting for your next command.");
+          }
+          text(' ');
+          if (t.ran === 14) {
+            text("All right… I'm completely undressed now. Is there anything else?");
+          }
+          text(' ');
+          if (t.ran === 15) {
+            text("I'm ready to cooperate, ");
+            show(s.callname, '$callname');
+            text('. Just tell me what you need.');
+          }
+          text(' ');
+          if (t.ran === 16) {
+            text("I… I hope you're satisfied, my Lord.");
+          }
+          text(' ');
+          if (t.ran === 17) {
+            text('Here I am, ');
+            show(s.callname, '$callname');
+            text('. Just as you requested, nude and ready to be used.');
+          }
+          text(' ');
+          if (t.ran === 18) {
+            text("I'm ready now. Please let me know if there's something I should do differently, my Lord.");
+          }
+          text(' ');
+          if (t.ran === 19) {
+            text("There… I'm totally naked now. I'm waiting for your command, ");
+            show(s.callname, '$callname');
+            text('.');
+          }
+          text(' ');
+          if (t.ran === 20) {
+            text('Everything is ready, ');
+            show(s.callname, '$callname');
+            text(". I'll follow your instructions as best I can.");
           }
           text(' ');
         });
@@ -1915,6 +2098,8 @@ export default function p_TutorText() {
             s.av_aca += 1;
             t.temp += 1;
           }
+          s.av_aca = setup.raanaInheritedClampV1564(t.npc, 'aca', s.av_aca, 130);
+          t.temp = Math.max(0, s.av_aca - t.raanaTutorBeforeV1564);
           el('strong', {}, () => {
             show(s.girlnames, '$girlnames');
             text(' Academics skill has increased by ');
@@ -2435,6 +2620,8 @@ export default function p_TutorText() {
             s.av_med += 1;
             t.temp += 1;
           }
+          s.av_med = setup.raanaInheritedClampV1564(t.npc, 'med', s.av_med, 130);
+          t.temp = Math.max(0, s.av_med - t.raanaTutorBeforeV1564);
           show(s.girlnames, '$girlnames');
           html(' <strong>Medicine skill</strong> has increased by ');
           show(t.temp, '_temp');
@@ -3023,6 +3210,8 @@ export default function p_TutorText() {
             s.av_tech += 1;
             t.temp += 1;
           }
+          s.av_tech = setup.raanaInheritedClampV1564(t.npc, 'tech', s.av_tech, 130);
+          t.temp = Math.max(0, s.av_tech - t.raanaTutorBeforeV1564);
           el('strong', {}, () => {
             show(s.girlnames, '$girlnames');
             text(' Science skill has increased by ');
@@ -3850,6 +4039,8 @@ export default function p_TutorText() {
             s.av_domestic += 1;
             t.temp += 1;
           }
+          s.av_domestic = setup.raanaInheritedClampV1564(t.npc, 'domestic', s.av_domestic, 130);
+          t.temp = Math.max(0, s.av_domestic - t.raanaTutorBeforeV1564);
           el('strong', {}, () => {
             show(s.girlnames, '$girlnames');
             text(' Domestic skill has increased by ');
@@ -4561,6 +4752,7 @@ export default function p_TutorText() {
             s.av_acro += 1;
             t.oka = true;
           }
+          s.av_acro = setup.raanaInheritedClampV1564(t.npc, 'acro', s.av_acro, 130);
           if (s.edunaked === true) {
             s.humiliation += 2;
           }
@@ -5575,6 +5767,8 @@ export default function p_TutorText() {
             s.av_dancing += 1;
             t.temp += 1;
           }
+          s.av_dancing = setup.raanaInheritedClampV1564(t.npc, 'dancing', s.av_dancing, 130);
+          t.temp = Math.max(0, s.av_dancing - t.raanaTutorBeforeV1564);
           t.stamroll = random(1, 100);
           t.stamroll -= s.maxstamina;
           if (s.maxstamina <= 99 && t.stamroll >= 1) {
@@ -5887,7 +6081,19 @@ export default function p_TutorText() {
               } else {
                 text('him');
               }
-              text(' and welcomes each lash with a thankfulness and an outstretched ass. ');
+              text(' and welcomes each lash ');
+              if (t.npc.likesadist <= 39) {
+                text('by obediently stretching');
+                if (t.sex === 0) {
+                  text(' her');
+                } else {
+                  text(' his');
+                }
+                text(' ass out');
+              } else {
+                text('with thankfulness and an outstretched ass');
+              }
+              text('. ');
               s.pain += 3;
               text(' ');
               s.humiliation += 2;
@@ -6240,6 +6446,8 @@ export default function p_TutorText() {
             t.npc.admin += 1;
             t.temp += 1;
           }
+          t.npc.admin = setup.raanaInheritedClampV1564(t.npc, 'admin', t.npc.admin, 130);
+          t.temp = Math.max(0, t.npc.admin - t.raanaTutorBeforeV1564);
           show(s.girlnames, '$girlnames');
           text(' ');
           el('strong', {}, () => {
@@ -6869,6 +7077,8 @@ export default function p_TutorText() {
           html('<br><br>');
           t.npc.occult += 1;
           t.temp += 1;
+          t.npc.occult = setup.raanaInheritedClampV1564(t.npc, 'occult', t.npc.occult, 100);
+          t.temp = Math.max(0, t.npc.occult - t.raanaTutorBeforeV1564);
           show(s.girlnames, '$girlnames');
           text(' ');
           el('strong', {}, () => {

@@ -1,9 +1,15 @@
 // Migrated from Twine passage "Wp1Loot".
-import { action, either, el, goto, html, image, s, text } from '../../api';
+import { action, either, el, goto, html, image, s, setup, text } from '../../api';
 
 export const meta = { name: 'Wp1Loot', tags: [] };
 
 export default function p_Wp1Loot() {
+  if (!setup.raanaExpandedEnabledV1677('katana') && s.wploot1 === 23) {
+    html('<br>');
+    s.wploot1 = 0;
+    html('<br>');
+  }
+  html('<br>');
   el('div', { class: 'resholder center' }, () => {
     if (s.wploot1 === 1) {
       s.wpname1 = 'CROSSBOW';
@@ -724,6 +730,70 @@ export default function p_Wp1Loot() {
             text(' \t');
             s.ownr55 += 1;
             text(' \t');
+            s.wploot1 = 0;
+            text(' ');
+          },
+        );
+      });
+    }
+    text('  ');
+    if (s.wploot1 === 21) {
+      s.wpname1 = 'GRENADE LAUNCHER';
+      el('div', { class: 'lighthover' }, () => {
+        action(
+          () => {
+            image(s.imgpath + 'Weapons/glbutt.png');
+          },
+          () => {
+            if (s.adloot === true) {
+              goto('AdLoot');
+            } else {
+              goto('LootRoom');
+            }
+            s.owngl += 1;
+            s.wploot1 = 0;
+          },
+        );
+      });
+    }
+    text(' ');
+    if (s.wploot1 === 22) {
+      s.wpname1 = 'CYBER CANNON';
+      el('div', { class: 'lighthover' }, () => {
+        action(
+          () => {
+            image(s.imgpath + 'Weapons/cybercannonbutt.png');
+          },
+          () => {
+            if (s.adloot === true) {
+              goto('AdLoot');
+            } else {
+              goto('LootRoom');
+            }
+            s.owncyber += 1;
+            s.wploot1 = 0;
+          },
+        );
+      });
+    }
+    text('  ');
+    if (s.wploot1 === 23) {
+      s.wpname1 = 'DUAL POWER KATANA';
+      el('div', { class: 'lighthover' }, () => {
+        action(
+          () => {
+            image(s.imgpath + 'Weapons/katanabutt.png');
+          },
+          () => {
+            text(' ');
+            if (s.adloot === true) {
+              goto('AdLoot');
+            } else {
+              goto('LootRoom');
+            }
+            text(' ');
+            s.owndualpowerkatana += 1;
+            text(' ');
             s.wploot1 = 0;
             text(' ');
           },

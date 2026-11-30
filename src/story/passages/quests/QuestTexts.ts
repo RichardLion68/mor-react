@@ -2427,7 +2427,7 @@ export default function p_QuestTexts() {
       html(
         " Mr. Derwin ordered me to attack an outpost in the docks, that's supposedly crawling with heavily armed Cyker guys.  <br>" +
           '<br>' +
-          ' He gave me 1,500 dollars to buy armor and hire mercenaries. This will probably be a tough fight. ',
+          ' He gave me 3,500 dollars to buy armor and hire mercenaries. This will probably be a tough fight. ',
       );
     }
     text(' ');
@@ -2712,27 +2712,6 @@ export default function p_QuestTexts() {
       );
       s.tutorial = 0;
     });
-  }
-  text(' ');
-  if (s.tutorial === 30) {
-    el('div', { id: 'wrapper2' }, () => {
-      if (s.himplant === 1) {
-        html(
-          '<center><h3>HEALING IMPLANT (MARK I)</h3></center><hr>' +
-            " You have a nanite dispersing cybernetic implant that causes rapid regrowth of cellular tissues. It's stimulating abilities on sub-molecular levels also hastens oxygen recovery and alleviates muscle wear. <br>" +
-            '<ul> <li>+100% Health recovery.</li> <li>Recover 5 extra Stamina points during sleep.</li> </ul>',
-        );
-      }
-      text(' ');
-      if (s.himplant === 2) {
-        html(
-          '<center><h3>HEALING IMPLANT (MARK II)</h3></center><hr>' +
-            " You have a nanite dispersing cybernetic implant that causes rapid regrowth of cellular tissues. It's stimulating abilities on sub-molecular levels also hastens oxygen recovery and alleviates muscle wear. <br>" +
-            '<ul> <li>+200% Health recovery.</li> <li>Recover 10 extra Stamina points during sleep.</li> </ul>',
-        );
-      }
-    });
-    s.tutorial = 0;
   }
   text(' ');
   if (s.tutorial === 31) {
@@ -3718,7 +3697,10 @@ export default function p_QuestTexts() {
         }
         text(' ');
         if (t.sex === 0) {
-          text(' There are no personal risks involved other than what her Master might decide happens during breaks. ');
+          html(
+            '<br>' +
+              ' There are no personal risks involved other than what her Master might decide happens during breaks. ',
+          );
         }
         text(' ');
       }
@@ -3829,6 +3811,8 @@ export default function p_QuestTexts() {
         html(
           '<br>' +
             " Assigning an NPC as Scavenger will accumulate a daily batch of Merchandise – based on the scavenger's Survival, INTELLIGENCE and traits.  <br>" +
+            '<br><strong>Dexterity multiplier:</strong>' +
+            ' the final Merchandise amount is multiplied by one step for every 13 Dexterity. DEX 65 gives x5; DEX 130 gives x10. This multiplier affects Merchandise only, not Tendstims, Energy Cells, Durasteel or Artifacts. <br>' +
             '<br> The <strong>Scavenger trait</strong>' +
             ' guarantees an extra +3 Merchandise and a small chance (10%) to bring home something extra valuable like tendstims, energy cells or other stuff. <br>' +
             '<br>' +
@@ -6721,7 +6705,7 @@ export default function p_QuestTexts() {
       text(' ');
       if (s.tutorial === 101) {
         html(
-          ' This NPC receives a -85% chance penalty when trying to increase INTELLIGENCE, Academics, Science, Medicine and Administration.  <br>' +
+          ' This NPC receives a -85% chance penalty when trying to increase INTELLIGENCE, Academics, Science, Medicine, Occult and Administration.  <br>' +
             '<br>',
         );
         if (t.npc.sex === 0) {
@@ -6928,7 +6912,7 @@ export default function p_QuestTexts() {
           html(
             ' The title of <strong>Head Maid</strong>' +
               " is only available for assigned House Maids. It is a very respectable title that'll bestow a maid with much responsibility. A Head Maid governs all other maids and may affect Household Depravity and Efficiency. <br>" +
-              '<br><strong>NPC EFFECTS</strong><ul> <li><strong>Head Maid</strong>' +
+              '<br><strong>EFFECTS</strong><ul> <li><strong>Head Maid</strong>' +
               ' has a chance (50%) to increase her own Perfectionist Trait Value (+1/day) If her Discipline is 50+, her Happiness is 50+ and her WILLPOWER is 25+. </li>' +
               ' <li>' +
               "A Malevolent or unkind (24 or less) Head Maid will decrease (15% chance per day) other maids' WILLPOWER down to 0, if those maids' WILLPOWER is lower than the Head Maid's.</li>" +
@@ -7253,13 +7237,41 @@ export default function p_QuestTexts() {
       }
       text(' ');
       if (s.tutorial === 117) {
+        el('h3', {}, () => {
+          el('center', {}, () => {
+            el('strong', {}, () => {
+              text('- ');
+              if (t.npc.sex === 0) {
+                text('NANNY');
+              } else {
+                text('MANNY');
+              }
+              text(' –');
+            });
+          });
+        });
         html(
-          '<h3><center><strong>- NANNY –</strong></center></h3><hr><div class="row">' +
-            ' <div class="questright padd70left future tex18px"> <strong>Daily income:</strong> None<br> <strong>' +
-            'Hours:</strong> Special<br> </div> <div class="questleft future tex18px"> <strong>Age:</strong>' +
-            ' Any<br> <strong>Risks:</strong> <div class="green">None</div> </div> </div><br>' +
-            " A nanny's main occupation is to see to and care for her Master's children – regarding both their needs and education. <br>" +
-            '<br> A nanny slowly adds <em>points</em>' +
+          '<hr><div class="row"> <div class="questright padd70left future tex18px"> <strong>' +
+            'Daily income:</strong> None<br> <strong>Hours:</strong> Special<br> </div>' +
+            ' <div class="questleft future tex18px"> <strong>Age:</strong> Any<br> <strong>Risks:</strong>' +
+            ' <div class="green">None</div> </div> </div><br> A ',
+        );
+        if (t.npc.sex === 0) {
+          text('nanny');
+        } else {
+          text('manny');
+        }
+        html(
+          "'s main occupation is to see to and care for the Master's children – regarding both their needs and education. <br>" +
+            '<br> A ',
+        );
+        if (t.npc.sex === 0) {
+          text('nanny');
+        } else {
+          text('manny');
+        }
+        html(
+          ' slowly adds <em>points</em>' +
             " to the offspring creation engine. These points are vital for deciding your kids' starting attributes, skills and traits. <br>" +
             '<br>',
         );
@@ -7408,8 +7420,15 @@ export default function p_QuestTexts() {
         html(
           '<br><br>' +
             ' There are no special risks involved other than what her Master might decide happens during breaks. <br>' +
-            '<br>' +
-            " Assigning a nanny to a household without children below the age of ten has a small chance to increase your wife's Happiness. ",
+            '<br> Assigning a ',
+        );
+        if (t.npc.sex === 0) {
+          text('nanny');
+        } else {
+          text('manny');
+        }
+        text(
+          " to a household without children below the age of ten has a small chance to increase your wife's Happiness. ",
         );
       }
       text(' ');
@@ -8223,90 +8242,6 @@ export default function p_QuestTexts() {
     text(' ');
   }
   text(' ');
-  if (s.tutorial === 174) {
-    el('div', { id: 'wrapper2' }, () => {
-      el('center', {}, () => {
-        el('h3', {}, () => {
-          text('HEALING IMPLANT (MARK ');
-          if (s.plimp[0] === 1) {
-            text('I');
-          }
-          if (s.plimp[0] === 2) {
-            text('II');
-          }
-          if (s.plimp[0] === 3) {
-            text('III');
-          }
-          text(')');
-        });
-      });
-      html(
-        '<hr>' +
-          " You have a nanite dispersing cybernetic implant that causes rapid regrowth of cellular tissues. It's stimulating abilities on sub-molecular levels also hastens oxygen recovery and alleviates muscle wear. <br>",
-      );
-      el('ul', {}, () => {
-        el('li', {}, () => {
-          text('+');
-          if (s.plimp[0] === 1) {
-            text('100');
-          }
-          if (s.plimp[0] === 2) {
-            text('200');
-          }
-          if (s.plimp[0] === 3) {
-            text('300');
-          }
-          text('% Health recovery.');
-        });
-        html('<li>Recover 5-10 extra Stamina points during sleep (per level).</li>');
-        if (s.plimp[0] === 3) {
-          html('<li>Heals 5 Health points per round during combat.</li>');
-        }
-      });
-      s.tutorial = 0;
-    });
-  }
-  text(' ');
-  if (s.tutorial === 175) {
-    el('div', { id: 'wrapper2' }, () => {
-      el('center', {}, () => {
-        el('h3', {}, () => {
-          text('HEALTH IMPLANT (MARK ');
-          if (s.plimp[1] === 1) {
-            text('I');
-          }
-          if (s.plimp[1] === 2) {
-            text('II');
-          }
-          if (s.plimp[1] === 3) {
-            text('III');
-          }
-          text(')');
-        });
-      });
-      html(
-        '<hr>' +
-          " You carry a Muscle-Tissue enhancer produced by the famous Daedalus corporation back on earth. This implant strengthens the wearer's muscles with a honeycomb structure. Common in Black Guards and Space Marine officers.  <br>",
-      );
-      el('ul', {}, () => {
-        el('li', {}, () => {
-          text('+');
-          if (s.plimp[1] === 1) {
-            text('25');
-          }
-          if (s.plimp[1] === 2) {
-            text('75');
-          }
-          if (s.plimp[1] === 3) {
-            text('125');
-          }
-          text(' Max Health.');
-        });
-      });
-      s.tutorial = 0;
-    });
-  }
-  text(' ');
   if (s.tutorial === 176) {
     el('div', { id: 'wrapper2' }, () => {
       html(
@@ -8326,15 +8261,6 @@ export default function p_QuestTexts() {
       );
       s.tutorial = 0;
     });
-  }
-  text(' ');
-  if (s.tutorial === 178) {
-    html(
-      '<div id="wrapper2"> <center><h3>EVERCOCK IMPLANT</h3></center> <hr>' +
-        ' You have a titanium-flexi steel alloy implant soaked in a passively dispersing mixture of libido enhancing substances. The EverCock implant returns your sexual drive in mere minutes after experiencing an ejaculation. <br>' +
-        ' <ul> <li>Increased cum restoration.</li> <li>Increased sexual drive regeneration.</li> </ul> </div>',
-    );
-    s.tutorial = 0;
   }
   text(' ');
   if (s.tutorial === 179) {
@@ -8359,18 +8285,6 @@ export default function p_QuestTexts() {
     text(' ');
     s.tutorial = 0;
     text(' ');
-  }
-  text(' ');
-  if (s.tutorial === 180) {
-    html(
-      '<div id="wrapper2"> <center><h3>SURESHOT IMPLANT</h3></center> <hr>' +
-        ' You have installed a bionic eye that provides a large hit chance bonus in all ranged combat encounters. The eye starts to malfunction if your body goes into septic shock or suffers from acute physical trauma (Health reaches 9 or less).  <br>' +
-        '<br>' +
-        ' The implant has permanently replaced one of your eyes, making you look less human. The negative BEAUTY penalty has one side-effect, however; your slaves are less prone to escape due to your glowing red eye. <br>' +
-        ' <ul> <li>+75 hit chance bonus.</li> <li>-3 Escape risk chance (slaves).</li> <li>-5 BEAUTY.</li>' +
-        ' </ul> </div>',
-    );
-    s.tutorial = 0;
   }
   text(' ');
   if (s.tutorial === 181) {
@@ -8525,7 +8439,7 @@ export default function p_QuestTexts() {
             'Blacksmithing:</strong> 25+</li><li> <strong>Artisan:</strong> 15+</li><li> <strong>' +
             'Resources:</strong> 1 wood, 5 steel</li><li> <strong>Crafting station:</strong> Smithery</li><br>' +
             '<strong>CROSSBOW</strong><br><li> <strong>Blacksmithing:</strong> 25+</li><li> <strong>' +
-            'Resources:</strong> 2 wood, 4 steel</li><li> <strong>Crafting station:</strong> Smithery</li><br>' +
+            'Resources:</strong> 2 wood, 3 steel</li><li> <strong>Crafting station:</strong> Smithery</li><br>' +
             '<strong>PISTOL</strong><br><li> <strong>Blacksmithing:</strong> 30+</li><li> <strong>' +
             'Science:</strong> 20+</li><li> <strong>Resources:</strong> 4 steel, 5 fasteners</li><li> <strong>' +
             'Crafting station:</strong> Smithery</li><br><strong>PIPE GUN</strong><br><li> <strong>' +
@@ -9278,7 +9192,7 @@ export default function p_QuestTexts() {
       html('<br>');
       if (t.npc.traitemo >= 0) {
         text(' ');
-        if (t.npc.traiemo >= 50) {
+        if (t.npc.traitemo >= 50) {
           el('div', { class: 'green' }, () => {
             html('<strong>DETACHED:</strong> ');
             show(t.npc.traitemo, '_npc.traitemo');
@@ -9355,7 +9269,7 @@ export default function p_QuestTexts() {
         html('<br>');
       }
       text(' ');
-      if (t.npc.traitman >= 100) {
+      if (t.npc.traitman >= 30) {
         html('<div class="green"><strong>MANHUNTER:</strong> 100/100</div>');
       } else if (t.npc.traitman === undefined) {
         html('<strong>MANHUNTER:</strong> 0/100');
@@ -9566,11 +9480,11 @@ export default function p_QuestTexts() {
       if (t.npc.traitkali >= 1) {
         if (t.npc.traitkali >= 100) {
           el('div', { class: 'green' }, () => {
-            html('<strong>TOUCH OF KALI:</strong> ');
+            html("<strong>SIREN'S TOUCH:</strong> ");
             show(t.npc.traitkali, '_npc.traitkali');
           });
         } else {
-          html(' <strong>TOUCH OF KALI:</strong> ');
+          html(" <strong>SIRENS' TOUCH:</strong> ");
           show(t.npc.traitkali, '_npc.traitkali');
           text('/100(+)');
         }
@@ -9827,58 +9741,6 @@ export default function p_QuestTexts() {
         '<br>' +
         ' The Two Moons Cult, a distant variant of Christianity mixed with Hinduism, is the official state religion of Ikaanos, popular especially among the simpler folks thanks to aggressive missionary work performed in the early 2300s.    </div>',
     );
-    s.tutorial = 0;
-  }
-  text(' ');
-  if (s.tutorial === 218) {
-    el('div', { id: 'wrapper2' }, () => {
-      html(
-        '<center><h3>JOYCUM IMPLANT</h3></center><hr>' +
-          ' Placed inside your prostate is a small nano-machine that disperses a fixed amount of 5-HTP and Oxytocin-2 into your ejaculatory fluid. The JoyCum implant has a guaranteed effect of up to 50 years. <br>' +
-          '<br>' +
-          ' An NPC that swallows your entire load receives a +2 Happiness boost, if her Happiness is 89 or lower. ',
-      );
-      if (s.joyaddict >= 1) {
-        html('<br><br><strong>UPGRADE:</strong> This implant is currently loaded with ');
-        show(s.joyaddict, '$joyaddict');
-        html(
-          ' doses of a highly addictive substance that might create a semen addiction for NPCs that swallow your load. <br>' +
-            '<br>',
-        );
-        el('center', {}, () => {
-          html('<strong>CURRENT STATUS (UPGRADE)</strong><br>');
-          el('style', {}, () => {
-            text(' \t\t.green a.link-internal {color: green;} \t');
-          });
-          if (s.ownjoyaddict === 1) {
-            el('div', { class: 'green' }, () => {
-              action('ON', () => {
-                text(' ');
-                s.ownjoyaddict = 0;
-                text(' ');
-                s.tutorial = 218;
-                text(' ');
-                popup('QuestTexts');
-                text(' ');
-              });
-            });
-          } else {
-            text(' ');
-            action('OFF', () => {
-              text(' ');
-              s.ownjoyaddict = 1;
-              text(' ');
-              s.tutorial = 218;
-              text(' ');
-              popup('QuestTexts');
-              text(' ');
-            });
-            text(' ');
-          }
-          html('<br>');
-        });
-      }
-    });
     s.tutorial = 0;
   }
   text(' ');
@@ -10687,10 +10549,13 @@ export default function p_QuestTexts() {
       html(
         '% chance). <br><br><center><h4>DEMORALIZATION</h4></center><hr>' +
           ' Demoralization represents the level of fear and emotional confidence within your Household. High Demoralization reduces affection, weakens loyalty and makes it more difficult for members to form positive relationships, especially towards you. <br>' +
+          '<br>' +
+          ' "It\'s in the walls." Even newly arrived NPCs will sense that something is wrong, picking up on the oppressive atmosphere and the lingering suffering of those who have lived under your roof. <br>' +
           '<br><strong>Increased by</strong><br>' +
           ' • Unbound NPCs with WILLPOWER 40+, the Advocate Trait and either the Malevolent trait or Kindness below 30 (+1/day, chance based on Discipline and Respect).<br>' +
           ' • Unbound NPCs with WILLPOWER 20+, the Dominant Trait and either the Malevolent trait or Kindness below 30 (+1/day, 20% chance).<br>' +
-          ' • NPCs with a Hate Trait value of 10+ (+1/day, cap: 100).<br>' +
+          ' • NPCs with a Hate Trait value of 6+ (+1/day, cap: 100).<br>' +
+          ' • NPCs with a Hate Trait value of 10+ (+1-2/day, cap: 200).<br>' +
           ' • Statue of Virax (+1/day, cap: 90).<br><br><strong>Decreased by</strong><br>' +
           ' • Unbound NPCs with WILLPOWER 40+, the Advocate Trait and Kindness 60+ (-1/day, chance based on Discipline and Respect).<br>' +
           '<br><strong>Effects</strong><br>  • Decreases WILLPOWER (down to 14, ',
@@ -11606,11 +11471,13 @@ export default function p_QuestTexts() {
         html('<br>');
       } else if (t.trait === 100) {
         html(
-          " You've built up a pretty impressive network in the medical world of Ikaanos and many vendors, doctors and people of importance know who you are.  <br>" +
+          " You've established an impressive network of contacts within Ikaanos' medical community. Numerous physicians, medical suppliers and influential figures know your name, giving you access to valuable connections and exclusive benefits. <br>" +
             '<br>' +
-            " This Expert level provides you with a 25% discount on all tendstim purchases. You also start the game with 40 tendstims and 10 Doctor's kits. <br>" +
-            '<br>' +
-            " You also have a very valuable connection at The Doctor's Hall, where you're able to heal yourself and your entire party for free once every two days.  ",
+            " This Expert level grants you a 25% discount on all tendstim purchases. You also begin the game with 40 tendstims and 10 Doctor's kits. <br>" +
+            '<br><strong>Medical employment (Reputation 150):</strong>' +
+            " You begin the game with an active assignment at Crystal Heights Hospital (Doctor's Hall). <br><br>" +
+            " Your connections at the Doctor's Hall also grant you a valuable privilege: <strong>" +
+            'free medical treatment</strong> for yourself and your entire party once every two days. ',
         );
       } else if (t.trait === 56) {
         html(
@@ -12392,7 +12259,7 @@ export default function p_QuestTexts() {
         if (t.npc.traitnobi >= 100) {
           text('350%');
         } else {
-          text('250%');
+          text('200%');
         }
         text(' modifier to ');
         if (t.sex === 0) {
@@ -12551,7 +12418,7 @@ export default function p_QuestTexts() {
   if (s.tutorial === 260) {
     el('div', { id: 'wrapper2' }, () => {
       html(
-        '<center><h3><strong>- EMOTIONALLY DETATCHED -</strong></h3></center><hr>' +
+        '<center><h3><strong>- EMOTIONALLY DETACHED -</strong></h3></center><hr>' +
           " It's very hard to get this NPC to like you, at least on a higher level, due to something that has happened earlier in ",
       );
       if (t.npc.sex === 0) {
@@ -13500,7 +13367,7 @@ export default function p_QuestTexts() {
     text(' ');
     if (s.quest_swg === 2) {
       text(
-        'I read an interesting article about the Sangrin Wemara Group and their facilities in Ikaanos. A "Lt. Lamar Brooks" did some investigations about this about two decades ago. Maybe I can track him down in the Town Hall\'s census records.',
+        'I read an interesting article about the Sanguin Wernadskiy Group and their facilities in Ikaanos. A "Lt. Lamar Brooks" did some investigations about this about two decades ago. Maybe I can track him down in the Town Hall\'s census records.',
       );
     }
     text(' ');
@@ -14761,7 +14628,7 @@ export default function p_QuestTexts() {
       } else if (t.npc.traitweapon === 4) {
         html('<li>Automatic Rifle.</li><li>Minigun.</li>');
       } else if (t.npc.traitweapon === 6) {
-        html('<li>Knife.</li><li>Sword.</li><li>Wakizaki.</li><li>Power Katana.</li>');
+        html('<li>Knife.</li><li>Sword.</li><li>Wakizaki.</li><li>Power Katana.</li><li>Dual Power Katana.</li>');
       } else if (t.npc.traitweapon === 7) {
         html('<li>Spear.</li><li>Polearm.</li>');
       } else if (t.npc.traitweapon === 8) {
@@ -14789,6 +14656,102 @@ export default function p_QuestTexts() {
       if (t.npc.traitweapon === 2) {
         text(
           "• Doesn't suffer a chance penalty when attacking non-fortification enemies that are entrenched behind a wall.",
+        );
+      }
+    });
+    s.tutorial = 0;
+  }
+  text('  ');
+  if (s.tutorial === 990) {
+    el('div', { id: 'wrapper2' }, () => {
+      html('<center><h3>- CHILDHOOD WEAPON SPECIALITY (MELEE) -</h3></center><hr>');
+      show(t.girlname, '_girlname');
+      html(
+        ' developed this melee speciality while growing up. A childhood melee speciality can coexist with a separate ranged speciality. <br>' +
+          '<br><strong>GROWTH ROLL</strong><br> • Tracked from age 10 until the natural 15th birthday.<br>' +
+          ' • Base chance: 5% if the same eligible melee weapon remained equipped throughout the tracking period.<br>' +
+          ' • +1 percentage point for each matching melee training session.<br>' +
+          ' • +1 percentage point for each matching combat.<br><br><strong>AFFECTED WEAPONS:</strong><br>',
+      );
+      if (t.npc.raanaChildMeleeSpec === 6) {
+        html('<li>Knife.</li><li>Sword.</li><li>Wakizaki.</li><li>Power Katana.</li><li>Dual Power Katana.</li>');
+      } else if (t.npc.raanaChildMeleeSpec === 8) {
+        html('<li>Great Sword.</li><li>Great Axe.</li><li>Sacred Mallet.</li><li>Sword of Azuk.</li>');
+      }
+      html(
+        '<br><strong>EFFECTS</strong><br>' +
+          ' • Uses the vanilla Weapon Speciality combat effects for this melee category.<br>' +
+          ' • The separate childhood ranged speciality, if present, is used instead when fighting with ranged weapons.<br>',
+      );
+    });
+    s.tutorial = 0;
+  }
+  text(' ');
+  if (s.tutorial === 991) {
+    el('div', { id: 'wrapper2' }, () => {
+      html('<center><h3>- CHILDHOOD WEAPON SPECIALITY (RANGED) -</h3></center><hr>');
+      show(t.girlname, '_girlname');
+      html(
+        ' developed this ranged speciality while growing up. A childhood ranged speciality can coexist with a separate melee speciality. <br>' +
+          '<br><strong>GROWTH ROLL</strong><br> • Tracked from age 10 until the natural 18th birthday.<br>' +
+          ' • Base chance: 5% if the same eligible ranged weapon remained equipped throughout the tracking period.<br>' +
+          ' • +1 percentage point for each matching ranged training session.<br>' +
+          ' • +1 percentage point for each matching combat.<br><br><strong>AFFECTED WEAPONS:</strong><br>',
+      );
+      if (t.npc.raanaChildRangedSpec === 1) {
+        html('<li>Pistol.</li><li>Revolver.</li><li>R55 Revolver.</li>');
+      } else if (t.npc.raanaChildRangedSpec === 2) {
+        html('<li>Rifle.</li><li>Pipe Gun.</li><li>Shotgun.</li><li>.50 cal Rifle.</li>');
+      } else if (t.npc.raanaChildRangedSpec === 3) {
+        html('<li>Coilgun.</li><li>Plasma Rifle.</li><li>Cyber Cannon.</li><li>Nemesis SR-C.</li>');
+      } else if (t.npc.raanaChildRangedSpec === 4) {
+        html('<li>Automatic Rifle.</li><li>Minigun.</li>');
+      }
+      html(
+        '<br><strong>EFFECTS</strong><br>' +
+          ' • Uses the vanilla Weapon Speciality combat effects for this ranged category.<br>' +
+          ' • The separate childhood melee speciality, if present, is used instead when fighting with melee weapons.<br>',
+      );
+    });
+    s.tutorial = 0;
+  }
+  text('  ');
+  if (s.tutorial === 992) {
+    html(
+      '<div id="wrapper2"> <center><h3>- NITŌJUTSU -</h3></center> <hr>' +
+        ' A separate childhood combat trait representing mastery of dual-blade technique. It is not a Weapon Speciality and does not replace Light Swords. <br>' +
+        '<br> <strong>EFFECT</strong><br>' +
+        ' • Unlocks the use of dedicated dual-katana / dual-wakizashi weapons once available.<br> </div>',
+    );
+    s.tutorial = 0;
+  }
+  text('  ');
+  if (s.tutorial === 993) {
+    el('div', { id: 'wrapper2' }, () => {
+      html(
+        '<center><h3>- TEENAGER SURVIVOR -</h3></center><hr>' +
+          ' She survived, but whether she truly escapes what happened to her remains uncertain. <br><br>' +
+          ' The years before adulthood will determine how deeply those experiences shape her. She may find the strength to rise above them, turn them into ambition or purpose, seek safety in submission, build an entirely new life, or fail to recover from them at all. <br>' +
+          '<br>',
+      );
+      if (t.npc.raanaTeenResolved === true) {
+        text(' ');
+        if (t.npc.raanaTeenPath) {
+          text(' ');
+          el('strong', {}, () => {
+            text('The path she has taken is: ');
+            print(setup.raanaTeenPathNameV1608(t.npc.raanaTeenPath));
+            text('.');
+          });
+          text(' ');
+        } else {
+          html(' <strong>She has reached adulthood without following a defining path.</strong> ');
+        }
+        text(' ');
+      } else {
+        html(
+          ' <strong>' +
+            'The years ahead, and how she is treated during them, may shape the adult she becomes.</strong> ',
         );
       }
     });
@@ -15003,7 +14966,7 @@ export default function p_QuestTexts() {
         ' services. <br><br><strong>BASE INCREASE CHANCES</strong><br><li><strong>Domestic:</strong>' +
           ' 18% chance/day (cap: 120).  </li><li><strong>Administration:</strong>' +
           ' 18% chance/day (cap: 100).  </li><li><strong>Gardening:</strong> 16% chance/day (cap: 130).  </li>' +
-          '<li><strong>Medicine:</strong> 10% chance/day (cap: 75).  </li><li><strong>Discipline:</strong>' +
+          '<li><strong>Medicine:</strong> 10% chance/day (cap: 40).  </li><li><strong>Discipline:</strong>' +
           ' 12% chance/day (cap: 90).  </li><br>' +
           " Bases chances for skills and ATTRIBUTES start to decrease after they've reached 80+. Most Bases chances are however higher if a skill or ATTRIBUTE is below 40.   <br>" +
           '<br><strong>OTHER NOTES</strong>',
@@ -16700,20 +16663,20 @@ export default function p_QuestTexts() {
       html(
         " Ellen's done most of the work tracking down whomever is responsible for her parents' death. <br>" +
           '<br>' +
-          " She's provided me with evidence there's a ring of forgerers working out of Procoms but that we'd do best to speak with Lt. Heyes at the Skyguard PD in Hamilton to update ourselves about the situation before doing anything. <br>" +
+          " She's provided me with evidence there's a ring of forgers working out of Procoms but that we'd do best to speak with Lt. Heyes at the Skyguard PD in Hamilton to update ourselves about the situation before doing anything. <br>" +
           '<br> I need to have Ellen assigned as a Follower throughout this quest. ',
       );
     }
     text(' ');
     if (s.quest_ellen === 2) {
       html(
-        " I've talked to Lt. Heyes about the ring of forgerers in Procoms. <br><br>" +
+        " I've talked to Lt. Heyes about the ring of forgers in Procoms. <br><br>" +
           ' He advised us against the "guns blazing" approach. Maybe I can ask my contact at Kymanto Hall about this. They should be really interested considering it\'s basically a scheme to take them out.  ',
       );
       if (s.courtxp >= 10) {
         html(
           '<br><br>' +
-            ' I can also reveal my suspicions in front of The Senate and propose military actions against this "officially rogue" organization. ( Propose &gt; Forgerers (-) ). ',
+            ' I can also reveal my suspicions in front of The Senate and propose military actions against this "officially rogue" organization. ( Propose &gt; Forgers (-) ). ',
         );
       }
       text(' ');
@@ -16721,13 +16684,13 @@ export default function p_QuestTexts() {
     text(' ');
     if (s.quest_ellen === 3) {
       html(
-        ' Mr. Kiduro has tasked me in taking out the forgerers in Procoms. It must be done after 9 pm, when the SG Patrol leaves the area.  <br>' +
+        ' Mr. Kiduro has tasked me in taking out the forgers in Procoms. It must be done after 9 pm, when the SG Patrol leaves the area.  <br>' +
           '<br> I need Ellen as an assigned Follower during the strike. ',
       );
     }
     text(' ');
     if (s.quest_ellen === 9) {
-      text(' The forgerers are no longer operating in Ikaanos. ');
+      text(' The forgers are no longer operating in Ikaanos. ');
       if (s.tookellen === true) {
         html(
           "I'll make sure to drop the evidence at my guard tower when returning home <strong>" +
@@ -17110,6 +17073,49 @@ export default function p_QuestTexts() {
         text('.');
       });
       html('<br>');
+      t.raanaPolState = setup.raanaEnsurePolitics();
+      t.raanaPolReport = t.raanaPolState.lastPoliticsReport;
+      if (t.raanaPolReport !== null && t.raanaPolReport.results !== undefined) {
+        html(" <strong>LAST NIGHT'S POLITICAL CHANGE</strong><br>");
+        el('li', {}, () => {
+          html('<strong>Control:</strong> ');
+          if (t.raanaPolReport.results.control.direction >= 1) {
+            html('<span class="green">+1</span>');
+          } else {
+            html('<span class="red">-1</span>');
+          }
+          text('.');
+        });
+        el('li', {}, () => {
+          html('<strong>Prosperity:</strong> ');
+          if (t.raanaPolReport.results.prosperity.direction >= 1) {
+            html('<span class="green">+1</span>');
+          } else {
+            html('<span class="red">-1</span>');
+          }
+          text('.');
+        });
+        el('li', {}, () => {
+          html('<strong>Corruption:</strong> ');
+          if (t.raanaPolReport.results.corruption.direction >= 1) {
+            html('<span class="green">+1</span>');
+          } else {
+            html('<span class="red">-1</span>');
+          }
+          text('.');
+        });
+        el('li', {}, () => {
+          html('<strong>Liberty:</strong> ');
+          if (t.raanaPolReport.results.liberty.direction >= 1) {
+            html('<span class="green">+1</span>');
+          } else {
+            html('<span class="red">-1</span>');
+          }
+          text('.');
+        });
+        html('<br>');
+      }
+      text(' ');
       if (s.lakewar >= 2 && s.lakewar <= 7) {
         html(
           '<br><div class="red"><strong>ONGOING CONFLICT!</strong></div><br>' +
@@ -18536,7 +18542,7 @@ export default function p_QuestTexts() {
   if (s.tutorial === 379) {
     el('div', { id: 'wrapper2' }, () => {
       html(
-        '<center><h3>- TOUCH OF KALI -</h3></center><hr>' +
+        "<center><h3>- SIREN'S TOUCH -</h3></center><hr>" +
           ' A master Copulator has summoned over one hundred legendary orgasms together with this girl. Her mind and body have connected to what fringe cults call <strong>' +
           'Veluthrion</strong>' +
           ' or "The Volucrine Dimensions", tapping into planes of ecstasy that are said to exist beyond mortal sensation itself.  ',
@@ -18785,7 +18791,7 @@ export default function p_QuestTexts() {
       text('  ');
       if (t.npc.traitpure <= 24) {
         text(' ');
-        t.manchance -= 3;
+        t.manchance -= 5;
         text(' ');
         t.mal = true;
         text(' ');
@@ -18890,6 +18896,542 @@ export default function p_QuestTexts() {
           ' Nanite tube output is increased by 200% if assigned as a Janitor. <br>',
       );
     });
+    s.tutorial = 0;
+  }
+  text(' ');
+  if (
+    s.tutorial === 180 ||
+    s.tutorial === 174 ||
+    s.tutorial === 175 ||
+    s.tutorial === 218 ||
+    s.tutorial === 178 ||
+    s.tutorial === 390 ||
+    (s.tutorial >= 391 && s.tutorial <= 395)
+  ) {
+    el('div', { id: 'wrapper2' }, () => {
+      if (s.tutorial === 180) {
+        html(
+          '<center><h3>SURESHOT IMPLANT</h3></center><hr> A bionic eye that provides a noticeable <strong>' +
+            'hit chance bonus (+75)</strong>' +
+            ' in all ranged combat encounters. The implant begins to malfunction if the host enters septic shock or suffers severe physical trauma (Health reaches 9 or less). ',
+        );
+      }
+      text(' ');
+      if (s.tutorial === 175) {
+        if (t.npcread === true) {
+          t.hilevel = t.npc.himp;
+        } else {
+          t.hilevel = s.plimp[1];
+        }
+        el('center', {}, () => {
+          el('h3', {}, () => {
+            text('HEALTH IMPLANT (MARK ');
+            if (t.hilevel === 1) {
+              text('I');
+            } else if (t.hilevel === 2) {
+              text('II');
+            } else if (t.hilevel === 3) {
+              text('III');
+            }
+            text(')');
+          });
+        });
+        html(
+          '<hr>' +
+            " A muscle-tissue enhancer produced by the famous Daedalus Corporation on Earth. The implant reinforces the host's muscles with an artificial honeycomb structure, significantly improving their strength and resilience. Commonly used by Black Guards and Space Marine officers. <br>" +
+            '<br> • +',
+        );
+        if (t.hilevel === 1) {
+          text('25');
+        } else if (t.hilevel === 2) {
+          text('75');
+        } else if (t.hilevel === 3) {
+          text('125');
+        }
+        text(' Maximum Health. ');
+      }
+      text(' ');
+      if (s.tutorial === 174) {
+        if (t.npcread === true) {
+          t.hilevel = t.npc.healimp;
+        } else {
+          t.hilevel = s.plimp[0];
+        }
+        el('center', {}, () => {
+          el('h3', {}, () => {
+            text('HEALING IMPLANT (MARK ');
+            if (t.hilevel === 1) {
+              text('I');
+            } else if (t.hilevel === 2) {
+              text('II');
+            } else if (t.hilevel === 3) {
+              text('III');
+            }
+            text(')');
+          });
+        });
+        html(
+          '<hr>' +
+            ' A nanite-dispersing cybernetic implant that promotes rapid regeneration of damaged cellular tissue. Its stimulatory effects at the sub-molecular level also accelerate oxygen recovery and reduce muscular fatigue. <br>' +
+            '<br> • +',
+        );
+        if (t.hilevel === 1) {
+          text('100');
+        } else if (t.hilevel === 2) {
+          text('200');
+        } else if (t.hilevel === 3) {
+          text('300');
+        }
+        html('% Health recovery.<br> • Recover 5-10 extra Stamina points during sleep (per level). ');
+        if (t.hilevel === 3) {
+          html('<br>• Heals 5 Health points per round during combat.');
+        }
+        text(' ');
+      }
+      text(' ');
+      if (s.tutorial === 218) {
+        html(
+          '<center><h3>JOYCUM IMPLANT</h3></center><hr>' +
+            " A small nanomachine implant placed within the prostate that releases fixed doses of 5-HTP and Oxytocin-2 into the host's ejaculatory fluid. The JoyCum implant is designed to remain fully effective for up to 50 years. <br>" +
+            '<br>' +
+            ' An NPC that swallows your entire load receives a +2 Happiness boost, if her Happiness is 89 or lower. ',
+        );
+        if (s.joyaddict >= 1 && t.npcread !== true) {
+          html('<br><br><strong>UPGRADE:</strong> This implant is currently loaded with ');
+          show(s.joyaddict, '$joyaddict');
+          html(
+            ' doses of a highly addictive substance that might create a semen addiction for NPCs that swallow your load. <br>' +
+              '<br>',
+          );
+          el('center', {}, () => {
+            html('<strong>CURRENT STATUS (UPGRADE)</strong><br>');
+            el('style', {}, () => {
+              text(' \t\t.green a.link-internal {color: green;} \t');
+            });
+            if (s.ownjoyaddict === 1) {
+              el('div', { class: 'green' }, () => {
+                action('ON', () => {
+                  text(' ');
+                  s.ownjoyaddict = 0;
+                  text(' ');
+                  s.tutorial = 218;
+                  text(' ');
+                  popup('QuestTexts');
+                  text(' ');
+                });
+              });
+            } else {
+              text(' ');
+              action('OFF', () => {
+                text(' ');
+                s.ownjoyaddict = 1;
+                text(' ');
+                s.tutorial = 218;
+                text(' ');
+                popup('QuestTexts');
+                text(' ');
+              });
+              text(' ');
+            }
+            html('<br>');
+          });
+        }
+        text(' ');
+      }
+      text(' ');
+      if (s.tutorial === 178) {
+        html(
+          '<center><h3>EVERCOCK IMPLANT</h3></center><hr>' +
+            " A titanium-flexi steel alloy implant infused with a passively dispersing blend of libido-enhancing compounds. The EverCock implant rapidly restores the host's sexual drive within minutes following ejaculation. <br>" +
+            '<br><strong>EFFECTS</strong><br> • Increased cum restoration.<br>' +
+            ' • Increased sexual drive regeneration. ',
+        );
+      }
+      text(' ');
+      if (s.tutorial === 390) {
+        html(
+          '<center><h3>PREDATOR LENS</h3></center><hr>' +
+            ' The Predator Lens is an advanced combat-grade ocular implant designed to identify movement patterns and vulnerable points with exceptional speed.  <br>' +
+            '<br>' +
+            " Its integrated targeting assistance significantly improves the user's ability to land critical hits with ranged weapons. The implant's <em>" +
+            'distinctly inhuman</em>' +
+            ' appearance is difficult to conceal, however, producing the following effects: <br><br>',
+        );
+        if (t.npcread !== true) {
+          html(
+            ' • Charm/Persuade penalty (-40) when interacting with Traditionalist NPCs.<br>' +
+              ' • Charm/Persuade penalty (-20) when interacting with NPCs whose Science skill is below 50 (stacks with Traditionalist penalty).<br>' +
+              " • Dominant/Demanding suggestion bonus (+10) when interacting with NPCs. This bonus is increased to +30 if the NPC's Fear is 6+.<br>" +
+              ' • NPCs with Hate 5+ or Anger 5+ receive a +2/day Fear modifier (cap: 15) if their WILLPOWER is below 60.<br>' +
+              ' • Senate proposition penalty (-30) if City Control is 10+.<br>' +
+              ' • Senate proposition bonus (+20) if City Control <em>and</em> City Prosperity is below 5.<br><br>',
+          );
+        }
+        html(
+          ' <strong>COMBAT EFFECTS</strong><br> • Critical Hit modifier for Ranged weapons (+15% chance).<br>' +
+            ' • Ranged weapons receive a +30 hit chance modifier.<br>' +
+            " • Doesn't suffer combat darkness penalties. ",
+        );
+      }
+      text(' ');
+      if (s.tutorial === 391) {
+        html(
+          '<center><h3>CEREBROCORE</h3></center><hr>' +
+            ' Developed by SkyGate Corp during the 2250s, the Cerebrocore was designed to accelerate higher cognitive processing through direct neural stimulation and adaptive memory reinforcement.  <br>' +
+            '<br>' +
+            ' This highly advanced implant continuously monitors cerebral activity and optimizes the neural pathways associated with reasoning, research and information retention.  <br>' +
+            '<br>' +
+            ' While installed, the Cerebrocore has a daily chance to permanently increase INTELLIGENCE, Science and Academics through continued use and mental stimulation. <br>' +
+            '<br><strong>EFFECTS</strong><br> • Has a 10% daily chance to increase INTELLIGENCE (Cap: 140).<br>' +
+            ' • Has a 5% daily chance to increase Academics (Cap: 100).<br>' +
+            ' • Has an 8% daily chance to increase Science (Cap: 130). ',
+        );
+      }
+      text(' ');
+      if (s.tutorial === 392) {
+        html(
+          '<center><h3>STRYKER V3 IMPLANT</h3></center><hr>' +
+            " The Stryker V3 implant was developed during the 2210s as an alternative to the H.U.L.C. and PAC utility armors that used power cores to enhance the wearer's dexterity and strength. <br>" +
+            '<br>' +
+            " This implant adds advanced brushless, piston-driven nanite-reinforced micro engines to the joints, using the body's natural heat and fat reserves as fuel.  <br>" +
+            '<br>' +
+            " Unfortunately, the toll on the wearer's body became too much to justify the efficiency vs atrophy factor and the project was officially scrapped in 2220. It remained a very popular implant for wealthy amateur sportsmen and within the elite circles of age hackers.  <br>" +
+            '<br> The Stryker V3 implant adds a <strong>+20 damage bonus</strong> to all <em>Power strikes</em>' +
+            ' in melee combat but the extreme eruption of kinetic force also costs 3 Health points per attack. ',
+        );
+      }
+      text(' ');
+      if (s.tutorial === 393) {
+        html(
+          '<center><h3>EROSYN IMPLANT</h3></center><hr>' +
+            ' The Erosyn implant enhances female sexual sensitivity through targeted neural stimulation, which greatly heightens <strong>' +
+            'Arousal (+4-8/day)</strong>' +
+            ' and pleasure responses. Originally developed to treat sexual dysfunction. <br><br><strong>' +
+            'EFFECTS</strong><br> • ',
+        );
+        show(t.girlname, '_girlname');
+        html(' starts the day with a random Arousal modifier (+4 to +8).<br> • Seducing or Persuading ');
+        show(t.girlname, '_girlname');
+        text(' into having sex receive a +30 chance modifier. ');
+      }
+      text(' ');
+      if (s.tutorial === 394) {
+        html(
+          '<center><h3>NEUROSTRIDE IMPLANT</h3></center><hr>' +
+            ' The Neurostride implant enhances lower-body coordination through direct neuromuscular stimulation and adaptive signal routing. It sharpens motor control, improves balance and allows the wearer to execute precise movements with greater speed and efficiency.  <br>' +
+            '<br><strong>EFFECTS</strong><br>' +
+            " • DEXTERITY caps at 150 (instead of 130) for NPCs with body frame 'Muscular' or lower. ",
+        );
+      }
+      text(' ');
+      if (s.tutorial === 395) {
+        html(
+          '<center><h3>SHOCKFRAME IMPLANT</h3></center><hr>' +
+            ' The Shockframe implant, a Russian-PAC intervention from the 2190s, reinforces the lower body with impact-absorbing supports and internal structural bracing designed to withstand severe physical trauma. Its reinforced framework helps distribute kinetic force across the hips, pelvis and legs, reducing the strain placed on vulnerable biological tissue.  <br>' +
+            '<br><strong>EFFECTS</strong><br> • Increases Maximum HEALTH (+15). ',
+        );
+      }
+      html('<br><br>');
+      if (t.npcread !== true) {
+        html(' <strong>SYNTHETIC LOAD</strong><br>');
+        t.level = s.mcsynth;
+        t.level2 = s.mcsynth / 2;
+        t.level2 = Math.round(t.level2);
+        html('<strong>Cybernetic Augmentation Level:</strong> ');
+        if (s.mcsynth <= 9) {
+          text(' Very low ');
+        } else if (s.mcsynth <= 19) {
+          text(' Baseline ');
+        } else if (s.mcsynth <= 39) {
+          text(' Altered ');
+        } else if (s.mcsynth <= 59) {
+          text(' Integrated ');
+        } else if (s.mcsynth <= 99) {
+          text(' Post-organic ');
+        } else {
+          text(' Synthetic entity ');
+        }
+        text(' (');
+        show(s.mcsynth, '$mcsynth');
+        html('/100) <br><br><strong>EFFECTS FROM SYNTHETIC LOAD</strong><br>');
+        if (t.level >= 20) {
+          text(' • Charm/Seduction penalty (-');
+          show(t.level2, '_level2');
+          html(') when interacting with non-Techies.<br>');
+        }
+        text(' ');
+        if (t.level >= 40) {
+          text(' • Incantations cost ');
+          if (t.level >= 70) {
+            text('triple');
+          } else {
+            text('double');
+          }
+          html(' WILLPOWER.<br> • Chance modifier (+10) for most Demand from/Frighten NPC situations. <br>');
+        }
+        text(' ');
+        if (t.level >= 50) {
+          html(' • Hacking chance modifier (+20).<br>');
+        }
+        text(' ');
+        if (t.level >= 60) {
+          html(
+            ' • CHARISMA is decreased by -1 point/day down to a minimum of 70.<br> • <strong>' +
+              'Synthetic Resilience:</strong> Maximum Health increased (+5).<br>',
+          );
+        }
+        text(' ');
+      }
+    });
+    s.tutorial = 0;
+  }
+  text(' ');
+  if (s.tutorial === 401) {
+    t.docshow = 90;
+    t.techskill = 0;
+    t.medskill = 0;
+    t.fromprest = 0;
+    t.disloss = 0;
+    if (t.npc.tech >= 80) {
+      t.docshow += 5;
+      t.techskill += 5;
+      text(' ');
+    }
+    if (t.npc.discipline >= 80) {
+      t.docshow += 15;
+      text(' ');
+      t.disloss += 15;
+      text(' ');
+    }
+    if (t.npc.prest >= 100) {
+      t.docshow += 5;
+      t.fromprest += 5;
+      text(' ');
+    }
+    if (t.npc.prest >= 300) {
+      t.docshow += 25;
+      t.fromprest += 25;
+      text(' ');
+    }
+    if (t.npc.docrep >= 1) {
+      t.docshow += t.npc.docrep;
+    }
+    if (t.npc.med >= 90) {
+      t.docshow += 15;
+      t.medskill += 15;
+      text(' ');
+    }
+    if (t.npc.med >= 100) {
+      t.docshow += 25;
+      t.medskill += 25;
+      text(' ');
+    }
+    if (t.npc.med >= 120) {
+      t.docshow += 100;
+      t.medskill += 100;
+      text(' ');
+    }
+    if (t.npc.girlid === 13 && s.quest_cat >= 24 && s.quest_cat <= 25) {
+      t.docshow += 100;
+      text(' ');
+    }
+    el('div', { id: 'wrapper2' }, () => {
+      html('<center><h3>DOCTOR</h3></center><hr>');
+      el('div', { class: 'row' }, () => {
+        el('div', { class: 'questright padd70left future tex18px' }, () => {
+          html('<strong>Daily income:</strong>');
+          el('div', { class: 'green' }, () => {
+            text('+$');
+            show(t.docshow, '_docshow');
+          });
+          html('<br><strong>Hours:</strong> 9 a.m. to 4 p.m.<br><strong>Required skill:</strong> ');
+          if (t.npc.med >= 70) {
+            html('<div class="green">Medicine (70+)</div>');
+          } else {
+            html('<div class="red">Medicine (70+)</div>');
+          }
+        });
+        html(
+          '<div class="questleft future tex18px"> <strong>Age:</strong> 18+<br> <strong>Risks:</strong>' +
+            ' <div class="green">None</div> </div>',
+        );
+      });
+      html('<br>');
+      show(t.girlname, '_girlname');
+      text(' ');
+      if (t.dayblock === 33) {
+        text('is');
+      } else {
+        text('will be');
+      }
+      text(
+        " appointed as a doctor at Crystal Heights' hospital, providing medical care, diagnosing illnesses and treating patients throughout ",
+      );
+      if (t.sex === 0) {
+        text('her');
+      } else {
+        text('his');
+      }
+      html(
+        ' assigned shifts. <br><br><strong>BASE INCREASE CHANCES</strong><br> • <strong>Science:</strong>' +
+          ' 5% chance/day (cap: 100).  <br> • <strong>Medicine:</strong> 10% chance/day (cap: 130).  <br>' +
+          ' • <strong>Discipline:</strong> 5% chance/day (cap: 90).  <br> • <strong>INTELLIGENCE:</strong>' +
+          ' 7% chance/day (cap: 110).  <br> • <strong>Prestige:</strong> 6% chance/day (cap: 1,000).  <br><br>' +
+          '<strong>OTHER NOTES</strong><br> • <strong>Stamina cost:</strong> -10.<br> • <strong>' +
+          'Base income:</strong> $90.<br> • <strong>From Medicine skill:</strong> +$',
+      );
+      show(t.medskill, '_medskill');
+      html('.<br> • <strong>From Science skill:</strong> +$');
+      show(t.techskill, '_techskill');
+      html('.<br> • <strong>From Prestige:</strong> +$');
+      show(t.fromprest, '_fromprest');
+      html('.<br> • <strong>From Discipline:</strong> +$');
+      show(t.disloss, '_disloss');
+      html('.<br>');
+      if (t.npc.girlid === 13 && s.quest_cat >= 24 && s.quest_cat <= 25) {
+        html('• <strong>Fetid Blindness Hero:</strong> +$100.<br>');
+      }
+    });
+    s.tutorial = 0;
+  }
+  text(' ');
+  if (s.tutorial === 402) {
+    el('div', { id: 'wrapper2' }, () => {
+      html('<center><h3>NURSE</h3></center><hr>');
+      el('div', { class: 'row' }, () => {
+        el('div', { class: 'questright padd70left future tex18px' }, () => {
+          html(
+            '<strong>Daily income:</strong><div class="green">+$55</div><br><strong>Hours:</strong>' +
+              ' 9 a.m. to 4 p.m.<br><strong>Required skill:</strong> ',
+          );
+          if (t.npc.med >= 35) {
+            html('<div class="green">Medicine (35+)</div>');
+          } else {
+            html('<div class="red">Medicine (35+)</div>');
+          }
+        });
+        html(
+          '<div class="questleft future tex18px"> <strong>Age:</strong> 16+<br> <strong>Risks:</strong>' +
+            ' <div class="green">None</div> </div>',
+        );
+      });
+      html('<br>');
+      show(t.girlname, '_girlname');
+      text(' ');
+      if (t.dayblock === 29) {
+        text('is');
+      } else {
+        text('will be');
+      }
+      text(
+        " appointed as a nurse at Crystal Heights' hospital, assisting doctors, administering treatments and monitoring patients throughout ",
+      );
+      if (t.sex === 0) {
+        text('her');
+      } else {
+        text('his');
+      }
+      html(
+        ' assigned shifts. <br><br><strong>BASE INCREASE CHANCES</strong><br> • <strong>Medicine:</strong>' +
+          ' 10% chance/day (cap: 80).  <br> • <strong>Discipline:</strong> 10% chance/day (cap: 90).  <br>' +
+          ' • <strong>INTELLIGENCE:</strong> 2% chance/day (cap: 90).  <br><br><strong>OTHER NOTES</strong><br>' +
+          ' • <strong>Stamina cost:</strong> -15.<br>',
+      );
+      if (t.npc.girlid === 13 && s.quest_cat >= 24 && s.quest_cat <= 25) {
+        html('• <strong>Fetid Blindness Hero:</strong> +$45.<br>');
+      }
+    });
+    s.tutorial = 0;
+  }
+  text(' ');
+  if (s.tutorial === 403) {
+    el('div', { id: 'wrapper2' }, () => {
+      html('<center><h3>COMPLETED RESEARCH PROJECTS</h3></center><hr>');
+      print(s.pastres.join('<br>'));
+    });
+    s.tutorial = 0;
+  }
+  text(' ');
+  if (s.tutorial === 404) {
+    text(' ');
+    if (s.quest_safranek <= 19) {
+      html(
+        ' Dr. Safranek asked me to help him collect research data by attaching an electrical device to an anal hook during a bondage session and then leave the girl overnight down in the training room. When the memory is full, Dr. Safranek wants the data returned. <br>' +
+          '<br>',
+      );
+      el('center', {}, () => {
+        html('<strong>PROGRESS</strong><br>');
+        el('progress', { value: String(s.quest_safranek), max: '19' });
+      });
+    }
+    text(' ');
+    if (s.quest_safranek === 20) {
+      html(
+        ' I have collected enough data and should return the device to Dr. Safranek (Crystal Heights &gt; Hospital). <br>' +
+          '<br>' +
+          " If it's currently attached to an anal hook in an ongoing bondage session, I need to disconnect it before bringing the module to CHH. ",
+      );
+    }
+    text(' ');
+  }
+  text(' ');
+  if (s.tutorial === 405) {
+    text(' ');
+    if (s.quest_docscav >= 1 && s.quest_docscav <= 49) {
+      html(
+        " Dr. Commodore has tasked me with gathering a decent supply of Silkleaf from the forests surrounding Gritter's Cove. The area is considered extremely hazardous - I should bring a sizeable and well-armed crew. <br>" +
+          "<br> Start gathering by going to Gritter's Cove &gt; Investigate Area &gt; Gather Silkleaf. <br><br>",
+      );
+      el('center', {}, () => {
+        html('<strong>PROGRESS</strong><br>');
+        el('progress', { value: String(s.quest_docscav), max: String(s.docscavamount) });
+      });
+    }
+    text(' ');
+    if (s.quest_docscav === 50) {
+      text(' I have gathered enough Silkleaf for now and should head back to the CHH with my harvest. ');
+    }
+    text(' ');
+  }
+  text(' ');
+  if (s.tutorial === 16102) {
+    el('div', { class: 'written' }, () => {
+      html("<b>THE BLADE'S LEGACY</b><br><br>");
+      print(setup.raanaLaraJournalV16102());
+    });
+  }
+  text(' ');
+  if (s.tutorial === 16106) {
+    html('<div id="wrapper2"> <center><h3>- WAY OF THE BLADE -</h3></center> <hr> +5 Melee Damage. </div>');
+    s.tutorial = 0;
+  }
+  text(' ');
+  if (s.tutorial === 16113) {
+    html(
+      '<div id="wrapper2"> <center><h3>- OUTCOME DETAILS -</h3></center> <hr> <strong>Love:</strong>' +
+        ' +2 Affection per day. Lara remains a slave.<br><br> <strong>Willpower:</strong>' +
+        ' Affection is capped at 40. Serious risk of game over.<br><br> <strong>Dominant:</strong>' +
+        ' Affection is capped at 40. Serious risk of game over.<br><br> <strong>Mercenary:</strong>' +
+        ' Lara becomes your servant, gains a unique trait, requires a minimum daily salary of $150, and suffers penalties when assigned to disliked jobs.<br>' +
+        '<br> <strong>Neutral:</strong> Lara becomes your servant. No special bonuses or penalties. </div>',
+    );
+    s.tutorial = 0;
+  }
+  text(' ');
+  if (s.tutorial === 16108) {
+    html(
+      '<div id="wrapper2"> <center><h3>- EVIL BITCH -</h3></center> <hr>' +
+        ' Ruthless and defiant, she takes pleasure in the suffering of others. She respects strength of character and has nothing but contempt for those she considers weak. <br>' +
+        '<br>' +
+        ' She enjoys killing her enemies and tormenting those unfortunate enough to share a room with her. <br>' +
+        '<br> <strong>EFFECTS</strong><br>' +
+        " • Actions targeting her suffer penalties based on the difference between her Willpower and the MC's Willpower.<br>" +
+        ' • Always kills enemies she personally defeats, never taking captives.<br>' +
+        ' • Gains +1 Affection and Happiness for every enemy she personally kills.<br>' +
+        ' • Gains Affection and Happiness by tormenting her roommates in shared private rooms, reducing their Willpower, Happiness and Affection.<br>' +
+        ' • Cannot be assigned to prostitution jobs.<br>' +
+        ' • This trait is permanently removed if she is married to the MC and has Undying Affection. </div>',
+    );
     s.tutorial = 0;
   }
 }

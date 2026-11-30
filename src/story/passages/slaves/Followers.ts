@@ -1,5 +1,21 @@
 // Migrated from Twine passage "Followers" (tags: no-transition gray menu).
-import { action, audio, el, goto, hovertip, html, image, imageLink, include, link, s, show, t, text } from '../../api';
+import {
+  action,
+  audio,
+  el,
+  goto,
+  hovertip,
+  html,
+  image,
+  imageLink,
+  include,
+  link,
+  s,
+  setup,
+  show,
+  t,
+  text,
+} from '../../api';
 
 export const meta = { name: 'Followers', tags: ['no-transition', 'gray', 'menu'] };
 
@@ -133,7 +149,7 @@ export default function p_Followers() {
                           text(' ');
                         } else {
                           text(' ');
-                          image(s.imgpath + '' + t.dir + '/troop.png');
+                          image(setup.raanaLaraTroopV16102(s.imgpath + '' + t.dir + '/troop.png', s.cs1_actnpc));
                           text(' ');
                         }
                         text(' ');
@@ -312,7 +328,7 @@ export default function p_Followers() {
                           text(' ');
                         } else {
                           text(' ');
-                          image(s.imgpath + '' + t.dir + '/troop.png');
+                          image(setup.raanaLaraTroopV16102(s.imgpath + '' + t.dir + '/troop.png', s.cs2_actnpc));
                           text(' ');
                         }
                         text(' ');
@@ -454,7 +470,7 @@ export default function p_Followers() {
                           text(' ');
                         } else {
                           text(' ');
-                          image(s.imgpath + '' + t.dir + '/troop.png');
+                          image(setup.raanaLaraTroopV16102(s.imgpath + '' + t.dir + '/troop.png', s.cs3_actnpc));
                           text(' ');
                         }
                         text(' ');
@@ -594,7 +610,7 @@ export default function p_Followers() {
                           text(' ');
                         } else {
                           text(' ');
-                          image(s.imgpath + '' + t.dir + '/troop.png');
+                          image(setup.raanaLaraTroopV16102(s.imgpath + '' + t.dir + '/troop.png', s.cs4_actnpc));
                           text(' ');
                         }
                         text(' ');

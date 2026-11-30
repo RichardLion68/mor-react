@@ -144,7 +144,9 @@ export default function p_JobEX() {
         () => {
           html('<strong>Workers:</strong> ');
           show(s.mch.yardslot9.other5, '$mch.yardslot9.other5');
-          html('/50.<br><strong>Stability:</strong> ');
+          html('/50.<br><strong>Guards:</strong> ');
+          show(s.mch.yardslot9.other8, '$mch.yardslot9.other8');
+          html('.<br><strong>Stability:</strong> ');
           show(s.mch.yardslot9.other6, '$mch.yardslot9.other6');
           text('.');
         },
@@ -287,6 +289,80 @@ export default function p_JobEX() {
                 }
                 text(').');
               });
+            }
+            text(' ');
+          }
+          text(' ');
+        },
+        () => {
+          text(' ');
+          image(s.imgpath + 'Butt/occli.png');
+          text(' ');
+        },
+      );
+      text(' ');
+    }
+    text('  ');
+    if (t.jobb === 668) {
+      text(' ');
+      t.slott = 6;
+      text(' ');
+      t.slott -= s.maxdoc;
+      text(' ');
+      hovertip(
+        () => {
+          el('center', {}, () => {
+            el('strong', {}, () => {
+              text('- DOCTORS (');
+              show(t.slott, '_slott');
+              text('/6) -');
+            });
+          });
+          for (t.te of values(s.npc)) {
+            text(' ');
+            if (t.te.dayblock === 33) {
+              text('• ');
+              show(t.te.girlname, '_te.girlname');
+              text(' ');
+              show(t.te.last, '_te.last');
+              html('.<br>');
+            }
+            text(' ');
+          }
+          text(' ');
+        },
+        () => {
+          text(' ');
+          image(s.imgpath + 'Butt/occli.png');
+          text(' ');
+        },
+      );
+      text(' ');
+    }
+    text('  ');
+    if (t.jobb === 669) {
+      text(' ');
+      t.slott = 10;
+      text(' ');
+      t.slott -= s.maxnurse;
+      text(' ');
+      hovertip(
+        () => {
+          el('center', {}, () => {
+            el('strong', {}, () => {
+              text('- NURSES (');
+              show(t.slott, '_slott');
+              text('/10) -');
+            });
+          });
+          for (t.te of values(s.npc)) {
+            text(' ');
+            if (t.te.dayblock === 29) {
+              text('• ');
+              show(t.te.girlname, '_te.girlname');
+              text(' ');
+              show(t.te.last, '_te.last');
+              html('.<br>');
             }
             text(' ');
           }

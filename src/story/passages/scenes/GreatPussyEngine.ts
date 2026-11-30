@@ -15,6 +15,20 @@ export default function p_GreatPussyEngine() {
   s.chance = s.fuckskill;
   text(' ');
   s.chance -= s.skillroll;
+  text('  ');
+  if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+    text(' ');
+    if (s.masterwill < t.npc.willpower) {
+      text(' ');
+      s.chance -= 100;
+      text(' ');
+    } else if (s.masterwill < t.npc.willpower + 40) {
+      text(' ');
+      s.chance -= 30;
+      text(' ');
+    }
+    text(' ');
+  }
   text(' ');
   if (s.pussyscene3 !== true) {
     text(' ');
@@ -2056,7 +2070,7 @@ export default function p_GreatPussyEngine() {
       text(' ');
     }
     text(' ');
-    if (s.age <= 19 || s.traitpure >= 75) {
+    if (s.age <= 19 || t.npc.traitpure >= 75) {
       t.purefall = true;
     }
     text(' ');

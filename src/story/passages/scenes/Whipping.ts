@@ -1,5 +1,5 @@
 // Migrated from Twine passage "Whipping" (tags: nobr).
-import { el, html, include, random, s, show, t, text } from '../../api';
+import { el, html, include, random, s, setup, show, t, text } from '../../api';
 
 export const meta = { name: 'Whipping', tags: ['nobr'] };
 
@@ -21,10 +21,24 @@ export default function p_Whipping() {
       s.skillroll = s.holdvalue;
     }
     s.chance -= s.skillroll;
+    s.chance += setup.raanaNinaMCSlaveRollBonusV1642(t.npc, 'dominance');
+    if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+      text(' ');
+      if (s.masterwill < t.npc.willpower) {
+        text(' ');
+        s.chance -= 100;
+        text(' ');
+      } else if (s.masterwill < t.npc.willpower + 40) {
+        text(' ');
+        s.chance -= 30;
+        text(' ');
+      }
+      text(' ');
+    }
     if (s.bondboost === true) {
       s.chance += 20;
     }
-    if (s.likesadist <= 19 && s.plimp[5] >= 1) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 19 && s.plimp[5] >= 1) {
       s.chance += 40;
     }
     if (s.mastercharm <= 20) {
@@ -63,25 +77,25 @@ export default function p_Whipping() {
     if (s.arousal >= 12) {
       s.chance += 12;
     }
-    if (s.likesadist <= 1) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 1) {
       s.chance -= 15;
     }
-    if (s.likesadist <= 3) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 3) {
       s.chance -= 15;
     }
-    if (s.likesadist <= 5) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 5) {
       s.chance -= 15;
     }
-    if (s.likesadist >= 10) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 10) {
       s.chance += 1;
     }
-    if (s.likesadist >= 20) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 20) {
       s.chance += 5;
     }
-    if (s.likesadist >= 30) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 30) {
       s.chance += 5;
     }
-    if (s.likesadist >= 50) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 50) {
       s.chance += 25;
     }
     if (s.masterlove <= 9) {
@@ -102,10 +116,10 @@ export default function p_Whipping() {
     if (s.girlid === 54) {
       s.chance += 30;
     }
-    if (s.willpower >= 30 && s.likesadist <= 5) {
+    if (s.willpower >= 30 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 5) {
       s.chance -= 20;
     }
-    if (s.masterage >= 40 && s.age <= 19 && s.likesadist <= 10) {
+    if (s.masterage >= 40 && s.age <= 19 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 10) {
       s.chance -= 15;
     }
     if (s.thrash === true) {
@@ -117,7 +131,7 @@ export default function p_Whipping() {
     if (s.traitvanilla >= 50) {
       s.chance -= 15;
     }
-    if (s.traitfem >= 5 && s.willpower >= 25 && s.likesadist <= 39) {
+    if (s.traitfem >= 5 && s.willpower >= 25 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
       s.chance -= 25;
     }
     if (s.traitsub >= 5) {
@@ -162,7 +176,7 @@ export default function p_Whipping() {
             s.happiness >= 10 &&
             t.ran <= 2 &&
             s.chance <= -30 &&
-            s.likesadist <= 29
+            setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 29
           ) {
             s.happiness -= 1;
           }
@@ -285,7 +299,7 @@ export default function p_Whipping() {
         s.humiliation += 1;
       }
       text(' ');
-      if (t.painroll >= 8 && s.likesadist <= 9) {
+      if (t.painroll >= 8 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 9) {
         s.humiliation += 1;
       }
       text(' ');
@@ -322,7 +336,7 @@ export default function p_Whipping() {
       text(' ');
     }
     text(' ');
-    if (s.willpower <= 0 && s.chance <= 0 && s.likesadist <= 39) {
+    if (s.willpower <= 0 && s.chance <= 0 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
       text(' ');
       if (s.descroll === 1) {
         text('The girl utters a loud cry in response to your ');
@@ -519,7 +533,12 @@ export default function p_Whipping() {
       text(' ');
     }
     text(' ');
-    if (s.willpower >= 1 && s.willpower <= 39 && s.chance <= 0 && s.likesadist <= 39) {
+    if (
+      s.willpower >= 1 &&
+      s.willpower <= 39 &&
+      s.chance <= 0 &&
+      setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39
+    ) {
       text(' ');
       if (s.descroll === 1) {
         text('The girl twitches in agony as your ');
@@ -911,7 +930,7 @@ export default function p_Whipping() {
       text(' ');
     }
     text(' ');
-    if (s.willpower >= 40 && s.chance <= 0 && s.likesadist <= 39) {
+    if (s.willpower >= 40 && s.chance <= 0 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
       text(' ');
       if (s.descroll === 1) {
         text('The girl twitches her body violently in response to your strike and screams out loud:');
@@ -1370,7 +1389,8 @@ export default function p_Whipping() {
       text(' ');
     }
     text(' ');
-    if (s.chance >= 1 && s.likesadist <= 39) {
+    if (s.chance >= 1 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
+      t.raanaRealCorrGuard109_11 = !setup.raanaLaraPendingV1699(t.npc) || (s.chance >= 1 && s.likesadist <= 39);
       html('<br>');
       if (s.descroll === 1) {
         text('You place your agonizing thrash with such skill that the soaring pain infuses ');
@@ -1502,11 +1522,15 @@ export default function p_Whipping() {
         }
         text(' ');
         if (s.descroll === 8) {
-          s.likesadist += 1;
+          if (t.raanaRealCorrGuard109_11) {
+            s.likesadist += 1;
+          }
         }
         text(' ');
         if (s.skillroll <= 3 || s.skillroll === 69) {
-          s.likesadist += 1;
+          if (t.raanaRealCorrGuard109_11) {
+            s.likesadist += 1;
+          }
         }
         text(' ');
       }
@@ -1523,7 +1547,7 @@ export default function p_Whipping() {
       text(' ');
     }
     text(' ');
-    if (s.likesadist >= 40) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
       text(' ');
       if (s.descroll === 1) {
         text('The girl absorbs the intense pain from your strike and transforms it into sexual ecstasy. ');
@@ -1837,7 +1861,7 @@ export default function p_Whipping() {
       text(' ');
     }
     text(' ');
-    if (s.willpower <= 0 && s.chance <= 0 && s.likesadist <= 39) {
+    if (s.willpower <= 0 && s.chance <= 0 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
       text(' ');
       if (s.descroll === 1) {
         text('The girl screams out in pain as your belt lands over her buttocks.');
@@ -1975,7 +1999,12 @@ export default function p_Whipping() {
       text(' ');
     }
     text(' ');
-    if (s.willpower >= 1 && s.willpower <= 39 && s.chance <= 0 && s.likesadist <= 39) {
+    if (
+      s.willpower >= 1 &&
+      s.willpower <= 39 &&
+      s.chance <= 0 &&
+      setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39
+    ) {
       text(' ');
       if (s.descroll === 1) {
         text('The girl twitches in agony as your belt lashes her butt. ');
@@ -2203,7 +2232,7 @@ export default function p_Whipping() {
       text(' ');
     }
     text(' ');
-    if (s.willpower >= 40 && s.chance <= 0 && s.likesadist <= 39) {
+    if (s.willpower >= 40 && s.chance <= 0 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
       text(' ');
       if (s.descroll === 1) {
         text('The girl twitches her body violently in response to your strike and screams out loud:');
@@ -2467,7 +2496,8 @@ export default function p_Whipping() {
       text(' ');
     }
     text(' ');
-    if (s.chance >= 1 && s.likesadist <= 39) {
+    if (s.chance >= 1 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
+      t.raanaRealCorrGuard109_12 = !setup.raanaLaraPendingV1699(t.npc) || (s.chance >= 1 && s.likesadist <= 39);
       html('<br>');
       if (s.descroll === 1) {
         text('You place your agonizing thrash with such skill that the soaring pain infuses ');
@@ -2530,11 +2560,15 @@ export default function p_Whipping() {
         s.arousal += 1;
         text(' ');
         if (s.descroll === 8 && s.pain <= 9) {
-          s.likesadist += 1;
+          if (t.raanaRealCorrGuard109_12) {
+            s.likesadist += 1;
+          }
         }
         text(' ');
         if (s.skillroll <= 3 || s.skillroll === 69) {
-          s.likesadist += 1;
+          if (t.raanaRealCorrGuard109_12) {
+            s.likesadist += 1;
+          }
         }
         text(' ');
       }
@@ -2551,7 +2585,7 @@ export default function p_Whipping() {
       text(' ');
     }
     text(' ');
-    if (s.likesadist >= 40) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
       text(' ');
       if (s.descroll === 1) {
         text('The girl absorbs the intense pain from your strike and transforms it into sexual ecstasy. ');

@@ -7174,11 +7174,11 @@ export default function p_RanTexts() {
           );
         }
         html('<br><br> Special trait gained: ');
-        action('Master Healer', () => {
+        action('Master Doctor', () => {
           s.tutorial = 243;
           t.trait = 100;
           text(' ');
-          t.traitname = 'Master Healer';
+          t.traitname = 'Master Doctor';
           popup('QuestTexts');
         });
         text('. ');
@@ -10113,7 +10113,7 @@ export default function p_RanTexts() {
           text(' ');
           if (t.ran2 === 1) {
             text(
-              "(Mumbling voice) I'm doing just fine, Sir. A bit sore in my throat but belly's all stuffed and properly fed for a day. I'm sorry but I must go and prepare for my next task. I hope House ",
+              "(Mumbling voice) I'm doing just fine, Sir. My holes are a bit sore from dildo practice but that's all part of my chores. I'm sorry but I must go and prepare for my next task. I hope House ",
             );
             show(s.pcLastName, '$pcLastName');
             text(' is doing well.');
@@ -10127,7 +10127,7 @@ export default function p_RanTexts() {
           text(' ');
           if (t.ran2 === 3) {
             text(
-              "(Smile) Oh, hello, my Lord. I'm doing splendid. My jaws are a bit sore but I've just gotten my daily meal, gifted to me by our esteemed Masters. Mistress Wara wants me lubricated for an upcoming dildo-session so I have to keep this conversation short.",
+              "(Smile) Oh, hello, my Lord. I'm doing splendid. My jaws are a bit sore and I'm currently wearing a draconian butt plug - that's why I'm shaking. Mistress Wara wants me lubricated for an upcoming dildo-session so I have to keep this conversation short.",
             );
           }
           text(' ');
@@ -10139,7 +10139,7 @@ export default function p_RanTexts() {
           text(' ');
           if (t.ran2 === 5) {
             html(
-              "My honorable Lord (bows head). I am doing very well, Sir. Our esteemed senators have just inspected my oral skills – I've demonstrated my expertise when it comes to summoning orgasms for my sacred mistresses. (Rubs ass-cheeks) They also took turns spanking my ass due to the past misdeeds I've done against them. A punishment I am most grateful for. <br>" +
+              "My honorable Lord (bows head). I am doing very well, Sir. Our esteemed senators have just inspected my oral skills – I've demonstrated my expertise when it comes to summoning orgasms on my sacred mistresses. (Rubs ass-cheeks) They also took turns spanking my ass due to the past misdeeds I've done against them. A punishment I am most grateful for. <br>" +
                 '<br>' +
                 "I'm sorry if I have to keep this conversation short, Sir, but I have an upcoming session with one of The Mistresses.",
             );

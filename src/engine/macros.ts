@@ -261,6 +261,26 @@ defineMacro('textbox', (m, out) => {
   });
   out.appendChild(input);
 });
+defineMacro('numberbox', (m, out) => {
+  const a = evalArgs(m.args);
+  const varName = String(a[0]).replace(/^[$_]/, '');
+  const store = String(a[0]).startsWith('_') ? S.t : S.v;
+  const input = document.createElement('input');
+  input.type = 'number';
+  input.className = 'macro-numberbox';
+  input.id = input.name = 'numberbox-' + slugify(varName);
+  input.setAttribute('inputmode', 'decimal');
+  input.tabIndex = 0;
+  input.value = String(a[1] ?? 0);
+  store[varName] = Number(a[1] ?? 0);
+  const sync = () => { store[varName] = Number(input.value); };
+  input.addEventListener('input', sync);
+  input.addEventListener('change', sync);
+  input.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter' && typeof a[2] === 'string' && a[2] !== 'autofocus') runDeferred(() => nav.play(String(a[2])), 'numberbox');
+  });
+  out.appendChild(input);
+});
 defineMacro('radiobutton', (m, out) => {
   const a = evalArgs(m.args);
   const varName = String(a[0]).replace(/^[$_]/, '');

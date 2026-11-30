@@ -1,11 +1,68 @@
 // Migrated from Twine passage "Mid" (tags: nobr).
-import { either, include, random, s, t, text, values } from '../../api';
+import { either, include, random, s, setup, t, text, values } from '../../api';
 
 export const meta = { name: 'Mid', tags: ['nobr'] };
 
 export default function p_Mid() {
+  if (t.npc.raanaFirstTitan === true) {
+    setup.raanaLaraQuestDailyV1696(t.npc);
+  }
   t.lossroll = random(1, 6);
   t.lossroll100 = random(1, 100);
+  if (
+    t.npc.raanaVeraKestrel === true &&
+    t.npc.raanaEvilBitch === true &&
+    t.npc.status === 10 &&
+    t.npc.masterlove >= 110
+  ) {
+    text('     ');
+    t.npc.raanaEvilBitch = false;
+    text(' ');
+  }
+  if (
+    t.npc.raanaVeraKestrel === true &&
+    t.npc.raanaEvilBitch === true &&
+    t.npc.state >= 1 &&
+    t.npc.age >= 18 &&
+    t.npc.sleep >= 11 &&
+    t.npc.sleep <= 19 &&
+    t.npc.sleep in t.roommates
+  ) {
+    text('     ');
+    if (t.npc.raanaVeraRoomTickDay !== s.days) {
+      text('         ');
+      t.npc.raanaVeraRoomTickDay = s.days;
+      text('         ');
+      t.raanaVeraRoomEligible = false;
+      text('         ');
+      for (t.other of values(t.roommates[t.npc.sleep])) {
+        text('             ');
+        if (t.other !== t.npc && t.other.state >= 1 && t.other.age >= 18 && t.other.willpower < t.npc.willpower) {
+          text('                 ');
+          t.raanaVeraRoomEligible = true;
+          text('                 ');
+          if (t.other.likesadist <= 50 && random(1, 100) <= 20) {
+            text('                     ');
+            t.other.willpower = Math.max(-15, t.other.willpower - 1);
+            text('                 ');
+          }
+          text('             ');
+        }
+        text('         ');
+      }
+      text('         ');
+      if (t.raanaVeraRoomEligible === true) {
+        text('             ');
+        t.npc.masterlove += 1;
+        text('                          ');
+        t.npc.happiness += 1;
+        text('         ');
+      }
+      text('     ');
+    }
+    text(' ');
+  }
+  text('  ');
   if (t.npc.state >= 1 || (t.npc.state === -3 && t.npc.girlid !== 49)) {
     text(' ');
     include('GenCheck');
@@ -26,6 +83,10 @@ export default function p_Mid() {
     text('  ');
     if (t.npc.health <= t.npc.toughness / 3) {
       t.npc.arousal -= 5;
+    }
+    text('  ');
+    if (t.npc.seximp === 2) {
+      t.npc.arousal += random(3, 8);
     }
     text(' ');
     if (t.npc.happiness <= 9) {
@@ -183,6 +244,28 @@ export default function p_Mid() {
     if (t.npc.sex === 0) {
       t.npc.didring = 0;
     }
+    text('   ');
+    if (t.npc.headimp === 1) {
+      text(' ');
+      if (
+        setup.raanaTeenGrowthAttemptV1608(t.npc, 'int', t.lossroll100 <= 10 && t.npc.int <= 139, true, t.npc.int, 140)
+      ) {
+        t.npc.int += 1;
+      }
+      text(' ');
+      if (
+        setup.raanaTeenGrowthAttemptV1608(t.npc, 'tech', t.lossroll100 <= 8 && t.npc.tech <= 129, true, t.npc.tech, 130)
+      ) {
+        t.npc.tech += 1;
+      }
+      text(' ');
+      if (
+        setup.raanaTeenGrowthAttemptV1608(t.npc, 'aca', t.lossroll100 >= 95 && t.npc.aca <= 99, true, t.npc.aca, 100)
+      ) {
+        t.npc.aca += 1;
+      }
+      text(' ');
+    }
     text('  ');
     if (
       t.npc.girlid === 56 &&
@@ -229,6 +312,10 @@ export default function p_Mid() {
     text(' ');
     t.salcheck = true;
     text(' ');
+    if (setup.raanaLaraMercV1699(t.npc)) {
+      t.npc.salary = 150;
+    }
+    text(' ');
     include('SalScript');
     text(' ');
     delete t.salcheck;
@@ -265,6 +352,18 @@ export default function p_Mid() {
   if (t.npc.traitrel === 55) {
     t.npc.health += 5;
   }
+  text('  ');
+  if (t.npc.healimp === 1) {
+    t.npc.health += 5;
+  }
+  text(' ');
+  if (t.npc.healimp === 2) {
+    t.npc.health += 10;
+  }
+  text(' ');
+  if (t.npc.healimp === 3) {
+    t.npc.health += 15;
+  }
   text(' ');
   if (t.npc.health > t.npc.toughness) {
     t.npc.health = t.npc.toughness;
@@ -275,6 +374,10 @@ export default function p_Mid() {
     if (t.npc.tempstamina < t.npc.maxstamina) {
       text(' ');
       t.npc.tempstamina += 10;
+      text(' ');
+      if (t.npc.healimp >= 1) {
+        t.npc.tempstamina += 5;
+      }
       text(' ');
       if (t.badaddiction === undefined) {
         t.npc.tempstamina += t.npc.maxstamina / 3;
@@ -423,11 +526,29 @@ export default function p_Mid() {
     t.npc.humiliation = 8;
   }
   text(' ');
-  if (t.npc.afraid >= 3 && t.lossroll === 1 && t.npc.discipline <= 79) {
+  if (
+    setup.raanaTeenGrowthAttemptV1608(
+      t.npc,
+      'discipline',
+      t.npc.afraid >= 3 && t.lossroll === 1 && t.npc.discipline <= 79,
+      t.npc.afraid >= 3,
+      t.npc.discipline,
+      80,
+    )
+  ) {
     t.npc.discipline += 1;
   }
   text(' ');
-  if (t.npc.afraid >= 10 && t.lossroll === 5 && t.npc.discipline <= 79) {
+  if (
+    setup.raanaTeenGrowthAttemptV1608(
+      t.npc,
+      'discipline',
+      t.npc.afraid >= 10 && t.lossroll === 5 && t.npc.discipline <= 79,
+      t.npc.afraid >= 10,
+      t.npc.discipline,
+      80,
+    )
+  ) {
     t.npc.discipline += 1;
   }
   text(' ');
@@ -451,7 +572,16 @@ export default function p_Mid() {
     t.npc.defcount -= 1;
   }
   text(' ');
-  if (t.npc.defcount >= 15 && t.lossroll === 1) {
+  if (
+    setup.raanaTeenGrowthAttemptV1608(
+      t.npc,
+      'willpower',
+      t.npc.defcount >= 15 && t.lossroll === 1,
+      t.npc.defcount >= 15,
+      t.npc.willpower,
+      1000000,
+    )
+  ) {
     t.npc.willpower += 1;
   }
   text(' ');
@@ -561,7 +691,16 @@ export default function p_Mid() {
     text(' ');
   }
   text('  ');
-  if (t.npc.willpower >= 30 && t.npc.happiness >= 75 && t.lossroll === 1 && t.npc.charisma <= 59) {
+  if (
+    setup.raanaTeenGrowthAttemptV1608(
+      t.npc,
+      'charisma',
+      t.npc.willpower >= 30 && t.npc.happiness >= 75 && t.lossroll === 1 && t.npc.charisma <= 59,
+      t.npc.willpower >= 30 && t.npc.happiness >= 75,
+      t.npc.charisma,
+      60,
+    )
+  ) {
     t.npc.charisma += 1;
   }
   text('  ');
@@ -579,7 +718,16 @@ export default function p_Mid() {
         t.npc.oralxp += 1;
       }
       text(' ');
-      if (t.npc.pussyxp <= 119 && s.lossroll <= 2) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'pussyxp',
+          t.npc.pussyxp <= 119 && s.lossroll <= 2,
+          true,
+          t.npc.pussyxp,
+          120,
+        )
+      ) {
         t.npc.pussyxp += 1;
       }
       text(' ');
@@ -595,7 +743,16 @@ export default function p_Mid() {
     text(' ');
     t.hellroll = random(1, 100);
     text(' ');
-    if (t.hellroll >= 95 && t.npc.devotion <= 79) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'devotion',
+        t.hellroll >= 95 && t.npc.devotion <= 79,
+        true,
+        t.npc.devotion,
+        80,
+      )
+    ) {
       t.npc.devotion += 1;
     }
     text(' ');
@@ -625,7 +782,16 @@ export default function p_Mid() {
   text('  ');
   if (t.npc.traitrel === 55) {
     text(' ');
-    if (t.npc.taint <= 99 && t.lossroll100 <= 75) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'taint',
+        t.npc.taint <= 99 && t.lossroll100 <= 75,
+        true,
+        t.npc.taint,
+        100,
+      )
+    ) {
       t.npc.taint += 1;
     }
     text(' ');
@@ -637,7 +803,16 @@ export default function p_Mid() {
       t.npc.likesadist += 1;
     }
     text(' ');
-    if (t.npc.maxstamina <= 109 && t.lossroll100 <= 25) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'maxstamina',
+        t.npc.maxstamina <= 109 && t.lossroll100 <= 25,
+        true,
+        t.npc.maxstamina,
+        110,
+      )
+    ) {
       t.npc.maxstamina += 1;
     }
     text(' ');
@@ -677,11 +852,18 @@ export default function p_Mid() {
   }
   text(' ');
   if (
-    t.npc.willpower >= 20 &&
-    t.npc.traitrel === 5 &&
-    s.lossroll <= 2 &&
-    s.faction.ikaanos.corruption >= 75 &&
-    t.npc.likesadist <= 29
+    setup.raanaTeenGrowthAttemptV1608(
+      t.npc,
+      'devotion',
+      t.npc.willpower >= 20 &&
+        t.npc.traitrel === 5 &&
+        s.lossroll <= 2 &&
+        s.faction.ikaanos.corruption >= 75 &&
+        t.npc.likesadist <= 29,
+      t.npc.willpower >= 20 && t.npc.traitrel === 5 && s.faction.ikaanos.corruption >= 75 && t.npc.likesadist <= 29,
+      t.npc.devotion,
+      1000000,
+    )
   ) {
     t.npc.devotion += 1;
   }
@@ -901,7 +1083,16 @@ export default function p_Mid() {
     t.npc.willpower = -15;
   }
   text(' ');
-  if (t.npc.willpower < -10 && t.lossroll === 1) {
+  if (
+    setup.raanaTeenGrowthAttemptV1608(
+      t.npc,
+      'willpower',
+      t.npc.willpower < -10 && t.lossroll === 1,
+      true,
+      t.npc.willpower,
+      -10,
+    )
+  ) {
     t.npc.willpower += 1;
   }
   text(' ');
@@ -1173,6 +1364,22 @@ export default function p_Mid() {
   text(' ');
   if (s.speedkids === 1 && t.npc.age <= 17) {
     t.npc.agedays += 9;
+    text(' ');
+  } else if (s.speedkids === 2 && t.npc.age <= 17) {
+    t.npc.agedays += 29;
+    text(' ');
+  } else if (s.speedkids === 3 && t.npc.age <= 17) {
+    t.npc.agedays += 99;
+  }
+  text('  ');
+  setup.raanaTeenSurvivorCheckV1608(t.npc);
+  text('  ');
+  if (setup.raanaExpandedEnabledV1677('children')) {
+    setup.raanaChildSpecCheckContinuity(t.npc);
+  }
+  text('  ');
+  if (setup.raanaExpandedEnabledV1677('children') && setup.raanaExpandedEnabledV1677('katana')) {
+    setup.raanaNitoDailyCheck(t.npc);
   }
   text(' ');
   if (t.npc.agedays >= 365) {
@@ -1180,6 +1387,20 @@ export default function p_Mid() {
     t.npc.age += 1;
     text(' ');
     t.npc.agedays = 0;
+    text(' ');
+    setup.raanaTeenSurvivorCheckV1608(t.npc);
+    text(' ');
+    if (setup.raanaExpandedEnabledV1677('children')) {
+      setup.raanaChildSpecNaturalBirthday(t.npc);
+    }
+    text('  ');
+    if (setup.raanaExpandedEnabledV1677('children')) {
+      setup.raanaChildStageProdigyBirthdayV1564(t.npc);
+    }
+    text('  ');
+    if (setup.raanaExpandedEnabledV1677('children') && setup.raanaExpandedEnabledV1677('katana')) {
+      setup.raanaNitoBirthday(t.npc);
+    }
     text(' ');
   }
   text('   ');
@@ -1548,11 +1769,20 @@ export default function p_Mid() {
       s.skillroll -= 5;
     }
     text(' ');
-    if (s.skillroll <= 5 && t.npc.discipline <= 69) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'discipline',
+        s.skillroll <= 5 && t.npc.discipline <= 69,
+        true,
+        t.npc.discipline,
+        70,
+      )
+    ) {
       t.npc.discipline += 1;
     }
     text(' ');
-    if (s.skillroll <= 3 && t.npc.dex <= 59) {
+    if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'dex', s.skillroll <= 3 && t.npc.dex <= 59, true, t.npc.dex, 60)) {
       t.npc.dex += 1;
     }
     text('  ');
@@ -1624,7 +1854,7 @@ export default function p_Mid() {
         t.npc.tempstamina -= random(1, 20);
       }
       text(' ');
-      if (s.lossroll <= 2) {
+      if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'oralxp', s.lossroll <= 2, true, t.npc.oralxp, 1000000)) {
         t.npc.pussywear += random(1, 20);
         t.npc.oralwear += random(1, 20);
         if (t.npc.oralxp <= 79) {
@@ -1953,16 +2183,44 @@ export default function p_Mid() {
     }
     text(' ');
     t.chance -= t.rolle;
-    text(' ');
+    text('  ');
     if (t.chance >= 1) {
+      text(' ');
       t.npc.pregnant = 1;
+      text(' ');
+      if (t.npc.raanaPregnancyFatherRef !== undefined && t.npc.raanaPregnancyFatherRef !== null) {
+        text(' ');
+        t.npc.raanaPregnancyFatherLockedRef = t.npc.raanaPregnancyFatherRef;
+        text(' ');
+        t.npc.raanaPregnancyFatherLockedName = t.npc.raanaPregnancyFatherName;
+        text(' ');
+        t.npc.raanaPregnancyFatherLockedSnapshot = t.npc.raanaPregnancyFatherSnapshot;
+        text(' ');
+      } else {
+        text(' ');
+        t.npc.raanaPregnancyFatherLockedRef = 'MC';
+        text(' ');
+        t.npc.raanaPregnancyFatherLockedName = s.pcFirstName;
+        text(' ');
+        t.npc.raanaPregnancyFatherLockedSnapshot = undefined;
+        text(' ');
+      }
+      text(' ');
       t.noc = true;
+      text(' ');
       s.childevent = t.npc.girlname;
+      text(' ');
     }
     text(' ');
   }
+  text('  ');
+  if (t.npc.raanaNpcConceptionDayV16141 !== undefined && t.npc.raanaNpcConceptionDayV16141 !== s.days) {
+    text(' ');
+    delete t.npc.raanaNpcConceptionDayV16141;
+    text(' ');
+  }
   text(' ');
-  if (t.npc.pregnant >= 1 && t.noc !== true) {
+  if (t.npc.pregnant >= 1 && t.noc !== true && t.npc.raanaNpcConceptionDayV16141 !== s.days) {
     text(' ');
     t.npc.pregnant += 1;
     text(' ');
@@ -1974,6 +2232,10 @@ export default function p_Mid() {
       t.npc.pregnant += 10;
     }
     text(' ');
+    if (s.pregage === 100) {
+      t.npc.pregnant += 99;
+    }
+    text('  ');
     if (t.npc.pregnant >= 200 && t.npc.dex >= 60 && s.lossroll === 1) {
       t.npc.dex -= 1;
     }
@@ -2074,24 +2336,54 @@ export default function p_Mid() {
           t.ranman -= 10;
         }
         text(' ');
-        if (t.ranman <= 0 && t.mana.per < t.npc.per) {
+        if (
+          setup.raanaTeenGrowthAttemptV1608(
+            t.mana,
+            'per',
+            t.ranman <= 0 && t.mana.per < t.npc.per,
+            t.mana.per < t.npc.per,
+            t.mana.per,
+            1000000,
+          )
+        ) {
           t.mana.per += 1;
         }
         text(' ');
-        if (t.ranman <= 0 && t.lossroll <= 3 && t.mana.dancing <= 74) {
+        if (
+          setup.raanaTeenGrowthAttemptV1608(
+            t.mana,
+            'dancing',
+            t.ranman <= 0 && t.lossroll <= 3 && t.mana.dancing < 75,
+            true,
+            t.mana.dancing,
+            75,
+          )
+        ) {
           t.mana.dancing += 1;
         }
         text(' ');
-        if (t.ranman <= 0 && t.lossroll >= 4 && t.mana.singing <= 74) {
+        if (
+          setup.raanaTeenGrowthAttemptV1608(
+            t.mana,
+            'singing',
+            t.ranman <= 0 && t.lossroll >= 4 && t.mana.singing < 75,
+            true,
+            t.mana.singing,
+            75,
+          )
+        ) {
           t.mana.singing += 1;
         }
         text('  ');
         if (
-          t.ranman <= 0 &&
-          t.lossroll >= 5 &&
-          t.mana.singing >= 75 &&
-          t.mana.singing <= 129 &&
-          t.mana.traitgstar >= 51
+          setup.raanaTeenGrowthAttemptV1608(
+            t.mana,
+            'singing',
+            t.ranman <= 0 && t.lossroll >= 5 && t.mana.singing >= 75 && t.mana.singing < 130 && t.mana.traitgstar >= 51,
+            t.mana.singing >= 75 && t.mana.traitgstar >= 51,
+            t.mana.singing,
+            130,
+          )
         ) {
           t.mana.singing += 1;
         }
@@ -2960,4 +3252,5 @@ export default function p_Mid() {
     t.npc.salarynow = t.npc.salary;
     text(' ');
   }
+  setup.raanaLaraDailyEffectsV1699(t.npc);
 }

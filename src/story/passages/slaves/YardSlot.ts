@@ -969,7 +969,7 @@ export default function p_YardSlot() {
                         html(' skill gain cap (The Gazebo)!<br>');
                       }
                       text(' ');
-                      if (t.lec.dayblock === 999 && t.lec.aca <= 69 && t.lec.aca < s.aca) {
+                      if (t.lec.dayblock === 999 && t.lec.aca < 70 && t.lec.aca < s.aca) {
                         t.lec.aca += 1;
                         show(t.lec.girlnames, '_lec.girlnames');
                         html(' <strong>Academic skill (+1)</strong> has increased!<br>');
@@ -1012,7 +1012,7 @@ export default function p_YardSlot() {
                     html('<br>');
                     for (t.lec of values(s.npc)) {
                       text(' ');
-                      if (t.lec.dayblock === 999 && t.lec.tech <= 69 && t.lec.tech < s.tech) {
+                      if (t.lec.dayblock === 999 && t.lec.tech < 70 && t.lec.tech < s.tech) {
                         t.lec.tech += 1;
                         show(t.lec.girlnames, '_lec.girlnames');
                         html(' <strong>Science skill (+1)</strong> has increased!<br>');
@@ -1534,6 +1534,51 @@ export default function p_YardSlot() {
                 },
               );
             });
+            if (s.activehslot === 9) {
+              html('<br><br>');
+              el('div', { class: 'serabutt' }, () => {
+                el('div', { class: 'row padd80right padd80right' }, () => {
+                  el('div', { class: 'resholdersmall' }, () => {
+                    if (s.faction.warlord1.men >= 76 && s.faction.warlord1.standing >= 100) {
+                      text(' ');
+                      hovertip('+1 guard (transfer from Fort Sera). Stability +10.', () => {
+                        text(' ');
+                        imageLink(s.imgpath + 'Butt/soldieradd.png', 'House', () => {
+                          s.faction.warlord1.men -= 1;
+                          t.active.other8 += 1;
+                          t.active.other6 = Math.min(100, t.active.other6 + 10);
+                        });
+                        text(' ');
+                      });
+                      text(' ');
+                    } else {
+                      el('div', { class: 'opac' }, () => {
+                        image(s.imgpath + 'Butt/soldieradd.png');
+                      });
+                    }
+                  });
+                  el('div', { class: 'resholdersmall' }, () => {
+                    if (s.faction.warlord1.standing >= 100 && t.active.other8 >= 1) {
+                      text(' ');
+                      hovertip('-1 guard (transfer to Fort Sera).', () => {
+                        text(' ');
+                        imageLink(s.imgpath + 'Butt/soldierremove.png', 'House', () => {
+                          s.faction.warlord1.men += 1;
+                          t.active.other8 -= 1;
+                        });
+                        text(' ');
+                      });
+                      text(' ');
+                    } else {
+                      el('div', { class: 'opac' }, () => {
+                        image(s.imgpath + 'Butt/soldierremove.png');
+                      });
+                    }
+                  });
+                });
+              });
+            }
+            text(' ');
           }
           text(' ');
           if (t.active.type === 16) {

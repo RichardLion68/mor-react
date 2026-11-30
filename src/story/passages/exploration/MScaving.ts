@@ -818,7 +818,9 @@ export default function p_MScaving() {
             text(' ');
             t.wpic += 1;
             text(' ');
-            if (t.wpic === 1 || t.wpic === 6 || t.wpic === 16) {
+            if (t.npc !== undefined && t.npc.raanaFirstTitan === true) {
+              html(' <img src="setup.raanaLaraScenePicV16119(&quot;wcaf.jpg&quot;, &quot;AvGen/wcaf.jpg&quot;)"> ');
+            } else if (t.wpic === 1 || t.wpic === 6 || t.wpic === 16) {
               text(' ');
               image(s.imgpath + 'Av' + t.wpic + '/wcaf.jpg');
               text(' ');
@@ -5927,7 +5929,46 @@ export default function p_MScaving() {
               text(' ');
             }
             text('  ');
-            if (s.mscaving === 1004 || s.mscaving === 1008 || s.mscaving === 1009 || s.mscaving === 1010) {
+            if (s.mscaving === 1004) {
+              text(' ');
+              if (s.adpos === 0) {
+                text(' ');
+                if (t.workerfull === undefined) {
+                  link('Transfer (worker)!', 'MScaving', () => {
+                    s.adpos = 1;
+                  });
+                } else {
+                  html('<p class="usedpass">worker (full!)</p>');
+                }
+                text(' ');
+                if (t.guard === true) {
+                  link('Transfer (guard)!', 'MScaving', () => {
+                    s.adpos = 1;
+                    s.guardsend = true;
+                  });
+                }
+                text(' ');
+              }
+              text(' ');
+              if (s.adpos >= 1) {
+                text(' ');
+                action('Leave', () => {
+                  text(' ');
+                  goto('SMenu2');
+                  text(' ');
+                  delete s.activeslot;
+                  text(' ');
+                });
+                text(' ');
+              } else {
+                text(' ');
+                link('Leave', 'SMenu2');
+                text(' ');
+              }
+              text(' ');
+            }
+            text('  ');
+            if (s.mscaving === 1008 || s.mscaving === 1009 || s.mscaving === 1010) {
               text(' ');
               if (s.adpos === 0) {
                 text(' ');

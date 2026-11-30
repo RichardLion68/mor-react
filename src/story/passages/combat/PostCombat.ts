@@ -1,5 +1,5 @@
 // Migrated from Twine passage "PostCombat" (tags: nobr).
-import { audio, el, html, include, print, random, s, setup, show, t, text, values } from '../../api';
+import { audio, either, el, html, include, print, random, s, setup, show, t, text, values } from '../../api';
 import { addhours, addmins } from '../../widgets';
 
 export const meta = { name: 'PostCombat', tags: ['nobr'] };
@@ -935,6 +935,13 @@ export default function p_PostCombat() {
           t.gameover = true;
         }
         text('  ');
+        if (s.combat === 199 && s.neen === 60) {
+          html(
+            " After suffering a humiliating defeat at the hands of the raiders, you have little choice but to abandon your expedition and retreat toward Gritter's Cove. <br>" +
+              '<br>',
+          );
+        }
+        text('  ');
       }
       text(' ');
     }
@@ -1436,6 +1443,85 @@ export default function p_PostCombat() {
           text(' ');
           s.stokkeen6 = random(2, 5);
           text(' ');
+          s.c79name = either(
+            'The Rags',
+            'The Defilers',
+            "Rompin's Crew",
+            'The Iron Jackals',
+            'The Stokke Cocks',
+            'The Black Vultures',
+            'The Guttersnakes',
+            'The Red Knives',
+            "Kasey's Crackers",
+            "Imogen's Crew",
+            'The Hollow',
+            'The Crimson Hounds',
+            'The Sewer Rats',
+            'The Blacktooth Gang',
+            'Oden Raiders',
+            'The Grinning Skulls',
+            'The Bloodhounds',
+            'The Carrion Crew',
+            "The Bianchi's",
+            'The Rusty Blades',
+            'The Dead Hand',
+            'The Slaggers',
+            'The Night Crawlers',
+            'The Iron Bastards',
+            'The Dregs',
+            'The Flesh Merchants',
+            'The Ragged Kings',
+            'The Black Fangs',
+            'The Mire Rats',
+            'The Chainbreakers',
+            'The Gutterborn',
+            'The Red Butchers',
+            'The Bleeding Fists',
+            'The Wasteland Scum',
+            "Crow's Crew",
+            'The Filth Collectors',
+            'The Scrap Wolves',
+            'The Crooked Brotherhood',
+            'The Sump Rats',
+            'The Pale Knives',
+          );
+          text(' ');
+          s.c79focus = either(
+            'bootlegging',
+            'robbery',
+            'kidnappings',
+            'slave trafficking',
+            'extortion',
+            'child kidnapping',
+            'protection rackets',
+            'smuggling',
+            'murder for fun',
+            'drug trafficking',
+            'illegal gambling',
+            'weapons dealing',
+            'slave hunters',
+            'blackmail',
+            'contract killings',
+            'highway robbery',
+            'grave robbing',
+            'human trafficking',
+            'counterfeit currency',
+            'illegal prostitution',
+            'cargo hijacking',
+            'arms smuggling',
+            'pit fighting',
+            'kidnappings (nobles)',
+            'assassinations',
+            'burglary',
+            'fencing stolen goods',
+            'debt collection',
+            'nanite smuggling',
+            'underground slave auctions',
+            'artifact theft',
+            'child prostitution',
+            'sabotage',
+          );
+          text(' ');
         }
         text(' ');
         if (s.combat === 80) {
@@ -1784,6 +1870,67 @@ export default function p_PostCombat() {
               ' Charucks are famous for their tasty tail meat – the rest of the creature is either not worth salvaging, or too hard to take care of out here in the jungles by a limited crew. ',
           );
           s.coraloot2 = 3;
+          text(' ');
+        }
+        text('  ');
+        if (s.combat === 44 && s.action === 100 && s.enemy6_health !== undefined) {
+          text(' ');
+          s.raanaNeighbor.wallHealthV1669 = Math.max(0, s.enemy6_health);
+          text(' ');
+        }
+        text(' ');
+        if (s.combat >= 92 && s.combat <= 94) {
+          setup.raanaLaraExpeditionCombatV1697();
+        }
+        text('   ');
+        if (s.action === 99) {
+          text(' ');
+          if (s.combat === 44) {
+            text(' You have defeated the Urban Titans defending the outer approach. ');
+            s.raanaNeighbor.wall = 0;
+            text(' ');
+          }
+          text(' ');
+          if (s.combat === 45) {
+            text(' You have defeated one of the Urban Titan squads inside the occupied property. ');
+            s.raanaNeighbor.inner1 = 0;
+            text(' ');
+          }
+          text(' ');
+          if (s.combat === 46) {
+            text(' You have defeated the second Urban Titan squad inside the occupied property. ');
+            s.raanaNeighbor.inner2 = 0;
+            text(' ');
+          }
+          text(' ');
+          if (s.combat === 47) {
+            text('  ');
+            if (s.raanaLaraRoute === 'duel_second') {
+              setup.raanaLaraLieutenantCapturesV1670();
+            }
+            text(' The First Titan and her final guard have been defeated.  ');
+            setup.raanaLaraFinalizeVictoryV1670();
+            text(' ');
+            s.speloot = 35;
+            text(' ');
+          }
+          text(' ');
+          if (s.combat === 48) {
+            text(' The Urban Titan ambush team has been destroyed. ');
+            setup.raanaNeighborAfterAmbushVictoryV1604();
+            text(' ');
+          }
+          text(' ');
+        }
+        text(' ');
+        if (s.action === 100 && (s.combat === 47 || s.combat === 49)) {
+          html('<center><h3>GAME OVER</h3></center>');
+          t.gameover = true;
+        }
+        text(' ');
+        if (s.action === 100 && s.combat === 48) {
+          text('  ');
+          s.raanaNeighbor.ambushPending = true;
           text(' ');
         }
         text(' ');
@@ -3656,6 +3803,20 @@ export default function p_PostCombat() {
           text(' ');
         }
         text('  ');
+        if (s.combat === 199 && s.neen === 52) {
+          text(
+            ' You have defeated the soldiers guarding the gates of Fort Stokke and can now advance deeper into the fortress. ',
+          );
+        }
+        text('  ');
+        if (s.combat === 199 && s.neen === 60) {
+          html(
+            ' After a fierce confrontation, you emerge victorious against the raiders, leaving your attackers lying among the rocks and vegetation of the canyon. <br>' +
+              '<br><strong>Soldiers (Bandit faction):</strong><div class="red">-4.</div>',
+          );
+          s.faction.bandit.men -= 4;
+        }
+        text('  ');
         if (s.famepoints >= 0) {
           text(' ');
           for (t.fame of values(s.npc)) {
@@ -4012,6 +4173,17 @@ export default function p_PostCombat() {
           s.wploot1 = 20;
         }
         text(' ');
+        if (((s.combat >= 44 && s.combat <= 48) || (s.combat >= 92 && s.combat <= 94)) && s.enemy1_weapon === 'gl') {
+          s.wploot1 = 21;
+        }
+        text(' ');
+        if (
+          ((s.combat >= 44 && s.combat <= 48) || (s.combat >= 92 && s.combat <= 94)) &&
+          s.enemy1_weapon === 'cybercannon'
+        ) {
+          s.wploot1 = 22;
+        }
+        text(' ');
       }
       text(' ');
     }
@@ -4102,6 +4274,17 @@ export default function p_PostCombat() {
         text(' ');
         if (s.enemy2_weapon === 'r55') {
           s.wploot1 = 20;
+        }
+        text(' ');
+        if (((s.combat >= 44 && s.combat <= 48) || (s.combat >= 92 && s.combat <= 94)) && s.enemy2_weapon === 'gl') {
+          s.wploot1 = 21;
+        }
+        text(' ');
+        if (
+          ((s.combat >= 44 && s.combat <= 48) || (s.combat >= 92 && s.combat <= 94)) &&
+          s.enemy2_weapon === 'cybercannon'
+        ) {
+          s.wploot1 = 22;
         }
         text(' ');
       }
@@ -4196,6 +4379,17 @@ export default function p_PostCombat() {
           s.wploot2 = 20;
         }
         text(' ');
+        if (((s.combat >= 44 && s.combat <= 48) || (s.combat >= 92 && s.combat <= 94)) && s.enemy3_weapon === 'gl') {
+          s.wploot2 = 21;
+        }
+        text(' ');
+        if (
+          ((s.combat >= 44 && s.combat <= 48) || (s.combat >= 92 && s.combat <= 94)) &&
+          s.enemy3_weapon === 'cybercannon'
+        ) {
+          s.wploot2 = 22;
+        }
+        text(' ');
       }
       text(' ');
     }
@@ -4286,6 +4480,17 @@ export default function p_PostCombat() {
         text(' ');
         if (s.enemy4_weapon === 'r55') {
           s.wploot2 = 20;
+        }
+        text(' ');
+        if (((s.combat >= 44 && s.combat <= 48) || (s.combat >= 92 && s.combat <= 94)) && s.enemy4_weapon === 'gl') {
+          s.wploot2 = 21;
+        }
+        text(' ');
+        if (
+          ((s.combat >= 44 && s.combat <= 48) || (s.combat >= 92 && s.combat <= 94)) &&
+          s.enemy4_weapon === 'cybercannon'
+        ) {
+          s.wploot2 = 22;
         }
         text(' ');
       }

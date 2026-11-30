@@ -1,10 +1,30 @@
 // Migrated from Twine passage "Imperial" (tags: gray no-transition).
-import { action, el, fadeIn, goto, html, image, include, link, random, s, show, t, text, timed } from '../../api';
+import {
+  action,
+  el,
+  fadeIn,
+  goto,
+  html,
+  image,
+  include,
+  link,
+  numberbox,
+  random,
+  s,
+  show,
+  t,
+  text,
+  timed,
+} from '../../api';
 import { addhours } from '../../widgets';
 
 export const meta = { name: 'Imperial', tags: ['gray', 'no-transition'] };
 
 export default function p_Imperial() {
+  el('style', {}, () => {
+    html('<br><br>.pic {<br>    overflow-y: auto;<br>    overflow-x: hidden;<br>}<br>');
+  });
+  html('<br><br>');
   el('div', { id: 'borderwrap' }, () => {
     el('div', { id: 'wrapper' }, () => {
       el('div', { class: 'row' }, () => {
@@ -686,6 +706,13 @@ export default function p_Imperial() {
                   ' </div>',
               );
               el('div', { class: 'vendorbuynew' }, () => {
+                el('div', { class: 'raana-shop-qty' }, () => {
+                  el('center', {}, () => {
+                    html('<strong>Quantity (stackable items):</strong> ');
+                    numberbox('_raanaShopQty', 1);
+                  });
+                });
+                html('<div class="tex4px"><br></div>');
                 if (s.removebutt === false && s.action15 === false) {
                   text(' ');
                   if (s.cash >= 300) {
@@ -703,11 +730,15 @@ export default function p_Imperial() {
                   if (s.cash >= 300) {
                     el('div', { class: 'ulvendor' }, () => {
                       link('Purchase', 'Imperial', () => {
+                        t.raanaQty = Math.floor(t.raanaShopQty);
+                        t.raanaQty = Math.max(1, t.raanaQty);
+                        t.raanaQty = Math.min(100000, t.raanaQty);
+                        t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 300));
                         s.event1 = true;
-                        s.cash -= 300;
-                        s.ownpistol += 1;
+                        s.cash -= 300 * t.raanaQty;
+                        s.ownpistol += 1 * t.raanaQty;
                         s.removebutt = true;
-                        s.a9mm += 12;
+                        s.a9mm += 12 * t.raanaQty;
                       });
                     });
                   } else {
@@ -747,11 +778,15 @@ export default function p_Imperial() {
                     if (s.cash >= 300) {
                       el('div', { class: 'ulvendor' }, () => {
                         link('Purchase', 'Imperial', () => {
+                          t.raanaQty = Math.floor(t.raanaShopQty);
+                          t.raanaQty = Math.max(1, t.raanaQty);
+                          t.raanaQty = Math.min(100000, t.raanaQty);
+                          t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 300));
                           s.event1 = true;
-                          s.cash -= 300;
-                          s.ownpistol += 1;
+                          s.cash -= 300 * t.raanaQty;
+                          s.ownpistol += 1 * t.raanaQty;
                           s.removebutt = true;
-                          s.a9mm += 12;
+                          s.a9mm += 12 * t.raanaQty;
                         });
                       });
                     } else {
@@ -776,6 +811,13 @@ export default function p_Imperial() {
                   ' </div>',
               );
               el('div', { class: 'vendorbuynew' }, () => {
+                el('div', { class: 'raana-shop-qty' }, () => {
+                  el('center', {}, () => {
+                    html('<strong>Quantity (stackable items):</strong> ');
+                    numberbox('_raanaShopQty', 1);
+                  });
+                });
+                html('<div class="tex4px"><br></div>');
                 if (s.removebutt === false && s.action15 === false) {
                   text(' ');
                   if (s.cash >= 700) {
@@ -793,11 +835,15 @@ export default function p_Imperial() {
                   if (s.cash >= 700) {
                     el('div', { class: 'ulvendor' }, () => {
                       link('Purchase', 'Imperial', () => {
+                        t.raanaQty = Math.floor(t.raanaShopQty);
+                        t.raanaQty = Math.max(1, t.raanaQty);
+                        t.raanaQty = Math.min(100000, t.raanaQty);
+                        t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 700));
                         s.event2 = true;
-                        s.cash -= 700;
-                        s.ownrifle += 1;
+                        s.cash -= 700 * t.raanaQty;
+                        s.ownrifle += 1 * t.raanaQty;
                         s.removebutt = true;
-                        s.a306 += 12;
+                        s.a306 += 12 * t.raanaQty;
                       });
                     });
                   } else {
@@ -837,11 +883,15 @@ export default function p_Imperial() {
                     if (s.cash >= 700) {
                       el('div', { class: 'ulvendor' }, () => {
                         link('Purchase', 'Imperial', () => {
+                          t.raanaQty = Math.floor(t.raanaShopQty);
+                          t.raanaQty = Math.max(1, t.raanaQty);
+                          t.raanaQty = Math.min(100000, t.raanaQty);
+                          t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 700));
                           s.event2 = true;
-                          s.cash -= 700;
-                          s.ownrifle += 1;
+                          s.cash -= 700 * t.raanaQty;
+                          s.ownrifle += 1 * t.raanaQty;
                           s.removebutt = true;
-                          s.a306 += 12;
+                          s.a306 += 12 * t.raanaQty;
                         });
                       });
                     } else {
@@ -866,6 +916,13 @@ export default function p_Imperial() {
                   ' </div>',
               );
               el('div', { class: 'vendorbuynew' }, () => {
+                el('div', { class: 'raana-shop-qty' }, () => {
+                  el('center', {}, () => {
+                    html('<strong>Quantity (stackable items):</strong> ');
+                    numberbox('_raanaShopQty', 1);
+                  });
+                });
+                html('<div class="tex4px"><br></div>');
                 if (s.removebutt === false && s.action15 === false) {
                   text(' ');
                   if (s.cash >= 1900) {
@@ -883,11 +940,15 @@ export default function p_Imperial() {
                   if (s.cash >= 1900) {
                     el('div', { class: 'ulvendor' }, () => {
                       link('Purchase', 'Imperial', () => {
+                        t.raanaQty = Math.floor(t.raanaShopQty);
+                        t.raanaQty = Math.max(1, t.raanaQty);
+                        t.raanaQty = Math.min(100000, t.raanaQty);
+                        t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 1900));
                         s.event3 = true;
-                        s.cash -= 1900;
-                        s.ownautorifle += 1;
+                        s.cash -= 1900 * t.raanaQty;
+                        s.ownautorifle += 1 * t.raanaQty;
                         s.removebutt = true;
-                        s.a556 += 18;
+                        s.a556 += 18 * t.raanaQty;
                       });
                     });
                   } else {
@@ -927,11 +988,15 @@ export default function p_Imperial() {
                     if (s.cash >= 1900) {
                       el('div', { class: 'ulvendor' }, () => {
                         link('Purchase', 'Imperial', () => {
+                          t.raanaQty = Math.floor(t.raanaShopQty);
+                          t.raanaQty = Math.max(1, t.raanaQty);
+                          t.raanaQty = Math.min(100000, t.raanaQty);
+                          t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 1900));
                           s.event3 = true;
-                          s.cash -= 1900;
-                          s.ownautorifle += 1;
+                          s.cash -= 1900 * t.raanaQty;
+                          s.ownautorifle += 1 * t.raanaQty;
                           s.removebutt = true;
-                          s.a556 += 18;
+                          s.a556 += 18 * t.raanaQty;
                         });
                       });
                     } else {
@@ -956,6 +1021,13 @@ export default function p_Imperial() {
                   '<em>close combat</em></strong> - damage decreased when fired from a distance.</em> </div>',
               );
               el('div', { class: 'vendorbuynew' }, () => {
+                el('div', { class: 'raana-shop-qty' }, () => {
+                  el('center', {}, () => {
+                    html('<strong>Quantity (stackable items):</strong> ');
+                    numberbox('_raanaShopQty', 1);
+                  });
+                });
+                html('<div class="tex4px"><br></div>');
                 if (s.removebutt === false && s.action15 === false) {
                   text(' ');
                   if (s.cash >= 650) {
@@ -973,11 +1045,15 @@ export default function p_Imperial() {
                   if (s.cash >= 650) {
                     el('div', { class: 'ulvendor' }, () => {
                       link('Purchase', 'Imperial', () => {
+                        t.raanaQty = Math.floor(t.raanaShopQty);
+                        t.raanaQty = Math.max(1, t.raanaQty);
+                        t.raanaQty = Math.min(100000, t.raanaQty);
+                        t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 650));
                         s.event4 = true;
-                        s.cash -= 650;
-                        s.ownshotgun += 1;
+                        s.cash -= 650 * t.raanaQty;
+                        s.ownshotgun += 1 * t.raanaQty;
                         s.removebutt = true;
-                        s.a12g += 12;
+                        s.a12g += 12 * t.raanaQty;
                       });
                     });
                   } else {
@@ -1017,11 +1093,15 @@ export default function p_Imperial() {
                     if (s.cash >= 650) {
                       el('div', { class: 'ulvendor' }, () => {
                         link('Purchase', 'Imperial', () => {
+                          t.raanaQty = Math.floor(t.raanaShopQty);
+                          t.raanaQty = Math.max(1, t.raanaQty);
+                          t.raanaQty = Math.min(100000, t.raanaQty);
+                          t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 650));
                           s.event4 = true;
-                          s.cash -= 650;
-                          s.ownshotgun += 1;
+                          s.cash -= 650 * t.raanaQty;
+                          s.ownshotgun += 1 * t.raanaQty;
                           s.removebutt = true;
-                          s.a12g += 12;
+                          s.a12g += 12 * t.raanaQty;
                         });
                       });
                     } else {
@@ -1046,6 +1126,13 @@ export default function p_Imperial() {
                   ' </div>',
               );
               el('div', { class: 'vendorbuynew' }, () => {
+                el('div', { class: 'raana-shop-qty' }, () => {
+                  el('center', {}, () => {
+                    html('<strong>Quantity (stackable items):</strong> ');
+                    numberbox('_raanaShopQty', 1);
+                  });
+                });
+                html('<div class="tex4px"><br></div>');
                 if (s.removebutt === false && s.action15 === false) {
                   text(' ');
                   if (s.cash >= 100) {
@@ -1063,11 +1150,15 @@ export default function p_Imperial() {
                   if (s.cash >= 100) {
                     el('div', { class: 'ulvendor' }, () => {
                       link('Purchase', 'Imperial', () => {
+                        t.raanaQty = Math.floor(t.raanaShopQty);
+                        t.raanaQty = Math.max(1, t.raanaQty);
+                        t.raanaQty = Math.min(100000, t.raanaQty);
+                        t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 100));
                         s.event5 = true;
-                        s.cash -= 100;
-                        s.owncrossbow += 1;
+                        s.cash -= 100 * t.raanaQty;
+                        s.owncrossbow += 1 * t.raanaQty;
                         s.removebutt = true;
-                        s.bolts += 5;
+                        s.bolts += 5 * t.raanaQty;
                       });
                     });
                   } else {
@@ -1107,11 +1198,15 @@ export default function p_Imperial() {
                     if (s.cash >= 100) {
                       el('div', { class: 'ulvendor' }, () => {
                         link('Purchase', 'Imperial', () => {
+                          t.raanaQty = Math.floor(t.raanaShopQty);
+                          t.raanaQty = Math.max(1, t.raanaQty);
+                          t.raanaQty = Math.min(100000, t.raanaQty);
+                          t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 100));
                           s.event5 = true;
-                          s.cash -= 100;
-                          s.owncrossbow += 1;
+                          s.cash -= 100 * t.raanaQty;
+                          s.owncrossbow += 1 * t.raanaQty;
                           s.removebutt = true;
-                          s.bolts += 5;
+                          s.bolts += 5 * t.raanaQty;
                         });
                       });
                     } else {
@@ -1136,6 +1231,13 @@ export default function p_Imperial() {
                   'STRENGTH</strong> and <strong>Melee skill.</strong></em> </div>',
               );
               el('div', { class: 'vendorbuynew' }, () => {
+                el('div', { class: 'raana-shop-qty' }, () => {
+                  el('center', {}, () => {
+                    html('<strong>Quantity (stackable items):</strong> ');
+                    numberbox('_raanaShopQty', 1);
+                  });
+                });
+                html('<div class="tex4px"><br></div>');
                 if (s.removebutt === false && s.action15 === false) {
                   text(' ');
                   if (s.cash >= 200) {
@@ -1153,9 +1255,13 @@ export default function p_Imperial() {
                   if (s.cash >= 200) {
                     el('div', { class: 'ulvendor' }, () => {
                       link('Purchase', 'Imperial', () => {
+                        t.raanaQty = Math.floor(t.raanaShopQty);
+                        t.raanaQty = Math.max(1, t.raanaQty);
+                        t.raanaQty = Math.min(100000, t.raanaQty);
+                        t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 200));
                         s.event7 = true;
-                        s.cash -= 200;
-                        s.ownsword += 1;
+                        s.cash -= 200 * t.raanaQty;
+                        s.ownsword += 1 * t.raanaQty;
                         s.removebutt = true;
                       });
                     });
@@ -1196,9 +1302,13 @@ export default function p_Imperial() {
                     if (s.cash >= 200) {
                       el('div', { class: 'ulvendor' }, () => {
                         link('Purchase', 'Imperial', () => {
+                          t.raanaQty = Math.floor(t.raanaShopQty);
+                          t.raanaQty = Math.max(1, t.raanaQty);
+                          t.raanaQty = Math.min(100000, t.raanaQty);
+                          t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 200));
                           s.event7 = true;
-                          s.cash -= 200;
-                          s.ownsword += 1;
+                          s.cash -= 200 * t.raanaQty;
+                          s.ownsword += 1 * t.raanaQty;
                           s.removebutt = true;
                         });
                       });
@@ -1224,6 +1334,13 @@ export default function p_Imperial() {
                   ' and <strong>Melee skill.</strong></em> </div>',
               );
               el('div', { class: 'vendorbuynew' }, () => {
+                el('div', { class: 'raana-shop-qty' }, () => {
+                  el('center', {}, () => {
+                    html('<strong>Quantity (stackable items):</strong> ');
+                    numberbox('_raanaShopQty', 1);
+                  });
+                });
+                html('<div class="tex4px"><br></div>');
                 if (s.removebutt === false && s.action15 === false) {
                   text(' ');
                   if (s.cash >= 90) {
@@ -1241,9 +1358,13 @@ export default function p_Imperial() {
                   if (s.cash >= 90) {
                     el('div', { class: 'ulvendor' }, () => {
                       link('Purchase', 'Imperial', () => {
+                        t.raanaQty = Math.floor(t.raanaShopQty);
+                        t.raanaQty = Math.max(1, t.raanaQty);
+                        t.raanaQty = Math.min(100000, t.raanaQty);
+                        t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 90));
                         s.event8 = true;
-                        s.cash -= 90;
-                        s.ownknife += 1;
+                        s.cash -= 90 * t.raanaQty;
+                        s.ownknife += 1 * t.raanaQty;
                         s.removebutt = true;
                       });
                     });
@@ -1284,9 +1405,13 @@ export default function p_Imperial() {
                     if (s.cash >= 90) {
                       el('div', { class: 'ulvendor' }, () => {
                         link('Purchase', 'Imperial', () => {
+                          t.raanaQty = Math.floor(t.raanaShopQty);
+                          t.raanaQty = Math.max(1, t.raanaQty);
+                          t.raanaQty = Math.min(100000, t.raanaQty);
+                          t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 90));
                           s.event8 = true;
-                          s.cash -= 90;
-                          s.ownknife += 1;
+                          s.cash -= 90 * t.raanaQty;
+                          s.ownknife += 1 * t.raanaQty;
                           s.removebutt = true;
                         });
                       });
@@ -1312,6 +1437,13 @@ export default function p_Imperial() {
                   'STRENGTH</strong> and <strong>Melee skill.</strong></em> </div>',
               );
               el('div', { class: 'vendorbuynew' }, () => {
+                el('div', { class: 'raana-shop-qty' }, () => {
+                  el('center', {}, () => {
+                    html('<strong>Quantity (stackable items):</strong> ');
+                    numberbox('_raanaShopQty', 1);
+                  });
+                });
+                html('<div class="tex4px"><br></div>');
                 if (s.removebutt === false && s.action15 === false) {
                   text(' ');
                   if (s.cash >= 30) {
@@ -1329,9 +1461,13 @@ export default function p_Imperial() {
                   if (s.cash >= 30) {
                     el('div', { class: 'ulvendor' }, () => {
                       link('Purchase', 'Imperial', () => {
+                        t.raanaQty = Math.floor(t.raanaShopQty);
+                        t.raanaQty = Math.max(1, t.raanaQty);
+                        t.raanaQty = Math.min(100000, t.raanaQty);
+                        t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 30));
                         s.event9 = true;
-                        s.cash -= 30;
-                        s.ownstaff += 1;
+                        s.cash -= 30 * t.raanaQty;
+                        s.ownstaff += 1 * t.raanaQty;
                         s.removebutt = true;
                       });
                     });
@@ -1372,9 +1508,13 @@ export default function p_Imperial() {
                     if (s.cash >= 30) {
                       el('div', { class: 'ulvendor' }, () => {
                         link('Purchase', 'Imperial', () => {
+                          t.raanaQty = Math.floor(t.raanaShopQty);
+                          t.raanaQty = Math.max(1, t.raanaQty);
+                          t.raanaQty = Math.min(100000, t.raanaQty);
+                          t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 30));
                           s.event9 = true;
-                          s.cash -= 30;
-                          s.ownstaff += 1;
+                          s.cash -= 30 * t.raanaQty;
+                          s.ownstaff += 1 * t.raanaQty;
                           s.removebutt = true;
                         });
                       });
@@ -1400,6 +1540,13 @@ export default function p_Imperial() {
                   ' </div>',
               );
               el('div', { class: 'vendorbuynew' }, () => {
+                el('div', { class: 'raana-shop-qty' }, () => {
+                  el('center', {}, () => {
+                    html('<strong>Quantity (stackable items):</strong> ');
+                    numberbox('_raanaShopQty', 1);
+                  });
+                });
+                html('<div class="tex4px"><br></div>');
                 if (s.removebutt === false && s.action15 === false) {
                   text(' ');
                   if (s.cash >= 5500) {
@@ -1417,11 +1564,15 @@ export default function p_Imperial() {
                   if (s.cash >= 5500) {
                     el('div', { class: 'ulvendor' }, () => {
                       link('Purchase', 'Imperial', () => {
+                        t.raanaQty = Math.floor(t.raanaShopQty);
+                        t.raanaQty = Math.max(1, t.raanaQty);
+                        t.raanaQty = Math.min(100000, t.raanaQty);
+                        t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 5500));
                         s.event10 = true;
-                        s.cash -= 5500;
-                        s.owncoil += 1;
+                        s.cash -= 5500 * t.raanaQty;
+                        s.owncoil += 1 * t.raanaQty;
                         s.removebutt = true;
-                        s.acoil += 12;
+                        s.acoil += 12 * t.raanaQty;
                       });
                     });
                   } else {
@@ -1461,11 +1612,15 @@ export default function p_Imperial() {
                     if (s.cash >= 5500) {
                       el('div', { class: 'ulvendor' }, () => {
                         link('Purchase', 'Imperial', () => {
+                          t.raanaQty = Math.floor(t.raanaShopQty);
+                          t.raanaQty = Math.max(1, t.raanaQty);
+                          t.raanaQty = Math.min(100000, t.raanaQty);
+                          t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 5500));
                           s.event10 = true;
-                          s.cash -= 5500;
-                          s.owncoil += 1;
+                          s.cash -= 5500 * t.raanaQty;
+                          s.owncoil += 1 * t.raanaQty;
                           s.removebutt = true;
-                          s.acoil += 12;
+                          s.acoil += 12 * t.raanaQty;
                         });
                       });
                     } else {
@@ -1490,6 +1645,13 @@ export default function p_Imperial() {
                   ' </div>',
               );
               el('div', { class: 'vendorbuynew' }, () => {
+                el('div', { class: 'raana-shop-qty' }, () => {
+                  el('center', {}, () => {
+                    html('<strong>Quantity (stackable items):</strong> ');
+                    numberbox('_raanaShopQty', 1);
+                  });
+                });
+                html('<div class="tex4px"><br></div>');
                 if (s.removebutt === false && s.action15 === false) {
                   text(' ');
                   if (s.cash >= 9000) {
@@ -1507,12 +1669,16 @@ export default function p_Imperial() {
                   if (s.cash >= 9000) {
                     el('div', { class: 'ulvendor' }, () => {
                       link('Purchase', 'Imperial', () => {
+                        t.raanaQty = Math.floor(t.raanaShopQty);
+                        t.raanaQty = Math.max(1, t.raanaQty);
+                        t.raanaQty = Math.min(100000, t.raanaQty);
+                        t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 9000));
                         s.event11 = true;
-                        s.cash -= 9000;
-                        s.ownplasma += 1;
+                        s.cash -= 9000 * t.raanaQty;
+                        s.ownplasma += 1 * t.raanaQty;
                         s.removebutt = true;
-                        s.aenergy += 12;
-                        s.credit += 5;
+                        s.aenergy += 12 * t.raanaQty;
+                        s.credit += 5 * t.raanaQty;
                       });
                     });
                   } else {
@@ -1552,12 +1718,16 @@ export default function p_Imperial() {
                     if (s.cash >= 9000) {
                       el('div', { class: 'ulvendor' }, () => {
                         link('Purchase', 'Imperial', () => {
+                          t.raanaQty = Math.floor(t.raanaShopQty);
+                          t.raanaQty = Math.max(1, t.raanaQty);
+                          t.raanaQty = Math.min(100000, t.raanaQty);
+                          t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 9000));
                           s.event11 = true;
-                          s.cash -= 9000;
-                          s.ownplasma += 1;
+                          s.cash -= 9000 * t.raanaQty;
+                          s.ownplasma += 1 * t.raanaQty;
                           s.removebutt = true;
-                          s.aenergy += 12;
-                          s.credit += 5;
+                          s.aenergy += 12 * t.raanaQty;
+                          s.credit += 5 * t.raanaQty;
                         });
                       });
                     } else {
@@ -1582,6 +1752,13 @@ export default function p_Imperial() {
                   ' </div>',
               );
               el('div', { class: 'vendorbuynew' }, () => {
+                el('div', { class: 'raana-shop-qty' }, () => {
+                  el('center', {}, () => {
+                    html('<strong>Quantity (stackable items):</strong> ');
+                    numberbox('_raanaShopQty', 1);
+                  });
+                });
+                html('<div class="tex4px"><br></div>');
                 if (s.removebutt === false && s.action15 === false) {
                   text(' ');
                   if (s.cash >= 2500) {
@@ -1599,9 +1776,13 @@ export default function p_Imperial() {
                   if (s.cash >= 2500) {
                     el('div', { class: 'ulvendor' }, () => {
                       link('Purchase', 'Imperial', () => {
+                        t.raanaQty = Math.floor(t.raanaShopQty);
+                        t.raanaQty = Math.max(1, t.raanaQty);
+                        t.raanaQty = Math.min(100000, t.raanaQty);
+                        t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 2500));
                         s.event12 = true;
-                        s.cash -= 2500;
-                        s.ownpowerkatana += 1;
+                        s.cash -= 2500 * t.raanaQty;
+                        s.ownpowerkatana += 1 * t.raanaQty;
                         s.removebutt = true;
                       });
                     });
@@ -1642,9 +1823,13 @@ export default function p_Imperial() {
                     if (s.cash >= 2500) {
                       el('div', { class: 'ulvendor' }, () => {
                         link('Purchase', 'Imperial', () => {
+                          t.raanaQty = Math.floor(t.raanaShopQty);
+                          t.raanaQty = Math.max(1, t.raanaQty);
+                          t.raanaQty = Math.min(100000, t.raanaQty);
+                          t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 2500));
                           s.event12 = true;
-                          s.cash -= 2500;
-                          s.ownpowerkatana += 1;
+                          s.cash -= 2500 * t.raanaQty;
+                          s.ownpowerkatana += 1 * t.raanaQty;
                           s.removebutt = true;
                         });
                       });
@@ -1882,6 +2067,13 @@ export default function p_Imperial() {
                   '<br>Female fit.</em> </div>',
               );
               el('div', { class: 'vendorbuynew' }, () => {
+                el('div', { class: 'raana-shop-qty' }, () => {
+                  el('center', {}, () => {
+                    html('<strong>Quantity (stackable items):</strong> ');
+                    numberbox('_raanaShopQty', 1);
+                  });
+                });
+                html('<div class="tex4px"><br></div>');
                 if (s.action15 === false && s.removebutt === false) {
                   text(' ');
                   if (s.cash >= 3700) {
@@ -1899,9 +2091,13 @@ export default function p_Imperial() {
                   if (s.cash >= 3700) {
                     el('div', { class: 'ulvendor' }, () => {
                       link('Purchase', 'Imperial', () => {
+                        t.raanaQty = Math.floor(t.raanaShopQty);
+                        t.raanaQty = Math.max(1, t.raanaQty);
+                        t.raanaQty = Math.min(100000, t.raanaQty);
+                        t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 3700));
                         s.event18 = true;
-                        s.cash -= 3700;
-                        s.ownslweave += 1;
+                        s.cash -= 3700 * t.raanaQty;
+                        s.ownslweave += 1 * t.raanaQty;
                         s.removebutt = true;
                       });
                     });
@@ -1942,9 +2138,13 @@ export default function p_Imperial() {
                     if (s.cash >= 3700) {
                       el('div', { class: 'ulvendor' }, () => {
                         link('Purchase', 'Imperial', () => {
+                          t.raanaQty = Math.floor(t.raanaShopQty);
+                          t.raanaQty = Math.max(1, t.raanaQty);
+                          t.raanaQty = Math.min(100000, t.raanaQty);
+                          t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 3700));
                           s.event18 = true;
-                          s.cash -= 3700;
-                          s.ownslweave += 1;
+                          s.cash -= 3700 * t.raanaQty;
+                          s.ownslweave += 1 * t.raanaQty;
                           s.removebutt = true;
                         });
                       });
@@ -1974,6 +2174,13 @@ export default function p_Imperial() {
                   '<br>Female fit.</em> </div>',
               );
               el('div', { class: 'vendorbuynew' }, () => {
+                el('div', { class: 'raana-shop-qty' }, () => {
+                  el('center', {}, () => {
+                    html('<strong>Quantity (stackable items):</strong> ');
+                    numberbox('_raanaShopQty', 1);
+                  });
+                });
+                html('<div class="tex4px"><br></div>');
                 if (s.action15 === false && s.removebutt === false) {
                   text(' ');
                   if (s.cash >= t.price) {
@@ -2000,9 +2207,13 @@ export default function p_Imperial() {
                   if (s.cash >= t.price) {
                     el('div', { class: 'ulvendor' }, () => {
                       link('Purchase', 'Imperial', () => {
+                        t.raanaQty = Math.floor(t.raanaShopQty);
+                        t.raanaQty = Math.max(1, t.raanaQty);
+                        t.raanaQty = Math.min(100000, t.raanaQty);
+                        t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
                         s.event19 = true;
-                        s.cash -= t.price;
-                        s.ownslduraplate += 1;
+                        s.cash -= t.price * t.raanaQty;
+                        s.ownslduraplate += 1 * t.raanaQty;
                         s.removebutt = true;
                       });
                     });
@@ -2043,9 +2254,13 @@ export default function p_Imperial() {
                     if (s.cash >= t.price) {
                       el('div', { class: 'ulvendor' }, () => {
                         link('Purchase', 'Imperial', () => {
+                          t.raanaQty = Math.floor(t.raanaShopQty);
+                          t.raanaQty = Math.max(1, t.raanaQty);
+                          t.raanaQty = Math.min(100000, t.raanaQty);
+                          t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / t.price));
                           s.event19 = true;
-                          s.cash -= t.price;
-                          s.ownslduraplate += 1;
+                          s.cash -= t.price * t.raanaQty;
+                          s.ownslduraplate += 1 * t.raanaQty;
                           s.removebutt = true;
                         });
                       });
@@ -2071,6 +2286,13 @@ export default function p_Imperial() {
                   '<br>Female fit.</em> </div>',
               );
               el('div', { class: 'vendorbuynew' }, () => {
+                el('div', { class: 'raana-shop-qty' }, () => {
+                  el('center', {}, () => {
+                    html('<strong>Quantity (stackable items):</strong> ');
+                    numberbox('_raanaShopQty', 1);
+                  });
+                });
+                html('<div class="tex4px"><br></div>');
                 if (s.action15 === false && s.removebutt === false) {
                   text(' ');
                   if (s.cash >= 19000) {
@@ -2088,9 +2310,13 @@ export default function p_Imperial() {
                   if (s.cash >= 19000) {
                     el('div', { class: 'ulvendor' }, () => {
                       link('Purchase', 'Imperial', () => {
+                        t.raanaQty = Math.floor(t.raanaShopQty);
+                        t.raanaQty = Math.max(1, t.raanaQty);
+                        t.raanaQty = Math.min(100000, t.raanaQty);
+                        t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 19000));
                         s.event20 = true;
-                        s.cash -= 19000;
-                        s.ownslstealth += 1;
+                        s.cash -= 19000 * t.raanaQty;
+                        s.ownslstealth += 1 * t.raanaQty;
                         s.removebutt = true;
                       });
                     });
@@ -2131,9 +2357,13 @@ export default function p_Imperial() {
                     if (s.cash >= 19000) {
                       el('div', { class: 'ulvendor' }, () => {
                         link('Purchase', 'Imperial', () => {
+                          t.raanaQty = Math.floor(t.raanaShopQty);
+                          t.raanaQty = Math.max(1, t.raanaQty);
+                          t.raanaQty = Math.min(100000, t.raanaQty);
+                          t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 19000));
                           s.event20 = true;
-                          s.cash -= 19000;
-                          s.ownslstealth += 1;
+                          s.cash -= 19000 * t.raanaQty;
+                          s.ownslstealth += 1 * t.raanaQty;
                           s.removebutt = true;
                         });
                       });

@@ -398,7 +398,11 @@ export default function p_OrgEngine() {
           text('not defined.');
         }
         html('<br><strong>MC skill arousal bonus:</strong> +');
-        show(t.mcfuck, '_mcfuck');
+        if (t.mcfuck === undefined) {
+          text('0');
+        } else {
+          show(t.mcfuck, '_mcfuck');
+        }
         html('.<br>');
       },
       () => {
@@ -1296,11 +1300,11 @@ export default function p_OrgEngine() {
       text(' ');
     }
     text(' ');
-    if (s.traitpure >= 51 && t.ran10 <= 2 && (t.bondsex === true || s.actway === 3 || t.bonddev === true)) {
+    if (t.npc.traitpure >= 51 && t.ran10 <= 2 && (t.bondsex === true || s.actway === 3 || t.bonddev === true)) {
       html('<br><br>');
       show(s.girlnames, '$girlnames');
       html(' <strong>Pure Trait value (-1)</strong> has decreased! ');
-      s.traitpure -= 1;
+      t.npc.traitpure -= 1;
       text(' ');
     }
     text(' ');
@@ -1368,7 +1372,7 @@ export default function p_OrgEngine() {
       text(' ');
     }
     text(' ');
-    if (s.arousal >= 25 && t.kalic <= 2) {
+    if (s.arousal >= 25 && t.kalic <= 2 && s.kalioff !== 1) {
       text(' ');
       if (t.npc.traitkali !== 100) {
         html('<br><br>');
@@ -1376,7 +1380,7 @@ export default function p_OrgEngine() {
           t.npc.traitkali = 0;
         }
         t.npc.traitkali += 1;
-        html(' Her <strong>Touch of Kali Trait Value (+1)</strong> has increased! ');
+        html(" Her <strong>Siren's Touch Trait (+1)</strong> has increased! ");
       }
       text(' ');
     }

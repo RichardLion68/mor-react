@@ -92,7 +92,7 @@ export default function p_Kateryna() {
       nopussyday: false,
       nooralday: false,
       callname: 'Sir',
-      shave: 0,
+      shave: 2,
       lube: true,
       morningblow: false,
       maid: false,

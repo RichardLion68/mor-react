@@ -18,7 +18,7 @@ export default function p_GenBusy() {
         t.checkbusy.busy !== 56 &&
         t.checkbusy.dayblock !== 25 &&
         t.checkbusy.dayblock !== 26 &&
-        t.checkbusy.dayblock <= 408) ||
+        (t.checkbusy.dayblock <= 408 || t.checkbusy.dayblock === 705 || t.checkbusy.dayblock === 706)) ||
       t.checkbusy.dayblock === 999
     ) {
       text('  ');
@@ -84,6 +84,17 @@ export default function p_GenBusy() {
       if (t.checkbusy.dayoff >= 1) {
         text(' ');
         t.checkbusy.busy = 5;
+        text(' ');
+      }
+      text('  ');
+      if (t.checkbusy.dayblock === 705) {
+        text(' ');
+        if (s.daycount >= 180 && s.daycount < 240) {
+          t.checkbusy.busy = 1;
+          s.busytime = 24;
+        } else {
+          t.checkbusy.busy = 0;
+        }
         text(' ');
       }
       text('  ');

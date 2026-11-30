@@ -17,7 +17,8 @@ const renderPassage = (name: string, into: HTMLElement | DocumentFragment) => {
 
 import './assets'; // reports files that fail to load (missing mod files)
 import './worldmap'; // drag-to-scroll world map
-import { Story, State } from './compat'; // also registers the SugarCube-compatible globals
+import { Story, State, Config } from './compat'; // also registers the SugarCube-compatible globals
+import { startModScript } from './modscript'; // HouseWars mod runtime (setup.raana* helpers, travel-ambush hook)
 
 // ---------- SugarCube's native-object extensions used by passages ----------
 (String as any).format = (fmt: string, ...args: unknown[]) => {
@@ -71,6 +72,16 @@ function runSilent(name: string) {
 }
 
 export function play(name: string, opts: { restoring?: boolean } = {}) {
+  // SugarCube's Config.navigation.override: a mod may redirect navigation (not applied when restoring a save)
+  const override = Config.navigation.override;
+  if (!opts.restoring && typeof override === 'function') {
+    try {
+      const target = override(name);
+      if (target && passages.has(target)) name = target;
+    } catch (e) {
+      reportError(String((e as Error)?.stack ?? e), 'Config.navigation.override');
+    }
+  }
   const p = passages.get(name);
   if (!p) { reportError(`cannot navigate: passage "${name}" does not exist`); return; }
   if (!root) root = document.getElementById('passages');
@@ -128,6 +139,7 @@ export async function loadStory(url = '/passages.json') {
   runtime.config.start = data.start;
   runtime.config.name = data.name;
   syncCompiledPassages();
+  startModScript();
 }
 
 /** Compiled passages are the source of truth for names and tags; this also makes brand-new passages (no Twine text) known to the engine. */

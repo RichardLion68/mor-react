@@ -1,5 +1,5 @@
 // Migrated from Twine passage "FoPic".
-import { el, image, s, t, text } from '../../api';
+import { el, html, image, s, t, text } from '../../api';
 
 export const meta = { name: 'FoPic', tags: [] };
 
@@ -163,36 +163,84 @@ export default function p_FoPic() {
     }
     text('  ');
   }
-  text(' ');
-  if (t.ko !== true && (t.show3 === 'hulc' || t.show3 === 'wega')) {
+  text('  ');
+  if (t.show1 === 'dualpowerkatana') {
     text(' ');
-    if (t.show3 === 'wega') {
+    if (t.ko === true) {
       text(' ');
-      if (t.girlid === 27) {
+      if (t.sex === 0) {
         text(' ');
-        image(s.imgpath + 'Combat/av27.png');
+        if (t.show3 === 'weave' || t.show3 === 'stealth') {
+          html('<img src="Mods/HouseWars/Dualkatana3_girl.png">');
+        } else {
+          html('<img src="Mods/HouseWars/Dualkatana2_girl.png">');
+        }
         text(' ');
       } else {
         text(' ');
-        image(s.imgpath + 'Combat/wega' + t.cposi + '.png');
+        if (t.show3 === 'weave' || t.show3 === 'stealth') {
+          html('<img src="Mods/HouseWars/Dualkatana3_male.png">');
+        } else {
+          html('<img src="Mods/HouseWars/Dualkatana2_male.png">');
+        }
         text(' ');
       }
       text(' ');
-    } else if (t.show3 === 'hulc') {
+    } else {
       text(' ');
-      image(s.imgpath + 'Combat/hulc' + t.cposi + '.png');
+      if (t.sex === 0) {
+        text(' ');
+        if (t.show3 === 'weave' || t.show3 === 'stealth') {
+          html('<img src="Mods/HouseWars/Dualkatana1_girl.png">');
+        } else {
+          html('<img src="Mods/HouseWars/Dualkatana0_girl.png">');
+        }
+        text(' ');
+      } else {
+        text(' ');
+        if (t.show3 === 'weave' || t.show3 === 'stealth') {
+          html('<img src="Mods/HouseWars/Dualkatana1_male.png">');
+        } else {
+          html('<img src="Mods/HouseWars/Dualkatana0_male.png">');
+        }
+        text(' ');
+      }
       text(' ');
     }
     text(' ');
   } else {
     text(' ');
-    if (t.curhp <= -20 && s.ironman >= 1) {
-      el('div', { class: 'baw' }, () => {
-        image(s.imgpath + 'Combat/' + t.dir + '.png');
-      });
+    if (t.ko !== true && (t.show3 === 'hulc' || t.show3 === 'wega')) {
+      text(' ');
+      if (t.show3 === 'wega') {
+        text(' ');
+        if (t.girlid === 27) {
+          text(' ');
+          image(s.imgpath + 'Combat/av27.png');
+          text(' ');
+        } else {
+          text(' ');
+          image(s.imgpath + 'Combat/wega' + t.cposi + '.png');
+          text(' ');
+        }
+        text(' ');
+      } else if (t.show3 === 'hulc') {
+        text(' ');
+        image(s.imgpath + 'Combat/hulc' + t.cposi + '.png');
+        text(' ');
+      }
+      text(' ');
     } else {
       text(' ');
-      image(s.imgpath + 'Combat/' + t.dir + '.png');
+      if (t.curhp <= -20 && s.ironman >= 1) {
+        el('div', { class: 'baw' }, () => {
+          image(s.imgpath + 'Combat/' + t.dir + '.png');
+        });
+      } else {
+        text(' ');
+        image(s.imgpath + 'Combat/' + t.dir + '.png');
+        text(' ');
+      }
       text(' ');
     }
     text(' ');

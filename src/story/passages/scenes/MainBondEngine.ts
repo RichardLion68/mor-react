@@ -1,5 +1,5 @@
 // Migrated from Twine passage "MainBondEngine".
-import { include, random, s, t, text } from '../../api';
+import { include, random, s, setup, t, text } from '../../api';
 
 export const meta = { name: 'MainBondEngine', tags: [] };
 
@@ -22,13 +22,13 @@ export default function p_MainBondEngine() {
   text(' ');
   s.chance -= s.skillroll;
   text(' ');
-  s.chance += s.likesadist;
+  s.chance += setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist);
   text(' ');
-  if (s.likesadist <= 3) {
+  if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 3) {
     s.chance -= 20;
   }
   text(' ');
-  if (s.likesadist <= 35) {
+  if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 35) {
     s.chance -= 10;
   }
   text(' ');
@@ -96,13 +96,27 @@ export default function p_MainBondEngine() {
     s.chance -= 15;
   }
   text(' ');
-  if (s.traitpure >= 75) {
-    s.chance -= 12;
+  if (t.npc.traitpure >= 75) {
+    s.chance -= 15;
   }
   text(' ');
-  if (s.masterlove <= 49 && s.likesadist <= 9) {
+  if (s.masterlove <= 49 && setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 9) {
     s.chance -= 12;
   }
   text(' ');
   s.chance += s.respect;
+  text('  ');
+  if (t.npc !== undefined && t.npc.raanaEvilBitch === true) {
+    text(' ');
+    if (s.masterwill < t.npc.willpower) {
+      text(' ');
+      s.chance -= 100;
+      text(' ');
+    } else if (s.masterwill < t.npc.willpower + 40) {
+      text(' ');
+      s.chance -= 30;
+      text(' ');
+    }
+    text(' ');
+  }
 }

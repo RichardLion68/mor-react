@@ -1,5 +1,21 @@
 // Migrated from Twine passage "Maps" (tags: out).
-import { el, goto, hovertip, html, image, imageLink, include, link, passage, random, s, show, t, text } from '../../api';
+import {
+  el,
+  goto,
+  hovertip,
+  html,
+  image,
+  imageLink,
+  include,
+  link,
+  passage,
+  random,
+  s,
+  setup,
+  show,
+  t,
+  text,
+} from '../../api';
 import { addhours, addmins } from '../../widgets';
 
 export const meta = { name: 'Maps', tags: ['out'] };
@@ -1237,6 +1253,14 @@ export default function p_Maps() {
             t.name = 'ISHIR VALLEY';
             text(' ');
             image(s.imgpath + 'Maps/ishir.jpg');
+            text(' ');
+            if (setup.raanaLaraExpeditionStepV1697() >= 5) {
+              el('div', { class: 'lighthover', style: 'position:absolute;left:907px;top:475px' }, () => {
+                hovertip('Hidden treasure', () => {
+                  imageLink(s.imgpath + 'Maps/poiicon.png', 'RaanaLaraIshirV1697');
+                });
+              });
+            }
             el('div', { class: 'leftup lighthover' }, () => {
               imageLink(s.imgpath + 'Maps/waysign_stokkeleft.png', 'Stokke', () => {
                 s.break = true;
@@ -1366,8 +1390,10 @@ export default function p_Maps() {
             text(' ');
             if (s.quest_bro !== 44) {
               el('div', { class: 'kaseyband1 lighthover' }, () => {
-                imageLink(s.imgpath + 'Maps/travel.png', 'Travel', () => {
-                  s.travel = 99;
+                hovertip("Gritter's Port", () => {
+                  imageLink(s.imgpath + 'Maps/travel.png', 'Travel', () => {
+                    s.travel = 99;
+                  });
                 });
               });
             }
@@ -1379,9 +1405,11 @@ export default function p_Maps() {
               });
             });
             el('div', { class: 'gmarket lighthover' }, () => {
-              imageLink(s.imgpath + 'Maps/poiicon.png', 'ScavOut', () => {
-                s.scaving = 172;
-                s.m4scaving = 17;
+              hovertip("Gritter's Market", () => {
+                imageLink(s.imgpath + 'Maps/poiicon.png', 'ScavOut', () => {
+                  s.scaving = 172;
+                  s.m4scaving = 17;
+                });
               });
             });
             if (s.quest_bro === 39) {

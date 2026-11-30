@@ -540,8 +540,16 @@ export default function p_EndRes() {
   if (s.diff === 1) {
     s.masterfilth = 60;
   }
-  text(' ');
-  s.stokkeen6 -= 1;
+  text('  ');
+  if (s.manout !== undefined && s.manout.built === 1) {
+    text(' ');
+    s.stokkeen6 -= 0.8;
+    text(' ');
+  } else {
+    text(' ');
+    s.stokkeen6 -= 1;
+    text(' ');
+  }
   text(' ');
   s.wateryen4 -= 1;
   text(' ');

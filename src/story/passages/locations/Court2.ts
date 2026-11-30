@@ -160,6 +160,12 @@ export default function p_Court2() {
           if (s.mctraitsavior >= 75) {
             t.base += 20;
           }
+          if (s.plimp[3] === 2 && s.faction.ikaanos.control >= 10) {
+            t.base -= 30;
+          }
+          if (s.plimp[3] === 2 && s.faction.ikaanos.control <= 4 && s.faction.ikaanos.prosp <= 4) {
+            t.base += 20;
+          }
           if (s.quest_aria >= 25 && s.quest_aria <= 98 && t.ariahere === true) {
             t.base += 10;
           }

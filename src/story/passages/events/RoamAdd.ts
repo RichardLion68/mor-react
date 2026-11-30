@@ -375,17 +375,17 @@ export default function p_RoamAdd() {
                     text(' ');
                     if (t.chancellor === true) {
                       text(' ');
-                      image(t.path + '/inter_casual3.png');
+                      image(setup.raanaLaraAvAPicV1690(t.path + '/', 'inter_casual3.png', t.npc));
                       text(' ');
                     } else {
                       text(' ');
                       if (t.npc.girlid === 11 && s.smraria === true) {
                         text(' ');
-                        image(t.path + '/inter_unique.png');
+                        image(setup.raanaLaraAvAPicV1690(t.path + '/', 'inter_unique.png', t.npc));
                         text(' ');
                       } else {
                         text(' ');
-                        image(t.path + '/inter_casual.png');
+                        image(setup.raanaLaraAvAPicV1690(t.path + '/', 'inter_casual.png', t.npc));
                         text(' ');
                       }
                       text(' ');
@@ -393,7 +393,7 @@ export default function p_RoamAdd() {
                     text(' ');
                   } else {
                     text(' ');
-                    image(t.path + '/inter_casual_kid.png');
+                    image(setup.raanaLaraAvAPicV1690(t.path + '/', 'inter_casual_kid.png', t.npc));
                     text(' ');
                   }
                 });

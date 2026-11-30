@@ -1,10 +1,11 @@
 // Migrated from Twine passage "CombatRoll".
 // @ts-nocheck -- passage is too large for TypeScript control-flow analysis (TS2563); consider splitting it into smaller passages
-import { either, el, html, image, include, random, s, show, t, text, values } from '../../api';
+import { either, el, html, image, include, random, s, setup, show, t, text, values } from '../../api';
 
 export const meta = { name: 'CombatRoll', tags: [] };
 
 export default function p_CombatRoll() {
+  html('<br>');
   text(' ');
   t.willroll = random(1, 50);
   text(' ');
@@ -42,6 +43,14 @@ export default function p_CombatRoll() {
     text(' ');
     t.ironorder = s.mctraitiron;
     text(' ');
+    t.rangedskill = s.ranged;
+    text(' ');
+    t.eyeimp = s.plimp[3];
+    text(' ');
+    t.armimp = s.s3;
+    text(' ');
+    t.health = s.masterhealth;
+    text(' ');
   }
   text(' ');
   if (s.round === 2) {
@@ -62,6 +71,8 @@ export default function p_CombatRoll() {
     text(' ');
     t.curwill = s.cs1_will;
     text(' ');
+    t.health = s.cs1_health;
+    text(' ');
     t.combatprow = s.cs1_combatprow;
     text(' ');
     t.actnpc = s.cs1_actnpc;
@@ -73,6 +84,12 @@ export default function p_CombatRoll() {
     t.ironorder = s.cs1_traitiron;
     text(' ');
     t.traitstima = s.cs1_traitstima;
+    text(' ');
+    t.rangedskill = s.cs1_ranged;
+    text(' ');
+    t.eyeimp = s.cs1_eyeimp;
+    text(' ');
+    t.armimp = s.cs1_armimp;
     text(' ');
   }
   text(' ');
@@ -94,6 +111,8 @@ export default function p_CombatRoll() {
     text(' ');
     t.curwill = s.cs2_will;
     text(' ');
+    t.health = s.cs2_health;
+    text(' ');
     t.combatprow = s.cs2_combatprow;
     text(' ');
     t.actnpc = s.cs2_actnpc;
@@ -105,6 +124,12 @@ export default function p_CombatRoll() {
     t.ironorder = s.cs2_traitiron;
     text(' ');
     t.traitstima = s.cs2_traitstima;
+    text(' ');
+    t.rangedskill = s.cs2_ranged;
+    text(' ');
+    t.eyeimp = s.cs2_eyeimp;
+    text(' ');
+    t.armimp = s.cs2_armimp;
     text(' ');
   }
   text(' ');
@@ -126,6 +151,8 @@ export default function p_CombatRoll() {
     text(' ');
     t.curwill = s.cs3_will;
     text(' ');
+    t.health = s.cs3_health;
+    text(' ');
     t.combatprow = s.cs3_combatprow;
     text(' ');
     t.actnpc = s.cs3_actnpc;
@@ -137,6 +164,12 @@ export default function p_CombatRoll() {
     t.ironorder = s.cs3_traitiron;
     text(' ');
     t.traitstima = s.cs3_traitstima;
+    text(' ');
+    t.rangedskill = s.cs3_ranged;
+    text(' ');
+    t.eyeimp = s.cs3_eyeimp;
+    text(' ');
+    t.armimp = s.cs3_armimp;
     text(' ');
   }
   text(' ');
@@ -158,6 +191,8 @@ export default function p_CombatRoll() {
     text(' ');
     t.curwill = s.cs4_will;
     text(' ');
+    t.health = s.cs4_health;
+    text(' ');
     t.combatprow = s.cs4_combatprow;
     text(' ');
     t.actnpc = s.cs4_actnpc;
@@ -170,11 +205,19 @@ export default function p_CombatRoll() {
     text(' ');
     t.traitstima = s.cs4_traitstima;
     text(' ');
+    t.rangedskill = s.cs4_ranged;
+    text(' ');
+    t.eyeimp = s.cs4_eyeimp;
+    text(' ');
+    t.armimp = s.cs4_armimp;
+    text(' ');
   }
   text('  ');
   if (s.round === 7) {
     text(' ');
     t.traitnvis = s.enemy1_traitnvis;
+    text(' ');
+    t.eyeimp = s.enemy1_eyeimp;
     text(' ');
   }
   text(' ');
@@ -182,11 +225,15 @@ export default function p_CombatRoll() {
     text(' ');
     t.traitnvis = s.enemy2_traitnvis;
     text(' ');
+    t.eyeimp = s.enemy2_eyeimp;
+    text(' ');
   }
   text(' ');
   if (s.round === 9) {
     text(' ');
     t.traitnvis = s.enemy3_traitnvis;
+    text(' ');
+    t.eyeimp = s.enemy3_eyeimp;
     text(' ');
   }
   text(' ');
@@ -194,11 +241,15 @@ export default function p_CombatRoll() {
     text(' ');
     t.traitnvis = s.enemy4_traitnvis;
     text(' ');
+    t.eyeimp = s.enemy4_eyeimp;
+    text(' ');
   }
   text(' ');
   if (s.round === 11) {
     text(' ');
     t.traitnvis = s.enemy5_traitnvis;
+    text(' ');
+    t.eyeimp = s.enemy5_eyeimp;
     text(' ');
   }
   text('  ');
@@ -315,7 +366,7 @@ export default function p_CombatRoll() {
         s.chance = s.ranged;
         text(' ');
         s.rangedbonus = s.ranged;
-        text(' ');
+        text('  ');
         if (s.mctraitcrack >= 75 && t.gocrit === true) {
           text(' ');
           t.critty = true;
@@ -342,10 +393,6 @@ export default function p_CombatRoll() {
           s.chance += 2;
         }
         text(' ');
-        if (s.plimp[3] >= 1 && s.masterhealth >= 10) {
-          s.chance += 75;
-        }
-        text(' ');
         if (s.pray === 2) {
           s.chance += 10;
         }
@@ -354,16 +401,13 @@ export default function p_CombatRoll() {
           s.chance += 20;
         }
         text(' ');
-        if (s.pistoleer >= 1) {
-          text(' ');
-          if (s.activeweapon === 'pistol' || s.activeweapon === 'revolver') {
-            text(' ');
-            s.chance += 25;
-            text(' ');
-          }
-          text(' ');
+        if (
+          s.pistoleer >= 1 &&
+          (s.activeweapon === 'pistol' || s.activeweapon === 'revolver' || s.activeweapon === 'r55')
+        ) {
+          s.chance += 25;
         }
-        text(' ');
+        text('  ');
         t.stateok = true;
         text(' ');
         if (s.faction.ikaanos.control <= 9 || s.faction.ikaanos.money < 5000000) {
@@ -457,7 +501,7 @@ export default function p_CombatRoll() {
         }
         text(' ');
       }
-      text(' ');
+      text('   ');
       if (s.curpos === 3) {
         text(' ');
         s.chance = s.melee;
@@ -495,7 +539,7 @@ export default function p_CombatRoll() {
         }
         text(' ');
       }
-      text(' ');
+      text('   ');
       if (s.skillroll <= 4) {
         text(' ');
         s.chance += 100;
@@ -511,8 +555,8 @@ export default function p_CombatRoll() {
         }
         text(' ');
       }
-      text(' ');
-      if (s.days <= 9) {
+      text('  ');
+      if (s.days <= 9 && s.diff <= 2) {
         s.chance += 15;
       }
       text(' ');
@@ -525,7 +569,7 @@ export default function p_CombatRoll() {
       if (s.drunk >= 8) {
         s.chance -= 15;
       }
-      text(' ');
+      text('  ');
       if (s.diff >= 3) {
         text(' ');
         if (s.tired === true) {
@@ -547,7 +591,7 @@ export default function p_CombatRoll() {
         }
         text(' ');
       }
-      text(' ');
+      text('   ');
       t.willroll2 = random(1, 10);
       text(' ');
       if (s.masterwill <= t.nervewill && s.ranged <= 79 && s.melee <= 79 && t.willroll2 <= 2) {
@@ -555,7 +599,7 @@ export default function p_CombatRoll() {
       }
       text(' ');
     }
-    text(' ');
+    text('  ');
     if (s.round === 2) {
       text(' ');
       t.csnow = s.cs1_id;
@@ -606,12 +650,12 @@ export default function p_CombatRoll() {
         text(' ');
         s.chance += 100;
         text(' ');
-        if (s.curpos === 2 && s.cs1_ranged <= 149) {
+        if (s.curpos === 2 && s.cs1_ranged < setup.raanaChildCombatCritCapV1564(s.cs1_actnpc, 'ranged')) {
           s.cs1_ranged += 1;
           t.rangedup = true;
         }
         text(' ');
-        if (s.curpos === 3 && s.cs1_melee <= 149) {
+        if (s.curpos === 3 && s.cs1_melee < setup.raanaChildCombatCritCapV1564(s.cs1_actnpc, 'melee')) {
           s.cs1_melee += 1;
           t.meleeup = true;
         }
@@ -765,12 +809,12 @@ export default function p_CombatRoll() {
         text(' ');
         s.chance += 100;
         text(' ');
-        if (s.curpos === 2 && s.cs2_ranged <= 149) {
+        if (s.curpos === 2 && s.cs2_ranged < setup.raanaChildCombatCritCapV1564(s.cs2_actnpc, 'ranged')) {
           s.cs2_ranged += 1;
           t.rangedup = true;
         }
         text(' ');
-        if (s.curpos === 3 && s.cs2_melee <= 149) {
+        if (s.curpos === 3 && s.cs2_melee < setup.raanaChildCombatCritCapV1564(s.cs2_actnpc, 'melee')) {
           s.cs2_melee += 1;
           t.meleeup = true;
         }
@@ -924,12 +968,12 @@ export default function p_CombatRoll() {
         text(' ');
         s.chance += 100;
         text(' ');
-        if (s.curpos === 2 && s.cs3_ranged <= 149) {
+        if (s.curpos === 2 && s.cs3_ranged < setup.raanaChildCombatCritCapV1564(s.cs3_actnpc, 'ranged')) {
           s.cs3_ranged += 1;
           t.rangedup = true;
         }
         text(' ');
-        if (s.curpos === 3 && s.cs3_melee <= 149) {
+        if (s.curpos === 3 && s.cs3_melee < setup.raanaChildCombatCritCapV1564(s.cs3_actnpc, 'melee')) {
           s.cs3_melee += 1;
           t.meleeup = true;
         }
@@ -1083,12 +1127,12 @@ export default function p_CombatRoll() {
         text(' ');
         s.chance += 100;
         text(' ');
-        if (s.curpos === 2 && s.cs4_ranged <= 149) {
+        if (s.curpos === 2 && s.cs4_ranged < setup.raanaChildCombatCritCapV1564(s.cs4_actnpc, 'ranged')) {
           s.cs4_ranged += 1;
           t.rangedup = true;
         }
         text(' ');
-        if (s.curpos === 3 && s.cs4_melee <= 149) {
+        if (s.curpos === 3 && s.cs4_melee < setup.raanaChildCombatCritCapV1564(s.cs4_actnpc, 'melee')) {
           s.cs4_melee += 1;
           t.meleeup = true;
         }
@@ -1720,11 +1764,6 @@ export default function p_CombatRoll() {
       }
       text(' ');
     }
-    text('  ');
-    if (s.skillroll <= 4 || t.critty === true) {
-      s.damage += 22;
-      t.nomorec = true;
-    }
     text('   ');
     if (s.round >= 2 && s.round <= 6) {
       text(' ');
@@ -1801,6 +1840,12 @@ export default function p_CombatRoll() {
         s.damage += 3;
         text(' ');
       }
+      text('  ');
+      if (s.cs1_rel === 4 && s.cs1_devotion >= 100) {
+        text(' ');
+        s.damage += 3;
+        text(' ');
+      }
       text(' ');
       if (t.inmelee === true && s.cs1_tempstamina >= 5 && s.diff >= 3) {
         s.cs1_tempstamina -= 1;
@@ -1815,6 +1860,12 @@ export default function p_CombatRoll() {
     if (s.round === 3) {
       text(' ');
       if (s.cs2_rel === 4 && s.cs2_devotion >= 60) {
+        text(' ');
+        s.damage += 3;
+        text(' ');
+      }
+      text('  ');
+      if (s.cs2_rel === 4 && s.cs2_devotion >= 100) {
         text(' ');
         s.damage += 3;
         text(' ');
@@ -1837,6 +1888,12 @@ export default function p_CombatRoll() {
         s.damage += 3;
         text(' ');
       }
+      text('  ');
+      if (s.cs3_rel === 4 && s.cs3_devotion >= 100) {
+        text(' ');
+        s.damage += 3;
+        text(' ');
+      }
       text(' ');
       if (t.inmelee === true && s.cs3_tempstamina >= 5 && s.diff >= 3) {
         s.cs3_tempstamina -= 1;
@@ -1851,6 +1908,12 @@ export default function p_CombatRoll() {
     if (s.round === 5) {
       text(' ');
       if (s.cs4_rel === 4 && s.cs4_devotion >= 60) {
+        text(' ');
+        s.damage += 3;
+        text(' ');
+      }
+      text('  ');
+      if (s.cs4_rel === 4 && s.cs4_devotion >= 100) {
         text(' ');
         s.damage += 3;
         text(' ');
@@ -2204,24 +2267,14 @@ export default function p_CombatRoll() {
     text(' ');
     if (s.equipped === 'psi') {
       text(' ');
-      t.ap = true;
-      text(' ');
       t.noarmor = true;
       text(' ');
       s.damage = 125;
-      text(' ');
-      if (s.event1 === true) {
-        text(' ');
-        s.damage += s.armorsoak;
-        text(' ');
-      }
-      text('  ');
+      text('   ');
       if (s.mctraitiron >= 1 && s.event1 === true) {
         text(' ');
         s.damage = 75;
-        text(' ');
-        s.damage += s.armorsoak;
-        text(' ');
+        text('  ');
       }
       text(' ');
       if (s.cs1_traitiron >= 1 && s.event2 === true) {
@@ -2428,6 +2481,25 @@ export default function p_CombatRoll() {
       }
       text(' ');
     }
+    text('  ');
+    if (s.equipped === 'dualpowerkatana') {
+      text(' ');
+      s.damage += 55;
+      text(' ');
+      t.ap = true;
+      text(' ');
+      t.speed = 2;
+      text(' ');
+      if (t.raanaDualDexBonus === true) {
+        s.damage += 5;
+      }
+      text(' ');
+      if (t.traitweapon === 6) {
+        s.damage += random(1, 20);
+        t.swordsman = true;
+      }
+      text(' ');
+    }
     text(' ');
     if (s.equipped === 'sledge') {
       text(' ');
@@ -2580,6 +2652,10 @@ export default function p_CombatRoll() {
       text(' ');
     }
     text('  ');
+    if (s.round >= 2 && s.round <= 5 && t.inmelee === true) {
+      s.damage += setup.raanaLaraMeleeBonusV1699(s.round - 1);
+    }
+    text(' ');
     if (s.round === 2 && s.cs1_brawler >= 51 && t.inmelee === true) {
       s.damage += 5;
     }
@@ -2748,6 +2824,11 @@ export default function p_CombatRoll() {
       }
       text(' ');
       if (s.equipped === 'powerkatana') {
+        s.chance += 3;
+        t.enemymel = true;
+      }
+      text('  ');
+      if (s.equipped === 'dualpowerkatana') {
         s.chance += 3;
         t.enemymel = true;
       }
@@ -3136,12 +3217,12 @@ export default function p_CombatRoll() {
     text('   ');
     if (s.combat !== 200 && (s.daycount >= 210 || s.daycount <= 49)) {
       text(' ');
-      if (t.inmelee !== true && t.traitnvis === undefined) {
+      if (t.inmelee !== true && t.traitnvis === undefined && t.eyeimp !== 2) {
         s.chance -= 15;
       }
       text(' ');
     }
-    text(' ');
+    text('  ');
     if (t.inmelee !== true && s.diff >= 3) {
       text(' ');
       if (s.weatherroll <= 2) {
@@ -3155,8 +3236,26 @@ export default function p_CombatRoll() {
       }
       text(' ');
     }
+    text('   ');
+    if (t.eyeimp === 1) {
+      s.chance += 75;
+    }
     text('  ');
-    if (s.round >= 7) {
+    if (t.eyeimp === 2) {
+      text(' ');
+      s.chance += 30;
+      text(' ');
+      t.predatorroll = random(1, 100);
+      text('  ');
+      if (t.predatorroll <= 15) {
+        text(' ');
+        t.critty = true;
+        text(' ');
+      }
+      text(' ');
+    }
+    text('  ');
+    if (s.round >= 7 && s.equipped !== 'psi') {
       text(' ');
       if (s.event1 === true) {
         text(' ');
@@ -3311,39 +3410,71 @@ export default function p_CombatRoll() {
     }
     text('  ');
     if (s.round <= 5) {
-      text(' ');
+      text('  ');
       if (t.cs_se.aim >= 1) {
-        s.chance += 20;
-        s.damage += random(5, 20);
         text(' ');
+        s.chance += 20;
+        text(' ');
+        s.damage += random(5, 20);
+        text('  ');
         if (s.equipped === 'rifle50' || s.equipped === 'gl' || s.equipped === 'neme') {
           s.damage += either(10, 10, 10, 15, 10, 45);
         }
         text('  ');
         t.cs_se.aim = 0;
+        text(' ');
+        t.headshot = random(1, 100);
+        text(' ');
+        t.headshot -= t.rangedskill / 2;
+        text(' ');
       }
-      text(' ');
+      text('  ');
       if (t.cs_se.pattack >= 1 && s.curpos === 3) {
+        text(' ');
         s.chance -= 15;
+        text(' ');
         s.damage += random(5, 18);
-        if (s.round === 1 && s.s3 >= 1) {
+        text('  ');
+        if (t.armimp === 1 && t.health >= 4) {
+          text(' ');
           s.damage += 20;
-          if (s.masterhealth >= 4) {
+          text(' ');
+          if (s.round === 1) {
             s.masterhealth -= 3;
-          } else {
-            s.damage -= 20;
           }
+          text(' ');
+          if (s.round === 2) {
+            s.cs1_health -= 3;
+          }
+          text(' ');
+          if (s.round === 3) {
+            s.cs2_health -= 3;
+          }
+          text(' ');
+          if (s.round === 4) {
+            s.cs3_health -= 3;
+          }
+          text(' ');
+          if (s.round === 5) {
+            s.cs4_health -= 3;
+          }
+          text(' ');
         }
+        text(' ');
         if (s.equipped === 'gsword' || s.equipped === 'sledge') {
+          text(' ');
           s.damage += 10;
+          text(' ');
         }
-        if (s.equipped === 'gaxe') {
+        text(' ');
+        if (s.equipped === 'gaxe' || s.equipped === 'azuk') {
+          text(' ');
           s.damage += 15;
+          text(' ');
         }
-        if (s.equipped === 'azuk') {
-          s.damage += 15;
-        }
+        text(' ');
         t.cs_se.pattack = 0;
+        text(' ');
       }
       text(' ');
     }
@@ -3361,6 +3492,24 @@ export default function p_CombatRoll() {
         }
         text(' ');
       }
+      text(' ');
+    }
+    text('  ');
+    if (s.skillroll <= 4 || t.critty === true) {
+      text(' ');
+      s.damage *= 2;
+      text(' ');
+      t.nomorec = true;
+      text(' ');
+      t.critdisplay = true;
+      text(' ');
+      s.chance += 300;
+      text(' ');
+    }
+    text(' ');
+    if (t.headshot <= 1 && t.inmelee !== true) {
+      text(' ');
+      t.headshotdisplay = true;
       text(' ');
     }
     text('  ');
@@ -3558,6 +3707,22 @@ export default function p_CombatRoll() {
           t.slavechance += t.manchance;
         }
         text('  ');
+        if (t.headshotdisplay === true) {
+          t.slavechance -= 5;
+        }
+        text(' ');
+        if (s.equipped === 'shotgun') {
+          t.slavechance += 9;
+        }
+        text(' ');
+        if (s.equipped === 'crossbow') {
+          t.slavechance += 7;
+        }
+        text(' ');
+        if (s.equipped === 'prifle' || s.equipped === 'pistol') {
+          t.slavechance += 5;
+        }
+        text(' ');
         if (s.equipped === 'revolver' || s.equipped === 'r55') {
           t.slavechance -= 4;
         }
@@ -3574,7 +3739,12 @@ export default function p_CombatRoll() {
           t.slavechance -= 8;
         }
         text(' ');
-        if (s.equipped === 'rifle50' || s.equipped === 'neme') {
+        if (
+          s.equipped === 'rifle50' ||
+          s.equipped === 'neme' ||
+          s.equipped === 'minigun' ||
+          s.equipped === 'cybercannon'
+        ) {
           t.slavechance -= 10;
         }
         text(' ');
@@ -3616,6 +3786,20 @@ export default function p_CombatRoll() {
         text(' ');
         if (s.equipped === 'minigun') {
           t.spray = 2;
+        }
+        text('  ');
+        if (s.round >= 2 && s.round <= 5) {
+          text(' ');
+          for (t.veraf of values(s.npc)) {
+            text(' ');
+            if (t.veraf.actnpc === t.actnpc && t.veraf.raanaVeraKestrel === true && t.veraf.raanaEvilBitch === true) {
+              text(' ');
+              t.slavechance = -999;
+              text(' ');
+            }
+            text(' ');
+          }
+          text(' ');
         }
         text(' ');
         if (s.dd === 1) {
@@ -3780,12 +3964,24 @@ export default function p_CombatRoll() {
           t.fo2 = s.damage;
           text(' ');
           t.fo3 = s.enemy1_soak;
-          text('  ');
+          text(' ');
+          if (s.equipped === 'psi' && s.round === 1) {
+            t.fo3 = 0;
+          }
+          text(' ');
           if (s.skillroll <= 4 || t.critty === true) {
             t.fo5 = true;
           }
           text(' ');
-          s.damage -= s.enemy1_soak;
+          if (t.headshotdisplay === true) {
+            t.fo3 /= 2;
+          }
+          text(' ');
+          t.testfo3 = t.fo3;
+          text(' ');
+          t.fo3 = Math.round(t.fo3);
+          text(' ');
+          s.damage -= t.fo3;
           text(' ');
           t.fo4 = s.damage;
           text(' ');
@@ -3801,10 +3997,24 @@ export default function p_CombatRoll() {
                   s.nuslmale += 1;
                   s.capnamemale.push(s.enemy1);
                   s.capmaleid.push(s.enemy1_id);
+                  if ((s.combat >= 44 && s.combat <= 48 && s.combat !== 47) || (s.combat >= 92 && s.combat <= 94)) {
+                    setup.raanaTitanRecordCaptureV1658(s.combat, 1, s.capmaleid.length - 1, true);
+                  }
                 } else {
                   s.nuslgirl += 1;
                   s.capnamefemale.push(s.enemy1);
                   s.capfemaleid.push(s.enemy1_id);
+                  if (
+                    s.combat === 44 ||
+                    s.combat === 45 ||
+                    s.combat === 46 ||
+                    s.combat === 48 ||
+                    s.combat === 92 ||
+                    s.combat === 93 ||
+                    s.combat === 94
+                  ) {
+                    setup.raanaTitanRecordFemaleCaptureV1669(s.combat, 1, s.capfemaleid.length - 1, true);
+                  }
                 }
                 text(' ');
                 s.enemy1_taken = 1;
@@ -3821,9 +4031,23 @@ export default function p_CombatRoll() {
                   s.nuslmale = 1;
                   s.capnamemale = s.enemy1;
                   s.capmaleid = s.enemy1_id;
+                  if ((s.combat >= 44 && s.combat <= 48 && s.combat !== 47) || (s.combat >= 92 && s.combat <= 94)) {
+                    setup.raanaTitanRecordCaptureV1658(s.combat, 1, 0, false);
+                  }
                 } else {
                   s.nuslgirl = 1;
                   s.capnamefemale = s.enemy1;
+                  if (
+                    s.combat === 44 ||
+                    s.combat === 45 ||
+                    s.combat === 46 ||
+                    s.combat === 48 ||
+                    s.combat === 92 ||
+                    s.combat === 93 ||
+                    s.combat === 94
+                  ) {
+                    setup.raanaTitanRecordFemaleCaptureV1669(s.combat, 1, 0, false);
+                  }
                 }
                 text(' ');
                 s.enemy1_taken = 1;
@@ -3948,18 +4172,30 @@ export default function p_CombatRoll() {
           text(' ');
           t.fo3 = s.enemy2_soak;
           text(' ');
+          if (s.equipped === 'psi' && s.round === 1) {
+            t.fo3 = 0;
+          }
+          text(' ');
           if (s.skillroll <= 4 || t.critty === true) {
-            text(' (CRITICAL HIT!)');
             t.fo5 = true;
           }
           text(' ');
-          s.damage -= s.enemy2_soak;
+          if (t.headshotdisplay === true) {
+            t.fo3 /= 2;
+          }
+          text(' ');
+          t.fo3 = Math.round(t.fo3);
+          text(' ');
+          s.damage -= t.fo3;
           text(' ');
           t.fo4 = s.damage;
           text('  ');
           if (s.damage >= s.enemy2_health) {
             text(' ');
-            if (t.okslave === true && t.slavechance >= 90) {
+            if (
+              t.okslave === true &&
+              (t.slavechance >= 90 || (s.combat === 47 && s.raanaLaraRoute === 'duel_second' && s.dd === 1))
+            ) {
               text('  ');
               t.fo6 = true;
               text(' ');
@@ -3969,10 +4205,24 @@ export default function p_CombatRoll() {
                   s.nuslmale += 1;
                   s.capnamemale.push(s.enemy2);
                   s.capmaleid.push(s.enemy2_id);
+                  if ((s.combat >= 44 && s.combat <= 48 && s.combat !== 47) || (s.combat >= 92 && s.combat <= 94)) {
+                    setup.raanaTitanRecordCaptureV1658(s.combat, 2, s.capmaleid.length - 1, true);
+                  }
                 } else {
                   s.nuslgirl += 1;
                   s.capnamefemale.push(s.enemy2);
                   s.capfemaleid.push(s.enemy2_id);
+                  if (
+                    s.combat === 44 ||
+                    s.combat === 45 ||
+                    s.combat === 46 ||
+                    s.combat === 48 ||
+                    s.combat === 92 ||
+                    s.combat === 93 ||
+                    s.combat === 94
+                  ) {
+                    setup.raanaTitanRecordFemaleCaptureV1669(s.combat, 2, s.capfemaleid.length - 1, true);
+                  }
                 }
                 text(' ');
                 s.enemy2_taken = 1;
@@ -3989,9 +4239,23 @@ export default function p_CombatRoll() {
                   s.nuslmale = 1;
                   s.capnamemale = s.enemy2;
                   s.capmaleid = s.enemy2_id;
+                  if ((s.combat >= 44 && s.combat <= 48 && s.combat !== 47) || (s.combat >= 92 && s.combat <= 94)) {
+                    setup.raanaTitanRecordCaptureV1658(s.combat, 2, 0, false);
+                  }
                 } else {
                   s.nuslgirl = 1;
                   s.capnamefemale = s.enemy2;
+                  if (
+                    s.combat === 44 ||
+                    s.combat === 45 ||
+                    s.combat === 46 ||
+                    s.combat === 48 ||
+                    s.combat === 92 ||
+                    s.combat === 93 ||
+                    s.combat === 94
+                  ) {
+                    setup.raanaTitanRecordFemaleCaptureV1669(s.combat, 2, 0, false);
+                  }
                 }
                 text(' ');
                 s.enemy2_taken = 1;
@@ -4127,18 +4391,30 @@ export default function p_CombatRoll() {
           text(' ');
           t.fo3 = s.enemy3_soak;
           text(' ');
+          if (s.equipped === 'psi' && s.round === 1) {
+            t.fo3 = 0;
+          }
+          text(' ');
           if (s.skillroll <= 4 || t.critty === true) {
-            text('  ');
             t.fo5 = true;
           }
           text(' ');
-          s.damage -= s.enemy3_soak;
+          if (t.headshotdisplay === true) {
+            t.fo3 /= 2;
+          }
+          text(' ');
+          t.fo3 = Math.round(t.fo3);
+          text(' ');
+          s.damage -= t.fo3;
           text(' ');
           t.fo4 = s.damage;
           text('  ');
           if (s.damage >= s.enemy3_health) {
             text(' ');
-            if (t.okslave === true && t.slavechance >= 90) {
+            if (
+              t.okslave === true &&
+              (t.slavechance >= 90 || (s.combat === 47 && s.raanaLaraRoute === 'duel_second' && s.dd === 1))
+            ) {
               el('div', { class: 'green' }, () => {
                 t.fo6 = true;
               });
@@ -4148,10 +4424,24 @@ export default function p_CombatRoll() {
                   s.nuslmale += 1;
                   s.capnamemale.push(s.enemy3);
                   s.capmaleid.push(s.enemy3_id);
+                  if ((s.combat >= 44 && s.combat <= 48 && s.combat !== 47) || (s.combat >= 92 && s.combat <= 94)) {
+                    setup.raanaTitanRecordCaptureV1658(s.combat, 3, s.capmaleid.length - 1, true);
+                  }
                 } else {
                   s.nuslgirl += 1;
                   s.capnamefemale.push(s.enemy3);
                   s.capfemaleid.push(s.enemy3_id);
+                  if (
+                    s.combat === 44 ||
+                    s.combat === 45 ||
+                    s.combat === 46 ||
+                    s.combat === 48 ||
+                    s.combat === 92 ||
+                    s.combat === 93 ||
+                    s.combat === 94
+                  ) {
+                    setup.raanaTitanRecordFemaleCaptureV1669(s.combat, 3, s.capfemaleid.length - 1, true);
+                  }
                 }
                 text(' ');
                 s.enemy3_taken = 1;
@@ -4168,9 +4458,23 @@ export default function p_CombatRoll() {
                   s.nuslmale = 1;
                   s.capnamemale = s.enemy3;
                   s.capmaleid = s.enemy3_id;
+                  if ((s.combat >= 44 && s.combat <= 48 && s.combat !== 47) || (s.combat >= 92 && s.combat <= 94)) {
+                    setup.raanaTitanRecordCaptureV1658(s.combat, 3, 0, false);
+                  }
                 } else {
                   s.nuslgirl = 1;
                   s.capnamefemale = s.enemy3;
+                  if (
+                    s.combat === 44 ||
+                    s.combat === 45 ||
+                    s.combat === 46 ||
+                    s.combat === 48 ||
+                    s.combat === 92 ||
+                    s.combat === 93 ||
+                    s.combat === 94
+                  ) {
+                    setup.raanaTitanRecordFemaleCaptureV1669(s.combat, 3, 0, false);
+                  }
                 }
                 text(' ');
                 s.enemy3_taken = 1;
@@ -4303,18 +4607,30 @@ export default function p_CombatRoll() {
           text(' ');
           t.fo3 = s.enemy4_soak;
           text(' ');
+          if (s.equipped === 'psi' && s.round === 1) {
+            t.fo3 = 0;
+          }
+          text(' ');
           if (s.skillroll <= 4 || t.critty === true) {
-            text('  ');
             t.fo5 = true;
           }
           text(' ');
-          s.damage -= s.enemy4_soak;
+          if (t.headshotdisplay === true) {
+            t.fo3 /= 2;
+          }
+          text(' ');
+          t.fo3 = Math.round(t.fo3);
+          text(' ');
+          s.damage -= t.fo3;
           text(' ');
           t.fo4 = s.damage;
           text('  ');
           if (s.damage >= s.enemy4_health) {
             text(' ');
-            if (t.okslave === true && t.slavechance >= 90) {
+            if (
+              t.okslave === true &&
+              (t.slavechance >= 90 || (s.combat === 47 && s.raanaLaraRoute === 'duel_second' && s.dd === 1))
+            ) {
               el('div', { class: 'green' }, () => {
                 t.fo6 = true;
               });
@@ -4324,10 +4640,24 @@ export default function p_CombatRoll() {
                   s.nuslmale += 1;
                   s.capnamemale.push(s.enemy4);
                   s.capmaleid.push(s.enemy4_id);
+                  if ((s.combat >= 44 && s.combat <= 48 && s.combat !== 47) || (s.combat >= 92 && s.combat <= 94)) {
+                    setup.raanaTitanRecordCaptureV1658(s.combat, 4, s.capmaleid.length - 1, true);
+                  }
                 } else {
                   s.nuslgirl += 1;
                   s.capnamefemale.push(s.enemy4);
                   s.capfemaleid.push(s.enemy4_id);
+                  if (
+                    s.combat === 44 ||
+                    s.combat === 45 ||
+                    s.combat === 46 ||
+                    s.combat === 48 ||
+                    s.combat === 92 ||
+                    s.combat === 93 ||
+                    s.combat === 94
+                  ) {
+                    setup.raanaTitanRecordFemaleCaptureV1669(s.combat, 4, s.capfemaleid.length - 1, true);
+                  }
                 }
                 text(' ');
                 s.enemy4_taken = 1;
@@ -4344,9 +4674,23 @@ export default function p_CombatRoll() {
                   s.nuslmale = 1;
                   s.capnamemale = s.enemy4;
                   s.capmaleid = s.enemy4_id;
+                  if ((s.combat >= 44 && s.combat <= 48 && s.combat !== 47) || (s.combat >= 92 && s.combat <= 94)) {
+                    setup.raanaTitanRecordCaptureV1658(s.combat, 4, 0, false);
+                  }
                 } else {
                   s.nuslgirl = 1;
                   s.capnamefemale = s.enemy4;
+                  if (
+                    s.combat === 44 ||
+                    s.combat === 45 ||
+                    s.combat === 46 ||
+                    s.combat === 48 ||
+                    s.combat === 92 ||
+                    s.combat === 93 ||
+                    s.combat === 94
+                  ) {
+                    setup.raanaTitanRecordFemaleCaptureV1669(s.combat, 4, 0, false);
+                  }
                 }
                 text(' ');
                 s.enemy4_taken = 1;
@@ -4477,17 +4821,30 @@ export default function p_CombatRoll() {
           text(' ');
           t.fo3 = s.enemy5_soak;
           text(' ');
+          if (s.equipped === 'psi' && s.round === 1) {
+            t.fo3 = 0;
+          }
+          text(' ');
           if (s.skillroll <= 4 || t.critty === true) {
             t.fo5 = true;
           }
           text(' ');
-          s.damage -= s.enemy5_soak;
+          if (t.headshotdisplay === true) {
+            t.fo3 /= 2;
+          }
+          text(' ');
+          t.fo3 = Math.round(t.fo3);
+          text(' ');
+          s.damage -= t.fo3;
           text(' ');
           t.fo4 = s.damage;
           text('  ');
           if (s.damage >= s.enemy5_health) {
             text(' ');
-            if (t.okslave === true && t.slavechance >= 90) {
+            if (
+              t.okslave === true &&
+              (t.slavechance >= 90 || (s.combat === 47 && s.raanaLaraRoute === 'duel_second' && s.dd === 1))
+            ) {
               text('  ');
               t.fo6 = true;
               text(' ');
@@ -4497,10 +4854,24 @@ export default function p_CombatRoll() {
                   s.nuslmale += 1;
                   s.capnamemale.push(s.enemy5);
                   s.capmaleid.push(s.enemy5_id);
+                  if ((s.combat >= 44 && s.combat <= 48 && s.combat !== 47) || (s.combat >= 92 && s.combat <= 94)) {
+                    setup.raanaTitanRecordCaptureV1658(s.combat, 5, s.capmaleid.length - 1, true);
+                  }
                 } else {
                   s.nuslgirl += 1;
                   s.capnamefemale.push(s.enemy5);
                   s.capfemaleid.push(s.enemy5_id);
+                  if (
+                    s.combat === 44 ||
+                    s.combat === 45 ||
+                    s.combat === 46 ||
+                    s.combat === 48 ||
+                    s.combat === 92 ||
+                    s.combat === 93 ||
+                    s.combat === 94
+                  ) {
+                    setup.raanaTitanRecordFemaleCaptureV1669(s.combat, 5, s.capfemaleid.length - 1, true);
+                  }
                 }
                 text(' ');
                 s.enemy5_taken = 1;
@@ -4517,9 +4888,23 @@ export default function p_CombatRoll() {
                   s.nuslmale = 1;
                   s.capnamemale = s.enemy5;
                   s.capmaleid = s.enemy5_id;
+                  if ((s.combat >= 44 && s.combat <= 48 && s.combat !== 47) || (s.combat >= 92 && s.combat <= 94)) {
+                    setup.raanaTitanRecordCaptureV1658(s.combat, 5, 0, false);
+                  }
                 } else {
                   s.nuslgirl = 1;
                   s.capnamefemale = s.enemy5;
+                  if (
+                    s.combat === 44 ||
+                    s.combat === 45 ||
+                    s.combat === 46 ||
+                    s.combat === 48 ||
+                    s.combat === 92 ||
+                    s.combat === 93 ||
+                    s.combat === 94
+                  ) {
+                    setup.raanaTitanRecordFemaleCaptureV1669(s.combat, 5, 0, false);
+                  }
                 }
                 text(' ');
                 s.enemy5_taken = 1;
@@ -4914,18 +5299,15 @@ export default function p_CombatRoll() {
           text(' ');
           t.ene4 = s.armorsoak;
           text(' ');
-          if (s.armorsoak === undefined) {
+          if (s.armorsoak === undefined || s.equipped === 'psi') {
             t.ene4 = 0;
           }
           text(' ');
-          if (s.armorsoak >= 1) {
+          if (s.armorsoak >= 1 && s.equipped !== 'psi') {
             text(' ');
             s.damage -= s.armorsoak;
             text(' ');
             t.ene5 = s.damage;
-            text(' ');
-            if (s.damage <= 0) {
-            }
             text(' ');
             if (s.damage >= 1) {
               text(' ');
@@ -5953,9 +6335,11 @@ export default function p_CombatRoll() {
     text(' ');
     t.checkmanraise = true;
     text(' ');
+    t.manraise = random(1, 10);
+    text(' ');
     for (t.manr of values(s.npc)) {
       text(' ');
-      if (t.actnpc === t.manr.actnpc) {
+      if (t.actnpc === t.manr.actnpc && t.manraise <= 5) {
         text(' ');
         if (t.manr.traitman === undefined) {
           t.manr.traitman = 0;
@@ -5971,6 +6355,12 @@ export default function p_CombatRoll() {
     text(' ');
   }
   text('  ');
+  if (s.combat === 47 && s.raanaLaraRoute === 'duel_second' && s.dd === 1) {
+    text(' ');
+    setup.raanaLaraResolveCombatKO_V1671();
+    text(' ');
+  }
+  text('  ');
   if (t.killeden >= 0) {
     text(' ');
     for (t.killed of values(s.npc)) {
@@ -5978,6 +6368,37 @@ export default function p_CombatRoll() {
       if (t.killed.actnpc === t.killeden) {
         text(' ');
         t.killed.killed += 1;
+        text('   ');
+        if (t.killed.raanaVeraKestrel === true && t.killed.raanaEvilBitch === true) {
+          text('     ');
+          if (s.foslots.slot1 >= 0 && t.killeden === s.cs1_actnpc) {
+            text('         ');
+            s.cs1_aff += 1;
+            s.cs1_happiness += 1;
+            text('     ');
+          } else if (s.foslots.slot2 >= 0 && t.killeden === s.cs2_actnpc) {
+            text('         ');
+            s.cs2_aff += 1;
+            s.cs2_happiness += 1;
+            text('     ');
+          } else if (s.foslots.slot3 >= 0 && t.killeden === s.cs3_actnpc) {
+            text('         ');
+            s.cs3_aff += 1;
+            s.cs3_happiness += 1;
+            text('     ');
+          } else if (s.foslots.slot4 >= 0 && t.killeden === s.cs4_actnpc) {
+            text('         ');
+            s.cs4_aff += 1;
+            s.cs4_happiness += 1;
+            text('     ');
+          } else {
+            text('         ');
+            t.killed.masterlove += 1;
+            t.killed.happiness += 1;
+            text('     ');
+          }
+          text(' ');
+        }
         text(' ');
       }
       text(' ');

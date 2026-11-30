@@ -10,7 +10,18 @@ export default function p_TravelBar() {
         el('div', { class: 'row padd40right' }, () => {
           html('<div class="travelholder"> </div>');
           el('div', { class: 'travelholder' }, () => {
-            if (s.nomars === 1 || s.faction.ikaanos.control <= 4) {
+            if (s.sawdoctor >= 1) {
+              text(' ');
+              hovertip("Doctor's Hall", () => {
+                text(' ');
+                imageLink(s.imgpath + 'Butt/travel_doc.png', 'Doctors', () => {
+                  s.fasttravel = 1;
+                  s.comesfromhouse = true;
+                });
+                text(' ');
+              });
+              text(' ');
+            } else if (s.nomars === 1 || s.faction.ikaanos.control <= 4) {
               text(' ');
               image(s.imgpath + 'Butt/emptytravelgray.png');
               text(' ');

@@ -1,5 +1,5 @@
 // Migrated from Twine passage "JobTitle" (tags: nobr).
-import { random, s, t, text, values } from '../../api';
+import { random, s, setup, t, text, values } from '../../api';
 
 export const meta = { name: 'JobTitle', tags: ['nobr'] };
 
@@ -320,7 +320,7 @@ export default function p_JobTitle() {
         text('       ');
       }
       text('       ');
-      if (s.nurq.dis >= 1 && t.job <= 3 && t.npc.dis <= 24) {
+      if (s.nurq.dis >= 1 && t.job <= 3 && t.npc.discipline <= 24) {
         text('       \t');
         s.nurq.dis -= 1;
         text('       ');
@@ -420,6 +420,16 @@ export default function p_JobTitle() {
               if (t.testnpc.body >= 8) {
                 text('                           ');
                 t.puwear += 2;
+                text('                       ');
+              }
+              text('                          ');
+              if (t.testnpc.seximp === 1) {
+                text('                            ');
+                t.puwear += 2;
+                text('                           ');
+                if (t.testnpc.likesadist >= 80) {
+                  t.puwear += 3;
+                }
                 text('                       ');
               }
               text('                       ');
@@ -615,7 +625,16 @@ export default function p_JobTitle() {
         text('         ');
         t.npc.oralwear += 1;
         text('         ');
-        if (t.lossroll100 <= 20 && t.crawlload >= 10 && t.npc.maxstamina <= 99) {
+        if (
+          setup.raanaTeenGrowthAttemptV1608(
+            t.npc,
+            'maxstamina',
+            t.lossroll100 <= 20 && t.crawlload >= 10 && t.npc.maxstamina <= 99,
+            t.crawlload >= 10,
+            t.npc.maxstamina,
+            100,
+          )
+        ) {
           text('\t\t\t');
           t.npc.maxstamina += 1;
         }
@@ -644,7 +663,16 @@ export default function p_JobTitle() {
         t.npc.virgin = false;
       }
       text('       ');
-      if (t.owear >= 3 && t.npc.oralxp <= 99 && t.lossroll <= 3) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'oralxp',
+          t.owear >= 3 && t.npc.oralxp <= 99 && t.lossroll <= 3,
+          t.owear >= 3,
+          t.npc.oralxp,
+          100,
+        )
+      ) {
         t.npc.oralxp += 1;
       }
       text('        ');
@@ -656,7 +684,16 @@ export default function p_JobTitle() {
         t.npc.analxp += 1;
       }
       text('        ');
-      if (t.puwear >= 3 && t.npc.pussyxp <= 99 && t.lossroll <= 2) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'pussyxp',
+          t.puwear >= 3 && t.npc.pussyxp <= 99 && t.lossroll <= 2,
+          t.puwear >= 3,
+          t.npc.pussyxp,
+          100,
+        )
+      ) {
         t.npc.pussyxp += 1;
       }
       text('               ');

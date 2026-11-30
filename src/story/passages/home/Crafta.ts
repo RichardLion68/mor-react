@@ -881,10 +881,10 @@ export default function p_Crafta() {
         el('div', { class: 'tex12px future' }, () => {
           el('center', {}, () => {
             html('<strong>STEEL</strong><br>');
-            if (s.steel <= 3) {
-              html('<div class="red">4 units</div>');
+            if (s.steel <= 2) {
+              html('<div class="red">3 units</div>');
             } else {
-              text('4 units');
+              text('3 units');
             }
           });
         });
@@ -904,9 +904,9 @@ export default function p_Crafta() {
       });
     });
     el('div', { class: 'lowbottom2 ulvendor' }, () => {
-      if (s.wood >= 2 && s.steel >= 4 && t.prog === 0 && s.stampoints >= 4) {
+      if (s.wood >= 2 && s.steel >= 3 && t.prog === 0 && s.stampoints >= 4) {
         link('Begin!', 'CraftingStation', () => {
-          s.steel -= 4;
+          s.steel -= 3;
           s.wood -= 2;
           s.craftcommand = s.what;
         });

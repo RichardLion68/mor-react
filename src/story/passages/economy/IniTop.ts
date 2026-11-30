@@ -1,5 +1,5 @@
 // Migrated from Twine passage "IniTop" (tags: nobr).
-import { include, random, s, t, text, values } from '../../api';
+import { include, random, s, setup, t, text, values } from '../../api';
 
 export const meta = { name: 'IniTop', tags: ['nobr'] };
 
@@ -21,7 +21,17 @@ export default function p_IniTop() {
     delete s.cprem2;
     text(' ');
   }
+  setup.raanaTitanSyncAvV1669();
   t.npc = s.npc[s.c_npc];
+  if (
+    t.npc !== undefined &&
+    (t.npc.raanaFirstTitan === true || t.npc.raanaVeraKestrel === true) &&
+    (t.npc.wear === 0 || t.npc.wear === undefined)
+  ) {
+    text(' ');
+    t.npc.wear = 'casual';
+    text(' ');
+  }
   if (t.service === true) {
     text(' ');
     t.weare = true;
@@ -735,8 +745,6 @@ export default function p_IniTop() {
   text(' ');
   s.traitfrigid = t.npc.traitfrigid;
   text(' ');
-  s.traitpure = t.npc.traitpure;
-  text(' ');
   s.traitdelicate = t.npc.traitdelicate;
   text(' ');
   s.traitadvoc = t.npc.traitadvoc;
@@ -910,6 +918,30 @@ export default function p_IniTop() {
     if (t.npc.whipmarkstot === undefined) {
       t.npc.whipmarkstot = 0;
     }
+    text(' ');
+  }
+  text('  ');
+  if (
+    s.cock >= 3 &&
+    s.girlid !== 16 &&
+    ((s.pussynow === true && t.npc.pussyxp <= 39) || (s.analnow === true && t.npc.analxp <= 49))
+  ) {
+    text('     ');
+    t.fearcock = true;
+    text('     ');
+    if (t.npc.girlid === 1 || t.npc.girlid === 6 || t.npc.girlid === 56) {
+      text('         ');
+      t.fearcockimg = true;
+      text('     ');
+    }
+    text(' ');
+  }
+  text('  ');
+  if (t.npc.elstimmed >= 1 && (s.checkelstimmed === true || t.npc.bondage <= 0)) {
+    text(' ');
+    t.npc.elstimmed = 0;
+    text(' ');
+    delete s.checkelstimmed;
     text(' ');
   }
   text('  ');
@@ -1693,6 +1725,21 @@ export default function p_IniTop() {
       t.npc.likeanal = random(0, 29);
     }
     text(' ');
+  }
+  if (t.npc.healimp === undefined) {
+    t.npc.healimp = 0;
+  }
+  if (t.npc.legimp === undefined) {
+    t.npc.legimp = 0;
+  }
+  if (t.npc.eyeimp === undefined) {
+    t.npc.eyeimp = 0;
+  }
+  if (t.npc.headimp === undefined) {
+    t.npc.headimp = 0;
+  }
+  if (t.npc.seximp === undefined) {
+    t.npc.seximp = 0;
   }
   t.charmod = 0;
   t.beamod = 0;

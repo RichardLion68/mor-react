@@ -1,5 +1,5 @@
 // Migrated from Twine passage "Prost2" (tags: nobr).
-import { action, el, goto, html, link, s, show, t, text } from '../../api';
+import { action, el, goto, html, link, s, setup, show, t, text } from '../../api';
 
 export const meta = { name: 'Prost2', tags: ['nobr'] };
 
@@ -42,6 +42,11 @@ export default function p_Prost2() {
   if (t.npc.dayblock === 11 || t.npc.prostloc >= 1 || t.npc.dayblock === 20) {
     t.nono = false;
   }
+  if (t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+    text(' ');
+    t.nono = true;
+    text(' ');
+  }
   el('div', { class: 'headsign' }, () => {
     el('div', { class: 'uppernocut' }, () => {
       show(t.girlname, '_girlname');
@@ -55,6 +60,14 @@ export default function p_Prost2() {
   });
   el('div', { class: 'row' }, () => {
     el('div', { class: 'vendorleft' }, () => {
+      if (t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+        html('<div class="red">Vera refuses prostitution assignments while Evil Bitch is active.</div><br>');
+      }
+      text(' ');
+      if (setup.raanaLaraPendingV1699(t.npc)) {
+        t.nono = true;
+        html('<div class="red">Lara refuses this assignment.</div>');
+      }
       html('<div class="signvendor">Allowed actions</div>');
       if (t.prostloc === 0) {
         html('<p class="ulsmallselect">None</p>');
@@ -126,9 +139,11 @@ export default function p_Prost2() {
           text(' ');
           if (t.npc.dayblock !== 11 && t.npc.dayblock === 0) {
             text(' ');
-            link('Goldwalker', 'SMenu2', () => {
-              t.npc.dayblock = 11;
-            });
+            if (t.npc.title !== 901) {
+              link('Goldwalker', 'SMenu2', () => {
+                t.npc.dayblock = 11;
+              });
+            }
             text(' ');
           } else {
             text(' ');
@@ -142,9 +157,11 @@ export default function p_Prost2() {
           html('<div class="tex7px"><br></div>');
           if (t.npc.dayblock !== 20 && t.npc.dayblock === 0 && t.taverns >= 1) {
             text(' ');
-            link('Taverns', 'SMenu2', () => {
-              t.npc.dayblock = 20;
-            });
+            if (t.npc.title !== 901) {
+              link('Taverns', 'SMenu2', () => {
+                t.npc.dayblock = 20;
+              });
+            }
             text(' ');
           } else if (t.npc.dayblock === 20) {
             html('<p class="ulsmallselect">Taverns</p>');
@@ -201,7 +218,9 @@ export default function p_Prost2() {
             t.dayblock === 11 ||
             t.dayblock === 13 ||
             t.dayblock === 18 ||
-            t.dayblock === 30
+            t.dayblock === 29 ||
+            t.dayblock === 30 ||
+            t.dayblock === 33
           ) {
             t.dayblocked2 = true;
           }

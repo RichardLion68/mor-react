@@ -13,10 +13,7 @@ export default function p_LockedPark() {
   el('div', { class: 'homebutt opac' }, () => {
     image(s.imgpath + 'Butt/rationsmall.png');
   });
-  html(
-    '<div class="homebutt"></div><div class="homebutt"></div><div class="homebutt"></div>' +
-      '<div class="homebutt"></div>',
-  );
+  html('<div class="homebutt"></div><div class="homebutt"></div><div class="homebutt"></div>');
   if (t.spesave === true) {
     el('div', { class: 'homebutt lighthover' }, () => {
       action(

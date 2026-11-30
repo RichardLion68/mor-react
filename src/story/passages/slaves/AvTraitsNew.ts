@@ -1,9 +1,19 @@
 // Migrated from Twine passage "AvTraitsNew" (tags: nobr).
-import { s, t } from '../../api';
+import { s, setup, t, text } from '../../api';
 
 export const meta = { name: 'AvTraitsNew', tags: ['nobr'] };
 
 export default function p_AvTraitsNew() {
+  if (t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+    text(' ');
+    t.traitList.push({ name: 'Evil Bitch', tutorial: 16108 });
+    text(' ');
+  }
+  if (setup.raanaLaraPendingV1699(t.npc)) {
+    t.traitList.push({ name: '?', raanaLaraUnknownV1699: true });
+  } else if (setup.raanaLaraMercV1699(t.npc)) {
+    t.traitList.push({ name: 'Way of the Blade', tutorial: 16106 });
+  }
   if (t.npc.traitaddict >= 1 && t.npc.traitaddictstr >= 1) {
     t.traitList.push({ name: 'Addiction', tutorial: 377 });
   }
@@ -208,6 +218,9 @@ export default function p_AvTraitsNew() {
   if (t.npc.traitrhea >= 1) {
     t.traitList.push({ name: 'Sinbearer', tutorial: 366 });
   }
+  if (t.npc.traitkali >= 100) {
+    t.traitList.push({ name: "Siren's touch", tutorial: 379 });
+  }
   if (t.traitsize >= 1 && t.sex === 0 && s.age >= 18) {
     t.traitList.push({ name: 'Size queen', tutorial: 82 });
   }
@@ -250,9 +263,6 @@ export default function p_AvTraitsNew() {
   if (t.traittech >= 51) {
     t.traitList.push({ name: 'Techie', tutorial: 87 });
   }
-  if (t.npc.traitkali >= 100) {
-    t.traitList.push({ name: 'Touch of kali', tutorial: 379 });
-  }
   if (t.npc.traittrad >= 75) {
     t.traitList.push({ name: 'Traditionalist', tutorial: 316 });
   }
@@ -288,6 +298,30 @@ export default function p_AvTraitsNew() {
   }
   if (t.npc.traitweapon === 8) {
     t.traitList.push({ name: 'zweihander', tutorial: 318 });
+  }
+  if (t.npc.raanaNitojutsu >= 1) {
+    t.traitList.push({ name: 'Nitōjutsu', tutorial: 992 });
+  }
+  if (t.npc.raanaTeenSurvivor === true) {
+    t.traitList.push({ name: 'Teenager Survivor', tutorial: 993 });
+  }
+  if (t.npc.raanaChildMeleeSpec === 6 && t.npc.traitweapon !== 6) {
+    t.traitList.push({ name: 'Swordsman', tutorial: 990 });
+  }
+  if (t.npc.raanaChildMeleeSpec === 8 && t.npc.traitweapon !== 8) {
+    t.traitList.push({ name: 'zweihander', tutorial: 990 });
+  }
+  if (t.npc.raanaChildRangedSpec === 1 && t.npc.traitweapon !== 1) {
+    t.traitList.push({ name: 'Pistoleer', tutorial: 991 });
+  }
+  if (t.npc.raanaChildRangedSpec === 2 && t.npc.traitweapon !== 2) {
+    t.traitList.push({ name: 'Rifleman', tutorial: 991 });
+  }
+  if (t.npc.raanaChildRangedSpec === 3 && t.npc.traitweapon !== 3) {
+    t.traitList.push({ name: 'Tech gunner', tutorial: 991 });
+  }
+  if (t.npc.raanaChildRangedSpec === 4 && t.npc.traitweapon !== 4) {
+    t.traitList.push({ name: 'Machine gunner', tutorial: 991 });
   }
   if (t.traitwild >= 51) {
     t.traitList.push({ name: 'Wild-born', tutorial: 91 });

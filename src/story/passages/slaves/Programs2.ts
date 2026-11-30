@@ -80,57 +80,65 @@ export default function p_Programs2() {
         el('div', { class: 'vendorleft padd10right' }, () => {
           if (s.action10 === true) {
             text(' ');
-            link(
-              () => show('Apply ' + t.costm, '"Apply " +_costm'),
-              'SMenu2',
-              () => {
-                t.npc.program = 1;
-                s.event1 = false;
-                t.npc.dayblock = 6;
-              },
-            );
+            if (t.npc.title !== 901) {
+              link(
+                () => show('Apply ' + t.costm, '"Apply " +_costm'),
+                'SMenu2',
+                () => {
+                  t.npc.program = 1;
+                  s.event1 = false;
+                  t.npc.dayblock = 6;
+                },
+              );
+            }
             text(' ');
           }
           text(' ');
           if (s.action11 === true) {
             text(' ');
-            link(
-              () => show('Apply ' + t.costm, '"Apply " +_costm'),
-              'SMenu2',
-              () => {
-                t.npc.program = 2;
-                s.event1 = false;
-                t.npc.dayblock = 6;
-              },
-            );
+            if (t.npc.title !== 901) {
+              link(
+                () => show('Apply ' + t.costm, '"Apply " +_costm'),
+                'SMenu2',
+                () => {
+                  t.npc.program = 2;
+                  s.event1 = false;
+                  t.npc.dayblock = 6;
+                },
+              );
+            }
             text(' ');
           }
           text(' ');
           if (s.action12 === true) {
             text(' ');
-            link(
-              () => show('Apply ' + t.costm, '"Apply " +_costm'),
-              'SMenu2',
-              () => {
-                t.npc.program = 3;
-                s.event1 = false;
-                t.npc.dayblock = 6;
-              },
-            );
+            if (t.npc.title !== 901) {
+              link(
+                () => show('Apply ' + t.costm, '"Apply " +_costm'),
+                'SMenu2',
+                () => {
+                  t.npc.program = 3;
+                  s.event1 = false;
+                  t.npc.dayblock = 6;
+                },
+              );
+            }
             text(' ');
           }
           text(' ');
           if (s.action13 === true) {
             text(' ');
-            link(
-              () => show('Apply ' + t.costm, '"Apply " +_costm'),
-              'SMenu2',
-              () => {
-                t.npc.program = 4;
-                s.event1 = false;
-                t.npc.dayblock = 6;
-              },
-            );
+            if (t.npc.title !== 901) {
+              link(
+                () => show('Apply ' + t.costm, '"Apply " +_costm'),
+                'SMenu2',
+                () => {
+                  t.npc.program = 4;
+                  s.event1 = false;
+                  t.npc.dayblock = 6;
+                },
+              );
+            }
             text(' ');
           }
         });

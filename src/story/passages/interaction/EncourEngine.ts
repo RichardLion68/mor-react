@@ -1,10 +1,18 @@
 // Migrated from Twine passage "EncourEngine".
-import { el, html, include, random, s, show, t, text } from '../../api';
+import { el, html, include, random, s, setup, show, t, text } from '../../api';
 import { addhours, addmins } from '../../widgets';
 
 export const meta = { name: 'EncourEngine', tags: [] };
 
 export default function p_EncourEngine() {
+  html('<br>');
+  if (
+    (s.action === 13 || s.action === 14 || s.action === 15 || s.action === 16 || s.action === 17) &&
+    setup.raanaLaraCannotDemoteV1699(t.npc)
+  ) {
+    text('Lara refuses to become a slave again.');
+  }
+  html('<br>');
   s.descroll2 = random(1, 5);
   text(' ');
   s.descroll3 = random(1, 8);
@@ -14,6 +22,28 @@ export default function p_EncourEngine() {
   s.chance = s.mastercharm;
   text(' ');
   s.chance -= s.skillroll;
+  text('  ');
+  if (s.action === 1 && t.npc !== undefined) {
+    s.chance += setup.raanaNinaRoleBonusV1638(t.npc, 'happiness');
+  }
+  text('  ');
+  if (s.action === 5 && t.npc !== undefined) {
+    s.chance += setup.raanaNinaMoodBonusV1641(t.npc);
+  }
+  text('  ');
+  if (t.npc !== undefined && t.npc.raanaEvilBitch === true) {
+    text(' ');
+    if (s.masterwill < t.npc.willpower) {
+      text(' ');
+      s.chance -= 100;
+      text(' ');
+    } else if (s.masterwill < t.npc.willpower + 40) {
+      text(' ');
+      s.chance -= 30;
+      text(' ');
+    }
+    text(' ');
+  }
   text(' ');
   if (s.willpower <= 19) {
     s.chance += 5;
@@ -1098,7 +1128,7 @@ export default function p_EncourEngine() {
           }
           text(' ');
           if (s.descroll2 >= 5) {
-            text('To be honest, I’m shocked by your kindness. I’m really glad I’ve seen this side of you.');
+            text('To be honest, I’m shocked by your kindness. I’m… glad I’ve seen this side of you.');
           }
           text(' ');
         });
@@ -1107,9 +1137,10 @@ export default function p_EncourEngine() {
         if (s.skillroll <= 10) {
           s.willpower += 1;
         }
+        t.blocknext = true;
         html(
           "<br><br> The girl's <strong>Happiness (+3)</strong> and <strong>Affection (+2)</strong>" +
-            ' for you have increased! ',
+            ' toward you have increased! ',
         );
         if (s.skillroll <= 10) {
           html(
@@ -1120,7 +1151,7 @@ export default function p_EncourEngine() {
         text(' ');
       }
       text(' ');
-      if (s.masterlove >= 15) {
+      if (s.masterlove >= 15 && t.blocknext !== true) {
         html(
           ' Your remarks succeed in flattering the girl, who becomes tipsy and a little carried away by your adoration for her sexual desirability.  <br>' +
             '<br>',
@@ -1633,6 +1664,20 @@ export default function p_EncourEngine() {
     }
     text(' ');
     s.chance -= s.skillroll;
+    text('  ');
+    if (t.npc !== undefined && t.npc.raanaEvilBitch === true) {
+      text(' ');
+      if (s.masterwill < t.npc.willpower) {
+        text(' ');
+        s.chance -= 100;
+        text(' ');
+      } else if (s.masterwill < t.npc.willpower + 40) {
+        text(' ');
+        s.chance -= 30;
+        text(' ');
+      }
+      text(' ');
+    }
     text(' ');
     if (s.masterlove >= 70) {
       s.chance += 10;
@@ -1850,6 +1895,20 @@ export default function p_EncourEngine() {
     }
     text(' ');
     s.chance -= s.skillroll;
+    text('  ');
+    if (t.npc !== undefined && t.npc.raanaEvilBitch === true) {
+      text(' ');
+      if (s.masterwill < t.npc.willpower) {
+        text(' ');
+        s.chance -= 100;
+        text(' ');
+      } else if (s.masterwill < t.npc.willpower + 40) {
+        text(' ');
+        s.chance -= 30;
+        text(' ');
+      }
+      text(' ');
+    }
     text(' ');
     if (s.afraid >= 5) {
       s.chance += 20;
@@ -2039,7 +2098,7 @@ export default function p_EncourEngine() {
     text(' ');
   }
   text(' ');
-  if (s.action === 13) {
+  if (s.action === 13 && !setup.raanaLaraCannotDemoteV1699(t.npc)) {
     text(' In what manner do you suggest that your servant, ');
     show(s.girlname, '$girlname');
     text(', should sign a slave document and give up ');
@@ -2051,7 +2110,7 @@ export default function p_EncourEngine() {
     text(' freedom? ');
   }
   text(' ');
-  if (s.action === 14 || s.action === 15) {
+  if ((s.action === 14 || s.action === 15) && !setup.raanaLaraCannotDemoteV1699(t.npc)) {
     text(' ');
     t.ran = random(1, 4);
     text(' ');
@@ -2096,6 +2155,20 @@ export default function p_EncourEngine() {
     s.chance -= s.willpower;
     text(' ');
     s.chance -= s.skillroll;
+    text('  ');
+    if (t.npc !== undefined && t.npc.raanaEvilBitch === true) {
+      text(' ');
+      if (s.masterwill < t.npc.willpower) {
+        text(' ');
+        s.chance -= 100;
+        text(' ');
+      } else if (s.masterwill < t.npc.willpower + 40) {
+        text(' ');
+        s.chance -= 30;
+        text(' ');
+      }
+      text(' ');
+    }
     text(' ');
     if (s.av_int >= 40) {
       s.chance -= 30;
@@ -2127,7 +2200,7 @@ export default function p_EncourEngine() {
     text(' ');
   }
   text(' ');
-  if (s.action === 14) {
+  if (s.action === 14 && !setup.raanaLaraCannotDemoteV1699(t.npc)) {
     text(' ');
     if (t.ran < 2) {
       html(' <strong>You:</strong> ');
@@ -2512,7 +2585,7 @@ export default function p_EncourEngine() {
     text('  ');
   }
   text(' ');
-  if (s.action === 15) {
+  if (s.action === 15 && !setup.raanaLaraCannotDemoteV1699(t.npc)) {
     text('  ');
     if (t.tough === true) {
       html(' <strong>You:</strong> ');
@@ -2781,7 +2854,7 @@ export default function p_EncourEngine() {
     text(' ');
   }
   text('  ');
-  if (s.action === 16) {
+  if (s.action === 16 && !setup.raanaLaraCannotDemoteV1699(t.npc)) {
     text(' ');
     if (s.adpos === 0) {
       text(" You're about to ask ");
@@ -2839,7 +2912,7 @@ export default function p_EncourEngine() {
     text(' ');
   }
   text(' ');
-  if (s.action === 17) {
+  if (s.action === 17 && !setup.raanaLaraCannotDemoteV1699(t.npc)) {
     text(' ');
     t.mani = true;
     text(' ');
@@ -2852,6 +2925,20 @@ export default function p_EncourEngine() {
     s.chance -= t.npc.willpower;
     text(' ');
     s.chance -= s.skillroll;
+    text('  ');
+    if (t.npc !== undefined && t.npc.raanaEvilBitch === true) {
+      text(' ');
+      if (s.masterwill < t.npc.willpower) {
+        text(' ');
+        s.chance -= 100;
+        text(' ');
+      } else if (s.masterwill < t.npc.willpower + 40) {
+        text(' ');
+        s.chance -= 30;
+        text(' ');
+      }
+      text(' ');
+    }
     text(' ');
     if (t.npc.willpower >= 80) {
       s.chance -= 20;
@@ -3152,7 +3239,7 @@ export default function p_EncourEngine() {
           text(' ');
           if (t.npc.likesadist >= 60) {
             text(
-              ' I… Have wanted to become your slave ever since you grabbed my body at the fireplace in Celior. I knew then, deep inside, that my fate was meant to be formed by a strong and resourceful man. (Smiles) I accept. I understand it is my destiny. ',
+              ' I… Have wanted to become your slave ever since you grabbed my body at our last camp in Celior. I knew then, deep inside, that my fate was meant to be formed by a strong and resourceful man. (Smiles) I accept. I understand it is my destiny. ',
             );
           } else {
             text(

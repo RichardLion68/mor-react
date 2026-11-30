@@ -89,6 +89,10 @@ export default function p_HealthCalc() {
       if (t.testh.himp >= 5) {
         t.testh.toughness += 50;
       }
+      text('  ');
+      if (t.testh.legimp === 2) {
+        t.testh.toughness += 15;
+      }
       text(' ');
       t.testh.toughness = Math.round(t.testh.toughness);
       text(' ');

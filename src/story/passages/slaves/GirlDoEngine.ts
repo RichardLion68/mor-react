@@ -1,5 +1,5 @@
 // Migrated from Twine passage "GirlDoEngine" (tags: nobr).
-import { action, el, html, include, popup, random, s, show, t, text, values } from '../../api';
+import { action, el, html, include, popup, random, s, setup, show, t, text, values } from '../../api';
 import { addmins } from '../../widgets';
 
 export const meta = { name: 'GirlDoEngine', tags: ['nobr'] };
@@ -887,7 +887,7 @@ export default function p_GirlDoEngine() {
             }
             text(' ');
             if (t.ran === 4) {
-              if (s.likesadist >= 90) {
+              if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 90) {
                 text('(Stares hungrily on a well-shaped zucchini). Oh, hello, Master.');
               } else {
                 text('Hello, Sir.');
@@ -1054,7 +1054,7 @@ export default function p_GirlDoEngine() {
             s.traitfem <= 39 &&
             s.defevent === undefined &&
             s.afraid <= 2 &&
-            s.traitpure <= 5 &&
+            t.npc.traitpure <= 24 &&
             s.girlid !== 13
           ) {
             t.def = true;
@@ -2977,7 +2977,7 @@ export default function p_GirlDoEngine() {
             );
           }
           text(' ');
-          if (s.masterlove >= 80 || s.likesadist >= 45) {
+          if (s.masterlove >= 80 || setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 45) {
             html('<br><br>You catch ');
             show(s.girlname, '$girlname');
             text(' sniffing your dirty underpants right before she becomes aware of your presence.');
@@ -4367,7 +4367,11 @@ export default function p_GirlDoEngine() {
         }
         text(' ');
         if (s.girlroll === 5) {
-          if (s.masterlove >= 40 || s.willpower <= 9 || s.likesadist >= 40) {
+          if (
+            s.masterlove >= 40 ||
+            s.willpower <= 9 ||
+            setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40
+          ) {
             text(
               'However, she’s recently finished her last work for tonight and is now following you around the house, indicating that she’s ready to perform her sexual responsibility if you’d crave for it. ',
             );
@@ -4588,7 +4592,26 @@ export default function p_GirlDoEngine() {
     if (t.capran === undefined) {
       html('<br><br>');
       show(s.girlname, '$girlname');
-      text(" turns silent in your presence. It's obvious that she hates you. ");
+      text(
+        " falls silent in your presence, avoiding eye contact whenever possible. It's obvious that she despises you. ",
+      );
+      if (s.afraid >= 30) {
+        html(
+          '<br><br>' +
+            " She barely dares to express her resentment, however, since the girl's hatred is overshadowed by an overwhelming fear of you and your actions. ",
+        );
+      } else if (s.afraid >= 10) {
+        html(
+          '<br><br>' +
+            ' She is, however, also considerably frightened, seemingly reluctant to challenge your authority or openly express her feelings. ',
+        );
+      } else if (s.afraid >= 6) {
+        html(
+          '<br><br>' +
+            " There's a hint of fear behind her hostile demeanor, however. Despite her personal feelings toward you, she maintains a certain degree of respect for your authority. ",
+        );
+      }
+      text(' ');
     }
     text(' ');
     if (s.girlid === 42 && s.saying === undefined) {
@@ -4699,7 +4722,7 @@ export default function p_GirlDoEngine() {
       text(' ');
       if (s.analxp <= 9) {
         text(' ');
-        if (s.likesadist <= 39) {
+        if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
           text('Despite its smallness, the butt plug lodged inside ');
           show(s.girlnames, '$girlnames');
           text(
@@ -4715,7 +4738,7 @@ export default function p_GirlDoEngine() {
       text(' ');
       if (s.analxp >= 10 && s.analxp <= 29) {
         text(' ');
-        if (s.likesadist <= 39) {
+        if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
           show(s.girlname, '$girlname');
           text(
             ' is also somewhat uncomfortable about having to walk around with a butt plug, despite its relatively small size.',
@@ -4728,7 +4751,7 @@ export default function p_GirlDoEngine() {
         text(' ');
         show(s.girlname, '$girlname');
         text(" doesn’t seem to mind the butt plug she's currently wearing. ");
-        if (s.likesadist >= 40) {
+        if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) >= 40) {
           text(
             "In fact, you catch her touching the thing from time to time, obviously aroused about having to walk around with her ass impaled by one of her Master's toys.",
           );
@@ -4742,7 +4765,7 @@ export default function p_GirlDoEngine() {
       text(' ');
       if (s.analxp <= 9) {
         text(' ');
-        if (s.likesadist <= 39) {
+        if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
           show(s.girlname, '$girlname');
           text(" looks severely impaired by the large butt plug she's currently forced to wear. ");
         } else {
@@ -4755,7 +4778,7 @@ export default function p_GirlDoEngine() {
       text(' ');
       if (s.analxp >= 10 && s.analxp <= 29) {
         text(' ');
-        if (s.likesadist <= 39) {
+        if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
           text('The large butt plug lodged up ');
           show(s.girlnames, '$girlnames');
           text(
@@ -4771,7 +4794,7 @@ export default function p_GirlDoEngine() {
       text(' ');
       if (s.analxp >= 30 && s.analxp <= 69) {
         text(' ');
-        if (s.likesadist <= 39) {
+        if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
           text('While showing obvious signs of discomfort from having a large butt plug lodged up her ass, ');
           show(s.girlname, '$girlname');
           text(' tries her best to have a normal day.');
@@ -4795,7 +4818,7 @@ export default function p_GirlDoEngine() {
       text(' ');
       if (s.analxp >= 10 && s.analxp <= 29) {
         text(' ');
-        if (s.likesadist <= 39) {
+        if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
           show(s.girlname, '$girlname');
           text(" is severely impaired by the huge butt plug that's occupying a large part of her intestines. ");
         } else {
@@ -4808,7 +4831,7 @@ export default function p_GirlDoEngine() {
       text(' ');
       if (s.analxp >= 30 && s.analxp <= 89) {
         text(' ');
-        if (s.likesadist <= 39) {
+        if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
           show(s.girlname, '$girlname');
           text(
             " halters around, obviously affected by the huge butt plug that's currently lodged inside her poor asshole. ",
@@ -4825,7 +4848,7 @@ export default function p_GirlDoEngine() {
       text(' ');
       if (s.analxp >= 90) {
         text(' ');
-        if (s.likesadist <= 39) {
+        if (setup.raanaEffectiveCorruptionV16109(t.npc, s.likesadist) <= 39) {
           text(
             "While showing very little excitement, she doesn’t seem to be severely impaired by the huge butt plug that's currently lodged inside her ass.",
           );
@@ -4848,13 +4871,13 @@ export default function p_GirlDoEngine() {
   text('  ');
   if (t.npc.belted >= 2) {
     html('<br><br>');
-    if (t.npc.likesadist <= 39) {
+    if (setup.raanaEffectiveCorruptionV16109(t.npc, t.npc.likesadist) <= 39) {
       text(' ');
       show(t.girlname, '_girlname');
       text(
         " seems negatively affected by the dildo belt she's currently wearing, which hampers her diligence to a noticeable degree. ",
       );
-    } else if (t.npc.likesadist <= 69) {
+    } else if (setup.raanaEffectiveCorruptionV16109(t.npc, t.npc.likesadist) <= 69) {
       text(' ');
       show(t.girlname, '_girlname');
       text(

@@ -1,5 +1,22 @@
 // Migrated from Twine passage "CCCP" (tags: nobr gray no-transition).
-import { action, either, el, goto, hovertip, html, image, include, link, random, s, show, t, text } from '../../api';
+import {
+  action,
+  clone,
+  either,
+  el,
+  goto,
+  hovertip,
+  html,
+  image,
+  include,
+  link,
+  random,
+  s,
+  setup,
+  show,
+  t,
+  text,
+} from '../../api';
 
 export const meta = { name: 'CCCP', tags: ['nobr', 'gray', 'no-transition'] };
 
@@ -112,9 +129,78 @@ export default function p_CCCP() {
               s.cccpintcap = t.temp.smart;
               text(' ');
               t.npc.mother = t.temp.mother;
+              text('  ');
+              if (t.temp.father !== undefined) {
+                t.npc.father = t.temp.father;
+              }
               text(' ');
-              // @ts-ignore -- original content bug: Left side of comma operator is unused and has no side effects.
-              s.cccpintcap += (5, 5, 10, 0, 5, -5);
+              if (t.temp.raanaFatherRef !== undefined) {
+                t.npc.raanaFatherRef = t.temp.raanaFatherRef;
+              }
+              text(' ');
+              if (t.temp.raanaInbredTrait !== undefined) {
+                t.npc.traitin = t.temp.raanaInbredTrait;
+              }
+              text('   ');
+              if (setup.raanaExpandedEnabledV1677('children')) {
+                setup.raanaEnsureGroupedChildGeneticsV1553(t.temp);
+              }
+              text(' ');
+              if (t.temp.raanaGeneticCaps !== undefined) {
+                text(' ');
+                t.npc.raanaGeneticsVersion = t.temp.raanaGeneticsVersion;
+                text(' ');
+                t.npc.raanaParents = t.temp.raanaParents.slice();
+                text(' ');
+                t.npc.raanaSkillParent = t.temp.raanaSkillParent;
+                text(' ');
+                t.npc.raanaSkillParentRef = t.temp.raanaSkillParentRef;
+                text(' ');
+                t.npc.raanaBodyParent = t.temp.raanaBodyParent;
+                text(' ');
+                t.npc.raanaBodyParentRef = t.temp.raanaBodyParentRef;
+                text(' ');
+                if (t.temp.raanaSendoffParentSnapshot === 'MC') {
+                  t.npc.raanaSendoffParentSnapshot = 'MC';
+                  t.npc.raanaSendoffParentSnapshotResolved = true;
+                } else if (t.temp.raanaSendoffParentSnapshot !== undefined) {
+                  t.npc.raanaSendoffParentSnapshot = clone(t.temp.raanaSendoffParentSnapshot);
+                  t.npc.raanaSendoffParentSnapshotResolved = true;
+                }
+                text(' ');
+                t.npc.raanaGeneticCaps = Object.assign({}, t.temp.raanaGeneticCaps);
+                text(' ');
+                if (t.temp.raanaGroupDonors !== undefined) {
+                  t.npc.raanaGroupDonors = clone(t.temp.raanaGroupDonors);
+                }
+                text(' ');
+                if (t.temp.raanaInheritedInitial !== undefined) {
+                  t.npc.raanaInheritedInitial = Object.assign({}, t.temp.raanaInheritedInitial);
+                }
+                text(' ');
+                if (t.temp.raanaInheritedFaith !== undefined) {
+                  t.npc.raanaInheritedFaith = t.temp.raanaInheritedFaith;
+                }
+                text(' ');
+                if (t.temp.raanaRawGeneticStrengthV1564 !== undefined) {
+                  t.npc.raanaRawGeneticStrengthV1564 = t.temp.raanaRawGeneticStrengthV1564;
+                }
+                text(' ');
+                if (t.temp.raanaRawGeneticStaminaV1564 !== undefined) {
+                  t.npc.raanaRawGeneticStaminaV1564 = t.temp.raanaRawGeneticStaminaV1564;
+                }
+                text(' ');
+                if (t.temp.raanaStageParentStatsV1564 !== undefined) {
+                  t.npc.raanaStageParentStatsV1564 = Object.assign({}, t.temp.raanaStageParentStatsV1564);
+                }
+                text('  ');
+                if (t.temp.raanaInheritedNobilityV1566 !== undefined) {
+                  t.npc.raanaInheritedNobilityV1566 = t.temp.raanaInheritedNobilityV1566;
+                }
+                text(' ');
+              }
+              text(' ');
+              s.cccpintcap += either(5, 5, 10, 0, 5, -5);
               text(' ');
               if (s.mctraitbrain >= 100 || s.masterint >= 130) {
                 s.cccpintcap += 5;
@@ -126,10 +212,30 @@ export default function p_CCCP() {
               text('  ');
               t.npc.beauty = t.temp.beauty;
               text(' ');
-              t.npc.beauty += random(-5, 5, 5, 10, 0, 0, 0, 0, 6, -10);
+              t.npc.beauty += either(-5, 5, 5, 10, 0, 0, 0, 0, 6, -10);
               text(' ');
               if (s.mctraitat >= 100) {
-                t.npc.beauty += random(5, 5, 10, 0, 0, 0, 0, 6);
+                t.npc.beauty += either(5, 5, 10, 0, 0, 0, 0, 6);
+              }
+              text('  ');
+              if (t.temp.raanaInheritedInitial !== undefined) {
+                text(' ');
+                if (t.temp.raanaInheritedInitial.beauty !== undefined) {
+                  t.npc.beauty = t.temp.raanaInheritedInitial.beauty;
+                }
+                text(' ');
+                if (t.temp.raanaInheritedInitial.int !== undefined) {
+                  t.raanaVanillaIntCapDelta = s.cccpintcap;
+                  t.raanaVanillaIntCapDelta -= t.temp.smart;
+                  t.npc.int = t.temp.raanaInheritedInitial.int;
+                  s.cccpintcap = t.temp.raanaInheritedInitial.int;
+                  s.cccpintcap += t.raanaVanillaIntCapDelta;
+                }
+                text(' ');
+                if (t.temp.raanaInheritedInitial.dex !== undefined) {
+                  t.npc.dex = t.temp.raanaInheritedInitial.dex;
+                }
+                text(' ');
               }
               text('  ');
               if (t.temp.phys >= 10 && t.temp.sex === 0) {
@@ -144,19 +250,39 @@ export default function p_CCCP() {
               text('  ');
               if (t.temp.sex === 1) {
                 text(' ');
-                t.inherit_body = either(6, 6, 7);
-                text(' ');
-                if (s.mctraitmountain >= 100) {
-                  t.inherit_body += 1;
-                }
-                text(' ');
-                if (s.masterstrength >= 130) {
-                  t.inherit_body += 1;
+                if (
+                  t.temp.raanaFatherRef !== undefined &&
+                  t.temp.raanaFatherRef !== 'MC' &&
+                  t.temp.raanaFatherBody !== undefined
+                ) {
+                  text(' ');
+                  t.inherit_body = t.temp.raanaFatherBody;
+                  text(' ');
+                } else {
+                  text(' ');
+                  t.inherit_body = either(6, 6, 7);
+                  text(' ');
+                  if (s.mctraitmountain >= 100) {
+                    t.inherit_body += 1;
+                  }
+                  text(' ');
+                  if (s.masterstrength >= 130) {
+                    t.inherit_body += 1;
+                  }
+                  text(' ');
                 }
                 text(' ');
               }
               text('  ');
               t.npc.orgbody = t.inherit_body;
+              text('  ');
+              if (setup.raanaExpandedEnabledV1677('children')) {
+                setup.raanaFinalizeChildInheritanceV1564(t.npc);
+              }
+              text(' ');
+              if (setup.raanaExpandedEnabledV1677('children')) {
+                setup.raanaEnsureChildNobilityV1566(t.npc);
+              }
               text('   ');
               if (t.npc.sex === 0) {
                 text(' ');
@@ -206,11 +332,21 @@ export default function p_CCCP() {
               text('  ');
               t.npc.traitrel = s.mcrel.faith;
               text(' ');
+              if (t.temp.raanaInheritedFaith !== undefined && t.temp.raanaInheritedFaith !== null) {
+                t.npc.traitrel = t.temp.raanaInheritedFaith;
+              }
+              text(' ');
               t.npc.devotion = random(1, 15);
               text(' ');
               t.npc.status = 9;
               text(' ');
               t.npc.mychild = true;
+              text(' ');
+              setup.raanaAncestryMaterializeV16137(t.npc, t.temp);
+              text(' ');
+              setup.raanaDynastyMaterializeV16143(t.npc, t.temp);
+              text(' ');
+              t.npc.raanaHouseBornV16143 = true;
               text(' ');
               t.npc.arousal = 0;
               text(' ');
@@ -219,6 +355,8 @@ export default function p_CCCP() {
               s.inherit = 1;
               text(' ');
             }
+            text('  ');
+            t.raanaInheritance = setup.raanaChildInheritancePreview(t.npc);
             text('  ');
             t.strcap = 45;
             text(' ');
@@ -258,12 +396,19 @@ export default function p_CCCP() {
               t.strcap = 35;
               t.meleecap = 50;
             }
-            text(' ');
+            text('  ');
             if (s.mctraitmountain >= 100) {
               t.strcap += 25;
               t.meleecap += 15;
               t.stamcap += 10;
-              t.dexcap -= 15;
+            }
+            text(' ');
+            if (
+              t.npc.raanaInheritedInitial !== undefined &&
+              t.npc.raanaInheritedInitial.dex !== undefined &&
+              t.npc.raanaInheritedInitial.dex > t.dexcap
+            ) {
+              t.dexcap = t.npc.raanaInheritedInitial.dex;
             }
             text(' ');
             if (s.mctraitsniper >= 100) {
@@ -552,6 +697,19 @@ export default function p_CCCP() {
                 },
                 () => {
                   image(s.imgpath + 'Butt/questionsmall.png');
+                },
+              );
+              text('    ');
+              hovertip(
+                () => {
+                  html('<strong>INHERITED POTENTIAL BY GROUP</strong><br>');
+                  show(t.raanaInheritance.groupsText, '_raanaInheritance.groupsText');
+                },
+                () => {
+                  html(
+                    '<span style="display:inline-block;width:18px;height:18px;line-height:18px;border:2px solid #651A1A;border-radius:50%;font-family:serif;font-weight:bold;font-size:15px;text-align:center;text-transform:none;vertical-align:middle;">' +
+                      'i</span>',
+                  );
                 },
               );
             });
@@ -1745,6 +1903,8 @@ export default function p_CCCP() {
           });
           el('div', { class: 'storybottom ul' }, () => {
             action('confirm and exit', () => {
+              text('  ');
+              setup.raanaApplyInbredEffectsV14(t.npc);
               text(' ');
               goto('Nursery2');
               text(' ');

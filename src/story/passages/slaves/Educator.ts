@@ -1,5 +1,5 @@
 // Migrated from Twine passage "Educator" (tags: nobr).
-import { either, random, s, t, text, values } from '../../api';
+import { either, random, s, setup, t, text, values } from '../../api';
 
 export const meta = { name: 'Educator', tags: ['nobr'] };
 
@@ -132,6 +132,17 @@ export default function p_Educator() {
       t.slave.girlid !== 353 &&
       t.slave.busy !== 5
     ) {
+      text('  ');
+      if (
+        setup.raanaExpandedEnabledV1677('children') &&
+        setup.raanaExpandedEnabledV1677('katana') &&
+        t.npc.traitrel === 9 &&
+        t.slave.mychild === true
+      ) {
+        text(' ');
+        setup.raanaNitoEducation(t.npc, t.slave);
+        text(' ');
+      }
       text(' ');
       t.assigned += 2;
       text(' ');
@@ -278,6 +289,11 @@ export default function p_Educator() {
           text(' ');
           if (t.slave.pussyxp <= 99) {
             t.slave.pussyxp += 1;
+            text(' ');
+            if (t.npc.seximp === 1) {
+              t.slave.pussyxp += 1;
+              t.slave.pussywear += 5;
+            }
           }
           text(' ');
           t.slave.virgin = false;
@@ -298,6 +314,10 @@ export default function p_Educator() {
           text(' ');
           if (t.slave.analxp <= 99) {
             t.slave.analxp += 1;
+            if (t.npc.seximp === 1) {
+              t.slave.analxp += 1;
+              t.slave.analwear += 5;
+            }
           }
           text(' ');
           t.slave.analvirgin = false;
@@ -570,7 +590,7 @@ export default function p_Educator() {
       }
       text('  ');
       if (t.skill2 >= 1) {
-        text('  ');
+        text('   ');
         if (t.npc.template1 === true) {
           text(' ');
           t.rangedroll = random(1, 130);
@@ -586,11 +606,29 @@ export default function p_Educator() {
             t.meleeroll -= 20;
           }
           text(' ');
-          if (t.slave.melee < t.npc.melee && t.meleeroll >= 1 && t.slave.melee <= 129) {
+          if (
+            setup.raanaTeenGrowthAttemptV1608(
+              t.slave,
+              'melee',
+              t.slave.melee < t.npc.melee && t.meleeroll >= 1 && t.slave.melee <= 129,
+              t.slave.melee < t.npc.melee,
+              t.slave.melee,
+              130,
+            )
+          ) {
             t.slave.melee += 1;
           }
           text(' ');
-          if (t.slave.ranged < t.npc.ranged && t.rangedroll >= 1 && t.slave.ranged <= 129) {
+          if (
+            setup.raanaTeenGrowthAttemptV1608(
+              t.slave,
+              'ranged',
+              t.slave.ranged < t.npc.ranged && t.rangedroll >= 1 && t.slave.ranged <= 129,
+              t.slave.ranged < t.npc.ranged,
+              t.slave.ranged,
+              130,
+            )
+          ) {
             t.slave.ranged += 1;
           }
           text(' ');
@@ -671,20 +709,58 @@ export default function p_Educator() {
             t.dexroll -= 30;
             t.acroroll -= 30;
           }
+          text('  ');
+          t.raanaStrAttemptV1564 = setup.raanaInheritedTrainingAttemptV1564(
+            t.slave,
+            'str',
+            t.slave.str,
+            130,
+            t.slave.str < 130 && t.strroll >= 1,
+            'educator',
+          );
           text(' ');
-          if (t.slave.str < 130 && t.strroll >= 1) {
+          if (t.raanaStrAttemptV1564.success === true) {
             t.slave.str += 1;
+            t.slave.str = setup.raanaInheritedClampV1564(t.slave, 'str', t.slave.str, 130);
           }
           text(' ');
-          if (t.slave.dex < 130 && t.dexroll >= 1) {
+          if (
+            setup.raanaTeenGrowthAttemptV1608(
+              t.slave,
+              'dex',
+              t.slave.dex < 130 && t.dexroll >= 1,
+              true,
+              t.slave.dex,
+              130,
+            )
+          ) {
             t.slave.dex += 1;
           }
           text(' ');
-          if (t.slave.maxstamina < 120 && t.stamroll >= 1) {
+          t.raanaStmAttemptV1564 = setup.raanaInheritedTrainingAttemptV1564(
+            t.slave,
+            'maxstamina',
+            t.slave.maxstamina,
+            120,
+            t.slave.maxstamina < 120 && t.stamroll >= 1,
+            'educator',
+          );
+          text(' ');
+          if (t.raanaStmAttemptV1564.success === true) {
             t.slave.maxstamina += 1;
+            t.slave.maxstamina = setup.raanaInheritedClampV1564(t.slave, 'maxstamina', t.slave.maxstamina, 120);
           }
           text(' ');
-          if (t.slave.acro < t.npc.acro && t.acroroll >= 1) {
+          if (
+            setup.raanaTeenGrowthAttemptV1608(
+              t.slave,
+              'acro',
+              t.slave.acro < t.npc.acro && t.acroroll >= 1,
+              t.slave.acro < t.npc.acro,
+              t.slave.acro,
+              1000000,
+            )
+          ) {
             t.slave.acro += 1;
           }
           text('  ');
@@ -721,8 +797,19 @@ export default function p_Educator() {
           t.willroll = random(1, 130);
           text(' ');
           t.willroll -= t.slave.willpower;
+          text('  ');
+          t.willroll += setup.raanaNinaRoleBonusV1638(t.slave, 'willpower');
           text(' ');
-          if (t.slave.willpower < t.npc.willpower && t.willroll >= 1) {
+          if (
+            setup.raanaTeenGrowthAttemptV1608(
+              t.slave,
+              'willpower',
+              t.slave.willpower < t.npc.willpower && t.willroll >= 1,
+              t.slave.willpower < t.npc.willpower,
+              t.slave.willpower,
+              1000000,
+            )
+          ) {
             t.slave.willpower += 1;
           }
           text('  ');
@@ -742,7 +829,16 @@ export default function p_Educator() {
           text(' ');
           t.introll -= t.slave.int;
           text(' ');
-          if (t.slave.int < t.npc.int && t.introll >= 1 && t.slave.int <= 99) {
+          if (
+            setup.raanaTeenGrowthAttemptV1608(
+              t.slave,
+              'int',
+              t.slave.int < t.npc.int && t.introll >= 1 && t.slave.int <= 99,
+              t.slave.int < t.npc.int,
+              t.slave.int,
+              100,
+            )
+          ) {
             t.slave.int += 1;
           }
           text(' ');
@@ -761,20 +857,49 @@ export default function p_Educator() {
           t.techroll -= t.slave.tech;
           text(' ');
           t.adminroll -= t.slave.admin;
+          text('  ');
+          t.adminroll += setup.raanaNinaRoleBonusV1638(t.slave, 'admin');
           text(' ');
           if (t.npc.traitold >= 1) {
             t.acaroll += 25;
           }
           text('  ');
-          if (t.slave.aca < t.npc.aca && t.acaroll >= 1 && t.slave.aca <= 129) {
+          if (
+            setup.raanaTeenGrowthAttemptV1608(
+              t.slave,
+              'aca',
+              t.slave.aca < t.npc.aca && t.acaroll >= 1 && t.slave.aca <= 129,
+              t.slave.aca < t.npc.aca,
+              t.slave.aca,
+              130,
+            )
+          ) {
             t.slave.aca += 1;
           }
           text(' ');
-          if (t.slave.tech < t.npc.tech && t.techroll >= 1 && t.slave.tech <= 129) {
+          if (
+            setup.raanaTeenGrowthAttemptV1608(
+              t.slave,
+              'tech',
+              t.slave.tech < t.npc.tech && t.techroll >= 1 && t.slave.tech <= 129,
+              t.slave.tech < t.npc.tech,
+              t.slave.tech,
+              130,
+            )
+          ) {
             t.slave.tech += 1;
           }
           text(' ');
-          if (t.slave.admin < t.npc.admin && t.adminroll >= 1 && t.slave.admin <= 99) {
+          if (
+            setup.raanaTeenGrowthAttemptV1608(
+              t.slave,
+              'admin',
+              t.slave.admin < t.npc.admin && t.adminroll >= 1 && t.slave.admin <= 99,
+              t.slave.admin < t.npc.admin,
+              t.slave.admin,
+              100,
+            )
+          ) {
             t.slave.admin += 1;
           }
           text('  ');
@@ -797,7 +922,16 @@ export default function p_Educator() {
           text(' ');
           t.medroll -= t.slave.med;
           text(' ');
-          if (t.slave.med < t.npc.med && t.medroll >= 1 && t.slave.med <= 129) {
+          if (
+            setup.raanaTeenGrowthAttemptV1608(
+              t.slave,
+              'med',
+              t.slave.med < t.npc.med && t.medroll >= 1 && t.slave.med <= 129,
+              t.slave.med < t.npc.med,
+              t.slave.med,
+              130,
+            )
+          ) {
             t.slave.med += 1;
           }
           text(' ');
@@ -833,15 +967,42 @@ export default function p_Educator() {
             t.singingroll -= t.slave.singing;
           }
           text(' ');
-          if (t.slave.per < t.npc.per && t.perroll >= 1 && t.slave.per <= 99) {
+          if (
+            setup.raanaTeenGrowthAttemptV1608(
+              t.slave,
+              'per',
+              t.slave.per < t.npc.per && t.perroll >= 1 && t.slave.per <= 99,
+              t.slave.per < t.npc.per,
+              t.slave.per,
+              100,
+            )
+          ) {
             t.slave.per += 1;
           }
           text(' ');
-          if (t.slave.dancing < t.npc.dancing && t.dancingroll >= 1) {
+          if (
+            setup.raanaTeenGrowthAttemptV1608(
+              t.slave,
+              'dancing',
+              t.slave.dancing < t.npc.dancing && t.dancingroll >= 1,
+              t.slave.dancing < t.npc.dancing,
+              t.slave.dancing,
+              1000000,
+            )
+          ) {
             t.slave.dancing += 1;
           }
           text(' ');
-          if (t.slave.singing < t.singingcap && t.singingroll >= 1) {
+          if (
+            setup.raanaTeenGrowthAttemptV1608(
+              t.slave,
+              'singing',
+              t.slave.singing < t.singingcap && t.singingroll >= 1,
+              t.slave.singing < t.singingcap,
+              t.slave.singing,
+              1000000,
+            )
+          ) {
             t.slave.singing += 1;
           }
           text('  ');
@@ -853,7 +1014,16 @@ export default function p_Educator() {
             t.charok = true;
           }
           text('  ');
-          if (t.slave.charisma < t.npc.charisma && t.charroll >= 1 && t.slave.charisma <= 99 && t.charok === true) {
+          if (
+            setup.raanaTeenGrowthAttemptV1608(
+              t.slave,
+              'charisma',
+              t.slave.charisma < t.npc.charisma && t.charroll >= 1 && t.slave.charisma <= 99 && t.charok === true,
+              t.slave.charisma < t.npc.charisma && t.charok === true,
+              t.slave.charisma,
+              100,
+            )
+          ) {
             t.slave.charisma += 1;
           }
           text('  ');
@@ -906,7 +1076,16 @@ export default function p_Educator() {
             text(' ');
           }
           text('  ');
-          if (t.slave.kind <= 79 && t.lossroll <= 1 && (t.npc.traitpure >= 75 || t.npc.kind >= 80)) {
+          if (
+            setup.raanaTeenGrowthAttemptV1608(
+              t.slave,
+              'kind',
+              t.slave.kind <= 79 && t.lossroll <= 1 && (t.npc.traitpure >= 75 || t.npc.kind >= 80),
+              t.npc.traitpure >= 75 || t.npc.kind >= 80,
+              t.slave.kind,
+              80,
+            )
+          ) {
             t.slave.kind += 1;
           }
           text('  ');
@@ -928,7 +1107,16 @@ export default function p_Educator() {
             t.slave.traitrel = t.npc.traitrel;
           }
           text('  ');
-          if (t.slave.traitrel === t.npc.traitrel && t.devroll >= 1 && t.slave.devotion < t.npc.devotion) {
+          if (
+            setup.raanaTeenGrowthAttemptV1608(
+              t.slave,
+              'devotion',
+              t.slave.traitrel === t.npc.traitrel && t.devroll >= 1 && t.slave.devotion < t.npc.devotion,
+              t.slave.traitrel === t.npc.traitrel && t.slave.devotion < t.npc.devotion,
+              t.slave.devotion,
+              1000000,
+            )
+          ) {
             t.slave.devotion += 1;
           }
           text(' ');
@@ -942,11 +1130,20 @@ export default function p_Educator() {
           text(' ');
           t.swaggy = either(3, 4, 1, 1, 2, 4, 3, 0, 0);
           text(' ');
-          if (t.slave.survival < t.npc.survival && t.surroll >= 1 && t.slave.survival <= 99) {
+          if (
+            setup.raanaTeenGrowthAttemptV1608(
+              t.slave,
+              'survival',
+              t.slave.survival < t.npc.survival && t.surroll >= 1 && t.slave.survival <= 99,
+              t.slave.survival < t.npc.survival,
+              t.slave.survival,
+              100,
+            )
+          ) {
             t.slave.survival += 1;
           }
           text('  ');
-          if (t.npc.traitscav >= 100 && t.slave.traitscav <= 99 && t.lossroll <= 1 && t.slave.survival >= 60) {
+          if (t.npc.traitscav >= 51 && t.slave.traitscav <= 99 && t.lossroll <= 1 && t.slave.survival >= 60) {
             t.slave.traitscav += 1;
           }
           text('  ');
@@ -964,20 +1161,40 @@ export default function p_Educator() {
           t.gardenroll = random(1, 130);
           text(' ');
           t.domroll -= t.slave.domestic;
+          text('  ');
+          t.domroll += setup.raanaNinaRoleBonusV1638(t.slave, 'domestic');
           text(' ');
           t.gardenroll -= t.slave.garden;
           text(' ');
-          if (t.slave.domestic < t.npc.domestic && t.domroll >= 1 && t.slave.domestic <= 129) {
+          if (
+            setup.raanaTeenGrowthAttemptV1608(
+              t.slave,
+              'domestic',
+              t.slave.domestic < t.npc.domestic && t.domroll >= 1 && t.slave.domestic <= 129,
+              t.slave.domestic < t.npc.domestic,
+              t.slave.domestic,
+              130,
+            )
+          ) {
             t.slave.domestic += 1;
           }
           text(' ');
-          if (t.slave.garden < t.npc.garden && t.gardenroll >= 1 && t.slave.garden <= 129) {
+          if (
+            setup.raanaTeenGrowthAttemptV1608(
+              t.slave,
+              'garden',
+              t.slave.garden < t.npc.garden && t.gardenroll >= 1 && t.slave.garden <= 129,
+              t.slave.garden < t.npc.garden,
+              t.slave.garden,
+              130,
+            )
+          ) {
             t.slave.garden += 1;
           }
           text(' ');
           if (
             t.npc.template4 === true &&
-            t.npc.traitperf >= 75 &&
+            t.npc.traitperf >= 90 &&
             t.slave.discipline >= 80 &&
             t.slave.traitperf <= 99 &&
             t.lossroll <= 2

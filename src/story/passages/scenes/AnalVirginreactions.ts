@@ -15,6 +15,17 @@ export default function p_AnalVirginreactions() {
   s.chance = s.manipulate;
   text(' ');
   s.chance -= s.skillroll;
+  text('  ');
+  if (t.npc !== undefined && t.npc.raanaVeraKestrel === true && t.npc.raanaEvilBitch === true) {
+    text(' ');
+    if (s.masterwill < t.npc.willpower) {
+      s.chance -= 100;
+      text(' ');
+    } else if (s.masterwill < t.npc.willpower + 40) {
+      s.chance -= 30;
+      text(' ');
+    }
+  }
   text(' ');
   s.chance -= s.willpower;
   text(' ');

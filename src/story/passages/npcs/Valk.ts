@@ -90,7 +90,7 @@ export default function p_Valk() {
       nopussyday: false,
       nooralday: false,
       callname: 'Sir',
-      shave: 0,
+      shave: 2,
       lube: true,
       morningblow: false,
       maid: false,

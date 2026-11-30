@@ -692,7 +692,7 @@ export default function p_Ntrait() {
                 text(' ');
                 t.trait = 28;
                 text(' ');
-                t.points = 20;
+                t.points = 15;
                 text(' ');
                 capture(['traitid _trait _traitname _points'], () => {
                   text(' ');

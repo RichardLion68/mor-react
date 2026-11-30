@@ -1,5 +1,5 @@
 // Migrated from Twine passage "MasterChange" (tags: nobr).
-import { audio, include, s, t, text, values } from '../../api';
+import { audio, include, s, setup, t, text, values } from '../../api';
 
 export const meta = { name: 'MasterChange', tags: ['nobr'] };
 
@@ -7,6 +7,8 @@ export default function p_MasterChange() {
   if (s.followcommand !== undefined) {
     text(' ');
     t.followcommand2 = s.npc[s.followcommand];
+    text(' ');
+    setup.raanaGarrisonReleaseJobV1682(t.followcommand2);
     text(' ');
     if (s.effect === true) {
       audio('hire', 'play');
@@ -68,8 +70,16 @@ export default function p_MasterChange() {
       s.maxmasters -= 1;
     }
     text(' ');
+    if (t.followcommand2.dayblock === 29) {
+      s.maxnurse += 1;
+    }
+    text(' ');
     if (t.followcommand2.dayblock === 30) {
       s.workcarp = 0;
+    }
+    text(' ');
+    if (t.followcommand2.dayblock === 33) {
+      s.maxdoc += 1;
     }
     text('  ');
     t.followcommand2.maid = false;
@@ -167,6 +177,10 @@ export default function p_MasterChange() {
   if (s.delfollowcommand !== undefined) {
     text(' ');
     t.delfollowcommand2 = s.npc[s.delfollowcommand];
+    text(' ');
+    if (t.delfollowcommand2.title === 901 && !setup.raanaHeirMilitaryV16143(t.delfollowcommand2.daybef)) {
+      t.delfollowcommand2.daybef = 0;
+    }
     text(' ');
     t.vaaaasd = t.delfollowcommand2.daybef;
     text(' ');
@@ -390,7 +404,7 @@ export default function p_MasterChange() {
     }
     text(' ');
     if (t.delfollowcommand2.daybef === 210 && s.mch.yardslot1.other3 === 0 && s.mch.yardslot1.type === 3) {
-      s.mch.yardslot1.other4 = t.delfollowcommand2.int;
+      s.mch.yardslot1.other4 = setup.raanaTeenForemanSkillV1608(t.delfollowcommand2);
       s.mch.yardslot1.other3 = t.delfollowcommand2.girlname;
       t.ok = true;
     }
@@ -404,7 +418,7 @@ export default function p_MasterChange() {
     }
     text(' ');
     if (t.delfollowcommand2.daybef === 220 && s.mch.yardslot2.other3 === 0 && s.mch.yardslot2.type === 3) {
-      s.mch.yardslot2.other4 = t.delfollowcommand2.int;
+      s.mch.yardslot2.other4 = setup.raanaTeenForemanSkillV1608(t.delfollowcommand2);
       s.mch.yardslot2.other3 = t.delfollowcommand2.girlname;
       t.ok = true;
     }
@@ -416,7 +430,7 @@ export default function p_MasterChange() {
     }
     text(' ');
     if (t.delfollowcommand2.daybef === 230 && s.mch.yardslot3.other3 === 0 && s.mch.yardslot3.type === 3) {
-      s.mch.yardslot3.other4 = t.delfollowcommand2.int;
+      s.mch.yardslot3.other4 = setup.raanaTeenForemanSkillV1608(t.delfollowcommand2);
       s.mch.yardslot3.other3 = t.delfollowcommand2.girlname;
       t.ok = true;
     }
@@ -428,7 +442,7 @@ export default function p_MasterChange() {
     }
     text(' ');
     if (t.delfollowcommand2.daybef === 240 && s.mch.yardslot4.other3 === 0 && s.mch.yardslot4.type === 3) {
-      s.mch.yardslot4.other4 = t.delfollowcommand2.int;
+      s.mch.yardslot4.other4 = setup.raanaTeenForemanSkillV1608(t.delfollowcommand2);
       s.mch.yardslot4.other3 = t.delfollowcommand2.girlname;
       t.ok = true;
     }
@@ -440,7 +454,7 @@ export default function p_MasterChange() {
     }
     text(' ');
     if (t.delfollowcommand2.daybef === 270 && s.mch.yardslot7.other3 === 0 && s.mch.yardslot7.type === 3) {
-      s.mch.yardslot7.other4 = t.delfollowcommand2.int;
+      s.mch.yardslot7.other4 = setup.raanaTeenForemanSkillV1608(t.delfollowcommand2);
       s.mch.yardslot7.other3 = t.delfollowcommand2.girlname;
       t.ok = true;
     }
@@ -452,7 +466,7 @@ export default function p_MasterChange() {
     }
     text(' ');
     if (t.delfollowcommand2.daybef === 280 && s.mch.yardslot8.other3 === 0 && s.mch.yardslot8.type === 3) {
-      s.mch.yardslot8.other4 = t.delfollowcommand2.int;
+      s.mch.yardslot8.other4 = setup.raanaTeenForemanSkillV1608(t.delfollowcommand2);
       s.mch.yardslot8.other3 = t.delfollowcommand2.girlname;
       t.ok = true;
     }
@@ -464,6 +478,16 @@ export default function p_MasterChange() {
     text(' ');
     if (t.delfollowcommand2.daybef === 31 || t.delfollowcommand2.daybef === 32) {
       t.ok = true;
+    }
+    text('  ');
+    if (t.delfollowcommand2.daybef === 29 && s.maxnurse >= 1) {
+      t.ok = true;
+      s.maxnurse -= 1;
+    }
+    text('  ');
+    if (t.delfollowcommand2.daybef === 33 && s.maxdoc >= 1) {
+      t.ok = true;
+      s.maxdoc -= 1;
     }
     text(' ');
     if (t.delfollowcommand2.daybef === 34 || t.delfollowcommand2.traitsky >= 1) {
@@ -485,7 +509,7 @@ export default function p_MasterChange() {
     }
     text(' ');
     if (t.delfollowcommand2.daybef === 370 && s.mch.yardslot7.other3 === 0 && s.mch.yardslot7.type === 14) {
-      s.mch.yardslot7.other4 = t.delfollowcommand2.int;
+      s.mch.yardslot7.other4 = setup.raanaTeenForemanSkillV1608(t.delfollowcommand2);
       s.mch.yardslot7.other3 = t.delfollowcommand2.girlname;
       t.ok = true;
     }
@@ -497,9 +521,45 @@ export default function p_MasterChange() {
     }
     text(' ');
     if (t.delfollowcommand2.daybef === 380 && s.mch.yardslot8.other3 === 0 && s.mch.yardslot8.type === 14) {
-      s.mch.yardslot8.other4 = t.delfollowcommand2.int;
+      s.mch.yardslot8.other4 = setup.raanaTeenForemanSkillV1608(t.delfollowcommand2);
       s.mch.yardslot8.other3 = t.delfollowcommand2.girlname;
       t.ok = true;
+    }
+    text('  ');
+    if (s.mch !== undefined && s.mch.classroom !== undefined && s.mch.classroom.level >= 1) {
+      text(' ');
+      if (t.delfollowcommand2.daybef === 200) {
+        text(' ');
+        t.classFollowStudents = 0;
+        text(' ');
+        for (t.cfs of values(s.npc)) {
+          if (t.cfs.dayblock === 200) {
+            t.classFollowStudents += 1;
+          }
+        }
+        text(' ');
+        if (t.classFollowStudents < s.mch.classroom.occ) {
+          t.ok = true;
+        }
+        text(' ');
+      }
+      text(' ');
+      if (t.delfollowcommand2.daybef === 201) {
+        text(' ');
+        t.classFollowTeacher = false;
+        text(' ');
+        for (t.cft of values(s.npc)) {
+          if (t.cft.dayblock === 201) {
+            t.classFollowTeacher = true;
+          }
+        }
+        text(' ');
+        if (t.classFollowTeacher === false) {
+          t.ok = true;
+        }
+        text(' ');
+      }
+      text(' ');
     }
     text(' ');
     if (t.ok === true) {
@@ -528,7 +588,19 @@ export default function p_MasterChange() {
   text(' ');
   t.npc = s.npc[s.c_npc];
   text(' ');
-  if (s.titlechange >= 1) {
+  if (s.titlechange === 901 && setup.raanaHeirReasonV16143(t.npc) !== '') {
+    delete s.titlechange;
+  }
+  text(' ');
+  if (t.npc && t.npc.title === 901 && s.titlechange >= 1) {
+    delete s.titlechange;
+  }
+  text(' ');
+  if (s.workchange !== undefined && !setup.raanaHeirCanJobV16143(t.npc, s.workchange)) {
+    delete s.workchange;
+  }
+  text(' ');
+  if (s.titlechange >= 1 && !(s.titlechange === 5 && setup.raanaLaraPendingV1699(t.npc))) {
     text(' ');
     t.npc.title = s.titlechange;
     text(' ');
@@ -643,6 +715,22 @@ export default function p_MasterChange() {
     }
     text(' ');
     t.npc.title = 0;
+    text(' ');
+  }
+  text('  ');
+  if (s.workchange === 703) {
+    text(' ');
+    t.mhMovedSlot = setup.raanaManhunterMoveToOutpost(t.npc.actnpc);
+    text(' ');
+    if (t.mhMovedSlot === 0) {
+      s.workchange = 0;
+    }
+    text(' ');
+  }
+  text('  ');
+  if (s.workchange !== undefined && s.workchange !== 0) {
+    text(' ');
+    setup.raanaGarrisonReleaseJobV1682(t.npc);
     text(' ');
   }
   text(' ');
@@ -848,7 +936,7 @@ export default function p_MasterChange() {
       text(' ');
       s.mch.yardslot1.other3 = t.npc.girlname;
       text(' ');
-      s.mch.yardslot1.other4 = t.npc.int;
+      s.mch.yardslot1.other4 = setup.raanaTeenForemanSkillV1608(t.npc);
       text(' ');
     }
     text(' ');
@@ -864,7 +952,7 @@ export default function p_MasterChange() {
       text(' ');
       s.mch.yardslot2.other3 = t.npc.girlname;
       text(' ');
-      s.mch.yardslot2.other4 = t.npc.int;
+      s.mch.yardslot2.other4 = setup.raanaTeenForemanSkillV1608(t.npc);
       text(' ');
     }
     text(' ');
@@ -880,7 +968,7 @@ export default function p_MasterChange() {
       text(' ');
       s.mch.yardslot3.other3 = t.npc.girlname;
       text(' ');
-      s.mch.yardslot3.other4 = t.npc.int;
+      s.mch.yardslot3.other4 = setup.raanaTeenForemanSkillV1608(t.npc);
       text(' ');
     }
     text(' ');
@@ -896,7 +984,7 @@ export default function p_MasterChange() {
       text(' ');
       s.mch.yardslot4.other3 = t.npc.girlname;
       text(' ');
-      s.mch.yardslot4.other4 = t.npc.int;
+      s.mch.yardslot4.other4 = setup.raanaTeenForemanSkillV1608(t.npc);
       text(' ');
     }
     text(' ');
@@ -912,7 +1000,7 @@ export default function p_MasterChange() {
       text(' ');
       s.mch.yardslot7.other3 = t.npc.girlname;
       text(' ');
-      s.mch.yardslot7.other4 = t.npc.int;
+      s.mch.yardslot7.other4 = setup.raanaTeenForemanSkillV1608(t.npc);
       text(' ');
     }
     text(' ');
@@ -928,7 +1016,7 @@ export default function p_MasterChange() {
       text(' ');
       s.mch.yardslot8.other3 = t.npc.girlname;
       text(' ');
-      s.mch.yardslot8.other4 = t.npc.int;
+      s.mch.yardslot8.other4 = setup.raanaTeenForemanSkillV1608(t.npc);
       text(' ');
     }
     text(' ');
@@ -948,7 +1036,7 @@ export default function p_MasterChange() {
       text(' ');
       s.mch.yardslot7.other3 = t.npc.girlname;
       text(' ');
-      s.mch.yardslot7.other4 = t.npc.int;
+      s.mch.yardslot7.other4 = setup.raanaTeenForemanSkillV1608(t.npc);
       text(' ');
     }
     text(' ');
@@ -964,7 +1052,7 @@ export default function p_MasterChange() {
       text(' ');
       s.mch.yardslot8.other3 = t.npc.girlname;
       text(' ');
-      s.mch.yardslot8.other4 = t.npc.int;
+      s.mch.yardslot8.other4 = setup.raanaTeenForemanSkillV1608(t.npc);
       text(' ');
     }
     text('  ');
@@ -1037,6 +1125,22 @@ export default function p_MasterChange() {
       s.mch.yardslot20.other7 = Math.round(s.mch.yardslot20.other7);
       text(' ');
     }
+    text(' ');
+  }
+  text(' ');
+  if (s.workchange === 99 && t.npc.dayblock === 703) {
+    text(' ');
+    t.mhHomeSlot = setup.raanaManhunterReturnHome(t.npc.actnpc);
+    text(' ');
+    if (t.mhHomeSlot === 0) {
+      s.workchange = 0;
+    }
+    text(' ');
+  }
+  text('  ');
+  if (s.workchange === 99 && t.npc.dayblock === 811) {
+    text(' ');
+    setup.raanaCommanderResignV1653(t.npc.actnpc + 1);
     text(' ');
   }
   text(' ');
@@ -1268,6 +1372,14 @@ export default function p_MasterChange() {
       s.workcarp = 0;
     }
     text(' ');
+    if (t.npc.dayblock === 29) {
+      s.maxnurse += 1;
+    }
+    text(' ');
+    if (t.npc.dayblock === 33) {
+      s.maxdoc += 1;
+    }
+    text(' ');
     t.npc.dayblock = 0;
     text(' ');
     if (s.workchange === 99) {
@@ -1287,6 +1399,14 @@ export default function p_MasterChange() {
   }
   text(' ');
   if (s.checkbef === 1) {
+    text(' ');
+    if (t.npc.title === 901) {
+      if (!setup.raanaHeirMilitaryV16143(t.npc.daybef)) {
+        t.npc.daybef = 0;
+      }
+      t.npc.program = 0;
+      t.npc.teacher = 0;
+    }
     text(' ');
     if (t.npc.daybef === 1 && s.workroo === 0) {
       t.npc.dayblock = 1;
@@ -1326,7 +1446,39 @@ export default function p_MasterChange() {
         t.npc.dayblock = 0;
       }
     }
-    text('  ');
+    text('   ');
+    if (t.npc.daybef === 200 && s.mch.classroom.level >= 1) {
+      text(' ');
+      t.classRestoreStudents = 0;
+      text(' ');
+      for (t.crs of values(s.npc)) {
+        if (t.crs.dayblock === 200) {
+          t.classRestoreStudents += 1;
+        }
+      }
+      text(' ');
+      if (t.classRestoreStudents < s.mch.classroom.occ) {
+        t.npc.dayblock = 200;
+      }
+      text(' ');
+    }
+    text(' ');
+    if (t.npc.daybef === 201 && s.mch.classroom.level >= 1) {
+      text(' ');
+      t.classRestoreTeacher = false;
+      text(' ');
+      for (t.crt of values(s.npc)) {
+        if (t.crt.dayblock === 201) {
+          t.classRestoreTeacher = true;
+        }
+      }
+      text(' ');
+      if (t.classRestoreTeacher === false) {
+        t.npc.dayblock = 201;
+      }
+      text(' ');
+    }
+    text(' ');
     if (t.npc.daybef === 9 && s.worknika === 0) {
       t.npc.dayblock = 9;
       s.worknika = 1;

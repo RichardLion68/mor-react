@@ -1,5 +1,5 @@
 // Migrated from Twine passage "TitleTraits" (tags: nobr).
-import { either, random, s, t, text, values } from '../../api';
+import { either, random, s, setup, t, text, values } from '../../api';
 
 export const meta = { name: 'TitleTraits', tags: ['nobr'] };
 
@@ -13,7 +13,16 @@ export default function p_TitleTraits() {
     text(' ');
     s.firstwifeactive = true;
     text(' ');
-    if (t.npc.willpower <= 79 && t.lossroll <= 2) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'willpower',
+        t.npc.willpower <= 79 && t.lossroll <= 2,
+        true,
+        t.npc.willpower,
+        80,
+      )
+    ) {
       t.npc.willpower += 1;
     }
     text(' ');
@@ -29,7 +38,16 @@ export default function p_TitleTraits() {
       t.prestcap = 500;
     }
     text(' ');
-    if (t.lossroll <= 2 && t.npc.prest < t.prestcap) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'prest',
+        t.lossroll <= 2 && t.npc.prest < t.prestcap,
+        t.npc.prest < t.prestcap,
+        t.npc.prest,
+        1000000,
+      )
+    ) {
       t.npc.prest += 1;
     }
     text(' ');
@@ -168,7 +186,16 @@ export default function p_TitleTraits() {
       text(' ');
       s.bedslavesex = 1;
       text(' ');
-      if (t.npc.oralxp <= 89 && t.lossroll <= 2) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'oralxp',
+          t.npc.oralxp <= 89 && t.lossroll <= 2,
+          true,
+          t.npc.oralxp,
+          90,
+        )
+      ) {
         t.npc.oralxp += 1;
       }
       text(' ');
@@ -182,7 +209,16 @@ export default function p_TitleTraits() {
         }
       }
       text(' ');
-      if (t.npc.likeoral <= 79 && t.lossroll100 <= 10 && t.npc.masterlove >= 60) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'likeoral',
+          t.npc.likeoral <= 79 && t.lossroll100 <= 10 && t.npc.masterlove >= 60,
+          t.npc.masterlove >= 60,
+          t.npc.likeoral,
+          80,
+        )
+      ) {
         t.npc.likeoral += 1;
       }
       text(' ');
@@ -209,7 +245,16 @@ export default function p_TitleTraits() {
       text('  ');
       s.bedslavesex = 2;
       text('  ');
-      if (t.npc.pussyxp <= 89 && t.lossroll <= 2) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'pussyxp',
+          t.npc.pussyxp <= 89 && t.lossroll <= 2,
+          true,
+          t.npc.pussyxp,
+          90,
+        )
+      ) {
         t.npc.pussyxp += 1;
       }
       text(' ');
@@ -227,11 +272,30 @@ export default function p_TitleTraits() {
         t.npc.pussywear += 3;
       }
       text(' ');
-      if (t.npc.likepussy <= 79 && t.lossroll100 <= 10 && t.npc.masterlove >= 60) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'likepussy',
+          t.npc.likepussy <= 79 && t.lossroll100 <= 10 && t.npc.masterlove >= 60,
+          t.npc.masterlove >= 60,
+          t.npc.likepussy,
+          80,
+        )
+      ) {
         t.npc.likepussy += 1;
       }
       text(' ');
       t.npc.seload += 2;
+      text('  ');
+      if (t.npc.pregnant <= 0) {
+        text(' ');
+        t.npc.raanaPregnancyFatherRef = undefined;
+        text(' ');
+        t.npc.raanaPregnancyFatherName = undefined;
+        text(' ');
+        t.npc.raanaPregnancyFatherSnapshot = undefined;
+        text(' ');
+      }
       text(' ');
       t.npc.virgin = false;
       text(' ');
@@ -239,7 +303,16 @@ export default function p_TitleTraits() {
       text(' ');
       s.bedslavesex = 3;
       text('  ');
-      if (t.npc.analxp <= 89 && t.lossroll <= 2) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'analxp',
+          t.npc.analxp <= 89 && t.lossroll <= 2,
+          true,
+          t.npc.analxp,
+          90,
+        )
+      ) {
         t.npc.analxp += 1;
       }
       text(' ');
@@ -247,7 +320,16 @@ export default function p_TitleTraits() {
       text(' ');
       t.npc.analwear += random(5, 13);
       text(' ');
-      if (t.npc.likeanal <= 79 && t.lossroll100 <= 10 && t.npc.masterlove >= 60) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'likeanal',
+          t.npc.likeanal <= 79 && t.lossroll100 <= 10 && t.npc.masterlove >= 60,
+          t.npc.masterlove >= 60,
+          t.npc.likeanal,
+          80,
+        )
+      ) {
         t.npc.likeanal += 1;
       }
       text(' ');
@@ -279,11 +361,29 @@ export default function p_TitleTraits() {
         t.npc.analwear += random(1, 4);
       }
       text(' ');
-      if (t.npc.likesadist <= 49 && t.lossroll100 <= 10 && s.fuckskill >= 50 && s.fuckskill <= 99) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'likesadist',
+          t.npc.likesadist <= 49 && t.lossroll100 <= 10 && s.fuckskill >= 50 && s.fuckskill <= 99,
+          s.fuckskill >= 50 && s.fuckskill <= 99,
+          t.npc.likesadist,
+          50,
+        )
+      ) {
         t.npc.likesadist += 1;
       }
       text(' ');
-      if (t.npc.likesadist <= 49 && t.lossroll100 <= 30 && s.fuckskill >= 100) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'likesadist',
+          t.npc.likesadist <= 49 && t.lossroll100 <= 30 && s.fuckskill >= 100,
+          s.fuckskill >= 100,
+          t.npc.likesadist,
+          50,
+        )
+      ) {
         t.npc.likesadist += 1;
       }
       text(' ');
@@ -527,7 +627,15 @@ export default function p_TitleTraits() {
       t.npc.scarefactor += 1;
     }
     text(' ');
+    if (t.npc.traitmental >= 1 || t.npc.willpower <= 4) {
+      t.npc.traitdead -= 1;
+    }
+    text(' ');
     t.npc.traitdead -= 1;
+    text(' ');
+    if (t.npc.traitdead < 0) {
+      t.npc.traitdead = 0;
+    }
     text(' ');
   }
   if (t.npc.analxp >= 60 && t.npc.pussyxp >= 60 && t.npc.traitdelicate >= 1) {
@@ -615,7 +723,16 @@ export default function p_TitleTraits() {
   }
   if (t.npc.traitold >= 1) {
     text(' ');
-    if (t.lossroll100 <= 5 && t.npc.prest <= 1999) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'prest',
+        t.lossroll100 <= 5 && t.npc.prest <= 1999,
+        true,
+        t.npc.prest,
+        2000,
+      )
+    ) {
       t.npc.prest += 1;
     }
     text(' ');
@@ -757,8 +874,12 @@ export default function p_TitleTraits() {
       text(' ');
     }
     text('  ');
-    if (t.npc.hate >= 10 && s.hardfester <= 99) {
+    if (t.npc.hate >= 6 && s.hardfester <= 99) {
       s.hardfester += 1;
+    }
+    text(' ');
+    if (t.npc.hate >= 10 && s.hardfester <= 199) {
+      s.hardfester += random(1, 2);
     }
     text(' ');
     if (t.npc.hate >= 2 && s.goodfester >= 30 && t.npc.bondage <= 0) {
@@ -904,7 +1025,16 @@ export default function p_TitleTraits() {
   }
   if (t.npc.traitpure <= 24) {
     text(' ');
-    if (t.lossroll === 1 && t.npc.happiness >= 40 && t.npc.likesadist <= 49) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'likesadist',
+        t.lossroll === 1 && t.npc.happiness >= 40 && t.npc.likesadist <= 49,
+        t.npc.happiness >= 40,
+        t.npc.likesadist,
+        50,
+      )
+    ) {
       t.npc.likesadist += 1;
     }
     text(' ');
@@ -981,7 +1111,10 @@ export default function p_TitleTraits() {
       text(' ');
       for (t.kidz of values(s.nursery)) {
         text(' ');
-        if (t.kidz.mother === t.npc.girlname) {
+        if (
+          (t.npc.sex === 0 && t.kidz.mother === t.npc.girlname) ||
+          (t.npc.sex === 1 && t.kidz.father === t.npc.girlname)
+        ) {
           text(' ');
           t.npc.happiness += 1;
           text(' ');
@@ -997,11 +1130,11 @@ export default function p_TitleTraits() {
   text('  ');
   if (t.npc.traitnerd >= 75 && t.npc.program >= 1 && t.lossroll === 1) {
     text(' ');
-    if (t.npc.aca <= 99) {
+    if (t.npc.aca < 100) {
       t.npc.aca += 1;
     }
     text(' ');
-    if (t.npc.tech <= 99) {
+    if (t.npc.tech < 100) {
       t.npc.tech += 1;
     }
     text(' ');
@@ -1011,7 +1144,16 @@ export default function p_TitleTraits() {
     t.npc.happiness -= 1;
   }
   text('  ');
-  if (t.npc.traitaggro <= 24 && t.npc.kind <= 79 && t.lossroll === 1) {
+  if (
+    setup.raanaTeenGrowthAttemptV1608(
+      t.npc,
+      'kind',
+      t.npc.traitaggro <= 24 && t.npc.kind <= 79 && t.lossroll === 1,
+      t.npc.traitaggro <= 24,
+      t.npc.kind,
+      80,
+    )
+  ) {
     t.npc.kind += 1;
   }
   text('  ');
@@ -1025,7 +1167,16 @@ export default function p_TitleTraits() {
       s.purefester -= 1;
     }
     text(' ');
-    if (t.npc.sex === 0 && t.npc.lesbian <= 12 && t.npc.likesadist >= 75 && t.lossroll100 <= 4) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'lesbian',
+        t.npc.sex === 0 && t.npc.lesbian <= 12 && t.npc.likesadist >= 75 && t.lossroll100 <= 4,
+        t.npc.sex === 0 && t.npc.likesadist >= 75,
+        t.npc.lesbian,
+        13,
+      )
+    ) {
       t.npc.lesbian += 1;
     }
     text(' ');
@@ -1035,37 +1186,66 @@ export default function p_TitleTraits() {
     text(' ');
     t.ranperf = random(1, 5);
     text(' ');
-    if (t.ranperf === 1 && t.npc.aca <= 119) {
+    if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'aca', t.ranperf === 1 && t.npc.aca < 120, true, t.npc.aca, 120)) {
       t.npc.aca += 1;
     }
     text(' ');
-    if (t.ranperf === 2 && t.npc.tech <= 119) {
+    if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'tech', t.ranperf === 2 && t.npc.tech < 120, true, t.npc.tech, 120)) {
       t.npc.tech += 1;
     }
     text(' ');
     if (t.npc.traitwarrior >= 90 || t.npc.sex === 1) {
       text(' ');
-      if (t.ranperf === 3 && t.npc.melee <= 119) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(t.npc, 'melee', t.ranperf === 3 && t.npc.melee < 120, true, t.npc.melee, 120)
+      ) {
         t.npc.melee += 1;
       }
       text(' ');
-      if (t.ranperf === 4 && t.npc.ranged <= 119) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'ranged',
+          t.ranperf === 4 && t.npc.ranged < 120,
+          true,
+          t.npc.ranged,
+          120,
+        )
+      ) {
         t.npc.ranged += 1;
       }
       text(' ');
     } else {
       text(' ');
-      if (t.ranperf === 3 && t.npc.per <= 99) {
+      if (setup.raanaTeenGrowthAttemptV1608(t.npc, 'per', t.ranperf === 3 && t.npc.per < 100, true, t.npc.per, 100)) {
         t.npc.per += 1;
       }
       text(' ');
-      if (t.ranperf === 4 && t.npc.dancing <= 99) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'dancing',
+          t.ranperf === 4 && t.npc.dancing < 100,
+          true,
+          t.npc.dancing,
+          100,
+        )
+      ) {
         t.npc.dancing += 1;
       }
       text(' ');
     }
     text(' ');
-    if (t.ranperf === 5 && t.npc.survival <= 119) {
+    if (
+      setup.raanaTeenGrowthAttemptV1608(
+        t.npc,
+        'survival',
+        t.ranperf === 5 && t.npc.survival < 120,
+        true,
+        t.npc.survival,
+        120,
+      )
+    ) {
       t.npc.survival += 1;
     }
     text(' ');
@@ -1229,19 +1409,41 @@ export default function p_TitleTraits() {
     text('  ');
     if (t.npc.dayblock === 34) {
       text(' ');
-      if (t.lossroll <= 1 && t.npc.ranged <= 89) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(t.npc, 'ranged', t.lossroll <= 1 && t.npc.ranged < 90, true, t.npc.ranged, 90)
+      ) {
         t.npc.ranged += 1;
       }
       text(' ');
-      if (t.lossroll === 2 && t.npc.melee <= 89) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(t.npc, 'melee', t.lossroll === 2 && t.npc.melee < 90, true, t.npc.melee, 90)
+      ) {
         t.npc.melee += 1;
       }
       text(' ');
-      if (t.lossroll === 3 && t.npc.maxstamina <= 89) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'maxstamina',
+          t.lossroll === 3 && t.npc.maxstamina <= 89,
+          true,
+          t.npc.maxstamina,
+          90,
+        )
+      ) {
         t.npc.maxstamina += 1;
       }
       text(' ');
-      if (t.lossroll === 1 && s.weatherroll >= 7 && t.npc.prest <= 99) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'prest',
+          t.lossroll === 1 && s.weatherroll >= 7 && t.npc.prest <= 99,
+          true,
+          t.npc.prest,
+          100,
+        )
+      ) {
         t.npc.prest += 1;
       }
       text('  ');
@@ -1546,7 +1748,16 @@ export default function p_TitleTraits() {
       text(' ');
       t.roll = random(1, 100);
       text(' ');
-      if (t.npc.likesadist <= 69 && t.roll <= s.corfester && t.npc.bondage <= 0) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'likesadist',
+          t.npc.likesadist <= 69 && t.roll <= s.corfester && t.npc.bondage <= 0,
+          t.npc.bondage <= 0,
+          t.npc.likesadist,
+          70,
+        )
+      ) {
         t.npc.likesadist += 1;
         s.corfester -= 2;
       }
@@ -1598,7 +1809,16 @@ export default function p_TitleTraits() {
       text(' ');
       t.roll = random(1, 100);
       text(' ');
-      if (t.npc.willpower <= 69 && t.roll <= s.freedomfester && t.npc.bondage <= 0) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'willpower',
+          t.npc.willpower <= 69 && t.roll <= s.freedomfester && t.npc.bondage <= 0,
+          t.npc.bondage <= 0,
+          t.npc.willpower,
+          70,
+        )
+      ) {
         t.npc.willpower += 1;
         s.freedomfester -= 1;
       }
@@ -1635,7 +1855,16 @@ export default function p_TitleTraits() {
         s.workfester -= 2;
       }
       text(' ');
-      if (t.npc.discipline <= 59 && t.roll <= s.workfester && t.npc.bondage <= 0) {
+      if (
+        setup.raanaTeenGrowthAttemptV1608(
+          t.npc,
+          'discipline',
+          t.npc.discipline <= 59 && t.roll <= s.workfester && t.npc.bondage <= 0,
+          t.npc.bondage <= 0,
+          t.npc.discipline,
+          60,
+        )
+      ) {
         t.npc.discipline += 1;
         s.workfester -= 2;
       }

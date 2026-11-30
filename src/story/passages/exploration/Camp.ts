@@ -331,7 +331,7 @@ export default function p_Camp() {
             text(' ');
             if (t.justcon !== true) {
               text(' ');
-              if (t.baltak !== true) {
+              if (t.baltak !== true && s.silkleafchecker === undefined) {
                 text(' ');
                 action(
                   'Break camp',
@@ -348,6 +348,15 @@ export default function p_Camp() {
                 link('break camp', 'M4Scaving', () => {
                   s.m4scaving = 20;
                   s.adpos = 9;
+                });
+                text(' ');
+              }
+              text(' ');
+              if (s.silkleafchecker === true) {
+                text(' ');
+                link('break camp', 'M4Scaving', () => {
+                  s.m4scaving = 38;
+                  s.adpos = 1;
                 });
                 text(' ');
               }

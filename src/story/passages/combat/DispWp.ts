@@ -236,6 +236,15 @@ export default function p_DispWp() {
     t.name = 'Power Katana';
     text(' ');
   }
+  if (t.slot === 'dualpowerkatana') {
+    text(' ');
+    t.damage = '55';
+    text(' ');
+    t.ap = true;
+    text(' ');
+    t.name = 'Dual Power Katana';
+    text(' ');
+  }
   if (t.slot === 'gsword') {
     text(' ');
     t.damage = '38';

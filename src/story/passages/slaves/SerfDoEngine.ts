@@ -2609,10 +2609,12 @@ export default function p_SerfDoEngine() {
           }
         }
         text(' ');
-        if (s.girlroll >= 4) {
+        if (s.girlroll === 4) {
+          text(' ');
           if (t.npc.age <= 15) {
             html(
-              "You catch your daughter out in the main corridor, where she's practicing doing cartwheels.  <br><br>",
+              " You catch your daughter out in the main corridor, where she's practicing doing cartwheels.  <br>" +
+                '<br>',
             );
             if (t.npc.dex <= 49) {
               text(" It’s a good workout session, even if she can't quite execute the moves properly. ");
@@ -2637,7 +2639,7 @@ export default function p_SerfDoEngine() {
           }
         }
         text(' ');
-        if (s.girlroll >= 4) {
+        if (s.girlroll >= 5) {
           if (t.npc.age <= 12) {
             text('Your young daughter is currently outside in the yard, doing a cute attempt at a workout session. ');
           } else {
@@ -2647,7 +2649,7 @@ export default function p_SerfDoEngine() {
         }
         text(' ');
       } else {
-        text(' ');
+        text('  ');
         if (s.girlroll <= 1) {
           text("You find your son in the basement, where he's going through some old stuff left by your brother. ");
           t.brotalk = true;

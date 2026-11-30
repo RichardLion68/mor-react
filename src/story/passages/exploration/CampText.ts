@@ -193,41 +193,24 @@ export default function p_CampText() {
   }
   text(' ');
   if (s.action3 === true && s.action3b !== true) {
-    html('  You decide to kill some time by just chilling in your camp. <br><br>');
+    text('  You decide to kill some time by just chilling in your camp. ');
+    if (s.camp === 0) {
+      html("<br><br> You've regained <strong>1 Stamina Point!</strong> ");
+      s.stampoints += 1;
+      text(' ');
+    }
+    text(' ');
     if (s.camp === 1) {
-      html(" You've regained <strong>2 Stamina Points!</strong> ");
+      html("<br><br> You've regained <strong>2 Stamina Points!</strong> ");
       s.stampoints += 2;
       text(' ');
     }
     text(' ');
     if (s.camp === 2) {
-      html(" You've regained <strong>4 Stamina Points</strong> and <strong>1 Health!</strong> ");
+      html("<br><br> You've regained <strong>4 Stamina Points</strong> and <strong>1 Health!</strong> ");
       s.stampoints += 4;
       text(' ');
       s.masterhealth += 1;
-      text(' ');
-    }
-    html('<br>');
-    for (t.campers of values(s.npc)) {
-      text(' ');
-      if (t.campers.dayblock === 999) {
-        text(' ');
-        if (s.camp === 1) {
-          html('<br>');
-          show(t.campers.girlname, '_campers.girlname');
-          html(' has regained <strong>2 Stamina points!</strong>');
-          t.campers.tempstamina += 2;
-        }
-        text(' ');
-        if (s.camp === 2) {
-          html('<br>');
-          show(t.campers.girlname, '_campers.girlname');
-          html(' has regained <strong>4 Stamina points</strong> and <strong>1 Health!</strong>');
-          t.campers.tempstamina += 4;
-          t.campers.health += 1;
-        }
-        text(' ');
-      }
       text(' ');
     }
     text(' ');
@@ -322,6 +305,36 @@ export default function p_CampText() {
         }
         text(' ');
       });
+      text(' ');
+    }
+    html('<br>');
+    for (t.campers of values(s.npc)) {
+      text(' ');
+      if (t.campers.dayblock === 999) {
+        text(' ');
+        if (s.camp === 0) {
+          html('<br>');
+          show(t.campers.girlname, '_campers.girlname');
+          html(' has regained <strong>1 Stamina point!</strong>');
+          t.campers.tempstamina += 1;
+        }
+        text(' ');
+        if (s.camp === 1) {
+          html('<br>');
+          show(t.campers.girlname, '_campers.girlname');
+          html(' has regained <strong>2 Stamina points!</strong>');
+          t.campers.tempstamina += 2;
+        }
+        text(' ');
+        if (s.camp === 2) {
+          html('<br>');
+          show(t.campers.girlname, '_campers.girlname');
+          html(' has regained <strong>4 Stamina points</strong> and <strong>1 Health!</strong>');
+          t.campers.tempstamina += 4;
+          t.campers.health += 1;
+        }
+        text(' ');
+      }
       text(' ');
     }
     text(' ');

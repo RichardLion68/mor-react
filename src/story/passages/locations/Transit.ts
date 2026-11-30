@@ -9,6 +9,7 @@ export default function p_Transit() {
       el('div', { class: 'row' }, () => {
         el('div', { class: 'story' }, () => {
           s.wopos = 97;
+          s.inside = true;
           if (s.ownbreaker === undefined) {
             s.ownbreaker = 0;
           }
@@ -228,8 +229,19 @@ export default function p_Transit() {
                     },
                   );
                 });
-                el('div', { class: 'resholder opac' }, () => {
-                  image(s.imgpath + 'Weapons/buttempty.png');
+                el('div', { class: 'resholder lighthover' }, () => {
+                  action(
+                    () => {
+                      html('<img src="Mods/HouseWars/Dual-Katana_slot.png">');
+                    },
+                    () => {
+                      text(' \t');
+                      goto('Transit');
+                      text(' \t');
+                      s.event = 186;
+                      text(' ');
+                    },
+                  );
                 });
                 el('div', { class: 'resholder lighthover' }, () => {
                   action(

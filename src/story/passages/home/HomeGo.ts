@@ -145,10 +145,7 @@ export default function p_HomeGo() {
         });
       },
     );
-    html(
-      '<div class="homebutt"></div><div class="homebutt"></div><div class="homebutt"></div>' +
-        '<div class="homebutt"></div>',
-    );
+    html('<div class="homebutt"></div><div class="homebutt"></div><div class="homebutt"></div>');
     if (s.diff !== 5) {
       text(' ');
       hovertip('Save game', () => {
@@ -216,12 +213,26 @@ export default function p_HomeGo() {
       text(' ');
       hovertip('Exit house', () => {
         el('div', { class: 'homebutt lighthover' }, () => {
-          imageLink(s.imgpath + 'Butt/out.png', 'Red', () => {
-            s.noclick = true;
-            s.dooropen1 = true;
-            s.comesfromhouse = true;
-            s.comesfromhouse2 = true;
-          });
+          if (setup.raanaNinaSkyguardDueV1640()) {
+            text(' ');
+            imageLink(s.imgpath + 'Butt/out.png', 'RaanaNinaSkyguardVisit', () => {
+              s.noclick = true;
+              s.dooropen1 = true;
+              s.comesfromhouse = true;
+              s.comesfromhouse2 = true;
+              s.raanaNinaSkyguardExitPending = true;
+            });
+            text(' ');
+          } else {
+            text(' ');
+            imageLink(s.imgpath + 'Butt/out.png', 'Red', () => {
+              s.noclick = true;
+              s.dooropen1 = true;
+              s.comesfromhouse = true;
+              s.comesfromhouse2 = true;
+            });
+            text(' ');
+          }
         });
       });
       text(' ');

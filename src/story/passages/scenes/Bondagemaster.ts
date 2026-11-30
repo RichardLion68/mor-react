@@ -156,6 +156,131 @@ export default function p_Bondagemaster() {
             );
             show(s.girlname, '$girlname');
             text('? ');
+            if (t.npc.status <= 3 || t.npc.likesadist >= 60 || t.npc.willpower <= 19) {
+              text(' ');
+              t.bruteok = true;
+              text(' ');
+            }
+            text('  ');
+            if (t.npc.status === 4) {
+              text(' ');
+              if (t.npc.likesadist >= 60 || t.npc.willpower <= 0) {
+                text(' ');
+                t.bruteok = true;
+                text(' ');
+                t.likebrute = true;
+                text(' ');
+              } else {
+                text(' ');
+                t.bruteok = false;
+                text(' ');
+              }
+              text(' ');
+            }
+            text(' ');
+            delete t.bruteok;
+            text(' ');
+            if (t.npc.likesadist >= 40 && t.npc.status <= 4) {
+              text(' ');
+              t.bruteok = true;
+              text(' ');
+              t.likebrute = true;
+              text(' ');
+            }
+            text(' ');
+            if (t.npc.likesadist >= 80 && t.npc.status >= 5) {
+              text(' ');
+              t.bruteok = true;
+              text(' ');
+              t.likebrute = true;
+              text(' ');
+            }
+            text(' ');
+            if (t.npc.status <= 3 && t.npc.willpower <= 19) {
+              text(' ');
+              t.bruteok = true;
+              text(' ');
+              t.likebrute = true;
+              text(' ');
+            }
+            text(' ');
+            if (t.npc.status <= 2) {
+              text(' ');
+              t.bruteok = true;
+              text(' ');
+            }
+            text(' ');
+            if (t.npc.girlid === 56) {
+              text(' ');
+              t.bruteok = true;
+              text(' ');
+            }
+            text(' ');
+            if (t.likebrute !== true && s.girlid !== 54) {
+              text(' ');
+              t.collectstr = s.masterstrength;
+              text('  ');
+              for (t.fohelp of values(s.npc)) {
+                text(' ');
+                delete t.blocked;
+                text('  ');
+                if (
+                  t.npc.girlid === 218 &&
+                  t.fohelp.likesadist <= 89 &&
+                  (t.fohelp.girlid === 23 || t.fohelp.girlid === 217)
+                ) {
+                  text(' ');
+                  t.blocked = true;
+                  text(' ');
+                }
+                text('  ');
+                if (t.npc.girlid === 1 && (t.fohelp.girlid === 214 || t.fohelp.girlid === 362)) {
+                  t.blocked = true;
+                }
+                text(' ');
+                if (t.npc.girlid === 42 && (t.fohelp.girlid === 214 || t.fohelp.girlid === 362)) {
+                  t.blocked = true;
+                }
+                text(' ');
+                if (
+                  t.fohelp.dayblock === 999 &&
+                  t.blocked !== true &&
+                  (t.fohelp.likesadist >= 60 ||
+                    t.fohelp.kind <= 29 ||
+                    t.fohelp.masterlove >= 90 ||
+                    t.fohelp.respect >= 30)
+                ) {
+                  text(' ');
+                  t.collectstr += t.fohelp.str;
+                  text(' ');
+                }
+                text(' ');
+              }
+              text('  ');
+              if (t.npc.str >= s.masterstrength && t.collectstr === s.masterstrength) {
+                delete t.bruteok;
+                t.toostrong = true;
+                html('<br><br><div class="red">PHYSICAL ACTIONS DISABLED!</div><br>');
+                show(t.girlname, '_girlname');
+                html(
+                  "'s <strong>STRENGTH</strong> is currently greater than yours. <br><br>" +
+                    ' Followers with Corruption 60+, Kindness below 30, Soulmate+ Affection, or Respect 30+ will however contribute their STRENGTH to your attempt. ',
+                );
+              } else if (t.npc.str < t.collectstr && t.npc.str >= s.masterstrength) {
+                html('<br><br>');
+                el('strong', {}, () => {
+                  show(t.girlname, '_girlname');
+                  text(' is physically stronger than you!');
+                });
+                html(
+                  '<br><br>' +
+                    ' Fortunately, some of your Followers are willing to help, contributing their STRENGTH to any <em>' +
+                    'Physical</em> attempts. ',
+                );
+              }
+              text(' ');
+            }
+            text(' ');
             if (s.girlid === 54 && s.rheatalk1 === 0) {
               html('<br><br><strong>Rhea:</strong> ');
               el('em', {}, () => {
@@ -284,45 +409,77 @@ export default function p_Bondagemaster() {
             s.dildoing === undefined &&
             s.adildoing === undefined &&
             s.hooking !== 1 &&
-            s.owndildo >= 1 &&
-            s.bondage !== 3
+            s.bondage !== 3 &&
+            (s.owndildo >= 1 || s.ownelstim >= 1)
           ) {
             t.nodef = true;
-            el('div', { class: 'storybottom' }, () => {
-              html('<div class="padd10left"> <center><strong>DILDO SIZE</strong></center></div><br>');
-              el('div', { class: 'padd10left' }, () => {
-                el('div', { class: 'padd80left' }, () => {
-                  el('div', { class: 'row' }, () => {
-                    el('div', { class: 'ulsmall' }, () => {
-                      if (s.activedildo !== 1) {
-                        link('SMall', 'Bondagemaster', () => {
-                          s.activedildo = 1;
-                        });
-                      } else {
-                        html('<p class="ulsmallselect">small</p>');
-                      }
+            el('div', { class: 'storybottom padd80left padd80right' }, () => {
+              if (s.owndildo >= 1) {
+                html('<center><strong>DILDO SIZE</strong></center>');
+                el('div', { class: 'row ulsmall' }, () => {
+                  if (s.activedildo !== 1) {
+                    link('Small', 'Bondagemaster', () => {
+                      s.activedildo = 1;
                     });
-                    el('div', { class: 'padd30left ulsmall' }, () => {
-                      if (s.activedildo !== 2) {
-                        link('medium', 'Bondagemaster', () => {
-                          s.activedildo = 2;
-                        });
-                      } else {
-                        html('<p class="ulsmallselect">medium</p>');
-                      }
+                  } else {
+                    html('<p class="ulsmallselect">small</p>');
+                  }
+                  text(' ');
+                  if (s.activedildo !== 2) {
+                    link('medium', 'Bondagemaster', () => {
+                      s.activedildo = 2;
                     });
-                    el('div', { class: 'padd30left ulsmall' }, () => {
-                      if (s.activedildo !== 3) {
-                        link('massive', 'Bondagemaster', () => {
-                          s.activedildo = 3;
-                        });
-                      } else {
-                        html('<p class="ulsmallselect">massive</p>');
-                      }
+                  } else {
+                    html('<p class="ulsmallselect">medium</p>');
+                  }
+                  text(' ');
+                  if (s.activedildo !== 3) {
+                    link('massive', 'Bondagemaster', () => {
+                      s.activedildo = 3;
                     });
-                  });
+                  } else {
+                    html('<p class="ulsmallselect">massive</p>');
+                  }
                 });
-              });
+                html('<br>');
+              }
+              text('  ');
+              if (t.npc.elstimmed >= 1) {
+                html('<center><strong>ENS MODULE</strong></center>');
+                el('div', { class: 'row ulvsmall' }, () => {
+                  if (t.npc.elstimmed !== 1) {
+                    link('stim-1', 'Bondagemaster', () => {
+                      s.elstim = 1;
+                    });
+                  } else {
+                    html('<p class="ulvsmallselect">stim-1</p>');
+                  }
+                  text(' ');
+                  if (t.npc.elstimmed !== 2) {
+                    link('stim-2', 'Bondagemaster', () => {
+                      s.elstim = 2;
+                    });
+                  } else {
+                    html('<p class="ulvsmallselect">stim-2</p>');
+                  }
+                  text(' ');
+                  if (t.npc.elstimmed !== 3) {
+                    link('stim-3', 'Bondagemaster', () => {
+                      s.elstim = 3;
+                    });
+                  } else {
+                    html('<p class="ulvsmallselect">stim-3</p>');
+                  }
+                  text(' ');
+                  if (t.npc.elstimmed !== 4) {
+                    link('stim-4', 'Bondagemaster', () => {
+                      s.elstim = 4;
+                    });
+                  } else {
+                    html('<p class="ulvsmallselect">stim-4</p>');
+                  }
+                });
+              }
             });
           }
           text(' ');
@@ -407,59 +564,7 @@ export default function p_Bondagemaster() {
             text(' ');
             if (s.bondage <= 0 && s.bondready !== 1 && s.bondready !== 2) {
               text(' ');
-              if (t.npc.status <= 3 || t.npc.likesadist >= 60 || t.npc.willpower <= 19) {
-                text(' ');
-                t.bruteok = true;
-                text(' ');
-              }
-              text(' ');
-              if (t.npc.status === 4) {
-                text(' ');
-                if (t.npc.likesadist >= 60 || t.npc.willpower <= 0) {
-                  text(' ');
-                  t.bruteok = true;
-                  text(' ');
-                } else {
-                  text(' ');
-                  t.bruteok = false;
-                  text(' ');
-                }
-                text(' ');
-              }
-              text('  ');
-              delete t.bruteok;
-              text(' ');
-              if (t.npc.likesadist >= 40 && t.npc.status <= 4) {
-                text(' ');
-                t.bruteok = true;
-                text(' ');
-              }
-              text(' ');
-              if (t.npc.likesadist >= 80 && t.npc.status >= 5) {
-                text(' ');
-                t.bruteok = true;
-                text(' ');
-              }
-              text(' ');
-              if (t.npc.status <= 3 && t.npc.willpower <= 19) {
-                text(' ');
-                t.bruteok = true;
-                text(' ');
-              }
-              text(' ');
-              if (t.npc.status <= 2) {
-                text(' ');
-                t.bruteok = true;
-                text(' ');
-              }
-              text(' ');
-              if (t.npc.girlid === 56) {
-                text(' ');
-                t.bruteok = true;
-                text(' ');
-              }
-              text(' ');
-              if (t.bruteok === true) {
+              if (t.bruteok === true && t.toostrong === undefined) {
                 text(' ');
                 link('Physical', 'Bondagemaster', () => {
                   s.offcloth = 1;
@@ -704,10 +809,37 @@ export default function p_Bondagemaster() {
                         s.hooking = 1;
                       });
                     } else {
-                      link('remove hook', 'Bondagemaster', () => {
-                        s.hooking = 1;
-                      });
+                      if (t.npc.elstimmed === undefined || t.npc.elstimmed === 0) {
+                        link('remove hook', 'Bondagemaster', () => {
+                          s.hooking = 1;
+                        });
+                      } else {
+                        html('<p class="usedpass">remove hook</p>');
+                      }
                     }
+                    text(' ');
+                  }
+                  text(' ');
+                  if (
+                    s.analhook === true &&
+                    s.ownelstim >= 1 &&
+                    (t.npc.elstimmed === undefined || t.npc.elstimmed === 0)
+                  ) {
+                    text(' ');
+                    link('ENS Module', 'Bondagemaster', () => {
+                      s.elstim = 99;
+                      t.npc.elstimmed = 1;
+                    });
+                    text(' ');
+                  }
+                  text(' ');
+                  if (t.npc.elstimmed >= 1) {
+                    text(' ');
+                    link('ENS Module (remove)', 'Bondagemaster', () => {
+                      t.npc.elstimmed = 0;
+                      s.equip = true;
+                      s.elstim = 0;
+                    });
                     text(' ');
                   }
                   text(' ');
@@ -742,7 +874,7 @@ export default function p_Bondagemaster() {
                     });
                     text(' ');
                   }
-                  text('  ');
+                  text(' ');
                 }
                 text(' ');
                 if (t.big !== true) {
@@ -957,6 +1089,7 @@ export default function p_Bondagemaster() {
                   s.uncheck = true;
                   s.groperound = 0;
                   s.bdsmfree = s.bondage;
+                  s.checkelstimmed = true;
                 });
               }
               text(' ');

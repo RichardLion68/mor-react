@@ -21,6 +21,12 @@ export default function p_OccultSkill() {
       t.eff = 6;
     }
     text(' ');
+    if (s.mcsynth >= 70) {
+      t.cost *= 3;
+    } else if (s.mcsynth >= 40) {
+      t.cost *= 2;
+    }
+    text(' ');
   }
   if (t.aff === true) {
     text(' ');
@@ -39,6 +45,12 @@ export default function p_OccultSkill() {
       t.eff2 = 25;
     }
     text(' ');
+    if (s.mcsynth >= 70) {
+      t.cost2 *= 3;
+    } else if (s.mcsynth >= 40) {
+      t.cost2 *= 2;
+    }
+    text(' ');
   }
   if (t.combaty === true) {
     text(' ');
@@ -55,6 +67,12 @@ export default function p_OccultSkill() {
     if (s.occult >= 75) {
       t.hpcost = 1;
       t.mchp = 125;
+    }
+    text(' ');
+    if (s.mcsynth >= 70) {
+      t.hpcost *= 3;
+    } else if (s.mcsynth >= 40) {
+      t.hpcost *= 2;
     }
     text(' ');
   }

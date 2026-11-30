@@ -1,5 +1,5 @@
 // Migrated from Twine passage "Golden" (tags: no-transition gray).
-import { action, el, goto, html, image, include, link, random, s, show, t, text } from '../../api';
+import { action, el, goto, html, image, include, link, random, s, setup, show, t, text } from '../../api';
 
 export const meta = { name: 'Golden', tags: ['no-transition', 'gray'] };
 
@@ -653,7 +653,11 @@ export default function p_Golden() {
                     el('div', { class: 'row' }, () => {
                       el('div', { class: 'troopboxb scale50' }, () => {
                         t.call = 1;
+                        t.raanaLaraCallPicOwner = setup.raanaLaraOwnerV1691(s.npc, s.girlid, s.girlname);
+                        t.raanaLaraCallPicOwner = setup.raanaLaraOwnerV1691(s.npc, s.avIn_girlid, s.avIn_girlname);
                         include('CallPic');
+                        delete t.raanaLaraCallPicOwner;
+                        delete t.raanaLaraCallPicOwner;
                       });
                       el('div', { class: 'troopbox2 tex12px' }, () => {
                         html('<strong>HAPPINESS</strong><br>');

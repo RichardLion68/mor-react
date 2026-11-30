@@ -259,7 +259,7 @@ export default function p_Armor() {
         });
       } else {
         text(' ');
-        if (t.nocraft !== true && s.tech >= 50 && s.wegasoak < 42 && s.ownlab >= 1) {
+        if (t.nocraft !== true && s.tech >= 50 && s.wegasoak <= 42 && s.ownlab >= 1) {
           el('div', { class: 'lighthover' }, () => {
             imageLink(s.imgpath + '/Stuff/wegabuttr.png', 'CraftingStation', () => {
               s.what = 32;

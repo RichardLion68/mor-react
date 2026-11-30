@@ -74,6 +74,86 @@ export default function p_ShowReport() {
       });
     });
     html('<hr>');
+    t.writeHeader = true;
+    if (s.relats) {
+      text(' ');
+      for (t.relat of values(s.relats)) {
+        text('   ');
+        if (t.relat) {
+          text('     ');
+          if (t.writeHeader === true) {
+            html('<br><center><h3>RELATIONSHIPS</h3></center><hr>');
+            t.writeHeader = false;
+          }
+          el('center', {}, () => {
+            show(t.relat, '_relat');
+            html('<br>');
+          });
+        }
+        text(' ');
+      }
+      text(' ');
+    }
+    text(' ');
+    t.writeHeader = true;
+    text(' ');
+    t.bevents = 0;
+    text(' ');
+    for (t.birthday of values(t.report)) {
+      text(' ');
+      if (t.birthday.state >= 1) {
+        text(' ');
+        if (t.birthday.revitaluses === undefined) {
+          text(' ');
+          t.bdays = t.birthday.agedays;
+          text(' ');
+        } else if (t.birthday.revitaluses >= 0) {
+          text(' ');
+          t.bdays = t.birthday.realagedays;
+          text(' ');
+        }
+        text(' ');
+        t.bi = 365;
+        t.bi -= t.bdays;
+        text(' ');
+        if ((t.bdays >= 360 && t.bdays <= 364) || t.bdays === 0) {
+          text(' ');
+          if (t.writeHeader === true) {
+            html('<br><center><h3>BIRTHDAYS</h3></center><hr>');
+          }
+          text(' ');
+          t.writeHeader = false;
+          text(' ');
+          if (t.bdays === 0) {
+            el('center', {}, () => {
+              el('strong', {}, () => {
+                show(t.birthday.girlname, '_birthday.girlname');
+                text(' birthday is today!');
+              });
+              html('<br>');
+            });
+          } else {
+            el('center', {}, () => {
+              el('strong', {}, () => {
+                show(t.birthday.girlname, '_birthday.girlname');
+                text(' (');
+                show(t.bi, '_bi');
+                text(' day');
+                if (t.bi !== 1) {
+                  text('s');
+                }
+                text(' left)!');
+              });
+              html('<br>');
+            });
+          }
+          text(' ');
+        }
+        text(' ');
+      }
+      text(' ');
+    }
+    text(' ');
     loop(values(t.report), (v) => {
       t.chs = v;
       text('     ');
@@ -316,87 +396,6 @@ export default function p_ShowReport() {
       }
       text('    ');
     });
-    text(' ');
-    t.writeHeader = true;
-    text(' ');
-    t.bevents = 0;
-    text(' ');
-    for (t.birthday of values(t.report)) {
-      text(' ');
-      if (t.birthday.state >= 1) {
-        text(' ');
-        if (t.birthday.revitaluses === undefined) {
-          text(' ');
-          t.bdays = t.birthday.agedays;
-          text(' ');
-        } else if (t.birthday.revitaluses >= 0) {
-          text(' ');
-          t.bdays = t.birthday.realagedays;
-          text(' ');
-        }
-        text(' ');
-        t.bi = 365;
-        t.bi -= t.bdays;
-        text(' ');
-        if ((t.bdays >= 360 && t.bdays <= 364) || t.bdays === 0) {
-          text(' ');
-          if (t.writeHeader === true) {
-            html('<br><center><h3>BIRTHDAYS</h3></center><hr>');
-          }
-          text(' ');
-          t.writeHeader = false;
-          text(' ');
-          if (t.bdays === 0) {
-            el('center', {}, () => {
-              el('strong', {}, () => {
-                show(t.birthday.girlname, '_birthday.girlname');
-                text(' birthday is today!');
-              });
-              html('<br>');
-            });
-          } else {
-            el('center', {}, () => {
-              el('strong', {}, () => {
-                show(t.birthday.girlname, '_birthday.girlname');
-                text(' (');
-                show(t.bi, '_bi');
-                text(' day');
-                if (t.bi !== 1) {
-                  text('s');
-                }
-                text(' left)!');
-              });
-              html('<br>');
-            });
-          }
-          text(' ');
-        }
-        text(' ');
-      }
-      text(' ');
-    }
-    text(' ');
-    t.writeHeader = true;
-    text(' ');
-    if (s.relats) {
-      text(' ');
-      for (t.relat of values(s.relats)) {
-        text('   ');
-        if (t.relat) {
-          text('     ');
-          if (t.writeHeader === true) {
-            html('<br><center><h3>RELATIONSHIPS</h3></center><hr>');
-            t.writeHeader = false;
-          }
-          el('center', {}, () => {
-            show(t.relat, '_relat');
-            html('<br>');
-          });
-        }
-        text(' ');
-      }
-      text(' ');
-    }
     delete s.report_npc;
     if (s.superior) {
       text(' ');

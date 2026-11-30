@@ -30,10 +30,13 @@ export default function p_SlaveSlot1() {
     html('<div class="combattex"><br><br><br><br></div>');
     el('div', { class: 'cpic' }, () => {
       t.ko = true;
+      t.cposi = 1;
       t.sloty = s.cslot1;
       t.girlid = s.cs1_girlid;
       t.age = s.cs1_age;
       t.sex = s.cs1_sex;
+      t.show1 = s.cs1_mweapon;
+      t.show3 = s.cs1_armor;
       t.trans = s.cs1_transformed;
       t.curhp = s.cs1_health;
       include('FoPic');

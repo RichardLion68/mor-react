@@ -3,6 +3,7 @@ import {
   Save,
   StateApi,
   action,
+  capture,
   el,
   goto,
   hovertip,
@@ -19,6 +20,7 @@ import {
   show,
   t,
   text,
+  values,
 } from '../../api';
 import { date } from '../../widgets';
 
@@ -28,6 +30,7 @@ export default function p_Autosave2() {
   el('div', { id: 'borderwrapem' }, () => {
     el('div', { id: 'wrapper' }, () => {
       s.noshow = true;
+      setup.raanaTitanReportLifecycleV1687();
       t.events = 0;
       if (s.nathen === true) {
         text(' ');
@@ -173,28 +176,132 @@ export default function p_Autosave2() {
             });
           });
           el('div', { class: 'padd20right' }, () => {
-            t.callplace = 0;
-            include('RandomEngine');
-            text(' ');
-            t.callplace = 66;
-            text(' ');
-            include('RandomEngine');
-            text(' ');
-            if (t.events === 0) {
-              el('div', { class: 'center tex18px padd40left' }, () => {
-                if (s.comesfromcamp === true) {
-                  html(' <em><strong>Nothing special happened in your camp tonight!</strong></em> ');
+            el('style', {}, () => {
+              text(
+                '.raana-domestic-events-scroll{width:calc(100% + 90px);max-height:600px;overflow-y:auto;overflow-x:hidden;padding-right:10px;box-sizing:border-box}.raana-street-crime-event img{width:450px;max-width:100%;height:auto}',
+              );
+            });
+            el('div', { class: 'raana-domestic-events-scroll' }, () => {
+              t.callplace = 0;
+              include('RandomEngine');
+              text(' ');
+              t.callplace = 66;
+              text(' ');
+              include('RandomEngine');
+              text('  ');
+              if (s.raanaHeirEventV16143 !== undefined) {
+                t.events += 1;
+                t.critevent = true;
+                t.nobutts = true;
+                t.nocont = true;
+                el('div', { class: 'center padd20right' }, () => {
+                  html('<div class="headsign">A Profitable Investment</div> Your heir, ');
+                  print(s.raanaHeirEventV16143.name);
+                  text(
+                    ', has taken the initiative and made a particularly profitable investment on behalf of your House. ',
+                  );
+                  print(s.raanaHeirEventV16143.name);
+                  html(
+                    ' now reports the success to you and suggests using the profits to strengthen your ties with another House. <br>' +
+                      '<br>',
+                  );
+                  if (s.raanaHeirEventV16143.open !== true) {
+                    el('div', { class: 'enbutt2' }, () => {
+                      action('Resolve!', () => {
+                        s.raanaHeirEventV16143.open = true;
+                        goto('Autosave2');
+                      });
+                    });
+                  } else {
+                    html(' <strong>Which House would you like to favor?</strong><br><br>');
+                    for (t.raanaHeirChoice of values(setup.raanaHeirFactionsV16143())) {
+                      text(' ');
+                      capture(['raanaHeirChoice'], () => {
+                        action(
+                          () => show(t.raanaHeirChoice.name),
+                          () => {
+                            setup.raanaHeirResolveV16143(t.raanaHeirChoice.key);
+                            goto('Autosave2');
+                          },
+                        );
+                      });
+                      html(' (+1 Standing, +5 Loyalty)<br>');
+                    }
+                    text(' ');
+                  }
+                });
+                html('<br>');
+              }
+              text(' ');
+              if (
+                s.raanaStreetReportDay === s.days &&
+                s.raanaStreetCaught !== undefined &&
+                s.raanaStreetCaught.length > 0
+              ) {
+                text(' ');
+                for (t.streetCaught of values(s.raanaStreetCaught)) {
+                  el('div', { class: 'raana-street-crime-event center padd20right' }, () => {
+                    html('<img src="Mods/HouseWars/Street_crim.png"><br><br>');
+                    el('span', { class: 'red' }, () => {
+                      el('strong', {}, () => {
+                        show(t.streetCaught.name, '_streetCaught.name');
+                        text(' was caught committing street crimes! (STR -1, DEX -1, STM -1)');
+                      });
+                    });
+                    html(
+                      '<br><br>Your Household lost <strong>500 Influence</strong> and paid a <strong>$2,500 fine</strong>. ',
+                    );
+                  });
+                  html('<br>');
                 }
                 text(' ');
-                if (s.comesfromcamp !== true && s.tavernroom >= 1) {
-                  html(' <em><strong>Nothing special happened at the tavern tonight!</strong></em> ');
-                }
+              }
+              text(' ');
+              if (
+                s.comesfromcamp !== true &&
+                s.tavernroom === undefined &&
+                setup.raanaLaraPurchasePendingV16130(StateApi.variables)
+              ) {
                 text(' ');
-                if (s.comesfromcamp !== true && s.tavernroom === undefined) {
-                  html(' <em><strong>Nothing special happened in your household today!</strong></em> ');
-                }
-              });
-            }
+                include('RaanaLaraPurchaseV16130');
+                text(' ');
+                t.events += 1;
+                text(' ');
+              }
+              text('  ');
+              if (setup.raanaLaraQuestHintV1696()) {
+                setup.raanaLaraQuestShowHintV1696();
+                html(
+                  '<br><strong>Lara:</strong> <em>' +
+                    "I've heard there are creatures worth hunting in Blackfang Valley. Something more challenging than the usual pathetic bandits we keep killing. That is, if you have the courage.</em>" +
+                    '<br><br>',
+                );
+              }
+              text(' ');
+              if (
+                t.events === 0 &&
+                !(
+                  s.raanaStreetReportDay === s.days &&
+                  s.raanaStreetCaught !== undefined &&
+                  s.raanaStreetCaught.length > 0
+                ) &&
+                !setup.raanaLaraQuestHintV1696()
+              ) {
+                el('div', { class: 'center tex18px padd40left' }, () => {
+                  if (s.comesfromcamp === true) {
+                    html(' <em><strong>Nothing special happened in your camp tonight!</strong></em> ');
+                  }
+                  text(' ');
+                  if (s.comesfromcamp !== true && s.tavernroom >= 1) {
+                    html(' <em><strong>Nothing special happened at the tavern tonight!</strong></em> ');
+                  }
+                  text(' ');
+                  if (s.comesfromcamp !== true && s.tavernroom === undefined) {
+                    html(' <em><strong>Nothing special happened in your household today!</strong></em> ');
+                  }
+                });
+              }
+            });
             el('div', { class: 'endbutthold' }, () => {
               if (s.esc1 !== 1 && s.esc2 !== 1 && s.esc3 !== 1 && s.esc4 !== 1 && t.deathpro !== true) {
                 html('<br>');
@@ -403,11 +510,21 @@ export default function p_Autosave2() {
                           }
                           text(' ');
                           s.action8b = false;
+                          text('  ');
+                          t.raanaDeferredPoliticalRoll = setup.raanaGlobalEventAdvance();
                           text(' ');
-                          s.pollroll = random(1, 130);
-                          text(' ');
-                          if (s.diff >= 3) {
-                            s.pollroll += 2;
+                          if (t.raanaDeferredPoliticalRoll === null) {
+                            text(' ');
+                            s.pollroll = random(1, 130);
+                            text(' ');
+                            if (s.diff >= 3) {
+                              s.pollroll += 2;
+                            }
+                            text(' ');
+                          } else {
+                            text(' ');
+                            s.pollroll = t.raanaDeferredPoliticalRoll;
+                            text(' ');
                           }
                           text(' ');
                           if (s.respro === 3) {
@@ -617,7 +734,14 @@ export default function p_Autosave2() {
             t.vadf4 = s.quest_dengi;
             delete t.callplace;
             t.callplace2 = 1;
-            include('EventStories');
+            el('style', {}, () => {
+              text(
+                ' .raana-political-events-scroll-v1667 {     max-height: 600px;     overflow-y: auto;     overflow-x: hidden;     padding-right: 10px;     box-sizing: border-box;     scrollbar-gutter: stable; } ',
+              );
+            });
+            el('div', { class: 'raana-political-events-scroll-v1667' }, () => {
+              include('EventStories');
+            });
           });
         });
         delete s.goweather;

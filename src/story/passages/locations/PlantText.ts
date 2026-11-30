@@ -867,9 +867,102 @@ export default function p_PlantText() {
         if (s.action === 3) {
           text(' ');
           if (s.descroll2 === 1) {
-            text(
-              " The foreman directs you to the long assembly line in the middle of the factory hall. Right now, he's assigned a team of workers that are busy packaging candy that's off to the market in a couple of hours. It's strictly forbidden to taste the sweets!",
-            );
+            text(' ');
+            if (s.weatherroll >= 7) {
+              text(
+                "The foreman assigns you to a special room where workers are busy assembling expensive bicycles that'll be sent off to the more fashionable parts of Ikaanos once they're done. ",
+              );
+              t.ran = random(1, 15);
+              html('<br><br><strong>Co-worker:</strong> ');
+              el('em', {}, () => {
+                text(' ');
+                if (t.ran === 1) {
+                  text("My daughter want's one of these. Family can't come up with one K though. Expensive stuff.");
+                }
+                text(' ');
+                if (t.ran === 2) {
+                  text(
+                    "(Faint laugh) I wonder how many em-girls are gonna rub their young pussies against these metal bars. Makes me hard thinkin' about it.",
+                  );
+                }
+                text(' ');
+                if (t.ran === 3) {
+                  text("Alright. Boss wants at least three of em' done for today.");
+                }
+                text(' ');
+                if (t.ran === 4) {
+                  text(
+                    ' I rode one of those machines through Westside once. Fell off so many times I swear I broke more bones than there are houses in these here district! ',
+                  );
+                }
+                text(' ');
+                if (t.ran === 5) {
+                  text(
+                    "I still don't understand why anyone would ride a machine that falls over the moment you stop moving. That's just bad engineering, if you ask me!",
+                  );
+                }
+                text(' ');
+                if (t.ran === 6) {
+                  text(
+                    "My brother bought one of these contraptions last year. Saved up eight hundred raanic dollars for it. Rode it straight into a ditch and hasn't touched the damn thing since. Now his wife uses it to hang laundry.",
+                  );
+                }
+                text(' ');
+                if (t.ran === 7) {
+                  text(
+                    "You know what these things need? Another wheel! Three wheels and you wouldn't have to worry about falling over all the bloody time.",
+                  );
+                }
+                text(' ');
+                if (t.ran === 8) {
+                  text(
+                    "Some rich fella from Crystal Heights ordered one with a golden frame a couple of years ago. GOLD! Would you believe it? But it's the Moon-honest truth.",
+                  );
+                }
+                text(' ');
+                if (t.ran === 9) {
+                  text("Alright, got a huge order today folks. Five of them before the end of the shift. Let's go!");
+                }
+                text(' ');
+                if (t.ran === 10) {
+                  text(
+                    'My grandfather used to ride one of these every day until he turned ninety. Then he died falling down the stairs. Never had a single bicycle accident though.',
+                  );
+                }
+                text(' ');
+                if (t.ran === 11) {
+                  text("I heard repairing these wheels'll cost you more than the actual bike, each freaking year.");
+                }
+                text(' ');
+                if (t.ran === 12) {
+                  text(
+                    "I once tried riding one after drinking half a bottle of Crow's End moonshine. Woke up in a pigsty with a broken nose and no trousers. Bicycle was fine, though.",
+                  );
+                }
+                text(' ');
+                if (t.ran === 13) {
+                  text(
+                    'These machines were invented 600 years ago, you know. (Laughs) And here we are, still trying to figure out how to stop the damn chains from falling off.',
+                  );
+                }
+                text(' ');
+                if (t.ran === 14) {
+                  text("The boss wants us to make them faster. Three a'day ain't enough.");
+                }
+                text(' ');
+                if (t.ran === 15) {
+                  text(
+                    "A nobleman once asked the foreman if we could install a drinks holder on his bicycle. Fore's told him we could, but drinking champagne while pedaling through Ikaanos might not end well. He ordered two holders the damn bastard. It's a true story, I swear.",
+                  );
+                }
+                text(' ');
+              });
+              text(' ');
+            } else {
+              text(
+                "The foreman directs you to the long assembly line in the middle of the factory hall. Right now, he's assigned a team of workers that are busy packaging candy that's off to the market in a couple of hours. It's strictly forbidden to taste the sweets!",
+              );
+            }
           }
           text(' ');
           if (s.descroll2 === 2) {
@@ -1349,7 +1442,7 @@ export default function p_PlantText() {
       text(' ');
       s.action5 = true;
       text(' ');
-      s.skillroll = random(1, 180);
+      s.skillroll = random(1, 100);
       text(' ');
       s.descroll3 = random(1, 4);
       text(' ');
@@ -1358,6 +1451,10 @@ export default function p_PlantText() {
       s.chance = s.manipulate;
       text(' ');
       s.chance += s.mastercharm;
+      text(' ');
+      s.chance /= 2;
+      text(' ');
+      s.chance = Math.round(s.chance);
       text(' ');
       s.chance -= s.skillroll;
       text(' ');
@@ -1377,7 +1474,7 @@ export default function p_PlantText() {
         s.chance += 15;
       }
       text(' ');
-      if (s.credit >= 300) {
+      if (s.credit >= 500) {
         s.chance += 15;
       }
       text(' ');

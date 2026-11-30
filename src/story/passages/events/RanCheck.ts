@@ -5,12 +5,10 @@ export const meta = { name: 'RanCheck', tags: ['nobr'] };
 
 export default function p_RanCheck() {
   include('PicCheck');
-  t.testres = t.respic;
   if (t.girlid >= 18 && t.girlid !== 42 && t.girlid !== 45 && t.girlid !== 52 && t.girlid !== 56) {
     text(' ');
     if (
-      t.girlid <= 140 ||
-      t.girlid === 154 ||
+      t.girlid <= 161 ||
       t.girlid === 168 ||
       t.girlid === 170 ||
       t.girlid === 179 ||
@@ -25,8 +23,6 @@ export default function p_RanCheck() {
     ) {
       text(' ');
       t.respic = 1;
-      text(' ');
-      t.whois = t.girlid;
       text('  ');
       if (s.state === 0) {
         text(' ');

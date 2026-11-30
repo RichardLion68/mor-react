@@ -510,7 +510,16 @@ export default function p_Events66() {
         text(' ');
         s.event66roll = random(1, 5);
         text(' ');
-        if (s.event66roll === 1) {
+        if (
+          setup.raanaTeenGrowthAttemptV1608(
+            t.domnpc,
+            'willpower',
+            s.event66roll === 1,
+            true,
+            t.domnpc.willpower,
+            1000000,
+          )
+        ) {
           t.domnpc.willpower += 1;
         }
         text(' ');
@@ -522,15 +531,33 @@ export default function p_Events66() {
           t.domnpc.happiness += 5;
         }
         text(' ');
-        if (s.event66roll === 4) {
+        if (setup.raanaTeenGrowthAttemptV1608(t.domnpc, 'aca', s.event66roll === 4, true, t.domnpc.aca, 1000000)) {
           t.domnpc.aca += 1;
         }
         text(' ');
-        if (s.event66roll === 5 && t.domnpc.sex === 0) {
+        if (
+          setup.raanaTeenGrowthAttemptV1608(
+            t.domnpc,
+            'lesbian',
+            s.event66roll === 5 && t.domnpc.sex === 0,
+            t.domnpc.sex === 0,
+            t.domnpc.lesbian,
+            1000000,
+          )
+        ) {
           t.domnpc.lesbian += 1;
         }
         text(' ');
-        if (s.event66roll === 5 && t.domnpc.sex === 1) {
+        if (
+          setup.raanaTeenGrowthAttemptV1608(
+            t.domnpc,
+            'str',
+            s.event66roll === 5 && t.domnpc.sex === 1,
+            t.domnpc.sex === 1,
+            t.domnpc.str,
+            1000000,
+          )
+        ) {
           t.domnpc.str += 1;
         }
         text(' ');
@@ -649,7 +676,7 @@ export default function p_Events66() {
       }
       text(' ');
       if (s.event66roll === 4) {
-        text('"The White\'s", a bacterial infection.');
+        text('"The Whites", a bacterial infection.');
       }
       text(' ');
       if (s.event66roll === 5) {
@@ -735,7 +762,16 @@ export default function p_Events66() {
         text(' ');
         s.event66roll = random(1, 4);
         text(' ');
-        if (s.event66roll === 1) {
+        if (
+          setup.raanaTeenGrowthAttemptV1608(
+            t.domnpc,
+            'willpower',
+            s.event66roll === 1,
+            true,
+            t.domnpc.willpower,
+            1000000,
+          )
+        ) {
           text(' ');
           t.domnpc.discipline -= 1;
           text(' ');
@@ -868,7 +904,7 @@ export default function p_Events66() {
         text(' ');
         s.event66done = 1;
         text(' ');
-        if (s.event66roll === 1) {
+        if (setup.raanaTeenGrowthAttemptV1608(t.domnpc, 'int', s.event66roll === 1, true, t.domnpc.int, 1000000)) {
           text(' ');
           t.domnpc.int += 1;
           text(' ');
@@ -884,12 +920,12 @@ export default function p_Events66() {
           text(' ');
         }
         text(' ');
-        if (s.event66roll === 4) {
+        if (setup.raanaTeenGrowthAttemptV1608(t.domnpc, 'per', s.event66roll === 4, true, t.domnpc.per, 1000000)) {
           t.domnpc.per += 1;
           text(' ');
         }
         text(' ');
-        if (s.event66roll === 5) {
+        if (setup.raanaTeenGrowthAttemptV1608(t.domnpc, 'tech', s.event66roll === 5, true, t.domnpc.tech, 1000000)) {
           text(' ');
           t.domnpc.tech += 1;
           text(' ');
@@ -1086,7 +1122,16 @@ export default function p_Events66() {
           t.domnpc.likesadist -= 1;
         }
         text(' ');
-        if (s.event66roll >= 4) {
+        if (
+          setup.raanaTeenGrowthAttemptV1608(
+            t.domnpc,
+            'likesadist',
+            s.event66roll >= 4,
+            true,
+            t.domnpc.likesadist,
+            1000000,
+          )
+        ) {
           t.domnpc.likesadist += 1;
         }
         text(' ');
@@ -1160,7 +1205,7 @@ export default function p_Events66() {
         text(' Earlier today, you caught ');
         show(t.domnpc.girlname, '_domnpc.girlname');
         html(
-          " giving away some of your household's hard-earned gold to a group of starving urchins. <br><br>" +
+          " giving away some of your household's hard-earned gold to a group of starving urchins.  <br><br>" +
             '<strong>60 dollars removed from Inventory!</strong> ',
         );
       }
@@ -1174,20 +1219,44 @@ export default function p_Events66() {
         } else {
           text('his');
         }
-        html(' generosity.  <br><br>');
+        text(' generosity');
+        if (t.domnpc.kind <= 39) {
+          text(' - although you suspect ');
+          if (t.domnpc.sex === 0) {
+            text('she');
+          } else {
+            text('he');
+          }
+          text(' had other reasons than kindness for giving the money away');
+        }
+        html('.  <br><br>');
         if (t.domnpc.sex === 0) {
           text('Her');
         } else {
           text('His');
         }
-        html(' <strong>Kindness (+1)</strong> and <strong>Happiness (+2)</strong> have increased! ');
+        text(' ');
+        if (t.domnpc.kindness >= 40) {
+          html('<strong>Kindness (+1)</strong> and <strong>Happiness (+2)</strong> have increased');
+        } else {
+          html('<strong>WILLPOWER (+2)</strong> has increased');
+        }
+        text('! ');
         if (s.event66bdone !== 1) {
           text(' ');
           s.event66bdone = 1;
           text(' ');
-          t.domnpc.kind += 1;
-          text(' ');
-          t.domnpc.happiness += 2;
+          if (t.domnpc.kind >= 40) {
+            text(' ');
+            t.domnpc.kind += 1;
+            text(' ');
+            t.domnpc.happiness += 2;
+            text(' ');
+          } else {
+            text(' ');
+            t.domnpc.willpower += 2;
+            text(' ');
+          }
           text(' ');
         }
         text(' ');
@@ -1751,7 +1820,16 @@ export default function p_Events66() {
           text(' ');
         }
         text(' ');
-        if (s.event66roll === 2) {
+        if (
+          setup.raanaTeenGrowthAttemptV1608(
+            t.domnpc,
+            'discipline',
+            s.event66roll === 2,
+            true,
+            t.domnpc.discipline,
+            1000000,
+          )
+        ) {
           t.domnpc.discipline += 1;
           t.domnpc.stress += 5;
           text(' ');
@@ -1998,14 +2076,32 @@ export default function p_Events66() {
         text(' ');
         s.event66roll = random(1, 6);
         text(' ');
-        if (s.event66roll === 1 && t.domnpc.str <= 99) {
+        if (
+          setup.raanaTeenGrowthAttemptV1608(
+            t.domnpc,
+            'str',
+            s.event66roll === 1 && t.domnpc.str <= 99,
+            true,
+            t.domnpc.str,
+            100,
+          )
+        ) {
           t.domnpc.str += 1;
           text(' ');
           s.action3 = true;
           text(' ');
         }
         text(' ');
-        if (s.event66roll === 2 && t.domnpc.dex <= 99) {
+        if (
+          setup.raanaTeenGrowthAttemptV1608(
+            t.domnpc,
+            'dex',
+            s.event66roll === 2 && t.domnpc.dex <= 99,
+            true,
+            t.domnpc.dex,
+            100,
+          )
+        ) {
           t.domnpc.dex += 1;
           s.action3 = true;
           text(' ');
@@ -2017,19 +2113,46 @@ export default function p_Events66() {
           text(' ');
         }
         text(' ');
-        if (s.event66roll === 4 && t.domnpc.acro <= 99) {
+        if (
+          setup.raanaTeenGrowthAttemptV1608(
+            t.domnpc,
+            'acro',
+            s.event66roll === 4 && t.domnpc.acro <= 99,
+            true,
+            t.domnpc.acro,
+            100,
+          )
+        ) {
           t.domnpc.acro += 1;
           s.action3 = true;
           text(' ');
         }
         text(' ');
-        if (s.event66roll === 5 && t.domnpc.survival <= 99) {
+        if (
+          setup.raanaTeenGrowthAttemptV1608(
+            t.domnpc,
+            'survival',
+            s.event66roll === 5 && t.domnpc.survival <= 99,
+            true,
+            t.domnpc.survival,
+            100,
+          )
+        ) {
           t.domnpc.survival += 1;
           s.action3 = true;
           text(' ');
         }
         text(' ');
-        if (s.event66roll === 6 && t.domnpc.maxstamina <= 99) {
+        if (
+          setup.raanaTeenGrowthAttemptV1608(
+            t.domnpc,
+            'maxstamina',
+            s.event66roll === 6 && t.domnpc.maxstamina <= 99,
+            true,
+            t.domnpc.maxstamina,
+            100,
+          )
+        ) {
           t.domnpc.maxstamina += 1;
           s.action3 = true;
           text(' ');
@@ -2896,7 +3019,16 @@ export default function p_Events66() {
           text(' ');
           s.cash -= 45;
           text(' ');
-          if (s.event66roll === 1) {
+          if (
+            setup.raanaTeenGrowthAttemptV1608(
+              t.domnpc,
+              'charisma',
+              s.event66roll === 1,
+              true,
+              t.domnpc.charisma,
+              1000000,
+            )
+          ) {
             if (t.domnpc.charisma <= 79) {
               t.domnpc.charisma += 1;
             }
@@ -2904,7 +3036,7 @@ export default function p_Events66() {
             s.cash -= 150;
           }
           text(' ');
-          if (s.event66roll === 2) {
+          if (setup.raanaTeenGrowthAttemptV1608(t.domnpc, 'aca', s.event66roll === 2, true, t.domnpc.aca, 1000000)) {
             if (t.domnpc.aca <= 79) {
               t.domnpc.aca += 1;
             }
@@ -2912,7 +3044,16 @@ export default function p_Events66() {
             s.cash -= 350;
           }
           text(' ');
-          if (s.event66roll === 3) {
+          if (
+            setup.raanaTeenGrowthAttemptV1608(
+              t.domnpc,
+              'charisma',
+              s.event66roll === 3,
+              true,
+              t.domnpc.charisma,
+              1000000,
+            )
+          ) {
             if (t.domnpc.charisma <= 79) {
               t.domnpc.charisma += 1;
             }
@@ -3393,7 +3534,16 @@ export default function p_Events66() {
               t.domnpc.aca += 2;
             }
             text(' ');
-            if (s.event66roll === 4) {
+            if (
+              setup.raanaTeenGrowthAttemptV1608(
+                t.domnpc,
+                'maxstamina',
+                s.event66roll === 4,
+                true,
+                t.domnpc.maxstamina,
+                1000000,
+              )
+            ) {
               t.domnpc.willpower -= 1;
               text(' ');
               t.domnpc.maxstamina += 1;
@@ -3433,8 +3583,8 @@ export default function p_Events66() {
           text(' ');
           if (s.event66roll === 4) {
             html(
-              '<div class="red">Unfortunately</div>, a bad experience has left your daughter shocked <strong>' +
-                '(WILLPOWER -1)</strong> but also hardened her physique <strong>(Max HEALTH +1).</strong>',
+              '<div class="red">Unfortunately</div>, a bad experience leaves your daughter shocked <strong>' +
+                '(WILLPOWER -1),</strong> but also hardened <strong>(STAMINA +1).</strong>',
             );
           }
           text(' ');
@@ -3551,15 +3701,15 @@ export default function p_Events66() {
         text(' ');
         s.event66roll = random(1, 6);
         text(' ');
-        if (s.event66roll === 1) {
+        if (setup.raanaTeenGrowthAttemptV1608(t.domnpc, 'aca', s.event66roll === 1, true, t.domnpc.aca, 1000000)) {
           t.domnpc.aca += 1;
         }
         text(' ');
-        if (s.event66roll === 2) {
+        if (setup.raanaTeenGrowthAttemptV1608(t.domnpc, 'tech', s.event66roll === 2, true, t.domnpc.tech, 1000000)) {
           t.domnpc.tech += 1;
         }
         text(' ');
-        if (s.event66roll === 3) {
+        if (setup.raanaTeenGrowthAttemptV1608(t.domnpc, 'med', s.event66roll === 3, true, t.domnpc.med, 1000000)) {
           t.domnpc.med += 1;
         }
         text(' ');
@@ -3795,7 +3945,7 @@ export default function p_Events66() {
           text(' ');
           s.stampoints -= 5;
           text(' ');
-          if (s.event66roll === 1) {
+          if (setup.raanaTeenGrowthAttemptV1608(t.domnpc, 'int', s.event66roll === 1, true, t.domnpc.int, 1000000)) {
             t.domnpc.int += 1;
           }
           text(' ');
@@ -3863,7 +4013,16 @@ export default function p_Events66() {
             s.durasteel += 1;
           }
           text(' ');
-          if (s.event66roll === 3) {
+          if (
+            setup.raanaTeenGrowthAttemptV1608(
+              t.domnpc,
+              'survival',
+              s.event66roll === 3,
+              true,
+              t.domnpc.survival,
+              1000000,
+            )
+          ) {
             t.domnpc.survival += 1;
           }
           text(' ');
@@ -3933,7 +4092,16 @@ export default function p_Events66() {
             s.foodstuff += 10;
           }
           text(' ');
-          if (s.event66roll === 3) {
+          if (
+            setup.raanaTeenGrowthAttemptV1608(
+              t.domnpc,
+              'survival',
+              s.event66roll === 3,
+              true,
+              t.domnpc.survival,
+              1000000,
+            )
+          ) {
             t.domnpc.survival += 1;
           }
           text(' ');
@@ -4007,7 +4175,16 @@ export default function p_Events66() {
           text(' ');
           s.event66bdone = 1;
           text(' ');
-          if (s.chance >= 1 && t.domnpc.melee <= 49) {
+          if (
+            setup.raanaTeenGrowthAttemptV1608(
+              t.domnpc,
+              'melee',
+              s.chance >= 1 && t.domnpc.melee <= 49,
+              true,
+              t.domnpc.melee,
+              50,
+            )
+          ) {
             s.event66roll = 1;
             t.domnpc.melee += 1;
           }
@@ -4016,7 +4193,9 @@ export default function p_Events66() {
             s.event66roll = 2;
           }
           text(' ');
-          if (s.chance <= 0) {
+          if (
+            setup.raanaTeenGrowthAttemptV1608(t.domnpc, 'willpower', s.chance <= 0, true, t.domnpc.willpower, 1000000)
+          ) {
             s.event66roll = 3;
             t.domnpc.willpower += 1;
           }
@@ -4096,7 +4275,9 @@ export default function p_Events66() {
             s.ranged += 1;
           }
           text(' ');
-          if (s.skillroll2 >= 1) {
+          if (
+            setup.raanaTeenGrowthAttemptV1608(t.domnpc, 'ranged', s.skillroll2 >= 1, true, t.domnpc.ranged, 1000000)
+          ) {
             t.domnpc.ranged += 1;
           }
           text(' ');
@@ -4239,7 +4420,7 @@ export default function p_Events66() {
           text(' ');
           t.domnpc.masterlove += 5;
           text(' ');
-          if (s.event66roll === 5) {
+          if (setup.raanaTeenGrowthAttemptV1608(t.domnpc, 'tech', s.event66roll === 5, true, t.domnpc.tech, 1000000)) {
             t.domnpc.tech += 1;
           }
           text(' ');
