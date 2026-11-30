@@ -11,6 +11,8 @@ export {
   QUALITY,
   qualityLabel,
   TARGETS,
+  FACTIONS,
+  factionTargetId,
   TIERS,
   REQUIREMENTS,
   UPGRADES,
@@ -58,7 +60,16 @@ export function net(): SpyNet {
       spent: 0,
     };
   if (!s.spynet.lostFrom) s.spynet.lostFrom = [];
+  dropRetiredTargets(s.spynet as SpyNet);
   return s.spynet as SpyNet;
+}
+
+/** Saves made before faction agents were split per faction / the clinic target was removed: forget those targets (their spies become free). */
+function dropRetiredTargets(n: SpyNet) {
+  const known = new Set(core.TARGETS.map((x) => x.id));
+  for (const id of Object.keys(n.assign)) if (!known.has(id)) delete n.assign[id];
+  for (const id of Object.keys(n.intel)) if (!known.has(id)) delete n.intel[id];
+  n.lostFrom = n.lostFrom.filter((id) => known.has(id));
 }
 
 /** The household member who currently holds the title (any status), if any. */
@@ -72,7 +83,10 @@ export const ownsTavern = (): boolean => [s.mch?.yardslot7?.type, s.mch?.yardslo
 /** Reason a target cannot be used right now (null = available). */
 export function targetBlocked(t: core.Target): string | null {
   if (t.needs === 'tavern' && !ownsTavern()) return 'You do not own a tavern.';
-  if (t.needs === 'clinic' && !s.inve?.cat) return 'Caitlin has no clinic yet.';
+  if (t.faction) {
+    const f = (s.faction as any)?.[t.faction];
+    if (!f || f.state < 1) return 'This faction is not active.';
+  }
   return null;
 }
 

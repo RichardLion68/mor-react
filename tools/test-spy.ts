@@ -81,6 +81,8 @@ test('targets are well formed', () => {
   const ids = new Set(c.TARGETS.map((t) => t.id));
   assert.equal(ids.size, c.TARGETS.length);
   for (const t of c.TARGETS) assert.ok(t.reports.length >= 3 && t.label && t.blurb);
+  assert.ok(!ids.has('clinic') && !ids.has('factions'), 'retired targets are gone');
+  assert.equal(c.TARGETS.filter((t) => t.faction).length, c.FACTIONS.length, 'one target per faction');
 });
 
 // ---- against real characters from the newest save

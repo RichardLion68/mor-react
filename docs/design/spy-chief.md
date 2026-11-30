@@ -93,7 +93,7 @@ Put the new logic in new files and keep edits to existing big passages to one-li
 
 ## Tie-in: "The Stolen Research" (Caitlin quest)
 
-Each lead (own tavern, other taverns, clinic staff, the Academy) becomes an `intelRoll`; a stronger network gives better clues. The quest triggers 10 days after
+Each lead (own tavern, other taverns, the Academy, the Docks) becomes an `intelRoll`; a stronger network gives better clues. The quest triggers 10 days after
 the clinic opens (`s.inve.cat` exists, `s.npc.av13.state === 0`; add an `opened: s.days` stamp where the clinic record is created in `events/RoamTexts.ts`).
 
 ## Decisions (2026-11-15)
@@ -134,7 +134,7 @@ const r = intelRoll('tavern_other', 55);   // target id, difficulty (default 50)
 if (r.quality >= 2) { /* reveal the clue */ }
 ```
 
-Target ids: `tavern_own`, `tavern_other`, `docks`, `market`, `academy`, `palace`, `factions`, `clinic`. The roll is `1d100 + tier bonus + training + 4 per spy on the target (max 20)
+Target ids: `tavern_own`, `tavern_other`, `docks`, `market`, `academy`, `palace`, and one per faction, `faction_<key>` (`faction_viking`, `faction_kymanto`, `faction_cyker`, `faction_bel`, `faction_ter`, `faction_preacher`, `faction_bandit`, `faction_ikaanos`, `faction_rebel`, `faction_elder`, `faction_moon`, `faction_christian`, `faction_mob`, `faction_muslim`, `faction_red`; `FACTIONS` in `spy-core.ts`). The roll is `1d100 + tier bonus + training + 4 per spy on the target (max 20)
 + chief-stat bonus (0-5) + surveillance/10 + 5 for your own tavern (3 for other taverns if you own one)` against the difficulty;
 margin >= 0 lead, >= 20 confirmed, >= 40 secret.
 
@@ -152,3 +152,10 @@ Browser console: `__mor.spy.status()`, `__mor.spy.intelRoll('docks', 50)`, `__mo
   wages exactly -$210 for 6 spies at $35), 200 simulated days (stable network, no invalid state, replacements cost money and wait if you are broke), catch rate 1.36% vs 1.37% expected,
   save/load round trip, and a full re-render of every passage (same 102 context-dependent error markers as before, no new ones).
 - Not tested by hand: how it feels to play, balance of costs against a normal early/mid-game economy, and the NPC-leaves path (`ClearSlot` mirrors the Quartermaster handling).
+
+## Change (2026-11-30)
+
+- **Caitlin's clinic is no longer a spy target**, not even for the Stolen Research quest (that quest's leads come from taverns and the other targets).
+- **Faction agents are now one target per faction** (the list above) instead of one "all factions" target, so you pick which power to watch. Each has its own
+  spies and surveillance. A faction that is not active (`state < 1`) cannot be targeted. Whitehaven (`his`) is left out because the Academy target already covers it.
+- Old saves: spies assigned to the removed targets (`factions`, `clinic`) are dropped and become free to reassign (`dropRetiredTargets` in `spy.ts`).

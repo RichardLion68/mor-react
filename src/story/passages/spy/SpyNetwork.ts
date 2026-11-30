@@ -16,6 +16,7 @@ import {
   status,
   targetBlocked,
   upgradeCost,
+  type Target,
   type UpgradeKey,
 } from '../../lib/spy';
 
@@ -90,14 +91,15 @@ export default function p_SpyNetwork() {
         el('div', { class: 'slavesides' }, () => {
           html('<div class="paddstory2"> <div class="headsign">TARGETS</div> </div><br>');
           el('div', { class: 'padd20left tex14px left' }, () => {
-            for (const tg of TARGETS) {
+            const row = (tg: Target, compact: boolean) => {
               const blocked = targetBlocked(tg);
               const spies = n.assign[tg.id] ?? 0;
               const intel = Math.round(n.intel[tg.id] ?? 0);
               el('div', { class: 'padd10left' }, () => {
-                html(`<strong>${tg.label}</strong> &nbsp; <span class="tex12px">${tg.blurb}</span><br>`);
+                if (compact) html(`<strong>${tg.label}</strong> &nbsp; `);
+                else html(`<strong>${tg.label}</strong> &nbsp; <span class="tex12px">${tg.blurb}</span><br>`);
                 if (blocked) {
-                  html(`<span class="red">${blocked}</span><br><br>`);
+                  html(`<span class="red">${blocked}</span><br>${compact ? '' : '<br>'}`);
                   return;
                 }
                 text('Spies: ');
@@ -126,9 +128,20 @@ export default function p_SpyNetwork() {
                     ),
                   () => html(`${intel}/${INTEL_MAX}`),
                 );
-                html(` &nbsp; Typical result: <strong>${qualityLabel(typical.quality)}</strong><br><br>`);
+                html(
+                  ` &nbsp; Typical result: <strong>${qualityLabel(typical.quality)}</strong><br>${compact ? '' : '<br>'}`,
+                );
               });
-            }
+            };
+            for (const tg of TARGETS) if (!tg.faction) row(tg, false);
+
+            // One row per faction: pick which powers to watch.
+            html('<div class="signvendor">faction agents</div>');
+            html(
+              '<div class="tex12px padd10left"><em>Put spies inside the faction you want to watch. Each faction is its own target.</em></div><br>',
+            );
+            for (const tg of TARGETS) if (tg.faction) row(tg, true);
+            html('<br>');
 
             html('<div class="signvendor">recent reports</div><br>');
             if (!n.reports.length) html('<em>Nothing yet. Put spies to work and check back after a few days.</em>');

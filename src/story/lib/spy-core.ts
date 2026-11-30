@@ -75,7 +75,9 @@ export interface Target {
   /** which chief stat adds a situational bonus when running this target */
   stat: StatKey;
   /** target is only available when the game says so (see spy.ts) */
-  needs?: 'tavern' | 'clinic';
+  needs?: 'tavern';
+  /** faction agents: the key in `s.faction` this target watches */
+  faction?: string;
   reports: string[];
 }
 
@@ -149,30 +151,45 @@ export const TARGETS: Target[] = [
       'The court is divided over a proposal that has not been made public.',
     ],
   },
-  {
-    id: 'factions',
-    label: 'Faction agents',
-    blurb: 'Eyes inside the other powers of the city.',
-    stat: 'int',
-    reports: [
-      'A faction courier made an unscheduled trip across the city.',
-      'A rival power is recruiting among your former contacts.',
-      'An informant reports unrest in one of the faction barracks.',
-    ],
-  },
-  {
-    id: 'clinic',
-    label: "Caitlin's clinic",
-    blurb: 'Guard the research and watch who is curious about it.',
-    stat: 'int',
-    needs: 'clinic',
-    reports: [
-      'A visitor asked the nurses about the filing room.',
-      'Somebody has been loitering outside the clinic after dark.',
-      'A supplier offered to deliver packages straight to the office.',
-    ],
-  },
 ];
+
+// ---------------------------------------------------------------- faction agents
+// One target per faction, so you choose which powers to watch. `key` is the faction's key in `s.faction`.
+export const FACTIONS = [
+  { key: 'viking', label: 'Aesir Tribe' },
+  { key: 'kymanto', label: 'Kymanto Syndicate' },
+  { key: 'cyker', label: 'House Cyker' },
+  { key: 'bel', label: 'House Bellemme' },
+  { key: 'ter', label: 'House Teresto' },
+  { key: 'preacher', label: "Preacher's Hall" },
+  { key: 'bandit', label: 'Bandit faction' },
+  { key: 'ikaanos', label: 'The Republic' },
+  { key: 'rebel', label: 'Freedom Alliance' },
+  { key: 'elder', label: 'Kingdom of New Eden' },
+  { key: 'moon', label: 'Church of the Two Moons' },
+  { key: 'christian', label: 'Catholic Church' },
+  { key: 'mob', label: 'House Carozza' },
+  { key: 'muslim', label: 'The Caliphate' },
+  { key: 'red', label: 'Redhaven District' },
+] as const;
+
+export const factionTargetId = (key: string) => `faction_${key}`;
+
+const factionReports = (name: string) => [
+  `A courier for the ${name} made an unscheduled trip across the city.`,
+  `The ${name} is recruiting among your former contacts.`,
+  `An informant reports unrest inside the ${name}.`,
+];
+
+for (const f of FACTIONS)
+  TARGETS.push({
+    id: factionTargetId(f.key),
+    label: f.label,
+    blurb: 'Eyes inside this power.',
+    stat: 'int',
+    faction: f.key,
+    reports: factionReports(f.label),
+  });
 
 // ---------------------------------------------------------------- rules
 export type Unmet = { label: string; have: number; min: number };
