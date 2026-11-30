@@ -9662,3 +9662,262 @@ body:has(.raana-lara-gameover-v16118) { overflow:hidden; }
 .raana-ancestry-name-v16137 {display:inline-block;padding:4px 9px;border:1px solid #ad9365;white-space:nowrap;}
 .raana-ancestry-root-v16137>.raana-ancestry-name-v16137 {font-weight:bold;border-color:#d7a52e;}
 .raana-ancestry-help-v16137 {font-size:.85em;margin-left:4px;}
+
+
+/* ---- HouseWars mod: <style> blocks from the page head (tools/extract.mjs appends these) ---- */
+
+/* RAANA CLASSROOM MOD V0.21 */
+.raana-basement-map img {
+    width: 550px;
+    height: 640px;
+}
+
+.raana-classroom {
+    position: absolute;
+    top: 495px;
+    right: 370px;
+    z-index: 10;
+}
+
+.raana-classroom img {
+    width: 72px;
+    height: auto;
+}
+
+.raana-classroom-typepic img {
+    width: 550px;
+    height: auto;
+    display: block;
+}
+
+.raana-classroom-scroll {
+    max-height: 520px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 8px;
+}
+
+.raana-class-setup-title {
+    margin: 8px 0 8px 0;
+    font-weight: bold;
+}
+
+.raana-class-setup-title a {
+    color: #8b0000;
+}
+
+.raana-class-choice {
+    display: block;
+    margin: 5px 0;
+}
+
+
+
+.raana-mh-panel {
+    width: 520px;
+    min-height: 520px;
+    box-sizing: border-box;
+    padding: 0 26px 20px 26px;
+}
+.raana-mh-panel .headsign {
+    margin-bottom: 34px;
+    position: relative;
+    left: 85px;
+}
+.raana-mh-body {
+    width: 420px;
+    margin: 0 auto;
+    position: relative;
+    left: 85px;
+    box-sizing: border-box;
+    line-height: 1.35;
+    text-align: center;
+}
+.raana-mh-image-panel {
+    width: 690px;
+    min-height: 520px;
+    box-sizing: border-box;
+    position: relative;
+}
+.raana-mh-picture {
+    position: relative;
+    margin: 0 auto;
+}
+.raana-mh-picture img {
+    display: block;
+    height: auto;
+    max-width: 100%;
+    margin: 0 auto;
+}
+.raana-mh-img-overview {
+    left: 175px;
+    top: 220px;
+    width: 520px;
+}
+.raana-mh-img-dorm {
+    left: 175px;
+    top: 220px;
+    width: 520px;
+}
+.raana-mh-img-walls {
+    left: 175px;
+    top: 220px;
+    width: 520px;
+}
+.raana-mh-img-leader {
+    left: 175px;
+    top: 220px;
+    width: 520px;
+}
+.raana-mh-img-prisons {
+    left: 175px;
+    top: 220px;
+    width: 520px;
+}
+.raana-mh-btn, .raana-mh-btn-disabled {
+    width: 190px;
+    margin: 9px auto 0 auto;
+    padding: 7px 9px;
+    text-align: center;
+    border: 2px solid #7a351f;
+    background: rgba(236,223,199,.45);
+    box-sizing: border-box;
+}
+.raana-mh-btn a {
+    display:block;
+    color:#4d150f !important;
+    text-decoration:none !important;
+    font-weight:700;
+}
+.raana-mh-btn-disabled {
+    color:#7a351f;
+    opacity:.65;
+}
+.raana-mh-vanilla-pic {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+}
+.raana-mh-vanilla-pic img {
+    width:663px;
+    height:520px;
+    object-fit:contain;
+    display:block;
+}
+.raana-mh-shop-pic {
+    overflow:hidden;
+}
+.raana-mh-shop-pic img {
+    width:663px;
+    height:520px;
+    object-fit:contain;
+    display:block;
+}
+.raana-mh-acts {
+    align-items:flex-start;
+    justify-content:center;
+    gap:22px;
+    flex-wrap:wrap;
+    box-sizing:border-box;
+}
+.raana-mh-captive-slot {
+    display:inline-block;
+    vertical-align:top;
+    width:30%;
+    min-height:145px;
+    margin:1%;
+    padding:8px;
+    border:1px solid #7a351f;
+    box-sizing:border-box;
+}
+.raana-mh-domestic-raid-pic {
+    width:123px;
+    height:160px;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-sizing:border-box;
+    padding:4px;
+}
+.raana-mh-domestic-raid-pic img {
+    width:115px;
+    height:152px;
+    object-fit:cover;
+    display:block;
+}
+.raana-mh-furn-scroll {
+    max-height: 190px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 8px;
+    box-sizing: border-box;
+}
+.raana-mh-furn-scroll .tex9px {
+    line-height: 1;
+}
+
+.raana-mh-jobicon img {
+    width:32px;
+    height:32px;
+    object-fit:contain;
+}
+.raana-mh-mapicon {
+    position:relative;
+    display:inline-block;
+    line-height:0;
+}
+.raana-mh-mapicon > img {
+    opacity:0;
+    display:block;
+}
+.raana-mh-mapicon-art {
+    position:absolute;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+}
+.raana-mh-mapicon-art img {
+    width:300%;
+    height:300%;
+    object-fit:contain;
+    display:block;
+}
+
+
+/* RAANA EXPANDED HELP ICON LAYOUT V16.79: only Options -> House Wars */
+.raana-expanded-row-v1679 .raana-expanded-label-v1679 {
+    max-width: 136px;
+    line-height: 1.15;
+    text-align: left;
+    padding-right: 2px;
+}
+.raana-expanded-row-v1679 .raana-expanded-help-v1679 {
+    display: block;
+    position: absolute;
+    right: 2px;
+    top: 3px;
+    width: 18px;
+    height: 18px;
+    line-height: 0;
+    margin: 0;
+    padding: 0;
+}
+.raana-expanded-row-v1679 .raana-expanded-help-v1679 a {
+    display: block;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    margin: 0;
+}
+.raana-expanded-row-v1679 .raana-expanded-help-v1679 img {
+    display: block;
+    width: 18px !important;
+    height: 18px !important;
+    max-width: 18px !important;
+    max-height: 18px !important;
+    object-fit: contain;
+}
+

@@ -49,7 +49,11 @@ fs.writeFileSync(
   path.join(root, 'public/passages.json'),
   JSON.stringify({ name: attr(story, 'name'), format: attr(story, 'format'), formatVersion: attr(story, 'format-version'), start, passages })
 );
-fs.writeFileSync(path.join(out, 'story.css'), block('twine-user-stylesheet'));
+// Mods (e.g. HouseWars) put extra <style id="..."> blocks in the page head, outside the story data; keep them with the story CSS.
+const injected = [...html.slice(0, html.indexOf('<tw-storydata')).matchAll(/<style id="([^"]*)"[^>]*>([\s\S]*?)<\/style>/g)]
+  .filter((m) => !m[1].startsWith('style-'))
+  .map((m) => `/* injected by the page: ${m[1]} */\n${m[2]}`);
+fs.writeFileSync(path.join(out, 'story.css'), [block('twine-user-stylesheet'), ...injected].join('\n\n'));
 fs.writeFileSync(
   path.join(out, 'base.css'),
   ['style-normalize', 'style-core', 'style-core-display', 'style-core-passage', 'style-core-macro', 'style-ui-dialog']
