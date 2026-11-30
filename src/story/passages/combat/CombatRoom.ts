@@ -764,7 +764,13 @@ export default function p_CombatRoom() {
                     text(' ');
                     if (s.cs1_age <= 14) {
                       text(' ');
-                      image(s.imgpath + '' + t.dir + '/troop_kid.png');
+                      image(
+                        setup.raanaInheritedGraphicV16171(
+                          s.imgpath + '' + t.dir + '/troop_kid.png',
+                          setup.raanaAppearanceFollowerV16171(s.cs1_actnpc),
+                          false,
+                        ),
+                      );
                       text(' ');
                     } else {
                       text(' ');
@@ -804,7 +810,13 @@ export default function p_CombatRoom() {
                     text(' ');
                     if (s.cs2_age <= 14) {
                       text(' ');
-                      image(s.imgpath + '' + t.dir + '/troop_kid.png');
+                      image(
+                        setup.raanaInheritedGraphicV16171(
+                          s.imgpath + '' + t.dir + '/troop_kid.png',
+                          setup.raanaAppearanceFollowerV16171(s.cs2_actnpc),
+                          false,
+                        ),
+                      );
                       text(' ');
                     } else {
                       text(' ');
@@ -844,7 +856,13 @@ export default function p_CombatRoom() {
                     text(' ');
                     if (s.cs3_age <= 14) {
                       text(' ');
-                      image(s.imgpath + '' + t.dir + '/troop_kid.png');
+                      image(
+                        setup.raanaInheritedGraphicV16171(
+                          s.imgpath + '' + t.dir + '/troop_kid.png',
+                          setup.raanaAppearanceFollowerV16171(s.cs3_actnpc),
+                          false,
+                        ),
+                      );
                       text(' ');
                     } else {
                       text(' ');
@@ -884,7 +902,13 @@ export default function p_CombatRoom() {
                     text(' ');
                     if (s.cs4_age <= 14) {
                       text(' ');
-                      image(s.imgpath + '' + t.dir + '/troop_kid.png');
+                      image(
+                        setup.raanaInheritedGraphicV16171(
+                          s.imgpath + '' + t.dir + '/troop_kid.png',
+                          setup.raanaAppearanceFollowerV16171(s.cs4_actnpc),
+                          false,
+                        ),
+                      );
                       text(' ');
                     } else {
                       text(' ');

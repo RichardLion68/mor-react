@@ -1451,7 +1451,7 @@ export default function p_Doctors() {
                       text(' ');
                     }
                     text(' ');
-                    image(t.img + 'op.jpg');
+                    image(setup.raanaInheritedGraphicV16171(t.img + 'op.jpg', t.npc, false));
                     text(' ');
                   } else if (t.sex === 0) {
                     text(' ');
@@ -2843,13 +2843,16 @@ export default function p_Doctors() {
                       '<br><strong>You must have a Medicine skill of 40+ to use this kit!</strong></em> </div>',
                   );
                   el('div', { class: 'vendorbuynew' }, () => {
-                    el('div', { class: 'raana-shop-qty' }, () => {
-                      el('center', {}, () => {
-                        html('<strong>Quantity (stackable items):</strong> ');
-                        numberbox('_raanaShopQty', 1);
+                    if (setup.raanaModuleEnabledV16146('custom_trading')) {
+                      el('div', { class: 'raana-shop-qty' }, () => {
+                        el('center', {}, () => {
+                          html('<strong>Quantity (stackable items):</strong> ');
+                          numberbox('_raanaShopQty', 1);
+                        });
                       });
-                    });
-                    html('<div class="tex4px"><br></div>');
+                      html('<div class="tex4px"><br></div>');
+                    }
+                    text(' ');
                     if (s.removebutt === false) {
                       text(' ');
                       if (s.cash >= 600) {
@@ -2860,16 +2863,25 @@ export default function p_Doctors() {
                       html('<br><br>');
                       if (s.cash >= 600) {
                         el('div', { class: 'ulvendor' }, () => {
-                          link('Purchase', 'Doctors', () => {
-                            t.raanaQty = Math.floor(t.raanaShopQty);
-                            t.raanaQty = Math.max(1, t.raanaQty);
-                            t.raanaQty = Math.min(100000, t.raanaQty);
-                            t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 600));
-                            s.event14 = true;
-                            s.cash -= 600 * t.raanaQty;
-                            s.owndoctor += 1 * t.raanaQty;
-                            s.removebutt = true;
-                          });
+                          if (setup.raanaModuleEnabledV16146('custom_trading')) {
+                            link('Purchase', 'Doctors', () => {
+                              t.raanaQty = Math.floor(t.raanaShopQty);
+                              t.raanaQty = Math.max(1, t.raanaQty);
+                              t.raanaQty = Math.min(100000, t.raanaQty);
+                              t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 600));
+                              s.event14 = true;
+                              s.cash -= 600 * t.raanaQty;
+                              s.owndoctor += 1 * t.raanaQty;
+                              s.removebutt = true;
+                            });
+                          } else {
+                            link('Purchase', 'Doctors', () => {
+                              s.event14 = true;
+                              s.cash -= 600;
+                              s.owndoctor += 1;
+                              s.removebutt = true;
+                            });
+                          }
                         });
                       } else {
                         html('<p class="ulvendorown">Install</p>');

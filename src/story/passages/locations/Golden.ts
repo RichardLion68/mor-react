@@ -653,8 +653,12 @@ export default function p_Golden() {
                     el('div', { class: 'row' }, () => {
                       el('div', { class: 'troopboxb scale50' }, () => {
                         t.call = 1;
-                        t.raanaLaraCallPicOwner = setup.raanaLaraOwnerV1691(s.npc, s.girlid, s.girlname);
-                        t.raanaLaraCallPicOwner = setup.raanaLaraOwnerV1691(s.npc, s.avIn_girlid, s.avIn_girlname);
+                        t.raanaLaraCallPicOwner = setup.raanaAppearancePortraitOwnerV16171(s.npc, s.girlid, s.girlname);
+                        t.raanaLaraCallPicOwner = setup.raanaAppearancePortraitOwnerV16171(
+                          s.npc,
+                          s.avIn_girlid,
+                          s.avIn_girlname,
+                        );
                         include('CallPic');
                         delete t.raanaLaraCallPicOwner;
                         delete t.raanaLaraCallPicOwner;

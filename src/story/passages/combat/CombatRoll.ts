@@ -1840,10 +1840,14 @@ export default function p_CombatRoll() {
         s.damage += 3;
         text(' ');
       }
-      text('  ');
-      if (s.cs1_rel === 4 && s.cs1_devotion >= 100) {
-        text(' ');
-        s.damage += 3;
+      text(' ');
+      if (setup.raanaModuleEnabledV16146('npc_combat')) {
+        text('  ');
+        if (s.cs1_rel === 4 && s.cs1_devotion >= 100) {
+          text(' ');
+          s.damage += 3;
+          text(' ');
+        }
         text(' ');
       }
       text(' ');
@@ -1864,10 +1868,14 @@ export default function p_CombatRoll() {
         s.damage += 3;
         text(' ');
       }
-      text('  ');
-      if (s.cs2_rel === 4 && s.cs2_devotion >= 100) {
-        text(' ');
-        s.damage += 3;
+      text(' ');
+      if (setup.raanaModuleEnabledV16146('npc_combat')) {
+        text('  ');
+        if (s.cs2_rel === 4 && s.cs2_devotion >= 100) {
+          text(' ');
+          s.damage += 3;
+          text(' ');
+        }
         text(' ');
       }
       text(' ');
@@ -1888,10 +1896,14 @@ export default function p_CombatRoll() {
         s.damage += 3;
         text(' ');
       }
-      text('  ');
-      if (s.cs3_rel === 4 && s.cs3_devotion >= 100) {
-        text(' ');
-        s.damage += 3;
+      text(' ');
+      if (setup.raanaModuleEnabledV16146('npc_combat')) {
+        text('  ');
+        if (s.cs3_rel === 4 && s.cs3_devotion >= 100) {
+          text(' ');
+          s.damage += 3;
+          text(' ');
+        }
         text(' ');
       }
       text(' ');
@@ -1912,10 +1924,14 @@ export default function p_CombatRoll() {
         s.damage += 3;
         text(' ');
       }
-      text('  ');
-      if (s.cs4_rel === 4 && s.cs4_devotion >= 100) {
-        text(' ');
-        s.damage += 3;
+      text(' ');
+      if (setup.raanaModuleEnabledV16146('npc_combat')) {
+        text('  ');
+        if (s.cs4_rel === 4 && s.cs4_devotion >= 100) {
+          text(' ');
+          s.damage += 3;
+          text(' ');
+        }
         text(' ');
       }
       text(' ');

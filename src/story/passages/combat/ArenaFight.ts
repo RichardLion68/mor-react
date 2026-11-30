@@ -710,7 +710,7 @@ export default function p_ArenaFight() {
       text(' ');
       t.npc.battles += 1;
       text('  ');
-      if (setup.raanaExpandedEnabledV1677('children')) {
+      if (setup.raanaModuleEnabledV16146('child_development')) {
         setup.raanaChildSpecArenaCombat(t.npc);
       }
       text(' ');

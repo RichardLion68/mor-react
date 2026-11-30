@@ -126,7 +126,7 @@ export default function p_SlaveInventory() {
               } else {
                 show(t.npc.last, '_npc.last');
               }
-              if (setup.raanaUniqueNpcRememberV16136(t.npc)) {
+              if (setup.raanaUniqueNpcRememberV16136(t.npc) && setup.raanaModuleEnabledV16146('unique_indicator')) {
                 html('<span class="raana-unique-star-v16136" title="Unique NPC" aria-label="Unique NPC">★</span>');
               }
             });

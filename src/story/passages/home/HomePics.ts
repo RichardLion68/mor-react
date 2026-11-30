@@ -1,5 +1,5 @@
 // Migrated from Twine passage "HomePics" (tags: nobr).
-import { html, image, s, t, text } from '../../api';
+import { html, image, s, setup, t, text } from '../../api';
 
 export const meta = { name: 'HomePics', tags: ['nobr'] };
 
@@ -91,7 +91,7 @@ export default function p_HomePics() {
         text('  ');
         if (s.liveroom <= 1) {
           if (t.okgirl === true) {
-            image(t.path + '/home1.jpg');
+            image(setup.raanaInheritedGraphicV16171(t.path + '/home1.jpg', t.npc, false));
           } else {
             image(s.imgpath + 'Interiors/house1d.jpg');
           }
@@ -104,7 +104,7 @@ export default function p_HomePics() {
                 '<img src="setup.raanaLaraScenePicV16119(&quot;home2.jpg&quot;, &quot;Interiors/house2d.jpg&quot;)">',
               );
             } else {
-              image(t.path + '/home2.jpg');
+              image(setup.raanaInheritedGraphicV16171(t.path + '/home2.jpg', t.npc, false));
             }
           } else {
             image(s.imgpath + 'Interiors/house2d.jpg');
@@ -118,7 +118,7 @@ export default function p_HomePics() {
                 '<img src="setup.raanaLaraScenePicV16119(&quot;home2.jpg&quot;, &quot;Interiors/house3d.jpg&quot;)">',
               );
             } else {
-              image(t.path + '/home2.jpg');
+              image(setup.raanaInheritedGraphicV16171(t.path + '/home2.jpg', t.npc, false));
             }
           } else {
             image(s.imgpath + 'Interiors/house3d.jpg');

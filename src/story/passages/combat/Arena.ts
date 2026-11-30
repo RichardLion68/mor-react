@@ -13,6 +13,7 @@ import {
   random,
   replace,
   s,
+  setup,
   show,
   t,
   text,
@@ -942,7 +943,9 @@ export default function p_Arena() {
                 text(' ');
                 if (t.picok === true) {
                   text(' ');
-                  image(t.img + 'Av' + t.npc.girlid + '/arenafight.jpg');
+                  image(
+                    setup.raanaInheritedGraphicV16171(t.img + 'Av' + t.npc.girlid + '/arenafight.jpg', t.npc, false),
+                  );
                   text(' ');
                 } else {
                   text(' ');
@@ -960,7 +963,7 @@ export default function p_Arena() {
                     text(' ');
                   } else {
                     text(' ');
-                    image(s.imgpath + 'AvGen/arenafight.jpg');
+                    image(setup.raanaInheritedGraphicV16171(s.imgpath + 'AvGen/arenafight.jpg', t.npc, true));
                     text(' ');
                   }
                   text(' ');
@@ -974,17 +977,21 @@ export default function p_Arena() {
                   text(' ');
                   if (s.chance >= 1) {
                     text(' ');
-                    image(t.img + 'Av' + t.npc.girlid + '/arenavic.jpg');
+                    image(
+                      setup.raanaInheritedGraphicV16171(t.img + 'Av' + t.npc.girlid + '/arenavic.jpg', t.npc, false),
+                    );
                     text(' ');
                   } else {
                     text(' ');
-                    image(t.img + 'Av' + t.npc.girlid + '/arenadef.jpg');
+                    image(
+                      setup.raanaInheritedGraphicV16171(t.img + 'Av' + t.npc.girlid + '/arenadef.jpg', t.npc, false),
+                    );
                     text(' ');
                   }
                   text(' ');
                 } else {
                   text(' ');
-                  image(s.imgpath + 'AvGen/arenafight.jpg');
+                  image(setup.raanaInheritedGraphicV16171(s.imgpath + 'AvGen/arenafight.jpg', t.npc, true));
                   text(' ');
                 }
                 text(' ');
@@ -1105,17 +1112,17 @@ export default function p_Arena() {
                 text(' ');
                 if (s.chance >= 1) {
                   text(' ');
-                  image(t.img + 'Av' + t.npc.girlid + '/arenavic.jpg');
+                  image(setup.raanaInheritedGraphicV16171(t.img + 'Av' + t.npc.girlid + '/arenavic.jpg', t.npc, false));
                   text(' ');
                 } else {
                   text(' ');
-                  image(t.img + 'Av' + t.npc.girlid + '/arenadef.jpg');
+                  image(setup.raanaInheritedGraphicV16171(t.img + 'Av' + t.npc.girlid + '/arenadef.jpg', t.npc, false));
                   text(' ');
                 }
                 text(' ');
               } else {
                 text(' ');
-                image(s.imgpath + 'AvGen/arenafight.jpg');
+                image(setup.raanaInheritedGraphicV16171(s.imgpath + 'AvGen/arenafight.jpg', t.npc, true));
                 text(' ');
               }
               text(' ');

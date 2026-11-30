@@ -9,7 +9,7 @@ export default function p_Jobs() {
     s.gathererloot = {};
     text(' ');
   }
-  if (t.npc.dayblock === 706) {
+  if (setup.raanaModuleEnabledV16146('street_criminal') && t.npc.dayblock === 706) {
     text(' ');
     if (s.raanaStreetWorkDay !== s.days) {
       text(' ');
@@ -698,7 +698,7 @@ export default function p_Jobs() {
       text(' ');
     }
     text('  ');
-    if (t.totswag >= 1) {
+    if (setup.raanaModuleEnabledV16146('scavenger') && t.totswag >= 1) {
       text(' ');
       t.raanaScavDexMultiplier = Math.max(1, Math.floor((t.npc.dex || 0) / 13));
       text(' ');

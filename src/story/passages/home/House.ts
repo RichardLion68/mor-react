@@ -4372,9 +4372,13 @@ export default function p_House() {
                         show(t.active.other6, '_active.other6');
                         html('<br><strong>Maintenance:</strong> -$');
                         show(t.farmmain, '_farmmain');
-                        html('<br><strong>Guards:</strong> ');
-                        show(t.active.other8, '_active.other8');
-                        html('<br><strong>Area effect:</strong> x0.9<br>');
+                        html('<br>');
+                        if (setup.raanaModuleEnabledV16146('zapin')) {
+                          html('  <strong>Guards:</strong> ');
+                          show(t.active.other8, '_active.other8');
+                          html('<br>');
+                        }
+                        html('<strong>Area effect:</strong> x0.9<br>');
                         t.ffoo = t.farmfood + 'R';
                         html('<strong>Daily yield:</strong> +');
                         print(setup.formatNumber(t.farmfood));

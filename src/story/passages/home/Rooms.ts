@@ -871,7 +871,7 @@ export default function p_Rooms() {
                 t.roomsex.age >= 18 &&
                 t.roomsex.pregnant <= 0 &&
                 t.roomsex.lube !== true &&
-                setup.raanaExpandedEnabledV1677('children')
+                setup.raanaModuleEnabledV16146('npc_pregnancy')
               ) {
                 text(' ');
                 t.raanaConceptionChanceV16141 = setup.raanaNpcConceptionChanceV16141(t.roomsex);

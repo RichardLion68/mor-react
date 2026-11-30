@@ -1125,6 +1125,8 @@ export default function p_ClearSlot() {
     text(' ');
     delete t.npc.raanaAncestryRecordV16137;
     text(' ');
+    delete t.npc.raanaInheritedAppearanceV16171;
+    text(' ');
     delete t.npc.raanaDynastyV16143;
     text(' ');
     delete t.npc.raanaHouseBornV16143;

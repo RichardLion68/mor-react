@@ -11,6 +11,7 @@ export default function p_Nursery() {
       if (s.onechild === undefined) {
         text('                 ');
         t.testnurse.state = 1;
+        setup.raanaGeneticsBirthV16150(t.testnurse);
         text('         ');
         s.onechild = 1;
         text('    ');
@@ -68,32 +69,32 @@ export default function p_Nursery() {
         }
         text('       ');
         t.testnurse.nimble -= either(0, 0, 0, 5, 5);
-        text('              ');
+        text('                     ');
+        t.raanaFatherNpc = setup.raanaPregnancyFatherV14(t.npc);
+        text('       ');
+        if (t.raanaFatherNpc !== null && t.raanaFatherNpc !== undefined) {
+          text('       ');
+          t.testnurse.father = t.raanaFatherNpc.girlname;
+          text('       ');
+          t.testnurse.raanaFatherRef = setup.raanaNpcRefV14(t.raanaFatherNpc);
+          text('       ');
+          t.testnurse.raanaFatherBody = t.raanaFatherNpc.body;
+          text('       ');
+        } else {
+          text('       ');
+          t.testnurse.father = s.pcFirstName;
+          text('       ');
+          t.testnurse.raanaFatherRef = 'MC';
+          text('       ');
+          t.testnurse.raanaFatherBody = undefined;
+          text('       ');
+        }
+        text('       ');
+        setup.raanaDynastyBirthV16143(t.testnurse, t.npc, t.raanaFatherNpc);
+        text(' ');
         if (setup.raanaExpandedEnabledV1677('children')) {
-          text('        ');
-          t.raanaFatherNpc = setup.raanaPregnancyFatherV14(t.npc);
-          text('       ');
-          if (t.raanaFatherNpc !== null && t.raanaFatherNpc !== undefined) {
-            text('       ');
-            t.testnurse.father = t.raanaFatherNpc.girlname;
-            text('       ');
-            t.testnurse.raanaFatherRef = setup.raanaNpcRefV14(t.raanaFatherNpc);
-            text('       ');
-            t.testnurse.raanaFatherBody = t.raanaFatherNpc.body;
-            text('       ');
-          } else {
-            text('       ');
-            t.testnurse.father = s.pcFirstName;
-            text('       ');
-            t.testnurse.raanaFatherRef = 'MC';
-            text('       ');
-            t.testnurse.raanaFatherBody = undefined;
-            text('       ');
-          }
-          text('       ');
-          t.raanaChildGenetics = setup.raanaCreateChildGenetics(t.npc, t.raanaFatherNpc, t.testnurse.sex);
           text(' ');
-          setup.raanaDynastyBirthV16143(t.testnurse, t.npc, t.raanaFatherNpc);
+          t.raanaChildGenetics = setup.raanaCreateChildGenetics(t.npc, t.raanaFatherNpc, t.testnurse.sex);
           text('       ');
           t.testnurse.raanaGeneticsVersion = t.raanaChildGenetics.version;
           text('       ');
@@ -141,25 +142,21 @@ export default function p_Nursery() {
             text('       ');
           }
           text('       ');
-          t.npc.raanaPregnancyFatherRef = undefined;
-          text('       ');
-          t.npc.raanaPregnancyFatherName = undefined;
-          text('       ');
-          t.npc.raanaPregnancyFatherSnapshot = undefined;
-          text('       ');
-          t.npc.raanaPregnancyFatherLockedRef = undefined;
-          text('       ');
-          t.npc.raanaPregnancyFatherLockedName = undefined;
-          text('       ');
-          t.npc.raanaPregnancyFatherLockedSnapshot = undefined;
-          text('       ');
-        } else {
-          text(' ');
-          t.testnurse.father = s.pcFirstName;
-          text(' ');
         }
         text(' ');
-        setup.raanaAncestryBirthV16137(t.testnurse, t.npc, setup.raanaExpandedEnabledV1677('children'));
+        t.npc.raanaPregnancyFatherRef = undefined;
+        text('       ');
+        t.npc.raanaPregnancyFatherName = undefined;
+        text('       ');
+        t.npc.raanaPregnancyFatherSnapshot = undefined;
+        text('       ');
+        t.npc.raanaPregnancyFatherLockedRef = undefined;
+        text('       ');
+        t.npc.raanaPregnancyFatherLockedName = undefined;
+        text('       ');
+        t.npc.raanaPregnancyFatherLockedSnapshot = undefined;
+        text('       ');
+        setup.raanaAncestryBirthV16137(t.testnurse, t.npc, true);
         text(' ');
         s.childevent2 = t.npc.girlname;
         text('             ');

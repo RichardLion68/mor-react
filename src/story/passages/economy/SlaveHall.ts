@@ -1471,63 +1471,67 @@ export default function p_SlaveHall() {
                       s.justadded = true;
                     });
                   }
-                  text('  ');
-                  if (s.takeslot >= 1) {
-                    text(' ');
-                    if (s.quest_sera >= 3) {
+                  text(' ');
+                  if (setup.raanaModuleEnabledV16146('captive_dispatch')) {
+                    text('  ');
+                    if (s.takeslot >= 1) {
                       text(' ');
-                      if (s.cash >= 100) {
-                        link('Send to Fort Sera', 'RaanaCapturedSend', () => {
-                          s.raanaCaptDest = 'sera';
-                          s.raanaCaptReturn = s.return;
-                        });
-                      } else {
-                        html('<p class="usedpass">Send to Fort Sera</p>');
+                      if (s.quest_sera >= 3) {
+                        text(' ');
+                        if (s.cash >= 100) {
+                          link('Send to Fort Sera', 'RaanaCapturedSend', () => {
+                            s.raanaCaptDest = 'sera';
+                            s.raanaCaptReturn = s.return;
+                          });
+                        } else {
+                          html('<p class="usedpass">Send to Fort Sera</p>');
+                        }
+                        text(' ');
                       }
                       text(' ');
-                    }
-                    text(' ');
-                    if (s.mch.yardslot10.type === 16) {
-                      text(' ');
-                      if (s.mch.yardslot10.other5 >= 75) {
-                        html('<p class="usedpass">Kahill Mine (full!)</p>');
-                      } else if (s.cash >= 100) {
-                        link('Send to Kahill Mine', 'RaanaCapturedSend', () => {
-                          s.raanaCaptDest = 'kahill';
-                          s.raanaCaptReturn = s.return;
-                        });
-                      } else {
-                        html('<p class="usedpass">Send to Kahill Mine</p>');
+                      if (s.mch.yardslot10.type === 16) {
+                        text(' ');
+                        if (s.mch.yardslot10.other5 >= 75) {
+                          html('<p class="usedpass">Kahill Mine (full!)</p>');
+                        } else if (s.cash >= 100) {
+                          link('Send to Kahill Mine', 'RaanaCapturedSend', () => {
+                            s.raanaCaptDest = 'kahill';
+                            s.raanaCaptReturn = s.return;
+                          });
+                        } else {
+                          html('<p class="usedpass">Send to Kahill Mine</p>');
+                        }
+                        text(' ');
                       }
                       text(' ');
-                    }
-                    text(' ');
-                    if (s.mch.yardslot11.type === 16 && s.silfen5 === undefined) {
-                      text(' ');
-                      if (s.mch.yardslot11.other5 >= 75) {
-                        html('<p class="usedpass">Silfren Mine (full!)</p>');
-                      } else if (s.cash >= 100) {
-                        link('Send to Silfren Mine', 'RaanaCapturedSend', () => {
-                          s.raanaCaptDest = 'silfren';
-                          s.raanaCaptReturn = s.return;
-                        });
-                      } else {
-                        html('<p class="usedpass">Send to Silfren Mine</p>');
+                      if (s.mch.yardslot11.type === 16 && s.silfen5 === undefined) {
+                        text(' ');
+                        if (s.mch.yardslot11.other5 >= 75) {
+                          html('<p class="usedpass">Silfren Mine (full!)</p>');
+                        } else if (s.cash >= 100) {
+                          link('Send to Silfren Mine', 'RaanaCapturedSend', () => {
+                            s.raanaCaptDest = 'silfren';
+                            s.raanaCaptReturn = s.return;
+                          });
+                        } else {
+                          html('<p class="usedpass">Send to Silfren Mine</p>');
+                        }
+                        text(' ');
                       }
                       text(' ');
-                    }
-                    text(' ');
-                    if (s.mch.yardslot20.type === 17 || s.mch.yardslot20.type === 15) {
-                      text(' ');
-                      if (s.mch.yardslot20.other5 >= 75) {
-                        html('<p class="usedpass">Darkmere (full!)</p>');
-                      } else if (s.cash >= 100) {
-                        link('Send to Darkmere', 'RaanaCapturedSend', () => {
-                          s.raanaCaptDest = 'darkmere';
-                          s.raanaCaptReturn = s.return;
-                        });
-                      } else {
-                        html('<p class="usedpass">Send to Darkmere</p>');
+                      if (s.mch.yardslot20.type === 17 || s.mch.yardslot20.type === 15) {
+                        text(' ');
+                        if (s.mch.yardslot20.other5 >= 75) {
+                          html('<p class="usedpass">Darkmere (full!)</p>');
+                        } else if (s.cash >= 100) {
+                          link('Send to Darkmere', 'RaanaCapturedSend', () => {
+                            s.raanaCaptDest = 'darkmere';
+                            s.raanaCaptReturn = s.return;
+                          });
+                        } else {
+                          html('<p class="usedpass">Send to Darkmere</p>');
+                        }
+                        text(' ');
                       }
                       text(' ');
                     }

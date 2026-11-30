@@ -1677,7 +1677,9 @@ export default function p_Economy2() {
         text(' ');
       }
       text(' ');
-      t.islamfac *= setup.raanaLoyaltyMultiplier('caliphate');
+      if (setup.raanaModuleEnabledV16146('faction_income')) {
+        t.islamfac *= setup.raanaLoyaltyMultiplier('caliphate');
+      }
       text(' ');
       if (setup.raanaWarBlocksFactionBenefits('caliphate')) {
         t.islamfac = 0;
@@ -1741,20 +1743,28 @@ export default function p_Economy2() {
         text(' ');
       }
       text(' ');
-      t.carozzabus *= setup.raanaLoyaltyMultiplier('carozza');
+      if (setup.raanaModuleEnabledV16146('faction_income')) {
+        t.carozzabus *= setup.raanaLoyaltyMultiplier('carozza');
+      }
       text(' ');
       if (setup.raanaWarBlocksFactionBenefits('carozza')) {
         t.carozzabus = 0;
       }
       text(' ');
-      t.carozzabus = Math.round(t.carozzabus);
+      if (setup.raanaModuleEnabledV16146('faction_income')) {
+        t.carozzabus = Math.round(t.carozzabus);
+      }
       text(' ');
       s.cashtot += t.carozzabus;
       text(' ');
       t.busshow += t.carozzabus;
       text(' ');
       if (s.rebbus2 >= 1 && setup.raanaWarBlocksFactionBenefits('carozza') === false) {
-        t.raanaCarozzaExtra = Math.round(s.faction.mob.standing * setup.raanaLoyaltyMultiplier('carozza'));
+        if (setup.raanaModuleEnabledV16146('faction_income')) {
+          t.raanaCarozzaExtra = Math.round(s.faction.mob.standing * setup.raanaLoyaltyMultiplier('carozza'));
+        } else {
+          t.raanaCarozzaExtra = s.faction.mob.standing;
+        }
         s.cashtot += t.raanaCarozzaExtra;
         t.busshow += t.raanaCarozzaExtra;
         t.carozzabus += t.raanaCarozzaExtra;
@@ -1989,7 +1999,9 @@ export default function p_Economy2() {
         t.cathfac *= 0.75;
       }
       text(' ');
-      t.cathfac *= setup.raanaLoyaltyMultiplier('catholic');
+      if (setup.raanaModuleEnabledV16146('faction_income')) {
+        t.cathfac *= setup.raanaLoyaltyMultiplier('catholic');
+      }
       text(' ');
       if (setup.raanaWarBlocksFactionBenefits('catholic')) {
         t.cathfac = 0;
@@ -2075,13 +2087,17 @@ export default function p_Economy2() {
         t.valgardinc *= 1.2;
       }
       text(' ');
-      t.valgardinc *= setup.raanaLoyaltyMultiplier('aesir');
+      if (setup.raanaModuleEnabledV16146('faction_income')) {
+        t.valgardinc *= setup.raanaLoyaltyMultiplier('aesir');
+      }
       text(' ');
       if (setup.raanaWarBlocksFactionBenefits('aesir')) {
         t.valgardinc = 0;
       }
       text(' ');
-      t.valgardinc = Math.round(t.valgardinc);
+      if (setup.raanaModuleEnabledV16146('faction_income')) {
+        t.valgardinc = Math.round(t.valgardinc);
+      }
       text(' ');
       s.cashtot += t.valgardinc;
       text(' ');
@@ -2089,66 +2105,90 @@ export default function p_Economy2() {
       text(' ');
     }
     text('      ');
-    if (s.faction.viking.standing >= 100 && setup.raanaWarBlocksFactionBenefits('aesir') === false) {
-      text(' ');
-      t.raanaAesirFac = Math.round(s.faction.viking.power * 2 * setup.raanaLoyaltyMultiplier('aesir'));
-      text(' ');
-      s.cashtot += t.raanaAesirFac;
-      t.busshow += t.raanaAesirFac;
-      text(' ');
+    if (setup.raanaModuleEnabledV16146('faction_income')) {
+      if (s.faction.viking.standing >= 100 && setup.raanaWarBlocksFactionBenefits('aesir') === false) {
+        text(' ');
+        t.raanaAesirFac = Math.round(s.faction.viking.power * 2 * setup.raanaLoyaltyMultiplier('aesir'));
+        text(' ');
+        s.cashtot += t.raanaAesirFac;
+        t.busshow += t.raanaAesirFac;
+        text(' ');
+      }
     }
     text(' ');
-    if (s.faction.cyker.standing >= 100 && setup.raanaWarBlocksFactionBenefits('cyker') === false) {
-      text(' ');
-      t.raanaCykerFac = Math.round(s.faction.cyker.power * 2 * setup.raanaLoyaltyMultiplier('cyker'));
-      text(' ');
-      s.cashtot += t.raanaCykerFac;
-      t.busshow += t.raanaCykerFac;
-      text(' ');
+    if (setup.raanaModuleEnabledV16146('faction_income')) {
+      if (s.faction.cyker.standing >= 100 && setup.raanaWarBlocksFactionBenefits('cyker') === false) {
+        text(' ');
+        t.raanaCykerFac = Math.round(s.faction.cyker.power * 2 * setup.raanaLoyaltyMultiplier('cyker'));
+        text(' ');
+        s.cashtot += t.raanaCykerFac;
+        t.busshow += t.raanaCykerFac;
+        text(' ');
+      }
     }
     text(' ');
-    if (s.faction.ikaanos.standing >= 100 && setup.raanaWarBlocksFactionBenefits('republic') === false) {
-      text(' ');
-      t.raanaRepublicFac = Math.round(s.faction.ikaanos.power * 2);
-      text(' ');
-      s.cashtot += t.raanaRepublicFac;
-      t.busshow += t.raanaRepublicFac;
-      text(' ');
+    if (setup.raanaModuleEnabledV16146('faction_income')) {
+      if (s.faction.ikaanos.standing >= 100 && setup.raanaWarBlocksFactionBenefits('republic') === false) {
+        text(' ');
+        t.raanaRepublicFac = Math.round(s.faction.ikaanos.power * 2);
+        text(' ');
+        s.cashtot += t.raanaRepublicFac;
+        t.busshow += t.raanaRepublicFac;
+        text(' ');
+      }
     }
     text(' ');
-    if (s.faction.christian.standing >= 100 && setup.raanaWarBlocksFactionBenefits('catholic') === false) {
-      text(' ');
-      t.raanaCatholicBase = Math.round(s.faction.christian.power * 2 * setup.raanaLoyaltyMultiplier('catholic'));
-      text(' ');
-      s.cashtot += t.raanaCatholicBase;
-      t.busshow += t.raanaCatholicBase;
-      t.cathfac += t.raanaCatholicBase;
-      text(' ');
+    if (setup.raanaModuleEnabledV16146('faction_income')) {
+      if (s.faction.christian.standing >= 100 && setup.raanaWarBlocksFactionBenefits('catholic') === false) {
+        text(' ');
+        t.raanaCatholicBase = Math.round(s.faction.christian.power * 2 * setup.raanaLoyaltyMultiplier('catholic'));
+        text(' ');
+        s.cashtot += t.raanaCatholicBase;
+        t.busshow += t.raanaCatholicBase;
+        t.cathfac += t.raanaCatholicBase;
+        text(' ');
+      }
     }
     text(' ');
     if (s.faction.muslim.standing >= 100 && setup.raanaWarBlocksFactionBenefits('caliphate') === false) {
-      t.islamfac = Math.round(s.faction.muslim.power * 2 * setup.raanaLoyaltyMultiplier('caliphate'));
+      if (setup.raanaModuleEnabledV16146('faction_income')) {
+        t.islamfac = Math.round(s.faction.muslim.power * 2 * setup.raanaLoyaltyMultiplier('caliphate'));
+      } else {
+        t.islamfac = s.faction.muslim.power * 2;
+      }
       s.cashtot += t.islamfac;
       t.busshow += t.islamfac;
       t.facinf += s.faction.muslim.power;
     }
     text(' ');
     if (s.faction.kymanto.standing >= 100 && setup.raanaWarBlocksFactionBenefits('kymanto') === false) {
-      t.kymfac = Math.round(s.faction.kymanto.power * 2 * setup.raanaLoyaltyMultiplier('kymanto'));
+      if (setup.raanaModuleEnabledV16146('faction_income')) {
+        t.kymfac = Math.round(s.faction.kymanto.power * 2 * setup.raanaLoyaltyMultiplier('kymanto'));
+      } else {
+        t.kymfac = s.faction.kymanto.power * 2;
+      }
       s.cashtot += t.kymfac;
       t.busshow += t.kymfac;
       t.facinf += s.faction.kymanto.power;
     }
     text(' ');
     if (s.faction.preacher.standing >= 100 && setup.raanaWarBlocksFactionBenefits('preacher') === false) {
-      t.prefac = Math.round(s.faction.preacher.power * 2 * setup.raanaLoyaltyMultiplier('preacher'));
+      if (setup.raanaModuleEnabledV16146('faction_income')) {
+        t.prefac = Math.round(s.faction.preacher.power * 2 * setup.raanaLoyaltyMultiplier('preacher'));
+      } else {
+        t.prefac = s.faction.preacher.power * 2;
+      }
       s.cashtot += t.prefac;
       t.busshow += t.prefac;
       t.facinf += s.faction.preacher.power;
     }
     text(' ');
     if (s.faction.his.standing >= 100 && setup.raanaWarBlocksFactionBenefits('whitehaven') === false) {
-      t.hisfac = Math.round(s.faction.his.power * 2 * setup.raanaLoyaltyMultiplier('whitehaven'));
+      if (setup.raanaModuleEnabledV16146('faction_income')) {
+        t.hisfac = Math.round(s.faction.his.power * 2 * setup.raanaLoyaltyMultiplier('whitehaven'));
+      } else {
+        t.hisfac = s.faction.his.power * 2;
+      }
       s.cashtot += t.hisfac;
       t.busshow += t.hisfac;
       t.facinf += s.faction.his.power;
@@ -2192,13 +2232,17 @@ export default function p_Economy2() {
         text(' ');
       }
       text(' ');
-      t.banditfac *= setup.raanaLoyaltyMultiplier('underworld');
+      if (setup.raanaModuleEnabledV16146('faction_income')) {
+        t.banditfac *= setup.raanaLoyaltyMultiplier('underworld');
+      }
       text(' ');
       if (setup.raanaWarBlocksFactionBenefits('underworld')) {
         t.banditfac = 0;
       }
       text(' ');
-      t.banditfac = Math.round(t.banditfac);
+      if (setup.raanaModuleEnabledV16146('faction_income')) {
+        t.banditfac = Math.round(t.banditfac);
+      }
       text(' ');
       s.cashtot += t.banditfac;
       text(' ');
@@ -2913,7 +2957,7 @@ export default function p_Economy2() {
         t.laborshow += 40;
       }
       text('  ');
-      if (t.testnpc.dayblock === 706) {
+      if (setup.raanaModuleEnabledV16146('street_criminal') && t.testnpc.dayblock === 706) {
         text(' ');
         if (t.testnpc.raanaStreetIncome === undefined) {
           t.testnpc.raanaStreetIncome = 0;

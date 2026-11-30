@@ -36,6 +36,13 @@ Only the 6 Spy Chief hook files were hand-edited, so after converting in a scrat
 differed was copied, except those 6, whose hooks were re-applied from the Spy Chief commit (`git show ab1f547`, `patch --fuzz=3`).
 The runtime script is split by `tools/extract-mod-runtime.mjs` (see `docs/mods.md`). Result: 106 new + 262 changed passages, typecheck clean.
 
+### Third update: HouseWars V16.145 -> V16.171 (2026-11-30)
+
+Because several files now carried hand edits (Spy Chief hooks, one stray-tag fix), this time every passage was merged three ways by name:
+old conversion (kept from the previous update) vs new conversion vs your file; untouched files were copied, edited ones merged with `git merge-file`
+(5 clean merges, 0 conflicts; 58 passages updated, none added). Then `extract-mod-runtime`, CSS, state regeneration, differential test (663 identical,
+103 same-failure, 16 known cosmetic/random-dependent differences of 782) and the fuzz bot (0 errors).
+
 ## If you edit passages that upstream also changes
 
 Keep your edits in separate passages/files where possible (new files never conflict). For edits to existing passages, commit them in git first; the commit history then shows exactly what you changed

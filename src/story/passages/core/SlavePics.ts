@@ -1261,7 +1261,7 @@ export default function p_SlavePics() {
           text(' ');
         } else {
           text(' ');
-          image(s.imgpath + 'AvGen/wegamale.png');
+          image(setup.raanaAppearanceArmorV16171('wega.png', t.npc, t.age, s.imgpath + 'AvGen/wegamale.png'));
           text(' ');
         }
         text(' ');

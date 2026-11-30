@@ -871,22 +871,28 @@ export default function p_HouseControl() {
           el('div', { class: 'padd30left tex14px left' }, () => {
             el('div', { class: 'row' }, () => {
               el('div', { class: 'econame bold tex14px' }, () => {
-                if (s.faction.viking.state >= 1) {
-                  html('Aesir Tribe:<br>');
-                } else {
-                  html('<div class="opac">Aesir Tribe:<br></div>');
+                if (setup.raanaModuleEnabledV16146('faction_income')) {
+                  if (s.faction.viking.state >= 1) {
+                    html('Aesir Tribe:<br>');
+                  } else {
+                    html('<div class="opac">Aesir Tribe:<br></div>');
+                  }
                 }
                 text(' ');
-                if (s.faction.cyker.state >= 1) {
-                  html('House Cyker:<br>');
-                } else {
-                  html('<div class="opac">House Cyker:<br></div>');
+                if (setup.raanaModuleEnabledV16146('faction_income')) {
+                  if (s.faction.cyker.state >= 1) {
+                    html('House Cyker:<br>');
+                  } else {
+                    html('<div class="opac">House Cyker:<br></div>');
+                  }
                 }
                 text(' ');
-                if (s.faction.ikaanos.state >= 1) {
-                  html('The Republic:<br>');
-                } else {
-                  html('<div class="opac">The Republic:<br></div>');
+                if (setup.raanaModuleEnabledV16146('faction_income')) {
+                  if (s.faction.ikaanos.state >= 1) {
+                    html('The Republic:<br>');
+                  } else {
+                    html('<div class="opac">The Republic:<br></div>');
+                  }
                 }
                 text(' ');
                 if (s.faction.christian.state >= 1) {
@@ -935,27 +941,36 @@ export default function p_HouseControl() {
                 }
               });
               el('div', { class: 'econr' }, () => {
-                if (s.faction.viking.state >= 1) {
-                  text('+$');
-                  print(setup.formatNumber(t.raanaAesirFac));
-                } else {
-                  html('<div class="red">Fallen</div>');
+                if (setup.raanaModuleEnabledV16146('faction_income')) {
+                  if (s.faction.viking.state >= 1) {
+                    text('+$');
+                    print(setup.formatNumber(t.raanaAesirFac));
+                  } else {
+                    html('<div class="red">Fallen</div>');
+                  }
+                  html('<br>');
                 }
-                html('<br>');
-                if (s.faction.cyker.state >= 1) {
-                  text('+$');
-                  print(setup.formatNumber(t.raanaCykerFac));
-                } else {
-                  html('<div class="red">Fallen</div>');
+                text(' ');
+                if (setup.raanaModuleEnabledV16146('faction_income')) {
+                  if (s.faction.cyker.state >= 1) {
+                    text('+$');
+                    print(setup.formatNumber(t.raanaCykerFac));
+                  } else {
+                    html('<div class="red">Fallen</div>');
+                  }
+                  html('<br>');
                 }
-                html('<br>');
-                if (s.faction.ikaanos.state >= 1) {
-                  text('+$');
-                  print(setup.formatNumber(t.raanaRepublicFac));
-                } else {
-                  html('<div class="red">Fallen</div>');
+                text(' ');
+                if (setup.raanaModuleEnabledV16146('faction_income')) {
+                  if (s.faction.ikaanos.state >= 1) {
+                    text('+$');
+                    print(setup.formatNumber(t.raanaRepublicFac));
+                  } else {
+                    html('<div class="red">Fallen</div>');
+                  }
+                  html('<br>');
                 }
-                html('<br>');
+                text(' ');
                 if (t.virginloss === true) {
                   hovertip('Church under siege!', () => {
                     html('<div class="red">+$0</div>');

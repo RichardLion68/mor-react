@@ -983,7 +983,7 @@ export default function p_Interact() {
               text('Chancellor ');
             }
             show(s.girlname, '$girlname');
-            if (setup.raanaUniqueNpcRememberV16136(t.npc)) {
+            if (setup.raanaUniqueNpcRememberV16136(t.npc) && setup.raanaModuleEnabledV16146('unique_indicator')) {
               html('<span class="raana-unique-star-v16136" title="Unique NPC" aria-label="Unique NPC">★</span>');
             }
           });

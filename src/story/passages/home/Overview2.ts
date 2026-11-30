@@ -141,13 +141,17 @@ export default function p_Overview2() {
             if (t.catbusy === true) {
               delete t.tasksok;
             }
-            if (t.npc.mychild === true && t.npc.status === 9 && t.npc.age >= 10 && t.npc.age < 18) {
-              html('<div class="tex3px"><br></div>');
-              link('Send off (House)', 'RaanaChildFactionSendoff', () => {
-                s.raanaSendoffNpc = t.npc.actnpc;
-                s.raanaSendoffDest = null;
-                s.raanaSendoffDone = false;
-              });
+            if (setup.raanaModuleEnabledV16146('sendoff')) {
+              text(' ');
+              if (t.npc.mychild === true && t.npc.status === 9 && t.npc.age >= 10 && t.npc.age < 18) {
+                html('<div class="tex3px"><br></div>');
+                link('Send off (House)', 'RaanaChildFactionSendoff', () => {
+                  s.raanaSendoffNpc = t.npc.actnpc;
+                  s.raanaSendoffDest = null;
+                  s.raanaSendoffDone = false;
+                });
+                text(' ');
+              }
               text(' ');
             }
             text(' ');

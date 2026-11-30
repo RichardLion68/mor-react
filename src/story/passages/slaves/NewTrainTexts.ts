@@ -2253,7 +2253,7 @@ export default function p_NewTrainTexts() {
         (t.raanaChildTrain.actnpc === s.cs4_actnpc && s.cslot4 >= 1)
       ) {
         text(' ');
-        if (setup.raanaExpandedEnabledV1677('children')) {
+        if (setup.raanaModuleEnabledV16146('child_development')) {
           setup.raanaChildSpecTraining(t.raanaChildTrain, 'melee');
         }
         text(' ');
@@ -2871,7 +2871,7 @@ export default function p_NewTrainTexts() {
         (t.raanaChildTrain.actnpc === s.cs4_actnpc && s.cslot4 >= 1)
       ) {
         text(' ');
-        if (setup.raanaExpandedEnabledV1677('children')) {
+        if (setup.raanaModuleEnabledV16146('child_development')) {
           setup.raanaChildSpecTraining(t.raanaChildTrain, 'ranged');
         }
         text(' ');

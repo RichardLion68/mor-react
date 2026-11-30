@@ -4,7 +4,7 @@ import { action, capture, el, goto, html, include, link, print, s, setup, show, 
 export const meta = { name: 'RaanaChildFactionSendoff', tags: ['nobr'] };
 
 export default function p_RaanaChildFactionSendoff() {
-  if (setup.raanaExpandedEnabledV1677('children')) {
+  if (setup.raanaModuleEnabledV16146('sendoff')) {
     text(' ');
     text('   ');
     setup.raanaWarEnforceDomainRestrictions();

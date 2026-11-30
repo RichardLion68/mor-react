@@ -228,7 +228,7 @@ export default function p_EndExe() {
   }
   if (s.av_meleeweapon !== t.npc.meleeweapon && s.av_meleeweapon !== undefined) {
     text(' ');
-    if (setup.raanaExpandedEnabledV1677('children')) {
+    if (setup.raanaModuleEnabledV16146('child_development')) {
       setup.raanaChildSpecEquipmentChanged(t.npc, 'melee', s.av_meleeweapon);
     }
     text(' ');
@@ -237,7 +237,7 @@ export default function p_EndExe() {
   }
   if (s.av_weapon !== t.npc.weapon && s.av_weapon !== undefined) {
     text(' ');
-    if (setup.raanaExpandedEnabledV1677('children')) {
+    if (setup.raanaModuleEnabledV16146('child_development')) {
       setup.raanaChildSpecEquipmentChanged(t.npc, 'ranged', s.av_weapon);
     }
     text(' ');

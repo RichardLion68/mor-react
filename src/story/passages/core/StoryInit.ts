@@ -554,5 +554,37 @@ export default function p_StoryInit() {
     wars: false,
     mines: false,
   };
+  html('<br><br>');
+  s.raanaModulesV16146 = {
+    inherited_appearance: false,
+    genealogy: false,
+    nursery: false,
+    heir: false,
+    house_rules: false,
+    npc_generation: false,
+    scavenger: false,
+    npc_pregnancy: false,
+    child_development: false,
+    dynasty: false,
+    sendoff: false,
+    classroom: false,
+    npc_titles: false,
+    custom_trading: false,
+    captive_dispatch: false,
+    street_criminal: false,
+    zapin: false,
+    wealth_raids: false,
+    house_donations: false,
+    house_politics: false,
+    faction_income: false,
+    declare_master: false,
+    standing_caps: false,
+    faction_loyalty: false,
+    npc_combat: false,
+    social_events: false,
+    unique_indicator: false,
+    quick_save: false,
+    npc_reports: false,
+  };
   html('<br>');
 }

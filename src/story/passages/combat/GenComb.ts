@@ -54,16 +54,14 @@ export default function p_GenComb() {
         t.traitweapon = t.gencomb.traitweapon;
       }
       text('  ');
-      if (setup.raanaExpandedEnabledV1677('children')) {
-        text(' ');
-        t.raanaChildActiveSpec = setup.raanaChildSpecActiveForWeapon(t.gencomb, s.equipped);
-        text(' ');
-        if (t.raanaChildActiveSpec >= 1) {
-          t.traitweapon = t.raanaChildActiveSpec;
-        }
-        text(' ');
+      t.raanaChildActiveSpec = setup.raanaChildSpecActiveForWeapon(t.gencomb, s.equipped);
+      text(' ');
+      if (t.raanaChildActiveSpec >= 1) {
+        t.traitweapon = t.raanaChildActiveSpec;
+      }
+      text(' ');
+      if (setup.raanaModuleEnabledV16146('child_development')) {
         setup.raanaChildSpecCombatUse(t.gencomb, s.equipped);
-        text(' ');
       }
       text('  ');
       delete t.raanaDualDexBonus;

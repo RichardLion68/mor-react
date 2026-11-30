@@ -16270,252 +16270,399 @@ export default function p_MScavingTexts() {
     }
     text(' ');
   }
-  text('  ');
-  if (s.mscaving === 1004) {
-    text(' ');
-    include('NewLoad');
+  text(' ');
+  if (s.mscaving === 1004 && !setup.raanaModuleEnabledV16146('zapin') && s.guardsend === true) {
+    delete s.guardsend;
+    s.adpos = 0;
+  }
+  text(' ');
+  if (setup.raanaModuleEnabledV16146('zapin')) {
     text('  ');
-    t.stab = 10;
-    text(' ');
-    if (t.npc.willpower >= 7) {
+    if (s.mscaving === 1004) {
       text(' ');
-      if (t.npc.masterlove <= 9) {
-        t.stab -= 10;
+      include('NewLoad');
+      text('  ');
+      t.stab = 10;
+      text(' ');
+      if (t.npc.willpower >= 7) {
+        text(' ');
+        if (t.npc.masterlove <= 9) {
+          t.stab -= 10;
+        }
+        text(' ');
+        if (t.npc.masterlove <= 19) {
+          t.stab -= 10;
+        }
+        text(' ');
+        if (t.npc.scarefactor >= 5) {
+          t.stab -= 10;
+        }
+        text(' ');
+        if (t.npc.scarefactor >= 15) {
+          t.stab -= 10;
+        }
+        text(' ');
+        if (t.npc.body >= 6 && t.npc.masterlove <= 14) {
+          t.stab -= 6;
+        }
+        text(' ');
+        if (t.npc.body >= 7 && t.npc.masterlove <= 14) {
+          t.stab -= 6;
+        }
+        text(' ');
+        if (t.npc.ranged >= 60 && t.npc.masterlove <= 14) {
+          t.stab -= 20;
+        }
+        text(' ');
+        if (t.npc.melee >= 60 && t.npc.masterlove <= 14) {
+          t.stab -= 20;
+        }
+        text(' ');
       }
       text(' ');
-      if (t.npc.masterlove <= 19) {
-        t.stab -= 10;
+      if (t.npc.masterlove >= 20 && t.npc.scarefactor <= 2) {
+        text(' ');
+        if (t.npc.ranged >= 50) {
+          t.stab += 10;
+        }
+        text(' ');
+        if (t.npc.ranged >= 80) {
+          t.stab += 10;
+        }
+        text(' ');
+        if (t.npc.melee >= 50) {
+          t.stab += 10;
+        }
+        text(' ');
+        if (t.npc.melee >= 80) {
+          t.stab += 10;
+        }
+        text(' ');
+        if (t.npc.masterlove >= 75) {
+          t.stab += 10;
+        }
+        text(' ');
       }
       text(' ');
-      if (t.npc.scarefactor >= 5) {
-        t.stab -= 10;
+      if (s.mch.yardslot9.other5 >= 1) {
+        t.stab /= s.mch.yardslot9.other5;
       }
       text(' ');
-      if (t.npc.scarefactor >= 15) {
-        t.stab -= 10;
+      t.stab = Math.round(t.stab);
+      text('  ');
+      if (t.npc.masterlove >= 50) {
+        text(' ');
+        if (t.npc.ranged >= 40) {
+          t.guard = true;
+        }
+        text(' ');
+        if (t.npc.melee >= 40) {
+          t.guard = true;
+        }
+        text(' ');
+      }
+      text('  ');
+      t.guardstab = 0;
+      text(' ');
+      if (t.npc.willpower >= 7) {
+        text(' ');
+        if (t.npc.masterlove <= 9) {
+          t.guardstab -= 10;
+        }
+        text(' ');
+        if (t.npc.masterlove <= 19) {
+          t.guardstab -= 10;
+        }
+        text(' ');
+        if (t.npc.scarefactor >= 5) {
+          t.guardstab -= 10;
+        }
+        text(' ');
+        if (t.npc.scarefactor >= 15) {
+          t.guardstab -= 10;
+        }
+        text(' ');
+        if (t.npc.body >= 6 && t.npc.masterlove <= 14) {
+          t.guardstab -= 6;
+        }
+        text(' ');
+        if (t.npc.body >= 7 && t.npc.masterlove <= 14) {
+          t.guardstab -= 6;
+        }
+        text(' ');
+        if (t.npc.ranged >= 60 && t.npc.masterlove <= 14) {
+          t.guardstab -= 20;
+        }
+        text(' ');
+        if (t.npc.melee >= 60 && t.npc.masterlove <= 14) {
+          t.guardstab -= 20;
+        }
+        text(' ');
       }
       text(' ');
-      if (t.npc.body >= 6 && t.npc.masterlove <= 14) {
-        t.stab -= 6;
+      if (t.npc.masterlove >= 20 && t.npc.scarefactor <= 2) {
+        text(' ');
+        if (t.npc.ranged >= 50) {
+          t.guardstab += 10;
+        }
+        text(' ');
+        if (t.npc.ranged >= 80) {
+          t.guardstab += 10;
+        }
+        text(' ');
+        if (t.npc.melee >= 50) {
+          t.guardstab += 10;
+        }
+        text(' ');
+        if (t.npc.melee >= 80) {
+          t.guardstab += 10;
+        }
+        text(' ');
+        if (t.npc.masterlove >= 75) {
+          t.guardstab += 10;
+        }
+        text(' ');
       }
       text(' ');
-      if (t.npc.body >= 7 && t.npc.masterlove <= 14) {
-        t.stab -= 6;
+      if (s.mch.yardslot9.other8 >= 1) {
+        text(' ');
+        t.guardstab /= s.mch.yardslot9.other8;
+        text(' ');
       }
       text(' ');
-      if (t.npc.ranged >= 60 && t.npc.masterlove <= 14) {
-        t.stab -= 20;
+      t.guardstab = Math.round(t.guardstab);
+      text(' ');
+      t.guardstab += 10;
+      text(' ');
+      if (t.guardstab < 10) {
+        text(' ');
+        t.guardstab = 10;
+        text(' ');
       }
       text(' ');
-      if (t.npc.melee >= 60 && t.npc.masterlove <= 14) {
-        t.stab -= 20;
+      if (s.mch.yardslot9.other5 >= 50) {
+        t.workerfull = true;
       }
       text(' ');
-    }
-    text(' ');
-    if (t.npc.masterlove >= 20 && t.npc.scarefactor <= 2) {
-      text(' ');
-      if (t.npc.ranged >= 50) {
-        t.stab += 10;
-      }
-      text(' ');
-      if (t.npc.ranged >= 80) {
-        t.stab += 10;
-      }
-      text(' ');
-      if (t.npc.melee >= 50) {
-        t.stab += 10;
-      }
-      text(' ');
-      if (t.npc.melee >= 80) {
-        t.stab += 10;
-      }
-      text(' ');
-      if (t.npc.masterlove >= 75) {
-        t.stab += 10;
-      }
-      text(' ');
-    }
-    text(' ');
-    if (s.mch.yardslot9.other5 >= 1) {
-      t.stab /= s.mch.yardslot9.other5;
-    }
-    text(' ');
-    t.stab = Math.round(t.stab);
-    text('  ');
-    if (t.npc.masterlove >= 50) {
-      text(' ');
-      if (t.npc.ranged >= 40) {
-        t.guard = true;
-      }
-      text(' ');
-      if (t.npc.melee >= 40) {
-        t.guard = true;
-      }
-      text(' ');
-    }
-    text('  ');
-    t.guardstab = 0;
-    text(' ');
-    if (t.npc.willpower >= 7) {
-      text(' ');
-      if (t.npc.masterlove <= 9) {
-        t.guardstab -= 10;
-      }
-      text(' ');
-      if (t.npc.masterlove <= 19) {
-        t.guardstab -= 10;
-      }
-      text(' ');
-      if (t.npc.scarefactor >= 5) {
-        t.guardstab -= 10;
-      }
-      text(' ');
-      if (t.npc.scarefactor >= 15) {
-        t.guardstab -= 10;
-      }
-      text(' ');
-      if (t.npc.body >= 6 && t.npc.masterlove <= 14) {
-        t.guardstab -= 6;
-      }
-      text(' ');
-      if (t.npc.body >= 7 && t.npc.masterlove <= 14) {
-        t.guardstab -= 6;
-      }
-      text(' ');
-      if (t.npc.ranged >= 60 && t.npc.masterlove <= 14) {
-        t.guardstab -= 20;
-      }
-      text(' ');
-      if (t.npc.melee >= 60 && t.npc.masterlove <= 14) {
-        t.guardstab -= 20;
-      }
-      text(' ');
-    }
-    text(' ');
-    if (t.npc.masterlove >= 20 && t.npc.scarefactor <= 2) {
-      text(' ');
-      if (t.npc.ranged >= 50) {
-        t.guardstab += 10;
-      }
-      text(' ');
-      if (t.npc.ranged >= 80) {
-        t.guardstab += 10;
-      }
-      text(' ');
-      if (t.npc.melee >= 50) {
-        t.guardstab += 10;
-      }
-      text(' ');
-      if (t.npc.melee >= 80) {
-        t.guardstab += 10;
-      }
-      text(' ');
-      if (t.npc.masterlove >= 75) {
-        t.guardstab += 10;
-      }
-      text(' ');
-    }
-    text(' ');
-    if (s.mch.yardslot9.other8 >= 1) {
-      text(' ');
-      t.guardstab /= s.mch.yardslot9.other8;
-      text(' ');
-    }
-    text(' ');
-    t.guardstab = Math.round(t.guardstab);
-    text(' ');
-    t.guardstab += 10;
-    text(' ');
-    if (t.guardstab < 10) {
-      text(' ');
-      t.guardstab = 10;
-      text(' ');
-    }
-    text(' ');
-    if (s.mch.yardslot9.other5 >= 50) {
-      t.workerfull = true;
-    }
-    text(' ');
-    if (s.adpos === 0) {
-      text(' You contemplate on sending ');
-      show(t.npc.girlname, '_npc.girlname');
-      text(' off to work at the remote farm in Zapin fields. Doing so will permanently remove ');
-      if (t.sex === 0) {
-        text('her');
-      } else {
-        text('him');
-      }
-      html(
-        ' from the game! <br><br> A transfer also costs $100 in shipping fees. <br><br><strong>' +
-          'Worker Stability modifier:</strong> ',
-      );
-      if (t.stab >= 0) {
-        text('+');
-      }
-      show(t.stab, '_stab');
-      html('.<br>');
-      if (t.guard === true) {
-        html('<strong>Guard Stability modifier:</strong> +');
-        show(t.guardstab, '_guardstab');
-        html('.<br>');
-      }
-      text(' ');
-      if (t.guard !== true) {
+      if (s.adpos === 0) {
+        text(' You contemplate on sending ');
+        show(t.npc.girlname, '_npc.girlname');
+        text(' off to work at the remote farm in Zapin fields. Doing so will permanently remove ');
+        if (t.sex === 0) {
+          text('her');
+        } else {
+          text('him');
+        }
         html(
-          '<br><center><strong>Guard assignment prerequisites not met!</strong><br> <em>' +
-            '(Requires Affection Friendly+ and either Melee </em>or<em> Ranged weapon skill 40+)!</em> </center>',
+          ' from the game! <br><br> A transfer also costs $100 in shipping fees. <br><br><strong>' +
+            'Worker Stability modifier:</strong> ',
         );
-      }
-      text(' ');
-    } else if (s.adpos === 1) {
-      html('<br><br>');
-      el('center', {}, () => {
-        el('div', { class: 'blink_me bigtex uppernocut' }, () => {
-          el('strong', {}, () => {
-            show(t.npc.girlname, '_npc.girlname');
-            text(' has been removed from your household!');
-          });
-        });
-      });
-      if (s.guardsend === true) {
-        s.mch.yardslot9.other8 += 1;
-        s.mch.yardslot9.other6 += t.guardstab;
-        html('<br><br><strong>Guard Stability modifier:</strong> +');
-        show(t.guardstab, '_guardstab');
-        html('.<br>');
-      } else {
-        s.mch.yardslot9.other5 += 1;
-        s.mch.yardslot9.other6 += t.stab;
-        html('<br><br><strong>Worker Stability modifier:</strong> ');
         if (t.stab >= 0) {
           text('+');
         }
         show(t.stab, '_stab');
         html('.<br>');
+        if (t.guard === true) {
+          html('<strong>Guard Stability modifier:</strong> +');
+          show(t.guardstab, '_guardstab');
+          html('.<br>');
+        }
+        text(' ');
+        if (t.guard !== true) {
+          html(
+            '<br><center><strong>Guard assignment prerequisites not met!</strong><br> <em>' +
+              '(Requires Affection Friendly+ and either Melee </em>or<em> Ranged weapon skill 40+)!</em> </center>',
+          );
+        }
+        text(' ');
+      } else if (s.adpos === 1) {
+        html('<br><br>');
+        el('center', {}, () => {
+          el('div', { class: 'blink_me bigtex uppernocut' }, () => {
+            el('strong', {}, () => {
+              show(t.npc.girlname, '_npc.girlname');
+              text(' has been removed from your household!');
+            });
+          });
+        });
+        if (s.guardsend === true) {
+          s.mch.yardslot9.other8 += 1;
+          s.mch.yardslot9.other6 += t.guardstab;
+          html('<br><br><strong>Guard Stability modifier:</strong> +');
+          show(t.guardstab, '_guardstab');
+          html('.<br>');
+        } else {
+          s.mch.yardslot9.other5 += 1;
+          s.mch.yardslot9.other6 += t.stab;
+          html('<br><br><strong>Worker Stability modifier:</strong> ');
+          if (t.stab >= 0) {
+            text('+');
+          }
+          show(t.stab, '_stab');
+          html('.<br>');
+        }
+        text(' ');
+        if (s.mch.yardslot9.other6 > 100) {
+          text(' ');
+          s.mch.yardslot9.other6 = 100;
+          text(' ');
+        }
+        html(' <strong>Current Stability (Zapin Fields):</strong> ');
+        show(s.mch.yardslot9.other6, '$mch.yardslot9.other6');
+        text('. ');
+        delete s.guardsend;
+        text(' ');
+        s.cash -= 100;
+        text(' ');
+        t.donateevent = true;
+        text(' ');
+        t.clearslot = t.npc.actnpc;
+        text(' ');
+        t.deathevent = true;
+        text(' ');
+        t.clearslot += 1;
+        text(' ');
+        include('ClearSlot');
+        text(' ');
       }
       text(' ');
-      if (s.mch.yardslot9.other6 > 100) {
+    }
+    text(' ');
+  } else {
+    text('  ');
+    if (s.mscaving === 1004) {
+      text(' ');
+      include('NewLoad');
+      text(' ');
+      t.stab = 10;
+      text(' ');
+      if (t.npc.willpower >= 7) {
         text(' ');
-        s.mch.yardslot9.other6 = 100;
+        if (t.npc.masterlove <= 9) {
+          t.stab -= 10;
+        }
+        text(' ');
+        if (t.npc.masterlove <= 19) {
+          t.stab -= 10;
+        }
+        text(' ');
+        if (t.npc.scarefactor >= 5) {
+          t.stab -= 10;
+        }
+        text(' ');
+        if (t.npc.scarefactor >= 15) {
+          t.stab -= 10;
+        }
+        text(' ');
+        if (t.npc.body >= 6 && t.npc.masterlove <= 14) {
+          t.stab -= 6;
+        }
+        text(' ');
+        if (t.npc.body >= 7 && t.npc.masterlove <= 14) {
+          t.stab -= 6;
+        }
+        text(' ');
+        if (t.npc.ranged >= 60 && t.npc.masterlove <= 14) {
+          t.stab -= 20;
+        }
+        text(' ');
+        if (t.npc.melee >= 60 && t.npc.masterlove <= 14) {
+          t.stab -= 20;
+        }
         text(' ');
       }
-      html(' <strong>Current Stability (Zapin Fields):</strong> ');
-      show(s.mch.yardslot9.other6, '$mch.yardslot9.other6');
-      text('. ');
-      delete s.guardsend;
       text(' ');
-      s.cash -= 100;
+      if (t.npc.masterlove >= 20 && t.npc.scarefactor <= 2) {
+        text(' ');
+        if (t.npc.ranged >= 50) {
+          t.stab += 10;
+        }
+        text(' ');
+        if (t.npc.ranged >= 80) {
+          t.stab += 10;
+        }
+        text(' ');
+        if (t.npc.melee >= 50) {
+          t.stab += 10;
+        }
+        text(' ');
+        if (t.npc.melee >= 80) {
+          t.stab += 10;
+        }
+        text(' ');
+        if (t.npc.masterlove >= 75) {
+          t.stab += 10;
+        }
+        text(' ');
+      }
       text(' ');
-      t.donateevent = true;
+      if (s.mch.yardslot9.other5 >= 1) {
+        t.stab /= s.mch.yardslot9.other5;
+      }
       text(' ');
-      t.clearslot = t.npc.actnpc;
+      if (s.mch.yardslot9.other5 >= 50) {
+        t.workerfull = true;
+      }
       text(' ');
-      t.deathevent = true;
+      t.stab = Math.round(t.stab);
       text(' ');
-      t.clearslot += 1;
-      text(' ');
-      include('ClearSlot');
+      if (s.adpos === 0) {
+        text(' You contemplate on sending ');
+        show(t.npc.girlname, '_npc.girlname');
+        text(' off to work at the remote farm in Zapin fields. Doing so will permanently remove ');
+        if (t.sex === 0) {
+          text('her');
+        } else {
+          text('him');
+        }
+        html(
+          ' from the game! <br><br> A transfer also costs $100 in shipping fees. <br><br><strong>' +
+            'Stability modifier:</strong> ',
+        );
+        if (t.stab >= 0) {
+          text('+');
+        }
+        show(t.stab, '_stab');
+        html('.<br>');
+      } else if (s.adpos === 1) {
+        html('<br><br>');
+        el('center', {}, () => {
+          el('div', { class: 'blink_me bigtex uppernocut' }, () => {
+            el('strong', {}, () => {
+              show(t.npc.girlname, '_npc.girlname');
+              text(' has been removed from your household!');
+            });
+          });
+        });
+        s.mch.yardslot9.other5 += 1;
+        html('<br><br><strong>Stability modifier:</strong> ');
+        if (t.stab >= 0) {
+          text('+');
+        }
+        show(t.stab, '_stab');
+        html('.<br>');
+        s.mch.yardslot9.other6 += t.stab;
+        if (s.mch.yardslot9.other6 > 100) {
+          text(' ');
+          s.mch.yardslot9.other6 = 100;
+          text(' ');
+        }
+        html('<strong>Current Stability (Zapin Fields):</strong> ');
+        show(s.mch.yardslot9.other6, '$mch.yardslot9.other6');
+        text('. ');
+        s.cash -= 100;
+        text(' ');
+        t.donateevent = true;
+        text(' ');
+        t.clearslot = t.npc.actnpc;
+        text(' ');
+        t.deathevent = true;
+        text(' ');
+        t.clearslot += 1;
+        text(' ');
+        include('ClearSlot');
+        text(' ');
+      }
       text(' ');
     }
     text(' ');

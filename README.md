@@ -1,6 +1,6 @@
 # Masters of Raana — React port
 
-A React + TypeScript + Vite port of the Twine/SugarCube game *Slavemasters of Haalu / Masters of Raana*, currently at game version **0.8.5.2 with the HouseWars mod**
+A React + TypeScript + Vite port of the Twine/SugarCube game *Slavemasters of Haalu / Masters of Raana*, currently at game version **0.8.5.2 with the HouseWars mod (V16.171)**
 (source: `MOR852/Masters of Raana/start_game_mod.html`; earlier sources `MOR2/start_game.html` (0.8.5.1) and `operations.html` (0.8.5) were superseded).
 Local, single-player. The original files are untouched.
 

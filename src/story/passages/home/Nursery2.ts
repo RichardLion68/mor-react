@@ -1454,13 +1454,15 @@ export default function p_Nursery2() {
                       'width:150px;margin:0;padding:0;border:0;box-shadow:none;background:none;opacity:1;line-height:20px;',
                   },
                   () => {
-                    if (s.cash >= 100000) {
-                      action('Expand Nursery ($100,000)', () => {
-                        setup.raanaNurseryExpandV16143();
-                        goto('Nursery2');
-                      });
-                    } else {
-                      html('<p class="ulsmallused">Expand Nursery ($100,000)</p>');
+                    if (setup.raanaModuleEnabledV16146('nursery')) {
+                      if (s.cash >= 100000) {
+                        action('Expand Nursery ($100,000)', () => {
+                          setup.raanaNurseryExpandV16143();
+                          goto('Nursery2');
+                        });
+                      } else {
+                        html('<p class="ulsmallused">Expand Nursery ($100,000)</p>');
+                      }
                     }
                   },
                 );

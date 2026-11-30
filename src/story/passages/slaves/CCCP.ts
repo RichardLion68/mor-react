@@ -142,11 +142,13 @@ export default function p_CCCP() {
                 t.npc.traitin = t.temp.raanaInbredTrait;
               }
               text('   ');
+              setup.raanaGeneticsMaterializeV16150(t.npc, t.temp);
+              text(' ');
               if (setup.raanaExpandedEnabledV1677('children')) {
                 setup.raanaEnsureGroupedChildGeneticsV1553(t.temp);
               }
               text(' ');
-              if (t.temp.raanaGeneticCaps !== undefined) {
+              if (setup.raanaGeneticsEligibleV16150(t.temp) && t.temp.raanaGeneticCaps !== undefined) {
                 text(' ');
                 t.npc.raanaGeneticsVersion = t.temp.raanaGeneticsVersion;
                 text(' ');
@@ -218,7 +220,7 @@ export default function p_CCCP() {
                 t.npc.beauty += either(5, 5, 10, 0, 0, 0, 0, 6);
               }
               text('  ');
-              if (t.temp.raanaInheritedInitial !== undefined) {
+              if (setup.raanaGeneticsEligibleV16150(t.temp) && t.temp.raanaInheritedInitial !== undefined) {
                 text(' ');
                 if (t.temp.raanaInheritedInitial.beauty !== undefined) {
                   t.npc.beauty = t.temp.raanaInheritedInitial.beauty;
@@ -332,7 +334,11 @@ export default function p_CCCP() {
               text('  ');
               t.npc.traitrel = s.mcrel.faith;
               text(' ');
-              if (t.temp.raanaInheritedFaith !== undefined && t.temp.raanaInheritedFaith !== null) {
+              if (
+                setup.raanaGeneticsEligibleV16150(t.temp) &&
+                t.temp.raanaInheritedFaith !== undefined &&
+                t.temp.raanaInheritedFaith !== null
+              ) {
                 t.npc.traitrel = t.temp.raanaInheritedFaith;
               }
               text(' ');

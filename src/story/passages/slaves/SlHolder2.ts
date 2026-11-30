@@ -376,11 +376,15 @@ export default function p_SlHolder2() {
                   text(' ');
                 } else {
                   text(' ');
-                  imageLink(t.img + 'edu_goodsmall_kid.png', 'SMenu2', () => {
-                    s.activenpc = t.actnpc;
-                    s.activeslot = t.call;
-                    s.pnewnpc = true;
-                  });
+                  imageLink(
+                    setup.raanaInheritedGraphicV16171(t.img + 'edu_goodsmall_kid.png', t.npc2, false),
+                    'SMenu2',
+                    () => {
+                      s.activenpc = t.actnpc;
+                      s.activeslot = t.call;
+                      s.pnewnpc = true;
+                    },
+                  );
                   text(' ');
                 }
                 text(' ');
@@ -838,7 +842,7 @@ export default function p_SlHolder2() {
                 });
               }
               text('  ');
-              if (t.day === 706) {
+              if (setup.raanaModuleEnabledV16146('street_criminal') && t.day === 706) {
                 hovertip('Street Criminal - works 20:00-24:00', () => {
                   html('<img src="Mods/HouseWars/thief_icon.png">');
                 });

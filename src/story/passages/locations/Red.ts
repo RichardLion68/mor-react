@@ -481,7 +481,7 @@ export default function p_Red() {
             }
           });
           setup.raanaNeighborEnsureV1600();
-          if (s.raanaNeighbor.assaultActive === true) {
+          if (setup.raanaExpandedEnabledV1677('urban') && s.raanaNeighbor.assaultActive === true) {
             el('style', {}, () => {
               text(
                 ' .raana-neighbor-wall{position:absolute;left:765px;top:45px} .raana-neighbor-inner1{position:absolute;left:790px;top:75px} .raana-neighbor-inner2{position:absolute;left:790px;top:115px} .raana-neighbor-house{position:absolute;left:660px;top:30px} ',
@@ -544,14 +544,6 @@ export default function p_Red() {
                   imageLink('Mods/HouseWars/titan/casa_di_fianco.png', 'RaanaOccupiedHouse');
                 });
               });
-            } else if (s.raanaNeighbor.houseUnlocked === true) {
-              el('div', { class: 'raana-neighbor-house lighthover' }, () => {
-                hovertip('Redhaven Garrison', () => {
-                  imageLink('Mods/HouseWars/titan/casa_di_fianco.png', 'RaanaGarrison', () => {
-                    s.raanaGarrisonReturn = 'Red';
-                  });
-                });
-              });
             }
             text('  ');
             if (s.raanaNeighbor.houseUnlocked === true && s.raanaNeighbor.boss === 0 && !s.raanaNeighbor.ninaChoice) {
@@ -564,6 +556,20 @@ export default function p_Red() {
               });
             }
             text(' ');
+          }
+          text('  ');
+          if (setup.raanaGarrisonAvailableV1643()) {
+            el(
+              'div',
+              { class: 'raana-neighbor-house lighthover', style: 'position:absolute;left:660px;top:30px' },
+              () => {
+                hovertip('Redhaven Garrison', () => {
+                  imageLink('Mods/HouseWars/titan/casa_di_fianco.png', 'RaanaGarrison', () => {
+                    s.raanaGarrisonReturn = 'Red';
+                  });
+                });
+              },
+            );
           }
           text('   ');
           if (s.mcsenateask >= 1 && s.mcsenateask2 === undefined) {

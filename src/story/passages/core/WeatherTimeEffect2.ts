@@ -112,7 +112,7 @@ export default function p_WeatherTimeEffect2() {
     }
     text(' ');
   }
-  if (s.mch !== undefined) {
+  if (setup.raanaModuleEnabledV16146('classroom') && s.mch !== undefined) {
     text(' ');
     if (
       s.mch.classroom !== undefined &&
@@ -146,6 +146,10 @@ export default function p_WeatherTimeEffect2() {
     [180, 230, 'latejobs', [10, 11, 20, 25, 26, 35, 37, 370, 38, 380, 409]],
     [200, 240, 'raanaStreetJobs', [706]],
   ];
+  text(' ');
+  if (!setup.raanaModuleEnabledV16146('street_criminal')) {
+    s.jobsettings = s.jobsettings.slice(0, -1);
+  }
   text(' ');
   t.joblist = [];
   text(' ');
@@ -585,13 +589,13 @@ export default function p_WeatherTimeEffect2() {
         text(' ');
         if (t.npccheck.busy !== 5 && t.npccheck.busy !== 10) {
           text('  ');
-          if (t.npccheck.dayblock === 200) {
+          if (setup.raanaModuleEnabledV16146('classroom') && t.npccheck.dayblock === 200) {
             text(' ');
             t.npccheck.tempstamina -= 10;
             text(' ');
           }
           text(' ');
-          if (t.npccheck.dayblock === 201) {
+          if (setup.raanaModuleEnabledV16146('classroom') && t.npccheck.dayblock === 201) {
             text(' ');
             t.npccheck.tempstamina -= 12;
             text(' ');

@@ -9664,7 +9664,7 @@ body:has(.raana-lara-gameover-v16118) { overflow:hidden; }
 .raana-ancestry-help-v16137 {font-size:.85em;margin-left:4px;}
 
 
-/* ---- HouseWars mod: <style> blocks from the page head (tools/extract.mjs appends these) ---- */
+/* injected by the page: raana-classroom-mod-style */
 
 /* RAANA CLASSROOM MOD V0.21 */
 .raana-basement-map img {
@@ -9712,6 +9712,8 @@ body:has(.raana-lara-gameover-v16118) { overflow:hidden; }
 }
 
 
+
+/* injected by the page: raana-manhunter-outpost-style */
 
 .raana-mh-panel {
     width: 520px;
@@ -9887,6 +9889,8 @@ body:has(.raana-lara-gameover-v16118) { overflow:hidden; }
 }
 
 
+/* injected by the page: raana-expanded-help-layout-v1679 */
+
 /* RAANA EXPANDED HELP ICON LAYOUT V16.79: only Options -> House Wars */
 .raana-expanded-row-v1679 .raana-expanded-label-v1679 {
     max-width: 136px;
@@ -9921,3 +9925,6 @@ body:has(.raana-lara-gameover-v16118) { overflow:hidden; }
     object-fit: contain;
 }
 
+
+/* injected by the page: raana-help-v170 */
+.raana-help-v170{display:inline-block;vertical-align:middle}.raana-help-v170 img{width:18px!important;height:18px!important;object-fit:contain}

@@ -1364,21 +1364,15 @@ export default function p_Mid() {
   text(' ');
   if (s.speedkids === 1 && t.npc.age <= 17) {
     t.npc.agedays += 9;
-    text(' ');
-  } else if (s.speedkids === 2 && t.npc.age <= 17) {
-    t.npc.agedays += 29;
-    text(' ');
-  } else if (s.speedkids === 3 && t.npc.age <= 17) {
-    t.npc.agedays += 99;
   }
   text('  ');
   setup.raanaTeenSurvivorCheckV1608(t.npc);
   text('  ');
-  if (setup.raanaExpandedEnabledV1677('children')) {
+  if (setup.raanaModuleEnabledV16146('child_development')) {
     setup.raanaChildSpecCheckContinuity(t.npc);
   }
   text('  ');
-  if (setup.raanaExpandedEnabledV1677('children') && setup.raanaExpandedEnabledV1677('katana')) {
+  if (setup.raanaModuleEnabledV16146('child_development') && setup.raanaExpandedEnabledV1677('katana')) {
     setup.raanaNitoDailyCheck(t.npc);
   }
   text(' ');
@@ -1390,15 +1384,15 @@ export default function p_Mid() {
     text(' ');
     setup.raanaTeenSurvivorCheckV1608(t.npc);
     text(' ');
-    if (setup.raanaExpandedEnabledV1677('children')) {
+    if (setup.raanaModuleEnabledV16146('child_development')) {
       setup.raanaChildSpecNaturalBirthday(t.npc);
     }
     text('  ');
-    if (setup.raanaExpandedEnabledV1677('children')) {
+    if (setup.raanaModuleEnabledV16146('child_development')) {
       setup.raanaChildStageProdigyBirthdayV1564(t.npc);
     }
     text('  ');
-    if (setup.raanaExpandedEnabledV1677('children') && setup.raanaExpandedEnabledV1677('katana')) {
+    if (setup.raanaModuleEnabledV16146('child_development') && setup.raanaExpandedEnabledV1677('katana')) {
       setup.raanaNitoBirthday(t.npc);
     }
     text(' ');
@@ -2232,10 +2226,6 @@ export default function p_Mid() {
       t.npc.pregnant += 10;
     }
     text(' ');
-    if (s.pregage === 100) {
-      t.npc.pregnant += 99;
-    }
-    text('  ');
     if (t.npc.pregnant >= 200 && t.npc.dex >= 60 && s.lossroll === 1) {
       t.npc.dex -= 1;
     }

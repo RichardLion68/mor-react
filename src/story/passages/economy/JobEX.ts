@@ -1,5 +1,5 @@
 // Migrated from Twine passage "JobEX" (tags: nobr).
-import { capture, el, hovertip, html, image, s, show, t, text, values } from '../../api';
+import { capture, el, hovertip, html, image, s, setup, show, t, text, values } from '../../api';
 
 export const meta = { name: 'JobEX', tags: ['nobr'] };
 
@@ -140,22 +140,43 @@ export default function p_JobEX() {
     text('   ');
     if (t.jobb === 4090) {
       text(' ');
-      hovertip(
-        () => {
-          html('<strong>Workers:</strong> ');
-          show(s.mch.yardslot9.other5, '$mch.yardslot9.other5');
-          html('/50.<br><strong>Guards:</strong> ');
-          show(s.mch.yardslot9.other8, '$mch.yardslot9.other8');
-          html('.<br><strong>Stability:</strong> ');
-          show(s.mch.yardslot9.other6, '$mch.yardslot9.other6');
-          text('.');
-        },
-        () => {
-          text(' ');
-          image(s.imgpath + 'Butt/occli.png');
-          text(' ');
-        },
-      );
+      if (setup.raanaModuleEnabledV16146('zapin')) {
+        text(' ');
+        hovertip(
+          () => {
+            html('<strong>Workers:</strong> ');
+            show(s.mch.yardslot9.other5, '$mch.yardslot9.other5');
+            html('/50.<br><strong>Guards:</strong> ');
+            show(s.mch.yardslot9.other8, '$mch.yardslot9.other8');
+            html('.<br><strong>Stability:</strong> ');
+            show(s.mch.yardslot9.other6, '$mch.yardslot9.other6');
+            text('.');
+          },
+          () => {
+            text(' ');
+            image(s.imgpath + 'Butt/occli.png');
+            text(' ');
+          },
+        );
+        text(' ');
+      } else {
+        text(' ');
+        hovertip(
+          () => {
+            html('<strong>Workers:</strong> ');
+            show(s.mch.yardslot9.other5, '$mch.yardslot9.other5');
+            html('/50.<br><strong>Stability:</strong> ');
+            show(s.mch.yardslot9.other6, '$mch.yardslot9.other6');
+            text('.');
+          },
+          () => {
+            text(' ');
+            image(s.imgpath + 'Butt/occli.png');
+            text(' ');
+          },
+        );
+        text(' ');
+      }
       text(' ');
     }
     text('  ');

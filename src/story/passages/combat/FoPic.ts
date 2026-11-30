@@ -1,5 +1,5 @@
 // Migrated from Twine passage "FoPic".
-import { el, html, image, s, t, text } from '../../api';
+import { el, html, image, s, setup, t, text } from '../../api';
 
 export const meta = { name: 'FoPic', tags: [] };
 
@@ -220,7 +220,19 @@ export default function p_FoPic() {
           text(' ');
         } else {
           text(' ');
-          image(s.imgpath + 'Combat/wega' + t.cposi + '.png');
+          image(
+            setup.raanaInheritedCombatSpriteV16171(
+              s.imgpath + 'Combat/wega' + t.cposi + '.png',
+              t.cposi,
+              t.sloty,
+              t.girlid,
+              t.age,
+              t.sex,
+              t.trans,
+              t.ko,
+              t.show3,
+            ),
+          );
           text(' ');
         }
         text(' ');
@@ -234,11 +246,35 @@ export default function p_FoPic() {
       text(' ');
       if (t.curhp <= -20 && s.ironman >= 1) {
         el('div', { class: 'baw' }, () => {
-          image(s.imgpath + 'Combat/' + t.dir + '.png');
+          image(
+            setup.raanaInheritedCombatSpriteV16171(
+              s.imgpath + 'Combat/' + t.dir + '.png',
+              t.cposi,
+              t.sloty,
+              t.girlid,
+              t.age,
+              t.sex,
+              t.trans,
+              t.ko,
+              t.show3,
+            ),
+          );
         });
       } else {
         text(' ');
-        image(s.imgpath + 'Combat/' + t.dir + '.png');
+        image(
+          setup.raanaInheritedCombatSpriteV16171(
+            s.imgpath + 'Combat/' + t.dir + '.png',
+            t.cposi,
+            t.sloty,
+            t.girlid,
+            t.age,
+            t.sex,
+            t.trans,
+            t.ko,
+            t.show3,
+          ),
+        );
         text(' ');
       }
       text(' ');

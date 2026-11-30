@@ -6688,12 +6688,20 @@ export default function p_NewRan() {
     s.ran_str = 120;
   }
   text(' ');
+  if (!setup.raanaModuleEnabledV16146('npc_generation') && s.ran_dex >= 111) {
+    s.ran_dex = 110;
+  }
+  text(' ');
   if (s.ran_maxstamina >= 121) {
     s.ran_maxstamina = 120;
   }
   text(' ');
   if (s.ran_pussyxp >= 151) {
     s.ran_pussy = 150;
+  }
+  text(' ');
+  if (!setup.raanaModuleEnabledV16146('npc_generation') && s.ran_melee >= 101) {
+    s.ran_melee = 100;
   }
   text(' ');
   if (s.ran_ranged >= 101) {

@@ -727,127 +727,131 @@ export default function p_AbSlaves3() {
             });
           });
         });
-        if (s.mch !== undefined) {
+        if (setup.raanaModuleEnabledV16146('classroom')) {
           text(' ');
-          if (s.mch.classroom !== undefined && s.mch.classroom.level >= 1) {
+          if (s.mch !== undefined) {
             text(' ');
-            t.classStudentCount = 0;
-            text(' ');
-            t.classTeacherCount = 0;
-            text(' ');
-            for (t.classJobNpc of values(s.npc)) {
+            if (s.mch.classroom !== undefined && s.mch.classroom.level >= 1) {
               text(' ');
-              if (t.classJobNpc.dayblock === 200) {
-                t.classStudentCount += 1;
+              t.classStudentCount = 0;
+              text(' ');
+              t.classTeacherCount = 0;
+              text(' ');
+              for (t.classJobNpc of values(s.npc)) {
+                text(' ');
+                if (t.classJobNpc.dayblock === 200) {
+                  t.classStudentCount += 1;
+                }
+                text(' ');
+                if (t.classJobNpc.dayblock === 201) {
+                  t.classTeacherCount += 1;
+                }
+                text(' ');
               }
-              text(' ');
-              if (t.classJobNpc.dayblock === 201) {
-                t.classTeacherCount += 1;
-              }
-              text(' ');
-            }
-            html('<div class="tex3px"><br></div>');
-            el('div', { class: 'abholder' }, () => {
-              el('div', { class: 'row' }, () => {
-                el('div', { class: 'ab1 lighthover' }, () => {
-                  t.jobb = 200;
-                  hovertip('Attends lessons in the Household classroom.', () => {
-                    text(' ');
-                    image(s.imgpath + 'Butt/info.png');
-                    text(' ');
+              html('<div class="tex3px"><br></div>');
+              el('div', { class: 'abholder' }, () => {
+                el('div', { class: 'row' }, () => {
+                  el('div', { class: 'ab1 lighthover' }, () => {
+                    t.jobb = 200;
+                    hovertip('Attends lessons in the Household classroom.', () => {
+                      text(' ');
+                      image(s.imgpath + 'Butt/info.png');
+                      text(' ');
+                    });
                   });
-                });
-                el('div', { class: 'ab2 ulsmall' }, () => {
-                  if (t.npc.dayblock === 200) {
-                    html('<p class="ulsmallselect">student</p>');
-                  } else if (t.npc.dayblock === 0 && t.block !== true && t.classStudentCount < s.mch.classroom.occ) {
-                    text(' ');
-                    if (t.npc.title !== 901) {
-                      link('student', 'SMenu2', () => {
-                        s.workchange = 200;
-                      });
+                  el('div', { class: 'ab2 ulsmall' }, () => {
+                    if (t.npc.dayblock === 200) {
+                      html('<p class="ulsmallselect">student</p>');
+                    } else if (t.npc.dayblock === 0 && t.block !== true && t.classStudentCount < s.mch.classroom.occ) {
+                      text(' ');
+                      if (t.npc.title !== 901) {
+                        link('student', 'SMenu2', () => {
+                          s.workchange = 200;
+                        });
+                      } else {
+                        html('<p class="ulsmallused">student</p>');
+                      }
+                      text(' ');
                     } else {
                       html('<p class="ulsmallused">student</p>');
                     }
-                    text(' ');
-                  } else {
-                    html('<p class="ulsmallused">student</p>');
-                  }
-                });
-                el('div', { class: 'ab3' }, () => {
-                  hovertip(
-                    () => {
-                      html('<center><strong>- CLASSROOM STUDENTS -</strong></center>');
-                      for (t.cs of values(s.npc)) {
-                        if (t.cs.dayblock === 200) {
-                          el('li', {}, () => {
-                            show(t.cs.girlname, '_cs.girlname');
-                            text(' ');
-                            show(t.cs.last, '_cs.last');
-                          });
+                  });
+                  el('div', { class: 'ab3' }, () => {
+                    hovertip(
+                      () => {
+                        html('<center><strong>- CLASSROOM STUDENTS -</strong></center>');
+                        for (t.cs of values(s.npc)) {
+                          if (t.cs.dayblock === 200) {
+                            el('li', {}, () => {
+                              show(t.cs.girlname, '_cs.girlname');
+                              text(' ');
+                              show(t.cs.last, '_cs.last');
+                            });
+                          }
                         }
-                      }
-                    },
-                    () => {
-                      text(' ');
-                      image(s.imgpath + 'Butt/occli.png');
-                      text(' ');
-                    },
-                  );
-                });
-              });
-            });
-            html('<div class="tex3px"><br></div>');
-            el('div', { class: 'abholder' }, () => {
-              el('div', { class: 'row' }, () => {
-                el('div', { class: 'ab1 lighthover' }, () => {
-                  t.jobb = 201;
-                  hovertip('Teaches pupils in the Household classroom.', () => {
-                    text(' ');
-                    image(s.imgpath + 'Butt/info.png');
-                    text(' ');
+                      },
+                      () => {
+                        text(' ');
+                        image(s.imgpath + 'Butt/occli.png');
+                        text(' ');
+                      },
+                    );
                   });
                 });
-                el('div', { class: 'ab2 ulsmall' }, () => {
-                  if (t.npc.dayblock === 201) {
-                    html('<p class="ulsmallselect">teacher</p>');
-                  } else if (t.npc.dayblock === 0 && t.block !== true && t.classTeacherCount === 0) {
-                    text(' ');
-                    if (t.npc.title !== 901) {
-                      link('teacher', 'SMenu2', () => {
-                        s.workchange = 201;
-                      });
+              });
+              html('<div class="tex3px"><br></div>');
+              el('div', { class: 'abholder' }, () => {
+                el('div', { class: 'row' }, () => {
+                  el('div', { class: 'ab1 lighthover' }, () => {
+                    t.jobb = 201;
+                    hovertip('Teaches pupils in the Household classroom.', () => {
+                      text(' ');
+                      image(s.imgpath + 'Butt/info.png');
+                      text(' ');
+                    });
+                  });
+                  el('div', { class: 'ab2 ulsmall' }, () => {
+                    if (t.npc.dayblock === 201) {
+                      html('<p class="ulsmallselect">teacher</p>');
+                    } else if (t.npc.dayblock === 0 && t.block !== true && t.classTeacherCount === 0) {
+                      text(' ');
+                      if (t.npc.title !== 901) {
+                        link('teacher', 'SMenu2', () => {
+                          s.workchange = 201;
+                        });
+                      } else {
+                        html('<p class="ulsmallused">teacher</p>');
+                      }
+                      text(' ');
                     } else {
                       html('<p class="ulsmallused">teacher</p>');
                     }
-                    text(' ');
-                  } else {
-                    html('<p class="ulsmallused">teacher</p>');
-                  }
-                });
-                el('div', { class: 'ab3' }, () => {
-                  hovertip(
-                    () => {
-                      html('<center><strong>- CLASSROOM TEACHER -</strong></center>');
-                      for (t.ct of values(s.npc)) {
-                        if (t.ct.dayblock === 201) {
-                          el('li', {}, () => {
-                            show(t.ct.girlname, '_ct.girlname');
-                            text(' ');
-                            show(t.ct.last, '_ct.last');
-                          });
+                  });
+                  el('div', { class: 'ab3' }, () => {
+                    hovertip(
+                      () => {
+                        html('<center><strong>- CLASSROOM TEACHER -</strong></center>');
+                        for (t.ct of values(s.npc)) {
+                          if (t.ct.dayblock === 201) {
+                            el('li', {}, () => {
+                              show(t.ct.girlname, '_ct.girlname');
+                              text(' ');
+                              show(t.ct.last, '_ct.last');
+                            });
+                          }
                         }
-                      }
-                    },
-                    () => {
-                      text(' ');
-                      image(s.imgpath + 'Butt/occli.png');
-                      text(' ');
-                    },
-                  );
+                      },
+                      () => {
+                        text(' ');
+                        image(s.imgpath + 'Butt/occli.png');
+                        text(' ');
+                      },
+                    );
+                  });
                 });
               });
-            });
+            }
+            text(' ');
           }
           text(' ');
         }
@@ -1585,51 +1589,55 @@ export default function p_AbSlaves3() {
           }
           text('  ');
         }
-        html('<div class="tex3px"><br></div>');
-        el('div', { class: 'abholder' }, () => {
-          el('div', { class: 'row' }, () => {
-            el('div', { class: 'ab1 lighthover' }, () => {
-              action(
-                () => {
-                  image(s.imgpath + 'Butt/info.png');
-                },
-                () => {
-                  s.raanaInfoNpc = t.npc.actnpc;
-                  popup('RaanaStreetCriminalInfo');
-                },
-              );
-            });
-            el('div', { class: 'ab2 ulsmall' }, () => {
-              if (t.npc.dayblock === 706) {
-                html('<p class="ulsmallselect">street criminal</p>');
-              } else if (
-                t.npc.dayblock === 0 &&
-                (t.npc.status === 2 || t.npc.status === 1) &&
-                t.npc.age >= 18 &&
-                t.block !== true
-              ) {
-                if (t.npc.title !== 901) {
-                  link('street criminal', 'SMenu2', () => {
-                    s.workchange = 706;
-                  });
+        text('  ');
+        if (setup.raanaModuleEnabledV16146('street_criminal')) {
+          html('<div class="tex3px"><br></div>');
+          el('div', { class: 'abholder' }, () => {
+            el('div', { class: 'row' }, () => {
+              el('div', { class: 'ab1 lighthover' }, () => {
+                action(
+                  () => {
+                    image(s.imgpath + 'Butt/info.png');
+                  },
+                  () => {
+                    s.raanaInfoNpc = t.npc.actnpc;
+                    popup('RaanaStreetCriminalInfo');
+                  },
+                );
+              });
+              el('div', { class: 'ab2 ulsmall' }, () => {
+                if (t.npc.dayblock === 706) {
+                  html('<p class="ulsmallselect">street criminal</p>');
+                } else if (
+                  t.npc.dayblock === 0 &&
+                  (t.npc.status === 2 || t.npc.status === 1) &&
+                  t.npc.age >= 18 &&
+                  t.block !== true
+                ) {
+                  if (t.npc.title !== 901) {
+                    link('street criminal', 'SMenu2', () => {
+                      s.workchange = 706;
+                    });
+                  } else {
+                    html('<p class="ulsmallused">street criminal</p>');
+                  }
                 } else {
                   html('<p class="ulsmallused">street criminal</p>');
                 }
-              } else {
-                html('<p class="ulsmallused">street criminal</p>');
-              }
-            });
-            el('div', { class: 'ab3' }, () => {
-              hovertip(
-                '20:00-24:00. Survival determines daily income; Dexterity determines the chance of escaping detection.',
-                () => {
-                  image(s.imgpath + 'Butt/occli.png');
-                },
-              );
+              });
+              el('div', { class: 'ab3' }, () => {
+                hovertip(
+                  '20:00-24:00. Survival determines daily income; Dexterity determines the chance of escaping detection.',
+                  () => {
+                    image(s.imgpath + 'Butt/occli.png');
+                  },
+                );
+              });
             });
           });
-        });
-        html('<div class="tex3px"><br></div>');
+          html('<div class="tex3px"><br></div>');
+        }
+        text('  ');
         include('AcaSlots');
         text(' ');
       }
@@ -3264,45 +3272,48 @@ export default function p_AbSlaves3() {
         delete t.bedcheck;
       }
       if (t.blocktitles !== true) {
-        el('div', { class: 'abholder' }, () => {
-          el('div', { class: 'row' }, () => {
-            el('div', { class: 'ab1' }, () => {
-              hovertip(
-                'One heir. Household child, age 18, 200 Fame, 35 Prestige, no other title or marriage, military occupation or Unemployed. Daily Happiness, Affection, business income and diplomatic opportunities.',
-                () => {
-                  image(s.imgpath + 'Butt/info.png');
-                },
-              );
-            });
-            el('div', { class: 'ab2 ulsmall' }, () => {
-              if (t.npc.title === 901) {
-                link('Revoke Heir', 'SMenu2', () => {
-                  s.titlechange = 0;
-                });
-                text(' ');
-              } else if (setup.raanaHeirReasonV16143(t.npc) === '') {
-                link('Heir', 'SMenu2', () => {
-                  s.titlechange = 901;
-                });
-                text(' ');
-              } else {
-                t.raanaHeirReason = setup.raanaHeirReasonV16143(t.npc);
+        text('  ');
+        if (setup.raanaModuleEnabledV16146('heir')) {
+          el('div', { class: 'abholder' }, () => {
+            el('div', { class: 'row' }, () => {
+              el('div', { class: 'ab1' }, () => {
                 hovertip(
-                  () => show(t.raanaHeirReason),
+                  'One heir. Household child, age 18, 200 Fame, 35 Prestige, no other title or marriage, military occupation or Unemployed. Daily Happiness, Affection, business income and diplomatic opportunities.',
                   () => {
-                    html('<p class="ulsmallused">Heir</p>');
+                    image(s.imgpath + 'Butt/info.png');
                   },
                 );
-              }
-            });
-            el('div', { class: 'ab3' }, () => {
-              if (t.npc.title === 901) {
-                print(setup.raanaHeirChanceV16143(t.npc));
-                text('%');
-              }
+              });
+              el('div', { class: 'ab2 ulsmall' }, () => {
+                if (t.npc.title === 901) {
+                  link('Revoke Heir', 'SMenu2', () => {
+                    s.titlechange = 0;
+                  });
+                  text(' ');
+                } else if (setup.raanaHeirReasonV16143(t.npc) === '') {
+                  link('Heir', 'SMenu2', () => {
+                    s.titlechange = 901;
+                  });
+                  text(' ');
+                } else {
+                  t.raanaHeirReason = setup.raanaHeirReasonV16143(t.npc);
+                  hovertip(
+                    () => show(t.raanaHeirReason),
+                    () => {
+                      html('<p class="ulsmallused">Heir</p>');
+                    },
+                  );
+                }
+              });
+              el('div', { class: 'ab3' }, () => {
+                if (t.npc.title === 901) {
+                  print(setup.raanaHeirChanceV16143(t.npc));
+                  text('%');
+                }
+              });
             });
           });
-        });
+        }
         el('div', { class: 'abholder' }, () => {
           el('div', { class: 'row' }, () => {
             el('div', { class: 'ab1 lighthover' }, () => {
@@ -3536,9 +3547,13 @@ export default function p_AbSlaves3() {
                   text(' ');
                 } else {
                   text(' ');
-                  link('manny', 'SMenu2', () => {
-                    s.titlechange = 4;
-                  });
+                  if (setup.raanaModuleEnabledV16146('npc_titles')) {
+                    link('manny', 'SMenu2', () => {
+                      s.titlechange = 4;
+                    });
+                  } else {
+                    html('<p class="ulsmallused">nanny</p>');
+                  }
                   text(' ');
                 }
                 text(' ');

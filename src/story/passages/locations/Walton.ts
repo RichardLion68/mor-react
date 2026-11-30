@@ -11,6 +11,7 @@ import {
   numberbox,
   random,
   s,
+  setup,
   show,
   t,
   text,
@@ -578,13 +579,16 @@ export default function p_Walton() {
                   ' </div>',
               );
               el('div', { class: 'vendorbuynew' }, () => {
-                el('div', { class: 'raana-shop-qty' }, () => {
-                  el('center', {}, () => {
-                    html('<strong>Quantity (stackable items):</strong> ');
-                    numberbox('_raanaShopQty', 1);
+                if (setup.raanaModuleEnabledV16146('custom_trading')) {
+                  el('div', { class: 'raana-shop-qty' }, () => {
+                    el('center', {}, () => {
+                      html('<strong>Quantity (stackable items):</strong> ');
+                      numberbox('_raanaShopQty', 1);
+                    });
                   });
-                });
-                html('<div class="tex4px"><br></div>');
+                  html('<div class="tex4px"><br></div>');
+                }
+                text(' ');
                 if (s.removebutt === false && s.action15 === false) {
                   text(' ');
                   if (s.cash >= 380) {
@@ -601,17 +605,27 @@ export default function p_Walton() {
                   });
                   if (s.cash >= 380) {
                     el('div', { class: 'ulvendor' }, () => {
-                      link('Purchase', 'Walton', () => {
-                        t.raanaQty = Math.floor(t.raanaShopQty);
-                        t.raanaQty = Math.max(1, t.raanaQty);
-                        t.raanaQty = Math.min(100000, t.raanaQty);
-                        t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 380));
-                        s.event1 = true;
-                        s.cash -= 380 * t.raanaQty;
-                        s.ownpistol += 1 * t.raanaQty;
-                        s.removebutt = true;
-                        s.a9mm += 20 * t.raanaQty;
-                      });
+                      if (setup.raanaModuleEnabledV16146('custom_trading')) {
+                        link('Purchase', 'Walton', () => {
+                          t.raanaQty = Math.floor(t.raanaShopQty);
+                          t.raanaQty = Math.max(1, t.raanaQty);
+                          t.raanaQty = Math.min(100000, t.raanaQty);
+                          t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 380));
+                          s.event1 = true;
+                          s.cash -= 380 * t.raanaQty;
+                          s.ownpistol += 1 * t.raanaQty;
+                          s.removebutt = true;
+                          s.a9mm += 20 * t.raanaQty;
+                        });
+                      } else {
+                        link('Purchase', 'Walton', () => {
+                          s.event1 = true;
+                          s.cash -= 380;
+                          s.ownpistol += 1;
+                          s.removebutt = true;
+                          s.a9mm += 20;
+                        });
+                      }
                     });
                   } else {
                     html('<p class="ulvendorown">Purchase</p>');
@@ -649,17 +663,27 @@ export default function p_Walton() {
                     text(' ');
                     if (s.cash >= 380) {
                       el('div', { class: 'ulvendor' }, () => {
-                        link('Purchase', 'Walton', () => {
-                          t.raanaQty = Math.floor(t.raanaShopQty);
-                          t.raanaQty = Math.max(1, t.raanaQty);
-                          t.raanaQty = Math.min(100000, t.raanaQty);
-                          t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 380));
-                          s.event1 = true;
-                          s.cash -= 380 * t.raanaQty;
-                          s.ownpistol += 1 * t.raanaQty;
-                          s.removebutt = true;
-                          s.a9mm += 20 * t.raanaQty;
-                        });
+                        if (setup.raanaModuleEnabledV16146('custom_trading')) {
+                          link('Purchase', 'Walton', () => {
+                            t.raanaQty = Math.floor(t.raanaShopQty);
+                            t.raanaQty = Math.max(1, t.raanaQty);
+                            t.raanaQty = Math.min(100000, t.raanaQty);
+                            t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 380));
+                            s.event1 = true;
+                            s.cash -= 380 * t.raanaQty;
+                            s.ownpistol += 1 * t.raanaQty;
+                            s.removebutt = true;
+                            s.a9mm += 20 * t.raanaQty;
+                          });
+                        } else {
+                          link('Purchase', 'Walton', () => {
+                            s.event1 = true;
+                            s.cash -= 380;
+                            s.ownpistol += 1;
+                            s.removebutt = true;
+                            s.a9mm += 20;
+                          });
+                        }
                       });
                     } else {
                       html('<p class="ulvendorown">Purchase</p>');
@@ -683,13 +707,16 @@ export default function p_Walton() {
                   ' </div>',
               );
               el('div', { class: 'vendorbuynew' }, () => {
-                el('div', { class: 'raana-shop-qty' }, () => {
-                  el('center', {}, () => {
-                    html('<strong>Quantity (stackable items):</strong> ');
-                    numberbox('_raanaShopQty', 1);
+                if (setup.raanaModuleEnabledV16146('custom_trading')) {
+                  el('div', { class: 'raana-shop-qty' }, () => {
+                    el('center', {}, () => {
+                      html('<strong>Quantity (stackable items):</strong> ');
+                      numberbox('_raanaShopQty', 1);
+                    });
                   });
-                });
-                html('<div class="tex4px"><br></div>');
+                  html('<div class="tex4px"><br></div>');
+                }
+                text(' ');
                 if (s.removebutt === false && s.action15 === false) {
                   text(' ');
                   if (s.cash >= 750) {
@@ -706,17 +733,27 @@ export default function p_Walton() {
                   });
                   if (s.cash >= 750) {
                     el('div', { class: 'ulvendor' }, () => {
-                      link('Purchase', 'Walton', () => {
-                        t.raanaQty = Math.floor(t.raanaShopQty);
-                        t.raanaQty = Math.max(1, t.raanaQty);
-                        t.raanaQty = Math.min(100000, t.raanaQty);
-                        t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 750));
-                        s.event2 = true;
-                        s.cash -= 750 * t.raanaQty;
-                        s.ownrifle += 1 * t.raanaQty;
-                        s.removebutt = true;
-                        s.a306 += 20 * t.raanaQty;
-                      });
+                      if (setup.raanaModuleEnabledV16146('custom_trading')) {
+                        link('Purchase', 'Walton', () => {
+                          t.raanaQty = Math.floor(t.raanaShopQty);
+                          t.raanaQty = Math.max(1, t.raanaQty);
+                          t.raanaQty = Math.min(100000, t.raanaQty);
+                          t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 750));
+                          s.event2 = true;
+                          s.cash -= 750 * t.raanaQty;
+                          s.ownrifle += 1 * t.raanaQty;
+                          s.removebutt = true;
+                          s.a306 += 20 * t.raanaQty;
+                        });
+                      } else {
+                        link('Purchase', 'Walton', () => {
+                          s.event2 = true;
+                          s.cash -= 750;
+                          s.ownrifle += 1;
+                          s.removebutt = true;
+                          s.a306 += 20;
+                        });
+                      }
                     });
                   } else {
                     html('<p class="ulvendorown">Purchase</p>');
@@ -754,17 +791,27 @@ export default function p_Walton() {
                     text(' ');
                     if (s.cash >= 750) {
                       el('div', { class: 'ulvendor' }, () => {
-                        link('Purchase', 'Walton', () => {
-                          t.raanaQty = Math.floor(t.raanaShopQty);
-                          t.raanaQty = Math.max(1, t.raanaQty);
-                          t.raanaQty = Math.min(100000, t.raanaQty);
-                          t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 750));
-                          s.event2 = true;
-                          s.cash -= 750 * t.raanaQty;
-                          s.ownrifle += 1 * t.raanaQty;
-                          s.removebutt = true;
-                          s.a306 += 20 * t.raanaQty;
-                        });
+                        if (setup.raanaModuleEnabledV16146('custom_trading')) {
+                          link('Purchase', 'Walton', () => {
+                            t.raanaQty = Math.floor(t.raanaShopQty);
+                            t.raanaQty = Math.max(1, t.raanaQty);
+                            t.raanaQty = Math.min(100000, t.raanaQty);
+                            t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 750));
+                            s.event2 = true;
+                            s.cash -= 750 * t.raanaQty;
+                            s.ownrifle += 1 * t.raanaQty;
+                            s.removebutt = true;
+                            s.a306 += 20 * t.raanaQty;
+                          });
+                        } else {
+                          link('Purchase', 'Walton', () => {
+                            s.event2 = true;
+                            s.cash -= 750;
+                            s.ownrifle += 1;
+                            s.removebutt = true;
+                            s.a306 += 20;
+                          });
+                        }
                       });
                     } else {
                       html('<p class="ulvendorown">Purchase</p>');
@@ -788,13 +835,16 @@ export default function p_Walton() {
                   ' </div>',
               );
               el('div', { class: 'vendorbuynew' }, () => {
-                el('div', { class: 'raana-shop-qty' }, () => {
-                  el('center', {}, () => {
-                    html('<strong>Quantity (stackable items):</strong> ');
-                    numberbox('_raanaShopQty', 1);
+                if (setup.raanaModuleEnabledV16146('custom_trading')) {
+                  el('div', { class: 'raana-shop-qty' }, () => {
+                    el('center', {}, () => {
+                      html('<strong>Quantity (stackable items):</strong> ');
+                      numberbox('_raanaShopQty', 1);
+                    });
                   });
-                });
-                html('<div class="tex4px"><br></div>');
+                  html('<div class="tex4px"><br></div>');
+                }
+                text(' ');
                 if (s.removebutt === false && s.action15 === false) {
                   text(' ');
                   if (s.cash >= 1900) {
@@ -811,17 +861,27 @@ export default function p_Walton() {
                   });
                   if (s.cash >= 1900) {
                     el('div', { class: 'ulvendor' }, () => {
-                      link('Purchase', 'Walton', () => {
-                        t.raanaQty = Math.floor(t.raanaShopQty);
-                        t.raanaQty = Math.max(1, t.raanaQty);
-                        t.raanaQty = Math.min(100000, t.raanaQty);
-                        t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 1900));
-                        s.event3 = true;
-                        s.cash -= 1900 * t.raanaQty;
-                        s.ownautorifle += 1 * t.raanaQty;
-                        s.removebutt = true;
-                        s.a556 += 38 * t.raanaQty;
-                      });
+                      if (setup.raanaModuleEnabledV16146('custom_trading')) {
+                        link('Purchase', 'Walton', () => {
+                          t.raanaQty = Math.floor(t.raanaShopQty);
+                          t.raanaQty = Math.max(1, t.raanaQty);
+                          t.raanaQty = Math.min(100000, t.raanaQty);
+                          t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 1900));
+                          s.event3 = true;
+                          s.cash -= 1900 * t.raanaQty;
+                          s.ownautorifle += 1 * t.raanaQty;
+                          s.removebutt = true;
+                          s.a556 += 38 * t.raanaQty;
+                        });
+                      } else {
+                        link('Purchase', 'Walton', () => {
+                          s.event3 = true;
+                          s.cash -= 1900;
+                          s.ownautorifle += 1;
+                          s.removebutt = true;
+                          s.a556 += 38;
+                        });
+                      }
                     });
                   } else {
                     html('<p class="ulvendorown">Purchase</p>');
@@ -859,17 +919,27 @@ export default function p_Walton() {
                     text(' ');
                     if (s.cash >= 1900) {
                       el('div', { class: 'ulvendor' }, () => {
-                        link('Purchase', 'Walton', () => {
-                          t.raanaQty = Math.floor(t.raanaShopQty);
-                          t.raanaQty = Math.max(1, t.raanaQty);
-                          t.raanaQty = Math.min(100000, t.raanaQty);
-                          t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 1900));
-                          s.event3 = true;
-                          s.cash -= 1900 * t.raanaQty;
-                          s.ownautorifle += 1 * t.raanaQty;
-                          s.removebutt = true;
-                          s.a556 += 38 * t.raanaQty;
-                        });
+                        if (setup.raanaModuleEnabledV16146('custom_trading')) {
+                          link('Purchase', 'Walton', () => {
+                            t.raanaQty = Math.floor(t.raanaShopQty);
+                            t.raanaQty = Math.max(1, t.raanaQty);
+                            t.raanaQty = Math.min(100000, t.raanaQty);
+                            t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 1900));
+                            s.event3 = true;
+                            s.cash -= 1900 * t.raanaQty;
+                            s.ownautorifle += 1 * t.raanaQty;
+                            s.removebutt = true;
+                            s.a556 += 38 * t.raanaQty;
+                          });
+                        } else {
+                          link('Purchase', 'Walton', () => {
+                            s.event3 = true;
+                            s.cash -= 1900;
+                            s.ownautorifle += 1;
+                            s.removebutt = true;
+                            s.a556 += 38;
+                          });
+                        }
                       });
                     } else {
                       html('<p class="ulvendorown">Purchase</p>');
@@ -893,13 +963,16 @@ export default function p_Walton() {
                   '<em>close combat</em></strong> - damage decreased when fired from a distance.</em> </div>',
               );
               el('div', { class: 'vendorbuynew' }, () => {
-                el('div', { class: 'raana-shop-qty' }, () => {
-                  el('center', {}, () => {
-                    html('<strong>Quantity (stackable items):</strong> ');
-                    numberbox('_raanaShopQty', 1);
+                if (setup.raanaModuleEnabledV16146('custom_trading')) {
+                  el('div', { class: 'raana-shop-qty' }, () => {
+                    el('center', {}, () => {
+                      html('<strong>Quantity (stackable items):</strong> ');
+                      numberbox('_raanaShopQty', 1);
+                    });
                   });
-                });
-                html('<div class="tex4px"><br></div>');
+                  html('<div class="tex4px"><br></div>');
+                }
+                text(' ');
                 if (s.removebutt === false && s.action15 === false) {
                   text(' ');
                   if (s.cash >= 650) {
@@ -916,17 +989,27 @@ export default function p_Walton() {
                   });
                   if (s.cash >= 650) {
                     el('div', { class: 'ulvendor' }, () => {
-                      link('Purchase', 'Walton', () => {
-                        t.raanaQty = Math.floor(t.raanaShopQty);
-                        t.raanaQty = Math.max(1, t.raanaQty);
-                        t.raanaQty = Math.min(100000, t.raanaQty);
-                        t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 650));
-                        s.event4 = true;
-                        s.cash -= 650 * t.raanaQty;
-                        s.ownshotgun += 1 * t.raanaQty;
-                        s.removebutt = true;
-                        s.a12g += 20 * t.raanaQty;
-                      });
+                      if (setup.raanaModuleEnabledV16146('custom_trading')) {
+                        link('Purchase', 'Walton', () => {
+                          t.raanaQty = Math.floor(t.raanaShopQty);
+                          t.raanaQty = Math.max(1, t.raanaQty);
+                          t.raanaQty = Math.min(100000, t.raanaQty);
+                          t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 650));
+                          s.event4 = true;
+                          s.cash -= 650 * t.raanaQty;
+                          s.ownshotgun += 1 * t.raanaQty;
+                          s.removebutt = true;
+                          s.a12g += 20 * t.raanaQty;
+                        });
+                      } else {
+                        link('Purchase', 'Walton', () => {
+                          s.event4 = true;
+                          s.cash -= 650;
+                          s.ownshotgun += 1;
+                          s.removebutt = true;
+                          s.a12g += 20;
+                        });
+                      }
                     });
                   } else {
                     html('<p class="ulvendorown">Purchase</p>');
@@ -964,17 +1047,27 @@ export default function p_Walton() {
                     text(' ');
                     if (s.cash >= 650) {
                       el('div', { class: 'ulvendor' }, () => {
-                        link('Purchase', 'Walton', () => {
-                          t.raanaQty = Math.floor(t.raanaShopQty);
-                          t.raanaQty = Math.max(1, t.raanaQty);
-                          t.raanaQty = Math.min(100000, t.raanaQty);
-                          t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 650));
-                          s.event4 = true;
-                          s.cash -= 650 * t.raanaQty;
-                          s.ownshotgun += 1 * t.raanaQty;
-                          s.removebutt = true;
-                          s.a12g += 20 * t.raanaQty;
-                        });
+                        if (setup.raanaModuleEnabledV16146('custom_trading')) {
+                          link('Purchase', 'Walton', () => {
+                            t.raanaQty = Math.floor(t.raanaShopQty);
+                            t.raanaQty = Math.max(1, t.raanaQty);
+                            t.raanaQty = Math.min(100000, t.raanaQty);
+                            t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 650));
+                            s.event4 = true;
+                            s.cash -= 650 * t.raanaQty;
+                            s.ownshotgun += 1 * t.raanaQty;
+                            s.removebutt = true;
+                            s.a12g += 20 * t.raanaQty;
+                          });
+                        } else {
+                          link('Purchase', 'Walton', () => {
+                            s.event4 = true;
+                            s.cash -= 650;
+                            s.ownshotgun += 1;
+                            s.removebutt = true;
+                            s.a12g += 20;
+                          });
+                        }
                       });
                     } else {
                       html('<p class="ulvendorown">Purchase</p>');
@@ -998,13 +1091,16 @@ export default function p_Walton() {
                   ' </div>',
               );
               el('div', { class: 'vendorbuynew' }, () => {
-                el('div', { class: 'raana-shop-qty' }, () => {
-                  el('center', {}, () => {
-                    html('<strong>Quantity (stackable items):</strong> ');
-                    numberbox('_raanaShopQty', 1);
+                if (setup.raanaModuleEnabledV16146('custom_trading')) {
+                  el('div', { class: 'raana-shop-qty' }, () => {
+                    el('center', {}, () => {
+                      html('<strong>Quantity (stackable items):</strong> ');
+                      numberbox('_raanaShopQty', 1);
+                    });
                   });
-                });
-                html('<div class="tex4px"><br></div>');
+                  html('<div class="tex4px"><br></div>');
+                }
+                text(' ');
                 if (s.removebutt === false && s.action15 === false) {
                   text(' ');
                   if (s.cash >= 150) {
@@ -1021,17 +1117,27 @@ export default function p_Walton() {
                   });
                   if (s.cash >= 150) {
                     el('div', { class: 'ulvendor' }, () => {
-                      link('Purchase', 'Walton', () => {
-                        t.raanaQty = Math.floor(t.raanaShopQty);
-                        t.raanaQty = Math.max(1, t.raanaQty);
-                        t.raanaQty = Math.min(100000, t.raanaQty);
-                        t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 150));
-                        s.event5 = true;
-                        s.cash -= 150 * t.raanaQty;
-                        s.owncrossbow += 1 * t.raanaQty;
-                        s.removebutt = true;
-                        s.bolts += 20 * t.raanaQty;
-                      });
+                      if (setup.raanaModuleEnabledV16146('custom_trading')) {
+                        link('Purchase', 'Walton', () => {
+                          t.raanaQty = Math.floor(t.raanaShopQty);
+                          t.raanaQty = Math.max(1, t.raanaQty);
+                          t.raanaQty = Math.min(100000, t.raanaQty);
+                          t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 150));
+                          s.event5 = true;
+                          s.cash -= 150 * t.raanaQty;
+                          s.owncrossbow += 1 * t.raanaQty;
+                          s.removebutt = true;
+                          s.bolts += 20 * t.raanaQty;
+                        });
+                      } else {
+                        link('Purchase', 'Walton', () => {
+                          s.event5 = true;
+                          s.cash -= 150;
+                          s.owncrossbow += 1;
+                          s.removebutt = true;
+                          s.bolts += 20;
+                        });
+                      }
                     });
                   } else {
                     html('<p class="ulvendorown">Purchase</p>');
@@ -1069,17 +1175,27 @@ export default function p_Walton() {
                     text(' ');
                     if (s.cash >= 150) {
                       el('div', { class: 'ulvendor' }, () => {
-                        link('Purchase', 'Walton', () => {
-                          t.raanaQty = Math.floor(t.raanaShopQty);
-                          t.raanaQty = Math.max(1, t.raanaQty);
-                          t.raanaQty = Math.min(100000, t.raanaQty);
-                          t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 150));
-                          s.event5 = true;
-                          s.cash -= 150 * t.raanaQty;
-                          s.owncrossbow += 1 * t.raanaQty;
-                          s.removebutt = true;
-                          s.bolts += 20 * t.raanaQty;
-                        });
+                        if (setup.raanaModuleEnabledV16146('custom_trading')) {
+                          link('Purchase', 'Walton', () => {
+                            t.raanaQty = Math.floor(t.raanaShopQty);
+                            t.raanaQty = Math.max(1, t.raanaQty);
+                            t.raanaQty = Math.min(100000, t.raanaQty);
+                            t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 150));
+                            s.event5 = true;
+                            s.cash -= 150 * t.raanaQty;
+                            s.owncrossbow += 1 * t.raanaQty;
+                            s.removebutt = true;
+                            s.bolts += 20 * t.raanaQty;
+                          });
+                        } else {
+                          link('Purchase', 'Walton', () => {
+                            s.event5 = true;
+                            s.cash -= 150;
+                            s.owncrossbow += 1;
+                            s.removebutt = true;
+                            s.bolts += 20;
+                          });
+                        }
                       });
                     } else {
                       html('<p class="ulvendorown">Purchase</p>');
@@ -1103,13 +1219,16 @@ export default function p_Walton() {
                   'STRENGTH</strong> and <strong>Melee skill.</strong></em> </div>',
               );
               el('div', { class: 'vendorbuynew' }, () => {
-                el('div', { class: 'raana-shop-qty' }, () => {
-                  el('center', {}, () => {
-                    html('<strong>Quantity (stackable items):</strong> ');
-                    numberbox('_raanaShopQty', 1);
+                if (setup.raanaModuleEnabledV16146('custom_trading')) {
+                  el('div', { class: 'raana-shop-qty' }, () => {
+                    el('center', {}, () => {
+                      html('<strong>Quantity (stackable items):</strong> ');
+                      numberbox('_raanaShopQty', 1);
+                    });
                   });
-                });
-                html('<div class="tex4px"><br></div>');
+                  html('<div class="tex4px"><br></div>');
+                }
+                text(' ');
                 if (s.removebutt === false && s.action15 === false) {
                   text(' ');
                   if (s.cash >= 250) {
@@ -1126,16 +1245,25 @@ export default function p_Walton() {
                   });
                   if (s.cash >= 250) {
                     el('div', { class: 'ulvendor' }, () => {
-                      link('Purchase', 'Walton', () => {
-                        t.raanaQty = Math.floor(t.raanaShopQty);
-                        t.raanaQty = Math.max(1, t.raanaQty);
-                        t.raanaQty = Math.min(100000, t.raanaQty);
-                        t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 250));
-                        s.event7 = true;
-                        s.cash -= 250 * t.raanaQty;
-                        s.ownsword += 1 * t.raanaQty;
-                        s.removebutt = true;
-                      });
+                      if (setup.raanaModuleEnabledV16146('custom_trading')) {
+                        link('Purchase', 'Walton', () => {
+                          t.raanaQty = Math.floor(t.raanaShopQty);
+                          t.raanaQty = Math.max(1, t.raanaQty);
+                          t.raanaQty = Math.min(100000, t.raanaQty);
+                          t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 250));
+                          s.event7 = true;
+                          s.cash -= 250 * t.raanaQty;
+                          s.ownsword += 1 * t.raanaQty;
+                          s.removebutt = true;
+                        });
+                      } else {
+                        link('Purchase', 'Walton', () => {
+                          s.event7 = true;
+                          s.cash -= 250;
+                          s.ownsword += 1;
+                          s.removebutt = true;
+                        });
+                      }
                     });
                   } else {
                     html('<p class="ulvendorown">Purchase</p>');
@@ -1173,16 +1301,25 @@ export default function p_Walton() {
                     text(' ');
                     if (s.cash >= 250) {
                       el('div', { class: 'ulvendor' }, () => {
-                        link('Purchase', 'Walton', () => {
-                          t.raanaQty = Math.floor(t.raanaShopQty);
-                          t.raanaQty = Math.max(1, t.raanaQty);
-                          t.raanaQty = Math.min(100000, t.raanaQty);
-                          t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 250));
-                          s.event7 = true;
-                          s.cash -= 250 * t.raanaQty;
-                          s.ownsword += 1 * t.raanaQty;
-                          s.removebutt = true;
-                        });
+                        if (setup.raanaModuleEnabledV16146('custom_trading')) {
+                          link('Purchase', 'Walton', () => {
+                            t.raanaQty = Math.floor(t.raanaShopQty);
+                            t.raanaQty = Math.max(1, t.raanaQty);
+                            t.raanaQty = Math.min(100000, t.raanaQty);
+                            t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 250));
+                            s.event7 = true;
+                            s.cash -= 250 * t.raanaQty;
+                            s.ownsword += 1 * t.raanaQty;
+                            s.removebutt = true;
+                          });
+                        } else {
+                          link('Purchase', 'Walton', () => {
+                            s.event7 = true;
+                            s.cash -= 250;
+                            s.ownsword += 1;
+                            s.removebutt = true;
+                          });
+                        }
                       });
                     } else {
                       html('<p class="ulvendorown">Purchase</p>');
@@ -1206,13 +1343,16 @@ export default function p_Walton() {
                   ' and <strong>Melee skill.</strong></em> </div>',
               );
               el('div', { class: 'vendorbuynew' }, () => {
-                el('div', { class: 'raana-shop-qty' }, () => {
-                  el('center', {}, () => {
-                    html('<strong>Quantity (stackable items):</strong> ');
-                    numberbox('_raanaShopQty', 1);
+                if (setup.raanaModuleEnabledV16146('custom_trading')) {
+                  el('div', { class: 'raana-shop-qty' }, () => {
+                    el('center', {}, () => {
+                      html('<strong>Quantity (stackable items):</strong> ');
+                      numberbox('_raanaShopQty', 1);
+                    });
                   });
-                });
-                html('<div class="tex4px"><br></div>');
+                  html('<div class="tex4px"><br></div>');
+                }
+                text(' ');
                 if (s.removebutt === false && s.action15 === false) {
                   text(' ');
                   if (s.cash >= 130) {
@@ -1229,16 +1369,25 @@ export default function p_Walton() {
                   });
                   if (s.cash >= 130) {
                     el('div', { class: 'ulvendor' }, () => {
-                      link('Purchase', 'Walton', () => {
-                        t.raanaQty = Math.floor(t.raanaShopQty);
-                        t.raanaQty = Math.max(1, t.raanaQty);
-                        t.raanaQty = Math.min(100000, t.raanaQty);
-                        t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 130));
-                        s.event8 = true;
-                        s.cash -= 130 * t.raanaQty;
-                        s.ownknife += 1 * t.raanaQty;
-                        s.removebutt = true;
-                      });
+                      if (setup.raanaModuleEnabledV16146('custom_trading')) {
+                        link('Purchase', 'Walton', () => {
+                          t.raanaQty = Math.floor(t.raanaShopQty);
+                          t.raanaQty = Math.max(1, t.raanaQty);
+                          t.raanaQty = Math.min(100000, t.raanaQty);
+                          t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 130));
+                          s.event8 = true;
+                          s.cash -= 130 * t.raanaQty;
+                          s.ownknife += 1 * t.raanaQty;
+                          s.removebutt = true;
+                        });
+                      } else {
+                        link('Purchase', 'Walton', () => {
+                          s.event8 = true;
+                          s.cash -= 130;
+                          s.ownknife += 1;
+                          s.removebutt = true;
+                        });
+                      }
                     });
                   } else {
                     html('<p class="ulvendorown">Purchase</p>');
@@ -1276,16 +1425,25 @@ export default function p_Walton() {
                     text(' ');
                     if (s.cash >= 130) {
                       el('div', { class: 'ulvendor' }, () => {
-                        link('Purchase', 'Walton', () => {
-                          t.raanaQty = Math.floor(t.raanaShopQty);
-                          t.raanaQty = Math.max(1, t.raanaQty);
-                          t.raanaQty = Math.min(100000, t.raanaQty);
-                          t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 130));
-                          s.event8 = true;
-                          s.cash -= 130 * t.raanaQty;
-                          s.ownknife += 1 * t.raanaQty;
-                          s.removebutt = true;
-                        });
+                        if (setup.raanaModuleEnabledV16146('custom_trading')) {
+                          link('Purchase', 'Walton', () => {
+                            t.raanaQty = Math.floor(t.raanaShopQty);
+                            t.raanaQty = Math.max(1, t.raanaQty);
+                            t.raanaQty = Math.min(100000, t.raanaQty);
+                            t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 130));
+                            s.event8 = true;
+                            s.cash -= 130 * t.raanaQty;
+                            s.ownknife += 1 * t.raanaQty;
+                            s.removebutt = true;
+                          });
+                        } else {
+                          link('Purchase', 'Walton', () => {
+                            s.event8 = true;
+                            s.cash -= 130;
+                            s.ownknife += 1;
+                            s.removebutt = true;
+                          });
+                        }
                       });
                     } else {
                       html('<p class="ulvendorown">Purchase</p>');
@@ -1310,13 +1468,16 @@ export default function p_Walton() {
                   ' Reach +1.</em> </div>',
               );
               el('div', { class: 'vendorbuynew' }, () => {
-                el('div', { class: 'raana-shop-qty' }, () => {
-                  el('center', {}, () => {
-                    html('<strong>Quantity (stackable items):</strong> ');
-                    numberbox('_raanaShopQty', 1);
+                if (setup.raanaModuleEnabledV16146('custom_trading')) {
+                  el('div', { class: 'raana-shop-qty' }, () => {
+                    el('center', {}, () => {
+                      html('<strong>Quantity (stackable items):</strong> ');
+                      numberbox('_raanaShopQty', 1);
+                    });
                   });
-                });
-                html('<div class="tex4px"><br></div>');
+                  html('<div class="tex4px"><br></div>');
+                }
+                text(' ');
                 if (s.removebutt === false && s.action15 === false) {
                   text(' ');
                   if (s.cash >= 30) {
@@ -1333,16 +1494,25 @@ export default function p_Walton() {
                   });
                   if (s.cash >= 30) {
                     el('div', { class: 'ulvendor' }, () => {
-                      link('Purchase', 'Walton', () => {
-                        t.raanaQty = Math.floor(t.raanaShopQty);
-                        t.raanaQty = Math.max(1, t.raanaQty);
-                        t.raanaQty = Math.min(100000, t.raanaQty);
-                        t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 30));
-                        s.event9 = true;
-                        s.cash -= 30 * t.raanaQty;
-                        s.ownstaff += 1 * t.raanaQty;
-                        s.removebutt = true;
-                      });
+                      if (setup.raanaModuleEnabledV16146('custom_trading')) {
+                        link('Purchase', 'Walton', () => {
+                          t.raanaQty = Math.floor(t.raanaShopQty);
+                          t.raanaQty = Math.max(1, t.raanaQty);
+                          t.raanaQty = Math.min(100000, t.raanaQty);
+                          t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 30));
+                          s.event9 = true;
+                          s.cash -= 30 * t.raanaQty;
+                          s.ownstaff += 1 * t.raanaQty;
+                          s.removebutt = true;
+                        });
+                      } else {
+                        link('Purchase', 'Walton', () => {
+                          s.event9 = true;
+                          s.cash -= 30;
+                          s.ownstaff += 1;
+                          s.removebutt = true;
+                        });
+                      }
                     });
                   } else {
                     html('<p class="ulvendorown">Purchase</p>');
@@ -1380,16 +1550,25 @@ export default function p_Walton() {
                     text(' ');
                     if (s.cash >= 30) {
                       el('div', { class: 'ulvendor' }, () => {
-                        link('Purchase', 'Walton', () => {
-                          t.raanaQty = Math.floor(t.raanaShopQty);
-                          t.raanaQty = Math.max(1, t.raanaQty);
-                          t.raanaQty = Math.min(100000, t.raanaQty);
-                          t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 30));
-                          s.event9 = true;
-                          s.cash -= 30 * t.raanaQty;
-                          s.ownstaff += 1 * t.raanaQty;
-                          s.removebutt = true;
-                        });
+                        if (setup.raanaModuleEnabledV16146('custom_trading')) {
+                          link('Purchase', 'Walton', () => {
+                            t.raanaQty = Math.floor(t.raanaShopQty);
+                            t.raanaQty = Math.max(1, t.raanaQty);
+                            t.raanaQty = Math.min(100000, t.raanaQty);
+                            t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 30));
+                            s.event9 = true;
+                            s.cash -= 30 * t.raanaQty;
+                            s.ownstaff += 1 * t.raanaQty;
+                            s.removebutt = true;
+                          });
+                        } else {
+                          link('Purchase', 'Walton', () => {
+                            s.event9 = true;
+                            s.cash -= 30;
+                            s.ownstaff += 1;
+                            s.removebutt = true;
+                          });
+                        }
                       });
                     } else {
                       html('<p class="ulvendorown">Purchase</p>');
@@ -1412,13 +1591,16 @@ export default function p_Walton() {
                   '200 units of gunpowder in one small keg. Used for ammo crafting.</em> </div>',
               );
               el('div', { class: 'vendorbuynew' }, () => {
-                el('div', { class: 'raana-shop-qty' }, () => {
-                  el('center', {}, () => {
-                    html('<strong>Quantity (stackable items):</strong> ');
-                    numberbox('_raanaShopQty', 1);
+                if (setup.raanaModuleEnabledV16146('custom_trading')) {
+                  el('div', { class: 'raana-shop-qty' }, () => {
+                    el('center', {}, () => {
+                      html('<strong>Quantity (stackable items):</strong> ');
+                      numberbox('_raanaShopQty', 1);
+                    });
                   });
-                });
-                html('<div class="tex4px"><br></div>');
+                  html('<div class="tex4px"><br></div>');
+                }
+                text(' ');
                 if (s.removebutt === false && s.action15 === false) {
                   text(' ');
                   if (s.cash >= 280) {
@@ -1429,16 +1611,25 @@ export default function p_Walton() {
                   html('<br><br>');
                   if (s.cash >= 280) {
                     el('div', { class: 'ulvendor' }, () => {
-                      link('Purchase', 'Walton', () => {
-                        t.raanaQty = Math.floor(t.raanaShopQty);
-                        t.raanaQty = Math.max(1, t.raanaQty);
-                        t.raanaQty = Math.min(100000, t.raanaQty);
-                        t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 280));
-                        s.event10 = true;
-                        s.cash -= 280 * t.raanaQty;
-                        s.gpow += 200 * t.raanaQty;
-                        s.removebutt = true;
-                      });
+                      if (setup.raanaModuleEnabledV16146('custom_trading')) {
+                        link('Purchase', 'Walton', () => {
+                          t.raanaQty = Math.floor(t.raanaShopQty);
+                          t.raanaQty = Math.max(1, t.raanaQty);
+                          t.raanaQty = Math.min(100000, t.raanaQty);
+                          t.raanaQty = Math.min(t.raanaQty, Math.floor(s.cash / 280));
+                          s.event10 = true;
+                          s.cash -= 280 * t.raanaQty;
+                          s.gpow += 200 * t.raanaQty;
+                          s.removebutt = true;
+                        });
+                      } else {
+                        link('Purchase', 'Walton', () => {
+                          s.event10 = true;
+                          s.cash -= 280;
+                          s.gpow += 200;
+                          s.removebutt = true;
+                        });
+                      }
                     });
                   } else {
                     html('<p class="ulvendorown">Purchase</p>');

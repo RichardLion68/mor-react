@@ -5,11 +5,11 @@ export const meta = { name: 'RaanaExpandedHelpChildrenV1677', tags: ['nobr', 'gr
 
 export default function p_RaanaExpandedHelpChildrenV1677() {
   html(
-    '<center> - CHILDREN &amp; GENETICS - </center><br><br><br>' +
-      'Extend the family system with parental stat inheritance, individual genetic potential, expanded childhood training, traits and later specializations. Adult Household NPCs can have children with each other, not just with the MC. Children may later be sent to eligible Houses or factions. The ordinary vanilla Nursery is still available when this option is OFF. The Household Classroom is a separate addition, not controlled by this switch.<br>' +
-      '<br><strong>IMPORTANT - Permanent activation:</strong>' +
-      ' Once enabled in this save, this feature cannot be turned OFF.<br><br><strong>' +
-      'SPOILER WARNING:</strong>' +
+    '<center> - GENETICS - </center><br><br><br>' +
+      'Enable parental stat inheritance and individual genetic potential. NPC Pregnancy, Child Development, Dynastic Traits and Faction Send-off are independent switches on page 6. Stage Prodigy still requires genetic parent data. The ordinary Nursery and Classroom remain separate.<br>' +
+      '<br><strong>Reversible with confirmation:</strong>' +
+      ' Turning Genetics OFF permanently removes inherited potential and unapplied genetic bonuses. Current stats, earned traits and family records remain.<br>' +
+      '<br><strong>SPOILER WARNING:</strong>' +
       ' The optional details below reveal additional mechanics, unlocks or story content.<br><br>',
   );
   action('Reveal details (spoilers)', () => {

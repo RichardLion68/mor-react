@@ -134,7 +134,7 @@ export default function p_Educator() {
     ) {
       text('  ');
       if (
-        setup.raanaExpandedEnabledV1677('children') &&
+        setup.raanaModuleEnabledV16146('child_development') &&
         setup.raanaExpandedEnabledV1677('katana') &&
         t.npc.traitrel === 9 &&
         t.slave.mychild === true

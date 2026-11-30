@@ -41,7 +41,7 @@ export default function p_SlaveValues3() {
       } else {
         show(t.npc.last, '_npc.last');
       }
-      if (setup.raanaUniqueNpcRememberV16136(t.npc)) {
+      if (setup.raanaUniqueNpcRememberV16136(t.npc) && setup.raanaModuleEnabledV16146('unique_indicator')) {
         html('<span class="raana-unique-star-v16136" title="Unique NPC" aria-label="Unique NPC">★</span>');
       }
     });
@@ -1095,10 +1095,13 @@ export default function p_SlaveValues3() {
         t.birth = 365;
         t.birth -= t.agedays;
         el('div', { class: 'row left padd40left' }, () => {
-          html(
-            '<div class="nameholder1"> Days in household:<br> Days until birthday:<br> Mother:<br> Father:<br>' +
-              ' Status:<br> Cybernetics:<br> </div>',
-          );
+          el('div', { class: 'nameholder1' }, () => {
+            html(' Days in household:<br> Days until birthday:<br> Mother:<br>');
+            if (setup.raanaModuleEnabledV16146('genealogy')) {
+              html('Father:<br>');
+            }
+            html(' Status:<br> Cybernetics:<br>');
+          });
           el('div', { class: 'valueholder padd40right right' }, () => {
             print(setup.formatNumber(t.npc.daysa));
             html('<br>');
@@ -1106,41 +1109,55 @@ export default function p_SlaveValues3() {
             html('<br>');
             show(t.npc.mother, '_npc.mother');
             html('<br>');
-            print(setup.raanaAncestryFatherV16137(t.npc));
-            html('<br>');
+            if (setup.raanaModuleEnabledV16146('genealogy')) {
+              print(setup.raanaAncestryFatherV16137(t.npc));
+              html('<br>');
+            }
+            text(' ');
             if (t.status === 1) {
               t.state2 = 'Convict';
             }
+            text(' ');
             if (t.status === 2) {
               t.state2 = 'Slave';
             }
+            text(' ');
             if (t.status === 3) {
               t.state2 = 'Servant';
             }
+            text(' ');
             if (t.status === 4) {
               t.state2 = 'Mercenary';
             }
+            text(' ');
             if (t.status === 5) {
               t.state2 = 'Paragon';
             }
+            text(' ');
             if (t.status === 6) {
               t.state2 = 'Legendary hero';
             }
+            text(' ');
             if (t.status === 7) {
               t.state2 = 'Friend';
             }
+            text(' ');
             if (t.status === 9) {
               t.state2 = 'Family';
             }
+            text(' ');
             if (t.status === 10) {
               t.state2 = 'Wife';
             }
+            text(' ');
             if (t.status === 10 && t.npc.actnpc === s.firstwife) {
               t.state2 = 'First Wife';
             }
+            text(' ');
             if (t.status === 10 && t.sex === 1) {
               t.state2 = 'Partner';
             }
+            text(' ');
             if (t.npc.buyprice >= 1 || (t.npc.marrieddays >= 1 && t.npc.status === 10)) {
               hovertip(
                 () => {
@@ -1164,13 +1181,15 @@ export default function p_SlaveValues3() {
             } else {
               show(t.state2, '_state2');
             }
-            el('span', { class: 'raana-ancestry-help-v16137' }, () => {
-              capture(['npc'], () => {
-                action('?', () => {
-                  setup.raanaAncestryOpenV16137(t.npc);
+            if (setup.raanaModuleEnabledV16146('genealogy')) {
+              el('span', { class: 'raana-ancestry-help-v16137' }, () => {
+                capture(['npc'], () => {
+                  action('?', () => {
+                    setup.raanaAncestryOpenV16137(t.npc);
+                  });
                 });
               });
-            });
+            }
             html('<br>');
             if (s.viewimps === true) {
               link('Hide', 'SMenu2', () => {

@@ -91,6 +91,15 @@ export default function p_House2() {
         }
         text(' ');
         include('HouseIni');
+        if (!setup.raanaModuleEnabledV16146('classroom') && s.activeroom === 24) {
+          s.activeroom = 0;
+          s.action2 = 0;
+          s.event = 0;
+          s.event2 = 0;
+          s.furnadd = 0;
+          delete s.classroomAssistNow;
+          delete s.classroomSetupMenu;
+        }
         s.liveroom = s.mch.liveroom.level;
         if (s.mch.liveroom.level >= 2) {
           s.liveroom = 3;
@@ -4423,16 +4432,18 @@ export default function p_House2() {
                     },
                   );
                 });
-                el('div', { class: 'raana-classroom lighthover' }, () => {
-                  hovertip('Classroom', () => {
-                    text(' ');
-                    imageLink('Mods/HouseWars/classroom.png', 'House2', () => {
-                      s.activeroom = 24;
-                      s.action2 = 0;
+                if (setup.raanaModuleEnabledV16146('classroom')) {
+                  el('div', { class: 'raana-classroom lighthover' }, () => {
+                    hovertip('Classroom', () => {
+                      text(' ');
+                      imageLink('Mods/HouseWars/classroom.png', 'House2', () => {
+                        s.activeroom = 24;
+                        s.action2 = 0;
+                      });
+                      text(' ');
                     });
-                    text(' ');
                   });
-                });
+                }
                 el('div', { class: 'croom1 lighthover' }, () => {
                   hovertip(
                     () => {

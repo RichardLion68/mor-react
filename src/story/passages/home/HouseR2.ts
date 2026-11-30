@@ -869,10 +869,15 @@ export default function p_HouseR2() {
         }
         html('<br>');
         if (
-          t.npc.age >= 18 &&
-          t.npc.sex === 0 &&
-          t.blocksex !== true &&
-          (t.npc.mychild === true || (t.blockhsex !== true && t.blocksex2 !== true))
+          (setup.raanaModuleEnabledV16146('house_rules') &&
+            t.npc.age >= 18 &&
+            t.npc.sex === 0 &&
+            t.blocksex !== true &&
+            (t.npc.mychild === true || (t.blockhsex !== true && t.blocksex2 !== true))) ||
+          (!setup.raanaModuleEnabledV16146('house_rules') &&
+            t.blocksex !== true &&
+            t.blockhsex !== true &&
+            t.blocksex2 !== true)
         ) {
           html('<div class="signvendor">SHAVE</div>');
           el('div', { class: 'ulsmall' }, () => {

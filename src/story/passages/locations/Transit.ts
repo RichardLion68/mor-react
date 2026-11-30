@@ -1,5 +1,5 @@
 // Migrated from Twine passage "Transit" (tags: gray no-transition nobr).
-import { action, el, goto, html, image, include, link, s, text } from '../../api';
+import { action, el, goto, html, image, include, link, s, setup, text } from '../../api';
 
 export const meta = { name: 'Transit', tags: ['gray', 'no-transition', 'nobr'] };
 
@@ -9,6 +9,11 @@ export default function p_Transit() {
       el('div', { class: 'row' }, () => {
         el('div', { class: 'story' }, () => {
           s.wopos = 97;
+          if (!setup.raanaExpandedEnabledV1677('katana') && s.event === 186) {
+            s.event = 0;
+            delete s.seestuff;
+            delete s.removebutt;
+          }
           s.inside = true;
           if (s.ownbreaker === undefined) {
             s.ownbreaker = 0;
@@ -229,20 +234,22 @@ export default function p_Transit() {
                     },
                   );
                 });
-                el('div', { class: 'resholder lighthover' }, () => {
-                  action(
-                    () => {
-                      html('<img src="Mods/HouseWars/Dual-Katana_slot.png">');
-                    },
-                    () => {
-                      text(' \t');
-                      goto('Transit');
-                      text(' \t');
-                      s.event = 186;
-                      text(' ');
-                    },
-                  );
-                });
+                if (setup.raanaExpandedEnabledV1677('katana')) {
+                  el('div', { class: 'resholder lighthover' }, () => {
+                    action(
+                      () => {
+                        html('<img src="Mods/HouseWars/Dual-Katana_slot.png">');
+                      },
+                      () => {
+                        text(' \t');
+                        goto('Transit');
+                        text(' \t');
+                        s.event = 186;
+                        text(' ');
+                      },
+                    );
+                  });
+                }
                 el('div', { class: 'resholder lighthover' }, () => {
                   action(
                     () => {

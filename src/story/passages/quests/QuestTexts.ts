@@ -3811,9 +3811,16 @@ export default function p_QuestTexts() {
         html(
           '<br>' +
             " Assigning an NPC as Scavenger will accumulate a daily batch of Merchandise – based on the scavenger's Survival, INTELLIGENCE and traits.  <br>" +
-            '<br><strong>Dexterity multiplier:</strong>' +
-            ' the final Merchandise amount is multiplied by one step for every 13 Dexterity. DEX 65 gives x5; DEX 130 gives x10. This multiplier affects Merchandise only, not Tendstims, Energy Cells, Durasteel or Artifacts. <br>' +
-            '<br> The <strong>Scavenger trait</strong>' +
+            '<br>',
+        );
+        if (setup.raanaModuleEnabledV16146('scavenger')) {
+          html(
+            '<strong>Dexterity multiplier:</strong>' +
+              ' the final Merchandise amount is multiplied by one step for every 13 Dexterity. DEX 65 gives x5; DEX 130 gives x10. This multiplier affects Merchandise only, not Tendstims, Energy Cells, Durasteel or Artifacts.',
+          );
+        }
+        html(
+          '<br><br> The <strong>Scavenger trait</strong>' +
             ' guarantees an extra +3 Merchandise and a small chance (10%) to bring home something extra valuable like tendstims, energy cells or other stuff. <br>' +
             '<br>' +
             ' A Scavenger with the Techie Trait and Survival 60+ also has a chance (15%) to bring in extra tendstims and energy cells. <br>' +
@@ -17075,7 +17082,12 @@ export default function p_QuestTexts() {
       html('<br>');
       t.raanaPolState = setup.raanaEnsurePolitics();
       t.raanaPolReport = t.raanaPolState.lastPoliticsReport;
-      if (t.raanaPolReport !== null && t.raanaPolReport.results !== undefined) {
+      if (
+        setup.raanaModuleEnabledV16146('house_politics') &&
+        t.raanaPolReport !== null &&
+        t.raanaPolReport.results !== undefined &&
+        t.raanaPolReport.day === s.days
+      ) {
         html(" <strong>LAST NIGHT'S POLITICAL CHANGE</strong><br>");
         el('li', {}, () => {
           html('<strong>Control:</strong> ');

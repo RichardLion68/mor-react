@@ -178,6 +178,14 @@ export default function p_MasterChange() {
     text(' ');
     t.delfollowcommand2 = s.npc[s.delfollowcommand];
     text(' ');
+    if (t.delfollowcommand2 && !setup.raanaPropertyJobAllowedV16155(t.delfollowcommand2.daybef)) {
+      t.delfollowcommand2.daybef = 0;
+    }
+    text(' ');
+    if (t.delfollowcommand2.daybef === 706 && !setup.raanaModuleEnabledV16146('street_criminal')) {
+      t.delfollowcommand2.daybef = 0;
+    }
+    text(' ');
     if (t.delfollowcommand2.title === 901 && !setup.raanaHeirMilitaryV16143(t.delfollowcommand2.daybef)) {
       t.delfollowcommand2.daybef = 0;
     }
@@ -526,7 +534,12 @@ export default function p_MasterChange() {
       t.ok = true;
     }
     text('  ');
-    if (s.mch !== undefined && s.mch.classroom !== undefined && s.mch.classroom.level >= 1) {
+    if (
+      setup.raanaModuleEnabledV16146('classroom') &&
+      s.mch !== undefined &&
+      s.mch.classroom !== undefined &&
+      s.mch.classroom.level >= 1
+    ) {
       text(' ');
       if (t.delfollowcommand2.daybef === 200) {
         text(' ');
@@ -587,6 +600,18 @@ export default function p_MasterChange() {
   s.c_npc = t.skeys[s.activenpc];
   text(' ');
   t.npc = s.npc[s.c_npc];
+  text(' ');
+  if (s.titlechange === 4 && (!t.npc || (t.npc.sex === 1 && !setup.raanaModuleEnabledV16146('npc_titles')))) {
+    delete s.titlechange;
+  }
+  text(' ');
+  if ((s.workchange === 200 || s.workchange === 201) && !setup.raanaModuleEnabledV16146('classroom')) {
+    delete s.workchange;
+  }
+  text(' ');
+  if (s.workchange === 706 && !setup.raanaModuleEnabledV16146('street_criminal')) {
+    delete s.workchange;
+  }
   text(' ');
   if (s.titlechange === 901 && setup.raanaHeirReasonV16143(t.npc) !== '') {
     delete s.titlechange;
@@ -716,6 +741,10 @@ export default function p_MasterChange() {
     text(' ');
     t.npc.title = 0;
     text(' ');
+  }
+  text(' ');
+  if (s.workchange !== undefined && !setup.raanaPropertyJobAllowedV16155(s.workchange)) {
+    delete s.workchange;
   }
   text('  ');
   if (s.workchange === 703) {
@@ -1400,6 +1429,14 @@ export default function p_MasterChange() {
   text(' ');
   if (s.checkbef === 1) {
     text(' ');
+    if (t.npc && !setup.raanaPropertyJobAllowedV16155(t.npc.daybef)) {
+      t.npc.daybef = 0;
+    }
+    text(' ');
+    if (t.npc.daybef === 706 && !setup.raanaModuleEnabledV16146('street_criminal')) {
+      t.npc.daybef = 0;
+    }
+    text(' ');
     if (t.npc.title === 901) {
       if (!setup.raanaHeirMilitaryV16143(t.npc.daybef)) {
         t.npc.daybef = 0;
@@ -1447,7 +1484,7 @@ export default function p_MasterChange() {
       }
     }
     text('   ');
-    if (t.npc.daybef === 200 && s.mch.classroom.level >= 1) {
+    if (setup.raanaModuleEnabledV16146('classroom') && t.npc.daybef === 200 && s.mch.classroom.level >= 1) {
       text(' ');
       t.classRestoreStudents = 0;
       text(' ');
@@ -1463,7 +1500,7 @@ export default function p_MasterChange() {
       text(' ');
     }
     text(' ');
-    if (t.npc.daybef === 201 && s.mch.classroom.level >= 1) {
+    if (setup.raanaModuleEnabledV16146('classroom') && t.npc.daybef === 201 && s.mch.classroom.level >= 1) {
       text(' ');
       t.classRestoreTeacher = false;
       text(' ');

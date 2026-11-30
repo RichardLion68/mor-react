@@ -302,20 +302,42 @@ export default function p_RandomEngine() {
       t.atch += s.guardpool / 20;
     }
     text('  ');
-    if (s.mcpower <= 99 && s.cash >= 1000000) {
-      t.atch -= 9;
-    }
-    text(' ');
-    if (s.cash >= 50000) {
-      t.atch -= 3;
-    }
-    text(' ');
-    if (s.cash >= 100000) {
-      t.atch -= 3;
-    }
-    text(' ');
-    if (s.cash >= 10000000) {
-      t.atch -= 6;
+    if (setup.raanaModuleEnabledV16146('wealth_raids')) {
+      text(' ');
+      if (s.mcpower <= 99 && s.cash >= 1000000) {
+        t.atch -= 9;
+      }
+      text(' ');
+      if (s.cash >= 50000) {
+        t.atch -= 3;
+      }
+      text(' ');
+      if (s.cash >= 100000) {
+        t.atch -= 3;
+      }
+      text(' ');
+      if (s.cash >= 10000000) {
+        t.atch -= 6;
+      }
+      text(' ');
+    } else {
+      text(' ');
+      if (s.mcpower <= 99 && s.cash >= 1000000) {
+        t.atch -= 3;
+      }
+      text(' ');
+      if (s.cash >= 50000) {
+        t.atch -= 1;
+      }
+      text(' ');
+      if (s.cash >= 100000) {
+        t.atch -= 1;
+      }
+      text(' ');
+      if (s.cash >= 10000000) {
+        t.atch -= 2;
+      }
+      text(' ');
     }
     text(' ');
     if (s.faction.bandit.standing >= 5) {

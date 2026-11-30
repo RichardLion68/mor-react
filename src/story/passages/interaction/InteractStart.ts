@@ -47,7 +47,12 @@ export default function p_InteractStart() {
             t.calln = s.favbox[2];
             t.callage = s.favbox[12];
             capture(['callid _callid2'], () => {
-              t.raanaLaraCallPicOwner = setup.raanaLaraFavoriteV1691(s.npc, t.callid, t.callid2);
+              t.raanaLaraCallPicOwner = setup.raanaAppearancePortraitFavoriteV16171(
+                s.npc,
+                t.callid,
+                t.callid2,
+                t.calln,
+              );
               text(' ');
               include('CallPic');
               text(' ');
@@ -66,7 +71,12 @@ export default function p_InteractStart() {
             t.calln = s.favbox[5];
             t.callage = s.favbox[13];
             capture(['callid _callid2'], () => {
-              t.raanaLaraCallPicOwner = setup.raanaLaraFavoriteV1691(s.npc, t.callid, t.callid2);
+              t.raanaLaraCallPicOwner = setup.raanaAppearancePortraitFavoriteV16171(
+                s.npc,
+                t.callid,
+                t.callid2,
+                t.calln,
+              );
               text(' ');
               include('CallPic');
               text(' ');
@@ -85,7 +95,12 @@ export default function p_InteractStart() {
             t.calln = s.favbox[8];
             t.callage = s.favbox[14];
             capture(['callid _callid2'], () => {
-              t.raanaLaraCallPicOwner = setup.raanaLaraFavoriteV1691(s.npc, t.callid, t.callid2);
+              t.raanaLaraCallPicOwner = setup.raanaAppearancePortraitFavoriteV16171(
+                s.npc,
+                t.callid,
+                t.callid2,
+                t.calln,
+              );
               text(' ');
               include('CallPic');
               text(' ');

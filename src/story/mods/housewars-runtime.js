@@ -30,6 +30,7 @@
         if (KEYS.indexOf(key) < 0) return false;
         var M = setup.raanaExpandedEnsureV1677();
         if (enabled === false && !REVERSIBLE[key] && M[key] === true) return false;
+        if (key === 'children') setup.raanaModuleEnsureV16146();
         M[key] = enabled === true;
         return true;
     };
@@ -1819,7 +1820,7 @@ setup.raanaClassroomResolveDay = function() {
     }
     function effectiveStat(child,key){
         if(!child)return 0;
-        if(typeof setup.raanaEnsureChildGenetics==="function")setup.raanaEnsureChildGenetics(child);
+        if(setup.raanaExpandedEnabledV1677("children") && typeof setup.raanaEnsureChildGenetics==="function")setup.raanaEnsureChildGenetics(child);
 
         var rawKey=statKey(key);
         var current=num(child[rawKey]);
@@ -1829,7 +1830,7 @@ setup.raanaClassroomResolveDay = function() {
         if(key==="carozzaKind")return 110-current;
 
         var inherited=null;
-        if(child.raanaGeneticCaps && Object.prototype.hasOwnProperty.call(child.raanaGeneticCaps,rawKey)){
+        if(setup.raanaGeneticsEligibleV16150(child) && child.raanaGeneticCaps && Object.prototype.hasOwnProperty.call(child.raanaGeneticCaps,rawKey)){
             var n=Number(child.raanaGeneticCaps[rawKey]);
             if(Number.isFinite(n))inherited=n;
         }
@@ -1880,6 +1881,12 @@ setup.raanaClassroomResolveDay = function() {
     setup.raanaApplyChildSendoff=function(child,id){ var V=State.variables,age=num(child&&child.age); if(!child||child.mychild!==true||age<10||age>=18)throw new Error("Child send-off is only available from age 10 through 17"); var p=setup.raanaChildSendoffProfile(child,id); if(!p||!p.eligible)throw new Error("Child send-off destination is not eligible"); if(!V.faction||!V.faction[p.faction])throw new Error("Child send-off faction target missing: "+p.faction); p.standingGained=setup.raanaAddStandfillVanilla(V.faction[p.faction],p.reward); V.osbal=num(V.osbal)+p.income; return p; };
 }());
 
+
+/* RAANA FACTION LOYALTY SWITCH V16.160 */
+setup.raanaFactionLoyaltyEnabledV16160=function(){
+    var m=State.variables.raanaModulesV16146;
+    return !m||m.faction_loyalty!==false;
+};
 /* RAANA FACTION LOYALTY V15.6 */
 (function () {
     "use strict";
@@ -1903,7 +1910,7 @@ setup.raanaClassroomResolveDay = function() {
         if(!Number.isFinite(Number(V.raanaLoyaltyFaith)))V.raanaLoyaltyFaith=faith;
         else {
             var oldFaith=num(V.raanaLoyaltyFaith);
-            if(oldFaith!==faith){
+            if(oldFaith!==faith&&setup.raanaFactionLoyaltyEnabledV16160()){
                 if(oldFaith===5)V.raanaLoyalty.catholic=clampLoyalty(V.raanaLoyalty.catholic-100,"catholic");
                 if(faith===5)V.raanaLoyalty.catholic=clampLoyalty(V.raanaLoyalty.catholic+100,"catholic");
                 if(oldFaith===8)V.raanaLoyalty.caliphate=clampLoyalty(V.raanaLoyalty.caliphate-100,"caliphate");
@@ -2058,6 +2065,7 @@ setup.raanaClassroomResolveDay = function() {
     };
 
     setup.raanaMasterEligibility=function(key,method){
+        if(!setup.raanaModuleEnabledV16146("declare_master"))return {ok:false,reason:"Declare Master is disabled."};
         var m=setup.raanaMasterMeta(key),f=setup.raanaMasterFaction(key),M=setup.raanaEnsureMaster();
         if(!m||!f||!M)return {ok:false,reason:"Invalid faction."};
         if(M.owned[key]===true)return {ok:false,reason:"This faction is already under your control."};
@@ -2270,12 +2278,14 @@ setup.raanaClassroomResolveDay = function() {
 
     function loyaltyKey(key){var m=meta(key);return m&&m.loyalty?m.loyalty:null;}
     function forceLoyaltyZero(key){
+        if(!setup.raanaFactionLoyaltyEnabledV16160())return;
         var V=State.variables,lk=loyaltyKey(key);if(!lk||!V)return;
         if(typeof setup.raanaEnsureLoyalty==="function")setup.raanaEnsureLoyalty();
         if(V.raanaLoyalty&&Object.prototype.hasOwnProperty.call(V.raanaLoyalty,lk))V.raanaLoyalty[lk]=0;
     }
 
     setup.raanaWarAtWarWithDomain=function(key){
+        if(!setup.raanaExpandedEnabledV1677("wars"))return false;
         var M=setup.raanaEnsureWar();if(!M||M.owned[key]===true)return false;
         if(setup.raanaWarIsAtWar("mc",key))return true;
         return allFactionKeys().some(function(k){return M.owned[k]===true&&setup.raanaWarIsAtWar(k,key);});
@@ -2283,6 +2293,7 @@ setup.raanaClassroomResolveDay = function() {
     setup.raanaMasterAtWarWithMC=function(key){return setup.raanaWarAtWarWithDomain(key);};
 
     setup.raanaWarEnforceDomainRestrictions=function(){
+        if(!setup.raanaExpandedEnabledV1677("wars"))return false;
         var V=State.variables,M=setup.raanaEnsureWar();if(!V||!M||!V.faction)return false;
         allFactionKeys().forEach(function(k){
             var f=faction(k);if(!f)return;
@@ -2402,7 +2413,7 @@ setup.raanaClassroomResolveDay = function() {
     };
 
     setup.raanaWarTryDailyEvent=function(){
-        if (!setup.raanaExpandedEnabledV1677('wars')) return null;
+        if (!setup.raanaExpandedEnabledV1677('wars')) {var paused=setup.raanaEnsureWar(),d=Number(State.variables.days);if(paused&&Number.isFinite(d))paused.lastWarTickDay=Math.max(Number(paused.lastWarTickDay)||0,Math.floor(d));return null;}
         var V=State.variables,M=setup.raanaEnsureWar();if(!V||!M||M.civilWarUnlocked!==true)return null;
         var day=Math.floor(num(V.days));
         if(Number.isFinite(Number(M.lastWarTickDay))&&num(M.lastWarTickDay)>=day)return null;
@@ -2711,6 +2722,7 @@ setup.raanaClassroomResolveDay = function() {
         return Object.keys(METRICS).map(function(k){return {key:k,name:METRICS[k].name};});
     };
     setup.raanaPoliticsSetPosition=function(metric,value){
+        if (!setup.raanaModuleEnabledV16146('house_politics')) return false;
         var M=setup.raanaEnsurePolitics();metric=String(metric||"");value=num(value);
         if(!M||!Object.prototype.hasOwnProperty.call(METRICS,metric))return false;
         M.politics[metric]=value>0?1:-1;
@@ -2811,6 +2823,11 @@ setup.raanaClassroomResolveDay = function() {
     };
 
     setup.raanaPoliticsDailyTick=function(){
+        if (!setup.raanaModuleEnabledV16146('house_politics')) {
+            var offV=State.variables,offM=setup.raanaEnsurePolitics(),offDay=Number(offV&&offV.days);
+            if(offM&&Number.isFinite(offDay)&&(!Number.isFinite(Number(offM.politicsLastDay))||Number(offM.politicsLastDay)<Math.floor(offDay)))offM.politicsLastDay=Math.floor(offDay);
+            return null;
+        }
         var V=State.variables,M=setup.raanaEnsurePolitics();if(!V||!M||!V.faction||!V.faction.ikaanos)return null;
         var day=Math.floor(num(V.days));
         if(Number.isFinite(Number(M.politicsLastDay))&&num(M.politicsLastDay)>=day)return M.lastPoliticsReport||null;
@@ -4800,7 +4817,7 @@ setup.raanaClassroomResolveDay = function() {
     };
 
     function inheritedPotential(child, key) {
-        if (!child || child.mychild !== true || Number(child.raanaGeneticsVersion) < 6) return null;
+        if (!setup.raanaGeneticsEligibleV16150(child) || !child || child.mychild !== true || Number(child.raanaGeneticsVersion) < 6) return null;
         var caps = child.raanaGeneticCaps || {};
         return finite(caps[key]);
     }
@@ -4900,7 +4917,7 @@ setup.raanaClassroomResolveDay = function() {
     };
 
     setup.raanaChildStageProdigyBirthdayV1564 = function (child) {
-        if (!child || child.mychild !== true || Number(child.raanaGeneticsVersion) < 6) return null;
+        if (!child || child.mychild !== true || !child.raanaStageParentStatsV1564) return null;
         if (Number(child.age) !== 15 || child.raanaStageProdigyResolvedV1564 === true) return null;
         child.raanaStageProdigyResolvedV1564 = true;
         if (Number(child.traitgstar) >= 51) return {chance:0, success:true, existing:true};
@@ -5073,7 +5090,7 @@ setup.raanaClassroomResolveDay = function() {
     };
 
     setup.raanaEnsureChildNobilityV1566 = function (child) {
-        if (!child || child.mychild !== true) return child;
+        if (!child || child.mychild !== true || !setup.raanaExpandedEnabledV1677("children")) return child;
         if (child.raanaNobilityInheritanceResolvedV1566 === true) return child;
 
         var inherited = Math.max(
@@ -8345,6 +8362,10 @@ setup.raanaUniqueNpcRememberV16136 = function(n, origin) {
         var v = State.variables;
         if (!v.raanaAncestryV16137) v.raanaAncestryV16137 = {serial:0, records:{}};
         var a = v.raanaAncestryV16137;
+        if(!a.appearanceV16171)a.appearanceV16171={};
+        if(!a.lineageV16171)a.lineageV16171={};
+        if(!a.nonFounderV16171)a.nonFounderV16171={};
+        delete a.appearanceV16171.MC;
         a.records.MC = [([v.pcFirstName,v.pcLastName].filter(Boolean).join(' ') || 'MC'),null,null];
         return a;
     }
@@ -8363,12 +8384,20 @@ setup.raanaUniqueNpcRememberV16136 = function(n, origin) {
         a.records[id] = [name || 'Unknown',null,null];
         return id;
     }
-    function own(a,n) {
+    function own(a,n,born) {
         var id = n[field];
         if (!id || !Object.prototype.hasOwnProperty.call(a.records,id) || id === 'MC') {
             id = fresh(a,full(n)); n[field] = id;
         }
         a.records[id][0] = full(n);
+        if(typeof n.raanaLineageId==='string'&&/^L\d+$/.test(n.raanaLineageId))a.lineageV16171[n.raanaLineageId]=id;
+        if(born===true||setup.raanaAppearanceDescendantV16171(n)){
+            a.nonFounderV16171[id]=true;
+            delete a.appearanceV16171[id];
+        }else if(!Object.prototype.hasOwnProperty.call(a.nonFounderV16171,id)&&!a.appearanceV16171[id]){
+            var ref=setup.raanaAppearanceFounderV16171(n);
+            if(ref)a.appearanceV16171[id]=ref;
+        }
         return id;
     }
     function unique(rows,predicate) {
@@ -8387,6 +8416,7 @@ setup.raanaUniqueNpcRememberV16136 = function(n, origin) {
         if (ref && /^L\d+$/.test(ref)) found = unique(rows,function(p){return p!==n && p.raanaLineageId===ref;});
         else if (!ref && name) found = unique(rows,function(p){return p!==n && (p.girlname===name || full(p)===name);});
         if (found && !visiting.has(found)) return record(a,found,rows,visiting);
+        if(ref&&/^L\d+$/.test(ref)&&a.records[a.lineageV16171[ref]])return a.lineageV16171[ref];
         // Historical names are retained without guessing that two names identify one person.
         return name ? fresh(a,name) : null;
     }
@@ -8406,23 +8436,39 @@ setup.raanaUniqueNpcRememberV16136 = function(n, origin) {
         // Already occupied Nursery slots can be recovered when their child joins the Household.
         v.raanaAncestryMigratedV16137 = true;
     }
-    function context() { var a=archive(), rows=active(); migrate(a,rows); return [a,rows]; }
+    function context() {
+        var a=archive(), rows=active(); migrate(a,rows);
+        // Populate exact live IDs once for older archives; never guess missing historical artwork.
+        if(!State.variables.raanaAppearanceArchiveMigratedV16171){
+            rows.forEach(function(n){if(n[field]||setup.raanaAppearanceFounderV16171(n))record(a,n,rows,new Set());});
+            State.variables.raanaAppearanceArchiveMigratedV16171=true;
+        }
+        // Repair live descendants misclassified by an earlier WIP. Never infer
+        // the birth origin of a departed historical NPC from a name alone.
+        if(!State.variables.raanaAppearanceFounderMigrationV16171R6){
+            rows.forEach(function(n){if(setup.raanaAppearanceDescendantV16171(n))record(a,n,rows,new Set());});
+            State.variables.raanaAppearanceFounderMigrationV16171R6=true;
+        }
+        return [a,rows];
+    }
     setup.raanaAncestryBirthV16137 = function(baby,mother,geneticsEnabled) {
         var c=context(), a=c[0], rows=c[1];
         var m=record(a,mother,rows,new Set());
         var f=geneticsEnabled ? parent(a,baby,1,rows,new Set([mother])) : "MC";
         baby.raanaAncestryBirthV16137=[m,f];
+        setup.raanaAppearanceBirthV16171(baby,a,[m,f]);
     };
     setup.raanaAncestryMaterializeV16137 = function(n,baby) {
-        var c=context(),a=c[0],rows=c[1],id=own(a,n),r=a.records[id];
+        var c=context(),a=c[0],rows=c[1],id=own(a,n,true),r=a.records[id];
         var links=Array.isArray(baby.raanaAncestryBirthV16137) ? baby.raanaAncestryBirthV16137 : [];
         r[1]=links.length===2 ? links[0] : parent(a,baby,0,rows,new Set([n]));
         r[2]=links.length===2 ? links[1] : parent(a,baby,1,rows,new Set([n]));
+        setup.raanaAppearanceMaterializeV16171(n,baby);
         delete baby.raanaAncestryBirthV16137;
     };
     setup.raanaAncestryArchiveBeforeRemovalV16137 = function(n) {
         var c=context(),a=c[0],rows=c[1];
-        if (n && (n[field] || n.mychild===true || Array.isArray(n.raanaParents))) record(a,n,rows,new Set());
+        if (n && (n[field] || setup.raanaAppearanceDescendantV16171(n) || Array.isArray(n.raanaParents) || setup.raanaAppearanceFounderV16171(n))) record(a,n,rows,new Set());
     };
     setup.raanaAncestryFatherV16137 = function(n) {
         var c=context(),a=c[0];
@@ -8473,7 +8519,7 @@ setup.raanaNurseryPagesV16143 = function () {
 };
 setup.raanaNurseryExpandV16143 = function () {
     var v = State.variables;
-    if (!v.nursery || !(Number(v.cash) >= 100000)) return false;
+    if (!setup.raanaModuleEnabledV16146("nursery") || !v.nursery || !(Number(v.cash) >= 100000)) return false;
     var pages = setup.raanaNurseryPagesV16143();
     for (var i = pages*9+1; i <= (pages+1)*9; ++i) {
         if (Object.prototype.hasOwnProperty.call(v.nursery,'slot'+i)) return false;
@@ -8512,12 +8558,14 @@ setup.raanaNurseryClearV16143 = function (i) {
         return out;
     }
     setup.raanaDynastyCarriersV16143 = carriers;
-    setup.raanaDynastyHasV16143 = function(n,id) { return carriers(n)[id]===2; };
+    setup.raanaDynastyHasV16143 = function(n,id) { return setup.raanaModuleEnabledV16146("dynasty") && carriers(n)[id]===2; };
     setup.raanaDynastyTraitListV16143 = function(n) {
+        if (!setup.raanaModuleEnabledV16146("dynasty")) return [];
         var c=carriers(n);
         return Object.keys(c).map(function(id){return {id:id,name:defs[id].name,description:defs[id].description,active:c[id]===2};});
     };
     setup.raanaDynastyInheritV16143 = function(mother,father) {
+        if (!setup.raanaModuleEnabledV16146("dynasty")) return {};
         var m=carriers(mother),f=carriers(father), result={};
         Object.keys(defs).forEach(function(id){
             if ((m[id]||f[id]) && Math.random()*100<defs[id].chance) result[id]=2;
@@ -8547,10 +8595,11 @@ setup.raanaNurseryClearV16143 = function (i) {
     function active(n){return n&&num(n.state)>=1;}
     function roster(){return Object.values(State.variables.npc||{}).filter(active);}
     setup.raanaHeirIsV16143=function(n){return active(n)&&num(n.title)===TITLE;};
-    setup.raanaHeirGetV16143=function(){return roster().find(setup.raanaHeirIsV16143)||null;};
+    setup.raanaHeirGetV16143=function(){return setup.raanaModuleEnabledV16146("heir") ? roster().find(setup.raanaHeirIsV16143)||null : null;};
     setup.raanaHeirMilitaryV16143=function(job){return Number.isFinite(Number(job))&&jobs.includes(Number(job));};
     setup.raanaHeirCanJobV16143=function(n,job){return !setup.raanaHeirIsV16143(n)||Number(job)===99||setup.raanaHeirMilitaryV16143(job);};
     setup.raanaHeirReasonV16143=function(n){
+        if(!setup.raanaModuleEnabledV16146("heir"))return "Heir module disabled.";
         var v=State.variables;
         if(!active(n)||!(n.raanaHouseBornV16143===true||n.mychild===true))return 'Requires a child of your Household.';
         if(num(n.age)<18)return 'Requires age 18.';
@@ -8571,6 +8620,7 @@ setup.raanaNurseryClearV16143 = function (i) {
         return Math.max(0,Math.min(5,p));
     };
     setup.raanaHeirIncomeV16143=function(base,n){
+        if(!setup.raanaModuleEnabledV16146("heir"))return 0;
         n=n||setup.raanaHeirGetV16143();base=num(base);
         if(!n||base<50)return 0;
         var s=(num(n.int)+num(n.discipline)+num(n.admin)+num(n.traitwork))/4;
@@ -8625,3 +8675,755 @@ setup.raanaNurseryClearV16143 = function (i) {
         var t=State.variables.npc||{};return oldMedList.apply(this,arguments).filter(function(e){return setup.raanaHeirCanJobV16143(t['av'+Number(e.id)],814);});
     };
 }());
+
+/* RAANA MODULAR OPTIONS PHASE 1 V16.146 */
+(function(){
+ 'use strict';
+ var keys=['inherited_appearance','genealogy','nursery','heir','house_rules','npc_generation','scavenger','npc_pregnancy','child_development','dynasty','sendoff','classroom','npc_titles','custom_trading','captive_dispatch','street_criminal','zapin','wealth_raids','house_donations','house_politics','faction_income','declare_master','standing_caps','faction_loyalty','npc_combat','social_events','unique_indicator','quick_save','npc_reports'];
+ function own(o,k){return Object.prototype.hasOwnProperty.call(o,k);}
+ setup.raanaModuleEnsureV16146=function(){
+  var v=State.variables,m=v.raanaModulesV16146;
+  // These six systems were always active in V16.145. Preserve legacy saves.
+  if(!m||typeof m!=='object'||Array.isArray(m))m=v.raanaModulesV16146={};
+  keys.forEach(function(k){if(!own(m,k))m[k]=k==='inherited_appearance'?false:['npc_pregnancy','child_development','dynasty','sendoff'].indexOf(k)!==-1?setup.raanaExpandedEnabledV1677('children'):true;});return m;
+ };
+ setup.raanaModuleEnabledV16146=function(k){return keys.indexOf(k)!==-1&&setup.raanaModuleEnsureV16146()[k]===true;};
+ function heirs(){return Object.values(State.variables.npc||{}).filter(function(n){return n&&Number(n.state)>=1&&Number(n.title)===901;});}
+ function developmentTracks(){
+  var tracks=[];
+  Object.values(State.variables.npc||{}).forEach(function(n){
+   if(!n||Number(n.state)<1||n.mychild!==true||Number(n.age)>=18)return;
+   var t=n.raanaChildSpecTrack||{};
+   ['melee','ranged'].forEach(function(k){if(t[k]&&t[k].resolved!==true&&t[k].continuous===true)tracks.push([t[k],'continuous']);});
+   if(n.raanaNitoTrack&&n.raanaNitoRollResolved!==true&&n.raanaNitoTrack.continuousBlade===true)tracks.push([n.raanaNitoTrack,'continuousBlade']);
+  });return tracks;
+ }
+ setup.raanaModuleOffBlockV16146=function(k){if(k==='faction_loyalty'){var reason=setup.raanaLoyaltyOffBlockV16160();if(reason)return reason;}if(k==='declare_master'&&setup.raanaEnsureMaster().pendingMaster)return 'Resolve the scheduled faction takeover before disabling Declare Master.';return k==='heir'&&State.variables.raanaHeirEventV16143!=null?'Resolve the pending Heir event before disabling this module.':'';};
+ setup.raanaModuleOffWarningV16146=function(k){
+  if(k==='street_criminal')return setup.raanaStreetOffWarningV16152();
+  if(k==='classroom')return setup.raanaClassroomOffWarningV16151();
+  if(k==='npc_titles'&&setup.raanaManniesV16151().length)return 'Existing Manny titles will be permanently revoked. Nanny, Heir and previously earned benefits remain.';
+  if(k==='sendoff'&&setup.raanaModuleEnabledV16146(k))return setup.raanaSendoffOffWarningV16149();
+  if(k==='heir'&&heirs().length)return 'The current Heir title will be revoked and ongoing benefits will stop. Previous diplomatic rewards and earned stats remain. Re-enabling does not restore the title.';
+  if(k==='child_development'&&developmentTracks().length)return 'Disabling will break ongoing weapon continuity, including Nitōjutsu blade continuity. Earned traits and recorded training/combat counts remain. Missed birthday rolls are not restored.';
+  return '';
+ };
+ setup.raanaModuleSetV16146=function(k,on,confirmed){
+  if(keys.indexOf(k)===-1||typeof on!=='boolean')return false;
+  var m=setup.raanaModuleEnsureV16146();
+  if(!on){
+   if(setup.raanaModuleOffBlockV16146(k))return false;
+   if(setup.raanaModuleOffWarningV16146(k)&&confirmed!==true)return false;
+   if(k==='standing_caps'&&m[k]===true)setup.raanaStandingProtectExistingV16159();
+   if(k==='street_criminal'&&m[k]===true)setup.raanaStreetResetV16152();
+   if(k==='classroom'&&m[k]===true)setup.raanaClassroomResetV16151();
+   if(k==='npc_titles'&&m[k]===true)setup.raanaManniesV16151().forEach(function(n){n.title=0;});
+   if(k==='sendoff'&&m[k]===true)setup.raanaSendoffResetV16149();
+   if(k==='heir')heirs().forEach(function(n){n.title=0;});
+   if(k==='child_development')developmentTracks().forEach(function(t){t[0][t[1]]=false;});
+  }
+  m[k]=on;return true;
+ };
+ setup.raanaModuleRequestOffV16146=function(k){
+  if(keys.indexOf(k)===-1)return false;
+  var block=setup.raanaModuleOffBlockV16146(k),warning=setup.raanaModuleOffWarningV16146(k);
+  if(block){Dialog.setup('Module unavailable');Dialog.wiki(block+'<br><br><<link "Close">><<run Dialog.close()>><</link>>');Dialog.open();return false;}
+  if(warning){
+   Dialog.setup(k==='heir'?'Disable Heir?':k==='child_development'?'Disable Child Development?':k==='sendoff'?'Disable Faction Send-off?':'Disable module?');
+   Dialog.wiki(warning+'<br><br><<link "Cancel">><<run Dialog.close()>><</link>> &nbsp; <<link "Disable module">><<if setup.raanaModuleSetV16146("'+k+'",false,true)>><<run Dialog.close()>><<goto "OptionsMenu2">><<else>><<run Dialog.close()>><</if>><</link>>');
+   Dialog.open();return false;
+  }
+  if(setup.raanaModuleSetV16146(k,false,false)){Engine.play('OptionsMenu2');return true;}
+  return false;
+ };
+})();
+
+/* RAANA SENDOFF MODULE V16.149 */
+(function(){
+ 'use strict';
+ var active=false;
+ function num(x){var n=Number(x);return Number.isFinite(n)?n:0;}
+ function ledger(){var v=State.variables,l=v.raanaSendoffLedgerV16149;if(!l||typeof l!=='object')l=v.raanaSendoffLedgerV16149={income:0,gains:{},last:{}};return l;}
+ function sync(L){
+  var l=ledger();if(!L)return;
+  Object.keys(L).forEach(function(k){var now=num(L[k]);if(Object.prototype.hasOwnProperty.call(l.last,k)&&now<l.last[k])l.gains[k]=Math.max(0,num(l.gains[k])-(l.last[k]-now));l.last[k]=now;});
+ }
+ var ensure=setup.raanaEnsureLoyalty;
+ setup.raanaEnsureLoyalty=function(){var L=ensure.apply(this,arguments);sync(L);return L;};
+ var change=setup.raanaLoyaltyChange;
+ setup.raanaLoyaltyChange=function(k,d){
+  var L=setup.raanaEnsureLoyalty(),before=num(L&&L[k]);var result=change.apply(this,arguments);L=State.variables.raanaLoyalty;
+  var after=num(L&&L[k]);sync(L);if(active&&after>before)ledger().gains[k]=num(ledger().gains[k])+after-before;return result;
+ };
+ var apply=setup.raanaApplyChildSendoff;
+ setup.raanaApplyChildSendoff=function(child,id){
+  if(!setup.raanaModuleEnabledV16146('sendoff'))throw new Error('Faction Send-off is disabled.');
+  if(active)throw new Error('Nested faction send-off.');
+  var before=num(State.variables.osbal);active=true;
+  try{var result=apply.apply(this,arguments);ledger().income+=Math.max(0,num(State.variables.osbal)-before);return result;}finally{active=false;}
+ };
+ setup.raanaSendoffOffWarningV16149=function(){
+  var l=ledger();return 'New send-off income ($'+num(l.income)+'/day) and remaining tracked, unprotected Loyalty gains will be permanently removed. Older untracked rewards, Standing, Power and conquered-faction Loyalty protection remain. Departed NPCs will not return. Re-enabling does not restore removed rewards.';
+ };
+ setup.raanaSendoffResetV16149=function(){
+  var v=State.variables,l=ledger();setup.raanaEnsureLoyalty();
+  v.osbal=num(v.osbal)-num(l.income);l.income=0;
+  Object.keys(l.gains).forEach(function(k){var gain=num(l.gains[k]);if(gain>0)change(k,-gain);});
+  l.gains={};sync(v.raanaLoyalty);
+ };
+})();
+
+/* RAANA GENETICS MODULE V16.150 */
+(function(){
+ 'use strict';
+ var fields=['raanaGeneticsVersion','raanaGeneticCaps','raanaGroupDonors','raanaInheritedInitial','raanaInheritedFaith','raanaRawGeneticStrengthV1564','raanaRawGeneticStaminaV1564','raanaInheritedNobilityV1566','raanaInheritanceFinalizedV1564','raanaNobilityInheritanceResolvedV1566'];
+ function enabled(){return setup.raanaExpandedEnabledV1677('children');}
+ function eligible(n){return !!n&&enabled()&&n.raanaGeneticsLostV16150!==true;}
+ setup.raanaGeneticsEligibleV16150=eligible;
+ function records(){var v=State.variables;return Object.values(v.npc||{}).filter(function(n){return n&&Number(n.state)>=1&&(n.mychild===true||n.raanaGeneticCaps);}).concat(Object.values(v.nursery||{}).filter(function(n){return n&&Number(n.state)>=1;}));}
+ function clear(n){fields.forEach(function(k){delete n[k];});n.raanaGeneticsLostV16150=true;}
+ setup.raanaGeneticsResetV16150=function(){
+  records().forEach(clear);
+  // A conception can outlive its father. Remove only genetic potential from
+  // cached father data, never the identity, actual stats or paternity locks.
+  Object.values(State.variables.npc||{}).forEach(function(n){if(!n)return;['raanaPregnancyFatherSnapshot','raanaPregnancyFatherLockedSnapshot'].forEach(function(k){var snap=n[k];if(snap&&typeof snap==='object'){delete snap.raanaGeneticCaps;snap.raanaGeneticsLostV16150=true;}});});
+ };
+ setup.raanaGeneticsBirthV16150=function(n){
+  fields.concat(['raanaParents','raanaSkillParent','raanaSkillParentRef','raanaBodyParent','raanaBodyParentRef','raanaSendoffParentSnapshot','raanaSendoffParentSnapshotResolved','raanaStageParentStatsV1564','raanaStageProdigyResolvedV1564','raanaStageProdigyRollV1564','raanaInbredTrait','traitnobi']).forEach(function(k){delete n[k];});
+  if(enabled())delete n.raanaGeneticsLostV16150;else n.raanaGeneticsLostV16150=true;
+ };
+ setup.raanaGeneticsMaterializeV16150=function(n,baby){
+  if(!eligible(baby)){clear(n);if(baby.raanaStageParentStatsV1564)n.raanaStageParentStatsV1564=Object.assign({},baby.raanaStageParentStatsV1564);}
+ };
+ setup.raanaGeneticsOffWarningV16150=function(){return (records().some(function(n){return n.raanaGeneticsLostV16150!==true;})||Object.values(State.variables.npc||{}).some(function(n){return n&&[n.raanaPregnancyFatherSnapshot,n.raanaPregnancyFatherLockedSnapshot].some(function(s){return s&&s.raanaGeneticCaps&&Object.keys(s.raanaGeneticCaps).length>0;});}))?'Disabling Genetics permanently removes inherited training potential and unapplied genetic bonuses from current children, including Nursery children. Existing stats, earned traits, parentage and Stage Prodigy parent records remain. Re-enabling does not regenerate lost potential.':'';};
+ var set=setup.raanaExpandedSetV1677;
+ setup.raanaExpandedSetV1677=function(k,on,confirmed){
+  if(k!=='children')return set.apply(this,arguments);
+  if(typeof on!=='boolean')return false;
+  var m=setup.raanaExpandedEnsureV1677();setup.raanaModuleEnsureV16146();
+  if(!on&&m.children===true){if(setup.raanaGeneticsOffWarningV16150()&&confirmed!==true)return false;setup.raanaGeneticsResetV16150();}
+  m.children=on;return true;
+ };
+ setup.raanaGeneticsRequestOffV16150=function(){
+  var w=setup.raanaGeneticsOffWarningV16150();
+  if(w){Dialog.setup('Disable Genetics?');Dialog.wiki(w+'<br><br><<link "Cancel">><<run Dialog.close()>><</link>> &nbsp; <<link "Disable module">><<if setup.raanaExpandedSetV1677("children",false,true)>><<run Dialog.close()>><<goto "OptionsMenu2">><</if>><</link>>');Dialog.open();return false;}
+  if(setup.raanaExpandedSetV1677('children',false,false)){Engine.play('OptionsMenu2');return true;}return false;
+ };
+ ['raanaEnsureChildGenetics','raanaEnsureGroupedChildGeneticsV1553','raanaEnsureChildNobilityV1566','raanaFinalizeChildInheritanceV1564'].forEach(function(k){var fn=setup[k];setup[k]=function(n){return eligible(n)?fn.apply(this,arguments):n;};});
+ var cap=setup.raanaGeneticCap;setup.raanaGeneticCap=function(n,k,v){return eligible(n)?cap.apply(this,arguments):Number(v)||0;};
+ var pc=setup.raanaGeneticPotentialCap;setup.raanaGeneticPotentialCap=function(n,k){return eligible(n)?pc.apply(this,arguments):Infinity;};
+ var preview=setup.raanaChildInheritancePreview;setup.raanaChildInheritancePreview=function(n){return eligible(n)?preview.apply(this,arguments):{groupsText:'No active inherited potential'};};
+ var teacher=setup.raanaClassroomTeacherCapV1564;setup.raanaClassroomTeacherCapV1564=function(n,k,v){return eligible(n)?teacher.apply(this,arguments):Math.max(0,Number(v)||0);};
+})();
+
+/* RAANA HOUSEHOLD MODULES V16.151 */
+(function(){
+ 'use strict';
+ function npcs(){return Object.values(State.variables.npc||{}).filter(function(n){return n&&Number(n.state)>=1;});}
+ function classroomJob(j){return [200,201,701,702].indexOf(Number(j))!==-1;}
+ setup.raanaManniesV16151=function(){return npcs().filter(function(n){return Number(n.sex)===1&&Number(n.title)===4;});};
+ setup.raanaClassroomOffWarningV16151=function(){
+  var v=State.variables,r=v.mch&&v.mch.classroom;
+  var invested=r&&(Number(r.level)>0||Number(r.level2)>0||Object.keys(r).some(function(k){return /^furn\d+$/.test(k)&&Number(r[k])>0;}));
+  return invested||npcs().some(function(n){return classroomJob(n.dayblock)||classroomJob(n.daybef);})?'The Classroom, its construction and furnishings, and all student/teacher assignments will be permanently removed. Former students and teachers become unemployed; followers keep following but cannot return to these jobs. Earned stats and Garrison training remain. No refund.':'';
+ };
+ setup.raanaClassroomResetV16151=function(){
+  var v=State.variables,r=v.mch&&v.mch.classroom;
+  npcs().forEach(function(n){if(classroomJob(n.dayblock)){n.dayblock=0;n.program=0;n.teacher=0;n.maid=false;}if(classroomJob(n.daybef))n.daybef=0;});
+  if(r&&Number(r.lessonday)===Number(v.days))v.raanaClassroomLastLessonV16151=Number(v.days);
+  if(v.mch)delete v.mch.classroom;
+  delete v.classroomAssistNow;delete v.classroomSetupMenu;
+  if(Number(v.activeroom)===24){v.activeroom=0;v.action2=0;v.event=0;v.event2=0;v.furnadd=0;}
+ };
+ var resolve=setup.raanaClassroomResolveDay;
+ setup.raanaClassroomResolveDay=function(){
+  if(!setup.raanaModuleEnabledV16146('classroom'))return null;
+  var v=State.variables;if(v.raanaClassroomLastLessonV16151===Number(v.days))return null;
+  return resolve.apply(this,arguments);
+ };
+})();
+
+/* RAANA ECONOMY MODULES V16.152 */
+(function(){
+ 'use strict';
+ function npcs(){return Object.values(State.variables.npc||{}).filter(function(n){return n&&Number(n.state)>=1;});}
+ function streetJob(n){return Number(n.dayblock)===706||Number(n.daybef)===706;}
+ setup.raanaStreetOffWarningV16152=function(){
+  return npcs().some(streetJob)?'All Street Criminal assignments and remembered assignments will be removed. Assigned workers become unemployed. Followers keep following. Unpaid job income is lost; previous Fame, skill gains, crime penalties and completed city effects remain. Re-enabling does not restore jobs.':'';
+ };
+ setup.raanaStreetResetV16152=function(){
+  var v=State.variables;
+  npcs().forEach(function(n){
+   if(Number(n.dayblock)===706){n.dayblock=0;if(Number(n.busy)===1)n.busy=0;}
+   if(Number(n.daybef)===706)n.daybef=0;
+   delete n.raanaStreetIncome;
+  });
+  if(Number(v.workchange)===706)delete v.workchange;
+  // Preserve already resolved group rolls and reports; no repeated shift after ON.
+  if(Array.isArray(v.jobsettings))v.jobsettings=v.jobsettings.filter(function(x){return !x||x[2]!=='raanaStreetJobs';});
+ };
+})();
+
+/* RAANA PROPERTY MODULE RESET V16.155 */
+(function(){
+ 'use strict';
+ var names={manhunter:'Manhunter Outpost',garrison:'Redhaven Garrison'};
+ var jobs={manhunter:[703,704,705],garrison:[811,812,813,814]};
+ var fields=['raanaGarrisonYardTeacherV1646','raanaGarrisonYardStudentV1646','raanaGarrisonInfirmaryMedicV1648','raanaGarrisonInfirmaryModeV1648','raanaCommanderCareerV1653'];
+ function isProperty(k){return Object.prototype.hasOwnProperty.call(names,k);}
+ function npcs(v){return Object.values(v.npc||{}).filter(function(n){return n&&typeof n==='object';});}
+ function hasJob(n,k){return jobs[k].indexOf(Number(n.dayblock))>=0||jobs[k].indexOf(Number(n.daybef))>=0;}
+ function garrisonData(n){return Object.keys(n||{}).filter(function(k){return /^garrison[A-Z]/.test(k);});}
+ function occupied(v,k){var first=k==='manhunter'?129:137,last=k==='manhunter'?136:160;for(var i=first;i<=last;i++){if(v.slot&&Number(v.slot[i])>0)return true;}return false;}
+ setup.raanaPropertyOffBlockV16155=function(k){
+  if(!isProperty(k))return 'Unknown property.';
+  var v=State.variables;
+  if(occupied(v,k))return 'You must remove all NPCs from this property before disabling this module.';
+  if(k==='manhunter'&&v.raanaMhBridgeActive===true)return 'Finish processing the Outpost captives before disabling this module.';
+  if(k==='manhunter'&&(Number(v.wopos)===70||/^(?:Manhunter|TestLotStokke)/.test(String(v.return||''))))return 'Leave the Manhunter Outpost before disabling this module.';
+  if(k==='garrison'&&/^RaanaGarrison/.test(String(v.return||'')))return 'Leave the Redhaven Garrison before disabling this module.';
+  // The Garrison shares its story state with Urban Titans. Never interrupt a pending story combat.
+  if(k==='garrison'&&v.raanaNeighbor&&(v.raanaNeighbor.raidPending===true||v.raanaNeighbor.ambushPending===true||v.raanaNeighbor.assaultActive===true))return 'Resolve the pending Redhaven event before disabling this module.';
+  return '';
+ };
+ setup.raanaPropertyOffWarningV16155=function(k){
+  if(!isProperty(k))return '';
+  var v=State.variables,m=v.manout||{},n=v.raanaNeighbor||{};
+  var assignments=npcs(v).some(function(a){return hasJob(a,k)||(k==='garrison'&&fields.some(function(f){return a[f]!==undefined;}));});
+  if(k==='manhunter')return (Number(m.land)>0||Number(m.built)>0||Number(m.takensl)>0||assignments)?'The Outpost, land, upgrades and remaining captives will be permanently removed. Current and remembered Outpost jobs will be cleared. No Household NPC will be deleted. Re-enabling does not restore investments.':'';
+  return (n.garrisonRenovated===true||garrisonData(n).some(function(f){return /Built$/.test(f)&&n[f]===true;})||Number(n.garrisonDormLevel)>0||assignments)?'The Garrison, dormitories, facilities, upgrades, medical stock and assignments will be permanently removed. No Household NPC or Urban Titans story progress will be deleted. Re-enabling does not restore investments.':'';
+ };
+ function reset(k){
+  var v=State.variables;
+  npcs(v).forEach(function(n){
+   if(jobs[k].indexOf(Number(n.dayblock))>=0){n.dayblock=0;if(Number(n.busy)===1)n.busy=0;}
+   if(jobs[k].indexOf(Number(n.daybef))>=0)n.daybef=0;
+   if(k==='garrison')fields.forEach(function(f){delete n[f];});
+   if(k==='manhunter'&&Object.prototype.hasOwnProperty.call(n,'raanaManhunterHomeSleep')){if(Number(n.sleep)===70)n.sleep=n.raanaManhunterHomeSleep;delete n.raanaManhunterHomeSleep;}else if(k==='manhunter'&&Number(n.sleep)===70){n.sleep=0;}
+  });
+  if(jobs[k].indexOf(Number(v.workchange))>=0)delete v.workchange;
+  if(k==='manhunter'){
+   // Retain completed day stamps, not investments, to prevent rerolling a day via OFF/ON.
+   if(v.manout&&typeof v.manout==='object'){
+    var m=v.manout,keep={};['raidday','captureday','trainingday','leadereventday','nurseday','damageday','dormcrawlerday'].forEach(function(f){if(m[f]!==undefined)keep[f]=m[f];});
+    v.manout=Object.assign({land:0,built:0,dorm:0,walls:-1,cells:0,leaderroom:0,infirmary:0,leaderevents:1,capturesearch:1,nursetendstim:1,dormfloorcrawlers:0,dormrelations:0,raidday:-1,captureday:-1,trainingday:-1,leadereventday:-1,nurseday:-1,damageday:-1,dormcrawlerday:-1,lastraid:null,lastcapture:null,lasttraining:null,lastleaderevent:null,lastnurse:null,lastdamage:null,lastdormcrawler:null,takensl:0,cellbeds:[0,0,0,0,0,0],dormfurn:{beds:0,sofa:0,luxsofa:0,chair:0,shelf:0},leaderfurn:{bed:0,sofa:0,luxsofa:0,chair:0,shelf:0},taken:{}},keep);
+    for(var i=1;i<=6;i++)v.manout.taken['slot'+i]={state:0,bed2:{state:0}};
+   }
+   if(v.npcpage&&Number(v.npcpage.number)===17)v.npcpage.number=1;
+   if(Number(v.activeslot)>=129&&Number(v.activeslot)<=136)v.activeslot=0;
+  }else{
+   var n=v.raanaNeighbor;
+   if(n&&typeof n==='object')garrisonData(n).forEach(function(f){if(!/Last(?:Training|Appointment|Military|Politics|Economy)?DayV\d+$/.test(f))delete n[f];});
+   if(v.npcpage&&Number(v.npcpage.number)>=18&&Number(v.npcpage.number)<=20)v.npcpage.number=1;
+   if(Number(v.activeslot)>=137&&Number(v.activeslot)<=160)v.activeslot=0;
+  }
+ }
+ var set=setup.raanaExpandedSetV1677;
+ setup.raanaExpandedSetV1677=function(k,on,confirmed){
+  if(!isProperty(k))return set.apply(this,arguments);
+  if(typeof on!=='boolean')return false;
+  var m=setup.raanaExpandedEnsureV1677();
+  if(m[k]===on)return true;
+  if(!on){if(setup.raanaPropertyOffBlockV16155(k))return false;if(setup.raanaPropertyOffWarningV16155(k)&&confirmed!==true)return false;reset(k);}
+  m[k]=on;return true;
+ };
+ setup.raanaPropertyRequestOffV16155=function(k){
+  if(!isProperty(k))return false;
+  var block=setup.raanaPropertyOffBlockV16155(k),warning=setup.raanaPropertyOffWarningV16155(k);
+  if(block){Dialog.setup('Module unavailable');Dialog.wiki(block+'<br><br><<link "Close">><<run Dialog.close()>><</link>>');Dialog.open();return false;}
+  if(warning){Dialog.setup('Disable '+names[k]+'?');Dialog.wiki(warning+'<br><br><<link "Cancel">><<run Dialog.close()>><</link>> &nbsp; <<link "Disable module">><<run Dialog.close()>><<if setup.raanaExpandedSetV1677("'+k+'",false,true)>><<goto "OptionsMenu2">><<else>><<run setup.raanaPropertyRequestOffV16155("'+k+'")>><</if>><</link>>');Dialog.open();return false;}
+  if(setup.raanaExpandedSetV1677(k,false,false)){Engine.play('OptionsMenu2');return true;}return false;
+ };
+ setup.raanaPropertyJobAllowedV16155=function(job){var j=Number(job);return (jobs.manhunter.indexOf(j)<0||setup.raanaExpandedEnabledV1677('manhunter'))&&(jobs.garrison.indexOf(j)<0||setup.raanaExpandedEnabledV1677('garrison'));};
+ var available=setup.raanaGarrisonAvailableV1643;
+ setup.raanaGarrisonAvailableV1643=function(){return setup.raanaExpandedEnabledV1677('garrison')&&available.apply(this,arguments);};
+ var move=setup.raanaManhunterMoveToOutpost;
+ setup.raanaManhunterMoveToOutpost=function(){return setup.raanaExpandedEnabledV1677('manhunter')?move.apply(this,arguments):0;};
+ var batch=setup.raanaManhunterBeginVanillaBatch;
+ setup.raanaManhunterBeginVanillaBatch=function(){return setup.raanaExpandedEnabledV1677('manhunter')?batch.apply(this,arguments):false;};
+})();
+
+/* RAANA EXTENDED STANDING MODULE V16.159 */
+(function(){
+ 'use strict';
+ var ids=['kymanto','cyker','preacher','ikaanos','moon','his','muslim','red'];
+ function num(x){var n=Number(x);return Number.isFinite(n)?n:0;}
+ function faction(id){return (State.variables.faction||{})[id];}
+ function protect(f){if(f&&num(f.standing)>70)f.raanaStandingProtectedV16159=num(f.standing);}
+ setup.raanaStandingProtectExistingV16159=function(){ids.forEach(function(id){var f=faction(id);if(f&&(id!=='ikaanos'||Number(f.state)===1)){delete f.raanaStandingProtectedV16159;protect(f);}});};
+ setup.raanaStandingCapV16159=function(f){return Math.max(70,num(f&&f.raanaStandingProtectedV16159),setup.raanaHeirStandingCeilingV16143(f,70));};
+ var resolve=setup.raanaHeirResolveV16143;
+ setup.raanaHeirResolveV16143=function(key){
+  var id={kymanto:'kymanto',cyker:'cyker',preacher:'preacher',whitehaven:'his',caliphate:'muslim'}[key];
+  var f=!setup.raanaModuleEnabledV16146('standing_caps')&&id?faction(id):null;
+  var ceiling=f?setup.raanaStandingCapV16159(f):0, oldHeir=f?num(f.raanaHeirStandingCeilingV16143):0;
+  var ok=resolve.apply(this,arguments);
+  if(ok&&f){
+   // An unresolved ordinary over-cap gain must not be legitimized by a Heir event.
+   f.standing=Math.min(num(f.standing),ceiling+1);
+   if(num(f.standing)>150||oldHeir>0)f.raanaHeirStandingCeilingV16143=Math.max(oldHeir,num(f.standing)>150?num(f.standing):0);
+   else delete f.raanaHeirStandingCeilingV16143;
+   if(num(f.standing)>70)f.raanaStandingProtectedV16159=Math.max(num(f.raanaStandingProtectedV16159),num(f.standing));
+  }
+  return ok;
+ };
+})();
+
+/* RAANA FACTION LOYALTY MODULE V16.160 */
+(function(){
+ 'use strict';
+ var enabled=setup.raanaFactionLoyaltyEnabledV16160;
+ var change=setup.raanaLoyaltyChange;
+ setup.raanaLoyaltyChange=function(k,d){
+  if(!enabled())return setup.raanaLoyaltyGet(k);
+  return change.apply(this,arguments);
+ };
+ var multiplier=setup.raanaLoyaltyMultiplier;
+ setup.raanaLoyaltyMultiplier=function(k){return enabled()?multiplier.apply(this,arguments):1;};
+ var eligible=setup.raanaFactionAttackEligible;
+ setup.raanaFactionAttackEligible=function(){return enabled()?eligible.apply(this,arguments):[];};
+ var conquest=setup.raanaMasterEligibility;
+ setup.raanaMasterEligibility=function(k,method){
+  if(!enabled()&&(method==='force'||method==='coup')&&setup.raanaModuleEnabledV16146('declare_master'))return {ok:false,reason:'Enable Faction Loyalty to use this conquest method.'};
+  return conquest.apply(this,arguments);
+ };
+ var snapshot=setup.raanaMasterSnapshot;
+ setup.raanaMasterSnapshot=function(k){var r=snapshot.apply(this,arguments);if(!enabled())r.loyalty=null;return r;};
+ var noble=setup.raanaChildSendoffNobleBonusV1566;
+ setup.raanaChildSendoffNobleBonusV1566=function(){var n=noble.apply(this,arguments);return enabled()?n:0;};
+ var preview=setup.raanaChildSendoffDiplomacyPreview;
+ setup.raanaChildSendoffDiplomacyPreview=function(){
+  var t=preview.apply(this,arguments);
+  if(enabled())return t;
+  return t.split(';').map(function(x){return x.trim();}).filter(function(x){return !/\bLoyalty\b/i.test(x);}).join('; ')||'none (Faction Loyalty disabled)';
+ };
+ var apply=setup.raanaApplyChildSendoff;
+ setup.raanaApplyChildSendoff=function(){
+  var p=apply.apply(this,arguments);
+  if(!enabled()){p.loyaltyApplied=false;p.loyaltyGain=0;p.nobleLoyaltyBonus=0;}
+  return p;
+ };
+ setup.raanaLoyaltyOffBlockV16160=function(){
+  var p=setup.raanaEnsureMaster().pendingMaster;
+  if(p&&(p.method==='force'||p.method==='coup'))return 'Resolve the scheduled Loyalty-based takeover before disabling Faction Loyalty.';
+  if(setup.raanaFactionAttackPending())return 'Resolve the pending faction attack before disabling Faction Loyalty.';
+  return '';
+ };
+})();
+
+/* RAANA REVERSIBLE WAR AND MINE MODULES V16.161 */
+(function(){
+ 'use strict';
+ setup.raanaWarOffBlockV16161=function(){
+  var m=setup.raanaEnsureWar();
+  if(!m)return '';
+  if(m.pendingMaster)return 'Resolve the scheduled takeover before disabling House Wars.';
+  if((m.globalEventActive&&m.globalEventActive.type==='war')||(Array.isArray(m.globalEventQueue)&&m.globalEventQueue.some(function(e){return e&&e.type==='war';})))return 'Finish the current political event cycle before disabling House Wars.';
+  return '';
+ };
+ var set=setup.raanaExpandedSetV1677;
+ setup.raanaExpandedSetV1677=function(k,on,confirmed){
+  if(k!=='wars'&&k!=='mines')return set.apply(this,arguments);
+  if(typeof on!=='boolean')return false;
+  var m=setup.raanaExpandedEnsureV1677();
+  if(m[k]===on)return true;
+  if(k==='wars'&&!on&&setup.raanaWarOffBlockV16161())return false;
+  if(!set.apply(this,arguments))return false;
+  if(k==='wars'){
+   var w=setup.raanaEnsureWar();
+   if(w){w.standingCeiling={};var d=Number(State.variables.days);if(!on&&Number.isFinite(d))w.lastWarTickDay=Math.max(Number(w.lastWarTickDay)||0,Math.floor(d));}
+  }
+  if(!on&&k==='mines')State.variables.raanaSeraMineMenu=false;
+  return true;
+ };
+ setup.raanaWarOffDialogV16161=function(){
+  var message=setup.raanaWarOffBlockV16161();
+  if(message){Dialog.setup('Module unavailable');Dialog.wiki(message+'<br><br><<link "Close">><<run Dialog.close()>><</link>>');Dialog.open();}
+ };
+})();
+
+/* RAANA OPTIONAL SOCIAL ENGINE V16.162 */
+(function(){
+ 'use strict';
+ var roll=setup.RaanaEventRollEngine;
+ setup.RaanaEventRollEngine=function(){
+  if(!setup.raanaModuleEnabledV16146('social_events'))return {success:false,margin:null,roll:null,reason:'Social Events disabled'};
+  return roll.apply(this,arguments);
+ };
+})();
+
+/* RAANA KATANA MODULE V16.163 */
+(function(){
+ 'use strict';
+ function active(){return Object.values(State.variables.npc||{}).filter(function(n){return n&&Number(n.state)>=1;});}
+ function tracks(){return active().filter(function(n){return n.mychild===true&&Number(n.age)<18&&Number(n.raanaNitojutsu||0)<1&&n.raanaNitoRollResolved!==true&&n.raanaNitoTrack&&n.raanaNitoTrack.continuousBlade===true;});}
+ setup.raanaKatanaOffBlockV16163=function(){
+  var v=State.variables;
+  if(active().some(function(n){return n.meleeweapon==='dualpowerkatana';}))return 'Unequip all Dual Power Katanas from Household NPCs before disabling this module.';
+  if(/(?:Combat|Fight|LootRoom|SlaveInventory|Arena|SMenu|EndExe)/i.test(String(v.return||''))||Number(v.action)===99||v.raanaAmbushActive===true)return 'Finish the current combat, loot or NPC equipment interaction before disabling this module.';
+  return '';
+ };
+ setup.raanaKatanaOffWarningV16163=function(){return tracks().length?'Ongoing Nitōjutsu blade continuity will be permanently interrupted. Earned mastery, training records and unequipped weapons remain. Weapons cannot be used until the module is enabled again.':'';};
+ var set=setup.raanaExpandedSetV1677;
+ setup.raanaExpandedSetV1677=function(k,on,confirmed){
+  if(k!=='katana')return set.apply(this,arguments);
+  if(typeof on!=='boolean')return false;
+  var v=State.variables,m=setup.raanaExpandedEnsureV1677();
+  if(m[k]===on)return true;
+  if(!on){
+   if(setup.raanaKatanaOffBlockV16163())return false;
+   if(setup.raanaKatanaOffWarningV16163()&&confirmed!==true)return false;
+   tracks().forEach(function(n){n.raanaNitoTrack.continuousBlade=false;});
+   // NPC roster is authoritative; clear any stale equipment UI caches only.
+   ['av_meleeweapon','av_wpbefore','ar_meleeweapon'].forEach(function(f){if(v[f]==='dualpowerkatana')v[f]='fists';});
+   if(Number(v.wopos)===97&&Number(v.event)===186){v.event=0;delete v.seestuff;delete v.removebutt;}
+  }
+  m[k]=on;return true;
+ };
+ setup.raanaKatanaRequestOffV16163=function(){
+  var block=setup.raanaKatanaOffBlockV16163(),warn=setup.raanaKatanaOffWarningV16163();
+  if(block){Dialog.setup('Module unavailable');Dialog.wiki(block+'<br><br><<link "Close">><<run Dialog.close()>><</link>>');Dialog.open();return false;}
+  if(warn){Dialog.setup('Disable Dual Power Katana?');Dialog.wiki(warn+'<br><br><<link "Cancel">><<run Dialog.close()>><</link>> &nbsp; <<link "Disable module">><<run Dialog.close()>><<if setup.raanaExpandedSetV1677("katana",false,true)>><<goto "OptionsMenu2">><<else>><<run setup.raanaKatanaRequestOffV16163()>><</if>><</link>>');Dialog.open();return false;}
+  if(setup.raanaExpandedSetV1677('katana',false,false)){Engine.play('OptionsMenu2');return true;}return false;
+ };
+ ['raanaNitoDailyCheck','raanaNitoEducation','raanaNitoBirthday'].forEach(function(k){var fn=setup[k];setup[k]=function(){if(!setup.raanaExpandedEnabledV1677('katana')||!setup.raanaModuleEnabledV16146('child_development'))return false;return fn.apply(this,arguments);};});
+})();
+
+/* RAANA URBAN TITANS PRE-STORY SWITCH V16.164 */
+(function(){
+ 'use strict';
+ var defaults={schema:6,raidStarted:false,raidWon:false,raidPending:false,raidDefeated:false,raidAttempt:0,raidStrength:0,nextRaidDay:-1,nextRaidStrength:0,raidKind:'',nextRaidKind:'',occupationRaidInterval:7,kidnappedActnpcs:[],assaultActive:false,wall:0,inner1:0,inner2:0,boss:0,houseUnlocked:false,ambushPending:false,ambushDefeated:false,blockedNoCaptain:false,lastRaidDay:-999999};
+ var own=function(o,k){return Object.prototype.hasOwnProperty.call(o,k);};
+ function present(x){return x!==undefined&&x!==null&&x!==false&&x!==0&&x!==''&&(!Array.isArray(x)||x.length>0);}
+ function titanNpc(n){return n&&(n.raanaFirstTitan===true||n.raanaVeraKestrel===true||n.raanaMerchantDaughter===true||n.raanaTeenSurvivor===true||n.raanaTitanKidnapped===true||[373,374,375].indexOf(Number(n.raanaTitanLieutenant))>=0);}
+ setup.raanaUrbanOffBlockV16164=function(){
+  var v=State.variables,n=v.raanaNeighbor,m=v.raanaMaster||{};
+  if(n&&(n.raidPending===true||n.ambushPending===true||n.assaultActive===true||present(n.kidnappedActnpcs)))return 'Resolve the pending Urban Titans event first.';
+  if((m.globalEventActive&&m.globalEventActive.neighborRaid===true)||(Array.isArray(m.globalEventQueue)&&m.globalEventQueue.some(function(e){return e&&e.neighborRaid===true;})))return 'Resolve the pending Urban Titans report first.';
+  if(Object.values(v.npc||{}).some(titanNpc))return 'This save contains Urban Titans characters or kidnapped NPC records. Disabling after the story starts is not yet supported.';
+  if(Object.keys(v).some(function(k){return /^(?:raanaTitan|raanaLara|raanaVera|raanaNina|raanaMerchantDaughter|raanaFirstTitan)/.test(k)&&present(v[k]);}))return 'This save contains Urban Titans story or capture data. Disabling after the story starts is not yet supported.';
+  if(n!=null){
+   if(typeof n!=='object'||Array.isArray(n))return 'Urban Titans state is not recognized.';
+   if(Object.keys(n).some(function(k){return !own(defaults,k)||(Array.isArray(defaults[k])?(!Array.isArray(n[k])||n[k].length!==0):n[k]!==defaults[k]);}))return 'Urban Titans has already started. Disabling after the story starts is not yet supported.';
+  }
+  return '';
+ };
+ var set=setup.raanaExpandedSetV1677;
+ setup.raanaExpandedSetV1677=function(k,on,confirmed){
+  if(k!=='urban')return set.apply(this,arguments);
+  if(typeof on!=='boolean')return false;
+  var m=setup.raanaExpandedEnsureV1677();
+  if(m[k]===on)return true;
+  if(!on&&setup.raanaUrbanOffBlockV16164())return false;
+  m[k]=on;return true;
+ };
+ setup.raanaUrbanRequestOffV16164=function(){
+  if(setup.raanaExpandedSetV1677('urban',false,false)){Engine.play('OptionsMenu2');return true;}
+  var block=setup.raanaUrbanOffBlockV16164();
+  Dialog.setup('Module unavailable');Dialog.wiki(block+'<br><br><<link "Close">><<run Dialog.close()>><</link>>');Dialog.open();return false;
+ };
+})();
+
+/* RAANA URBAN TITANS PROPERTY SEPARATION V16.165 */
+/* RAANA URBAN TITANS CHARACTER RESET V16.166 */
+(function(){
+ 'use strict';
+ var previousSet=setup.raanaExpandedSetV1677;
+ var propertyBlock=setup.raanaPropertyOffBlockV16155;
+ var available=setup.raanaGarrisonAvailableV1643;
+ var eligible=setup.raanaNeighborEligibleV1600;
+ var own=function(o,k){return Object.prototype.hasOwnProperty.call(o,k);};
+ function built(n){return !!n&&n.garrisonRenovated===true;}
+ function complete(n){return !!n&&n.houseUnlocked===true&&Number(n.boss)===0;}
+ function propertyField(k){return /^garrison[A-Z]/.test(k);}
+ function present(x){return x!==undefined&&x!==null&&x!==false&&x!==0&&x!==''&&(!Array.isArray(x)||x.length>0);}
+ function titanRecord(n){return !!n&&(n.raanaFirstTitan===true||n.raanaVeraKestrel===true||n.raanaMerchantDaughter===true||n.raanaTeenSurvivor===true||n.raanaTitanKidnapped===true||[373,374,375].indexOf(Number(n.raanaTitanLieutenant))>=0);}
+ // Explicit ownership: never wipe arbitrary prefixed data from other mods.
+ var resetGlobals=['raanaLaraTitfuckV16120','raanaLaraRoute','raanaTitanLieutenantAdding','raanaNinaRescueRole','raanaLaraBathInviteKeyV16130','raanaLaraOfferAcceptedV16122','raanaMerchantDaughterAdding','raanaLaraAutoLoot','raanaTitanCapMaleV1658','raanaTitanCapMaleSingleV1658','raanaTitanCapFemaleV1669','raanaTitanCapFemaleSingleV1669','raanaNinaSkyguardExitPending','raanaLaraFirstDuelReward','raanaLaraBooksV1698','raanaTitanAddictionExempt','raanaVeraAdding','raanaVeraBusinessRollV1676','raanaFirstTitanAdding','raanaLaraBusinessRollV1676','raanaLaraGameOverV1699','raanaLaraJournalDoneV16102','raanaLaraOutfitV1693','raanaLaraRearV1693','raanaLaraSlotV1699','raanaTitanOrdinaryAddictionV1658'];
+ var pendingGlobals=['raanaTitanLieutenantAdding','raanaMerchantDaughterAdding','raanaVeraAdding','raanaFirstTitanAdding','raanaNinaSkyguardExitPending'];
+ var identity=['raanaFirstTitan','raanaVeraKestrel','raanaMerchantDaughter','raanaTeenSurvivor','raanaTitanLieutenant'];
+ function owned(n){return !!n&&(n.raanaFirstTitan===true||n.raanaVeraKestrel===true||n.raanaMerchantDaughter===true||n.raanaTeenSurvivor===true||[373,374,375].indexOf(Number(n.raanaTitanLieutenant))>=0);}
+ function records(v){return Object.keys(v.npc||{}).filter(function(k){return owned(v.npc[k]);});}
+ function storyGlobals(v){return Object.keys(v).filter(function(k){return /^(?:raanaTitan|raanaLara|raanaVera|raanaNina|raanaMerchantDaughter|raanaFirstTitan)/.test(k)&&present(v[k]);});}
+ function resetNeeded(v){return !initial(v.raanaNeighbor)||records(v).length>0||storyGlobals(v).length>0;}
+ function cleanupRecords(v){
+  var keys=records(v),t=State.temporary,flags=['npc','clearslot','justclear','deathevent','donateevent','selling','postcombat','atfurrys','armordestroy'];
+  var removed=false,ids=keys.filter(function(k){return Number(v.npc[k].state)>=1;}).map(function(k){return Number(v.npc[k].actnpc)+1;});
+  var favorites=Array.isArray(v.favbox)?v.favbox.slice():null;
+  var saved={};flags.forEach(function(k){if(own(t,k))saved[k]=t[k];delete t[k];});
+  try{
+   keys.forEach(function(k){
+    var n=v.npc[k];
+    if(Number(n.state)>=1){
+     t.npc=n;t.clearslot=Number(n.actnpc)+1;t.donateevent=true;t.deathevent=true;
+     // Canonical permanent-removal branch, as used by faction send-off.
+     SugarCube.Wikifier.wikifyEval('<<include ClearSlot>>');removed=true;
+     if(Number(n.state)>=1||Object.values(v.slot||{}).some(function(x){return Number(x)===t.clearslot;}))throw new Error('ClearSlot did not remove '+k);
+    }
+    // Identity flags on inactive reusable records must not survive a new story.
+    identity.forEach(function(f){delete n[f];});
+    Object.keys(n).filter(function(f){return /^(?:raanaLara|raanaVera|raanaNina|raanaTitan)/.test(f);}).forEach(function(f){delete n[f];});
+   });
+   // Vanilla ClearSlot compares AV ids, which may be shared by different NPCs.
+   if(favorites){[0,3,6,9].forEach(function(i){if(ids.indexOf(Number(favorites[i]))>=0){v.favbox[i]=-1;v.favbox[i+1]=0;v.favbox[i+2]='Empty';}else{v.favbox[i]=favorites[i];v.favbox[i+1]=favorites[i+1];v.favbox[i+2]=favorites[i+2];}});}
+   if(removed)SugarCube.Wikifier.wikifyEval('<<include CAuto>>');
+  }finally{flags.forEach(function(k){delete t[k];if(own(saved,k))t[k]=saved[k];});}
+ }
+ function activeCaptive(v){return Number(v.takensl)>0||Number(v.takeslot)>0||v.raanaMhBridgeActive===true||Object.values(v.taken||{}).some(function(c){return c&&Number(c.state)>0;});}
+ var extraStoryFields=['bossRescueProcessed','bossRescuedNames','firstTitan','lastRaidReport','merchantDaughter','ninaChoice','ninaNpcId','ninaSentDay','ninaSkyguardVisitDone','veraKestrel','armoryLooted','cellarLooted','wallHealthV1669','bossFinalizedV1670','genericNamesV1669','laraControlAwardedV1661','laraControlVictoryDayV1661','laraControlAwardDayV1661','laraWeaponLootPreparedV1670','lieutenantAvatarV1671','surrenderedV1671'];
+ function initial(n,unknownOnly){var d={schema:6,raidStarted:false,raidWon:false,raidPending:false,raidDefeated:false,raidAttempt:0,raidStrength:0,nextRaidDay:-1,nextRaidStrength:0,raidKind:'',nextRaidKind:'',occupationRaidInterval:7,kidnappedActnpcs:[],assaultActive:false,wall:0,inner1:0,inner2:0,boss:0,houseUnlocked:false,ambushPending:false,ambushDefeated:false,blockedNoCaptain:false,lastRaidDay:-999999};return !Object.keys(n||{}).some(function(k){return !propertyField(k)&&(unknownOnly?(!own(d,k)&&extraStoryFields.indexOf(k)<0):(!own(d,k)||(Array.isArray(d[k])?(!Array.isArray(n[k])||n[k].length!==0):n[k]!==d[k])));});}
+ setup.raanaGarrisonAvailableV1643=function(){
+  if(!setup.raanaExpandedEnabledV1677('garrison'))return false;
+  var n=setup.raanaNeighborEnsureV1600();
+  return built(n)||(setup.raanaExpandedEnabledV1677('urban')&&available.apply(this,arguments));
+ };
+ // Do not put a new merchant-house assault on top of an existing Garrison.
+ setup.raanaNeighborEligibleV1600=function(){return !built(State.variables.raanaNeighbor)&&eligible.apply(this,arguments);};
+ setup.raanaPropertyOffBlockV16155=function(k){
+  var reason=propertyBlock.apply(this,arguments),n=State.variables.raanaNeighbor;
+  if(k==='garrison'&&reason==='Resolve the pending Redhaven event before disabling this module.'&&complete(n)&&n.raidPending!==true&&n.ambushPending!==true)return '';
+  return reason;
+ };
+ setup.raanaUrbanOffBlockV16164=function(){
+  var v=State.variables,n=v.raanaNeighbor,m=v.raanaMaster||{};
+  if(n!=null&&(typeof n!=='object'||Array.isArray(n)))return 'Urban Titans state is not recognized.';
+  if(!initial(n,true))return 'Unknown Urban Titans state fields; reset is blocked to protect other data.';
+  if(n&&(n.raidPending===true||n.ambushPending===true||(n.assaultActive===true&&!complete(n))||present(n.kidnappedActnpcs)))return 'Resolve the pending Urban Titans event first.';
+  if((m.globalEventActive&&m.globalEventActive.neighborRaid===true)||(Array.isArray(m.globalEventQueue)&&m.globalEventQueue.some(function(e){return e&&e.neighborRaid===true;})))return 'Resolve the pending Urban Titans report first.';
+  if(Object.values(v.npc||{}).some(function(x){return x&&x.raanaTitanKidnapped===true;}))return 'Resolve the pending Urban Titans kidnapping first.';
+  if(storyGlobals(v).some(function(k){return resetGlobals.indexOf(k)<0;}))return 'Unknown Urban Titans data; reset is blocked to protect other data.';
+  if(pendingGlobals.some(function(k){return present(v[k]);})||(resetNeeded(v)&&activeCaptive(v)))return 'Finish processing all captives and pending events before resetting Urban Titans.';
+  if(n&&n.ninaChoice==='skyguard'&&n.ninaSkyguardVisitDone!==true)return 'Finish the pending Nina Skyguard storyline first.';
+  var targets=records(v).map(function(k){return [k,v.npc[k]];}).filter(function(pair){return Number(pair[1].state)>=1;});
+  if(targets.some(function(pair){var x=pair[1];return !Number.isInteger(Number(x.actnpc))||pair[0]!=='av'+(Number(x.actnpc)+1)||!Object.values(v.slot||{}).some(function(y){return Number(y)===Number(x.actnpc)+1;});}))return 'An Urban Titans character has an invalid Household slot. Reset is blocked.';
+  if(targets.some(function(pair){return Number(pair[1].pregnant)>0||Number(pair[1].title)===901&&v.raanaHeirEventV16143;}))return 'Resolve the character pregnancy or pending Heir event before disabling Urban Titans.';
+  // V16.169: only block a pregnancy if its actual father is being removed.
+  // Match the locked-ref precedence of raanaPregnancyFatherV14; never allocate a lineage ID here.
+  if(targets.length&&Object.values(v.npc||{}).some(function(x){
+   if(!x||Number(x.state)<1||!(Number(x.pregnant)>0))return false;
+   var ref=x.raanaPregnancyFatherLockedRef||x.raanaPregnancyFatherRef;
+   if(!ref||ref==='MC')return false;
+   var father=setup.raanaFindNpcByRefV14(ref);
+   return targets.some(function(pair){return pair[1]===father;});
+  }))return 'Resolve pending NPC parentage involving an Urban Titans character before disabling Urban Titans.';
+  if(v.raanaLaraGameOverV1699)return 'Resolve the pending Lara ending first.';
+  if(!initial(n)&&n&&present(n.laraControlVictoryDayV1661)&&n.laraControlAwardedV1661!==true)return 'Resolve the pending victory reward first.';
+  return '';
+ };
+ setup.raanaUrbanOffWarningV16165=function(){var v=State.variables;return !resetNeeded(v)?'':'Urban Titans story progress and its unique characters will be permanently removed. Equipped weapons and armor are returned through normal Household removal. Previously earned rewards, ordinary NPCs, family records and the existing Garrison remain. The story cannot start again while the Garrison remains built.';};
+ setup.raanaExpandedSetV1677=function(k,on,confirmed){
+  if(k!=='urban')return previousSet.apply(this,arguments);
+  if(typeof on!=='boolean')return false;
+  var m=setup.raanaExpandedEnsureV1677();if(m[k]===on)return true;
+  if(!on){
+   if(setup.raanaUrbanOffBlockV16164())return false;
+   if(setup.raanaUrbanOffWarningV16165()){
+    if(confirmed!==true)return false;
+    var v=State.variables,backup;
+    try{
+     backup=SugarCube.Util.clone(v);
+     cleanupRecords(v);
+     resetGlobals.forEach(function(k){delete v[k];});
+     var n=v.raanaNeighbor||{};v.raanaNeighbor=n;
+     Object.keys(n).forEach(function(f){if(!propertyField(f))delete n[f];});
+     setup.raanaNeighborEnsureV1600();
+     if(!previousSet.call(this,k,on,confirmed))throw new Error('Urban switch rejected after cleanup');
+     return true;
+    }catch(e){
+     if(backup){Object.keys(v).forEach(function(f){delete v[f];});Object.keys(backup).forEach(function(f){v[f]=backup[f];});}
+     console.error('Urban Titans reset rolled back',e);setup.raanaUrbanResetErrorV16166=true;return false;
+    }
+   }
+  }
+  return previousSet.call(this,k,on,confirmed);
+ };
+ setup.raanaUrbanRequestOffV16164=function(){
+  if(setup.raanaUrbanResetErrorV16166){delete setup.raanaUrbanResetErrorV16166;Dialog.setup('Reset not completed');Dialog.wiki('The reset was rolled back. Urban Titans remains enabled. Please report the console error before trying again.<br><br><<link "Close">><<run Dialog.close()>><</link>>');Dialog.open();return false;}
+  var block=setup.raanaUrbanOffBlockV16164(),warning=setup.raanaUrbanOffWarningV16165();
+  if(block){Dialog.setup('Module unavailable');Dialog.wiki(block+'<br><br><<link "Close">><<run Dialog.close()>><</link>>');Dialog.open();return false;}
+  if(warning){Dialog.setup('Disable Urban Titans?');Dialog.wiki(warning+'<br><br><<link "Cancel">><<run Dialog.close()>><</link>> &nbsp; <<link "Disable module">><<run Dialog.close()>><<if setup.raanaExpandedSetV1677("urban",false,true)>><<goto "OptionsMenu2">><<else>><<run setup.raanaUrbanRequestOffV16164()>><</if>><</link>>');Dialog.open();return false;}
+  if(setup.raanaExpandedSetV1677('urban',false,false)){Engine.play('OptionsMenu2');return true;}return false;
+ };
+})();
+
+/* RAANA RETIRED TEST SPEED MIGRATION V17.0 */
+(function(){
+ 'use strict';
+ setup.raanaRetireTestSpeedsV170=function(){
+  var v=State.variables;
+  if(Number(v.speedkids)===2||Number(v.speedkids)===3)v.speedkids=0;
+  if(Number(v.pregage)===100)v.pregage=1;
+  if(v.raanaModulesV16146&&typeof v.raanaModulesV16146==='object')delete v.raanaModulesV16146.growth_speed;
+  if(Number(v.optionspage)>10)v.optionspage=10;
+ };
+ $(document).on(':passageinit.raanaRetireTestSpeedsV170',setup.raanaRetireTestSpeedsV170);
+})();
+
+/* RAANA INHERITED APPEARANCE V16.171 */
+(function(){
+ 'use strict';
+ const field='raanaInheritedAppearanceV16171';
+ const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+ const sex=n=>n&&[0,1,'0','1'].includes(n.sex)?Number(n.sex):null;
+ const adult=n=>!!n&&Number.isFinite(Number(n.age))&&Number(n.age)>=18;
+ const valid=r=>!!r&&[0,1].includes(r.sex)&&((r.kind==='ava')||(r.kind==='vanilla'&&Number.isInteger(r.id)&&r.id>0&&r.id<=999));
+ // Birth origin is independent of vanilla's direct-child relationship flag.
+ setup.raanaAppearanceDescendantV16171=function(n){
+  return !!n&&(n.mychild===true||n.raanaHouseBornV16143===true||
+    (Array.isArray(n.raanaParents)&&n.raanaParents.some(Boolean))||valid(n[field]));
+ };
+ setup.raanaAppearanceFounderV16171=function(n){
+  if(!adult(n)||n.raanaAncestryRecordV16137==='MC'||n.raanaLineageId==='MC'||
+     setup.raanaAppearanceDescendantV16171(n)||sex(n)===null||!setup.raanaUniqueNpcRememberV16136(n))return null;
+  if(n.raanaFirstTitan===true)return {kind:'ava',sex:sex(n)};
+  const id=Number(n.girlid);
+  return Number.isInteger(id)&&id>0&&id<=999?{kind:'vanilla',id:id,sex:sex(n)}:null;
+ };
+ // Traverse both branches. Reject corrupt cycles instead of turning them into ancestry.
+ // A founder reached at two valid depths is still one candidate, regardless of shared paths.
+ setup.raanaAppearanceCandidatesV16171=function(a,links,s){
+  if(!a||!a.records||!a.appearanceV16171||![0,1].includes(s))return [];
+  const records=a.records, marks=new Map(), stack=[];
+  for(const id of links)if(id&&id!=='MC')stack.push([id,false]);
+  while(stack.length){
+   const [id,exit]=stack.pop(); if(!records[id])continue;
+   if(exit){marks.set(id,2);continue;}
+   if(marks.get(id)===1)return [];
+   if(marks.get(id)===2)continue;
+   marks.set(id,1);stack.push([id,true]);
+   for(const p of records[id].slice(1,3))if(p&&p!=='MC')stack.push([p,false]);
+  }
+  const todo=links.filter(x=>x&&x!=='MC').map(x=>[x,1]),seen=new Set(),found=new Set();
+  for(let i=0;i<todo.length;i++){
+   const [id,depth]=todo[i], residue=depth%3, key=id+':'+residue;
+   if(seen.has(key)||!records[id])continue;seen.add(key);
+   const r=a.appearanceV16171[id];
+   if(id!=='MC'&&residue===0&&!(a.nonFounderV16171&&own(a.nonFounderV16171,id))&&valid(r)&&r.sex===s)found.add(id);
+   for(const p of records[id].slice(1,3))if(p&&p!=='MC')todo.push([p,depth+1]);
+  }
+  return Array.from(found).sort();
+ };
+ setup.raanaAppearanceBirthV16171=function(baby,a,links){
+  // Nursery objects may be recycled. Assign exactly at the existing birth hook.
+  delete baby[field];
+  if(!setup.raanaModuleEnabledV16146('inherited_appearance'))return;
+  const ids=setup.raanaAppearanceCandidatesV16171(a,links,sex(baby));
+  if(ids.length){const id=ids[Math.floor(Math.random()*ids.length)];baby[field]=Object.assign({},a.appearanceV16171[id]);}
+ };
+ setup.raanaAppearanceMaterializeV16171=function(n,baby){
+  delete n[field];
+  if(valid(baby[field])&&baby[field].sex===sex(n))n[field]=Object.assign({},baby[field]);
+  delete baby[field];
+ };
+ // Only personal AV URLs and explicitly owned generic avatar images qualify.
+ // Keep the vanilla filename and use a per-image fallback, not a global AV map.
+ const source=/^(C:\/Telsior\/)?((?:Mods\/Sandman\/)?Pics)\/+((?:AvRan\/)?Av(\d+)|AvGen1?|AvRan\/Body\d+)\/([A-Za-z0-9_][A-Za-z0-9_.-]*\.(?:png|jpe?g|webp))$/i;
+ const spriteSource=/^(C:\/Telsior\/)?((?:Mods\/Sandman\/)?Pics)\/+Combat\/(av\d+(?:ko)?|wega[1-4])\.png$/i;
+ const suffix='#hw-av-fallback=';
+ function eligible(n){return adult(n)&&!(Number(n.transformed)>0)&&valid(n[field])&&n[field].sex===sex(n);}
+ setup.raanaInheritedGraphicV16171=function(original,n,allowGeneric){
+  if(typeof original!=='string'||!eligible(n)||original.includes(suffix))return original;
+  const m=source.exec(original);if(!m||/_kid\./i.test(m[5]))return original;
+  if(m[4]!==undefined?Number(m[4])!==Number(n.girlid):allowGeneric!==true)return original;
+  const r=n[field], root=r.kind==='ava'?'Mods/HouseWars/AvA':((m[1]||'')+m[2]+'/'+(r.id>=100?'AvRan/':'')+'Av'+r.id);
+  const resolved=root+'/'+m[5];if(resolved===original)return original;
+  return resolved+suffix+encodeURIComponent(original);
+ };
+ setup.raanaAppearanceFollowerV16171=function(actnpc){
+  if(actnpc===null||actnpc===undefined||actnpc===''||!Number.isInteger(Number(actnpc))||Number(actnpc)<0)return null;
+  const n=(State.variables.npc||{})['av'+(Number(actnpc)+1)];
+  return n&&Number(n.state)>=1&&Number(n.actnpc)===Number(actnpc)?n:null;
+ };
+ // Match FoPic's existing purely graphical avatar-to-sprite selection.
+ function spriteId(id){
+  if(id>=300)return [350,353,354,356,359].includes(id)?id:300;
+  if(id>=101)return [132,179,202,203,207,211,213].includes(id)?id:101;
+  return id;
+ }
+ setup.raanaInheritedCombatSpriteV16171=function(original,pos,slot,id,age,s,trans,ko,armor){
+  if(typeof original!=='string'||original.includes(suffix)||![1,2,3,4].includes(pos)||
+     !Number.isInteger(slot)||slot<0||!Number.isInteger(id)||id<=0||
+     !Number.isFinite(age)||age<18||![0,1].includes(s)||Number(trans)>0||id===353)return original;
+  const v=State.variables,prefix='cs'+pos+'_',n=setup.raanaAppearanceFollowerV16171(v[prefix+'actnpc']);
+  // Require the live NPC to agree with the combat snapshot; never select by avatar alone.
+  if(!eligible(n)||Number(n.girlid)!==id||sex(n)!==s||Number(n.combatid)!==slot||
+     Number(n.age)!==age||v[prefix+'name']!==n.girlname)return original;
+  const r=n[field],m=spriteSource.exec(original);
+  // AvA has no verified independent combat sprite filenames. Keep vanilla in that case.
+  if(!m||r.kind!=='vanilla'||r.id===353)return original;
+  const actual=m[3].toLowerCase();let target;
+  if(actual==='wega'+pos){
+   if(ko===true||armor!=='wega'||r.id!==27)return original;
+   target='av27';
+  }else{
+   if(actual!=='av'+spriteId(id)+(ko===true?'ko':''))return original;
+   target='av'+spriteId(r.id)+(ko===true?'ko':'');
+  }
+  if(actual===target)return original;
+  return (m[1]||'')+m[2]+'/Combat/'+target+'.png'+suffix+encodeURIComponent(original);
+ };
+ function fallback(img){
+  if(!img||img.tagName!=='IMG')return;
+  const path=img.getAttribute('src')||'',pos=path.indexOf(suffix);
+  if(pos<0)return;
+  try{const old=decodeURIComponent(path.slice(pos+suffix.length));if(source.test(old)||spriteSource.test(old))img.setAttribute('src',old);}catch(e){}
+ }
+ document.addEventListener('error',e=>fallback(e.target),true);
+ $(document).on(':passagedisplay.raanaAppearanceV16171',function(){
+  document.querySelectorAll('img[src*="'+suffix+'"]').forEach(img=>{if(img.complete&&!img.naturalWidth)fallback(img);});
+ });
+ // Existing artwork hooks already carry the actual NPC. Preserve all original behavior.
+ const oldPic=setup.raanaLaraAvAPicV1690;
+ setup.raanaLaraAvAPicV1690=function(root,name,n){return setup.raanaInheritedGraphicV16171(oldPic.apply(this,arguments),n,true);};
+ const oldPortrait=setup.raanaLaraPortraitV1691;
+ setup.raanaLaraPortraitV1691=function(path,n){return setup.raanaInheritedGraphicV16171(oldPortrait.apply(this,arguments),n,true);};
+ // Shared armor previews retain their canonical asset names and original fallbacks.
+ // This helper has no dependency on Lara's identity or wardrobe selection.
+ setup.raanaAppearanceArmorV16171=function(name,npc,age,original){
+  if(typeof original!=='string'||original.includes(suffix)||!Number.isFinite(Number(age))||Number(age)<18||!eligible(npc)||!['hulc.png','wega.png'].includes(name))return original;
+  const m=source.exec(original);if(!m||m[4]!==undefined)return original;
+  if(name==='wega.png'&&m[5].toLowerCase()!==(sex(npc)===1?'wegamale.png':'wegafem.png'))return original;
+  if(name==='hulc.png'&&!/^hulc[0-9]+\.png$/i.test(m[5]))return original;
+  const r=npc[field], root=r.kind==='ava'?'Mods/HouseWars/AvA':((m[1]||'')+m[2]+'/'+(r.id>=100?'AvRan/':'')+'Av'+r.id);
+  return root+'/'+name+suffix+encodeURIComponent(original);
+ };
+ const oldArmor=setup.raanaLaraGenericArmorV1695;
+ setup.raanaLaraGenericArmorV1695=function(name,body,npc,age,original){
+  const prior=oldArmor.apply(this,arguments);
+  return prior===original?setup.raanaAppearanceArmorV16171(name,npc,age,original):prior;
+ };
+ const oldTroop=setup.raanaLaraTroopV16102;
+ setup.raanaLaraTroopV16102=function(path,slot){return setup.raanaInheritedGraphicV16171(oldTroop.apply(this,arguments),setup.raanaAppearanceFollowerV16171(slot),false);};
+ // Never extend a Lara-specific identity predicate. It is also used to
+ // select character-specific branches. Only portrait ownership may be extended.
+ setup.raanaAppearancePortraitFavoriteV16171=function(list,slot,id,name){
+  const prev=setup.raanaLaraFavoriteV1691(list,slot,id);if(prev)return prev;
+  if(slot===null||slot===undefined||slot===''||!Number.isInteger(Number(slot))||Number(slot)<1||typeof name!=='string'||!name)return null;
+  const n=list&&list['av'+slot];
+  return n&&Number(n.state)>=1&&Number(n.actnpc)===Number(slot)-1&&Number(n.girlid)===Number(id)&&n.girlname===name&&eligible(n)?n:null;
+ };
+ setup.raanaAppearancePortraitOwnerV16171=function(list,id,name){
+  const prev=setup.raanaLaraOwnerV1691(list,id,name);if(prev)return prev;
+  if(typeof name!=='string'||!name||id===null||id===undefined||id===''||!Number.isInteger(Number(id))||Number(id)<1)return null;
+  const matches=Object.values(list||{}).filter(n=>n&&Number(n.state)>=1&&Number(n.girlid)===Number(id)&&n.girlname===name);
+  return matches.length===1&&eligible(matches[0])?matches[0]:null;
+ };
+})();
+
+/* RAANA VANILLA SAVE FORMAT UI V16.171 */
+(function(){
+ 'use strict';
+ setup.raanaRestoreVanillaSaveFormatV16171=function(){
+  var api=setup.raanaSaveStorageV16126;
+  if(!api||typeof api.disable!=='function'||typeof api.optedOut!=='function'){
+   window.alert('Save storage is unavailable. No conversion attempted.');return false;
+  }
+  if(!window.confirm('Restore the original vanilla format for ALL browser save slots, including autosave and quick saves, and disable automatic compression? Close all other game tabs and export important saves first. Mod-specific save contents are not removed.'))return false;
+  try{
+   var result=api.disable();
+   if(!result||result.supported!==true||result.enabled!==false)throw new Error('Vanilla archive format could not be confirmed.');
+   if(!api.optedOut())throw new Error('The archive is in vanilla format, but the automatic compression opt-out could not be saved. Do not reload House Wars before retrying.');
+   window.alert('Vanilla save format restored. Automatic compression is OFF in this browser profile. Mod-specific save contents are unchanged; vanilla gameplay compatibility is not guaranteed. You can now close House Wars and open vanilla.');return true;
+  }catch(e){window.alert('Restore not confirmed: '+(e&&e.message?e.message:String(e))+' Export important saves and retry before opening vanilla.');return false;}
+ };
+})();
