@@ -1,9 +1,46 @@
 // Migrated from Twine passage "QuestTexts" (tags: nobr).
-import { action, el, hovertip, html, image, include, popup, print, s, setup, show, t, text, values } from '../../api';
+import {
+  action,
+  closeDialog,
+  el,
+  hovertip,
+  html,
+  image,
+  include,
+  link,
+  popup,
+  print,
+  s,
+  setup,
+  show,
+  t,
+  text,
+  values,
+} from '../../api';
+import { net } from '../../lib/spy';
+import { daysLeftOf, findOp, opActions } from '../../lib/spy-reports';
 
 export const meta = { name: 'QuestTexts', tags: ['nobr'] };
 
 export default function p_QuestTexts() {
+  if (s.tutorial === 17001) {
+    // spy network operation (journal entry), see lib/spy-reports.ts
+    el('div', { id: 'wrapper2' }, () => {
+      const op = findOp(net().view);
+      if (!op) {
+        html('<center><h2>SPY NETWORK</h2></center><hr><em>This is no longer open.</em>');
+        return;
+      }
+      html(`<center><h2>${op.title.toUpperCase()}</h2></center><hr>`);
+      html(`<em>${daysLeftOf(op)} day${daysLeftOf(op) === 1 ? '' : 's'} left</em><br><br>${op.text}<br><br>`);
+      html('<strong>Options:</strong><ul>');
+      for (const a of opActions(op)) html(`<li>${a.label}: <em>${a.hint}</em></li>`);
+      html('</ul>');
+      link('Handle it now', 'SpyOp', () => {
+        closeDialog();
+      });
+    });
+  }
   if (s.tutorial === 1) {
     el('div', { id: 'wrapper2' }, () => {
       html('<center><h2>LOG</h2></center><hr>');

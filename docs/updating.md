@@ -36,6 +36,8 @@ Only the 6 Spy Chief hook files were hand-edited, so after converting in a scrat
 differed was copied, except those 6, whose hooks were re-applied from the Spy Chief commit (`git show ab1f547`, `patch --fuzz=3`).
 The runtime script is split by `tools/extract-mod-runtime.mjs` (see `docs/mods.md`). Result: 106 new + 262 changed passages, typecheck clean.
 
+> **Hand-edited passages to re-merge after an update** (the three-way merge in the third update handles them): `AbSlaves3`, `MasterChange`, `ClearSlot`, `Economy2`, `WeatherTimeEffect2`, `EcoList` (Spy Chief), `M4ScavingTexts` (stray tag), and for spy reports `Home`, `ShowReport`, `ChrSheet`, `QuestTexts`, `RaanaTravelAmbushEn`.
+
 ### Third update: HouseWars V16.145 -> V16.171 (2026-11-30)
 
 Because several files now carried hand edits (Spy Chief hooks, one stray-tag fix), this time every passage was merged three ways by name:

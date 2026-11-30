@@ -19,14 +19,32 @@ import {
   type Target,
   type UpgradeKey,
 } from '../../lib/spy';
+import { TYPE_LABEL, clearUnread, daysLeftOf, openOps, type FeedEntry } from '../../lib/spy-reports';
 
 export const meta = { name: 'SpyNetwork', tags: ['gray', 'no-transition'] };
 
 const money = (n: number) => '$' + setup.formatNumber(n);
 
+const TYPE_STYLE: Record<string, string> = {
+  warning: 'color:#9a1b1b',
+  tip: 'color:#2f6b2f',
+  operation: 'color:#8a5a00',
+  leverage: 'color:#5b3a8a',
+  rumour: 'opacity:.75',
+  note: 'opacity:.75',
+};
+
+export function feedLine(e: FeedEntry) {
+  html(
+    `<div class="padd10left tex12px" style="margin-bottom:4px"><span style="${TYPE_STYLE[e.type]};font-weight:bold">[${TYPE_LABEL[e.type]}]</span> ` +
+      `${e.day ? 'Day ' + e.day + ': ' : ''}${e.text}</div>`,
+  );
+}
+
 export default function p_SpyNetwork() {
   const st = status();
   const n = net();
+  clearUnread();
 
   el('div', { id: 'borderwrapeco' }, () => {
     el('div', { id: 'wrapper' }, () => {
@@ -144,6 +162,22 @@ export default function p_SpyNetwork() {
                   }
                 });
               };
+              const ops = openOps();
+              if (ops.length) {
+                html('<div class="signvendor">needs attention</div><br>');
+                for (const op of ops) {
+                  el('div', { class: 'padd10left tex12px', style: 'margin-bottom:8px' }, () => {
+                    html(
+                      `<span style="${TYPE_STYLE[op.type]};font-weight:bold">[${op.type}]</span> <strong>${op.title}</strong> ` +
+                        `&nbsp;<em>${daysLeftOf(op)} day${daysLeftOf(op) === 1 ? '' : 's'} left</em><br>`,
+                    );
+                    link('Open', 'SpyOp', () => {
+                      n.view = op.id;
+                    });
+                  });
+                }
+                html('<br>');
+              }
               for (const tg of TARGETS) if (!tg.faction) row(tg, false);
 
               // One row per faction: pick which powers to watch.
@@ -158,8 +192,8 @@ export default function p_SpyNetwork() {
               html('<br>');
 
               html('<div class="signvendor">recent reports</div><br>');
-              if (!n.reports.length) html('<em>Nothing yet. Put spies to work and check back after a few days.</em>');
-              for (const r of n.reports.slice(0, 10)) html(`<div class="padd10left tex12px">${r}</div>`);
+              if (!n.feed.length) html('<em>Nothing yet. Put spies to work and check back after a few days.</em>');
+              for (const e of n.feed.slice(0, 12)) feedLine(e);
             },
           );
         });

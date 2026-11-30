@@ -4,7 +4,13 @@ import { html, random, s, t, text } from '../../api';
 export const meta = { name: 'RaanaTravelAmbushEn', tags: ['nobr'] };
 
 export default function p_RaanaTravelAmbushEn() {
-  if (s.raanaAmbushStealthSuccess === true) {
+  if (s.spynet?.intercepting === true) {
+    // spy network: you are springing an ambush on a rival's cargo (see lib/spy-reports.ts)
+    html(
+      " Your spies' timing was perfect. The convoy rolls into the place you chose and its guards realise too late that the road is closed. <br><br>" +
+        '<strong>You have the initiative.</strong> ',
+    );
+  } else if (s.raanaAmbushStealthSuccess === true) {
     html(
       ' You notice an armed group moving into position before they can close the trap. <br><br><strong>' +
         'Your Stealth check succeeded. You have the initiative and may withdraw before engaging.</strong> ',

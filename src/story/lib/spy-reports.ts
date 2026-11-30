@@ -1,0 +1,664 @@
+// Spy reports: the game-state side of docs/design/spy-reports.md.
+// Every day each staffed target may yield a report. A report is a rumour, a tip (applied automatically), a warning or an operation/leverage
+// (open items with a deadline). What reports SAY lives in ./spy-content.ts; the numbers (pacing, sizes) are PACE in ./spy-core.ts and the
+// constants below. Pure pieces (find chance, generator picking) are unit-tested in tools/test-spy.ts.
+import { random, s } from '../api';
+import * as core from './spy-core';
+import { net, ownsTavern, status } from './spy';
+import { CARGO, FACTION_RUMOURS, GENERIC_RUMOURS, GOODS, fill, pick } from './spy-content';
+
+export type { ReportType } from './spy-core';
+
+export interface FeedEntry {
+  id: number;
+  day: number;
+  target: string;
+  type: core.ReportType;
+  quality: number;
+  text: string;
+  opId?: number;
+}
+
+/** An open item with a deadline: a warning to counter, an operation (journal quest) or leverage to use. */
+export interface Op {
+  id: number;
+  kind: 'theft' | 'squeeze' | 'informant' | 'cargo' | 'leverage';
+  target: string;
+  type: 'warning' | 'operation' | 'leverage';
+  quality: number;
+  created: number;
+  expires: number; // last day it can be acted on
+  title: string;
+  text: string;
+  step: string; // 'open' | 'combat' ...
+  data: Record<string, any>;
+}
+
+/** A running tip effect: cash per day for a few days. */
+export interface Tip {
+  until: number;
+  cash: number;
+  label: string;
+}
+
+const today = () => Number(s.days) || 0;
+
+// ---------------------------------------------------------------- helpers
+export interface FactionInfo {
+  key: string;
+  label: string;
+  leader: string;
+  power: number;
+  men: number;
+  standing: number;
+}
+
+export function activeFactions(): FactionInfo[] {
+  const out: FactionInfo[] = [];
+  for (const f of core.FACTIONS) {
+    const x = (s.faction as any)?.[f.key];
+    if (!x || x.state < 1) continue;
+    out.push({
+      key: f.key,
+      label: f.label,
+      leader: String(x.leader ?? 'their leader').startsWith('$') ? 'their leader' : String(x.leader ?? 'their leader'),
+      power: Number(x.power) || 0,
+      men: Number(x.men) || 0,
+      standing: Number(x.standing) || 0,
+    });
+  }
+  return out;
+}
+
+const factionByKey = (key: string) => activeFactions().find((f) => f.key === key);
+const anyFaction = (): FactionInfo | undefined => {
+  const l = activeFactions();
+  return l.length ? l[random(0, l.length - 1)] : undefined;
+};
+
+const money = (n: number) => '$' + Math.round(n).toLocaleString();
+/** "the Aesir Tribe", "the Republic", "House Cyker" (no article before a House). */
+const the = (label: string) =>
+  label.startsWith('House ') ? label : label.startsWith('The ') ? 'the ' + label.slice(4) : 'the ' + label;
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+function addStanding(key: string, delta: number) {
+  const x = (s.faction as any)?.[key];
+  if (!x || typeof x.standing !== 'number') return;
+  x.standing = Math.max(0, Math.min(150, x.standing + delta));
+}
+
+/** Investments that pay daily income (yield), with a name where the game makes it clear. */
+const INVESTMENT_NAMES: Record<string, string> = {
+  orph: 'the orphanage',
+  harg: "Toshi's business",
+  cat: "Caitlin's clinic",
+};
+function investments(): { key: string; name: string; yield: number }[] {
+  const out: { key: string; name: string; yield: number }[] = [];
+  for (const [k, v] of Object.entries((s.inve as any) ?? {})) {
+    const y = Number((v as any)?.yield) || 0;
+    if (y >= 1) out.push({ key: k, name: INVESTMENT_NAMES[k] ?? 'one of your business ventures', yield: y });
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------- feed
+export function pushFeed(e: Omit<FeedEntry, 'id' | 'day'>): FeedEntry {
+  const n = net();
+  const entry: FeedEntry = { ...e, id: n.nextId++, day: today() };
+  n.feed.unshift(entry);
+  if (n.feed.length > core.PACE.feedKept) n.feed.length = core.PACE.feedKept;
+  n.unread++;
+  return entry;
+}
+
+function logResult(line: string) {
+  const n = net();
+  n.log.unshift(`Day ${today()}: ${line}`);
+  if (n.log.length > core.PACE.logKept) n.log.length = core.PACE.logKept;
+}
+
+// ---------------------------------------------------------------- generators
+interface Ctx {
+  target: core.Target;
+  quality: number;
+  faction?: FactionInfo; // for faction targets: that faction
+}
+interface Draft {
+  type: core.ReportType;
+  text: string;
+  tip?: Tip;
+  after?: () => void; // applied immediately (tips)
+  op?: Omit<Op, 'id' | 'created' | 'target' | 'quality'>;
+}
+interface Gen extends core.Weighted {
+  id: string;
+  applies: (t: core.Target) => boolean;
+  make: (c: Ctx) => Draft | null;
+}
+
+const isFaction = (t: core.Target) => !!t.faction;
+const notFaction = (t: core.Target) => !t.faction;
+const anyTarget = () => true;
+
+const GENS: Gen[] = [
+  // ---- rumours: flavour with real names
+  {
+    id: 'rumour',
+    weight: 40,
+    minQuality: 0,
+    applies: anyTarget,
+    make: (c) => {
+      const f = c.faction ?? anyFaction();
+      const pool = c.faction ? FACTION_RUMOURS : (GENERIC_RUMOURS[c.target.id] ?? GENERIC_RUMOURS.default);
+      if (!f && /\{(faction|Faction|leader|power|men)\}/.test(pool.join()))
+        return { type: 'rumour', text: pick(GENERIC_RUMOURS.default.filter((x) => !/\{/.test(x))) };
+      return {
+        type: 'rumour',
+        text: fill(pick(pool), {
+          faction: f ? the(f.label) : '',
+          Faction: f ? cap(the(f.label)) : '',
+          leader: f?.leader ?? '',
+          power: f?.power ?? 0,
+          men: f?.men ?? 0,
+        }),
+      };
+    },
+  },
+  // ---- tips: applied automatically
+  {
+    id: 'tip-tavern',
+    weight: 25,
+    minQuality: 1,
+    applies: (t) => t.id === 'tavern_own' || t.id === 'tavern_other',
+    make: (c) => {
+      if (c.target.id === 'tavern_own' && !ownsTavern()) return null;
+      const days = random(3, 6);
+      const cash = random(40, 120) + c.quality * 20;
+      const own = c.target.id === 'tavern_own';
+      return {
+        type: 'tip',
+        text: own
+          ? `Patrons are talking your tavern up. Takings should rise for ${days} days (+${money(cash)}/day).`
+          : `A regular in a rival tavern is steering customers your way for ${days} days (+${money(cash)}/day).`,
+        tip: { until: today() + days, cash, label: 'tavern gossip' },
+      };
+    },
+  },
+  {
+    id: 'tip-price',
+    weight: 25,
+    minQuality: 1,
+    applies: (t) => t.id === 'docks' || t.id === 'market',
+    make: (c) => {
+      const days = random(3, 7);
+      const cash = random(50, 160) + c.quality * 25;
+      const good = pick(GOODS);
+      return {
+        type: 'tip',
+        text: `The price of ${good} is about to dip for ${days} days. Buying through your contacts saves roughly ${money(cash)}/day.`,
+        tip: { until: today() + days, cash, label: `${good} price edge` },
+      };
+    },
+  },
+  {
+    id: 'tip-cross',
+    weight: 15,
+    minQuality: 1,
+    applies: anyTarget,
+    make: (c) => {
+      const n = net();
+      const others = core.TARGETS.filter((t) => t.id !== c.target.id && (n.assign[t.id] ?? 0) > 0);
+      if (!others.length) return null;
+      const t = others[random(0, others.length - 1)];
+      const gain = 10 + c.quality * 5;
+      return {
+        type: 'tip',
+        text: `A contact there points your spies at the right people for ${t.label}: surveillance there +${gain}.`,
+        after: () => {
+          n.intel[t.id] = Math.min(core.INTEL_MAX, (n.intel[t.id] ?? 0) + gain);
+        },
+      };
+    },
+  },
+  {
+    id: 'tip-goodwill',
+    weight: 20,
+    minQuality: 1,
+    applies: isFaction,
+    make: (c) => {
+      const f = c.faction;
+      if (!f || f.standing < 0 || f.standing >= 99) return null;
+      return {
+        type: 'tip',
+        text: `A small favour arranged through ${the(f.label)} improves how ${f.leader} sees you (standing +1).`,
+        after: () => addStanding(f.key, 1),
+      };
+    },
+  },
+  // ---- warnings: counter them or take the consequence at the deadline
+  {
+    id: 'warn-theft',
+    weight: 12,
+    minQuality: 1,
+    applies: (t) => t.id === 'market' || t.id === 'palace' || t.id === 'docks',
+    make: (c) => {
+      const inv = investments();
+      if (!inv.length) return null;
+      const v = inv[random(0, inv.length - 1)];
+      const atRisk = Math.max(200, v.yield * random(4, 8));
+      const days = random(2, 4);
+      return {
+        type: 'warning',
+        text: `Someone is planning to skim ${v.name}. If nobody stops it you stand to lose ${money(atRisk)}. ${days} days left.`,
+        op: {
+          kind: 'theft',
+          type: 'warning',
+          expires: today() + days,
+          title: `Skimming at ${v.name}`,
+          text: `Your spies learned that people close to ${v.name} are preparing to skim it. Put a stop to it before they act, or accept the loss.`,
+          step: 'open',
+          data: { atRisk, counter: Math.round(atRisk * 0.3), name: v.name },
+        },
+      };
+    },
+  },
+  {
+    id: 'warn-squeeze',
+    weight: 12,
+    minQuality: 1,
+    applies: (t) => isFaction(t) || t.id === 'palace',
+    make: (c) => {
+      const f = c.faction ?? anyFaction();
+      if (!f || f.standing < 3) return null;
+      const days = random(3, 5);
+      const bribe = Math.round(1500 + Math.min(f.power, 8000) * 0.5);
+      return {
+        type: 'warning',
+        text: `${cap(the(f.label))} are about to squeeze you (tribute or trade). A well-placed bribe of ${money(bribe)} would settle it. ${days} days left.`,
+        op: {
+          kind: 'squeeze',
+          type: 'warning',
+          expires: today() + days,
+          title: `${f.label} want a cut`,
+          text: `${f.leader} of ${the(f.label)} intends to lean on you. Paying the right people now is cheaper than the trouble later.`,
+          step: 'open',
+          data: { faction: f.key, label: f.label, counter: bribe, standingLoss: 3 },
+        },
+      };
+    },
+  },
+  {
+    id: 'warn-informant',
+    weight: 8,
+    minQuality: 2,
+    applies: anyTarget,
+    make: () => {
+      const days = random(2, 4);
+      return {
+        type: 'warning',
+        text: `Someone in your household is selling information to a rival. A discreet sweep costs ${money(800)}. ${days} days left.`,
+        op: {
+          kind: 'informant',
+          type: 'warning',
+          expires: today() + days,
+          title: 'An informant in the household',
+          text: 'One of your own is passing your movements to a rival. A sweep will find them; if you wait, your network will pay for it.',
+          step: 'open',
+          data: { counter: 800 },
+        },
+      };
+    },
+  },
+  // ---- operations (journal quests)
+  {
+    id: 'op-cargo',
+    weight: 14,
+    minQuality: 2,
+    applies: (t) => t.id === 'docks' || t.id === 'market' || isFaction(t),
+    make: (c) => {
+      const owner = c.faction ?? anyFaction();
+      if (!owner) return null;
+      const cargo = pick(CARGO);
+      const value = Math.round((random(3000, 9000) * (0.7 + 0.3 * c.quality)) / 50) * 50;
+      const qty = cargo.var ? Math.max(1, Math.round(value / cargo.unit)) : 0;
+      const days = random(6, 9) + (c.quality >= 3 ? 3 : 0);
+      const tier = Math.max(1, Math.min(5, 1 + Math.floor(owner.power / 1500) - (c.quality >= 3 ? 1 : 0)));
+      return {
+        type: 'operation',
+        text: `${cap(the(owner.label))} are moving ${cargo.label} (about ${money(value)}). Intercept it or sell the tip. ${days} days left.`,
+        op: {
+          kind: 'cargo',
+          type: 'operation',
+          expires: today() + days,
+          title: `${owner.label} cargo`,
+          text: `A shipment of ${cargo.label} belonging to ${the(owner.label)} will pass through your reach. It is worth about ${money(value)}. You can set an ambush and take it (their guards will fight) or sell the information to others for a share of the value.`,
+          step: 'open',
+          data: {
+            owner: owner.key,
+            ownerLabel: owner.label,
+            cargo: cargo.id,
+            cargoLabel: cargo.label,
+            value,
+            qty,
+            tier,
+            sell: Math.round(value * 0.4),
+          },
+        },
+      };
+    },
+  },
+  {
+    id: 'op-leverage',
+    weight: 10,
+    minQuality: 2,
+    applies: (t) => t.id === 'palace' || isFaction(t) || t.id === 'academy',
+    make: (c) => {
+      const f = c.faction ?? anyFaction();
+      if (!f) return null;
+      const days = random(6, 9);
+      const worth = Math.round((random(2000, 6000) * (0.7 + 0.3 * c.quality)) / 50) * 50;
+      return {
+        type: 'leverage',
+        text: `Your spies have something on ${f.leader} of ${the(f.label)}. Blackmail, trade it for goodwill, or sell it. ${days} days left.`,
+        op: {
+          kind: 'leverage',
+          type: 'leverage',
+          expires: today() + days,
+          title: `Something on ${f.leader}`,
+          text: `Proof of a damaging secret belonging to ${f.leader} of ${the(f.label)}. It can be used against them, handed back for goodwill, or sold to their enemies.`,
+          step: 'open',
+          data: { faction: f.key, label: f.label, leader: f.leader, worth },
+        },
+      };
+    },
+  },
+];
+
+// ---------------------------------------------------------------- daily
+function openCount() {
+  return net().ops.length;
+}
+
+function addOp(target: core.Target, quality: number, d: Draft): FeedEntry {
+  const n = net();
+  const op: Op = { ...d.op!, id: n.nextId++, created: today(), target: target.id, quality };
+  n.ops.push(op);
+  return pushFeed({ target: target.id, type: d.type, quality, text: d.text, opId: op.id });
+}
+
+function newFind(target: core.Target, quality: number): boolean {
+  const n = net();
+  const ctx: Ctx = { target, quality, faction: target.faction ? factionByKey(target.faction) : undefined };
+  const room = openCount() < core.PACE.maxOpen;
+  // warnings and operations need a free slot; with none free the find becomes a rumour or tip
+  const gens = GENS.filter((g) => g.applies(target) && (room || !(g.id.startsWith('warn-') || g.id.startsWith('op-'))));
+  const picked = core.pickGenerator(gens, quality, Math.random, (g) => g.make(ctx));
+  if (!picked) return false;
+  const d = picked.result;
+  if (d.op) {
+    addOp(target, quality, d);
+  } else {
+    pushFeed({ target: target.id, type: d.type, quality, text: d.text });
+    if (d.tip) {
+      n.tips.push(d.tip);
+      if (n.tips.length > 6) n.tips.shift();
+    }
+    d.after?.();
+  }
+  return true;
+}
+
+/** Resolve an open item whose deadline has passed (nothing was done about it). */
+function expire(op: Op) {
+  const n = net();
+  let line = '';
+  if (op.type === 'warning') {
+    if (op.kind === 'theft') {
+      const loss = Math.min(Number(s.cash) || 0, op.data.atRisk);
+      s.cash -= loss;
+      line = `Nobody stopped the skimming at ${op.data.name}: you lost ${money(loss)}.`;
+    } else if (op.kind === 'squeeze') {
+      addStanding(op.data.faction, -op.data.standingLoss);
+      line = `You ignored ${the(op.data.label)}'s squeeze; they took offence (standing -${op.data.standingLoss}).`;
+    } else if (op.kind === 'informant') {
+      for (const id of Object.keys(n.intel)) n.intel[id] = Math.max(0, n.intel[id] - 20);
+      line = 'The informant did their work: surveillance on every target fell by 20.';
+    }
+  } else if (op.step === 'combat') {
+    line = `The ambush on ${the(op.data.ownerLabel)} cargo came to nothing; the trail went cold.`;
+    n.intercepting = false;
+  } else {
+    line = `${op.title}: the chance passed.`;
+  }
+  pushFeed({ target: op.target, type: 'note', quality: op.quality, text: line });
+  logResult(line);
+}
+
+/** Once per day, from spyDaily(). `active` = the network is running (a chief is able to work). */
+export function reportsDaily(active: boolean) {
+  const n = net();
+  const day = today();
+
+  // running tip effects
+  let tipCash = 0;
+  n.tips = n.tips.filter((t) => t.until >= day);
+  for (const t of n.tips) tipCash += t.cash;
+  if (tipCash > 0) s.cash += tipCash;
+
+  // deadlines
+  const keep: Op[] = [];
+  for (const op of n.ops) {
+    if (core.isExpired(op.expires, day)) expire(op);
+    else keep.push(op);
+  }
+  n.ops = keep;
+
+  if (!active) return;
+
+  // new finds (sparse: capped per day)
+  const st = status();
+  const staffed = core.TARGETS.filter((t) => (n.assign[t.id] ?? 0) > 0).sort(() => Math.random() - 0.5);
+  let finds = 0;
+  for (const t of staffed) {
+    if (finds >= core.PACE.maxFindsPerDay) break;
+    if (Math.random() >= core.findChance(n.assign[t.id], n.intel[t.id] ?? 0)) continue;
+    const roll = core.intelRollCore({
+      rng: Math.random,
+      infoBonus: st.infoBonus,
+      spies: n.assign[t.id],
+      statBonus: st.chief ? core.statBonus(t, st.chief) : 0,
+      intel: n.intel[t.id] ?? 0,
+      extra: t.id === 'tavern_own' ? 5 : 0,
+    });
+    if (roll.quality < 0) continue;
+    if (newFind(t, roll.quality)) finds++;
+  }
+}
+
+// ---------------------------------------------------------------- acting on open items
+export interface OpAction {
+  label: string;
+  hint: string;
+  run: () => string; // returns a message for the screen
+  goto?: string; // passage to go to afterwards
+}
+
+const afford = (cost: number) => (Number(s.cash) || 0) >= cost;
+
+function closeOp(op: Op, line: string) {
+  const n = net();
+  n.ops = n.ops.filter((o) => o.id !== op.id);
+  pushFeed({ target: op.target, type: 'note', quality: op.quality, text: line });
+  logResult(line);
+}
+
+export function opActions(op: Op): OpAction[] {
+  const d = op.data;
+  const ignore: OpAction = {
+    label: 'Ignore it',
+    hint: op.type === 'warning' ? 'Take the consequence when the time runs out.' : 'Let the chance pass.',
+    run: () => {
+      if (op.type === 'warning') return 'You decide to wait. It will resolve when the time runs out.';
+      closeOp(op, `${op.title}: you let it pass.`);
+      return 'You let it pass.';
+    },
+  };
+  if (op.kind === 'theft' || op.kind === 'squeeze' || op.kind === 'informant') {
+    const verb =
+      op.kind === 'theft'
+        ? 'Have it watched and stopped'
+        : op.kind === 'squeeze'
+          ? 'Pay the bribe'
+          : 'Sweep the household';
+    return [
+      {
+        label: `${verb} (${money(d.counter)})`,
+        hint: 'Costs money now, removes the threat.',
+        run: () => {
+          if (!afford(d.counter)) return `You need ${money(d.counter)}.`;
+          s.cash -= d.counter;
+          net().spent += d.counter;
+          if (op.kind === 'informant') net().ops = net().ops; // nothing else to change
+          closeOp(op, `${op.title}: dealt with (${money(d.counter)}).`);
+          return 'Dealt with.';
+        },
+      },
+      ignore,
+    ];
+  }
+  if (op.kind === 'cargo') {
+    if (op.step === 'combat')
+      return [
+        {
+          label: 'Spring the ambush again',
+          hint: 'Their guards are still there.',
+          run: () => startIntercept(op),
+          goto: 'CombatRoom',
+        },
+      ];
+    return [
+      {
+        label: `Set an ambush (their guards: tier ${d.tier})`,
+        hint: `Fight their guards with your party. Win: the cargo (${d.cargoLabel}) is yours; ${the(d.ownerLabel)} will not forgive you (standing -2).`,
+        run: () => startIntercept(op),
+        goto: 'CombatRoom',
+      },
+      {
+        label: `Sell the tip (${money(d.sell)})`,
+        hint: 'No risk: others pay for the information.',
+        run: () => {
+          s.cash += d.sell;
+          closeOp(op, `You sold the tip about ${the(d.ownerLabel)} cargo for ${money(d.sell)}.`);
+          return `Sold for ${money(d.sell)}.`;
+        },
+      },
+      ignore,
+    ];
+  }
+  if (op.kind === 'leverage') {
+    return [
+      {
+        label: `Blackmail ${d.leader} (${money(d.worth)})`,
+        hint: 'Immediate cash, but they will hate you (standing -3).',
+        run: () => {
+          s.cash += d.worth;
+          addStanding(d.faction, -3);
+          closeOp(op, `You squeezed ${money(d.worth)} out of ${d.leader} (${d.label} standing -3).`);
+          return `Collected ${money(d.worth)}.`;
+        },
+      },
+      {
+        label: `Trade it for goodwill (standing +4)`,
+        hint: 'Hand the proof back quietly; the faction owes you.',
+        run: () => {
+          addStanding(d.faction, 4);
+          closeOp(op, `You returned the secret to ${d.leader}; ${the(d.label)} think better of you (standing +4).`);
+          return 'Goodwill earned.';
+        },
+      },
+      {
+        label: `Sell it (${money(Math.round(d.worth * 0.5))})`,
+        hint: 'Their enemies pay well. No effect on standing.',
+        run: () => {
+          const v = Math.round(d.worth * 0.5);
+          s.cash += v;
+          closeOp(op, `You sold what you knew about ${d.leader} for ${money(v)}.`);
+          return `Sold for ${money(v)}.`;
+        },
+      },
+      ignore,
+    ];
+  }
+  return [ignore];
+}
+
+/** Set up the existing travel-ambush combat (combat 43) as an ambush YOU spring on a rival's cargo. */
+function startIntercept(op: Op): string {
+  const n = net();
+  const d = op.data;
+  op.step = 'combat';
+  n.intercepting = true;
+  n.view = op.id;
+  s.combat = 43;
+  s.raanaAmbushActive = true;
+  s.raanaAmbushStealthSuccess = false;
+  delete s.amb; // you have the initiative
+  s.raanaAmbushTier = d.tier;
+  s.raanaAmbushDestination = 'SpyCargoOutcome';
+  s.raanaAmbushDestinationWopos = s.wopos;
+  s.raanaAmbushOrigin = 'SpyNetwork';
+  s.raanaAmbushOriginWopos = s.wopos;
+  delete s.raanaAmbushVictoryProcessed;
+  delete s.raanaAmbushStealthGain;
+  return '';
+}
+
+/** Reached after winning the ambush (destination of the combat). Pays out and closes the operation. */
+export function finishIntercept(): { ok: boolean; text: string } {
+  const n = net();
+  const op = n.ops.find((o) => o.kind === 'cargo' && o.step === 'combat');
+  n.intercepting = false;
+  if (!op) return { ok: false, text: 'There is nothing left of the operation.' };
+  const d = op.data;
+  let gain = `${money(d.value)} worth of ${d.cargoLabel}`;
+  const cargo = CARGO.find((c) => c.id === d.cargo);
+  if (cargo?.var && d.qty > 0) {
+    (s as any)[cargo.var] = (Number((s as any)[cargo.var]) || 0) + d.qty;
+    gain = `${d.cargoLabel} (${d.qty.toLocaleString()} added to your stores, about ${money(d.value)})`;
+  } else {
+    s.cash += d.value; // no stockpile for it: the crew sells it on the spot
+    gain = `${d.cargoLabel}, sold on at once for ${money(d.value)}`;
+  }
+  addStanding(d.owner, -2);
+  closeOp(op, `You took ${the(d.ownerLabel)} cargo: ${gain}.`);
+  return {
+    ok: true,
+    text: `Your ambush worked. You take ${gain}. ${cap(the(d.ownerLabel))} will remember this (standing -2).`,
+  };
+}
+
+// ---------------------------------------------------------------- for screens
+export const openOps = (): Op[] => [...net().ops].sort((a, b) => a.expires - b.expires);
+export const findOp = (id: number | undefined): Op | undefined => net().ops.find((o) => o.id === id);
+export const clearUnread = () => {
+  net().unread = 0;
+};
+export const unreadCount = (): number => (s.spynet ? Number(s.spynet.unread) || 0 : 0);
+/** Entries worth showing in the daily LOG: new in the last two days, plus open items. */
+export const logEntries = (): FeedEntry[] => {
+  if (!s.spynet?.feed) return [];
+  const day = today();
+  return (s.spynet.feed as FeedEntry[]).filter((e) => e.day >= day - 1 && e.type !== 'rumour').slice(0, 8);
+};
+export const daysLeftOf = (op: Op) => core.daysLeft(op.expires, today());
+
+export const TYPE_LABEL: Record<core.ReportType, string> = {
+  rumour: 'rumour',
+  tip: 'tip',
+  warning: 'warning',
+  operation: 'operation',
+  leverage: 'leverage',
+  note: 'note',
+};

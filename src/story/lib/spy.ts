@@ -6,6 +6,8 @@
 // For quests: `intelRoll('tavern_other', 55)` returns { quality: -1..3, label, ... }. quality -1 = nothing is covering that target.
 import { random, s, values } from '../api';
 import * as core from './spy-core';
+import { pushFeed, reportsDaily } from './spy-reports';
+import type { FeedEntry, Op, Tip } from './spy-reports';
 
 export {
   QUALITY,
@@ -40,7 +42,14 @@ export interface SpyNet {
   burned: number; // spy slots currently lost to being caught
   intel: Record<string, number>; // accumulated surveillance per target, 0-100
   lostFrom: string[]; // targets of caught spies, oldest first; a replacement goes back to the first one
-  reports: string[]; // newest first
+  feed: FeedEntry[]; // typed reports, newest first (see spy-reports.ts)
+  ops: Op[]; // open warnings, operations and leverage with deadlines
+  tips: Tip[]; // running tip effects
+  log: string[]; // resolved ops, newest first
+  nextId: number;
+  unread: number; // new feed entries since the network screen was last opened
+  view?: number; // op shown on the operation page
+  intercepting?: boolean; // an intercept combat is under way
   caught: number;
   spent: number; // lifetime totals
 }
@@ -55,11 +64,30 @@ export function net(): SpyNet {
       burned: 0,
       intel: {},
       lostFrom: [],
-      reports: [],
+      feed: [],
+      ops: [],
+      tips: [],
+      log: [],
+      nextId: 1,
+      unread: 0,
       caught: 0,
       spent: 0,
     };
   if (!s.spynet.lostFrom) s.spynet.lostFrom = [];
+  if (!s.spynet.feed) {
+    // saves from before typed reports: keep the old lines as plain notes
+    const old: string[] = s.spynet.reports ?? [];
+    s.spynet.feed = old.map((text, i) => ({ id: i + 1, day: 0, target: '', type: 'note', quality: 0, text }));
+    s.spynet.nextId = old.length + 1;
+    delete s.spynet.reports;
+  }
+  for (const [k, v] of [
+    ['ops', []],
+    ['tips', []],
+    ['log', []],
+    ['unread', 0],
+  ] as const)
+    if (s.spynet[k] === undefined) s.spynet[k] = v;
   dropRetiredTargets(s.spynet as SpyNet);
   return s.spynet as SpyNet;
 }
@@ -199,10 +227,8 @@ export function intelRoll(targetId: string, difficulty = 50): core.RollResult {
   });
 }
 
-function log(line: string) {
-  const n = net();
-  n.reports.unshift(`Day ${s.days}: ${line}`);
-  if (n.reports.length > 14) n.reports.length = 14;
+function log(line: string, target = '') {
+  pushFeed({ target, type: 'note', quality: 0, text: line });
 }
 
 /** Once per day (called from WeatherTimeEffect2 after the daily economy is applied). */
@@ -211,10 +237,11 @@ export function spyDaily() {
   const st = status();
   if (!st.active) {
     for (const id of Object.keys(n.intel)) n.intel[id] = Math.max(0, n.intel[id] - core.INTEL_DECAY);
+    reportsDaily(false); // running tips and open warnings still run their course
     return;
   }
   for (const t of core.TARGETS) {
-    let spies = n.assign[t.id] ?? 0;
+    const spies = n.assign[t.id] ?? 0;
     if (spies <= 0 || targetBlocked(t)) {
       n.intel[t.id] = Math.max(0, (n.intel[t.id] ?? 0) - core.INTEL_DECAY);
       continue;
@@ -235,9 +262,6 @@ export function spyDaily() {
         );
       }
     }
-    spies = n.assign[t.id];
-    // a report now and then
-    if (spies > 0 && random(1, 100) <= spies * 12) log(`${t.label}: ${t.reports[random(0, t.reports.length - 1)]}`);
   }
   // A caught spy is replaced every few days (for a fee) and goes back to the target they were lost from.
   // If you cannot afford the fee the slot stays empty until you can.
@@ -258,6 +282,7 @@ export function spyDaily() {
       log(`a replacement agent is back watching ${target.label.toLowerCase()}.`);
     }
   }
+  reportsDaily(true);
   clampAssignments(
     core.capacity(st.rating, { recruit: n.recruit, training: n.training, safehouses: n.safehouses }, n.burned),
   );

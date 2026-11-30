@@ -86,6 +86,46 @@ test('targets are well formed', () => {
 });
 
 // ---- against real characters from the newest save
+
+// ---- reports (pure parts)
+test('find chance: none without spies, grows with spies and surveillance, is capped', () => {
+  assert.equal(c.findChance(0, 100), 0);
+  assert.ok(c.findChance(2, 0) > c.findChance(1, 0));
+  assert.ok(c.findChance(2, 100) > c.findChance(2, 0));
+  assert.equal(c.findChance(50, 100), c.PACE.findCap);
+});
+test('sparse pacing: a decent network gives well under one find per target per day', () => {
+  assert.ok(c.findChance(2, 0) < 0.2);
+  assert.ok(c.findChance(2, 100) < 0.3);
+});
+test('generator picking: respects minimum quality, skips generators that do not apply, falls through to one that does', () => {
+  const gens = [
+    { id: 'op', weight: 10, minQuality: 2 },
+    { id: 'tip', weight: 10, minQuality: 1 },
+    { id: 'rumour', weight: 10, minQuality: 0 },
+  ];
+  const rng = () => 0; // always the first allowed candidate
+  assert.equal(c.pickGenerator(gens, 0, rng, (g) => g.id)!.gen.id, 'rumour');
+  assert.equal(c.pickGenerator(gens, 2, rng, (g) => g.id)!.gen.id, 'op');
+  // op does not apply (returns null) -> the next one is tried
+  assert.equal(c.pickGenerator(gens, 2, rng, (g) => (g.id === 'op' ? null : g.id))!.gen.id, 'tip');
+  assert.equal(c.pickGenerator(gens, 3, rng, () => null), null);
+});
+test('generator picking is weighted', () => {
+  const gens = [
+    { id: 'a', weight: 90, minQuality: 0 },
+    { id: 'b', weight: 10, minQuality: 0 },
+  ];
+  let a = 0;
+  for (let i = 0; i < 2000; i++) if (c.pickGenerator(gens, 0, Math.random, (g) => g.id)!.gen.id === 'a') a++;
+  assert.ok(a > 1650 && a < 1950, String(a));
+});
+test('deadlines: a deadline day is still actionable, the day after is expired', () => {
+  assert.equal(c.isExpired(10, 10), false);
+  assert.equal(c.isExpired(10, 11), true);
+  assert.equal(c.daysLeft(10, 8), 2);
+  assert.equal(c.daysLeft(10, 12), 0);
+});
 const savePath = path.resolve(new URL('../../../MOR2/slavemasters-of-haalu-20260811-152139.save', import.meta.url).pathname);
 if (fs.existsSync(savePath)) {
   const vars = JSON.parse(LZString.decompressFromBase64(fs.readFileSync(savePath, 'utf8'))!).state.delta[0].variables;

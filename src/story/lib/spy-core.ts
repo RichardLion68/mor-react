@@ -285,3 +285,55 @@ export function intelRollCore(i: RollInput): RollResult {
   const quality = qualityOf(margin);
   return { roll, total, difficulty, margin, quality, label: QUALITY[quality] };
 }
+
+// ---------------------------------------------------------------- reports: the pure part
+// See docs/design/spy-reports.md. The game-state side (what a report says, what it changes) is src/story/lib/spy-reports.ts.
+export type ReportType = 'rumour' | 'tip' | 'warning' | 'operation' | 'leverage' | 'note';
+
+/** Tunable pacing. "Sparse" start: a decent network gives a few notable reports a week. */
+export const PACE = {
+  findPerSpy: 0.06, // chance per spy per day that a staffed target yields something
+  findIntelBonus: 1, // x(1 + intel/100 * this)
+  findCap: 0.6,
+  maxFindsPerDay: 2,
+  maxOpen: 3, // warnings + operations open at once; more finds become rumours
+  feedKept: 30,
+  logKept: 20,
+} as const;
+
+export const findChance = (spies: number, intel: number): number =>
+  spies <= 0 ? 0 : Math.min(PACE.findCap, spies * PACE.findPerSpy * (1 + (intel / INTEL_MAX) * PACE.findIntelBonus));
+
+export interface Weighted {
+  weight: number;
+  minQuality: number;
+}
+
+/**
+ * Weighted random order of the candidates allowed at this quality; the first one whose `make` returns something wins.
+ * `make` returns null when the generator does not apply to the current game state.
+ */
+export function pickGenerator<G extends Weighted, R>(
+  gens: G[],
+  quality: number,
+  rng: () => number,
+  make: (g: G) => R | null,
+): { gen: G; result: R } | null {
+  const pool = gens.filter((g) => g.minQuality <= quality && g.weight > 0);
+  while (pool.length) {
+    const total = pool.reduce((a, g) => a + g.weight, 0);
+    let r = rng() * total;
+    let i = 0;
+    for (; i < pool.length - 1; i++) {
+      r -= pool[i].weight;
+      if (r < 0) break;
+    }
+    const [gen] = pool.splice(i, 1);
+    const result = make(gen);
+    if (result !== null) return { gen, result };
+  }
+  return null;
+}
+
+export const daysLeft = (expires: number, today: number) => Math.max(0, expires - today);
+export const isExpired = (expires: number, today: number) => today > expires;

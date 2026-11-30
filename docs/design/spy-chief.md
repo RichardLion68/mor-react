@@ -112,6 +112,7 @@ Your saves hold tens of millions of cash (test saves), but a normal daily net is
 - `src/story/lib/spy-core.ts`: pure rules (requirements, rating, tiers, capacity, bonuses, exposure, wages, targets, roll maths). Unit-tested by `npm run test:spy`.
 - `src/story/lib/spy.ts`: game-state side (chief lookup, assignment, upgrades, `spyWagesPerDay()`, `spyDaily()`, `intelRoll()`).
 - `src/story/passages/spy/SpyNetwork.ts`: the network screen. `spy/SpyTexts.ts`: the title info popup.
+- Reports and operations: see `spy-reports.md`. More hooks: `Home`, `ShowReport`, `ChrSheet`, `QuestTexts`, `RaanaTravelAmbushEn`.
 - Hooks: `AbSlaves3` (title menu entry), `MasterChange` (apply/revoke), `ClearSlot` (NPC leaves), `Economy2` (wages), `WeatherTimeEffect2` (daily tick), `EcoList` (link).
 - New variables: `s.spychief`, `s.spynet`.
 - Not built: the Caitlin quest (intentionally postponed).

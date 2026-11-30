@@ -1,6 +1,6 @@
 # Spy reports, tips, warnings and operations (design, not built)
 
-Status: **design for review (2026-11-30)**. Nothing here is implemented. Today a report is one random placeholder line (see "What exists" below).
+Status: **first version built (2026-11-30)** (framework, rumours, tips, three warnings, two operations, journal, LOG and Home notices); see "What is built" at the end. The rest of the design below is the plan. Today a report is one random placeholder line (see "What exists" below).
 This extends [`spy-chief.md`](spy-chief.md). Your answers that shaped it: small tips apply automatically; bigger finds become **timed journal quests**
 (intercept a shipment, sell the information, ...); warnings **expire and can hurt if ignored**; wording is drafted by me in editable TypeScript.
 
@@ -131,3 +131,21 @@ adds a clue to the journal entry. Collecting enough clues unlocks the confrontat
 3. **Cargo**: which real trade goods should shipments be (I will pick from what the game already has unless you name some)?
 4. **Notifications**: marker on the Household Overview link only, or also a line on the Home screen when a warning/operation is about to expire?
 5. **Difficulty**: should the network be generous (most days have something) or sparse (a few meaningful finds a week)? Default above is sparse-ish: about 2-4 notable reports a week with a decent network.
+
+## Your answers (2026-11-30) and what they decided
+
+1. Spy operations get their own entries in the Journal (not new quest ids): done, as entries named `SPY: <title>` at the top of the journal list.
+2. Intercepts use the existing travel-ambush combat (combat 43, tier from the rival faction's Power): done.
+3. Cargo is "just about everything the game has": 12 stockpile goods (medicine, wine, tobacco, leather, cloth, steel, copper, silver, gold, timber, emeralds, diamonds) land in your stores; rifles, luxury goods and captives are sold on the spot. List in `spy-content.ts` (`CARGO`).
+4. Notifications: a "THE SPY NETWORK" block in the Home news area (new reports, open items with days left), and a "SPY NETWORK" section at the top of the daily LOG (the NPC log popup).
+5. Pacing starts sparse (`PACE` in `spy-core.ts`). With 6 spies on 5 targets the simulation gave about 1 operation/warning a week plus tips and rumours.
+
+## What is built (2026-11-30)
+
+- **Pipeline** (`spy-reports.ts`, run from `spyDaily()`): per staffed target a find chance (`PACE.findPerSpy` x spies x surveillance), max 2 finds a day, max 3 open warnings/operations; quality from `intelRoll` picks which generators are allowed.
+- **Rumours** use real faction leaders, men and Power. **Tips** (cash per day for a few days: tavern gossip, price edge; cross-target surveillance; +1 faction standing) apply automatically.
+- **Warnings** (counter for money or take the consequence at the deadline): skimming at one of your investments (loses days of its income), a faction squeeze (standing -3 or a bribe), an informant (surveillance -20 on every target). Raids and kidnap attempts from the design are not built yet.
+- **Operations**: *Rival cargo* (set an ambush = a real combat, sell the tip, or ignore) and *Leverage* (blackmail, trade for standing, sell). Both appear in the Journal and on the new `SpyOp` page.
+- **Screens**: network screen has "needs attention" and a typed, coloured feed; `SpyOp` shows the choices; `SpyCargoOutcome` pays out after the ambush; old saves' plain report lines become notes.
+- **Hooks into existing passages** (hand edits, listed so a future game update can re-apply them): `Home` (news block), `ShowReport` (LOG section), `ChrSheet` (journal entries), `QuestTexts` (journal view for id 17001), `RaanaTravelAmbushEn` (intro text when you spring the ambush).
+- **Not built yet**: other operation templates (defector, smuggler's drop, missing cargo, informant for hire, Academy find), raid and kidnap warnings, price effects that touch the real shop prices (tips pay a daily cash saving instead), the Caitlin campaign, tuning with real play.
