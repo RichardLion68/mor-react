@@ -19,10 +19,27 @@ import {
 } from '../../api';
 import { net } from '../../lib/spy';
 import { daysLeftOf, findOp, opActions } from '../../lib/spy-reports';
+import { arc as spyderArc, motiveOf } from '../../lib/spy-spyder';
 
 export const meta = { name: 'QuestTexts', tags: ['nobr'] };
 
 export default function p_QuestTexts() {
+  if (s.tutorial === 17002) {
+    // the Spyder hunt (journal entry), see lib/spy-spyder.ts
+    el('div', { id: 'wrapper2' }, () => {
+      const a = spyderArc();
+      if (!a || a.stage !== 'hunt') {
+        html('<center><h2>THE SPYDER</h2></center><hr><em>This is no longer open.</em>');
+        return;
+      }
+      html('<center><h2>THE SPYDER</h2></center><hr>');
+      html(`<strong>${a.first} ${a.last}</strong>, called the Spyder.<br><br>${motiveOf(a).reveal(a)}<br><br>`);
+      html('Your spies have enough to find her. Choose how to take her; she will fight, and she will talk.<br><br>');
+      link('Plan the counter-ambush', 'SpyderHunt', () => {
+        closeDialog();
+      });
+    });
+  }
   if (s.tutorial === 17001) {
     // spy network operation (journal entry), see lib/spy-reports.ts
     el('div', { id: 'wrapper2' }, () => {

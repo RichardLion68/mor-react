@@ -19,6 +19,7 @@ import {
   type Target,
   type UpgradeKey,
 } from '../../lib/spy';
+import { arc as spyderArc } from '../../lib/spy-spyder';
 import { TYPE_LABEL, clearUnread, daysLeftOf, openOps, type FeedEntry } from '../../lib/spy-reports';
 
 export const meta = { name: 'SpyNetwork', tags: ['gray', 'no-transition'] };
@@ -166,8 +167,29 @@ export default function p_SpyNetwork() {
                 });
               };
               const ops = openOps();
-              if (ops.length) {
+              const sa = spyderArc();
+              const hunt = sa?.stage === 'hunt';
+              const waiting = sa?.stage === 'captured' && sa.kept && (s.npc as any)?.av57?.state < 1;
+              if (ops.length || hunt || waiting) {
                 html('<div class="signvendor">needs attention</div><br>');
+                if (waiting) {
+                  el('div', { class: 'padd10left tex12px', style: 'margin-bottom:8px' }, () => {
+                    html(
+                      `<strong>${sa?.first} ${sa?.last}</strong> &nbsp;<em>is waiting to join your household</em><br>`,
+                    );
+                    link('Bring her in', 'RoamAdd', () => {
+                      s.c_npc = 'av57';
+                    });
+                  });
+                }
+                if (hunt) {
+                  el('div', { class: 'padd10left tex12px', style: 'margin-bottom:8px' }, () => {
+                    html(
+                      '<span style="color:#8a5a00;font-weight:bold">[operation]</span> <strong>The Spyder</strong> &nbsp;<em>your spies have found her</em><br>',
+                    );
+                    link('Plan the counter-ambush', 'SpyderHunt');
+                  });
+                }
                 for (const op of ops) {
                   el('div', { class: 'padd10left tex12px', style: 'margin-bottom:8px' }, () => {
                     html(

@@ -16,6 +16,8 @@ export type Effect =
   | { t: 'cash'; n: number }
   | { t: 'influence'; n: number } // s.credit, shown as "Influence"
   | { t: 'standing'; faction: string; label: string; n: number }
+  | { t: 'power'; faction: string; label: string; n: number } // a faction's Power, in percent (negative hurts them)
+  | { t: 'clue'; n: number } // clues toward finding the Spyder
   | { t: 'city'; stat: CityStat; n: number } // the Republic's Control / Prosperity / Corruption / Liberty
   | { t: 'stock'; var: string; label: string; n: number } // stockpiled goods (s.wine, s.steel, ...)
   | { t: 'research'; n: number } // Stacey's investigation progress
@@ -36,6 +38,10 @@ export function describeEffect(e: Effect): string {
       return `${sign(e.n)}${Math.abs(e.n)} Influence`;
     case 'standing':
       return `${e.label} standing ${sign(e.n)}${Math.abs(e.n)}`;
+    case 'power':
+      return `${e.label} Power ${sign(e.n)}${Math.abs(e.n)}%`;
+    case 'clue':
+      return `${e.n} clue${e.n === 1 ? '' : 's'} toward the Spyder`;
     case 'city':
       return `${CITY_LABEL[e.stat]} ${sign(e.n)}${Math.abs(e.n)}`;
     case 'stock':
@@ -76,6 +82,22 @@ export function applyEffects(list: Effect[], net: any): string[] {
         const f = (s.faction as any)?.[e.faction];
         if (f && typeof f.standing === 'number') {
           f.standing = clamp(f.standing + e.n, 0, 150);
+          out.push(describeEffect(e));
+        }
+        break;
+      }
+      case 'power': {
+        const f = (s.faction as any)?.[e.faction];
+        if (f && typeof f.power === 'number') {
+          f.power = Math.max(1, Math.round(f.power * (1 + e.n / 100)));
+          out.push(describeEffect(e));
+        }
+        break;
+      }
+      case 'clue': {
+        const a = net.arcs?.spyder;
+        if (a) {
+          a.clues += e.n;
           out.push(describeEffect(e));
         }
         break;

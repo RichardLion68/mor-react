@@ -198,3 +198,19 @@ What the existing code gives this arc for free: reports that carry clues (a new 
 - **Smuggling run**: use the Docks network to move your own goods past a squeeze (a cash payoff with a risk).
 - **Debts**: buy a faction's or a noble's debts through the network and call them in for Influence or favours.
 - **Rescue**: a household member, relative or ex-slave is being held by a rival; a timed rescue operation (ambush or ransom).
+
+## The Spyder: built (2026-12-01)
+
+Answers that shaped it: woman, very attractive, very manipulative, very intelligent, not a combat match for the MC; captured through normal combat after a counter-ambush set-up scene;
+her motive is random when she first appears and stays for the playthrough; all four "knowledge" kinds should be options; captives work like today's flow; city stats are the four the game shows;
+"make it public" now also hurts the faction itself.
+
+- **Arc** (`src/story/lib/spy-spyder.ts`, state `s.spynet.arcs.spyder`): `whispers` (about 2 weeks after the network starts running; rumours about "the Spyder") -> `nuisance` (after 4 whispers and 20 days: rival pressure, bought contacts, bait leads; trails give clues) -> `hunt` (5 clues: journal entry "SPY: THE SPYDER", a line on Home, an entry in "needs attention") -> `captured`. In a test run: whispers day 13, nuisance day 47, hunt day 86. Tuning: `SPYDER` constants at the top of the file.
+- **Motive** (random per playthrough): the Republic's intelligence service; in the pay of a rival faction (random active one); an independent broker; or the last scion of a ruined noble house. It changes the whisper lines, what you learn at the hunt, and the endings.
+- **The hunt** (`SpyderHunt` page): three ways to prepare the counter-ambush, each with a short scene: *Bait her with a false report* ($1,500, 2 guards, you have the initiative), *Turn one of her couriers* ($3,000, needs a target under surveillance 30+, 1 guard, initiative), *Corner her at her next meeting* (free, 4 guards, they have the initiative). The fight is the existing travel-ambush combat (the intro text and enemy slots are filled in `RaanaTravelAmbushEn`).
+- **Winning** (`SpyderOutcome`): you choose her fate. Always: **keep her** (opens the normal `RoamAdd` page for a new household member, `av57`). Plus one by motive: hand her to the Republic (standing +6, Influence +8), ransom her to her paymaster ($18,000, standing +5), trade her freedom for her network (surveillance +25 everywhere, $5,000, a knowledge flag), or let her go on terms (Influence +6, a knowledge flag). Losing or leaving the fight: she slips away, you lose 2 clues and the pressure rises; you need fresh leads.
+- **As a character** (`src/story/passages/npcs/Spyder.ts`, built from the Kateryna template): Isolde-style random name from the arc; Intelligence 98, Charisma 98, Beauty 97, Willpower 90, Administration 80, Academics 85, Performance 85; Strength 25, Melee 10; stealth trait 70 (counts toward a Spy Chief rating). **Art:** pictures are read from `Pics/Av57/` with the same file names as the other character folders; until you add them they show as missing (the dev panel's mods tab lists them). Her stats and traits are plain fields in that file.
+- **Make it public** now also lowers the implicated faction's **Power by 5%** in addition to standing -2 and the city-stat effects.
+- Other hand edits for this: `RaanaTravelAmbushEn`, `ChrSheet`, `QuestTexts` (journal id 17002), `Home`, `SpyNetwork`.
+
+Not built / to decide later: more Spyder scenes (a conversation when she is captured, her behaviour as a household member, an epilogue per motive beyond the options above), per-motive art, and counter-intelligence tools (sweeps, decoys, double agents) as extra ways to fight rival pressure.

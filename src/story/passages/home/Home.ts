@@ -20,6 +20,7 @@ import {
 } from '../../api';
 import { addhours, addmins } from '../../widgets';
 import { daysLeftOf, openOps, unreadCount } from '../../lib/spy-reports';
+import { arc as spyderArc } from '../../lib/spy-spyder';
 
 export const meta = { name: 'Home', tags: ['gray', 'nobr'] };
 
@@ -555,9 +556,11 @@ export default function p_Home() {
               if (s.newsoff !== true && t.stopfoode !== true && s.masterhunger >= 1 && t.evicting !== true) {
                 text(' ');
                 // spy network: new reports and anything waiting on you (shown with the other news)
-                if (unreadCount() > 0 || openOps().length) {
+                if (unreadCount() > 0 || openOps().length || spyderArc()?.stage === 'hunt') {
                   html(' <strong>THE SPY NETWORK</strong><br>');
                   if (unreadCount() > 0) html(`<strong>New reports:</strong> ${unreadCount()}<br>`);
+                  if (spyderArc()?.stage === 'hunt')
+                    html('<strong>The Spyder:</strong> <span class="green">found, ready to be taken</span><br>');
                   for (const op of openOps()) {
                     const left = daysLeftOf(op);
                     html(

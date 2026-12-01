@@ -50,10 +50,11 @@ export interface SpyNet {
   unread: number; // new feed entries since the network screen was last opened
   view?: number; // op shown on the operation page
   intercepting?: boolean; // an intercept combat is under way
+  activeDays?: number; // days the network has been running (starts the Spyder's story)
   pressure?: number; // 0-10, rival pressure on the network (the Spyder and others): raises exposure, decays over time
   captives?: number; // captives taken by operations, waiting for the captive-intake flow
   knowledge?: Record<string, boolean>; // facts learned through the network (see spy-effects 'knowledge')
-  arcs?: Record<string, { stage: number; clues: string[]; data?: any }>; // long storylines (the Spyder, Caitlin), see docs/design/spy-reports.md
+  arcs?: Record<string, any>; // long storylines (the Spyder, Caitlin), see docs/design/spy-reports.md
   caught: number;
   spent: number; // lifetime totals
 }

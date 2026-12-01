@@ -6,6 +6,7 @@ import { random, s } from '../api';
 import * as core from './spy-core';
 import { net, ownsTavern, status } from './spy';
 import { applyEffects, describeEffects, staceyResearching, type Effect } from './spy-effects';
+import { addWhisper, arc as spyderArc, spyderDaily, whisperText } from './spy-spyder';
 import { CARGO, FACTION_RUMOURS, GENERIC_RUMOURS, GOODS, SCANDALS, fill, pick } from './spy-content';
 
 export type { ReportType } from './spy-core';
@@ -23,7 +24,18 @@ export interface FeedEntry {
 /** An open item with a deadline: a warning to counter, an operation (journal quest) or leverage to use. */
 export interface Op {
   id: number;
-  kind: 'theft' | 'squeeze' | 'informant' | 'cargo' | 'leverage' | 'rival' | 'stacey_books' | 'stacey_prof';
+  kind:
+    | 'theft'
+    | 'squeeze'
+    | 'informant'
+    | 'cargo'
+    | 'leverage'
+    | 'rival'
+    | 'stacey_books'
+    | 'stacey_prof'
+    | 'spyder_lead'
+    | 'spyder_poach'
+    | 'spyder_trap';
   target: string;
   type: 'warning' | 'operation' | 'leverage';
   quality: number;
@@ -466,6 +478,92 @@ const GENS: Gen[] = [
       };
     },
   },
+  // ---- the Spyder (see spy-spyder.ts)
+  {
+    id: 'rumour-spyder',
+    weight: 14,
+    minQuality: 0,
+    applies: anyTarget,
+    make: () => {
+      const a = spyderArc();
+      if (!a || (a.stage !== 'whispers' && a.stage !== 'nuisance')) return null;
+      return { type: 'rumour', text: whisperText(a), after: addWhisper };
+    },
+  },
+  {
+    id: 'warn-spyder-poach',
+    weight: 14,
+    minQuality: 1,
+    applies: anyTarget,
+    make: () => {
+      const a = spyderArc();
+      if (!a || a.stage !== 'nuisance') return null;
+      const days = random(2, 4);
+      return {
+        type: 'warning',
+        text: `Someone is buying your contacts out from under you. A little money would keep them loyal. ${days} days left.`,
+        op: {
+          kind: 'spyder_poach',
+          type: 'warning',
+          expires: today() + days,
+          title: 'Your contacts are being bought',
+          text: 'Informants on your payroll are being approached with better offers. Whoever is doing it knows exactly who your people are.',
+          step: 'open',
+          data: { counter: 700 },
+        },
+      };
+    },
+  },
+  {
+    id: 'warn-spyder-trap',
+    weight: 10,
+    minQuality: 1,
+    applies: anyTarget,
+    make: () => {
+      const a = spyderArc();
+      if (!a || a.stage !== 'nuisance') return null;
+      if (Object.values(net().assign).every((v) => !v)) return null;
+      const days = random(2, 3);
+      return {
+        type: 'warning',
+        text: `A convenient tip looks like bait for your agents. Checking it first costs ${money(400)}. ${days} days left.`,
+        op: {
+          kind: 'spyder_trap',
+          type: 'warning',
+          expires: today() + days,
+          title: 'A lead that smells like a trap',
+          text: 'A very generous source has offered your spies a gift-wrapped lead. It is too clean, and too well timed.',
+          step: 'open',
+          data: { counter: 400 },
+        },
+      };
+    },
+  },
+  {
+    id: 'op-spyder-lead',
+    weight: 22,
+    minQuality: 2,
+    applies: anyTarget,
+    make: (c) => {
+      const a = spyderArc();
+      if (!a || a.stage !== 'nuisance') return null;
+      const days = random(4, 7);
+      const clues = c.quality >= 3 ? 2 : 1;
+      return {
+        type: 'operation',
+        text: `A trail: someone matching the Spyder's description was seen. Following it costs money and a little risk, and is worth ${clues} clue${clues === 1 ? '' : 's'}. ${days} days left.`,
+        op: {
+          kind: 'spyder_lead',
+          type: 'operation',
+          expires: today() + days,
+          title: 'A trail to the Spyder',
+          text: 'Your spies found a thread that leads toward whoever is working against you. It will go cold unless someone pulls it soon.',
+          step: 'open',
+          data: { cost: random(500, 1200), clues },
+        },
+      };
+    },
+  },
 ];
 
 // ---------------------------------------------------------------- daily
@@ -514,6 +612,26 @@ function expire(op: Op) {
     } else if (op.kind === 'squeeze') {
       addStanding(op.data.faction, -op.data.standingLoss);
       line = `You ignored ${the(op.data.label)}'s squeeze; they took offence (standing -${op.data.standingLoss}).`;
+    } else if (op.kind === 'spyder_poach') {
+      let hit = 0;
+      for (const id of Object.keys(n.assign)
+        .filter((k) => n.assign[k] > 0)
+        .slice(0, 2)) {
+        n.intel[id] = Math.max(0, (n.intel[id] ?? 0) - 15);
+        hit++;
+      }
+      n.pressure = Math.min(10, (n.pressure ?? 0) + 1);
+      line = `Your contacts were bought: surveillance fell on ${hit || 'a couple of'} target${hit === 1 ? '' : 's'}, and the pressure on your network grew.`;
+    } else if (op.kind === 'spyder_trap') {
+      const ids = Object.keys(n.assign).filter((k) => n.assign[k] > 0);
+      if (ids.length) {
+        const id = ids[random(0, ids.length - 1)];
+        n.assign[id]--;
+        n.burned++;
+        n.caught++;
+        n.lostFrom.push(id);
+      }
+      line = 'Your spies walked into the trap and an agent was caught.';
     } else if (op.kind === 'informant') {
       for (const id of Object.keys(n.intel)) n.intel[id] = Math.max(0, n.intel[id] - 20);
       line = 'The informant did their work: surveillance on every target fell by 20.';
@@ -538,6 +656,9 @@ export function reportsDaily(active: boolean) {
   n.tips = n.tips.filter((t) => t.until >= day);
   for (const t of n.tips) tipCash += t.cash;
   if (tipCash > 0) s.cash += tipCash;
+
+  // the Spyder's story (whispers, nuisance, the hunt)
+  spyderDaily(active, activeFactions());
 
   // rival pressure eases off over time
   if (n.pressure && day % 5 === 0) n.pressure = Math.max(0, n.pressure - 1);
@@ -672,7 +793,11 @@ function optionsFor(op: Op): Opt[] {
       if (sc && sc.expose.length)
         opts.push({
           label: 'Make it public',
-          effects: [...sc.expose, st(d.faction, d.label, -2)],
+          effects: [
+            ...sc.expose,
+            st(d.faction, d.label, -2),
+            { t: 'power', faction: d.faction, label: d.label, n: -5 },
+          ],
           log: `You made what you knew about ${d.leader} public.`,
         });
       opts.push({
@@ -694,6 +819,26 @@ function optionsFor(op: Op): Opt[] {
           effects: [{ t: 'cash', n: d.worth }, st(d.buyer, d.buyerLabel, 2), st(d.x, d.xLabel, -2)],
           log: `You sold what you knew about ${the(d.xLabel)} to ${the(d.buyerLabel)}.`,
         },
+        ignore,
+      ];
+    case 'spyder_lead':
+      return [
+        {
+          label: 'Follow the trail',
+          cost: d.cost,
+          effects: [{ t: 'clue', n: d.clues }],
+          log: 'You followed the trail.',
+        },
+        ignore,
+      ];
+    case 'spyder_poach':
+      return [
+        { label: 'Pay your contacts to stay loyal', cost: d.counter, effects: [], log: 'Your contacts stayed loyal.' },
+        ignore,
+      ];
+    case 'spyder_trap':
+      return [
+        { label: 'Check the tip first', cost: d.counter, effects: [], log: 'You checked the tip and avoided a trap.' },
         ignore,
       ];
     case 'stacey_books':
