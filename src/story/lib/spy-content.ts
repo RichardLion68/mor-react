@@ -150,3 +150,126 @@ export const SCANDALS: Scandal[] = [
   },
   { id: 'affair', what: 'is hiding an affair that would ruin a marriage and a career', expose: [] },
 ];
+
+// ---------------------------------------------------------------- pattern rumours
+// Rumours built from parts, so the same kind of rumour reads differently each time. A pattern is text with <slots>; each slot is
+// replaced by a random entry of PARTS[slot] (parts may contain slots too). {faction}/{leader}/... are filled in later by the game.
+// Add a part to a list, or a pattern to PATTERNS, to widen the variety. Patterns are keyed by target id; `any` is used everywhere.
+export const PARTS: Record<string, string[]> = {
+  who: [
+    'a ship captain',
+    'a dockside clerk',
+    'a wine merchant',
+    'a tax collector',
+    'a minor noble',
+    'a guard sergeant',
+    'a courier',
+    'a bathhouse owner',
+    'a priest',
+    'a surgeon',
+    'a banker',
+    'a caravan master',
+    'a magistrate',
+    'one of your own former informants',
+  ],
+  doing: [
+    'has been paying for silence',
+    'was seen meeting someone in secret',
+    'has quietly changed sides',
+    'is hiding something in plain sight',
+    'is asking questions about your household',
+    'is deep in debt to someone dangerous',
+    'has come into money nobody can explain',
+    'left town in a hurry',
+    'has been buying favours',
+    'is selling what they should not',
+  ],
+  thing: [
+    'a sealed letter',
+    'a locked chest',
+    'a ledger with two sets of figures',
+    'a list of names',
+    'a map with markings on it',
+    'a purse heavier than it should be',
+    'a package nobody would claim',
+  ],
+  place: [
+    'the east pier',
+    'the old customs house',
+    'a back room above a tavern',
+    'the river gate',
+    'a warehouse by the tannery',
+    'the temple steps',
+    'a villa on the hill',
+    'the lower market',
+  ],
+  when: [
+    'last night',
+    'two nights ago',
+    'at dawn',
+    'this morning',
+    'after curfew',
+    'during the storm',
+    'before the bells',
+  ],
+  good: GOODS as unknown as string[],
+  how: [
+    'quietly',
+    'in a great hurry',
+    'for twice the usual price',
+    'without a word to anyone',
+    'under another name',
+    'at a loss',
+  ],
+  mood: [
+    'Nobody would say who paid for it.',
+    'Whoever told me looked over their shoulder first.',
+    'It may be nothing.',
+    'Several people have now repeated it.',
+    'The source wanted to be paid before saying more.',
+    'It fits something you already heard.',
+  ],
+};
+
+export const PATTERNS: Record<string, string[]> = {
+  any: [
+    '<when>, <who> <doing>. <mood>',
+    '<who> carried <thing> to <place> <when>. <mood>',
+    'Word is <who> <doing>, and <who> is not the only one.',
+    '<thing> changed hands at <place> <when>. <mood>',
+  ],
+  docks: ['<when>, <who> unloaded <good> <how>. <mood>', '<who> is moving <good> through <place> <how>. <mood>'],
+  market: [
+    '<who> is buying <good> <how>. <mood>',
+    'Stalls near <place> are short of <good> and nobody will say why. <mood>',
+  ],
+  tavern_own: ['A customer says <who> <doing>. <mood>', '<who> drank here <when> and talked too much about <good>.'],
+  tavern_other: ['<who> was overheard <when> saying <who> <doing>. <mood>'],
+  wealthy: [
+    '<who> is selling off <thing> through a middleman. <mood>',
+    'At a private dinner <when>, <who> <doing>. <mood>',
+  ],
+  academy: ['<who> in the Academy district <doing>. <mood>', '<thing> went missing from the archives <when>. <mood>'],
+  palace: ['<who> at court <doing>. <mood>', '<when>, <thing> was passed to <who> at <place>. <mood>'],
+  faction: [
+    '<who> working for {faction} <doing>. <mood>',
+    '{Faction} sent <thing> to <place> <when>. <mood>',
+    '{leader} is said to be using <who> to move <good> <how>.',
+    'A man of {faction} was seen at <place> <when>. <mood>',
+  ],
+};
+
+/** Fill every <slot> of a pattern with a random part (parts may nest). */
+export const expand = (pattern: string, depth = 0): string =>
+  pattern.replace(/<(\w+)>/g, (m, k) => {
+    const list = PARTS[k];
+    if (!list || depth > 3) return m;
+    return expand(pick(list), depth + 1);
+  });
+
+/** A rumour built from a pattern for this target (`faction` true for faction targets). */
+export function patternRumour(targetId: string, faction: boolean): string {
+  const list = faction ? PATTERNS.faction : [...(PATTERNS[targetId] ?? []), ...PATTERNS.any];
+  const t = expand(pick(list));
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}

@@ -7,7 +7,7 @@ import * as core from './spy-core';
 import { net, ownsTavern, status } from './spy';
 import { applyEffects, describeEffects, staceyResearching, type Effect } from './spy-effects';
 import { addWhisper, arc as spyderArc, spyderDaily, whisperText } from './spy-spyder';
-import { CARGO, FACTION_RUMOURS, GENERIC_RUMOURS, GOODS, SCANDALS, fill, pick } from './spy-content';
+import { CARGO, FACTION_RUMOURS, GENERIC_RUMOURS, GOODS, SCANDALS, fill, patternRumour, pick } from './spy-content';
 
 export type { ReportType } from './spy-core';
 
@@ -173,12 +173,15 @@ const GENS: Gen[] = [
     applies: anyTarget,
     make: (c) => {
       const f = c.faction ?? anyFaction();
+      // mostly built from patterns (endless variety), sometimes a hand-written line
+      const built = Math.random() < 0.65;
       const pool = c.faction ? FACTION_RUMOURS : (GENERIC_RUMOURS[c.target.id] ?? GENERIC_RUMOURS.default);
-      if (!f && /\{(faction|Faction|leader|power|men)\}/.test(pool.join()))
-        return { type: 'rumour', text: pick(GENERIC_RUMOURS.default.filter((x) => !/\{/.test(x))) };
+      const line = built ? patternRumour(c.target.id, !!c.faction) : pick(pool);
+      if (!f && /\{(faction|Faction|leader|power|men)\}/.test(line))
+        return { type: 'rumour', text: patternRumour(c.target.id, false).replace(/\{\w+\}/g, 'someone') };
       return {
         type: 'rumour',
-        text: fill(pick(pool), {
+        text: fill(line, {
           faction: f ? the(f.label) : '',
           Faction: f ? cap(the(f.label)) : '',
           leader: f?.leader ?? '',
