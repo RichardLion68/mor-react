@@ -1,6 +1,8 @@
 // The words and goods behind spy reports. Edit freely: the logic is in spy-reports.ts.
 // {faction} (with its article, e.g. "the Caliphate"), {Faction} (capitalised), {leader} {power} {men} are replaced with real values from the game.
 
+import type { Effect } from './spy-effects';
+
 export const pick = <T>(list: readonly T[]): T => list[Math.floor(Math.random() * list.length)];
 
 export const fill = (text: string, v: Record<string, string | number>): string =>
@@ -27,6 +29,11 @@ export const GENERIC_RUMOURS: Record<string, string[]> = {
     'A merchant is quietly buying up an entire shipment.',
     'A stall owner knows more about your affairs than she should.',
     'Prices are shifting and nobody will say why.',
+  ],
+  wealthy: [
+    'A collector is selling off part of a private library through a middleman.',
+    'A dinner party ended early after two guests were heard arguing about money.',
+    'A noble house has been quietly paying off its servants.',
   ],
   academy: [
     'A junior researcher is suddenly very well funded.',
@@ -97,4 +104,49 @@ export const CARGO: Cargo[] = [
   { id: 'weapons', label: 'crates of rifles', unit: 120 },
   { id: 'luxuries', label: 'a wagon of luxury goods', unit: 100 },
   { id: 'captives', label: 'a chained coffle of captives', unit: 150 },
+];
+
+/**
+ * Scandals for the "something on <leader>" operation. `what` completes "<leader> ..."; `expose` is what making it PUBLIC does to the city
+ * (the Republic's Control / Prosperity / Corruption / Liberty, labels as the game shows them). Tunable.
+ */
+export interface Scandal {
+  id: string;
+  what: string;
+  expose: Effect[];
+}
+export const SCANDALS: Scandal[] = [
+  {
+    id: 'bribes',
+    what: 'has been taking bribes from smugglers',
+    expose: [
+      { t: 'city', stat: 'corruption', n: -3 },
+      { t: 'city', stat: 'control', n: -1 },
+    ],
+  },
+  {
+    id: 'embezzle',
+    what: 'has been embezzling public funds',
+    expose: [
+      { t: 'city', stat: 'prosp', n: -2 },
+      { t: 'city', stat: 'corruption', n: -2 },
+    ],
+  },
+  {
+    id: 'raiders',
+    what: 'has been paying raiders to look the other way',
+    expose: [
+      { t: 'city', stat: 'control', n: -3 },
+      { t: 'city', stat: 'lib', n: 1 },
+    ],
+  },
+  {
+    id: 'reprisals',
+    what: 'ordered brutal reprisals the public never heard about',
+    expose: [
+      { t: 'city', stat: 'lib', n: 3 },
+      { t: 'city', stat: 'control', n: -2 },
+    ],
+  },
+  { id: 'affair', what: 'is hiding an affair that would ruin a marriage and a career', expose: [] },
 ];

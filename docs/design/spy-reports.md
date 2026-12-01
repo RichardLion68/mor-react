@@ -149,3 +149,52 @@ adds a clue to the journal entry. Collecting enough clues unlocks the confrontat
 - **Screens**: network screen has "needs attention" and a typed, coloured feed; `SpyOp` shows the choices; `SpyCargoOutcome` pays out after the ambush; old saves' plain report lines become notes.
 - **Hooks into existing passages** (hand edits, listed so a future game update can re-apply them): `Home` (news block), `ShowReport` (LOG section), `ChrSheet` (journal entries), `QuestTexts` (journal view for id 17001), `RaanaTravelAmbushEn` (intro text when you spring the ambush).
 - **Not built yet**: other operation templates (defector, smuggler's drop, missing cargo, informant for hire, Academy find), raid and kidnap warnings, price effects that touch the real shop prices (tips pay a daily cash saving instead), the Caitlin campaign, tuning with real play.
+
+## Wish list check (2026-12-01): what each wish needs, and what is already in place
+
+The framework now describes every payoff as an **`Effect`** (`src/story/lib/spy-effects.ts`) and every choice as an **option** made of effects, so most new
+operations are data (a generator, a text and a list of effects), not new code. Effects available today: cash, **Influence** (`s.credit`), faction **standing**,
+the Republic's **city stats** (Control, Prosperity, Corruption, Liberty; labels checked against the game's own Republic screen), stockpiled **goods**,
+**Stacey's research** progress, **surveillance**, **rival pressure**, **captives**, and **knowledge** flags.
+
+| Your wish | Status | How |
+|---|---|---|
+| **1. The Spyder** (rival spy chief, whispers then a nuisance, then a capture quest) | **Hooks built, story not built** | Needs a long-running *arc* (`s.spynet.arcs`, stored but empty) and *rival pressure* (`s.spynet.pressure`, built: raises the chance your agents are caught, shown on the network screen, fades 1 per 5 days). Plan below. |
+| 2.1 Rumours about rivals: notify the rival / sell to others | **Built** (`rival` operation) | Warn them: their standing +3, a small gift, +1 Influence. Sell to a third faction: cash, buyer standing +2, victim standing -2. |
+| 2.2 Goods transport: ignore / steal via ambush | **Built** (`cargo` operation) | Intercept = real ambush combat; or sell the tip; or ignore. |
+| 2.3 Behaviour of important people: blackmail for $ or Influence, impact city stats | **Built** (`leverage` operation) | Blackmail for money, blackmail for favours (Influence), return it for goodwill, **make it public** (city stats shift by the kind of scandal: bribery lowers Corruption, reprisals raise Liberty, ...), or sell it. Scandal types live in `SCANDALS` (`spy-content.ts`). |
+| 3. Stacey's research (needs the wealthy districts and the Academy) | **Built** (`stacey_books`, `stacey_prof`) | New target **The wealthy districts**. Only appear while Stacey is actually investigating something (`s.quest_stacey` 1-96; progress is capped so her own flow still finishes the quest). Books: pay, or call in a favour from a faction. Professors: pay, or blackmail (Whitehaven Academy standing -3). |
+| 4.1 Influence | Built | `influence` effect (blackmail for favours, warning a rival). |
+| 4.2 Money | Built | cash effects, tips, sold tips, cargo. |
+| 4.3 City stats | Built | "Make it public" (see above). More sources are easy (a smuggling ring exposed, a faction crackdown). |
+| 4.4 Knowledge | **Partly** | `knowledge` effect exists (permanent flags in `s.spynet.knowledge`); Stacey's research is the first real "knowledge" payoff. Needs your call on what else counts (see questions). |
+| 4.5 Slaves (intercept a rival's slave transport) | **Cargo built, intake not** | A captives cargo can already be ambushed (it is sold on the spot today). Handing real captives to the household needs the game's captive-intake flow (`NewRan` / `Captive` / `RanSlEngine`); the `slaves` effect and the cargo marker are in place so it is a contained follow-up. |
+
+### The Spyder (proposed arc)
+
+Rival head of a spy network, female, unique NPC. An **arc** with stages that the daily tick advances; each stage changes how the network behaves, so it feels like a person, not a quest:
+
+1. **Whispers** (a few weeks in, once you have a Spy Chief): rare rumour lines ("they say there is someone behind the rumours", "a woman nobody has seen") scattered in normal reports. No effect. Each whisper adds a clue.
+2. **Nuisance** (enough clues, or network strong enough to be noticed): she starts to interfere. Rival pressure rises while she is active; some reports are false (a "rumour" that turns out to be a trap that costs a spy), occasional warnings are *hers* (an informant, a counter-bribe of your contacts). Pressure never goes above a cap, and your Spy Chief's rating, safehouses and training push it back.
+3. **Hunt** (a journal entry, the capture quest): collect enough clues (leads from the usual targets: taverns, the Docks, the wealthy districts, a faction she works for) to learn where she meets her people. Steps: locate (intel rolls on specific targets), set the trap (choose how: ambush combat with her guards, or a negotiated meeting), confront.
+4. **Capture**: she becomes a captive NPC you can keep (unique character with her own stats, art and text), or you can ransom/turn her (alternatives with payoffs: a big sum, a faction owes you, her network becomes yours as a permanent surveillance bonus).
+
+What the existing code gives this arc for free: reports that carry clues (a new generator), pressure and exposure, the operations/journal machinery, the ambush combat, and effects for every payoff. What it needs from you is in the questions below.
+
+### Open questions
+
+1. **The Spyder as a character**: name (a real name behind the nickname?), look/age/personality, stats (is she a combat match for you?), and art (new pictures, or reuse a placeholder). The Lara/titan characters from HouseWars show the pattern for a unique NPC with her own art.
+2. **How should the Spyder be captured?** Pure combat, a seduction/negotiation scene, or a choice at the end?
+3. **What does she want?** (Who funds her: a faction, the Republic, a rival house?) This decides her motive, her "nuisance" actions and the epilogue options.
+4. **Knowledge**: besides Stacey's research, what should "knowledge" mean here: a permanent bonus when dealing with a faction you have a "dossier" on, a skill gain (Academics) from rare books, revealed information (a faction's real strength), or unlocking new options in other quests?
+5. **Slaves**: when you intercept a slave convoy, do you want to *choose* which captive to keep (like the existing captive flow), or receive a few automatically?
+6. **City stats**: Control, Prosperity, Corruption and Liberty are the Republic's four stats the game shows. Do you want a fifth ("crime") added, or is "make it public" enough?
+
+### Ideas beyond your list (all would reuse the same framework)
+
+- **Dossiers**: permanent per-faction files that fill as you collect knowledge; a full dossier shows the faction's real numbers on a screen and gives a small bonus to dealings with them.
+- **Contacts**: recruit a named informant from a tavern, the Docks or the wealthy districts as a permanent +1 surveillance (the "informant for hire" operation from the design).
+- **Counter-intelligence**: rival pressure can be fought with a sweep, decoy reports, or turning a caught enemy agent into your own double agent.
+- **Smuggling run**: use the Docks network to move your own goods past a squeeze (a cash payoff with a risk).
+- **Debts**: buy a faction's or a noble's debts through the network and call them in for Influence or favours.
+- **Rescue**: a household member, relative or ex-slave is being held by a rival; a timed rescue operation (ambush or ransom).

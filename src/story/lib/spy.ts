@@ -50,6 +50,10 @@ export interface SpyNet {
   unread: number; // new feed entries since the network screen was last opened
   view?: number; // op shown on the operation page
   intercepting?: boolean; // an intercept combat is under way
+  pressure?: number; // 0-10, rival pressure on the network (the Spyder and others): raises exposure, decays over time
+  captives?: number; // captives taken by operations, waiting for the captive-intake flow
+  knowledge?: Record<string, boolean>; // facts learned through the network (see spy-effects 'knowledge')
+  arcs?: Record<string, { stage: number; clues: string[]; data?: any }>; // long storylines (the Spyder, Caitlin), see docs/design/spy-reports.md
   caught: number;
   spent: number; // lifetime totals
 }
@@ -153,7 +157,7 @@ export function status(): Status {
     assigned,
     free: Math.max(0, cap - assigned),
     infoBonus: core.infoBonus(rating, lv),
-    exposure: core.exposurePct(rating, lv),
+    exposure: core.exposurePct(rating, lv) + Math.min(10, n.pressure ?? 0) * 0.5, // rival pressure makes agents easier to catch
     wage,
     wagesPerDay: active ? Math.min(assigned, cap) * wage : 0, // you only pay spies you put to work
   };

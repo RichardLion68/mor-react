@@ -5,7 +5,8 @@
 import { random, s } from '../api';
 import * as core from './spy-core';
 import { net, ownsTavern, status } from './spy';
-import { CARGO, FACTION_RUMOURS, GENERIC_RUMOURS, GOODS, fill, pick } from './spy-content';
+import { applyEffects, describeEffects, staceyResearching, type Effect } from './spy-effects';
+import { CARGO, FACTION_RUMOURS, GENERIC_RUMOURS, GOODS, SCANDALS, fill, pick } from './spy-content';
 
 export type { ReportType } from './spy-core';
 
@@ -22,7 +23,7 @@ export interface FeedEntry {
 /** An open item with a deadline: a warning to counter, an operation (journal quest) or leverage to use. */
 export interface Op {
   id: number;
-  kind: 'theft' | 'squeeze' | 'informant' | 'cargo' | 'leverage';
+  kind: 'theft' | 'squeeze' | 'informant' | 'cargo' | 'leverage' | 'rival' | 'stacey_books' | 'stacey_prof';
   target: string;
   type: 'warning' | 'operation' | 'leverage';
   quality: number;
@@ -139,6 +140,15 @@ interface Gen extends core.Weighted {
 }
 
 const isFaction = (t: core.Target) => !!t.faction;
+
+/** What a rival is up to (used by the rumour operation). */
+const RIVAL_PLOTS: ((buyer: string) => string)[] = [
+  () => 'is about to move against a smaller rival',
+  () => 'has been secretly arming a new force',
+  () => "is negotiating a quiet alliance behind everyone's back",
+  (b) => `is planning to undercut ${b} on a big contract`,
+  () => 'is hiding a failure that would embarrass them badly',
+];
 const notFaction = (t: core.Target) => !t.faction;
 const anyTarget = () => true;
 
@@ -353,23 +363,105 @@ const GENS: Gen[] = [
     id: 'op-leverage',
     weight: 10,
     minQuality: 2,
-    applies: (t) => t.id === 'palace' || isFaction(t) || t.id === 'academy',
+    applies: (t) => t.id === 'palace' || t.id === 'wealthy' || t.id === 'academy' || isFaction(t),
     make: (c) => {
       const f = c.faction ?? anyFaction();
       if (!f) return null;
       const days = random(6, 9);
       const worth = Math.round((random(2000, 6000) * (0.7 + 0.3 * c.quality)) / 50) * 50;
+      const sc = pick(SCANDALS);
       return {
         type: 'leverage',
-        text: `Your spies have something on ${f.leader} of ${the(f.label)}. Blackmail, trade it for goodwill, or sell it. ${days} days left.`,
+        text: `Your spies have proof that ${f.leader} of ${the(f.label)} ${sc.what}. Blackmail, expose or sell it. ${days} days left.`,
         op: {
           kind: 'leverage',
           type: 'leverage',
           expires: today() + days,
           title: `Something on ${f.leader}`,
-          text: `Proof of a damaging secret belonging to ${f.leader} of ${the(f.label)}. It can be used against them, handed back for goodwill, or sold to their enemies.`,
+          text: `Proof that ${f.leader} of ${the(f.label)} ${sc.what}. It can be used against them in private, made public (which would shake the city), handed back for goodwill, or sold to their enemies.`,
           step: 'open',
-          data: { faction: f.key, label: f.label, leader: f.leader, worth },
+          data: { faction: f.key, label: f.label, leader: f.leader, worth, scandal: sc.id },
+        },
+      };
+    },
+  },
+  // ---- rumours about rivals that you can act on: warn them or sell it to someone else
+  {
+    id: 'op-rival',
+    weight: 14,
+    minQuality: 1,
+    applies: (t) => isFaction(t) || ['tavern_other', 'palace', 'docks', 'market', 'wealthy'].includes(t.id),
+    make: (c) => {
+      const all = activeFactions();
+      const x = c.faction ?? anyFaction();
+      const others = all.filter((f) => f.key !== x?.key && f.standing >= 0);
+      if (!x || !others.length) return null;
+      const buyer = others[random(0, others.length - 1)];
+      const worth = Math.round((random(1200, 4000) * (0.7 + 0.3 * c.quality)) / 50) * 50;
+      const days = random(4, 7);
+      const what = pick(RIVAL_PLOTS)(buyer.label ? the(buyer.label) : 'a rival');
+      return {
+        type: 'operation',
+        text: `Your spies overheard that ${the(x.label)} ${what}. You could warn them, sell what you know to ${the(buyer.label)}, or keep quiet. ${days} days left.`,
+        op: {
+          kind: 'rival',
+          type: 'operation',
+          expires: today() + days,
+          title: `${cap(the(x.label))}: a plot`,
+          text: `Word reached your spies that ${the(x.label)} ${what}. Warning them would earn their gratitude; ${the(buyer.label)} would pay for the same information and would think better of you for it.`,
+          step: 'open',
+          data: { x: x.key, xLabel: x.label, buyer: buyer.key, buyerLabel: buyer.label, worth },
+        },
+      };
+    },
+  },
+  // ---- Stacey's research: books from important people, professors lending their expertise
+  {
+    id: 'op-stacey-books',
+    weight: 20,
+    minQuality: 1,
+    applies: (t) => t.id === 'wealthy' || t.id === 'palace',
+    make: (c) => {
+      if (!staceyResearching()) return null;
+      const f = anyFaction();
+      const gain = random(8, 14) + c.quality * 2;
+      const cost = random(800, 2000);
+      const days = random(5, 8);
+      return {
+        type: 'operation',
+        text: `An important collector owns a rare book bearing on Stacey's investigation. Your spies can arrange access. ${days} days left.`,
+        op: {
+          kind: 'stacey_books',
+          type: 'operation',
+          expires: today() + days,
+          title: "A book for Stacey's research",
+          text: `One of the city's wealthy has a private library with something Stacey needs for her current investigation. Your people can arrange for her to read it: for a price, or by calling in a favour${f ? ` from ${the(f.label)}` : ''}.`,
+          step: 'open',
+          data: { gain, cost, faction: f?.key ?? '', label: f?.label ?? '' },
+        },
+      };
+    },
+  },
+  {
+    id: 'op-stacey-prof',
+    weight: 20,
+    minQuality: 1,
+    applies: (t) => t.id === 'academy',
+    make: (c) => {
+      if (!staceyResearching()) return null;
+      const gain = random(10, 16) + c.quality * 2;
+      const days = random(5, 8);
+      return {
+        type: 'operation',
+        text: `A Whitehaven professor has the expertise Stacey is missing. Persuade him one way or another. ${days} days left.`,
+        op: {
+          kind: 'stacey_prof',
+          type: 'operation',
+          expires: today() + days,
+          title: 'A professor for Stacey',
+          text: "A professor at the Academy could unlock the next step of Stacey's investigation, but he is not inclined to help an outsider. Your spies know what he would pay to keep quiet, and what he would accept to be helpful.",
+          step: 'open',
+          data: { gain, cost: random(1000, 2500) },
         },
       };
     },
@@ -447,6 +539,9 @@ export function reportsDaily(active: boolean) {
   for (const t of n.tips) tipCash += t.cash;
   if (tipCash > 0) s.cash += tipCash;
 
+  // rival pressure eases off over time
+  if (n.pressure && day % 5 === 0) n.pressure = Math.max(0, n.pressure - 1);
+
   // deadlines
   const keep: Op[] = [];
   for (const op of n.ops) {
@@ -485,6 +580,17 @@ export interface OpAction {
   goto?: string; // passage to go to afterwards
 }
 
+/** One choice on an open item. Everything it gives or takes is an `Effect`, so adding a choice never needs new payoff code. */
+interface Opt {
+  label: string;
+  cost?: number; // paid first (needs the cash)
+  effects: Effect[];
+  log: string; // result line for the feed
+  note?: string; // hint override (otherwise generated from the effects)
+  intercept?: boolean; // starts the ambush combat instead
+  keep?: boolean; // does not close the item (waiting on a warning)
+}
+
 const afford = (cost: number) => (Number(s.cash) || 0) >= cost;
 
 function closeOp(op: Op, line: string) {
@@ -494,104 +600,162 @@ function closeOp(op: Op, line: string) {
   logResult(line);
 }
 
-export function opActions(op: Op): OpAction[] {
+function optionsFor(op: Op): Opt[] {
   const d = op.data;
-  const ignore: OpAction = {
+  const ignore: Opt = {
     label: 'Ignore it',
-    hint: op.type === 'warning' ? 'Take the consequence when the time runs out.' : 'Let the chance pass.',
-    run: () => {
-      if (op.type === 'warning') return 'You decide to wait. It will resolve when the time runs out.';
-      closeOp(op, `${op.title}: you let it pass.`);
-      return 'You let it pass.';
-    },
+    effects: [],
+    keep: op.type === 'warning',
+    note: op.type === 'warning' ? 'Take the consequence when the time runs out.' : 'Let the chance pass.',
+    log: `${op.title}: you let it pass.`,
   };
-  if (op.kind === 'theft' || op.kind === 'squeeze' || op.kind === 'informant') {
-    const verb =
-      op.kind === 'theft'
-        ? 'Have it watched and stopped'
-        : op.kind === 'squeeze'
-          ? 'Pay the bribe'
-          : 'Sweep the household';
-    return [
-      {
-        label: `${verb} (${money(d.counter)})`,
-        hint: 'Costs money now, removes the threat.',
-        run: () => {
-          if (!afford(d.counter)) return `You need ${money(d.counter)}.`;
-          s.cash -= d.counter;
-          net().spent += d.counter;
-          if (op.kind === 'informant') net().ops = net().ops; // nothing else to change
-          closeOp(op, `${op.title}: dealt with (${money(d.counter)}).`);
-          return 'Dealt with.';
-        },
-      },
-      ignore,
-    ];
-  }
-  if (op.kind === 'cargo') {
-    if (op.step === 'combat')
+  const st = (faction: string, label: string, n: number): Effect => ({ t: 'standing', faction, label, n });
+  switch (op.kind) {
+    case 'theft':
       return [
+        { label: 'Have it watched and stopped', cost: d.counter, effects: [], log: `${op.title}: stopped.` },
+        ignore,
+      ];
+    case 'squeeze':
+      return [{ label: 'Pay the bribe', cost: d.counter, effects: [], log: `${op.title}: settled.` }, ignore];
+    case 'informant':
+      return [
+        { label: 'Sweep the household', cost: d.counter, effects: [], log: 'The informant was found and dealt with.' },
+        ignore,
+      ];
+    case 'cargo':
+      return op.step === 'combat'
+        ? [
+            {
+              label: 'Spring the ambush again',
+              effects: [],
+              log: '',
+              intercept: true,
+              note: 'Their guards are still there.',
+            },
+          ]
+        : [
+            {
+              label: `Set an ambush (their guards: tier ${d.tier})`,
+              effects: [],
+              log: '',
+              intercept: true,
+              note: `Fight their guards with your party. Win: ${d.cargoLabel}${d.slaves ? '' : ` worth about $${Number(d.value).toLocaleString()}`}; ${the(d.ownerLabel)} will not forgive you (standing -2).`,
+            },
+            {
+              label: 'Sell the tip',
+              effects: [{ t: 'cash', n: d.sell }],
+              log: `You sold the tip about the ${d.ownerLabel} cargo.`,
+            },
+            ignore,
+          ];
+    case 'leverage': {
+      const sc = SCANDALS.find((x) => x.id === d.scandal);
+      const infl = Math.max(1, Math.round(d.worth / 1000));
+      const opts: Opt[] = [
         {
-          label: 'Spring the ambush again',
-          hint: 'Their guards are still there.',
-          run: () => startIntercept(op),
-          goto: 'CombatRoom',
+          label: `Blackmail ${d.leader} for money`,
+          effects: [{ t: 'cash', n: d.worth }, st(d.faction, d.label, -3)],
+          log: `You squeezed ${d.leader}.`,
+        },
+        {
+          label: `Blackmail ${d.leader} for favours`,
+          effects: [{ t: 'influence', n: infl }, st(d.faction, d.label, -3)],
+          log: `${d.leader} now owes you favours.`,
+        },
+        {
+          label: 'Return it quietly for goodwill',
+          effects: [st(d.faction, d.label, 4)],
+          log: `You returned the secret to ${d.leader}.`,
         },
       ];
-    return [
-      {
-        label: `Set an ambush (their guards: tier ${d.tier})`,
-        hint: `Fight their guards with your party. Win: the cargo (${d.cargoLabel}) is yours; ${the(d.ownerLabel)} will not forgive you (standing -2).`,
-        run: () => startIntercept(op),
-        goto: 'CombatRoom',
-      },
-      {
-        label: `Sell the tip (${money(d.sell)})`,
-        hint: 'No risk: others pay for the information.',
-        run: () => {
-          s.cash += d.sell;
-          closeOp(op, `You sold the tip about ${the(d.ownerLabel)} cargo for ${money(d.sell)}.`);
-          return `Sold for ${money(d.sell)}.`;
+      if (sc && sc.expose.length)
+        opts.push({
+          label: 'Make it public',
+          effects: [...sc.expose, st(d.faction, d.label, -2)],
+          log: `You made what you knew about ${d.leader} public.`,
+        });
+      opts.push({
+        label: 'Sell it to their enemies',
+        effects: [{ t: 'cash', n: Math.round(d.worth * 0.5) }],
+        log: `You sold what you knew about ${d.leader}.`,
+      });
+      return [...opts, ignore];
+    }
+    case 'rival':
+      return [
+        {
+          label: `Warn ${the(d.xLabel)}`,
+          effects: [st(d.x, d.xLabel, 3), { t: 'cash', n: Math.round(d.worth * 0.25) }, { t: 'influence', n: 1 }],
+          log: `You warned ${the(d.xLabel)}; they will remember it.`,
         },
-      },
-      ignore,
-    ];
-  }
-  if (op.kind === 'leverage') {
-    return [
-      {
-        label: `Blackmail ${d.leader} (${money(d.worth)})`,
-        hint: 'Immediate cash, but they will hate you (standing -3).',
-        run: () => {
-          s.cash += d.worth;
-          addStanding(d.faction, -3);
-          closeOp(op, `You squeezed ${money(d.worth)} out of ${d.leader} (${d.label} standing -3).`);
-          return `Collected ${money(d.worth)}.`;
+        {
+          label: `Sell it to ${the(d.buyerLabel)}`,
+          effects: [{ t: 'cash', n: d.worth }, st(d.buyer, d.buyerLabel, 2), st(d.x, d.xLabel, -2)],
+          log: `You sold what you knew about ${the(d.xLabel)} to ${the(d.buyerLabel)}.`,
         },
-      },
-      {
-        label: `Trade it for goodwill (standing +4)`,
-        hint: 'Hand the proof back quietly; the faction owes you.',
-        run: () => {
-          addStanding(d.faction, 4);
-          closeOp(op, `You returned the secret to ${d.leader}; ${the(d.label)} think better of you (standing +4).`);
-          return 'Goodwill earned.';
+        ignore,
+      ];
+    case 'stacey_books':
+      return [
+        {
+          label: 'Pay for access',
+          cost: d.cost,
+          effects: [{ t: 'research', n: d.gain }],
+          log: 'Stacey got to read the book.',
         },
-      },
-      {
-        label: `Sell it (${money(Math.round(d.worth * 0.5))})`,
-        hint: 'Their enemies pay well. No effect on standing.',
-        run: () => {
-          const v = Math.round(d.worth * 0.5);
-          s.cash += v;
-          closeOp(op, `You sold what you knew about ${d.leader} for ${money(v)}.`);
-          return `Sold for ${money(v)}.`;
+        ...(d.faction
+          ? [
+              {
+                label: `Call in a favour from ${the(d.label)}`,
+                effects: [{ t: 'research', n: d.gain + 4 } as Effect, st(d.faction, d.label, -2)],
+                log: 'A favour opened the library door for Stacey.',
+              },
+            ]
+          : []),
+        ignore,
+      ];
+    case 'stacey_prof':
+      return [
+        {
+          label: 'Pay him to be helpful',
+          cost: d.cost,
+          effects: [{ t: 'research', n: d.gain }],
+          log: 'The professor helped Stacey for a fee.',
         },
-      },
-      ignore,
-    ];
+        {
+          label: 'Blackmail him into helping',
+          effects: [{ t: 'research', n: d.gain + 5 }, st('his', 'Whitehaven Academy', -3)],
+          log: 'The professor was pressured into helping Stacey.',
+        },
+        ignore,
+      ];
   }
   return [ignore];
+}
+
+export function opActions(op: Op): OpAction[] {
+  return optionsFor(op).map((o) => ({
+    label: o.cost ? `${o.label} ($${o.cost.toLocaleString()})` : o.label,
+    hint: o.note ?? describeEffects([...(o.cost ? ([{ t: 'cash', n: -o.cost }] as Effect[]) : []), ...o.effects]),
+    goto: o.intercept ? 'CombatRoom' : undefined,
+    run: () => {
+      if (o.intercept) return startIntercept(op);
+      if (o.cost && !afford(o.cost)) return `You need $${o.cost.toLocaleString()}.`;
+      const n = net();
+      if (o.cost) {
+        s.cash -= o.cost;
+        n.spent += o.cost;
+      }
+      const got = applyEffects(o.effects, n);
+      if (o.keep) return 'You decide to wait. It will resolve when the time runs out.';
+      closeOp(
+        op,
+        `${o.log}${got.length ? ' (' + got.join(', ') + ')' : o.cost ? ` ($${o.cost.toLocaleString()})` : ''}`,
+      );
+      return got.length ? got.join(', ') + '.' : o.cost ? 'Done.' : o.log;
+    },
+  }));
 }
 
 /** Set up the existing travel-ambush combat (combat 43) as an ambush YOU spring on a rival's cargo. */
@@ -662,3 +826,6 @@ export const TYPE_LABEL: Record<core.ReportType, string> = {
   leverage: 'leverage',
   note: 'note',
 };
+
+// Dev handle: __mor.spyOps.openOps(), __mor.spyOps.opActions(op)
+(window as any).__mor = Object.assign((window as any).__mor ?? {}, { spyOps: { openOps, opActions } });

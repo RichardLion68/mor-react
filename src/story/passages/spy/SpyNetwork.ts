@@ -78,6 +78,9 @@ export default function p_SpyNetwork() {
                 '<br>' +
                 `<strong>Bonus to every information roll:</strong> +${st.infoBonus}<br>` +
                 `<strong>Daily exposure per spy:</strong> ${st.exposure.toFixed(1)}%<br>` +
+                (n.pressure
+                  ? `<strong>Rival pressure:</strong> <span class="red">${n.pressure}/10</span> (makes agents easier to catch)<br>`
+                  : '') +
                 `<strong>Wages:</strong> ${money(st.wagesPerDay)}/day (${money(st.wage)} per working spy)<br>` +
                 `<strong>Your cash:</strong> ${money(s.cash ?? 0)}<br>` +
                 `<strong>Spent on the network so far:</strong> ${money(n.spent)} &nbsp; <strong>Agents caught:</strong> ${n.caught}<br><br>`,

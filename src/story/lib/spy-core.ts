@@ -130,6 +130,17 @@ export const TARGETS: Target[] = [
     ],
   },
   {
+    id: 'wealthy',
+    label: 'The wealthy districts',
+    blurb: 'Salons, private libraries and the people who own them.',
+    stat: 'charisma',
+    reports: [
+      'A collector is selling off part of a private library through a middleman.',
+      'A dinner party ended early after two guests were heard arguing about money.',
+      'A noble house has been quietly paying off its servants.',
+    ],
+  },
+  {
     id: 'academy',
     label: 'Whitehaven Academy',
     blurb: 'Scholars, rivals and stolen papers.',
