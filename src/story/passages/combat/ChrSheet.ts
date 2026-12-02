@@ -369,7 +369,7 @@ export default function p_ChrSheet() {
                 if (spyderArc()?.stage === 'hunt') {
                   html('<div class="invholder">SPY: THE SPYDER</div>');
                   el('div', { class: 'invitem' }, () => {
-                    action('THE SPYDER', () => {
+                    action('SPY: THE SPYDER', () => {
                       s.tutorial = 17002;
                       popup('ChrSheet');
                     });
@@ -379,9 +379,10 @@ export default function p_ChrSheet() {
                 }
                 for (const op of openOps()) {
                   if (op.type === 'warning') continue;
-                  html(`<div class="invholder">SPY: ${op.title.toUpperCase()}</div>`);
+                  const head = `SPY: ${op.title.toUpperCase()}`;
+                  html(`<div class="invholder">${head}</div>`);
                   el('div', { class: 'invitem' }, () => {
-                    action(op.title, () => {
+                    action(head, () => {
                       s.tutorial = 17001;
                       net().view = op.id;
                       popup('ChrSheet');

@@ -56,6 +56,7 @@ export interface SpyNet {
   intel: Record<string, number>; // accumulated surveillance per target, 0-100
   lostFrom: string[]; // targets of caught spies, oldest first; a replacement goes back to the first one
   feed: FeedEntry[]; // typed reports, newest first (see spy-reports.ts)
+  seen?: Record<string, number>; // report key -> day last issued (no-repeat window, see newFind)
   ops: Op[]; // open warnings, operations and leverage with deadlines
   tips: Tip[]; // running tip effects
   log: string[]; // resolved ops, newest first
@@ -83,6 +84,7 @@ export function net(): SpyNet {
       intel: {},
       lostFrom: [],
       feed: [],
+      seen: {},
       ops: [],
       tips: [],
       log: [],

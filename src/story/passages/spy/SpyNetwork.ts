@@ -105,6 +105,7 @@ export default function p_SpyNetwork() {
           el('div', { class: 'lowbottom ulsmall padd20left' }, () => {
             link('Return', 'EcoList', () => {
               s.action = 0;
+              s.ecomenu = 2;
             });
           });
         });

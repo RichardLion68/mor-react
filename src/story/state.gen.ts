@@ -2278,6 +2278,7 @@ export interface State {
   hopessaidno?: any;
   housename?: any;
   housestatspage?: any;
+  ecomenu?: any;
   hroo_disp?: any;
   hrulepage?: any;
   hskin?: any;

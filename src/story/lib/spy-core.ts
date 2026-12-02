@@ -347,6 +347,7 @@ export const PACE = {
   maxFindsPerDay: 2,
   maxOpen: 3, // warnings + operations open at once; more finds become rumours
   feedKept: 30,
+  noRepeatDays: 7, // the same report (same text, or same kind of find on the same target) is not issued again within this many days
   logKept: 20,
 } as const;
 

@@ -602,8 +602,26 @@ function newFind(target: core.Target, quality: number): boolean {
   const room = openCount() < core.PACE.maxOpen;
   // warnings and operations need a free slot; with none free the find becomes a rumour or tip
   const gens = GENS.filter((g) => g.applies(target) && (room || !(g.id.startsWith('warn-') || g.id.startsWith('op-'))));
-  const picked = core.pickGenerator(gens, quality, Math.random, (g) => g.make(ctx));
+  // No-repeat window: a rumour is keyed by its final text, anything else by generator + target.
+  // A rumour that was issued recently is re-rolled a few times; other repeats are skipped for another generator.
+  const seen = (n.seen ??= {});
+  const day = today();
+  for (const k of Object.keys(seen)) if (day - seen[k] >= core.PACE.noRepeatDays) delete seen[k];
+  const recent = (k: string) => k in seen && day - seen[k] < core.PACE.noRepeatDays;
+  let key = '';
+  const picked = core.pickGenerator(gens, quality, Math.random, (g) => {
+    if (g.id === 'rumour') {
+      for (let i = 0; i < 8; i++) {
+        const d = g.make(ctx);
+        if (d && !recent((key = 'r:' + d.text))) return d;
+      }
+      return null;
+    }
+    key = g.id + ':' + target.id;
+    return recent(key) ? null : g.make(ctx);
+  });
   if (!picked) return false;
+  seen[key] = day;
   const d = picked.result;
   if (d.op) {
     addOp(target, quality, d);
