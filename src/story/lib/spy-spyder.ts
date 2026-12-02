@@ -5,6 +5,19 @@
 //   nuisance  she interferes: rival pressure on the network, poached contacts, false leads. Following leads gives clues.
 //   hunt      enough clues: a journal entry and the SpyderHunt page where you prepare a counter-ambush (a real combat)
 //   captured  she is beaten and you choose her fate (keep her as a household member, or sell/hand her over, depending on her motive)
+//
+// Her motive is random when she first appears and stays for the playthrough (a new game can roll a different one).
+//
+// Exported: SpyderStage, MotiveKey, SpyderArc, Motive, SPYDER tuning, first/last names,
+//           whisperText(), addWhisper(), addClues(), spyderDaily(), hunt plans,
+//           startHuntCombat(), setupHuntEnemies(), spyderBeaten(), fates(), resolveFate()
+// The Spyder: head of a rival spy network, and the long storyline around her (see docs/design/spy-reports.md).
+//
+// Stages (s.spynet.arcs.spyder.stage):
+//   whispers  rare rumours mention "someone behind the rumours" (no effect)
+//   nuisance  she interferes: rival pressure on the network, poached contacts, false leads. Following leads gives clues.
+//   hunt      enough clues: a journal entry and the SpyderHunt page where you prepare a counter-ambush (a real combat)
+//   captured  she is beaten and you choose her fate (keep her as a household member, or sell/hand her over, depending on her motive)
 // Her motive is random when she first appears and stays for the playthrough (a new game can roll a different one).
 import { random, s } from '../api';
 import * as core from './spy-core';

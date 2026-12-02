@@ -1,5 +1,16 @@
 // The words and goods behind spy reports. Edit freely: the logic is in spy-reports.ts.
 // {faction} (with its article, e.g. "the Caliphate"), {Faction} (capitalised), {leader} {power} {men} are replaced with real values from the game.
+//
+// This file contains: rumour patterns, goods lists, scandal definitions,
+// cargo data, and helper functions for generating spy report content.
+// Patterns use <slot> replacement with PARTS arrays; fill() substitutes values.
+// Cargo defines stockpiled goods with var/unit values.
+// Scandals describe leader secrets and their public exposure effects.
+//
+// Exported: pick(), fill(), GENERIC_RUMOURS, FACTION_RUMOURS, GOODS, Cargo interface,
+//           SCANDALS, PARTS, PATTERNS, expand(), patternRumour()
+// The words and goods behind spy reports. Edit freely: the logic is in spy-reports.ts.
+// {faction} (with its article, e.g. "the Caliphate"), {Faction} (capitalised), {leader} {power} {men} are replaced with real values from the game.
 
 import type { Effect } from './spy-effects';
 

@@ -1,7 +1,22 @@
 // Spy reports: the game-state side of docs/design/spy-reports.md.
-// Every day each staffed target may yield a report. A report is a rumour, a tip (applied automatically), a warning or an operation/leverage
-// (open items with a deadline). What reports SAY lives in ./spy-content.ts; the numbers (pacing, sizes) are PACE in ./spy-core.ts and the
-// constants below. Pure pieces (find chance, generator picking) are unit-tested in tools/test-spy.ts.
+// 
+// Every day each staffed target may yield a report. A report is one of:
+//   - rumour: flavour text with real faction/leader names (variety via patterns)
+//   - tip: automatic daily effect (cash, surveillance, standing changes)
+//   - warning: open item with a deadline (counter or take consequence)
+//   - operation/leverage: journal quests with steps and choices
+//
+// What reports SAY lives in ./spy-content.ts (rumour lines, good lists, scandals);
+// the numbers (pacing, sizes, chances) are PACE in ./spy-core.ts and the constants below.
+// Pure pieces (find chance, generator picking) are unit-tested in tools/test-spy.ts.
+//
+// State: s.spynet tracks feed (newest first), ops (with deadlines), tips (running effects),
+//   and log (daily resolution lines).
+//
+// Exported types: FeedEntry (a single feed line), Op (open item with deadline),
+//   Tip (running cash-per-day effect), FactionInfo (faction details).
+// Exported functions: activeFactions(), reportsDaily(), opActions(), finishIntercept(),
+//   and various helper types and interfaces for the spy network UI.
 import { random, s } from '../api';
 import * as core from './spy-core';
 import { net, ownsTavern, status } from './spy';

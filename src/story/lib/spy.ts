@@ -1,4 +1,17 @@
 // Spy Chief / spy network: game-state side. Rules and numbers live in ./spy-core.ts.
+
+// State s.spychief holds the girlid of the current Spy Chief (0 / undefined = none),
+// mirroring s.quarter for the Quartermaster. The spy network state s.spynet tracks
+// assignments, accumulated intel, operations, tips, and lifecycle data.
+//
+// Exported symbols re-exported from ./spy-core: QUALITY, qualityLabel, TARGETS, FACTIONS,
+//   factionTargetId, TIERS, REQUIREMENTS, UPGRADES, INTEL_MAX, MAX_SPIES, REPLACE_COST,
+//   RECOVERY_DAYS, unmetRequirements, spyRating, tierOf, upgradeCost, statBonus.
+// Types Target, Unmet, UpgradeKey, RollResult are also re-exported from ./spy-core.
+//
+// For quests: `intelRoll('tavern_other', 55)` returns { quality: -1..3, label, ... }.
+//   quality -1 means nothing is covering that target.
+// Spy Chief / spy network: game-state side. Rules and numbers live in ./spy-core.ts.
 //
 // State:  s.spychief  = girlid of the current Spy Chief (0 / undefined = none; mirrors s.quarter for the Quartermaster)
 //         s.spynet    = { assign, recruit, training, safehouses, burned, intel, reports, caught, spent }

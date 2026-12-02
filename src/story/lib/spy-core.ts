@@ -3,7 +3,9 @@
 // See docs/design/spy-chief.md for the reasoning.
 
 // ---------------------------------------------------------------- tuning knobs
-/** Minimum stats to be appointed Spy Chief (any status may be appointed). */
+/** Minimum stats required for appointment as Spy Chief. Each entry maps a candidate stat key to a human‑readable label and a minimum threshold. All status states (including incarcerated or restrained) may still appoint a chief.
+ * Keys: int, admin, charisma, discipline, willpower, masterlove.
+ */
 export const REQUIREMENTS = [
   { key: 'int', label: 'Intelligence', min: 50 },
   { key: 'admin', label: 'Administration', min: 20 },
@@ -13,7 +15,11 @@ export const REQUIREMENTS = [
   { key: 'masterlove', label: 'Affection', min: 50 },
 ] as const;
 
-/** Rating tiers: how many spies the chief can run on their own and the bonus they add to every intel roll. */
+/** Rating tiers: how many spies the chief can run autonomously and the bonus they add to every intel roll.
+ * Ordered from lowest to highest. Each tier has a `min` rating threshold, a maximum number of spies (`spies`)
+ * that tier can manage without recruitment upgrades, and a `bonus` added to every intel roll.
+ * Tiers: Rookie (0+), Established (40+), Professional (60+), Spymaster (80+).
+ */
 export const TIERS = [
   { name: 'Rookie', min: 0, spies: 2, bonus: 0 },
   { name: 'Established', min: 40, spies: 4, bonus: 5 },
@@ -22,7 +28,11 @@ export const TIERS = [
 ] as const;
 
 export const MAX_SPIES = 12;
-/** One-time purchases (dollars). `costs[level]` is the price of the NEXT level. */
+/** One‑time purchase upgrades (dollars). `costs[level]` is the price of the NEXT level.
+ * Each upgrade key maps to a label, maximum level, cost array, and an effect description string.
+ * Upgrades: recruitment (adds spy slots), training (adds intel bonus + wage increase),
+ * safehouses (reduces daily exposure per spy).
+ */
 export const UPGRADES = {
   recruit: { label: 'Recruitment', max: 4, costs: [2000, 5000, 10000, 20000], effect: '+1 spy per level' },
   training: {
@@ -40,45 +50,73 @@ export const UPGRADES = {
 } as const;
 export type UpgradeKey = keyof typeof UPGRADES;
 
-export const BASE_WAGE = 25; // dollars per active spy per day
+/** Base dollars paid per active spy per day. */
+export const BASE_WAGE = 25;
+/** Additional wage per training level added to each spy's daily pay. */
 export const WAGE_PER_TRAINING = 10;
-export const REPLACE_COST = 200; // dollars to replace a caught spy once the slot recovers
-export const RECOVERY_DAYS = 5; // a caught spy's slot comes back every this many days
-export const BASE_EXPOSURE = 4; // % chance per spy per day of being caught, before reductions
+/** Dollars required to replace a caught spy once the slot recovers. */
+export const REPLACE_COST = 200;
+/** A caught spy's slot comes back every this many days. */
+export const RECOVERY_DAYS = 5;
+/** Base % chance per spy per day of being caught, before any reductions. */
+export const BASE_EXPOSURE = 4;
+/** Minimum exposure floor; exposure will not drop below this %. */
 export const MIN_EXPOSURE = 0.5;
-export const SPY_ROLL_BONUS = 4; // per spy on the target
+/** Bonus added to the roll for each spy assigned to a target. */
+export const SPY_ROLL_BONUS = 4;
+/** Maximum number of spy bonuses that can stack on a single roll. */
 export const SPY_ROLL_CAP = 20;
-export const INTEL_PER_SPY = 2; // daily surveillance gained per spy (scaled by the info bonus)
+/** Daily surveillance gained per spy, scaled by the info bonus. */
+export const INTEL_PER_SPY = 2;
+/** Maximum accumulated intel on a target before it caps. */
 export const INTEL_MAX = 100;
-export const INTEL_DECAY = 3; // daily loss on targets that have no spies
+/** Daily loss on targets that have no spies assigned. */
+export const INTEL_DECAY = 3;
 
 // ---------------------------------------------------------------- types
+/** A candidate NPC with stat values used to compute spy rating and appointment eligibility.
+ * All stats are expected to be in the 0-100 range (except survival which may vary).
+ * traitstealth is optional; if present and >0, a +5 bonus is added to the spy rating.
+ */
 export interface Candidate {
-  int: number;
-  charisma: number;
-  admin: number;
-  aca: number;
-  survival?: number;
-  discipline: number;
-  willpower: number;
-  masterlove: number;
-  health: number;
-  bondage: number;
-  state: number;
-  traitstealth?: number;
+  int: number;      // Intelligence attribute
+  charisma: number; // Charisma attribute
+  admin: number;    // Administration attribute
+  aca: number;      // Academics / ACA attribute
+  survival?: number; // Survival skill (optional)
+  discipline: number; // Discipline attribute
+  willpower: number; // Willpower attribute
+  masterlove: number; // Affection / Masterlove attribute
+  health: number;   // Current health (1-100 typically)
+  bondage: number;  // Bondage level (0 = free, higher = more restrained)
+  state: number;    // State of the candidate (0 = inactive, >0 = active)
+  traitstealth?: number; // Optional stealth trait bonus contributor
 }
+
+/** Individual stat keys that contribute to the spy rating calculation.
+ * Used for referencing the relevant stat when computing stat bonuses for targets.
+ */
 export type StatKey = 'int' | 'survival' | 'charisma' | 'admin' | 'aca' | 'discipline';
+
+/** A target that spies can be assigned to watch. Each target has an ID, label, blurb, the chief stat
+ * that provides a situational bonus when running intel on that target, optional tavern need flag,
+ * optional faction affiliation, and a list of generic report lines that can be drawn from.
+ * The `stat` field determines which candidate stat adds a situational bonus (via statBonus).
+ * If `needs` is 'tavern', the target is only available when the player owns a tavern.
+ * `faction` links this target to a specific faction key in `s.faction`; faction targets have
+ * one dedicated slot per faction.
+ */
 export interface Target {
-  id: string;
-  label: string;
-  blurb: string;
+  id: string;           // Unique identifier used for assignment and intel tracking
+  label: string;        // Human‑readable name shown on the spy network screen
+  blurb: string;        // Short descriptive flavor text for the target
   /** which chief stat adds a situational bonus when running this target */
-  stat: StatKey;
+  stat: StatKey;        // The candidate stat that grants a bonus (int, charisma, survival, etc.)
   /** target is only available when the game says so (see spy.ts) */
-  needs?: 'tavern';
+  needs?: 'tavern';     // If 'tavern', player must own a tavern to staff this target
   /** faction agents: the key in `s.faction` this target watches */
-  faction?: string;
-  reports: string[];
+  faction?: string;     // If set, this target represents eyes inside that faction
+  reports: string[];    // Generic report lines that can be used when generating rumors/tips
 }
 
 // ---------------------------------------------------------------- targets
