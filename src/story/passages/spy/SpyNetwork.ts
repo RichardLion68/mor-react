@@ -1,6 +1,6 @@
 // The Spy Network screen: status, upgrades, spy assignment per target, recent reports.
 // Reached from Household Overview (EcoList) > "spy network". Rules and numbers: src/story/lib/spy-core.ts, state handling: src/story/lib/spy.ts.
-import { el, html, hovertip, link, s, setup, text } from '../../api';
+import { el, html, hovertip, imageLink, link, s, setup, text } from '../../api';
 import {
   INTEL_MAX,
   qualityLabel,
@@ -116,21 +116,27 @@ export default function p_SpyNetwork() {
           const TAB_TITLE = { targets: 'TARGETS', factions: 'FACTION AGENTS', reports: 'RECENT REPORTS' };
           const tab: (typeof TABS)[number] = TABS.includes(s.spytab) ? s.spytab : 'targets';
           const at = TABS.indexOf(tab);
-          const go = (i: number) => {
-            s.spytab = TABS[(i + TABS.length) % TABS.length];
+          // The game's own paging header (as in the crafting station): arrow image links either side of the page name.
+          // Targets has only a right arrow, Faction Agents both, Recent Reports only a left arrow.
+          const arrow = (dir: -1 | 1) => {
+            const target = TABS[at + dir];
+            if (!target) return; // no page that way: leave the space empty
+            el('div', { class: 'lighthover' }, () => {
+              imageLink(s.imgpath + (dir < 0 ? 'Butt/carrowleft.png' : 'Butt/carrowright.png'), 'SpyNetwork', () => {
+                s.spytab = target;
+              });
+            });
           };
-          el(
-            'div',
-            { class: 'paddstory2', style: 'display:flex;align-items:center;justify-content:center;gap:14px' },
-            () => {
-              link('\u25C0', 'SpyNetwork', () => go(at - 1));
-              html(`<div class="headsign">${TAB_TITLE[tab]}</div>`);
-              link('\u25B6', 'SpyNetwork', () => go(at + 1));
-            },
-          );
-          html(
-            `<div class="tex12px" style="text-align:center;margin:-4px 0 6px;opacity:.7">${TABS.map((k, i) => (i === at ? '<strong>' + (i + 1) + '</strong>' : i + 1)).join(' &nbsp;&middot;&nbsp; ')} of ${TABS.length}</div>`,
-          );
+          el('div', { class: 'paddstory2' }, () => {
+            el('div', { class: 'headsign' }, () => {
+              el('div', { class: 'row' }, () => {
+                el('div', { class: 'resholderbig' }, () => arrow(-1));
+                el('div', { class: 'resholderbig tex14px' }, () => html(TAB_TITLE[tab]));
+                el('div', { class: 'resholderbig' }, () => arrow(1));
+              });
+            });
+          });
+          html('<br>');
           el(
             'div',
             {
