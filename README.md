@@ -11,7 +11,20 @@ Local, single-player. The original files are untouched.
 
 This folder is a git repository (branch `main`). Game media (`Pics`, `Sounds`, `Fonts`, `Mods`) is **not** tracked; it lives next to the app.
 Typical loop: `git status`, `git add -A`, `git commit -m "Add Wizard Tower quest"`; `git log --oneline` to browse, `git restore <file>` to undo an edit,
-`git diff` to see what changed. Nothing is pushed anywhere (there is no remote).
+`git diff` to see what changed. The remote is `origin` (https://github.com/RichardLion68/mor-react.git); `git push` sends commits to GitHub and `git pull` brings others' commits in.
+
+### Working in VS Code and with Claude in the same folder
+
+VS Code and Claude edit the same files in this one folder, so there is nothing to sync between them. Trouble only comes from these habits:
+
+- Use one folder and one branch. Do not open a second copy or clone of the repository.
+- Commit your VS Code changes before asking Claude to work, so your edits are separate from Claude's in the history.
+- Tell Claude when you have edited a file it is working on, so it re-reads it.
+- Run `git pull` before starting if anyone else may have pushed.
+- Do not edit the same file at the same moment as Claude; one save would overwrite the other.
+- Do not hand work back with a half-finished edit sitting uncommitted.
+- For a bigger change in VS Code, work on a branch (`git switch -c my-change`) and merge it into `main` when it works.
+- If you hand-edit a passage in `src/story/passages`, add its name to the list of hand-edited passages in `docs/updating.md`, so a later game update keeps your edit.
 
 ## Run it
 
