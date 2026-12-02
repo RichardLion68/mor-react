@@ -25,38 +25,36 @@ export const meta = { name: 'QuestTexts', tags: ['nobr'] };
 
 export default function p_QuestTexts() {
   if (s.tutorial === 17002) {
-    // the Spyder hunt (journal entry), see lib/spy-spyder.ts
-    el('div', { id: 'wrapper2' }, () => {
-      const a = spyderArc();
-      if (!a || a.stage !== 'hunt') {
-        html('<center><h2>THE SPYDER</h2></center><hr><em>This is no longer open.</em>');
-        return;
-      }
-      html('<center><h2>THE SPYDER</h2></center><hr>');
-      html(`<strong>${a.first} ${a.last}</strong>, called the Spyder.<br><br>${motiveOf(a).reveal(a)}<br><br>`);
+    // the Spyder hunt (journal entry), see lib/spy-spyder.ts. Plain text like the other journal entries (no full-page wrapper).
+    const a = spyderArc();
+    if (!a || a.stage !== 'hunt') {
+      html('<em>This is no longer open.</em>');
+    } else {
+      html(
+        `<strong>THE SPYDER</strong><br><br><strong>${a.first} ${a.last}</strong>, called the Spyder.<br><br>${motiveOf(a).reveal(a)}<br><br>`,
+      );
       html('Your spies have enough to find her. Choose how to take her; she will fight, and she will talk.<br><br>');
       link('Plan the counter-ambush', 'SpyderHunt', () => {
         closeDialog();
       });
-    });
+    }
   }
   if (s.tutorial === 17001) {
-    // spy network operation (journal entry), see lib/spy-reports.ts
-    el('div', { id: 'wrapper2' }, () => {
-      const op = findOp(net().view);
-      if (!op) {
-        html('<center><h2>SPY NETWORK</h2></center><hr><em>This is no longer open.</em>');
-        return;
-      }
-      html(`<center><h2>${op.title.toUpperCase()}</h2></center><hr>`);
-      html(`<em>${daysLeftOf(op)} day${daysLeftOf(op) === 1 ? '' : 's'} left</em><br><br>${op.text}<br><br>`);
-      html('<strong>Options:</strong><ul>');
-      for (const a of opActions(op)) html(`<li>${a.label}: <em>${a.hint}</em></li>`);
-      html('</ul>');
+    // spy network operation (journal entry), see lib/spy-reports.ts. Plain text like the other journal entries.
+    const op = findOp(net().view);
+    if (!op) {
+      html('<em>This is no longer open.</em>');
+    } else {
+      const left = daysLeftOf(op);
+      html(
+        `<strong>${op.title.toUpperCase()}</strong><br><em>${left} day${left === 1 ? '' : 's'} left</em><br><br>${op.text}<br><br>`,
+      );
+      for (const a of opActions(op)) html(`&bull; ${a.label}: <em>${a.hint}</em><br>`);
+      html('<br>');
       link('Handle it now', 'SpyOp', () => {
         closeDialog();
       });
-    });
+    }
   }
   if (s.tutorial === 1) {
     el('div', { id: 'wrapper2' }, () => {
