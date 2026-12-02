@@ -30,10 +30,12 @@ export default function p_QuestTexts() {
     if (!a || a.stage !== 'hunt') {
       html('<em>This is no longer open.</em>');
     } else {
-      html(
-        `<strong>THE SPYDER</strong><br><br><strong>${a.first} ${a.last}</strong>, called the Spyder.<br><br>${motiveOf(a).reveal(a)}<br><br>`,
-      );
-      html('Your spies have enough to find her. Choose how to take her; she will fight, and she will talk.<br><br>');
+      el('div', { style: 'max-height:255px;overflow-y:auto;padding-right:8px;margin-bottom:6px' }, () => {
+        html(
+          `<strong>THE SPYDER</strong><br><br><strong>${a.first} ${a.last}</strong>, called the Spyder.<br><br>${motiveOf(a).reveal(a)}<br><br>`,
+        );
+        html('Your spies have enough to find her. Choose how to take her; she will fight, and she will talk.');
+      });
       link('Plan the counter-ambush', 'SpyderHunt', () => {
         closeDialog();
       });
@@ -46,11 +48,12 @@ export default function p_QuestTexts() {
       html('<em>This is no longer open.</em>');
     } else {
       const left = daysLeftOf(op);
-      html(
-        `<strong>${op.title.toUpperCase()}</strong><br><em>${left} day${left === 1 ? '' : 's'} left</em><br><br>${op.text}<br><br>`,
-      );
-      for (const a of opActions(op)) html(`&bull; ${a.label}: <em>${a.hint}</em><br>`);
-      html('<br>');
+      el('div', { style: 'max-height:255px;overflow-y:auto;padding-right:8px;margin-bottom:6px' }, () => {
+        html(
+          `<strong>${op.title.toUpperCase()}</strong><br><em>${left} day${left === 1 ? '' : 's'} left</em><br><br>${op.text}<br><br>`,
+        );
+        for (const a of opActions(op)) html(`&bull; ${a.label}: <em>${a.hint}</em><br>`);
+      });
       link('Handle it now', 'SpyOp', () => {
         closeDialog();
       });
