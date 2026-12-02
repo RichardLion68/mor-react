@@ -111,7 +111,26 @@ export default function p_SpyNetwork() {
 
         // ------------------------------------------------------------ right: targets and reports
         el('div', { class: 'slavesides' }, () => {
-          html('<div class="paddstory2"> <div class="headsign">TARGETS</div> </div><br>');
+          // three pages on the right: Targets, Faction Agents, Recent Reports (arrows at the top step between them)
+          const TABS = ['targets', 'factions', 'reports'] as const;
+          const TAB_TITLE = { targets: 'TARGETS', factions: 'FACTION AGENTS', reports: 'RECENT REPORTS' };
+          const tab: (typeof TABS)[number] = TABS.includes(s.spytab) ? s.spytab : 'targets';
+          const at = TABS.indexOf(tab);
+          const go = (i: number) => {
+            s.spytab = TABS[(i + TABS.length) % TABS.length];
+          };
+          el(
+            'div',
+            { class: 'paddstory2', style: 'display:flex;align-items:center;justify-content:center;gap:14px' },
+            () => {
+              link('\u25C0', 'SpyNetwork', () => go(at - 1));
+              html(`<div class="headsign">${TAB_TITLE[tab]}</div>`);
+              link('\u25B6', 'SpyNetwork', () => go(at + 1));
+            },
+          );
+          html(
+            `<div class="tex12px" style="text-align:center;margin:-4px 0 6px;opacity:.7">${TABS.map((k, i) => (i === at ? '<strong>' + (i + 1) + '</strong>' : i + 1)).join(' &nbsp;&middot;&nbsp; ')} of ${TABS.length}</div>`,
+          );
           el(
             'div',
             {
@@ -170,7 +189,7 @@ export default function p_SpyNetwork() {
               const sa = spyderArc();
               const hunt = sa?.stage === 'hunt';
               const waiting = sa?.stage === 'captured' && sa.kept && (s.npc as any)?.av57?.state < 1;
-              if (ops.length || hunt || waiting) {
+              if (tab === 'targets' && (ops.length || hunt || waiting)) {
                 html('<div class="signvendor">needs attention</div><br>');
                 if (waiting) {
                   el('div', { class: 'padd10left tex12px', style: 'margin-bottom:8px' }, () => {
@@ -203,22 +222,25 @@ export default function p_SpyNetwork() {
                 }
                 html('<br>');
               }
-              for (const tg of TARGETS) if (!tg.faction) row(tg, false);
+              if (tab === 'targets') {
+                for (const tg of TARGETS) if (!tg.faction) row(tg, false);
+              }
 
               // One row per faction: pick which powers to watch.
-              html('<div class="signvendor">faction agents</div>');
-              html(
-                '<div class="tex12px padd10left"><em>Put spies inside the faction you want to watch. Each faction is its own target.</em></div><br>',
-              );
-              // (the whole targets column scrolls inside the frame, see above)
-              el('div', { class: 'tex12px' }, () => {
-                for (const tg of TARGETS) if (tg.faction) row(tg, true);
-              });
-              html('<br>');
+              if (tab === 'factions') {
+                html(
+                  '<div class="tex12px padd10left"><em>Put spies inside the faction you want to watch. Each faction is its own target.</em></div><br>',
+                );
+                el('div', { class: 'tex12px' }, () => {
+                  for (const tg of TARGETS) if (tg.faction) row(tg, true);
+                });
+                html('<br>');
+              }
 
-              html('<div class="signvendor">recent reports</div><br>');
-              if (!n.feed.length) html('<em>Nothing yet. Put spies to work and check back after a few days.</em>');
-              for (const e of n.feed.slice(0, 12)) feedLine(e);
+              if (tab === 'reports') {
+                if (!n.feed.length) html('<em>Nothing yet. Put spies to work and check back after a few days.</em>');
+                for (const e of n.feed) feedLine(e);
+              }
             },
           );
         });
