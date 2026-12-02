@@ -123,8 +123,16 @@ export function image(src: string, title = '') {
 // ---------------------------------------------------------------- navigation & inclusion
 /** Jump to another passage immediately (the rest of the current passage is skipped). Typed `void` so TypeScript does not treat the code after it as dead. */
 export function goto(name: string): void {
+  // Inside a link/button click SugarCube's <<goto>> only schedules the jump: the rest of the click's code still runs first
+  // (e.g. Conclude Day does `goto` and THEN sets the day-end flags). So there we just remember it; `deferred` navigates afterwards.
+  if (clickDepth > 0) {
+    pendingGoto = name;
+    return;
+  }
   throw new GotoSignal(name);
 }
+let clickDepth = 0;
+let pendingGoto: string | null = null;
 export function include(name: string) {
   const fn = registry.get(name);
   if (!fn) {
@@ -151,7 +159,20 @@ const fillLabel = (a: HTMLElement, label: Label) =>
   typeof label === 'string' ? a.appendChild(document.createTextNode(label)) : renderInto(a, label);
 const deferred = (fn: () => void, what: string) => {
   const sh = shadow;
-  return () => runDeferred(() => withShadow({ shadow: sh }, fn), what);
+  const body = () => {
+    const outer = pendingGoto;
+    pendingGoto = null;
+    clickDepth++;
+    try {
+      withShadow({ shadow: sh }, fn);
+    } finally {
+      clickDepth--;
+    }
+    const target = pendingGoto as string | null;
+    pendingGoto = outer;
+    if (target !== null) throw new GotoSignal(target);
+  };
+  return () => runDeferred(body, what);
 };
 
 /**
