@@ -127,30 +127,26 @@ export default function p_SpyNetwork() {
               });
             });
           };
-          // inside the ribbon's cream box: small arrows near each end, the page name in the middle on one line
-          el('style', {}, () => {
-            text('.spytabs img{width:26px;height:auto;display:block}');
-          });
-          el('div', { class: 'paddstory2' }, () => {
-            el('div', { class: 'headsign' }, () => {
-              el(
-                'div',
-                {
-                  class: 'spytabs',
-                  style:
-                    'display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 70px 0 66px;box-sizing:border-box',
-                },
-                () => {
-                  el('div', { style: 'width:26px' }, () => arrow(-1));
-                  el('div', { style: 'flex:1;text-align:center;white-space:nowrap;font-size:13px' }, () =>
-                    html(TAB_TITLE[tab]),
-                  );
-                  el('div', { style: 'width:26px' }, () => arrow(1));
-                },
-              );
+          // the same header as the NPC Menu pages (SMenu2): arrow, ribbon with the page name, arrow
+          el('center', {}, () => {
+            el('div', { class: 'storytop' }, () => {
+              el('div', { class: 'row padd20left' }, () => {
+                html('<div class="resholder"></div>');
+                el('div', { class: 'resholder right' }, () => {
+                  html('<div class="tex5px"><br></div>');
+                  arrow(-1);
+                });
+                el('div', { class: 'mediumsign' }, () => html(TAB_TITLE[tab]));
+                el('div', { class: 'resholder left' }, () => {
+                  html('<div class="tex5px"><br></div>');
+                  arrow(1);
+                });
+                html('<div class="resholder"></div>');
+              });
             });
           });
-          html('<br>');
+          html('<br><br><br>');
+
           el(
             'div',
             {
