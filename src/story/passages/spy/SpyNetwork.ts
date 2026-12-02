@@ -127,13 +127,27 @@ export default function p_SpyNetwork() {
               });
             });
           };
+          // inside the ribbon's cream box: small arrows near each end, the page name in the middle on one line
+          el('style', {}, () => {
+            text('.spytabs img{width:26px;height:auto;display:block}');
+          });
           el('div', { class: 'paddstory2' }, () => {
             el('div', { class: 'headsign' }, () => {
-              el('div', { class: 'row' }, () => {
-                el('div', { class: 'resholderbig' }, () => arrow(-1));
-                el('div', { class: 'resholderbig tex14px' }, () => html(TAB_TITLE[tab]));
-                el('div', { class: 'resholderbig' }, () => arrow(1));
-              });
+              el(
+                'div',
+                {
+                  class: 'spytabs',
+                  style:
+                    'display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 70px 0 66px;box-sizing:border-box',
+                },
+                () => {
+                  el('div', { style: 'width:26px' }, () => arrow(-1));
+                  el('div', { style: 'flex:1;text-align:center;white-space:nowrap;font-size:13px' }, () =>
+                    html(TAB_TITLE[tab]),
+                  );
+                  el('div', { style: 'width:26px' }, () => arrow(1));
+                },
+              );
             });
           });
           html('<br>');
