@@ -627,7 +627,7 @@ export default function p_GreatPussyEngine() {
           text('You embrace ');
           show(s.girlnames, '$girlnames');
           text(
-            ' teenage body and wallow in its youth as you begin thrusting her with your cock; in a careful way, of course, but also deep and thoroughly. ',
+            ' young body and wallow in its youth as you begin thrusting her with your cock; in a careful way, of course, but also deep and thoroughly. ',
           );
         } else {
           text('You wrap your arms around ');
@@ -810,7 +810,7 @@ export default function p_GreatPussyEngine() {
         show(s.girlnames, '$girlnames');
         text(' ');
         if (s.age <= 19) {
-          text('teenage');
+          text('young');
         }
         text(
           ' pussy and enjoy the wetness it has built up during the past minutes – especially when you feel trails of sweat and pussy-juice streaming down her inner thighs. ',
@@ -1090,7 +1090,7 @@ export default function p_GreatPussyEngine() {
         if (s.age <= 19) {
           show(s.girlname, '$girlname');
           text(
-            " begins to move her teenage body like she's riding a horse at Whitehaven stables. The sight of her youthful figure is enough to make you forgive every mistake and every sudden jerk that she does when she tries to adjust her pace.",
+            " begins to move her young body like she's riding a horse at Whitehaven stables. The sight of her youthful figure is enough to make you forgive every mistake and every sudden jerk that she does when she tries to adjust her pace.",
           );
         } else {
           show(s.girlname, '$girlname');
@@ -1136,7 +1136,7 @@ export default function p_GreatPussyEngine() {
           ' builds up a satisfying pace almost right away and cradles you into a heated dance that goes on for over five minutes before she switches to a more slow-going but still very gratifying ride. ',
         );
         if (s.age <= 19) {
-          text('A glistening hue of sweat covers her teenage body after the lustful swirl. ');
+          text('A glistening hue of sweat covers her young body after the lustful swirl. ');
           show(s.girlname, '$girlname');
           text(' has outdone herself again.');
         }
@@ -1148,7 +1148,7 @@ export default function p_GreatPussyEngine() {
           " knows what she's doing, there's no doubt about it, and except for a somewhat rushed start, her skill and devotion are enthrallingly pleasant. She's doing the first five minutes with arms raised high above her head, giving you a clear, and almost painfully exciting, view of her ",
         );
         if (s.age <= 19) {
-          text('teenage');
+          text('young');
         }
         text(' body.');
       }
@@ -1166,7 +1166,7 @@ export default function p_GreatPussyEngine() {
           " excels herself again when she starts to ride your cock, showing a professional devotion that's nothing else than superb. Everything is so delightful, the churning motions from her hips, the wetness of her pussy, and the enthralling ",
         );
         if (s.age <= 19) {
-          text('teenage');
+          text('young');
         }
         text(' body displayed in front of you, writhing back and forth in a dance of lust and sweat.');
       }
@@ -1179,7 +1179,7 @@ export default function p_GreatPussyEngine() {
         show(s.girlnames, '$girlnames');
         text(' soft strokes and her writhing');
         if (s.age <= 18) {
-          text(', teenage');
+          text(', young');
         }
         text(" body on top of you is mesmerizing beyond a normal man's understanding. ");
       }
@@ -1224,7 +1224,7 @@ export default function p_GreatPussyEngine() {
           ' rides your cock with amateurish sloppiness and has no idea how to apply the right amount of thrust or weight over your shaft. It’s only the scene of her wonderful ',
         );
         if (s.age <= 19) {
-          text('teenage');
+          text('young');
         }
         text(' body bobbing in front of you that keeps your hardon stable. ');
       }
@@ -1303,7 +1303,7 @@ export default function p_GreatPussyEngine() {
           ' arches herself backward and displays her naked body in a very gratifying way. You have to hold firmly around her waist so that she doesn’t fall away from your shaft, but she manages to stimulate you immensely in this position, both with her hips and by exposing her ',
         );
         if (s.age <= 19) {
-          text('teenage');
+          text('young');
         }
         text(' boobs.');
       }
@@ -1389,7 +1389,7 @@ export default function p_GreatPussyEngine() {
       if (s.descroll3 >= 20) {
         show(s.girlname, '$girlname');
         text(
-          ' rides your throbbing shaft like a true goddess. She’s able to move you into a state of pure bliss by working her pussy, belly, and hips in a divine unison that propels you into something that resembles an opioid dream. It’s almost like having a teenage angel blowing your cock.',
+          ' rides your throbbing shaft like a true goddess. She’s able to move you into a state of pure bliss by working her pussy, belly, and hips in a divine unison that propels you into something that resembles an opioid dream. It’s almost like having a young angel blowing your cock.',
         );
         s.fuckcount += 1;
       }

@@ -579,7 +579,7 @@ export default function p_GreatOralEngine() {
         " doesn’t know how to properly handle a man's penis, and the act turns monotonous and boring right away despite the sensual feeling of ",
       );
       if (s.age <= 19) {
-        text("a teenager's");
+        text("a young woman's");
       } else {
         text("a woman's");
       }
@@ -655,7 +655,7 @@ export default function p_GreatOralEngine() {
         text('As ');
         show(s.girlname, '$girlname');
         html(
-          ' starts the blowjob, she tries to perform adequately by looking at you with her young, teenage eyes while sticking her ass out and gulping your shaft deep enough to hopefully leave you with a lasting satisfaction. Unfortunately, she fails in most aspects.<br>' +
+          ' starts the blowjob, she tries to perform adequately by looking at you with her young, eager eyes while sticking her ass out and gulping your shaft deep enough to hopefully leave you with a lasting satisfaction. Unfortunately, she fails in most aspects.<br>' +
             '<br>' +
             " The attempt was sincere, though, and you're able to maintain your hardon by just observing her young body working away over your cock. ",
         );
@@ -711,7 +711,7 @@ export default function p_GreatOralEngine() {
           text(', moving the ball of her tongue piercing up and down your shaft using long, slow motions');
         }
         text(
-          ". It's not just the softness and suggestiveness that she applies to your hardon; it's also the enjoyment of feeling a young teenager doing her best to satisfy ",
+          ". It's not just the softness and suggestiveness that she applies to your hardon; it's also the enjoyment of feeling a young woman doing her best to satisfy ",
         );
         if (s.masterage >= 40) {
           text('an older man');
@@ -771,7 +771,7 @@ export default function p_GreatOralEngine() {
       if (s.age <= 19) {
         show(s.girlnames, '$girlnames');
         text(
-          " wraps her teenage mouth around your cock like she's done nothing else in her life. She squeezes, laps, and stimulates every part of your shaft, like a ceramics master forming the last pieces of her work. The youth and narrowness of ",
+          " wraps her eager mouth around your cock like she's done nothing else in her life. She squeezes, laps, and stimulates every part of your shaft, like a ceramics master forming the last pieces of her work. The youth and narrowness of ",
         );
         show(s.girlnames, '$girlnames');
         text(
@@ -1108,7 +1108,7 @@ export default function p_GreatOralEngine() {
         show(s.girlname, '$girlname');
         text(' continues to blow you with an oral dexterousness that few other ');
         if (s.age <= 19) {
-          text('teenage');
+          text('young');
         }
         text(' girls can match. She knows exactly how to work her');
         if (t.npc.topir === 1) {
@@ -1181,7 +1181,7 @@ export default function p_GreatOralEngine() {
       show(s.girlname, '$girlname');
       text(' giving you head, as she continues pressing her warm');
       if (s.age <= 19) {
-        text(', teenage');
+        text(', young');
       }
       text(
         ' body against your legs, is like having an adolescent angel wrapped around your cock in the halls of the Gods. She moves her tongue and lips in perfect unison, enthralling every part of your cock simultaneously. ',

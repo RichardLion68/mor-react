@@ -391,7 +391,7 @@ export default function p_BondAnal() {
       }
       text(' ');
       if (s.descroll === 2) {
-        html("<strong>You:</strong> <em>You're so sweet…. Fuuck…. I just love eating teenage ass!</em>");
+        html("<strong>You:</strong> <em>You're so sweet…. Fuuck…. I just love eating youthful ass!</em>");
       }
       text(' ');
       if (s.descroll === 3) {
@@ -400,7 +400,7 @@ export default function p_BondAnal() {
           if (s.masterage >= 40) {
             text('You like it when your daddy fucks you? You like getting fucked by an older man?');
           } else {
-            text("Oohh… There's nothing better than fucking a tight, teenage ass…");
+            text("Oohh… There's nothing better than fucking a tight, young ass…");
           }
         });
       }
@@ -409,7 +409,7 @@ export default function p_BondAnal() {
         html('<strong>You:</strong> ');
         el('em', {}, () => {
           text(
-            "You're so fucking tight, I can barely fit inside! I'm gonna fuck this sweet teenage butt all fuckin' day! ",
+            "You're so fucking tight, I can barely fit inside! I'm gonna fuck this sweet young butt all fuckin' day! ",
           );
           if (s.masterage >= 40) {
             text("You like feeling an old man's cock inside your ass? I think you do!");
@@ -961,7 +961,7 @@ export default function p_BondAnal() {
     if (s.descroll2 === 3) {
       text('The girl moans out loud, caught in a swirl of lust and sexual arousal');
       if (s.body === 1) {
-        text(" that's a very uncommon state for a young teenager like ");
+        text(" that's a very uncommon state for a young woman like ");
         show(s.girlname, '$girlname');
       }
       text(

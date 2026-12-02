@@ -471,7 +471,7 @@ export default function p_ServiceText() {
           if (s.age >= 20) {
             text('herself');
           } else {
-            text('her little teenage body');
+            text('her little young body');
           }
           text(' down at the foot end of your bed, where she readies herself to perform her morning duties. ');
           if (t.girlid !== 5) {
@@ -1049,7 +1049,7 @@ export default function p_ServiceText() {
           if (s.descroll3 === 1) {
             text("Oh, yeah, work my cock. Perfect… You're so… perfect… ");
             if (t.call === 2 && s.age <= 19 && s.avIn_age <= 19) {
-              text("Feels so great havin' two teenage girls, parked over my groin like this… Mmmh…");
+              text("Feels so great havin' two beautiful women, parked over my groin like this… Mmmh…");
             }
           }
           text(' ');
@@ -1914,7 +1914,7 @@ export default function p_ServiceText() {
                   html(
                     " smiles at you but doesn’t seem to be in a hurry. She massages your ball-sack and let out a cascade of arouse-inducing breaths all over your groin, like she's preparing you for a sacred ritual. <br>" +
                       '<br>' +
-                      " It grows to an almost painful experience eventually, while still being overwhelmingly pleasant. You have to motion the girl to start if you're not gonna cum prematurely like a teenager that's just discovered the world of sexual pleasure. ",
+                      " It grows to an almost painful experience eventually, while still being overwhelmingly pleasant. You have to motion the girl to start if you're not gonna cum prematurely like a wuss that's just discovered the world of sexual pleasure. ",
                   );
                 }
                 text(' ');
@@ -2018,7 +2018,7 @@ export default function p_ServiceText() {
                     '<br>',
                 );
                 if (s.age <= 19 && s.avIn_age <= 19) {
-                  text('The two teenagers');
+                  text('The two young women');
                 } else {
                   text('The two girls');
                 }
@@ -2052,9 +2052,9 @@ export default function p_ServiceText() {
                       '<br>The ',
                   );
                   if (s.age <= 19 && s.avIn_age <= 19) {
-                    text('teenagers');
+                    text('young women');
                   } else {
-                    text('girls');
+                    text('women');
                   }
                   text(
                     ' are however constantly frowning and yelping as they explore and move deeper into the bitter crevasses of your manhood. Even the most resilient and devoted cocksucker would have trouble keeping her bodily reactions at bay in a situation like this. ',
@@ -2122,7 +2122,7 @@ export default function p_ServiceText() {
                 if (s.descroll2 === 1) {
                   if (s.age <= 19 && s.avIn_age <= 19) {
                     text(
-                      'The two teenagers, eager to either get their share of manhood or just finish this as quickly as possible, fail to synchronize their movements when diving down on your shaft. It takes almost a minute before they have satisfying rhythm; ',
+                      'The two young women, eager to either get their share of manhood or just finish this as quickly as possible, fail to synchronize their movements when diving down on your shaft. It takes almost a minute before they have satisfying rhythm; ',
                     );
                     show(s.girlname, '$girlname');
                     text(' munching at the top and ');
