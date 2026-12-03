@@ -20,7 +20,7 @@ import {
 } from '../../api';
 import { addhours, addmins } from '../../widgets';
 import { daysLeftOf, openOps, unreadCount } from '../../lib/spy-reports';
-import { arc as spyderArc } from '../../lib/spy-spyder';
+import { arc as spyderArc, trapStatus } from '../../lib/spy-spyder';
 
 export const meta = { name: 'Home', tags: ['gray', 'nobr'] };
 
@@ -559,8 +559,18 @@ export default function p_Home() {
                 if (unreadCount() > 0 || openOps().length || spyderArc()?.stage === 'hunt') {
                   html(' <strong>THE SPY NETWORK</strong><br>');
                   if (unreadCount() > 0) html(`<strong>New reports:</strong> ${unreadCount()}<br>`);
-                  if (spyderArc()?.stage === 'hunt')
-                    html('<strong>The Spyder:</strong> <span class="green">found, ready to be taken</span><br>');
+                  if (spyderArc()?.stage === 'hunt') {
+                    const trap = trapStatus(spyderArc());
+                    if (trap.state === 'waiting')
+                      html(
+                        `<strong>The Spyder:</strong> trap ready in ${trap.toReady} day${trap.toReady === 1 ? '' : 's'}<br>`,
+                      );
+                    else if (trap.state === 'ready')
+                      html(
+                        `<strong>The Spyder:</strong> <span class="${trap.left <= 1 ? 'red' : 'green'}">trap ready, ${trap.left} day${trap.left === 1 ? '' : 's'} left</span><br>`,
+                      );
+                    else html('<strong>The Spyder:</strong> <span class="green">found, ready to be taken</span><br>');
+                  }
                   for (const op of openOps()) {
                     const left = daysLeftOf(op);
                     html(

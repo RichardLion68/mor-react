@@ -1,9 +1,9 @@
 # Spyder playtest checklist
 
 The Spyder arc (design: `docs/design/spy-reports.md`, code: `src/story/lib/spy-spyder.ts`, pages `SpyderHunt` and `SpyderOutcome`) has only been run in a simulation, never hand-played.
-This checklist gets you to each stage quickly. Back up your save first (Save dialog, *Save to disk*).
+This checklist gets you to each stage quickly. Back up your save first (Save dialog, _Save to disk_).
 
-Press the backtick key in the game to open the dev panel; the snippets below are pasted into the browser console (F12). `__mor.S.v` is the game state.
+Press the backtick key in the game to open the dev panel; the snippets below are pasted into the browser console (F12). `__mor.S.`v` is the game state.
 
 ## 0. Setup shortcuts
 
@@ -12,10 +12,18 @@ Jump to the **hunt** stage (pick any motive: `republic`, `faction`, `broker`, `h
 ```js
 const v = __mor.S.v;
 v.spynet.arcs ??= {};
-v.spynet.arcs.spyder = { stage: 'hunt', started: v.days - 90, whispers: 4, clues: 5, motive: 'broker',
-  first: 'Seraphine', last: 'Voss', escapes: 0 };
+v.spynet.arcs.spyder = {
+  stage: 'hunt',
+  started: v.days - 90,
+  whispers: 4,
+  clues: 5,
+  motive: 'broker',
+  first: 'Seraphine',
+  last: 'Voss',
+  escapes: 0,
+};
 v.cash = 50000;
-v.spynet.intel.docks = 40;   // needed for the "Turn one of her couriers" plan
+v.spynet.intel.docks = 40; // needed for the "Turn one of her couriers" plan
 __mor.play('SpyNetwork');
 ```
 
@@ -45,8 +53,11 @@ Needs a Spy Chief and spies assigned. First whisper about 14 active days after t
 - [ ] The page shows her name and the motive text. Three plans are listed with costs.
 - [ ] **Bait** costs $1,500. **Courier** costs $3,000 and shows a red reason if no target has surveillance 30+. **Corner** is free.
 - [ ] With too little cash a plan shows "You need $X" and does not select.
-- [ ] Choosing a plan deducts the cash once, shows the plan's scene text and **Spring the trap** / **Think again**.
-- [ ] **Think again** clears the plan. (Known to check: cash is **not** refunded. Decide whether that is intended.)
+- [ ] Choosing a plan deducts the cash once and shows "Your people are setting it up. The trap will be ready in N days at (place)". There is no **Spring the trap** button yet, and no way to change or cancel the plan (no refund).
+- [ ] Setup times: Bait 2 days, Courier 3 days, Corner 1 day.
+- [ ] While waiting, the Spy Network "needs attention" entry, Home and the journal all say "trap ready in N days" (the entry button reads "See the trap").
+- [ ] When the ready day arrives (after Conclude Day), a **[operation]** report says the trap is ready and gives the place. The entries now say "trap ready, N days left" with a button **Go to the ambush**, and the plan's scene text shows on the left page of `SpyderHunt`.
+- [ ] You have 3 days after the ready day. The "days left" count goes red at 1.
 - [ ] Leaving the page and coming back keeps the chosen plan.
 
 ## 4. The fight
@@ -55,31 +66,34 @@ Start with **Bait** (2 guards, you have the initiative), then repeat with **Corn
 
 - [ ] **Spring the trap** opens the combat screen with the intro text "The trap closes..." and the correct number of **HER BODYGUARD** enemies plus **THE SPYDER**.
 - [ ] With the initiative you act first; with Corner they do.
-- [ ] Guards use rifles; the Spyder uses a pistol. Health: guards 80, Spyder 110. Does the difficulty feel right for your party? (Note it.)
+- [ ] Enemy strength follows your Total Power Value (shown on the household control screen): power under 50 = rifle guards with 80 health; 50-149 automatic rifles, 110; 150-499 heavy rifles, 170; 500-999 heavy rifles with duraplate, 210; 1000-2499 plasma, 260; 2500+ plasma with wega armour, 300. The Spyder scales alongside. Does the difficulty feel right at your power? (Note it, with your power value.) The table is `HUNT_BANDS` in `src/story/lib/spy-spyder.ts`.
 - [ ] The Spyder only counts as beaten when **she** is down or captured, not just the guards.
 - [ ] Winning ends on the `SpyderOutcome` page (not the usual travel or home screen).
 - [ ] The combat gives loot of 800.
 
-## 5. Losing or walking away
+## 5. Losing, walking away, or being too late
+
+Also test **missing the window**: choose a plan, then end days until more than 3 days after the ready day without springing it.
+- [ ] A note says you did not reach the trap in time; stage returns to `nuisance`, plan cleared, clues -2, `escapes` +1, pressure +1. The plan's cost is lost.
 
 Run the fight again (reset to hunt) and lose, or flee.
 
 - [ ] After the next day passes: a note "The Spyder slipped away from your trap" appears.
 - [ ] Stage returns to `nuisance`, clues drop by 2 (never below 2), pressure +1, `escapes` +1, `hunting` false.
-- [ ] You can get back to `hunt` by earning more clues, and **Think again** and the plans work again.
+- [ ] You can get back to `hunt` by earning more clues, and the plans work again.
 - [ ] If you open `SpyderOutcome` directly without winning it says "The trap is not sprung, or she got away".
 
 ## 6. The outcome (`SpyderOutcome`)
 
 Test each motive. The choices are:
 
-| Motive | Extra choice | Expected |
-|---|---|---|
-| any | **Keep her** | opens `RoamAdd` for `av57` (see step 7) |
-| republic | Hand her to the Republic | standing +6 with the Republic, Influence +8 |
-| faction | Ransom her to her paymaster | +$18,000, standing +5 with that faction |
-| broker | Trade her freedom for her network | surveillance +25 on every target, +$5,000, knowledge flag `spyder_network` |
-| house | Let her go, on terms | Influence +6, knowledge flag `spyder_house` |
+| Motive   | Extra choice                      | Expected                                                                   |
+| -------- | --------------------------------- | -------------------------------------------------------------------------- |
+| any      | **Keep her**                      | opens `RoamAdd` for `av57` (see step 7)                                    |
+| republic | Hand her to the Republic          | standing +6 with the Republic, Influence +8                                |
+| faction  | Ransom her to her paymaster       | +$18,000, standing +5 with that faction                                    |
+| broker   | Trade her freedom for her network | surveillance +25 on every target, +$5,000, knowledge flag `spyder_network` |
+| house    | Let her go, on terms              | Influence +6, knowledge flag `spyder_house`                                |
 
 - [ ] The result message shows after the choice, with the effects listed in brackets, and a **Continue** back to Spy Network.
 - [ ] Rival pressure resets to 0 and the stage is `captured`.

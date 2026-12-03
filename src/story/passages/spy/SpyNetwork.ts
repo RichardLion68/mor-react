@@ -19,7 +19,7 @@ import {
   type Target,
   type UpgradeKey,
 } from '../../lib/spy';
-import { arc as spyderArc } from '../../lib/spy-spyder';
+import { arc as spyderArc, trapStatus } from '../../lib/spy-spyder';
 import { TYPE_LABEL, clearUnread, daysLeftOf, openOps, type FeedEntry } from '../../lib/spy-reports';
 
 export const meta = { name: 'SpyNetwork', tags: ['gray', 'no-transition'] };
@@ -220,10 +220,24 @@ export default function p_SpyNetwork() {
                 }
                 if (hunt) {
                   el('div', { class: 'padd10left tex12px', style: 'margin-bottom:8px' }, () => {
+                    const trap = trapStatus(sa);
+                    const what =
+                      trap.state === 'waiting'
+                        ? `trap ready in ${trap.toReady} day${trap.toReady === 1 ? '' : 's'}`
+                        : trap.state === 'ready'
+                          ? `trap ready, ${trap.left} day${trap.left === 1 ? '' : 's'} left`
+                          : 'your spies have found her';
                     html(
-                      '<span style="color:#8a5a00;font-weight:bold">[operation]</span> <strong>The Spyder</strong> &nbsp;<em>your spies have found her</em><br>',
+                      `<span style="color:#8a5a00;font-weight:bold">[operation]</span> <strong>The Spyder</strong> &nbsp;<em>${what}</em><br>`,
                     );
-                    link('Plan the counter-ambush', 'SpyderHunt');
+                    link(
+                      trap.state === 'ready'
+                        ? 'Go to the ambush'
+                        : trap.state === 'waiting'
+                          ? 'See the trap'
+                          : 'Plan the counter-ambush',
+                      'SpyderHunt',
+                    );
                   });
                 }
                 for (const op of ops) {

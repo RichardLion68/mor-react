@@ -1,13 +1,14 @@
 // Finding and trapping the Spyder: what you know, how to prepare the counter-ambush, and the button that starts the fight.
 // Rules and texts: src/story/lib/spy-spyder.ts. The fight itself is the travel-ambush combat (see RaanaTravelAmbushEn).
 import { el, html, link, s } from '../../api';
-import { PLANS, arc, chooseHuntPlan, motiveOf, startHuntCombat } from '../../lib/spy-spyder';
+import { PLANS, arc, chooseHuntPlan, motiveOf, startHuntCombat, trapStatus } from '../../lib/spy-spyder';
 
 export const meta = { name: 'SpyderHunt', tags: ['gray', 'no-transition'] };
 
 export default function p_SpyderHunt() {
   const a = arc();
   const plan = PLANS.find((p) => p.id === a?.plan);
+  const trap = trapStatus(a);
   el('div', { id: 'borderwrapeco' }, () => {
     el('div', { id: 'wrapper' }, () => {
       el('div', { class: 'row' }, () => {
@@ -25,7 +26,8 @@ export default function p_SpyderHunt() {
                 'She is not a fighter, but she is cleverer than anyone you have met, very beautiful, and will talk her way out of anything if you let her speak. ' +
                 'She will not be where you expect her, so you must choose how to take her.<br><br>',
             );
-            if (plan) html(`<em>${plan.scene}</em><br><br>`);
+            // the scene is told when the trap is actually sprung, not while it is being set up
+            if (plan && trap.state === 'ready') html(`<em>${plan.scene}</em><br><br>`);
           });
         });
         // right page: the plan
@@ -41,13 +43,22 @@ export default function p_SpyderHunt() {
             if (!a || a.stage !== 'hunt') return;
             if (plan) {
               html(`<strong>${plan.label}</strong><br><span class="tex12px"><em>${plan.note}</em></span><br><br>`);
-              link('Spring the trap', 'CombatRoom', () => {
-                startHuntCombat();
-              });
-              html('<br><br>');
-              link('Think again', 'SpyderHunt', () => {
-                a.plan = undefined;
-              });
+              if (trap.state === 'waiting') {
+                html(
+                  `<strong>Your people are setting it up.</strong><br>The trap will be ready in ` +
+                    `<strong>${trap.toReady} day${trap.toReady === 1 ? '' : 's'}</strong> at ${plan.place}.<br><br>` +
+                    'You will be told when it is ready. Come back to this page, or use the entry in your journal or on the spy network, to spring it.<br><br>' +
+                    '<span class="tex12px"><em>The plan is paid for and cannot be changed.</em></span>',
+                );
+              } else {
+                html(
+                  `The trap is ready at ${plan.place}.<br>` +
+                    `<span class="${trap.left <= 1 ? 'red' : ''}"><strong>${trap.left} day${trap.left === 1 ? '' : 's'}</strong> left before she moves on.</span><br><br>`,
+                );
+                link('Spring the trap', 'CombatRoom', () => {
+                  startHuntCombat();
+                });
+              }
               return;
             }
             for (const p of PLANS) {

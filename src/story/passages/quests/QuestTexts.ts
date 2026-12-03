@@ -19,7 +19,7 @@ import {
 } from '../../api';
 import { net } from '../../lib/spy';
 import { daysLeftOf, findOp, opActions } from '../../lib/spy-reports';
-import { arc as spyderArc, motiveOf } from '../../lib/spy-spyder';
+import { arc as spyderArc, motiveOf, trapStatus } from '../../lib/spy-spyder';
 
 export const meta = { name: 'QuestTexts', tags: ['nobr'] };
 
@@ -34,11 +34,28 @@ export default function p_QuestTexts() {
         html(
           `<strong>THE SPYDER</strong><br><br><strong>${a.first} ${a.last}</strong>, called the Spyder.<br><br>${motiveOf(a).reveal(a)}<br><br>`,
         );
-        html('Your spies have enough to find her. Choose how to take her; she will fight, and she will talk.');
+        const trap = trapStatus(a);
+        if (trap.state === 'waiting')
+          html(
+            `The trap is being set up at ${trap.plan?.place}. It will be ready in ${trap.toReady} day${trap.toReady === 1 ? '' : 's'}.`,
+          );
+        else if (trap.state === 'ready')
+          html(
+            `The trap is ready at ${trap.plan?.place}. You have ${trap.left} day${trap.left === 1 ? '' : 's'} to spring it before she moves on.`,
+          );
+        else html('Your spies have enough to find her. Choose how to take her; she will fight, and she will talk.');
       });
-      link('Plan the counter-ambush', 'SpyderHunt', () => {
-        closeDialog();
-      });
+      link(
+        trapStatus(a).state === 'ready'
+          ? 'Go to the ambush'
+          : trapStatus(a).state === 'waiting'
+            ? 'See the trap'
+            : 'Plan the counter-ambush',
+        'SpyderHunt',
+        () => {
+          closeDialog();
+        },
+      );
     }
   }
   if (s.tutorial === 17001) {
