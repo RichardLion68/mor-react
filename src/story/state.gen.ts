@@ -3332,6 +3332,10 @@ export interface State {
   ownrings?: any;
   ownrobe?: any;
   ownrope?: any;
+  ropeget?: any;
+  stimget?: any;
+  ointmentget?: any;
+  tendprice?: any;
   ownrosita?: any;
   ownrrc?: any;
   ownrrcnote?: any;

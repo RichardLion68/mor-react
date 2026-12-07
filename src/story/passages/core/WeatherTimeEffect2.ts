@@ -16,6 +16,7 @@ import {
   text,
   values,
 } from '../../api';
+import { autoBuySupplies } from '../../lib/autobuy';
 import { spyDaily } from '../../lib/spy';
 import { adddays, addmins } from '../../widgets';
 
@@ -330,6 +331,7 @@ export default function p_WeatherTimeEffect2() {
       }
       text(' ');
       include('OtherStuff');
+      autoBuySupplies(); // ropes, tendstims and ointment (lib/autobuy.ts), after the day's food
       text('  ');
       include('Todays');
       text('   ');

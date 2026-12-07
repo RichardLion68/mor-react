@@ -1,4 +1,11 @@
 // Migrated from Twine passage "HouseControl".
+// This passage displays the House Control menu for managing household food, luxuries, and settings.
+// Key functionality:
+// - s.action === 1: Food management including Auto Buy Rations
+// - s.action === 2: Household statistics and costs
+// - s.action === 5: City investments overview
+// - s.action === 6: Palace rating
+// - s.action === 7: Power/influence management
 import {
   action,
   el,
@@ -26,6 +33,12 @@ export default function p_HouseControl() {
     el('div', { class: 'row' }, () => {
       el('div', { class: 'vendorleft' }, () => {
         el('div', { class: 'signvendor' }, () => {
+          // Auto Buy Rations Action
+          // Toggles the auto-buy rations feature on/off
+          // When clicked, shows Yes/No prompt to enable/disable auto-purchasing rations
+          // s.foodget = 0: Auto buy disabled (default)
+          // s.foodget = 1: Auto buy enabled
+          // s.foodgw: Food warning flag (set when enabling, deleted after note is shown)
           action('auto buy rations', () => {
             text(' ');
             s.tutorial = 291;
@@ -36,21 +49,23 @@ export default function p_HouseControl() {
         });
         el('div', { class: 'ulsmall' }, () => {
           if (s.foodget !== 0) {
+            // Show "No" link if auto-buy is currently enabled
             link('No', 'EcoList', () => {
-              s.foodget = 0;
-              s.lastfood = 0;
+              s.foodget = 0; // Disable auto-buy
+              s.lastfood = 0; // Reset last food cost tracking
             });
           } else {
-            html('<p class="ulsmallselect">No</p>');
+            html('<p class="ulsmallselect">No</p>'); // Show disabled state
           }
           html('<div class="tex7px"><br></div>');
           if (s.foodget !== 1) {
+            // Show "Yes" link if auto-buy is currently disabled
             link('Yes', 'EcoList', () => {
-              s.foodget = 1;
-              s.foodgw = true;
+              s.foodget = 1; // Enable auto-buy rations
+              s.foodgw = true; // Set food warning flag
             });
           } else {
-            html('<p class="ulsmallselect">Yes</p>');
+            html('<p class="ulsmallselect">Yes</p>'); // Show enabled state
           }
         });
         if (s.foodgw === true) {
@@ -234,6 +249,7 @@ export default function p_HouseControl() {
               }
               show(t.finc2, '_finc2');
               html('/day<br><div class="tex12px"><strong><em>(Auto buy rations enabled)</em></strong></div>');
+              // Displayed when s.foodget >= 1, indicating auto-buy rations is active
             }
           });
           html('<br><br><br><br>');
@@ -308,6 +324,28 @@ export default function p_HouseControl() {
               text(')');
             });
           }
+        });
+        // Auto buy for supplies (lib/autobuy.ts, run at day end): s.ropeget / s.stimget / s.ointmentget = 1 when on
+        html('<br><div class="signvendor">auto buy supplies</div>');
+        el('div', { class: 'ulsmall' }, () => {
+          const toggle = (label: string, key: 'ropeget' | 'stimget' | 'ointmentget') => {
+            html(`<div class="tex12px"><strong>${label}</strong></div>`);
+            if (s[key] === 1) html('<p class="ulsmallselect">On</p>');
+            else
+              link('On', 'EcoList', () => {
+                s[key] = 1;
+              });
+            html('<div class="tex7px"><br></div>');
+            if (s[key] !== 1) html('<p class="ulsmallselect">Off</p>');
+            else
+              link('Off', 'EcoList', () => {
+                s[key] = 0;
+              });
+            html('<div class="tex7px"><br></div>');
+          };
+          toggle('Ropes (to 50)', 'ropeget');
+          toggle('Tendstims (to 20)', 'stimget');
+          toggle('Ointment (to 100)', 'ointmentget');
         });
       });
     });
