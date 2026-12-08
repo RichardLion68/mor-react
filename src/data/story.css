@@ -1,11 +1,13 @@
 
 @font-face{
+    font-display: swap;
     font-family: Future;  
     src: url("Fonts/Sunflower-Light.ttf");
      /* src: url("Sunflower-Light.ttf");*/
 }
 
 @font-face{
+    font-display: swap;
     font-family: Acme;  
     src: url("Fonts/Acme.ttf");
     /*src: url("Acme.ttf");*/
@@ -13,32 +15,37 @@
 
 
 @font-face{
+    font-display: swap;
     font-family: Constantia;  
     src: url("Fonts/Constantia.ttf");
 }
 
 @font-face{
+    font-display: swap;
     font-family: Write;  
     src: url("Fonts/write.ttf");
     /*src: url("write.ttf");*/
 }
 
 @font-face{
+    font-display: swap;
     font-family: Lora;  
     src: url("Fonts/Lora.ttf");
 }
 
 @font-face{
+    font-display: swap;
     font-family: Computer;  
     src: url("Fonts/Zig.ttf");
 }
 
 @font-face{
+    font-display: swap;
     font-family: Write2;  
     src: url("Fonts/write2.ttf");
 }
 
-@import url(http://fonts.googleapis.com/css?family=Sunflower:300);
+/* (a Google Fonts @import for Sunflower was removed: the same font is bundled locally as 'Future', and the app must run offline) */
 
 
 .implantholder {
@@ -989,7 +996,7 @@ left: 230px;
 
 
 .written2{
-     font-family: Write2;
+     font-family: Write2, "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
 }
 
 
@@ -1417,7 +1424,7 @@ position: absolute;
   top: 420px;
   right: 86px;
   color: white;
-  font-family: Future;
+  font-family: Future, "Trebuchet MS", Verdana, sans-serif;
  font-size: 17px;
   font-weight: bold;
 }
@@ -1462,7 +1469,7 @@ position: absolute;
   width: 80px;
     text-align: center;
   background-color: transparent;
-  font-family: 'Constantia', sans-serif;
+  font-family: 'Constantia', Georgia, "Times New Roman", serif;
 color: #651A1A;
   font-weight: bold;
     letter-spacing: 1px;
@@ -1553,7 +1560,7 @@ p.ulexsmallused{
   width: 30px;
     text-align: center;
   background-color: transparent;
-  font-family: 'Constantia', sans-serif;
+  font-family: 'Constantia', Georgia, "Times New Roman", serif;
 color: #651A1A;
   font-weight: bold;
     letter-spacing: 1px;
@@ -1795,7 +1802,7 @@ text-decoration: none;
  position: absolute;
   top: 227px;
   right: 255px;
-    font-family: Future;
+    font-family: Future, "Trebuchet MS", Verdana, sans-serif;
  font-size: 17px;
   font-weight: bold;
 
@@ -1996,7 +2003,7 @@ margin: auto 0;
   bottom: 46px;
  margin: 0 auto;
   text-align: center;
-  font-family: Future;
+  font-family: Future, "Trebuchet MS", Verdana, sans-serif;
   font-size: 12px;
   color: white;
   z-index: 10;
@@ -2065,7 +2072,7 @@ margin-top: 0em;
  margin: 0;
  width: auto;
  max-height: 750px;
- font-family: Lora, serif;
+ font-family: Lora, Georgia, "Times New Roman", serif;
  font-size: 16px;
 }
 
@@ -2084,7 +2091,7 @@ opacity: 1;
   }
 
 #passages{
-  font-family: Lora, serif;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 15px;
   color: black;
 }
@@ -2334,13 +2341,13 @@ font-size: 14px;
   width:346px;
   font-size: 19px;
   text-align: center;
-  font-family: 'Future', sans-serif;
+  font-family: 'Future', "Trebuchet MS", Verdana, sans-serif;
   font-weight: bold;
 }
 
 .alt2b{
    width:345.5px;
-  font-family: 'Future', sans-serif;
+  font-family: 'Future', "Trebuchet MS", Verdana, sans-serif;
   font-size: 19px;
   text-align: center;
 
@@ -2348,7 +2355,7 @@ font-size: 14px;
 .alt3b{
   width:160px;
   text-align: center;
-  font-family: 'Future', sans-serif;
+  font-family: 'Future', "Trebuchet MS", Verdana, sans-serif;
   font-size: 19px;
   border-right: solid #5b0d00 2px;
 
@@ -2356,14 +2363,14 @@ font-size: 14px;
 .alt4b{
   width:160px;
   text-align: center;
-  font-family: 'Future', sans-serif;
+  font-family: 'Future', "Trebuchet MS", Verdana, sans-serif;
   font-size: 19px;
 
 }
 .alt5b{
   width:100px;
   text-align: center;
-  font-family: 'Future', sans-serif;
+  font-family: 'Future', "Trebuchet MS", Verdana, sans-serif;
   font-size: 19px;
 }
 
@@ -2580,7 +2587,7 @@ height:830px;
   display: block;
   width: 180px;
     text-align: center;
-  font-family: 'Constantia', sans-serif;
+  font-family: 'Constantia', Georgia, "Times New Roman", serif;
 color: white;
   font-weight: bold;
     letter-spacing: 1px;
@@ -2602,7 +2609,7 @@ text-decoration: none;
 border-radius: 4px;
 }
 .biglink{
-  font-family: Future;
+  font-family: Future, "Trebuchet MS", Verdana, sans-serif;
   font-size: 16px;
 }
 
@@ -2615,14 +2622,14 @@ border-radius: 4px;
 }
 
 .logo{
-   font-family: 'Acme', sans-serif;
+   font-family: 'Acme', Impact, "Arial Black", sans-serif;
   font-size: 70px;
   color: #651A1A;
     margin: 0 auto;
 }
 
 .studio{
-   font-family: 'Acme', sans-serif;
+   font-family: 'Acme', Impact, "Arial Black", sans-serif;
   font-size: 30px;
     margin: 0 auto;
   text-align: center;
@@ -2690,7 +2697,7 @@ margin: 0 auto;
     padding-left: 5px;
     vertical-align: bottom;
     height: 155px;
-      font-family: Future;  
+      font-family: Future, "Trebuchet MS", Verdana, sans-serif;  
   border: 4px gray ridge;
        /* border-radius: 8px;*/
   background-color: rgba(114, 0, 0, 0.2);
@@ -2933,7 +2940,7 @@ font-size: 14px;
     padding: 10px;
 font-size: 14px;
  text-align: center;
- font-family: 'Future', sans-serif;
+ font-family: 'Future', "Trebuchet MS", Verdana, sans-serif;
 
 }
 
@@ -3029,7 +3036,7 @@ margin: auto;
 font-size: 14px;
  text-align: center;
   display: inline-block;
- font-family: 'Future', sans-serif;
+ font-family: 'Future', "Trebuchet MS", Verdana, sans-serif;
   /*margin: auto;*/
 }
 
@@ -3340,7 +3347,7 @@ position: absolute;
 }
 
 .stattext{
-    font-family: 'Future', sans-serif;
+    font-family: 'Future', "Trebuchet MS", Verdana, sans-serif;
   font-size:20px;
 }
 
@@ -4916,7 +4923,7 @@ a:hover{
 }
 
 .future{
-   font-family: 'Future', sans-serif;
+   font-family: 'Future', "Trebuchet MS", Verdana, sans-serif;
 }
 .righttex{
  text-align: right; 
@@ -4929,7 +4936,7 @@ a:hover{
 .bigtex{
  font-size: 18px; 
   font-weight: 900;
-   font-family: 'Future', sans-serif;
+   font-family: 'Future', "Trebuchet MS", Verdana, sans-serif;
   color: black;
 }
 
@@ -4992,7 +4999,7 @@ a:hover{
 }
 
 .computer{
- font-family: Computer; 
+ font-family: Computer, "Courier New", Courier, monospace; 
 }
 
 .padd30side{
@@ -5258,7 +5265,7 @@ color: aqua;
   width: 165px;
     text-align: center;
   background-color: rgba(114, 0, 0, 0.1);
-  font-family: 'Constantia', sans-serif;
+  font-family: 'Constantia', Georgia, "Times New Roman", serif;
 color: #651A1A;
   font-weight: bold;
     letter-spacing: 1px;
@@ -5285,7 +5292,7 @@ text-decoration: none;
   width: 165px;
     text-align: center;
  background-color: rgba(114, 0, 0, 0.1);
-  font-family: 'Constantia', sans-serif;
+  font-family: 'Constantia', Georgia, "Times New Roman", serif;
 color: #651A1A;
   font-weight: bold;
     letter-spacing: 1px;
@@ -5311,7 +5318,7 @@ text-decoration: none;
   width: 163px;
     text-align: center;
   background-color: rgba(114, 0, 0, 0.1);
-  font-family: 'Constantia', sans-serif;
+  font-family: 'Constantia', Georgia, "Times New Roman", serif;
 color: #651A1A;
   font-weight: bold;
     letter-spacing: 1px;
@@ -5340,7 +5347,7 @@ p.usedpass{
   width: 160px;
     text-align: center;
   background-color: transparent;
-  font-family: 'Constantia', sans-serif;
+  font-family: 'Constantia', Georgia, "Times New Roman", serif;
 color: #651A1A;
     letter-spacing: 1px;
 text-decoration: none;
@@ -5369,7 +5376,7 @@ text-decoration: none;
   width: 130px;
     text-align: center;
   background-color: rgba(114, 0, 0, 0.1);
-  font-family: 'Constantia', sans-serif;
+  font-family: 'Constantia', Georgia, "Times New Roman", serif;
 color: #651A1A;
   font-weight: bold;
     letter-spacing: 1px;
@@ -5394,7 +5401,7 @@ text-decoration: none;
   width: 130px;
     text-align: center;
   background-color: transparent;
-  font-family: 'Constantia', sans-serif;
+  font-family: 'Constantia', Georgia, "Times New Roman", serif;
 color: #651A1A;
   font-weight: bold;
     letter-spacing: 1px;
@@ -5413,7 +5420,7 @@ text-decoration: none;
   display: block;
   width: 130px;
     text-align: center;
-  font-family: 'Constantia', sans-serif;
+  font-family: 'Constantia', Georgia, "Times New Roman", serif;
 color: white;
   font-weight: bold;
     letter-spacing: 1px;
@@ -5432,7 +5439,7 @@ text-decoration: none;
   width: 130px;
     text-align: center;
   background-color: transparent;
-  font-family: 'Constantia', sans-serif;
+  font-family: 'Constantia', Georgia, "Times New Roman", serif;
 color: #651A1A;
   font-weight: bold;
     letter-spacing: 1px;
@@ -5465,7 +5472,7 @@ text-decoration: none;
   width: 160px;
     text-align: center;
   background-color: rgba(114, 0, 0, 0.1);
-  font-family: 'Constantia', sans-serif;
+  font-family: 'Constantia', Georgia, "Times New Roman", serif;
 color: #651A1A;
   font-weight: bold;
     letter-spacing: 1px;
@@ -5492,7 +5499,7 @@ text-decoration: none;
    display: block;
     /*text-align: center;*/
   background-color: rgba(114, 0, 0, 0.1);
-  font-family: 'Constantia', sans-serif;
+  font-family: 'Constantia', Georgia, "Times New Roman", serif;
 color: #651A1A;
   font-weight: bold;
     letter-spacing: 1px;
@@ -5520,7 +5527,7 @@ text-decoration: none;
   width: 155px;
     text-align: center;
   background-color: transparent;
-  font-family: 'Constantia', sans-serif;
+  font-family: 'Constantia', Georgia, "Times New Roman", serif;
 color: #651A1A;
   font-weight: bold;
     letter-spacing: 1px;
@@ -5541,7 +5548,7 @@ text-decoration: none;
   align:center;
   width: 155px;
     text-align: center;
-  font-family: 'Constantia', sans-serif;
+  font-family: 'Constantia', Georgia, "Times New Roman", serif;
 color: white;
   font-weight: bold;
     letter-spacing: 1px;
@@ -5561,7 +5568,7 @@ text-decoration: none;
    display: block;
     /*text-align: center;*/
   background-color: rgba(114, 0, 0, 0.1);
-  font-family: 'Constantia', sans-serif;
+  font-family: 'Constantia', Georgia, "Times New Roman", serif;
 color: #651A1A;
   font-weight: bold;
     letter-spacing: 1px;
@@ -5583,7 +5590,7 @@ text-decoration: none;
    display: block;
     /*text-align: center;*/
   background-color: rgba(114, 0, 0, 0.1);
-  font-family: 'Constantia', sans-serif;
+  font-family: 'Constantia', Georgia, "Times New Roman", serif;
 color: white;
   font-weight: bold;
     letter-spacing: 1px;
@@ -5614,7 +5621,7 @@ text-decoration: none;
   width: 160px;
     text-align: center;
   background-color: rgba(114, 0, 0, 0.1);
-  font-family: 'Constantia', sans-serif;
+  font-family: 'Constantia', Georgia, "Times New Roman", serif;
 color: #651A1A;
   font-weight: bold;
     letter-spacing: 1px;
@@ -5635,7 +5642,7 @@ text-decoration: none;
   width: 160px;
     text-align: center;
   background-color: rgba(114, 0, 0, 0.1);
-  font-family: 'Constantia', sans-serif;
+  font-family: 'Constantia', Georgia, "Times New Roman", serif;
 color: #651A1A;
   font-weight: bold;
     letter-spacing: 1px;
@@ -5727,7 +5734,7 @@ background-size:cover;
 
 
 .written{
-     font-family: Write;
+     font-family: Write, "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
 }
 
 
@@ -6018,7 +6025,7 @@ margin: 2px auto;
    height: 23px;
     text-align: center;
   background-color: transparent;
-  font-family: 'Constantia', sans-serif;
+  font-family: 'Constantia', Georgia, "Times New Roman", serif;
 color: #651A1A;
   font-weight: bold;
     letter-spacing: 1px;
@@ -6038,7 +6045,7 @@ text-decoration: none;
   width: 161px;
     text-align: center;
   background-color: rgba(114, 0, 0, 0.1);
-  font-family: 'Constantia', sans-serif;
+  font-family: 'Constantia', Georgia, "Times New Roman", serif;
 color: #651A1A;
   font-weight: bold;
     letter-spacing: 1px;
@@ -6273,7 +6280,7 @@ background-size:445px 600px;
  
  width:68px;
   font-size: 65px;
-  font-family: Future;
+  font-family: Future, "Trebuchet MS", Verdana, sans-serif;
   text-align: center;
   height:68px;
   text-decoration: none;
@@ -6550,7 +6557,7 @@ meter.willmeter::-webkit-meter-bar{
   width: 160px;
     text-align: center;
   background-color: rgba(114, 0, 0, 0.1);
-  font-family: 'Constantia', sans-serif;
+  font-family: 'Constantia', Georgia, "Times New Roman", serif;
 color: #651A1A;
   font-weight: bold;
     letter-spacing: 1px;
@@ -6579,7 +6586,7 @@ text-decoration: none;
  position: absolute;
   top: 5px;
   font-size: 15px;
-  font-family: Acme;
+  font-family: Acme, Impact, "Arial Black", sans-serif;
   color: white;
 text-align: center;
   text-decoration: none;
@@ -6694,7 +6701,7 @@ position: absolute;
 position: absolute;
   top: 10px;
   right: 686px;
-  font-family: Future;
+  font-family: Future, "Trebuchet MS", Verdana, sans-serif;
  font-size: 17px;
   font-weight: bold;
 }
@@ -6777,7 +6784,7 @@ p.usedpassfull{
   width: 160px;
    background-color: #651A1A;
     text-align: center;
-  font-family: 'Constantia', sans-serif;
+  font-family: 'Constantia', Georgia, "Times New Roman", serif;
 color: white;
     letter-spacing: 1px;
 text-decoration: none;
@@ -6792,7 +6799,7 @@ text-decoration: none;
 
 
 .constant{
-     font-family: Constantia;  
+     font-family: Constantia, Georgia, "Times New Roman", serif;  
  
 }
 
@@ -6864,7 +6871,7 @@ text-decoration: none;
 
 
 #ui-dialog-body.restart{
-   font-family: Lora, serif;
+   font-family: Lora, Georgia, "Times New Roman", serif;
   color: black;
   border: solid 3px #5b0d00;
   background-image: url('Pics/whiteback.jpg');
@@ -6881,7 +6888,7 @@ width: 400px;
 
 
 #ui-dialog-body.saves{
-   font-family: Future, serif;
+   font-family: Future, "Trebuchet MS", Verdana, sans-serif;
   font-size: 17px;
   color: black;
   border: solid 3px #5b0d00;
@@ -6898,7 +6905,7 @@ text-align: center;
 
 
 #ui-dialog-titlebar{
-     font-family: Lora, serif;
+     font-family: Lora, Georgia, "Times New Roman", serif;
   padding-left: 60px;
 
 }
@@ -7033,7 +7040,7 @@ position: relative;
  width: 580px;
   height: 500px;
   padding: 10px;
-  font-family: Write;
+  font-family: Write, "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
   font-weight: bold;
   font-size: 16px;
    background-image:url('Pics/letter.jpg');
@@ -7125,7 +7132,7 @@ position: relative;
 position: absolute;
   top: 157px;
   left: 266px;
-  font-family: Future;
+  font-family: Future, "Trebuchet MS", Verdana, sans-serif;
  font-size: 17px;
   font-weight: bold;
 }
@@ -7750,7 +7757,7 @@ meter.traitmeter::-webkit-meter-bar{
  position: absolute; 
   top: 150px;
   left: 80px;
-    font-family: Future;
+    font-family: Future, "Trebuchet MS", Verdana, sans-serif;
  font-size: 17px;
   font-weight: bold;
 
@@ -7764,7 +7771,7 @@ meter.traitmeter::-webkit-meter-bar{
 
 .stimcount{
  position: absolute; 
-  font-family: Future;
+  font-family: Future, "Trebuchet MS", Verdana, sans-serif;
   font-size: 12px;
   left: 16px;
   z-index: 4;
@@ -8496,7 +8503,7 @@ padding-top: 5px;
 
 .slavecount{
  position: absolute; 
-  font-family: Future;
+  font-family: Future, "Trebuchet MS", Verdana, sans-serif;
   font-size: 12px;
   left: 47px;
   bottom: 11px;
@@ -9007,7 +9014,7 @@ background-repeat:no-repeat;
   width: 30px;
     text-align: center;
   background-color: rgba(114, 0, 0, 0.1);
-  font-family: 'Constantia', sans-serif;
+  font-family: 'Constantia', Georgia, "Times New Roman", serif;
 color: #651A1A;
   font-weight: bold;
     letter-spacing: 1px;
@@ -9032,7 +9039,7 @@ text-decoration: none;
   display: block;
   width: 30px;
     text-align: center;
-  font-family: 'Constantia', sans-serif;
+  font-family: 'Constantia', Georgia, "Times New Roman", serif;
 color: white;
   font-weight: bold;
     letter-spacing: 1px;
@@ -9209,7 +9216,7 @@ background-repeat:no-repeat;
   width: 80px;
     text-align: center;
   background-color: rgba(114, 0, 0, 0.1);
-  font-family: 'Constantia', sans-serif;
+  font-family: 'Constantia', Georgia, "Times New Roman", serif;
 color: #651A1A;
   font-weight: bold;
     letter-spacing: 1px;
@@ -9234,7 +9241,7 @@ text-decoration: none;
   display: block;
   width: 80px;
     text-align: center;
-  font-family: 'Constantia', sans-serif;
+  font-family: 'Constantia', Georgia, "Times New Roman", serif;
 color: white;
   font-weight: bold;
     letter-spacing: 1px;
@@ -9390,7 +9397,7 @@ background-color:rgba(64, 0, 10, 0.1);
 
 
 .journalmaintextlink{
-       font-family: Write;
+       font-family: Write, "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
        text-transform: uppercase;
   text-align: center; 
   font-weight: bold;
@@ -9405,7 +9412,7 @@ text-decoration: none;
 }
 
 .journalmaintext{
-       font-family: Write;
+       font-family: Write, "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
        text-transform: uppercase;
     text-align: center; 
   font-weight: bold;
@@ -9424,7 +9431,7 @@ text-decoration: none;
 }
 
 .journalbacklink{
-         font-family: Write;
+         font-family: Write, "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
        text-transform: uppercase;
     font-weight: bold;
   position: absolute;
@@ -9438,7 +9445,7 @@ text-decoration: none;
 
 
 .journalback{
-         font-family: Write;
+         font-family: Write, "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
        text-transform: uppercase;
     font-weight: bold;
   position: absolute;
@@ -9466,7 +9473,7 @@ text-decoration: none;
 
 
 #chwrapper{
-     font-family: Future, serif;
+     font-family: Future, "Trebuchet MS", Verdana, sans-serif;
  font-size: 15px;
 border: solid 9px #5b0d00;
 background-image:url('Pics/background.jpg');

@@ -42,6 +42,13 @@ Press <kbd>`</kbd> (backtick) in the game for the dev panel: jump to any passage
 `window.__mor` exposes `{ S, runtime, passages, play, importSaveText, exportSaveText }` in the browser console
 (`S.v` = `$vars`, `S.t` = `_temps`).
 
+## Offline use
+
+The app needs no internet once `npm install` has been run: nothing is loaded from a CDN, Google Fonts or any other host
+(only the Discord / wiki / SubscribeStar links on the lobby page need a connection, and only when clicked).
+Fonts load from `public/Fonts`; if a font file is ever missing, `story.css` falls back to system fonts (Georgia, Trebuchet MS, Segoe Print / Comic Sans, Courier) so the game stays readable.
+`story.css` was edited for this (a Google Fonts `@import` removed, fallback stacks added); re-running `tools/extract.mjs` would overwrite those edits.
+
 ## Status
 
 **Phase 2** (done): all 673 passages and the date/time widgets were converted from SugarCube markup into readable, formatted TypeScript
