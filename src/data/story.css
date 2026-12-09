@@ -9935,3 +9935,13 @@ body:has(.raana-lara-gameover-v16118) { overflow:hidden; }
 
 /* injected by the page: raana-help-v170 */
 .raana-help-v170{display:inline-block;vertical-align:middle}.raana-help-v170 img{width:18px!important;height:18px!important;object-fit:contain}
+
+/* Spy network pictures (src/story/lib/spy-art.ts): a thumbnail beside a report; hover shows the full picture centred on screen */
+.spythumb{ position: relative; flex: none; margin-right: 10px; cursor: zoom-in; }
+.spythumb .spysmall{ display: block; width: 72px; height: 56px; object-fit: cover; border: 1px solid #5b1f1f; border-radius: 2px; }
+.spythumb .spyfull{
+  display: none; position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: min(664px, 70vw); max-height: 80vh; object-fit: cover; z-index: 9999; pointer-events: none;
+  border: 3px solid #5b1f1f; border-radius: 3px; box-shadow: 0 6px 24px rgba(0,0,0,.6);
+}
+.spythumb:hover .spyfull{ display: block; }

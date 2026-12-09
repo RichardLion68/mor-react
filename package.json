@@ -12,6 +12,7 @@
     "parse-check": "tsx tools/parse-all.ts",
     "new:passage": "tsx tools/new-passage.ts",
     "check:mods": "tsx tools/check-mods.ts",
+    "spy:art": "tsx tools/spy-art.ts",
     "test:spy": "tsx tools/test-spy.ts"
   },
   "dependencies": {

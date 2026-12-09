@@ -2,6 +2,7 @@
 import { el, html, link, s } from '../../api';
 import { daysLeftOf, findOp, opActions } from '../../lib/spy-reports';
 import { net } from '../../lib/spy';
+import { spyBanner } from '../../lib/spy-art';
 
 export const meta = { name: 'SpyOp', tags: ['gray', 'no-transition'] };
 
@@ -21,6 +22,7 @@ export default function p_SpyOp() {
               html('<em>Nothing is waiting here any more.</em>');
               return;
             }
+            spyBanner(op.target, op.id); // flavour picture of the place (public/Pics/Spy)
             const left = daysLeftOf(op);
             html(
               `<strong>${op.title}</strong><br><em>${left} day${left === 1 ? '' : 's'} left</em><br><br>${op.text}<br><br>`,
