@@ -42,6 +42,9 @@ export default function p_Bio() {
   if (s.back_bus >= 3) {
     t.title = 'Entrepreneur';
   }
+  if (s.back_spy >= 3) {
+    t.title = 'Spymaster';
+  }
   el('div', { class: 'socialholder2' }, () => {
     if (s.changename !== true) {
       el('div', { class: 'padd20right' }, () => {

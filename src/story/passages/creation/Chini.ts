@@ -40,6 +40,8 @@ export default function p_Chini() {
     s.back_slave = 0;
     text(' ');
     s.back_bus = 0;
+    text(' ');
+    s.back_spy = 0;
     text('  ');
     s.masterstrength_at = 0;
     text(' ');
@@ -334,6 +336,9 @@ export default function p_Chini() {
   if (s.back_bus === 1) {
     t.lvl1 += 20;
   }
+  if (s.back_spy === 1) {
+    t.lvl1 += 20;
+  }
   if (s.back_doc === 2) {
     t.lvl2 += 80;
   }
@@ -355,6 +360,9 @@ export default function p_Chini() {
   if (s.back_bus === 2) {
     t.lvl2 += 80;
   }
+  if (s.back_spy === 2) {
+    t.lvl2 += 80;
+  }
   if (s.back_doc === 3) {
     t.lvl3 += 200;
   }
@@ -374,6 +382,9 @@ export default function p_Chini() {
     t.lvl3 += 200;
   }
   if (s.back_bus === 3) {
+    t.lvl3 += 200;
+  }
+  if (s.back_spy === 3) {
     t.lvl3 += 200;
   }
   if (s.clearallclass === true) {
@@ -403,6 +414,8 @@ export default function p_Chini() {
     s.back_slave = 0;
     text(' ');
     s.back_bus = 0;
+    text(' ');
+    s.back_spy = 0;
     text(' ');
     delete s.clearallclass;
     text(' ');
@@ -1093,6 +1106,30 @@ export default function p_Chini() {
     s.gambling_cr += 15;
     s.credit_cr += 1000;
     s.cash_cr += 2500;
+  }
+  if (s.back_spy >= 1) {
+    s.masterstealth_cr += 10;
+    s.manipulate_cr += 10;
+    s.mastercharm_cr += 5;
+    s.cash_cr += 500;
+  }
+  if (s.back_spy >= 2) {
+    s.masterstealth_cr += 10;
+    s.manipulate_cr += 10;
+    s.mastercharm_cr += 5;
+    s.masterint_cr += 5;
+    s.masterwill_cr += 5;
+    s.credit_cr += 400;
+    s.cash_cr += 1000;
+  }
+  if (s.back_spy >= 3) {
+    s.masterstealth_cr += 15;
+    s.manipulate_cr += 20;
+    s.mastercharm_cr += 10;
+    s.masterint_cr += 10;
+    s.masterwill_cr += 10;
+    s.credit_cr += 800;
+    s.cash_cr += 1500;
   }
   if (s.back_slave >= 1) {
     s.kisskill_cr += 5;

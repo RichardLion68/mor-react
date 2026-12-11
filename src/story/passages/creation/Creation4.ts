@@ -86,6 +86,10 @@ export default function p_Creation4() {
                   text(
                     " Your life as an entrepreneur has been tremendously rewarding and you've gathered several valuable skills during the past years. One thing has stopped you from really expanding, however; a place of your own with enough space to build a workshop. ",
                   );
+                } else if (s.back_spy >= 3) {
+                  text(
+                    " You've spent the last years collecting secrets and keeping the people who bring them to you alive. It paid well, but you've never had a place where nobody could listen at the door. ",
+                  );
                 } else {
                   text(
                     " You've lived a rather vagrant life for the last couple of years, experiencing both adventures and long, dull moments in various houses and forest groves in and around Ikaanos. It's been a refreshing experience but also very rootless and dangerous. ",

@@ -57,6 +57,12 @@ export default function p_MCTraits() {
       tip: '5% extra income from all businesses<br> and 10% additional Production<br> points from workshops.',
     });
   }
+  if (s.back_spy >= 3) {
+    s.traitsList.push({
+      name: 'Spymaster',
+      tip: '+10% intel from Spy Network operations,<br> 25% lower chance of exposure<br> and a rating bonus for your Spy Chief.',
+    });
+  }
   if (s.back_sold >= 3) {
     s.traitsList.push({ name: 'Captain', tip: 'Various boons, discounts and job assignments available.' });
   }

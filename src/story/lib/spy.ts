@@ -138,6 +138,9 @@ export function targetBlocked(t: core.Target): string | null {
   return null;
 }
 
+/** Perk of the Spymaster Expert skill class (s.back_spy >= 3). infoBonus +2 = +10% intel (intel scales by 1 + infoBonus/20). */
+export const SPYMASTER = { infoBonus: 2, exposureMult: 0.75, rating: 5 };
+
 export interface Status {
   chief: any | undefined;
   active: boolean;
@@ -158,7 +161,8 @@ export function status(): Status {
   const c = chief();
   const reason = core.unavailableReason(c);
   const active = reason === null;
-  const rating = c ? core.spyRating(c) : 0;
+  const master = s.back_spy >= 3; // Spymaster skill class (Expert): better intel, harder to catch, steadier Chief
+  const rating = c ? core.spyRating(c) + (master ? SPYMASTER.rating : 0) : 0;
   const lv = { recruit: n.recruit, training: n.training, safehouses: n.safehouses };
   const cap = active ? core.capacity(rating, lv, n.burned) : 0;
   const assigned = Object.values(n.assign).reduce((a, b) => a + b, 0);
@@ -172,8 +176,9 @@ export function status(): Status {
     cap,
     assigned,
     free: Math.max(0, cap - assigned),
-    infoBonus: core.infoBonus(rating, lv),
-    exposure: core.exposurePct(rating, lv) + Math.min(10, n.pressure ?? 0) * 0.5, // rival pressure makes agents easier to catch
+    infoBonus: core.infoBonus(rating, lv) + (master ? SPYMASTER.infoBonus : 0),
+    exposure:
+      (core.exposurePct(rating, lv) + Math.min(10, n.pressure ?? 0) * 0.5) * (master ? SPYMASTER.exposureMult : 1), // rival pressure makes agents easier to catch
     wage,
     wagesPerDay: active ? Math.min(assigned, cap) * wage : 0, // you only pay spies you put to work
   };

@@ -7501,6 +7501,36 @@ export default function p_RanTexts() {
       html('<br><br>');
     }
     text(' ');
+    if (s.back_spy >= 1) {
+      el('strong', {}, () => {
+        if (s.back_spy === 3) {
+          html('<div class="uppernocut">Spymaster</div>');
+        } else {
+          text(s.back_spy === 2 ? 'Agent' : 'Informant');
+        }
+      });
+      html('<br>');
+      if (s.back_spy === 1) {
+        text(
+          " You've made a habit of knowing things other people would rather keep quiet: who owes whom, which guard can be bought and what is said in the back rooms of Ikaanos' taverns. It's more curiosity than a career, but people have started to pay for what you hear. ",
+        );
+      }
+      if (s.back_spy === 2) {
+        text(
+          " You've worked as a paid agent, placing eyes and ears in the right houses and learning how to slip in and out of a place without anyone remembering your face. Handling a few informants is second nature by now. ",
+        );
+      }
+      if (s.back_spy === 3) {
+        text(
+          ' You have run networks of informants, couriers and quiet contacts across Ikaanos and beyond, and you know how to keep them loyal, paid and out of sight. Nothing worth knowing happens in a city you work in without reaching you eventually. ',
+        );
+        html(
+          '<br><br><strong>Special trait gained:</strong> Spymaster. <br> +10% intel from all Spy Network operations, 25% lower chance of exposure, and a rating bonus for your Spy Chief. ',
+        );
+      }
+      html('<br><br>');
+    }
+    text(' ');
     if (t.out === true) {
       html(
         ' While classes are completely optional, they provide important ATTRIBUTE and skill bonuses; some might also present you with unique dialogues, in-game events or powerful perks.  <br>' +

@@ -4,7 +4,7 @@ import { cacheAudio, createPlaylist, html, newMeter, s } from '../../api';
 export const meta = { name: 'StoryInit', tags: [] };
 
 export default function p_StoryInit() {
-  document.title = 'Masters of Raana';
+  document.title = 'Fantasy Football'; // browser tab name (also set in index.html)
   html('<br><br><br><br><br>');
   cacheAudio('audio0', 'Sounds/outside/audio0.mp3');
   html('<br>');

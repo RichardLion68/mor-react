@@ -658,6 +658,8 @@ export interface State {
   back_hunt?: any;
   back_jack?: any;
   back_slave?: any;
+  back_spy?: any; // Spymaster skill class level 0-3 (spy network)
+  classpage?: any; // Skill Classes screen page (1 or 2)
   back_sold?: any;
   back_war?: any;
   backdoc?: any;
