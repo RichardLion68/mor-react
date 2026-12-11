@@ -6,6 +6,8 @@
 import { renderInto, s } from './shim/api';
 import p_SpyNetwork from '../src/story/passages/spy/SpyNetwork';
 import p_SpyOp from '../src/story/passages/spy/SpyOp';
+import p_SpyChiefTalk from '../src/story/passages/spy/SpyChiefTalk';
+import { spyTalkLink } from '../src/story/lib/spy-talk';
 import p_SpyCargoOutcome from '../src/story/passages/spy/SpyCargoOutcome';
 import p_SpyTexts from '../src/story/passages/spy/SpyTexts';
 import p_SpyderHunt from '../src/story/passages/spy/SpyderHunt';
@@ -32,6 +34,7 @@ const parts: Record<string, () => void> = {
   // whole screens (each is a passage of the same name)
   SpyNetwork: p_SpyNetwork,
   SpyOp: p_SpyOp,
+  SpyChiefTalk: p_SpyChiefTalk,
   SpyCargoOutcome: p_SpyCargoOutcome,
   SpyTexts: p_SpyTexts,
   SpyderHunt: p_SpyderHunt,
@@ -44,6 +47,7 @@ const parts: Record<string, () => void> = {
   ReportBlock: spyReportBlock,
   JournalEntries: spyJournalEntries,
   TitleRow: spyTitleRow,
+  TalkLink: spyTalkLink,
   ClassArrows: spyClassArrows,
   ClassPage2: spyClassPage2,
   ClassText: spyClassText,

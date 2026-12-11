@@ -66,7 +66,13 @@ export function spyEcoPage2() {
 export function spyHomeNews() {
   if (!(unreadCount() > 0 || openOps().length || spyderArc()?.stage === 'hunt')) return;
   html(' <strong>THE SPY NETWORK</strong><br>');
-  if (unreadCount() > 0) html(`<strong>New reports:</strong> ${unreadCount()}<br>`);
+  if (unreadCount() > 0) {
+    html('<strong>New reports:</strong> ');
+    link(String(unreadCount()), 'SpyNetwork', () => {
+      s.spytab = 'reports';
+    });
+    html('<br>');
+  }
   if (spyderArc()?.stage === 'hunt') {
     const trap = trapStatus(spyderArc());
     if (trap.state === 'waiting')

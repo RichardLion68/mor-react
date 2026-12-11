@@ -135,6 +135,10 @@ SP = r"[ \t]*\r?\n?[ \t]*"  # optional whitespace/newline
 
 # Every change to the game's own passages. Each is small: it adds a line or wraps a block, and calls <<spyui "...">> (see spy-network.js).
 PATCHES = [
+    # ---- Talk > Ask: "About the Spyder" with the Spy Chief
+    Patch("Talk", "ask the Spy Chief about the Spyder",
+          r'(<<if \$girlid is 45 and \$quest_stacey is 199 and _blockrelic is undefined>>\[\[About relic\|M2Scaving\]\[[^\]]*\]\]<</if>>)',
+          lambda m: m.group(1) + '\n<<spyui "TalkLink">>'),
     # ---- Household Overview: spy network on page 2 of the menu
     Patch("EcoList", "page arrows beside the banner",
           r'<div class="paddstory2">\s*<div class="headsign">HOUSEHOLD OVERVIEW</div>\s*</div>\s*<br>',

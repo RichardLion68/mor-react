@@ -753,6 +753,7 @@ export interface OpAction {
 interface Opt {
   label: string;
   cost?: number; // paid first (needs the cash)
+  influence?: number; // Influence spent (needs that much); a way to settle things that is not money
   effects: Effect[];
   log: string; // result line for the feed
   note?: string; // hint override (otherwise generated from the effects)
@@ -779,17 +780,58 @@ function optionsFor(op: Op): Opt[] {
     log: `${op.title}: you let it pass.`,
   };
   const st = (faction: string, label: string, n: number): Effect => ({ t: 'standing', faction, label, n });
+  // Settling a warning with a favour instead of cash: costs Influence, scaled to what the money fix would cost.
+  const favourCost = (cash: number) => Math.max(1, Math.round(cash / 700));
   switch (op.kind) {
     case 'theft':
       return [
         { label: 'Have it watched and stopped', cost: d.counter, effects: [], log: `${op.title}: stopped.` },
+        {
+          label: 'Call in a favour to have it stopped',
+          influence: favourCost(d.counter),
+          effects: [],
+          log: `${op.title}: stopped by a favour.`,
+        },
+        {
+          label: 'Catch them in the act with your spies',
+          effects: [{ t: 'surveillance', target: op.target, n: -15 }],
+          log: `Your spies caught the skimmers at ${d.name}.`,
+          note: 'No cost, but the stakeout stretches your network (surveillance here -15).',
+        },
         ignore,
       ];
     case 'squeeze':
-      return [{ label: 'Pay the bribe', cost: d.counter, effects: [], log: `${op.title}: settled.` }, ignore];
+      return [
+        { label: 'Pay the bribe', cost: d.counter, effects: [], log: `${op.title}: settled.` },
+        {
+          label: `Call in a favour with ${the(d.label)}`,
+          influence: favourCost(d.counter),
+          effects: [],
+          log: `${op.title}: smoothed over with a favour.`,
+        },
+        {
+          label: 'Stand firm and show strength',
+          effects: [st(d.faction, d.label, -1), { t: 'pressure', n: 1 }],
+          log: `You faced down ${the(d.label)}'s squeeze.`,
+          note: 'No payment: they respect it less than they fear it. Standing only -1 instead of -3, rival pressure +1.',
+        },
+        ignore,
+      ];
     case 'informant':
       return [
         { label: 'Sweep the household', cost: d.counter, effects: [], log: 'The informant was found and dealt with.' },
+        {
+          label: 'Feed them false information',
+          effects: [{ t: 'surveillance', n: -10 }],
+          log: 'You fed the informant false information; their rivals acted on it and the leak dried up.',
+          note: 'No cost: your spies burn some of their cover to play it (surveillance -10 everywhere).',
+        },
+        {
+          label: 'Have the household watched in person',
+          influence: favourCost(d.counter),
+          effects: [],
+          log: 'The informant was found and dealt with by people you trust.',
+        },
         ignore,
       ];
     case 'cargo':
@@ -882,11 +924,38 @@ function optionsFor(op: Op): Opt[] {
     case 'spyder_poach':
       return [
         { label: 'Pay your contacts to stay loyal', cost: d.counter, effects: [], log: 'Your contacts stayed loyal.' },
+        {
+          label: 'Vouch for them personally',
+          influence: favourCost(d.counter),
+          effects: [],
+          log: 'Your contacts stayed loyal on your word.',
+        },
+        {
+          label: 'Rotate your contacts',
+          effects: [{ t: 'surveillance', n: -10 }],
+          log: 'You rotated your contacts out of reach of whoever is buying them.',
+          note: 'No cost: swapping your people costs time (surveillance -10 everywhere).',
+        },
         ignore,
       ];
     case 'spyder_trap':
       return [
         { label: 'Check the tip first', cost: d.counter, effects: [], log: 'You checked the tip and avoided a trap.' },
+        {
+          label: 'Ask around through your own channels',
+          influence: favourCost(d.counter),
+          effects: [],
+          log: 'You checked the tip through your own channels and avoided a trap.',
+        },
+        {
+          label: 'Lie low and let the lead go cold',
+          effects: [
+            { t: 'surveillance', n: -5 },
+            { t: 'pressure', n: 1 },
+          ],
+          log: 'You refused the bait and your spies kept their heads down.',
+          note: 'No cost: but a quiet network sees less (surveillance -5 everywhere) and your rival grows bolder (pressure +1).',
+        },
         ignore,
       ];
     case 'stacey_books':
@@ -929,13 +998,25 @@ function optionsFor(op: Op): Opt[] {
 
 export function opActions(op: Op): OpAction[] {
   return optionsFor(op).map((o) => ({
-    label: o.cost ? `${o.label} ($${o.cost.toLocaleString()})` : o.label,
-    hint: o.note ?? describeEffects([...(o.cost ? ([{ t: 'cash', n: -o.cost }] as Effect[]) : []), ...o.effects]),
+    label: o.cost
+      ? `${o.label} ($${o.cost.toLocaleString()})`
+      : o.influence
+        ? `${o.label} (${o.influence} Influence)`
+        : o.label,
+    hint:
+      o.note ??
+      describeEffects([
+        ...(o.cost ? ([{ t: 'cash', n: -o.cost }] as Effect[]) : []),
+        ...(o.influence ? ([{ t: 'influence', n: -o.influence }] as Effect[]) : []),
+        ...o.effects,
+      ]),
     goto: o.intercept ? 'CombatRoom' : undefined,
     run: () => {
       if (o.intercept) return startIntercept(op);
       if (o.cost && !afford(o.cost)) return `You need $${o.cost.toLocaleString()}.`;
+      if (o.influence && (Number(s.credit) || 0) < o.influence) return `You need ${o.influence} Influence.`;
       const n = net();
+      if (o.influence) s.credit -= o.influence;
       if (o.cost) {
         s.cash -= o.cost;
         n.spent += o.cost;

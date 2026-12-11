@@ -1,5 +1,6 @@
 // Migrated from Twine passage "Talk" (tags: no-transition gray).
 import { el, html, image, include, link, s, setup, show, t, text } from '../../api';
+import { spyTalkLink } from '../../lib/spy-talk';
 
 export const meta = { name: 'Talk', tags: ['no-transition', 'gray'] };
 
@@ -479,6 +480,8 @@ export default function p_Talk() {
                   s.adpos3 = 0;
                 });
               }
+              text('  ');
+              spyTalkLink();
               text('  ');
               if (s.girlid === 48 && s.blackamir === 2) {
                 link('About amir', 'M3Scaving', () => {

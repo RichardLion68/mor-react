@@ -56,6 +56,7 @@ const metaOf = (file) => {
 const passages = [
   'src/story/passages/spy/SpyNetwork.ts',
   'src/story/passages/spy/SpyOp.ts',
+  'src/story/passages/spy/SpyChiefTalk.ts',
   'src/story/passages/spy/SpyCargoOutcome.ts',
   'src/story/passages/spy/SpyTexts.ts',
   'src/story/passages/spy/SpyderHunt.ts',

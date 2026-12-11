@@ -21,7 +21,7 @@ import {
 } from '../../lib/spy';
 import { arc as spyderArc, trapStatus } from '../../lib/spy-spyder';
 import { spyThumb } from '../../lib/spy-art';
-import { TYPE_LABEL, clearUnread, daysLeftOf, openOps, type FeedEntry } from '../../lib/spy-reports';
+import { TYPE_LABEL, clearUnread, daysLeftOf, findOp, openOps, type FeedEntry } from '../../lib/spy-reports';
 
 export const meta = { name: 'SpyNetwork', tags: ['gray', 'no-transition'] };
 
@@ -43,7 +43,17 @@ export function feedLine(e: FeedEntry) {
   // a small picture of the place sits beside the report (full size in a hover tip); the same picture as the report's page
   el('div', { class: 'padd10left tex12px', style: 'margin-bottom:6px;display:flex;align-items:flex-start' }, () => {
     spyThumb(e.target, e.opId ?? e.id);
-    html(`<div style="flex:1">${line}</div>`);
+    el('div', { style: 'flex:1' }, () => {
+      html(line);
+      // a warning that is still open can be dealt with from here
+      const op = e.opId ? findOp(e.opId) : undefined;
+      if (op) {
+        html(' ');
+        link('Handle it', 'SpyOp', () => {
+          net().view = op.id;
+        });
+      }
+    });
   });
 }
 

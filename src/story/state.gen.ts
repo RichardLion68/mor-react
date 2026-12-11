@@ -4,6 +4,7 @@ export interface State {
   spychief?: any; // girlid of the Spy Chief (0/undefined = none)
   spynet?: any; // spy network record (see src/story/lib/spy.ts)
   spymsg?: any; // one-shot message shown on the spy network screen
+  spytalk?: any; // topic open in the talk with the Spy Chief about the Spyder (0 = opening)
   spytab?: any; // which page on the right of the spy network screen is open (targets, factions, reports)
   GIRLNAME?: any;
   GIRLNAMES?: any;
