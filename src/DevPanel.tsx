@@ -5,7 +5,24 @@ import { missingAssets } from './engine/assets';
 
 type Tab = 'passages' | 'state' | 'errors' | 'mods';
 
+const show = (v: any) => (typeof v === 'object' && v !== null ? JSON.stringify(v) : String(v));
+const parse = (raw: string): any => {
+  const s = raw.trim();
+  if (s === '') return '';
+  try { return JSON.parse(s); } catch { return raw; }
+};
+
 export function DevPanel() {
+  const [editing, setEditing] = useState<string | null>(null);
+  const [draft, setDraft] = useState('');
+  const [newKey, setNewKey] = useState('');
+  const [newVal, setNewVal] = useState('');
+  const commit = (k: string, raw: string) => { S.v[k] = parse(raw); setEditing(null); tick((n) => n + 1); };
+  const addVar = () => {
+    const k = newKey.trim().replace(/^\$/, '');
+    if (!k) return;
+    S.v[k] = parse(newVal); setNewKey(''); setNewVal(''); tick((n) => n + 1);
+  };
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState<Tab>('passages');
   const [q, setQ] = useState('');
@@ -39,12 +56,29 @@ export function DevPanel() {
         {tab === 'passages' && [...passages.keys()].filter((n) => n.toLowerCase().includes(needle)).slice(0, 300).map((n) => (
           <div key={n}><a onClick={() => play(n)}>{n}</a> <small>{passages.get(n)!.tags.join(' ')}</small></div>
         ))}
-        {tab === 'state' && Object.keys(S.v).filter((k) => k.toLowerCase().includes(needle)).sort().slice(0, 400).map((k) => (
-          <div className="row" key={k}>
-            <span>${k}</span>
-            <span style={{ wordBreak: 'break-all' }}>{typeof S.v[k] === 'object' ? JSON.stringify(S.v[k]) : String(S.v[k])}</span>
-          </div>
-        ))}
+        {tab === 'state' && (
+          <>
+            <div style={{ color: '#999', margin: '4px 0' }}>Click a value to edit it. Numbers, true/false, null, "text" and JSON all work; plain text is stored as a string. Enter saves, Esc cancels.</div>
+            <div className="row">
+              <input placeholder="new $variable name" value={newKey} onChange={(e) => setNewKey(e.target.value)} style={{ flex: '0 0 150px' }} />
+              <input placeholder="value" value={newVal} onChange={(e) => setNewVal(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') addVar(); }} />
+              <button onClick={addVar}>set</button>
+            </div>
+            {Object.keys(S.v).filter((k) => k.toLowerCase().includes(needle)).sort().slice(0, 400).map((k) => (
+              <div className="row" key={k}>
+                <span>${k}</span>
+                {editing === k ? (
+                  <input autoFocus value={draft} onChange={(e) => setDraft(e.target.value)}
+                    onKeyDown={(e) => { if (e.key === 'Enter') commit(k, draft); else if (e.key === 'Escape') setEditing(null); }}
+                    onBlur={() => setEditing(null)} />
+                ) : (
+                  <span style={{ wordBreak: 'break-all', cursor: 'pointer', flex: 1 }} title="click to edit"
+                    onClick={() => { setEditing(k); setDraft(show(S.v[k])); }}>{show(S.v[k])}</span>
+                )}
+              </div>
+            ))}
+          </>
+        )}
         {tab === 'mods' && (
           <div>
             <div>Mods found in the game folder (run <code>npm run check:mods</code> to refresh):</div>
