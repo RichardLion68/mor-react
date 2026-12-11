@@ -111,6 +111,7 @@ docs/updating.md       how to merge a newer release of the original game (done o
 docs/design/spy-chief.md the Spy Chief title and spy network (built; how it plays, how quests use it, tuning)
 docs/design/spy-reports.md  proposed design for typed spy reports, tips, warnings and timed operations (not built)
 docs/spy-art.md        where to put the spy network pictures, how to name them (npm run spy:art)
+docs/twine-package.md   the Spy Network + Spymaster as an installer for the original Twine/SugarCube game (npm run twine:build)
 docs/mods.md           mods: how they plug in, install check, what is missing here
 docs/testing.md        how to run the differential tests
 tools/                 extract, parse-check, analyze, diff harness/relay/compare

@@ -1,5 +1,5 @@
 // Spy reports: the game-state side of docs/design/spy-reports.md.
-// 
+//
 // Every day each staffed target may yield a report. A report is one of:
 //   - rumour: flavour text with real faction/leader names (variety via patterns)
 //   - tip: automatic daily effect (cash, surveillance, standing changes)
@@ -21,8 +21,18 @@ import { random, s } from '../api';
 import * as core from './spy-core';
 import { net, ownsTavern, status } from './spy';
 import { applyEffects, describeEffects, staceyResearching, type Effect } from './spy-effects';
-import { addWhisper, arc as spyderArc, spyderDaily, whisperText } from './spy-spyder';
-import { CARGO, FACTION_RUMOURS, GENERIC_RUMOURS, GOODS, SCANDALS, fill, patternRumour, pick } from './spy-content';
+import { addWhisper, arc as spyderArc, combatAvailable, spyderDaily, whisperText } from './spy-spyder';
+import {
+  CARGO,
+  FACTION_RUMOURS,
+  FACTION_RUMOURS_BY,
+  GENERIC_RUMOURS,
+  GOODS,
+  SCANDALS,
+  fill,
+  patternRumour,
+  pick,
+} from './spy-content';
 
 export type { ReportType } from './spy-core';
 
@@ -190,7 +200,9 @@ const GENS: Gen[] = [
       const f = c.faction ?? anyFaction();
       // mostly built from patterns (endless variety), sometimes a hand-written line
       const built = Math.random() < 0.65;
-      const pool = c.faction ? FACTION_RUMOURS : (GENERIC_RUMOURS[c.target.id] ?? GENERIC_RUMOURS.default);
+      const pool = c.faction
+        ? (FACTION_RUMOURS_BY[c.faction.key] ?? FACTION_RUMOURS)
+        : (GENERIC_RUMOURS[c.target.id] ?? GENERIC_RUMOURS.default);
       const line = built ? patternRumour(c.target.id, !!c.faction) : pick(pool);
       if (!f && /\{(faction|Faction|leader|power|men)\}/.test(line))
         return { type: 'rumour', text: patternRumour(c.target.id, false).replace(/\{\w+\}/g, 'someone') };
@@ -356,7 +368,7 @@ const GENS: Gen[] = [
     id: 'op-cargo',
     weight: 14,
     minQuality: 2,
-    applies: (t) => t.id === 'docks' || t.id === 'market' || isFaction(t),
+    applies: (t) => combatAvailable() && (t.id === 'docks' || t.id === 'market' || isFaction(t)),
     make: (c) => {
       const owner = c.faction ?? anyFaction();
       if (!owner) return null;

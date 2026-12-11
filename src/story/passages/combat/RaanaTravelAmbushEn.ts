@@ -1,22 +1,13 @@
 // Migrated from Twine passage "RaanaTravelAmbushEn" (tags: nobr).
 import { html, random, s, t, text } from '../../api';
+import { spyAmbushIntro } from '../../lib/spy-hooks';
 import { setupHuntEnemies } from '../../lib/spy-spyder';
 
 export const meta = { name: 'RaanaTravelAmbushEn', tags: ['nobr'] };
 
 export default function p_RaanaTravelAmbushEn() {
-  if (s.spynet?.arcs?.spyder?.hunting === true) {
-    // the counter-ambush on the Spyder (lib/spy-spyder.ts)
-    html(
-      ' The trap closes. Her bodyguards reach for their weapons; the Spyder herself does not move. <br><br>' +
-        (s.amb ? '<strong>They have the initiative.</strong> ' : '<strong>You have the initiative.</strong> '),
-    );
-  } else if (s.spynet?.intercepting === true) {
-    // spy network: you are springing an ambush on a rival's cargo (see lib/spy-reports.ts)
-    html(
-      " Your spies' timing was perfect. The convoy rolls into the place you chose and its guards realise too late that the road is closed. <br><br>" +
-        '<strong>You have the initiative.</strong> ',
-    );
+  if (spyAmbushIntro()) {
+    // opening lines of our own ambushes (lib/spy-hooks.ts)
   } else if (s.raanaAmbushStealthSuccess === true) {
     html(
       ' You notice an armed group moving into position before they can close the trap. <br><br><strong>' +

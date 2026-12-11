@@ -15,7 +15,7 @@ import {
   text,
   values,
 } from '../../api';
-import { daysLeftOf, logEntries, openOps } from '../../lib/spy-reports';
+import { spyReportBlock } from '../../lib/spy-hooks';
 
 export const meta = { name: 'ShowReport', tags: ['nobr'] };
 
@@ -90,17 +90,7 @@ export default function p_ShowReport() {
       });
     });
     html('<hr>');
-    // spy network: what came in lately and what is waiting on you
-    if (logEntries().length || openOps().length) {
-      html('<br><center><h3>SPY NETWORK</h3></center><hr>');
-      for (const op of openOps()) {
-        html(
-          `<center><strong>${op.title}</strong> (${op.type}, ${daysLeftOf(op)} day${daysLeftOf(op) === 1 ? '' : 's'} left)</center>`,
-        );
-      }
-      for (const e of logEntries()) html(`<center>${e.text}</center>`);
-      html('<br>');
-    }
+    spyReportBlock(); // spy network: what came in lately and what is waiting on you
     t.raanaReportOrder168 = setup.raanaModuleEnabledV16146('npc_reports') ? [1, 2, 3] : [3, 2, 1];
     for (t.raanaReportSection168 of values(t.raanaReportOrder168)) {
       text(' ');

@@ -431,6 +431,8 @@ export function popup(name: string, title = '', classes: string[] = []) {
   Dialog.open();
 }
 export const closeDialog = () => Dialog.close();
+/** True when a passage of that name exists in the game (used to detect optional mods such as HouseWars). */
+export const hasPassage = (name: string): boolean => registry.has(name) || passages.has(name);
 
 // ---------------------------------------------------------------- audio, video, meters, inputs
 export const audio = (...args: any[]) => audioCore(args);

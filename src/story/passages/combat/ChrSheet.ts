@@ -16,9 +16,7 @@ import {
   text,
   values,
 } from '../../api';
-import { net } from '../../lib/spy';
-import { openOps } from '../../lib/spy-reports';
-import { arc as spyderArc } from '../../lib/spy-spyder';
+import { spyJournalEntries } from '../../lib/spy-hooks';
 import { date } from '../../widgets';
 
 export const meta = { name: 'ChrSheet', tags: [] };
@@ -365,32 +363,7 @@ export default function p_ChrSheet() {
           el('div', { class: 'journalholder' }, () => {
             if (s.tutorial === 0) {
               el('div', { class: 'written' }, () => {
-                // spy network: open operations and leverage (see lib/spy-reports.ts)
-                if (spyderArc()?.stage === 'hunt') {
-                  html('<div class="invholder">SPY: THE SPYDER</div>');
-                  el('div', { class: 'invitem' }, () => {
-                    action('SPY: THE SPYDER', () => {
-                      s.tutorial = 17002;
-                      popup('ChrSheet');
-                    });
-                    html('<br><div class="smalltex"><br></div>');
-                  });
-                  html('<br>');
-                }
-                for (const op of openOps()) {
-                  if (op.type === 'warning') continue;
-                  const head = `SPY: ${op.title.toUpperCase()}`;
-                  html(`<div class="invholder">${head}</div>`);
-                  el('div', { class: 'invitem' }, () => {
-                    action(head, () => {
-                      s.tutorial = 17001;
-                      net().view = op.id;
-                      popup('ChrSheet');
-                    });
-                    html('<br><div class="smalltex"><br></div>');
-                  });
-                  html('<br>');
-                }
+                spyJournalEntries(); // spy network: the Spyder hunt and open operations (lib/spy-hooks.ts)
                 if (setup.raanaLaraJournalV16102() !== '') {
                   html('<div class="invholder">THE BLADE\'S LEGACY</div>');
                   el('div', { class: 'invitem' }, () => {

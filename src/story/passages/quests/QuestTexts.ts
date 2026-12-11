@@ -17,65 +17,10 @@ import {
   text,
   values,
 } from '../../api';
-import { net } from '../../lib/spy';
-import { daysLeftOf, findOp, opActions } from '../../lib/spy-reports';
-import { arc as spyderArc, motiveOf, trapStatus } from '../../lib/spy-spyder';
 
 export const meta = { name: 'QuestTexts', tags: ['nobr'] };
 
 export default function p_QuestTexts() {
-  if (s.tutorial === 17002) {
-    // the Spyder hunt (journal entry), see lib/spy-spyder.ts. Plain text like the other journal entries (no full-page wrapper).
-    const a = spyderArc();
-    if (!a || a.stage !== 'hunt') {
-      html('<em>This is no longer open.</em>');
-    } else {
-      el('div', { style: 'max-height:255px;overflow-y:auto;padding-right:8px;margin-bottom:6px' }, () => {
-        html(
-          `<strong>THE SPYDER</strong><br><br><strong>${a.first} ${a.last}</strong>, called the Spyder.<br><br>${motiveOf(a).reveal(a)}<br><br>`,
-        );
-        const trap = trapStatus(a);
-        if (trap.state === 'waiting')
-          html(
-            `The trap is being set up at ${trap.plan?.place}. It will be ready in ${trap.toReady} day${trap.toReady === 1 ? '' : 's'}.`,
-          );
-        else if (trap.state === 'ready')
-          html(
-            `The trap is ready at ${trap.plan?.place}. You have ${trap.left} day${trap.left === 1 ? '' : 's'} to spring it before she moves on.`,
-          );
-        else html('Your spies have enough to find her. Choose how to take her; she will fight, and she will talk.');
-      });
-      link(
-        trapStatus(a).state === 'ready'
-          ? 'Go to the ambush'
-          : trapStatus(a).state === 'waiting'
-            ? 'See the trap'
-            : 'Plan the counter-ambush',
-        'SpyderHunt',
-        () => {
-          closeDialog();
-        },
-      );
-    }
-  }
-  if (s.tutorial === 17001) {
-    // spy network operation (journal entry), see lib/spy-reports.ts. Plain text like the other journal entries.
-    const op = findOp(net().view);
-    if (!op) {
-      html('<em>This is no longer open.</em>');
-    } else {
-      const left = daysLeftOf(op);
-      el('div', { style: 'max-height:255px;overflow-y:auto;padding-right:8px;margin-bottom:6px' }, () => {
-        html(
-          `<strong>${op.title.toUpperCase()}</strong><br><em>${left} day${left === 1 ? '' : 's'} left</em><br><br>${op.text}<br><br>`,
-        );
-        for (const a of opActions(op)) html(`&bull; ${a.label}: <em>${a.hint}</em><br>`);
-      });
-      link('Handle it now', 'SpyOp', () => {
-        closeDialog();
-      });
-    }
-  }
   if (s.tutorial === 1) {
     el('div', { id: 'wrapper2' }, () => {
       html('<center><h2>LOG</h2></center><hr>');
@@ -11679,16 +11624,6 @@ export default function p_QuestTexts() {
           el('div', { class: 'resholderbig padd10right' }, () => {
             image(s.imgpath + 'Player/bus3.jpg');
           });
-        });
-      } else if (t.trait === 106) {
-        el('div', { class: 'row' }, () => {
-          html(
-            '<div class="vendorleft tex15px left padd20left">' +
-              ' You are a true spymaster, with a lifetime of secrets behind you and a quiet network of informants, couriers and contacts that report to you. <br>' +
-              '<br>' +
-              ' Your Spy Network operations produce 10% more intel, and your agents are 25% less likely to be exposed. <br>' +
-              '<br> Your Spy Chief also gets +5 to their rating, which helps unlock higher network tiers.  </div>',
-          );
         });
       } else {
         text(' ');

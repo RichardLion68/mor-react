@@ -13,7 +13,8 @@
     "new:passage": "tsx tools/new-passage.ts",
     "check:mods": "tsx tools/check-mods.ts",
     "spy:art": "tsx tools/spy-art.ts",
-    "test:spy": "tsx tools/test-spy.ts"
+    "test:spy": "tsx tools/test-spy.ts",
+    "twine:build": "node tools/build-twine.mjs"
   },
   "dependencies": {
     "lz-string": "^1.5.0",

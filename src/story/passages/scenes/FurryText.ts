@@ -42,7 +42,7 @@ export default function p_FurryText() {
           );
           if (s.furryday === 2) {
             text(
-              "The only real winners are the crawling teenagers that offers customers free blowjobs. They'll have a few less loads to swallow tonight…",
+              "The only real winners are the crawling women that offers customers free blowjobs. They'll have a few less loads to swallow tonight…",
             );
           }
         }

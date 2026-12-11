@@ -17,6 +17,7 @@ import {
   text,
   values,
 } from '../../api';
+import { spyEcoHeader, spyEcoPage2 } from '../../lib/spy-hooks';
 
 export const meta = { name: 'EcoList', tags: ['gray', 'no-transition'] };
 
@@ -65,36 +66,10 @@ export default function p_EcoList() {
         el('div', { class: 'slavesides' }, () => {
           // two menu pages: 1 = the usual list, 2 = spy network (arrows flank the banner)
           const menuPage = s.ecomenu === 2 ? 2 : 1;
-          const menuArrow = (dir: -1 | 1) => {
-            const to = menuPage + dir;
-            if (to < 1 || to > 2) return;
-            el('div', { class: 'lighthover' }, () => {
-              imageLink(s.imgpath + (dir < 0 ? 'Butt/carrowleft.png' : 'Butt/carrowright.png'), 'EcoList', () => {
-                s.ecomenu = to;
-              });
-            });
-          };
-          // arrows sit either side of the banner (an empty slot keeps the banner centred on page 1 and 2)
-          el('div', { style: 'display:flex;justify-content:center;align-items:center;gap:8px' }, () => {
-            el('div', { style: 'width:44px;text-align:right' }, () => menuArrow(-1));
-            html('<div class="paddstory2"> <div class="headsign">HOUSEHOLD OVERVIEW</div> </div>');
-            el('div', { style: 'width:44px;text-align:left' }, () => menuArrow(1));
-          });
-          html('<br>');
+          spyEcoHeader();
           el('div', { class: 'row' }, () => {
             if (menuPage === 2) {
-              el('div', { class: 'vendorleft' }, () => {
-                el('div', { class: 'ulvendor' }, () => {
-                  link('spy network', 'SpyNetwork');
-                });
-                html('<br>');
-                // invisible rows keep this page as tall as page 1, so the household stats stay put
-                for (let i = 0; i < 3; i++) {
-                  el('div', { class: 'ulvendor', style: 'visibility:hidden' }, () => link('-', 'EcoList'));
-                  html('<br>');
-                }
-                html('<br><br>');
-              });
+              spyEcoPage2();
               return;
             }
             el('div', { class: 'vendorleft' }, () => {

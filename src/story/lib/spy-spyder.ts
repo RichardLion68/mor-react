@@ -19,7 +19,7 @@
 //   hunt      enough clues: a journal entry and the SpyderHunt page where you prepare a counter-ambush (a real combat)
 //   captured  she is beaten and you choose her fate (keep her as a household member, or sell/hand her over, depending on her motive)
 // Her motive is random when she first appears and stays for the playthrough (a new game can roll a different one).
-import { random, s } from '../api';
+import { hasPassage, random, s } from '../api';
 import * as core from './spy-core';
 import { net } from './spy';
 import { pushFeed } from './spy-reports';
@@ -48,6 +48,12 @@ export interface SpyderArc {
 }
 
 const today = () => Number(s.days) || 0;
+
+/**
+ * The Spyder hunt and cargo ambushes are real fights and reuse the HouseWars travel-ambush combat (passage RaanaTravelAmbushEn).
+ * Without that passage (plain game) they are simply never offered.
+ */
+export const combatAvailable = (): boolean => hasPassage('RaanaTravelAmbushEn');
 
 // ---------------------------------------------------------------- tuning
 export const SPYDER = {
@@ -237,7 +243,7 @@ export function spyderDaily(active: boolean, factions: { key: string; label: str
   }
   if (a.stage === 'nuisance') {
     if (Math.random() < SPYDER.pressureChance) n.pressure = Math.min(SPYDER.pressureCap, (n.pressure ?? 0) + 1);
-    if (a.clues >= SPYDER.cluesToHunt) {
+    if (a.clues >= SPYDER.cluesToHunt && combatAvailable()) {
       a.stage = 'hunt';
       pushFeed({
         target: '',

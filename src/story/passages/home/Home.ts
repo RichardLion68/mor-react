@@ -19,8 +19,7 @@ import {
   values,
 } from '../../api';
 import { addhours, addmins } from '../../widgets';
-import { daysLeftOf, openOps, unreadCount } from '../../lib/spy-reports';
-import { arc as spyderArc, trapStatus } from '../../lib/spy-spyder';
+import { spyHomeNews } from '../../lib/spy-hooks';
 
 export const meta = { name: 'Home', tags: ['gray', 'nobr'] };
 
@@ -555,30 +554,7 @@ export default function p_Home() {
               text('  ');
               if (s.newsoff !== true && t.stopfoode !== true && s.masterhunger >= 1 && t.evicting !== true) {
                 text(' ');
-                // spy network: new reports and anything waiting on you (shown with the other news)
-                if (unreadCount() > 0 || openOps().length || spyderArc()?.stage === 'hunt') {
-                  html(' <strong>THE SPY NETWORK</strong><br>');
-                  if (unreadCount() > 0) html(`<strong>New reports:</strong> ${unreadCount()}<br>`);
-                  if (spyderArc()?.stage === 'hunt') {
-                    const trap = trapStatus(spyderArc());
-                    if (trap.state === 'waiting')
-                      html(
-                        `<strong>The Spyder:</strong> trap ready in ${trap.toReady} day${trap.toReady === 1 ? '' : 's'}<br>`,
-                      );
-                    else if (trap.state === 'ready')
-                      html(
-                        `<strong>The Spyder:</strong> <span class="${trap.left <= 1 ? 'red' : 'green'}">trap ready, ${trap.left} day${trap.left === 1 ? '' : 's'} left</span><br>`,
-                      );
-                    else html('<strong>The Spyder:</strong> <span class="green">found, ready to be taken</span><br>');
-                  }
-                  for (const op of openOps()) {
-                    const left = daysLeftOf(op);
-                    html(
-                      `<strong>${op.title}:</strong> <span class="${left <= 1 ? 'red' : ''}">${left} day${left === 1 ? '' : 's'} left</span><br>`,
-                    );
-                  }
-                  html('<br>');
-                }
+                spyHomeNews(); // spy network: new reports and anything waiting on you
                 text(' ');
                 if (s.gym1 >= -5) {
                   html(' <strong>THE GYMNASIUM</strong><br><strong>Days until semi finals:</strong> ');

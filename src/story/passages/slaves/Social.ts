@@ -17,6 +17,7 @@ import {
   text,
   textbox,
 } from '../../api';
+import { spyClassArrows, spyClassPage2 } from '../../lib/spy-hooks';
 
 export const meta = { name: 'Social', tags: ['nobr'] };
 
@@ -150,40 +151,9 @@ export default function p_Social() {
     }
   });
   el('div', { class: 'socialholder3' }, () => {
-    el('div', { class: 'row', style: 'position:absolute;top:0;left:0;width:100%' }, () => {
-      el('div', { class: 'resholder right' }, () => {
-        if (s.classpage >= 2) {
-          el('div', { class: 'lighthover' }, () => {
-            imageLink(s.imgpath + 'Butt/carrowleft.png', 'Ntrait', () => {
-              s.classpage = 1;
-            });
-          });
-        } else {
-          el('div', { class: 'opac' }, () => {
-            image(s.imgpath + 'Butt/carrowleft.png');
-          });
-        }
-      });
-      html(
-        '<div class="resholderbig"><center><span class="tex13px">page ' + s.classpage + ' of 2</span></center></div>',
-      );
-      el('div', { class: 'resholder left' }, () => {
-        if (s.classpage <= 1) {
-          el('div', { class: 'lighthover' }, () => {
-            imageLink(s.imgpath + 'Butt/carrowright.png', 'Ntrait', () => {
-              s.classpage = 2;
-            });
-          });
-        } else {
-          el('div', { class: 'opac' }, () => {
-            image(s.imgpath + 'Butt/carrowright.png');
-          });
-        }
-      });
-    });
+    spyClassArrows(); // page arrows (lib/spy-hooks.ts)
     if (s.classpage >= 2) {
-      html('<br>');
-      classRow('back_spy', 'SPYMASTER');
+      spyClassPage2(); // the Spymaster class row (lib/spy-hooks.ts)
       return;
     }
     html('<br><div class="padd60left tex17px"> <center><strong>- DOCTOR -</strong></center> </div>');
@@ -605,56 +575,6 @@ export default function p_Social() {
           html('<p class="ulsmallused">expert (120)</p>');
         }
       });
-    });
-  });
-}
-
-// One Skill Class row (Novice / Adept / expert) for the class stored in s[key].
-function classRow(key: 'back_spy', label: string) {
-  html('<div class="padd60left tex17px"> <center><strong>- ' + label + ' -</strong></center> </div>');
-  el('div', { class: 'row ulsmall' }, () => {
-    el('div', { class: 'resholder' }, () => {
-      if (s.crepoints >= 20 && s[key] <= 0 && t.nuso <= 2) {
-        link('Novice (20)', 'Ntrait', () => {
-          s.crepoints -= 20;
-          s[key] = 1;
-        });
-      } else if (s[key] >= 1) {
-        html('<p class="ulsmallselect">Novice (20)</p>');
-      } else {
-        html('<p class="ulsmallused">Novice (20)</p>');
-      }
-    });
-    el('div', { class: 'classbar' }, () => {
-      image(s.imgpath + 'Butt/classarrow.png');
-    });
-    el('div', { class: 'resholder' }, () => {
-      if (s.crepoints >= 60 && s[key] === 1) {
-        link('Adept (60)', 'Ntrait', () => {
-          s.crepoints -= 60;
-          s[key] = 2;
-        });
-      } else if (s[key] >= 2) {
-        html('<p class="ulsmallselect">Adept (60)</p>');
-      } else {
-        html('<p class="ulsmallused">Adept (60)</p>');
-      }
-    });
-    el('div', { class: 'classbar' }, () => {
-      image(s.imgpath + 'Butt/classarrow.png');
-    });
-    el('div', { class: 'resholder' }, () => {
-      if (s.crepoints >= 120 && s[key] === 2 && s.mastertitle === 0 && t.masterblock !== true) {
-        link('expert (120)', 'Ntrait', () => {
-          s.crepoints -= 120;
-          s[key] = 3;
-          s.mastertitle = 1;
-        });
-      } else if (s[key] >= 3) {
-        html('<p class="ulsmallselect">expert (120)</p>');
-      } else {
-        html('<p class="ulsmallused">expert (120)</p>');
-      }
     });
   });
 }
