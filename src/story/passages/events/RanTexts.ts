@@ -7524,9 +7524,15 @@ export default function p_RanTexts() {
         text(
           ' You have run networks of informants, couriers and quiet contacts across Ikaanos and beyond, and you know how to keep them loyal, paid and out of sight. Nothing worth knowing happens in a city you work in without reaching you eventually. ',
         );
-        html(
-          '<br><br><strong>Special trait gained:</strong> Spymaster. <br> +10% intel from all Spy Network operations, 25% lower chance of exposure, and a rating bonus for your Spy Chief. ',
-        );
+        html('<br><br><strong>Special trait gained:</strong> ');
+        action('Spymaster', () => {
+          s.tutorial = 243;
+          t.trait = 106;
+          text(' ');
+          t.traitname = 'Spymaster';
+          popup('QuestTexts');
+        });
+        text('. ');
       }
       html('<br><br>');
     }

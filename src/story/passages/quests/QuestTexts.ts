@@ -11680,6 +11680,16 @@ export default function p_QuestTexts() {
             image(s.imgpath + 'Player/bus3.jpg');
           });
         });
+      } else if (t.trait === 106) {
+        el('div', { class: 'row' }, () => {
+          html(
+            '<div class="vendorleft tex15px left padd20left">' +
+              ' You are a true spymaster, with a lifetime of secrets behind you and a quiet network of informants, couriers and contacts that report to you. <br>' +
+              '<br>' +
+              ' Your Spy Network operations produce 10% more intel, and your agents are 25% less likely to be exposed. <br>' +
+              '<br> Your Spy Chief also gets +5 to their rating, which helps unlock higher network tiers.  </div>',
+          );
+        });
       } else {
         text(' ');
         show(t.trait, '_trait');
