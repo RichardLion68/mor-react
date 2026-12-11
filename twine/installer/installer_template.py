@@ -139,6 +139,13 @@ PATCHES = [
     Patch("Talk", "ask the Spy Chief about the Spyder",
           r'(<<if \$girlid is 45 and \$quest_stacey is 199 and _blockrelic is undefined>>\[\[About relic\|M2Scaving\]\[[^\]]*\]\]<</if>>)',
           lambda m: m.group(1) + '\n<<spyui "TalkLink">>'),
+    # ---- the Spyder as a household member: her Background and Hopes and dreams
+    Patch("GirlHistory", "the Spyder's background",
+          r'(/\* END OF KATERYNA \*/)',
+          lambda m: m.group(1) + '\n<<if _girlid is 57>><<spyui "SpyderBackground">><</if>>'),
+    Patch("GirlHistory", "the Spyder's hopes and dreams",
+          r'(/\* END OF HOPES AND DREAMS \*/)',
+          lambda m: '<<if _npc.girlid is 57>><<spyui "SpyderHopes">><</if>>\n' + m.group(1)),
     # ---- Household Overview: spy network on page 2 of the menu
     Patch("EcoList", "page arrows beside the banner",
           r'<div class="paddstory2">\s*<div class="headsign">HOUSEHOLD OVERVIEW</div>\s*</div>\s*<br>',

@@ -1,4 +1,5 @@
 // Migrated from Twine passage "GirlHistory" (tags: nobr).
+import { spyderBackground, spyderHopes } from '../../lib/spy-history';
 import {
   action,
   el,
@@ -5529,6 +5530,10 @@ export default function p_GirlHistory() {
       text(' ');
     }
     text('  ');
+    if (t.girlid === 57) {
+      spyderBackground();
+    }
+    text('  ');
     if (t.girlid === 99) {
       text(' ');
       if (t.masterlove >= 20 && s.action1 === false && s.action2 === false) {
@@ -7132,6 +7137,9 @@ export default function p_GirlHistory() {
           'Happiness (+3)</strong>.  <br><br>',
       );
       t.noscold = true;
+    }
+    if (t.npc.girlid === 57) {
+      spyderHopes();
     }
     text('  ');
   }

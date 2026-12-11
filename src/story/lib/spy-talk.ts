@@ -7,8 +7,6 @@ import { net } from './spy';
 import { arc, combatAvailable, motiveOf, SPYDER, trapStatus } from './spy-spyder';
 import { openOps } from './spy-reports';
 
-const today = () => Number(s.days) || 0;
-
 /** Is the person you are talking to the Spy Chief, and has the Spyder started to interfere? */
 export function spyderTalkAvailable(): boolean {
   if (!s.spychief || Number(s.girlid) !== Number(s.spychief)) return false;
@@ -35,7 +33,7 @@ export const TALK_TOPICS = [
 const you = (t: string) => `<p><strong>You:</strong> <em>"${t}"</em></p>`;
 const she = (name: string, t: string) => `<p><strong>${name}:</strong> "${t}"</p>`;
 
-/** The dialogue for one topic (0 = the opening). Returns HTML. May change state: a topic can turn up a clue (once a week). */
+/** The dialogue for one topic (0 = the opening). Returns HTML. May change state: a topic can turn up a clue . */
 export function spyTalkBody(topic: number): string {
   const a = arc();
   if (!a) return '<em>She has nothing to tell you about that.</em>';
@@ -182,22 +180,11 @@ export function spyTalkBody(topic: number): string {
         ? "We're getting somewhere. Follow the next leads that come in. Each one narrows her. Keep my people on the targets she's been watching, and keep the surveillance up."
         : "One more good thread and I think we have her. Don't let the leads expire.",
   );
-  const day = today();
-  if (a.talkDay === undefined || day - a.talkDay >= 7) {
-    a.talkDay = day;
-    a.clues += 1;
-    out +=
-      you('Show me what you have.') +
-      she(
-        name,
-        `We spread it all out and read it together. ${name} points to a gap: a night nobody was watching, in a place that matters. By the time we are done, there is something new to follow.`,
-      ) +
-      '<p><em>Going over the file with her turns up another clue toward the Spyder.</em></p>';
-  } else {
-    out += she(
+  out +=
+    you('Show me what you have.') +
+    she(
       name,
-      "I've been through the file with you this week. Give me a few days and something new will turn up.",
+      "We spread it all out and read it together. A night nobody was watching, in a place that matters. It doesn't give us her yet, but it tells us where to keep looking. Every lead the network brings in is another piece of the same picture.",
     );
-  }
   return out;
 }

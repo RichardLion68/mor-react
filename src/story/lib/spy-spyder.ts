@@ -44,7 +44,6 @@ export interface SpyderArc {
   readyNoted?: boolean; // the "your trap is ready" report was issued
   hunting?: boolean; // the counter-ambush combat is under way
   escapes: number;
-  talkDay?: number; // the day you last went over the file with your spy chief (once a week turns up a clue)
   kept?: boolean; // she was kept: until she is hired into the household, the network screen offers it
 }
 

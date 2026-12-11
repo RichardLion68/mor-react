@@ -8,6 +8,7 @@ import p_SpyNetwork from '../src/story/passages/spy/SpyNetwork';
 import p_SpyOp from '../src/story/passages/spy/SpyOp';
 import p_SpyChiefTalk from '../src/story/passages/spy/SpyChiefTalk';
 import { spyTalkLink } from '../src/story/lib/spy-talk';
+import { spyderBackground, spyderHopes } from '../src/story/lib/spy-history';
 import p_SpyCargoOutcome from '../src/story/passages/spy/SpyCargoOutcome';
 import p_SpyTexts from '../src/story/passages/spy/SpyTexts';
 import p_SpyderHunt from '../src/story/passages/spy/SpyderHunt';
@@ -48,6 +49,8 @@ const parts: Record<string, () => void> = {
   JournalEntries: spyJournalEntries,
   TitleRow: spyTitleRow,
   TalkLink: spyTalkLink,
+  SpyderBackground: spyderBackground,
+  SpyderHopes: spyderHopes,
   ClassArrows: spyClassArrows,
   ClassPage2: spyClassPage2,
   ClassText: spyClassText,
