@@ -200,7 +200,7 @@ export default function p_FurryText() {
           html('<br><br>');
           if (s.descroll === 1) {
             text(
-              ' Suddenly, a tired teenage girl, her face covered in semen, crawls underneath your table and starts working your cock with an overexerted tongue. You get very little satisfaction from the girl’s sloppy, mechanical blows, but it’s a pleasant distraction. ',
+              ' Suddenly, a tired young woman, her face covered in semen, crawls underneath your table and starts working your cock with an overexerted tongue. You get very little satisfaction from the girl’s sloppy, mechanical blows, but it’s a pleasant distraction. ',
             );
           }
           text(' ');
@@ -212,7 +212,7 @@ export default function p_FurryText() {
           text(' ');
           if (s.descroll === 3) {
             text(
-              ' On one occasion during the night, a tired and groaning slave girl crawls over to where you’re sitting and starts working your cock with her lips. You gain very little satisfaction, other than the not-so-bad feeling of a young teen’s breath against your hard-on. She moves along after five minutes, and you fail to deliver an ejaculation. ',
+              " On one occasion during the night, a tired and groaning slave girl crawls over to where you’re sitting and starts working your cock with her lips. You gain very little satisfaction, other than the not-so-bad feeling of a young woman's breath against your hard-on. She moves along after five minutes, and you fail to deliver an ejaculation. ",
             );
           }
           text(' ');
@@ -421,7 +421,7 @@ export default function p_FurryText() {
         if (s.descroll2 === 2) {
           if (s.furryday === 2) {
             text(
-              'You become distracted after one of the house slaves, a crawling, submissive teenage girl, starts to tug at your groin in an effort to pull your pants off.',
+              'You become distracted after one of the house slaves, a crawling, submissive young woman, starts to tug at your groin in an effort to pull your pants off.',
             );
           } else {
             text(
@@ -585,12 +585,12 @@ export default function p_FurryText() {
         text(' ');
         if (s.descroll2 === 2) {
           if (s.furryday === 2) {
-            text('With naked, warm-mouthed teenagers under your table');
+            text('With naked, warm-mouthed women under your table');
             s.hascummed = true;
             s.cumbuild = 0;
           }
           if (s.furryday === 4) {
-            text('With a caged, young girl right next to your table');
+            text('With a caged, young woman right next to your table');
           }
           if (s.furryday !== 4 && s.furryday !== 2) {
             text('With naked entertainment wriggling deliciously on the distant stage');
@@ -607,14 +607,14 @@ export default function p_FurryText() {
           text('Life couldn’t be better! ');
           if (s.furryday === 2) {
             text(
-              'You’ve just emptied a slimy load of cum in a teenage mouth underneath your table and feel her shivering tongue licking up the remaining trails of semen that she didn’t have the stomach to gulp down.',
+              'You’ve just emptied a slimy load of cum in a beautiful mouth underneath your table and feel her shivering tongue licking up the remaining trails of semen that she didn’t have the stomach to gulp down.',
             );
             s.hascummed = true;
             s.cumbuild = 0;
           }
           if (s.furryday === 4) {
             text(
-              'A submissive, teenage-slut, trapped in a small metal cage right next to your table, has been totally at your mercy during the last hour.',
+              'A submissive, young-slut, trapped in a small metal cage right next to your table, has been totally at your mercy during the last hour.',
             );
           }
           if (s.furryday !== 4 && s.furryday !== 2) {
@@ -668,7 +668,7 @@ export default function p_FurryText() {
         text(' ');
         if (s.descroll2 === 3) {
           if (s.furryday === 4) {
-            text('Right next to your table, a caged young girl moans suggestively and disturbs your concentration');
+            text('Right next to your table, a caged young woman moans suggestively and disturbs your concentration');
           } else {
             text('The loud music and constant shouts around you disturb your concentration');
           }
@@ -1382,7 +1382,7 @@ export default function p_FurryText() {
           text(' ');
           if (s.furryday === 4) {
             text(
-              'Instead, you let your mind focus on a dancing teenage slave that’s trapped in a small cage not far from where you’re sitting. Her thin body and big breasts make an energetic show that entice you back into a state of vigorousness.',
+              'Instead, you let your mind focus on a dancing young slave that’s trapped in a small cage not far from where you’re sitting. Her thin body and big breasts make an energetic show that entice you back into a state of vigorousness.',
             );
           }
           if (s.furryday === 5) {
@@ -3890,7 +3890,7 @@ export default function p_FurryText() {
         if (s.event4 === true) {
           html(
             '<br><br>' +
-              ' After you’ve seated yourself on the comfortable leather chair opposite to Mr. Furry, his teenage slave goes down on her knees and starts licking your ball-sack with her tongue. She’s extremely submissive, obviously under Mr. Furry’s total domination.  ',
+              ' After you’ve seated yourself on the comfortable leather chair opposite to Mr. Furry, his young slave goes down on her knees and starts licking your ball-sack with her tongue. She’s extremely submissive, obviously under Mr. Furry’s total domination.  ',
           );
         }
         text(' ');
